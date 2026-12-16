@@ -1,32 +1,6 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-E11": {
-    S: ["Die Geschäftsführung ändert den Rabatt. Ab 5000 Euro gibt es 5 Prozent. Ab 1000 Euro gibt es 3 Prozent. Darunter gibt es keinen Rabatt. Außerdem soll das Menü endlich auf die Auswahl reagieren. Zwei Wege (dann und sonst) reichen dafür nicht mehr.",
-        "Die Geschäftsführung führt eine Rabattstaffel ein: 5 Prozent ab 5000 Euro, 3 Prozent ab 1000 Euro, darunter kein Rabatt. Zudem soll das Menü der Rechnungsverwaltung die Auswahl auswerten. Eine zweiseitige Auswahl genügt dafür nicht; erforderlich ist eine mehrseitige Auswahl."],
-    Z: ["Am Ende der Stunde können Sie Entscheidungen mit mehr als zwei Wegen programmieren und Bedingungen mit „und“ und „oder“ verbinden.",
-        "Am Ende der Stunde können Sie mehrseitige Auswahlstrukturen mit else if implementieren und Bedingungen mit den logischen Operatoren && und || verknüpfen."],
-    "M0.2": ["Bei mehreren Wegen läuft immer genau ein Block: der Block der ersten wahren Bedingung. Ist keine Bedingung wahr, läuft der else-Block.",
-             "In einer mehrseitigen Auswahl wird genau ein Zweig ausgeführt: der Zweig der ersten Bedingung, die true ergibt, andernfalls der else-Zweig."],
-    "M0.3": ["Die Reihenfolge ist wichtig. Steht `betrag >= 1000.0` ganz vorne, dann bekommt auch ein Betrag von 6000 Euro nur 3 Prozent. BlueJ zeigt dabei keinen Fehler an.",
-             "Die Reihenfolge der Bedingungen bestimmt das Ergebnis. Steht `betrag >= 1000.0` an erster Stelle, erhält auch ein Betrag von 6000 Euro nur 3 Prozent. Es handelt sich um einen Logikfehler, den der Compiler nicht erkennt."],
-    A1: ["Welchen Wert gibt die Methode ermittleRabattsatz zurück? Die Methode steht im Informationsteil.",
-         "Bestimmen Sie den Rückgabewert der Methode ermittleRabattsatz aus dem Informationsteil für die angegebenen Argumente."],
-    A2: ["Die Werte sind: menge = 8, betrag = 1200.0, bezahlt = false. Ist die Bedingung wahr oder falsch?",
-         "Gegeben sind menge = 8, betrag = 1200.0 und bezahlt = false. Bestimmen Sie den Wahrheitswert der zusammengesetzten Bedingungen."],
-    A3: ["Die Versandkosten hängen vom Gewicht ab. Bis 5 Kilogramm: 4.9 Euro. Bis 20 Kilogramm: 9.9 Euro. Schwerer: 19.9 Euro. Ergänzen Sie die vier Lücken.",
-         "Die Versandkosten sind gewichtsabhängig gestaffelt: bis 5 Kilogramm 4.9 Euro, bis 20 Kilogramm 9.9 Euro, darüber 19.9 Euro. Vervollständigen Sie die vier Lücken der mehrseitigen Auswahl."],
-    A4: ["Erweitern Sie die Klasse Terminal von Blatt M07. Nach dem Menü liest das Programm eine ganze Zahl ein. Für jede Auswahl erscheint ein Text aus der Liste unten. Bei jeder anderen Zahl erscheint „Ungültige Eingabe“.",
-         "Erweitern Sie die Klasse Terminal (Blatt M07): Nach der Menüausgabe wird eine ganze Zahl eingelesen und in einer mehrseitigen Auswahl ausgewertet. Jede gültige Auswahl erzeugt den zugehörigen Text; für alle übrigen Werte wird „Ungültige Eingabe“ ausgegeben."],
-    A5: ["Ein Kollege hat die Rabattstaffel so geschrieben:",
-         "Analysieren Sie die folgende Implementierung der Rabattstaffel eines Kollegen:"],
-    A6: ["Sie wollen sicher sein, dass die Rabattstaffel stimmt. Mit welchen Beträgen testen Sie? Nennen Sie fünf Beträge. Schreiben Sie dazu, was herauskommen muss.",
-         "Entwickeln Sie fünf Testfälle (Betrag und erwartetes Ergebnis), die die Rabattstaffel einschließlich ihrer Grenzwerte vollständig abdecken."],
-    A7: ["Schreiben Sie die Methode ermittleMahnstufe. Sie bekommt zwei Werte: Wie viele Tage ist die Rechnung überfällig? Ist die Rechnung bezahlt? Die Methode gibt einen Text zurück:",
-         "Implementieren Sie die Methode ermittleMahnstufe mit den Parametern Überfälligkeit in Tagen und Zahlungsstatus (boolean). Rückgabewert ist ein String gemäß folgender Regeln:"],
-    A8: ["Eine Menüauswahl gilt nur, wenn sie zwischen 1 und 5 liegt. 1 und 5 gehören dazu.",
-         "Eine Menüauswahl ist genau dann gültig, wenn sie im geschlossenen Intervall von 1 bis 5 liegt."]
-  },
   "12.1-E15": {
     S: ["Eine echte Rechnung hat mehrere Positionen. Zum Beispiel: zwei Schulungstage, ein Kassensystem, zwölf Monate Wartung. Wie viele Positionen es sind, weiß vorher niemand. Mit Attributen wie position1, position2 und position3 kommt man nicht weit. Die Rechnung braucht eine Liste, die mitwächst.",
         "Eine Rechnung besteht aus beliebig vielen Positionen, etwa zwei Schulungstagen, einem Kassensystem und zwölf Monaten Wartung. Einzelattribute wie position1, position2 und position3 begrenzen die Anzahl starr. Benötigt wird eine dynamische Objektsammlung."],

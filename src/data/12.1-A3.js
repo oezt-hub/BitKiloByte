@@ -1,17 +1,11 @@
 /* 12.1-A3 (erzeugt mit tools/reihen/r3.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-A3"] = {
- "situation": "Abnahme: Herr Wolff testet den Angebotsrechner.",
- "bild": {
-  "id": "IMG-12.1-A3-01",
-  "alt": "Ein Vertriebsleiter und eine Auszubildende testen ein Menü, das sich im Kreis wiederholt.",
-  "cap": "Abnahme: Rabattstaffel und Menü werden mit Grenzwerten getestet.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: Eine Auszubildende und ein Buchhalter sitzen nebeneinander am Bildschirm. Auf dem Bildschirm sind drei große runde Menü-Knöpfe mit Symbolen zu sehen: ein Preisschild, ein Kalender, eine Tür. Ein kreisförmiger Pfeil um die Knöpfe zeigt, dass das Menü immer wiederkommt. Vor dem Bildschirm liegt ein langes Lineal mit zwei farbigen Markierungen (Grenzen), an die die Auszubildende eine kleine Lupe hält. Der Buchhalter hakt auf seinem Klemmbrett etwas ab. Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
- },
+ "situation": "Abnahme: Herr Nowak testet den Versandkostenrechner.",
  "ziel": {
-  "e": "Sie zeigen Herrn Wolff, dass der Angebotsrechner alles kann, was vereinbart war.",
-  "s": "Sie weisen nach, dass der Angebotsrechner alle vereinbarten Regeln erfüllt, und übergeben ihn mit Erklärungen an Herrn Wolff.",
-  "f": "Sie weisen die Erfüllung der Anforderungen mit Grenzwerttests nach und übergeben das Produkt dokumentiert an den Auftraggeber."
+  "e": "Sie zeigen Herrn Nowak, dass der Versandkostenrechner alles kann, was vereinbart war. Sie erklären den Code.",
+  "s": "Sie weisen nach, dass der Versandkostenrechner alle vereinbarten Anforderungen erfüllt, und übergeben ihn mit Erklärungen an Herrn Nowak.",
+  "f": "Sie weisen nach, dass der Versandkostenrechner alle vereinbarten Anforderungen erfüllt, und übergeben ihn mit Erklärungen an Herrn Nowak."
  },
  "ablauf": [
   {
@@ -41,9 +35,9 @@ window.CONTENT["12.1-A3"] = {
   }
  ],
  "ichkann": [
-  "Ich kann Verzweigungen und Schleifen im Code zeigen und erklären.",
-  "Ich kann Testfälle mit Grenzwerten aufstellen.",
-  "Ich kann begründen, welche Schleife oder Verzweigung passt."
+  "Ich kann if, else if und switch an der Preisliste erklären.",
+  "Ich kann erklären, welche Schleife wofür benutzt wird.",
+  "Ich kann Grenzwerte gezielt testen."
  ],
  "begriffe": [
   "Verzweigung",
@@ -52,6 +46,12 @@ window.CONTENT["12.1-A3"] = {
   "for-Schleife",
   "Testfall"
  ],
+ "bild": {
+  "id": "IMG-12.1-A3-01",
+  "alt": "Ein Vertriebsleiter und eine Auszubildende testen ein Menü, das sich im Kreis wiederholt.",
+  "cap": "Abnahme: Stimmen die Preise an jeder Grenze, und kommt das Menü zuverlässig wieder?",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: Eine Auszubildende und ein Buchhalter sitzen nebeneinander am Bildschirm. Auf dem Bildschirm sind drei große runde Menü-Knöpfe mit Symbolen zu sehen: ein Preisschild, ein Kalender, eine Tür. Ein kreisförmiger Pfeil um die Knöpfe zeigt, dass das Menü immer wiederkommt. Vor dem Bildschirm liegt ein langes Lineal mit zwei farbigen Markierungen (Grenzen), an die die Auszubildende eine kleine Lupe hält. Der Buchhalter hakt auf seinem Klemmbrett etwas ab. Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
+ },
  "info": [
   {
    "title": "So läuft die Abnahme",
@@ -69,7 +69,7 @@ window.CONTENT["12.1-A3"] = {
      "items": [
       "**Testen:** Gehen Sie die Checkliste „Fertig ist es, wenn …“ durch. Notieren Sie, was fehlt.",
       "**Testlauf:** Sagen Sie vorher, was das Programm ausgibt, und rechnen Sie nach, ob es stimmt.",
-      "**Übergeben:** Erklären Sie den Code so, dass eine Kollegin ihn später pflegen kann, und schreiben Sie eine kurze Anleitung für den Vertrieb.",
+      "**Übergeben:** Erklären Sie den Code so, dass eine Kollegin ihn später pflegen kann, und schreiben Sie eine kurze Anleitung für Herrn Nowak.",
       "**Rückfragen beantworten:** Der Auftraggeber fragt nach, warum Sie etwas so gelöst haben.",
       "**Nachbessern:** Notieren Sie Mängel und beheben Sie sie oder setzen Sie einen Änderungswunsch um."
      ]
@@ -87,34 +87,39 @@ window.CONTENT["12.1-A3"] = {
    ]
   },
   {
-   "title": "Das Produkt: Angebot und AngebotsMenue",
+   "title": "Das Produkt: Sendung, VersandMenue und VersandTest",
    "blocks": [
     {
      "t": "code",
-     "code": "public class Angebot\n{\n    private String kunde;\n    private double netto;\n    private String gruppe;   // \"N\" Neukunde, \"S\" Stammkunde, \"G\" Großkunde\n\n    public Angebot(String kunde, double netto, String gruppe)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n        this.gruppe = gruppe;\n    }\n\n    public double berechneRabattProzent()\n    {\n        double prozent;\n        if (netto >= 5000)\n        {\n            prozent = 5;\n        }\n        else if (netto >= 1000)\n        {\n            prozent = 3;\n        }\n        else if (netto >= 500)\n        {\n            prozent = 2;\n        }\n        else\n        {\n            prozent = 0;\n        }\n        switch (gruppe)\n        {\n            case \"S\":\n                prozent = prozent + 1;\n                break;\n            case \"G\":\n                prozent = prozent + 2;\n                break;\n            default:\n                break;\n        }\n        return prozent;\n    }\n\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n\n    public void zeigeRatenplan(int monate)\n    {\n        double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\n        for (int monat = 1; monat <= monate; monat++)\n        {\n            System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n        }\n    }\n}",
-     "title": "Angebot.java"
+     "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;   // in kg\n    private String art;       // \"S\" Standard, \"E\" Express, \"A\" Abholung\n\n    public Sendung(String empfaenger, double gewicht, String art)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n        this.art = art;\n    }\n\n    public double berechneKosten()\n    {\n        double kosten;\n        if (gewicht <= 2)\n        {\n            kosten = 4.5;\n        }\n        else if (gewicht <= 10)\n        {\n            kosten = 7.5;\n        }\n        else if (gewicht <= 31.5)\n        {\n            kosten = 12.0;\n        }\n        else\n        {\n            kosten = 45.0;\n        }\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n            default:\n                break;\n        }\n        return kosten;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(empfaenger + \": \" + gewicht + \" kg, \" + berechneKosten() + \" Euro\");\n    }\n\n    public void druckeEtiketten(int anzahl)\n    {\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);\n        }\n    }\n}",
+     "title": "Sendung.java"
     },
     {
      "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        Angebot a = null;\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\");\n            wahl = sc.nextInt();\n            switch (wahl)\n            {\n                case 1:\n                    System.out.println(\"Kunde:\");\n                    String kunde = sc.next();\n                    System.out.println(\"Nettobetrag:\");\n                    double netto = sc.nextDouble();\n                    while (netto <= 0)\n                    {\n                        System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                        netto = sc.nextDouble();\n                    }\n                    System.out.println(\"Gruppe (N, S oder G):\");\n                    String gruppe = sc.next();\n                    a = new Angebot(kunde, netto, gruppe);\n                    System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                    System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n                    break;\n                case 2:\n                    System.out.println(\"Wie viele Monate?\");\n                    int monate = sc.nextInt();\n                    a.zeigeRatenplan(monate);\n                    break;\n                case 0:\n                    System.out.println(\"Auf Wiedersehen!\");\n                    break;\n                default:\n                    System.out.println(\"Ungültige Auswahl.\");\n            }\n        }\n        while (wahl != 0);\n    }\n}",
-     "title": "AngebotsMenue.java"
+     "code": "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Café Morgenrot\", 2.0, \"S\");\n        Sendung s2 = new Sendung(\"Zweirad Brenner\", 8.0, \"E\");\n        Sendung s3 = new Sendung(\"Bäckerei Schmitz\", 40.0, \"A\");\n        s1.anzeigen();\n        s2.anzeigen();\n        s3.anzeigen();\n        s2.druckeEtiketten(2);\n    }\n}",
+     "title": "VersandTest.java",
+     "out": "Café Morgenrot: 2.0 kg, 4.5 Euro\nZweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro\nPaket 1 von 2 – Zweirad Brenner\nPaket 2 von 2 – Zweirad Brenner"
+    },
+    {
+     "t": "code",
+     "code": "import java.util.Scanner;\n\npublic class VersandMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Empfänger:\");\n                String empfaenger = sc.next();\n                System.out.println(\"Gewicht in kg:\");\n                double gewicht = sc.nextDouble();\n                while (gewicht <= 0)\n                {\n                    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n                    gewicht = sc.nextDouble();\n                }\n                Sendung s = new Sendung(empfaenger, gewicht, \"S\");\n                s.anzeigen();\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen.\");\n    }\n}",
+     "title": "VersandMenue.java"
     },
     {
      "t": "uml",
-     "name": "Angebot",
+     "name": "Sendung",
      "attrs": [
-      "- kunde : String",
-      "- netto : double",
-      "- gruppe : String"
+      "- empfaenger : String",
+      "- gewicht : double",
+      "- art : String"
      ],
      "meths": [
-      "+ Angebot(kunde : String, netto : double, gruppe : String)",
-      "+ berechneRabattProzent() : double",
-      "+ berechneRabatt() : double",
-      "+ berechneEndbetrag() : double",
-      "+ zeigeRatenplan(monate : int) : void"
+      "+ Sendung(empfaenger : String, gewicht : double, art : String)",
+      "+ berechneKosten() : double",
+      "+ anzeigen() : void",
+      "+ druckeEtiketten(anzahl : int) : void"
      ],
-     "cap": "Die fertige Klasse Angebot"
+     "cap": "Die fertige Klasse Sendung"
     },
     {
      "t": "p",
@@ -145,11 +150,11 @@ window.CONTENT["12.1-A3"] = {
      "type": "check",
      "q": "Fertig ist es, wenn …",
      "list": [
-      "Die Staffel stimmt an allen Grenzen (499.99/500, 999.99/1000, 4999.99/5000).",
-      "Stammkunden bekommen +1, Großkunden +2 Prozentpunkte.",
-      "Das Menü wiederholt sich, bis 0 gewählt wird; ungültige Auswahl wird gemeldet.",
-      "Beträge ≤ 0 werden abgelehnt und neu abgefragt.",
-      "Der Ratenplan zeigt jeden Monat die gerundete Rate."
+      "Die Preisstaffel stimmt an allen Grenzen (2, 10, 31.5 kg).",
+      "Express kostet 7.5 Euro mehr, Abholung kostet nichts.",
+      "Das Menü kommt wieder, bis 0 gewählt wird.",
+      "Ein Gewicht von 0 oder weniger wird neu abgefragt.",
+      "druckeEtiketten(n) druckt genau n Etiketten."
      ]
     },
     {
@@ -183,62 +188,88 @@ window.CONTENT["12.1-A3"] = {
     4
    ],
    "x": {
-    "e": "Rechnen Sie die erwarteten Werte aus. Testen Sie dann im Programm.",
-    "s": "Ermitteln Sie die Sollwerte und prüfen Sie sie im Programm (Ist).",
-    "f": "Ermitteln Sie Sollwerte und vergleichen Sie mit dem Ist-Ergebnis."
+    "e": "Was muss der Rechner liefern? Füllen Sie die Tabelle aus und prüfen Sie in BlueJ.",
+    "s": "Bestimmen Sie die erwarteten Kosten und prüfen Sie sie anschließend in BlueJ.",
+    "f": "Bestimmen Sie die erwarteten Kosten und prüfen Sie sie anschließend in BlueJ."
    },
    "items": [
     {
      "id": "a",
      "type": "trace",
      "head": [
-      "netto",
-      "gruppe",
-      "Prozent",
-      "Endbetrag"
+      "Empfänger",
+      "gewicht",
+      "art",
+      "erwartete Kosten"
      ],
      "rows": [
       [
-       "499.99",
-       "N",
-       "0.0",
-       "499.99"
+       "Blumenhaus Thelen",
+       "=2.0",
+       "=\"S\"",
+       "4.5"
       ],
       [
-       "500.0",
-       "N",
-       "2.0",
-       "490.0"
+       "Café Morgenrot",
+       "=10.0",
+       "=\"E\"",
+       "15.0"
       ],
       [
-       "4999.99",
-       "N",
-       "3.0",
-       "4849.99"
+       "Autohaus Ruhrblick GmbH",
+       "=31.5",
+       "=\"S\"",
+       "12.0"
       ],
       [
-       "5000.0",
-       "G",
-       "7.0",
-       "4650.0"
+       "Bäckerei Schmitz",
+       "=40.0",
+       "=\"A\"",
+       "0"
       ]
      ]
-    },
-    {
-     "id": "b",
-     "type": "open",
-     "lbl": null,
-     "q": "Wo weicht Ihr Programm ab?",
-     "core": false
     }
    ],
-   "hints": [
-    "An jeder Grenze gilt „ab“, also >=."
+   "tips": [
+    "Erst die Gewichtsstufe bestimmen, dann die Versandart anwenden.",
+    "2.0 kg liegt genau auf der ersten Grenze: 4.5. 10.0 kg Express: Stufe 7.5 plus Zuschlag …",
+    "Die ersten beiden: 4.5 und 15.0. 31.5 kg ist noch Paket, 40 kg wird abgeholt."
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "499.99/N: 0.0 · 499.99 — 500/N: 2.0 · 490.0 — 4999.99/N: 3.0 · 4849.99 — 5000/G: 7.0 · 4650.0"
+     "t": "table",
+     "head": [
+      "Empfänger",
+      "gewicht",
+      "art",
+      "Kosten"
+     ],
+     "rows": [
+      [
+       "Blumenhaus Thelen",
+       "2.0",
+       "S",
+       "4.5"
+      ],
+      [
+       "Café Morgenrot",
+       "10.0",
+       "E",
+       "15.0"
+      ],
+      [
+       "Autohaus Ruhrblick GmbH",
+       "31.5",
+       "S",
+       "12.0"
+      ],
+      [
+       "Bäckerei Schmitz",
+       "40.0",
+       "A",
+       "0.0"
+      ]
+     ]
     }
    ]
   },
@@ -253,44 +284,47 @@ window.CONTENT["12.1-A3"] = {
     4
    ],
    "x": {
-    "e": "Frau Seidel tippt: 1, Morgenrot, -50, 1200, S, 2, 6, 0. Was zeigt das Programm?",
-    "s": "Frau Seidel gibt nacheinander ein: 1, Morgenrot, −50, 1200, S, 2, 6, 0. Notieren Sie die Ausgaben des Programms.",
-    "f": "Bestimmen Sie die Ausgaben für die Eingabefolge 1, Morgenrot, −50, 1200, S, 2, 6, 0."
+    "e": "Was gibt VersandTest aus? Schreiben Sie jede Zeile auf.",
+    "s": "Notieren Sie die Ausgabe von VersandTest Zeile für Zeile.",
+    "f": "Notieren Sie die Ausgabe von VersandTest Zeile für Zeile."
    },
    "items": [
     {
      "id": "a",
      "type": "predict",
-     "q": "Ausgaben des Programms (ohne Eingaben):",
+     "q": "Ausgabe:",
      "lines": [
-      "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende",
-      "Kunde:",
-      "Nettobetrag:",
-      "Bitte einen Betrag über 0 eingeben:",
-      "Gruppe (N, S oder G):",
-      "Rabatt: 4.0 % = 48.0 Euro",
-      "Endbetrag: 1152.0 Euro",
-      "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende",
-      "Wie viele Monate?",
-      "Monat 1: 192.0 Euro",
-      "Monat 2: 192.0 Euro",
-      "Monat 3: 192.0 Euro",
-      "Monat 4: 192.0 Euro",
-      "Monat 5: 192.0 Euro",
-      "Monat 6: 192.0 Euro",
-      "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende",
-      "Auf Wiedersehen!"
+      "Café Morgenrot: 2.0 kg, 4.5 Euro",
+      "Zweirad Brenner: 8.0 kg, 15.0 Euro",
+      "Bäckerei Schmitz: 40.0 kg, 0.0 Euro",
+      "Paket 1 von 2 – Zweirad Brenner",
+      "Paket 2 von 2 – Zweirad Brenner"
+     ],
+     "fb": [
+      [
+       "8.0 kg, 7.5",
+       "Zweirad Brenner hat Express gewählt: 7.5 + 7.5 = 15.0."
+      ],
+      [
+       "40.0 kg, 45",
+       "Bäckerei Schmitz holt ab (A): Die Kosten werden 0."
+      ],
+      [
+       "Paket 3",
+       "druckeEtiketten(2) druckt nur zwei Etiketten."
+      ]
      ]
     }
    ],
-   "hints": [
-    "Nach −50 kommt der Hinweis.",
-    "1200 € S: 4 %, Endbetrag 1152 €, Rate 192 €."
+   "tips": [
+    "Gehen Sie VersandTest Zeile für Zeile durch. Für jede Sendung: Stufe, dann Versandart.",
+    "s1: 2.0 kg Standard → 4.5. s2: 8.0 kg Express → … s3: Abholung → …",
+    "Die drei Sendungszeilen: 4.5, 15.0, 0.0 Euro. Danach druckt s2 zwei Etiketten."
    ],
    "solution": [
     {
      "t": "out",
-     "x": "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 1\nKunde:\n> Morgenrot\nNettobetrag:\n> -50\nBitte einen Betrag über 0 eingeben:\n> 1200\nGruppe (N, S oder G):\n> S\nRabatt: 4.0 % = 48.0 Euro\nEndbetrag: 1152.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 2\nWie viele Monate?\n> 6\nMonat 1: 192.0 Euro\nMonat 2: 192.0 Euro\nMonat 3: 192.0 Euro\nMonat 4: 192.0 Euro\nMonat 5: 192.0 Euro\nMonat 6: 192.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 0\nAuf Wiedersehen!"
+     "x": "Café Morgenrot: 2.0 kg, 4.5 Euro\nZweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro\nPaket 1 von 2 – Zweirad Brenner\nPaket 2 von 2 – Zweirad Brenner"
     }
    ]
   },
@@ -306,41 +340,105 @@ window.CONTENT["12.1-A3"] = {
    ],
    "pa": true,
    "x": {
-    "e": "Erklären Sie den Code mit Fachwörtern.",
-    "s": "Erklären Sie Herrn Wolff und einer Kollegin die wichtigsten Stellen mit Fachbegriffen.",
-    "f": "Erläutern Sie die Kontrollstrukturen fachsprachlich."
+    "e": "Erklären Sie Herrn Nowak den Code. Benutzen Sie Fachwörter.",
+    "s": "Erklären Sie Herrn Nowak den Code so, dass ein Kollege ihn später pflegen kann. Nutzen Sie Fachbegriffe.",
+    "f": "Erklären Sie Herrn Nowak den Code so, dass ein Kollege ihn später pflegen kann. Nutzen Sie Fachbegriffe."
    },
    "items": [
     {
+     "id": "z",
+     "type": "dd",
+     "lbl": "a",
+     "q": "Ordnen Sie zu, bevor Sie erklären:",
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "Preisstaffel nach Gewicht",
+       "want": [
+        "else if"
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "Versandart S, E, A",
+       "want": [
+        "switch-case"
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "Menü bis „Ende“",
+       "want": [
+        "do-while"
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "Etiketten für n Pakete",
+       "want": [
+        "for"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "else if",
+       "code": false
+      },
+      {
+       "id": "c1",
+       "x": "switch-case",
+       "code": false
+      },
+      {
+       "id": "c2",
+       "x": "do-while",
+       "code": false
+      },
+      {
+       "id": "c3",
+       "x": "for",
+       "code": false
+      },
+      {
+       "id": "d0",
+       "x": "while",
+       "code": false,
+       "why": "while nutzt das Programm für die Eingabeprüfung, nicht für diese vier Teile."
+      }
+     ]
+    },
+    {
      "id": "a",
      "type": "open",
-     "lbl": "a",
-     "q": "Warum steht `netto >= 5000` vor `netto >= 1000`?"
+     "lbl": "b",
+     "q": "Erklären Sie die Preisstaffel und die Versandart in ganzen Sätzen."
     },
     {
      "id": "b",
      "type": "open",
-     "lbl": "b",
-     "q": "Warum ist das Menü eine do-while-Schleife und die Eingabeprüfung eine while-Schleife?"
-    },
-    {
-     "id": "c",
-     "type": "open",
      "lbl": "c",
-     "q": "Wozu dient `default` im switch des Menüs?"
+     "q": "Erklären Sie, warum das Menü do-while und die Eingabeprüfung while nutzt."
     }
    ],
-   "hints": [
-    "Erste wahre Bedingung gewinnt.",
-    "Mindestens einmal oder vielleicht gar nicht?"
+   "tips": [
+    "Fachbegriffe: Verzweigung, Bedingung, else if, switch-case, break, Schleife, kopfgesteuert, fußgesteuert.",
+    "Satzanfänge: „Die Preisstaffel prüft der Reihe nach …“ – „Der switch reagiert auf …“",
+    "Für c): „Das Menü soll mindestens einmal erscheinen, darum … Die Eingabeprüfung soll nur nachfragen, wenn …“"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "a) Bei else if gewinnt die erste wahre Bedingung. Stünde 1000 oben, bekämen auch 6000 € nur 3 %.",
-      "b) Das Menü soll mindestens einmal erscheinen (fußgesteuert). Die Prüfung soll nur laufen, wenn der Betrag ungültig ist (kopfgesteuert).",
-      "c) default fängt alle Eingaben ab, die keinem Fall entsprechen, und meldet „Ungültige Auswahl.“"
+      "a) else if, switch-case, do-while, for",
+      "b) Die Preisstaffel prüft mit else if die Grenzen von unten nach oben; die erste wahre Bedingung bestimmt den Preis. Danach passt der switch die Kosten an die Versandart an: Express +7.5, Abholung 0, sonst unverändert. break beendet jeden Fall.",
+      "c) Das Menü soll mindestens einmal erscheinen, darum prüft do-while am Ende. Die Eingabeprüfung soll nur bei einer falschen Eingabe nachfragen, darum prüft while vorher."
      ]
     }
    ]
@@ -349,41 +447,42 @@ window.CONTENT["12.1-A3"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Rückfragen von Herrn Wolff",
+   "title": "Rückfragen von Herrn Nowak",
    "min": 6,
    "afb": "III",
    "vh": [
     5
    ],
    "x": {
-    "e": "Herr Wolff fragt nach. Antworten Sie.",
-    "s": "Beantworten Sie die Rückfragen von Herrn Wolff.",
-    "f": "Beantworten Sie die Rückfragen begründet."
+    "e": "Herr Nowak fragt nach. Antworten Sie.",
+    "s": "Beantworten Sie die Rückfragen von Herrn Nowak.",
+    "f": "Beantworten Sie die Rückfragen von Herrn Nowak."
    },
    "items": [
     {
      "id": "a",
      "type": "open",
      "lbl": "a",
-     "q": "„Was passiert, wenn jemand bei der Gruppe ein kleines s eintippt?“"
+     "q": "„Was passiert, wenn ich aus Versehen ein kleines e für Express eingebe?“"
     },
     {
      "id": "b",
      "type": "open",
      "lbl": "b",
-     "q": "„Warum stürzt das Programm ab, wenn ich gleich die 2 wähle?“"
+     "q": "„Warum haben Sie genau 2.0, 10.0 und 31.5 kg getestet?“"
     }
    ],
-   "hints": [
-    "switch vergleicht genau – auch Groß- und Kleinschreibung.",
-    "Gibt es vor Fall 1 schon ein Angebot?"
+   "tips": [
+    "Zu a): Was macht der switch mit Werten, für die es keinen case gibt?",
+    "Zu b): Wo passieren Fehler wie < statt <= am ehesten?",
+    "a) Der switch findet keinen case für \"e\" und nimmt default … b) An den Grenzen …"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "a) Das kleine s passt zu keinem case, es gilt default: kein Zuschlag. Abhilfe: `gruppe.toUpperCase()` oder Eingabe prüfen.",
-      "b) Ohne Fall 1 ist a noch null. Abhilfe: in Fall 2 erst `if (a != null)` prüfen."
+      "a) \"e\" ist nicht \"E\". Der switch nimmt default: Die Sendung wird ohne Express-Zuschlag berechnet. Abhilfe: Eingabe in Großbuchstaben umwandeln (toUpperCase) oder einen Hinweis ausgeben.",
+      "b) Das sind die Grenzwerte der Preisliste. Ein Fehler wie < statt <= zeigt sich nur genau dort."
      ]
     }
    ]
@@ -392,7 +491,7 @@ window.CONTENT["12.1-A3"] = {
    "id": "A6",
    "nr": "6",
    "tier": "experte",
-   "title": "Änderungswunsch: Partnerkunden",
+   "title": "Änderungswunsch: Inselzuschlag",
    "min": 10,
    "afb": "III",
    "vh": [
@@ -400,9 +499,9 @@ window.CONTENT["12.1-A3"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Neue Gruppe P (Partner): +3 Prozentpunkte. Außerdem soll Fall 2 ohne Angebot eine Meldung zeigen statt abzustürzen.",
-    "s": "Herr Wolff wünscht eine neue Gruppe „P“ (Partner) mit +3 Prozentpunkten. Außerdem soll Menüpunkt 2 ohne Angebot eine Meldung zeigen, statt abzustürzen.",
-    "f": "Erweitern Sie den switch um Gruppe P (+3) und sichern Sie Menüpunkt 2 gegen fehlendes Angebot ab."
+    "e": "Lieferungen auf eine Insel kosten 15 Euro mehr. Ergänzen Sie das Attribut `insel` (boolean) und den Zuschlag.",
+    "s": "Herr Nowak hat einen Änderungswunsch: Zustellungen auf eine Insel kosten 15 Euro Aufschlag (außer bei Abholung). Ergänzen Sie ein Attribut `insel` vom Typ boolean und den Zuschlag in `berechneKosten()`.",
+    "f": "Herr Nowak hat einen Änderungswunsch: Zustellungen auf eine Insel kosten 15 Euro Aufschlag (außer bei Abholung). Ergänzen Sie ein Attribut `insel` vom Typ boolean und den Zuschlag in `berechneKosten()`."
    },
    "items": [
     {
@@ -412,35 +511,52 @@ window.CONTENT["12.1-A3"] = {
      "starter": "",
      "checks": [
       {
-       "re": "case\\s+\"P\"\\s*:",
-       "ok": "Fall P",
-       "bad": "case \"P\":"
+       "re": "private\\s+boolean\\s+insel\\s*;",
+       "ok": "Attribut insel",
+       "bad": "private boolean insel;"
       },
       {
-       "re": "prozent\\s*\\+\\s*3|prozent\\s*\\+=\\s*3",
-       "ok": "+3 Prozentpunkte",
-       "bad": "prozent = prozent + 3;"
+       "re": "if\\s*\\(\\s*insel\\b",
+       "ok": "Prüfung auf insel",
+       "bad": "if (insel && !art.equals(\"A\"))"
       },
       {
-       "re": "a\\s*!=\\s*null|a\\s*==\\s*null",
-       "ok": "Prüfung auf null",
-       "bad": "if (a != null) … else …"
+       "re": "kosten\\s*(=\\s*kosten\\s*\\+|\\+=)\\s*15",
+       "ok": "Zuschlag 15 Euro",
+       "bad": "kosten = kosten + 15;"
       }
+     ],
+     "fb": [
+      [
+       "insel\\s*==\\s*\"",
+       "insel ist ein boolean, kein Text. Prüfen Sie einfach if (insel)."
+      ]
      ]
     }
    ],
-   "hints": [
-    "Neuer case vor default.",
-    "if (a != null) { a.zeigeRatenplan(monate); } else { System.out.println(\"Bitte zuerst ein Angebot berechnen.\"); }"
+   "tips": [
+    "Ein boolean speichert true oder false. Der Zuschlag kommt nach dem switch, aber nicht bei Abholung.",
+    [
+     {
+      "t": "code",
+      "code": "private boolean insel;\n…\nif (___ && !art.equals(\"A\"))\n{\n    kosten = ___;\n}\nreturn kosten;"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig:"
+     },
+     {
+      "t": "code",
+      "code": "if (insel && !art.equals(\"A\"))\n{\n    kosten = kosten + ___;\n}"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "case \"P\":\n    prozent = prozent + 3;\n    break;"
-    },
-    {
-     "t": "code",
-     "code": "case 2:\n    if (a != null)\n    {\n        System.out.println(\"Wie viele Monate?\");\n        a.zeigeRatenplan(sc.nextInt());\n    }\n    else\n    {\n        System.out.println(\"Bitte zuerst ein Angebot berechnen.\");\n    }\n    break;"
+     "code": "private boolean insel;\n// Konstruktor um boolean insel erweitern: this.insel = insel;\n// in berechneKosten() nach dem switch:\nif (insel && !art.equals(\"A\"))\n{\n    kosten = kosten + 15;\n}\nreturn kosten;"
     }
    ]
   }
@@ -448,17 +564,17 @@ window.CONTENT["12.1-A3"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Welcher Testfall prüft die Grenze „ab 500“?",
+   "q": "Was kostet eine Sendung mit 10.0 kg Express?",
    "opts": [
-    "500.0 und 499.99",
-    "600.0",
-    "1000.0",
-    "0.0"
+    "15.0 Euro",
+    "7.5 Euro",
+    "19.5 Euro",
+    "12.0 Euro"
    ],
    "a": [
     0
    ],
-   "expl": "Direkt an und unter der Grenze."
+   "expl": "Stufe bis 10 kg: 7.5, Express +7.5."
   },
   {
    "type": "mc",
@@ -467,26 +583,26 @@ window.CONTENT["12.1-A3"] = {
     "do-while",
     "for",
     "while",
-    "keine"
+    "switch"
    ],
    "a": [
     0
    ],
-   "expl": "Mindestens einmal."
+   "expl": "Das Menü erscheint mindestens einmal."
   },
   {
    "type": "mc",
-   "q": "Was zeigt `zeigeRatenplan(6)` bei 1152 € Endbetrag?",
+   "q": "Wie viele Etiketten druckt `druckeEtiketten(2)`?",
    "opts": [
-    "sechs Zeilen mit 192.0 Euro",
-    "eine Zeile mit 1152.0",
-    "sechs Zeilen mit 1152.0",
-    "nichts"
+    "2",
+    "1",
+    "3",
+    "0"
    ],
    "a": [
     0
    ],
-   "expl": "1152 : 6 = 192."
+   "expl": "i = 1 und i = 2."
   }
  ],
  "reflexion": {

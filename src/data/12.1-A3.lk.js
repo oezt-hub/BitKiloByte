@@ -1,7 +1,7 @@
 /* 12.1-A3 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-A3"] = {
- "ziel": "Die Lernenden weisen mit Grenzwerttests nach, dass der Angebotsrechner die vereinbarten Regeln erfüllt, und erklären Verzweigungen und Schleifen im Rahmen der Abnahme.",
+ "ziel": "Die Lernenden weisen nach, dass der Versandkostenrechner die vereinbarten Anforderungen erfüllt, testen Grenzwerte und erklären Verzweigungen und Schleifen im Rahmen der Abnahme.",
  "ablauf": [
   {
    "l": "Code des Tages",
@@ -36,6 +36,6 @@ window.LEHRKRAFT["12.1-A3"] = {
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
  "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
- "stolpersteine": "Grenzwerte werden nicht getestet, nur „schöne“ Zahlen. Menüpunkt 2 vor 1 – NullPointerException. Erklärung „weil es so funktioniert“ statt Begründung.",
+ "stolpersteine": "Grenzwerte werden nicht getestet. Fachbegriffe kopf- und fußgesteuert fehlen – Satzanfänge an die Tafel. Express und Abholung werden verwechselt.",
  "qa": []
 };

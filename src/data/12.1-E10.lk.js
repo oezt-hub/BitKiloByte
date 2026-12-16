@@ -1,35 +1,35 @@
 /* 12.1-E10 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E10"] = {
- "ziel": "Die Lernenden implementieren die Rabattregel mit if und else, stellen sie als Struktogramm dar und testen mit Grenzwerten.",
+ "ziel": "Die Lernenden programmieren eine Verzweigung mit if und else in der Klasse Sendung, formulieren Bedingungen mit Vergleichsoperatoren und testen Grenzwerte.",
  "ablauf": [
   {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Stunde der Reihe: Haupt-Lernsituation gemeinsam lesen, das fehlerhafte Angebot (genau 1000 €) besprechen: Was heißt „ab“?"
+   "x": "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen, Herrn Nowaks Preisliste und die falsch berechnete Sendung (genau 2,0 kg) zeigen."
   },
   {
    "l": "Anknüpfen und Information",
    "m": 20,
    "so": "Plenum",
-   "x": "Verzweigung, Vergleichsoperatoren, Struktogramm an der Tafel, Grenzwerttest."
+   "x": "if und else, Struktogramm, Vergleichsoperatoren, Grenzwerte testen."
   },
   {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im neuen Projekt wheresoft-angebote."
+   "x": "Basis: Aufgaben 1–3 (Sortieren, Puzzle, BlueJ). Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen (Soll-Ist-Vergleich), Fehler der Stunde (> statt >=), Kernsatz, Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (< statt <=), Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-angebote“ – darin entsteht die ganze Reihe.",
- "stolpersteine": "Semikolon nach if (…). = statt ==. > statt >= (Grenzfall 1000). else mit Bedingung. Testfälle ohne Grenzwerte.",
+ "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-versand“ – darin entsteht die ganze Reihe. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information.",
+ "stolpersteine": "< statt <= an der Grenze. else mit Bedingung. Semikolon nach if (…). = statt == in der Bedingung. =< statt <=.",
  "qa": []
 };

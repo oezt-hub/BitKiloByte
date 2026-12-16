@@ -1,13 +1,13 @@
 /* 12.1-E12 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E12"] = {
- "ziel": "Die Lernenden implementieren ein Menü mit do-while und eine Eingabeprüfung mit while und unterscheiden kopf- und fußgesteuerte Schleifen.",
+ "ziel": "Die Lernenden programmieren ein Menü mit do-while und eine Eingabeprüfung mit while und unterscheiden kopf- und fußgesteuerte Schleifen.",
  "ablauf": [
   {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Frau Seidels Wunsch: Das Programm nicht für jedes Angebot neu starten."
+   "x": "Herr Nowak startet das Programm für jede Sendung neu – und 0 kg wird berechnet. Was soll anders werden?"
   },
   {
    "l": "Code des Tages, Anknüpfen",
@@ -19,23 +19,23 @@ window.LEHRKRAFT["12.1-E12"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "do-while für das Menü, while für die Eingabeprüfung, Struktogramme, Endlosschleife zeigen und stoppen."
+   "x": "do-while (Menü), while (Eingabeprüfung), Endlosschleifen erkennen. Hinweis: Kommazahlen im Terminal mit Komma."
   },
   {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Aufgaben 1–6; 3 und 6 am Rechner."
+   "x": "Basis: Aufgaben 1–3. Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen (Zähler und Summe), Fehler der Stunde (Semikolon nach while), Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Semikolon nach while), Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
  "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
- "stolpersteine": "Semikolon nach do-while vergessen bzw. fälschlich nach while-Kopf gesetzt. wahl im Block deklariert. Endlosschleife, weil netto nicht neu eingelesen wird – Stoppen in BlueJ zeigen. Zähler/Summe in der Schleife mit 0 begonnen.",
+ "stolpersteine": "Semikolon nach while (…) bei while-Schleife. Fehlendes Semikolon bei do-while. Eingabe nur vor der Schleife gelesen (Endlosschleife). if statt while bei der Eingabeprüfung. Zähler in der Schleife initialisiert. Kommazahlen mit Punkt im deutschen Terminal (InputMismatchException).",
  "qa": []
 };

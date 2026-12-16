@@ -1,16 +1,15 @@
 /* 12.1-E11 (erzeugt mit tools/reihen/r3.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E11"] = {
- "situation": "Die Rabattstaffel hat mehr als zwei Stufen.",
+ "situation": "Die ganze Preisliste – und dazu Express und Abholung.",
  "ziel": {
-  "e": "Am Ende der Stunde berechnet Ihr Angebot den Rabatt nach der ganzen Staffel und nach der Kundengruppe.",
-  "s": "Am Ende der Stunde können Sie mehrere Fälle mit else if und switch-case unterscheiden und Texte richtig vergleichen.",
-  "f": "Am Ende der Stunde können Sie Mehrfachverzweigungen mit else if und switch-case implementieren, die Reihenfolge der Bedingungen begründen und Strings mit equals vergleichen."
+  "e": "Am Ende der Lerneinheit können Sie mehr als zwei Fälle mit else if unterscheiden. Sie können mit switch auf eine Auswahl reagieren.",
+  "s": "Am Ende der Lerneinheit können Sie Mehrfachverzweigungen mit else if und switch-case programmieren und begründen, wann welche Form passt."
  },
  "ichkann": [
-  "Ich kann mehrere Fälle mit else if unterscheiden und die richtige Reihenfolge wählen.",
-  "Ich kann eine [[switch-case|Mehrfachauswahl mit switch]] schreiben (case, break, default).",
-  "Ich kann erklären, warum man Texte mit equals vergleicht."
+  "Ich kann eine Preisstaffel mit else if programmieren.",
+  "Ich kann eine [[switch-case|Mehrfachauswahl mit switch]] schreiben.",
+  "Ich kann erklären, warum nach jedem case ein break steht."
  ],
  "begriffe": [
   "Verzweigung",
@@ -23,11 +22,16 @@ window.CONTENT["12.1-E11"] = {
    "id": "a",
    "type": "mc",
    "lbl": "a",
-   "q": "Was gibt `berechneRabattProzent()` aus Stunde 1 bei netto = 6000 zurück?",
+   "q": {
+    "e": "Was liefert `berechneKosten()` bei 2.0 kg, wenn die Regel `gewicht <= 2` lautet?",
+    "s": "Welche Kosten liefert die Regel aus der letzten Lerneinheit für genau 2.0 kg?",
+    "f": "Welche Kosten liefert die Regel aus der letzten Lerneinheit für genau 2.0 kg?"
+   },
    "opts": [
-    "3.0",
-    "5.0",
-    "0.0"
+    "4.5",
+    "7.5",
+    "0",
+    "12.0"
    ],
    "a": [
     0
@@ -37,15 +41,19 @@ window.CONTENT["12.1-E11"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Schauen Sie auf die Rabattstaffel. Was müsste bei 6000 Euro herauskommen?"
+   "q": {
+    "e": "Die Preisliste hat vier Gewichtsstufen. Warum reicht if und else allein nicht?",
+    "s": "Die vollständige Preisliste hat vier Gewichtsstufen. Warum reicht eine einfache Verzweigung mit if und else nicht aus?",
+    "f": "Die vollständige Preisliste hat vier Gewichtsstufen. Warum reicht eine einfache Verzweigung mit if und else nicht aus?"
+   }
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) 3.0 – die Regel kennt nur eine Stufe.",
-    "b) 5 % (ab 5000 €), bei Stammkunden 6 %, bei Großkunden 7 %."
+    "a) 4.5",
+    "b) if und else unterscheiden nur zwei Fälle. Für vier Stufen braucht man mehrere Bedingungen nacheinander."
    ]
   }
  ],
@@ -54,56 +62,82 @@ window.CONTENT["12.1-E11"] = {
    "title": "Mehrere Fälle mit else if",
    "blocks": [
     {
-     "t": "code",
-     "code": "double prozent;\nif (netto >= 5000)\n{\n    prozent = 5;\n}\nelse if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= 500)\n{\n    prozent = 2;\n}\nelse\n{\n    prozent = 0;\n}"
-    },
-    {
      "t": "p",
      "x": {
-      "e": "Java prüft die Bedingungen von oben nach unten. Die **erste wahre** Bedingung gewinnt. Alle anderen werden übersprungen.",
-      "s": "Java prüft die Bedingungen von oben nach unten. Der Block der **ersten wahren** Bedingung wird ausgeführt, alle weiteren werden übersprungen.",
-      "f": "Die Bedingungen werden sequenziell geprüft; nur der Zweig der ersten zutreffenden Bedingung wird ausgeführt."
+      "e": "Herr Nowaks Preisliste hat vier Stufen. Mit **else if** prüft Java eine Bedingung nach der anderen. Die erste wahre gewinnt.",
+      "s": "Herrn Nowaks Preisliste hat vier Gewichtsstufen. Mit `else if` prüft Java die Bedingungen der Reihe nach – die **erste** wahre Bedingung entscheidet, alle weiteren werden übersprungen.",
+      "f": "Herrn Nowaks Preisliste hat vier Gewichtsstufen. Mit `else if` prüft Java die Bedingungen der Reihe nach – die **erste** wahre Bedingung entscheidet, alle weiteren werden übersprungen."
      }
+    },
+    {
+     "t": "table",
+     "head": [
+      "**Gewicht**",
+      "**Kosten**"
+     ],
+     "rows": [
+      [
+       "bis 2 kg",
+       "4,50 €"
+      ],
+      [
+       "bis 10 kg",
+       "7,50 €"
+      ],
+      [
+       "bis 31,5 kg",
+       "12,00 €"
+      ],
+      [
+       "darüber (Spedition)",
+       "45,00 €"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "code": "double kosten;\nif (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht <= 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}\nelse\n{\n    kosten = 45.0;\n}\n",
+     "title": "Rumpf von berechneKosten() – Teil 1"
     },
     {
      "t": "nsd",
      "body": [
       {
-       "if": "netto >= 5000",
+       "if": "gewicht <= 2",
        "then": [
-        "prozent = 5"
+        "kosten = 4.5"
        ],
        "else": [
         {
-         "if": "netto >= 1000",
+         "if": "gewicht <= 10",
          "then": [
-          "prozent = 3"
+          "kosten = 7.5"
          ],
          "else": [
           {
-           "if": "netto >= 500",
+           "if": "gewicht <= 31.5",
            "then": [
-            "prozent = 2"
+            "kosten = 12.0"
            ],
            "else": [
-            "prozent = 0"
+            "kosten = 45.0"
            ]
           }
          ]
         }
        ]
       },
-      "gib prozent zurück"
+      "gib kosten zurück"
      ],
-     "title": "Rabattstaffel mit else if"
+     "title": "Preisstaffel mit else if"
     },
     {
      "t": "box",
-     "kind": "achtung",
+     "kind": "merke",
      "x": {
-      "e": "Die größte Grenze muss **oben** stehen. Steht `netto >= 500` oben, bekommen auch 6000 Euro nur 2 %.",
-      "s": "Die Reihenfolge entscheidet: Die größte Grenze muss zuerst geprüft werden. Stünde `netto >= 500` oben, wäre diese Bedingung auch bei 6000 € wahr – es gäbe nur 2 %.",
-      "f": "Bei absteigend geprüften Schwellen muss die größte Schwelle zuerst stehen, sonst sind die folgenden Zweige unerreichbar."
+      "e": "Die Reihenfolge zählt. Prüft man zuerst `<= 31.5`, kostet auch 1 kg schon 12 Euro.",
+      "s": "Die Reihenfolge der Bedingungen ist entscheidend: Stünde `gewicht <= 31.5` oben, wäre diese Bedingung auch für 1 kg wahr – und jedes Päckchen kostete 12 Euro.",
+      "f": "Die Reihenfolge der Bedingungen ist entscheidend: Stünde `gewicht <= 31.5` oben, wäre diese Bedingung auch für 1 kg wahr – und jedes Päckchen kostete 12 Euro."
      }
     }
    ]
@@ -114,51 +148,32 @@ window.CONTENT["12.1-E11"] = {
     {
      "t": "p",
      "x": {
-      "e": "Für die Kundengruppe gibt es feste Werte: N, S oder G. Dafür ist **switch** praktisch.",
-      "s": "Für die Kundengruppe gibt es feste Werte – „N“, „S“ oder „G“. Für solche Fälle ist `switch` übersichtlicher als viele else if.",
-      "f": "Bei Vergleichen eines Ausdrucks mit festen Werten ist `switch` übersichtlicher."
+      "e": "Neu ist die Versandart: S = Standard, E = Express, A = Abholung. Express kostet 7,50 Euro mehr. Abholung kostet nichts. Für so eine Auswahl gibt es **switch**.",
+      "s": "Zusätzlich gibt es drei Versandarten: S (Standard), E (Express, 7,50 Euro Zuschlag) und A (Abholung, kostenlos). Wird ein Wert mit mehreren festen Möglichkeiten verglichen, ist `switch` übersichtlicher als viele `else if`.",
+      "f": "Zusätzlich gibt es drei Versandarten: S (Standard), E (Express, 7,50 Euro Zuschlag) und A (Abholung, kostenlos). Wird ein Wert mit mehreren festen Möglichkeiten verglichen, ist `switch` übersichtlicher als viele `else if`."
      }
     },
     {
      "t": "code",
-     "code": "switch (gruppe)\n{\n    case \"S\":\n        prozent = prozent + 1;\n        break;\n    case \"G\":\n        prozent = prozent + 2;\n        break;\n    default:\n        break;\n}\n"
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "e": "`case \"S\":` ist ein Fall. Danach stehen die Anweisungen.",
-       "s": "Jeder `case` nennt einen Wert. Passt der Wert, laufen die Anweisungen dahinter.",
-       "f": "Jeder `case` vergleicht mit einem konstanten Wert."
-      },
-      {
-       "e": "`break;` beendet den switch. Ohne break läuft Java in den nächsten Fall weiter.",
-       "s": "`break;` beendet den switch. Fehlt es, läuft die Ausführung in den nächsten Fall weiter.",
-       "f": "`break;` beendet den switch. Ohne `break` läuft die Ausführung im nächsten Fall weiter (fall-through)."
-      },
-      {
-       "e": "`default:` gilt für alle anderen Werte.",
-       "s": "`default:` gilt für alle anderen Werte (hier: Neukunden).",
-       "f": "`default` behandelt alle übrigen Werte."
-      }
-     ]
+     "code": "switch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n        break;\n    case \"A\":\n        kosten = 0;\n        break;\n    default:\n        break;\n}\n",
+     "title": "Rumpf von berechneKosten() – Teil 2"
     },
     {
      "t": "nsd",
      "body": [
       {
-       "switch": "gruppe",
+       "switch": "art",
        "cases": [
         [
-         "\"S\"",
+         "\"E\"",
          [
-          "prozent = prozent + 1"
+          "kosten = kosten + 7.5"
          ]
         ],
         [
-         "\"G\"",
+         "\"A\"",
          [
-          "prozent = prozent + 2"
+          "kosten = 0"
          ]
         ],
         [
@@ -168,47 +183,67 @@ window.CONTENT["12.1-E11"] = {
        ]
       }
      ],
-     "title": "Zuschlag je Kundengruppe (switch)"
-    }
-   ]
-  },
-  {
-   "title": "Texte vergleichen",
-   "blocks": [
+     "title": "Versandart mit switch"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "e": "Hinter `case` steht ein möglicher Wert.",
+       "s": "Hinter `case` steht ein möglicher Wert, gefolgt von einem Doppelpunkt.",
+       "f": "Hinter `case` steht ein möglicher Wert, gefolgt von einem Doppelpunkt."
+      },
+      {
+       "e": "`break` beendet den switch. Ohne break läuft Java in den nächsten case weiter.",
+       "s": "`break` beendet den switch. Fehlt es, läuft Java in den nächsten case weiter („Durchfallen“).",
+       "f": "`break` beendet den switch. Fehlt es, läuft Java in den nächsten case weiter („Durchfallen“)."
+      },
+      {
+       "e": "`default` gilt für alle anderen Werte.",
+       "s": "`default` fängt alle übrigen Werte ab – hier Standardversand ohne Zuschlag.",
+       "f": "`default` fängt alle übrigen Werte ab – hier Standardversand ohne Zuschlag."
+      }
+     ]
+    },
     {
      "t": "box",
      "kind": "achtung",
      "x": {
-      "e": "Texte vergleicht man mit **equals**: `gruppe.equals(\"S\")`. `==` geht bei Text oft schief.",
-      "s": "Texte (Strings) vergleicht man mit **equals**: `gruppe.equals(\"S\")`. `==` vergleicht bei Objekten, ob es dasselbe Objekt ist, nicht ob der Text gleich ist – das geht oft schief. `switch` vergleicht Texte automatisch richtig.",
-      "f": "Strings sind Objekte: `==` vergleicht Referenzen, `equals` den Inhalt. `switch` über Strings nutzt intern `equals`."
+      "e": "Texte stehen in doppelten Anführungszeichen: `case \"E\":`",
+      "s": "Die Versandart ist ein String, darum `case \"E\":` mit doppelten Anführungszeichen. Texte vergleicht man außerhalb von switch mit `equals`: `art.equals(\"E\")`, nicht mit `==`.",
+      "f": "Die Versandart ist ein String, darum `case \"E\":` mit doppelten Anführungszeichen. Texte vergleicht man außerhalb von switch mit `equals`: `art.equals(\"E\")`, nicht mit `==`."
      }
     }
    ]
   },
   {
-   "title": "Die erweiterte Klasse Angebot",
+   "title": "Die erweiterte Klasse Sendung",
    "blocks": [
     {
      "t": "code",
-     "code": "public class Angebot\n{\n    private String kunde;\n    private double netto;\n    private String gruppe;   // \"N\" Neukunde, \"S\" Stammkunde, \"G\" Großkunde\n\n    public Angebot(String kunde, double netto, String gruppe)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n        this.gruppe = gruppe;\n    }\n\n    public double berechneRabattProzent()\n    {\n        double prozent;\n        if (netto >= 5000)\n        {\n            prozent = 5;\n        }\n        else if (netto >= 1000)\n        {\n            prozent = 3;\n        }\n        else if (netto >= 500)\n        {\n            prozent = 2;\n        }\n        else\n        {\n            prozent = 0;\n        }\n        switch (gruppe)\n        {\n            case \"S\":\n                prozent = prozent + 1;\n                break;\n            case \"G\":\n                prozent = prozent + 2;\n                break;\n            default:\n                break;\n        }\n        return prozent;\n    }\n\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n}",
-     "title": "Angebot.java"
+     "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;   // in kg\n    private String art;       // \"S\" Standard, \"E\" Express, \"A\" Abholung\n\n    public Sendung(String empfaenger, double gewicht, String art)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n        this.art = art;\n    }\n\n    public double berechneKosten()\n    {\n        double kosten;\n        if (gewicht <= 2)\n        {\n            kosten = 4.5;\n        }\n        else if (gewicht <= 10)\n        {\n            kosten = 7.5;\n        }\n        else if (gewicht <= 31.5)\n        {\n            kosten = 12.0;\n        }\n        else\n        {\n            kosten = 45.0;\n        }\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n            default:\n                break;\n        }\n        return kosten;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(empfaenger + \": \" + gewicht + \" kg, \" + berechneKosten() + \" Euro\");\n    }\n}",
+     "title": "Sendung.java"
+    },
+    {
+     "t": "code",
+     "code": "Sendung s = new Sendung(\"Zweirad Brenner\", 8.0, \"E\");\ns.anzeigen();",
+     "title": "in main",
+     "out": "Zweirad Brenner: 8.0 kg, 15.0 Euro"
     },
     {
      "t": "uml",
-     "name": "Angebot",
+     "name": "Sendung",
      "attrs": [
-      "- kunde : String",
-      "- netto : double",
-      "- gruppe : String"
+      "- empfaenger : String",
+      "- gewicht : double",
+      "- art : String"
      ],
      "meths": [
-      "+ Angebot(kunde : String, netto : double, gruppe : String)",
-      "+ berechneRabattProzent() : double",
-      "+ berechneRabatt() : double",
-      "+ berechneEndbetrag() : double"
+      "+ Sendung(empfaenger : String, gewicht : double, art : String)",
+      "+ berechneKosten() : double",
+      "+ anzeigen() : void"
      ],
-     "cap": "Klasse Angebot mit Kundengruppe"
+     "cap": "Klasse Sendung mit Versandart"
     }
    ]
   }
@@ -225,47 +260,97 @@ window.CONTENT["12.1-E11"] = {
     1
    ],
    "x": {
-    "e": "Schauen Sie auf die Staffel mit else if. Wie viel Prozent gibt es?",
-    "s": "Bestimmen Sie mit der Staffel (else if) den Prozentsatz – noch ohne Kundengruppe.",
-    "f": "Ermitteln Sie den Prozentsatz der Staffel ohne Gruppenzuschlag."
+    "e": "Welche Kosten berechnet die Preisstaffel? Ziehen Sie den Preis zum Gewicht.",
+    "s": "Ordnen Sie jedem Gewicht die Kosten zu, die die Preisstaffel (Standardversand) berechnet.",
+    "f": "Ordnen Sie jedem Gewicht die Kosten zu, die die Preisstaffel (Standardversand) berechnet."
    },
    "items": [
     {
      "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "netto = 750",
-     "num": 2
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "netto = 4999.99",
-     "num": 3
-    },
-    {
-     "id": "c",
-     "type": "field",
-     "lbl": "c",
-     "q": "netto = 5000",
-     "num": 5
-    },
-    {
-     "id": "d",
-     "type": "field",
-     "lbl": "d",
-     "q": "netto = 300",
-     "num": 0
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "0.8 kg",
+       "want": [
+        "4.5 Euro"
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "7.0 kg",
+       "want": [
+        "7.5 Euro"
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "31.5 kg",
+       "want": [
+        "12.0 Euro"
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "40.0 kg",
+       "want": [
+        "45.0 Euro"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "4.5 Euro",
+       "code": false
+      },
+      {
+       "id": "c1",
+       "x": "7.5 Euro",
+       "code": false
+      },
+      {
+       "id": "c2",
+       "x": "12.0 Euro",
+       "code": false,
+       "why": "31.5 kg ist genau die Grenze: gewicht <= 31.5 ist noch wahr."
+      },
+      {
+       "id": "c3",
+       "x": "45.0 Euro",
+       "code": false,
+       "why": "40 kg ist über allen Grenzen. Dann läuft der else-Zweig."
+      },
+      {
+       "id": "d0",
+       "x": "0.0 Euro",
+       "code": false,
+       "why": "0 Euro kostet nur die Abholung (Versandart A). Hier geht es um Standardversand."
+      }
+     ]
     }
    ],
-   "hints": [
-    "Von oben nach unten prüfen – die erste wahre Bedingung gewinnt."
+   "tips": [
+    "Gehen Sie die Bedingungen von oben nach unten durch. Die erste wahre entscheidet.",
+    "0.8 kg → 4.5 Euro. 7.0 kg: Ist 7.0 <= 2? Nein. Ist 7.0 <= 10? …",
+    "Drei sind klar. Bei 31.5 kg: Ist `31.5 <= 31.5` wahr?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) 2 b) 3 c) 5 d) 0"
+     "t": "ul",
+     "items": [
+      "0.8 kg → 4.5 Euro",
+      "7.0 kg → 7.5 Euro",
+      "31.5 kg → 12.0 Euro",
+      "40.0 kg → 45.0 Euro"
+     ]
     }
    ]
   },
@@ -273,46 +358,118 @@ window.CONTENT["12.1-E11"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Lückencode: die Staffel",
+   "title": "Lücken in der Preisstaffel",
    "min": 5,
    "afb": "I",
    "vh": [
     3
    ],
-   "produkt": true,
    "x": {
-    "e": "Füllen Sie die Lücken.",
-    "s": "Ergänzen Sie die Lücken.",
-    "f": "Vervollständigen Sie die Staffel."
+    "e": "Füllen Sie die Lücken mit den Bausteinen. Nicht alle passen.",
+    "s": "Vervollständigen Sie die Preisstaffel. Einige Bausteine sind Ablenker.",
+    "f": "Vervollständigen Sie die Preisstaffel. Einige Bausteine sind Ablenker."
    },
    "items": [
     {
      "id": "a",
-     "type": "gaps",
-     "code": "if (netto >= ⟦⟧)\n{\n    prozent = 5;\n}\n⟦⟧ (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= ⟦⟧)\n{\n    prozent = 2;\n}\n⟦⟧\n{\n    prozent = 0;\n}",
-     "gaps": [
-      [
-       "5000"
-      ],
-      [
-       "else if"
-      ],
-      [
-       "500"
-      ],
-      [
-       "else"
-      ]
-     ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "<="
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "else if"
+       ],
+       "one": true
+      },
+      {
+       "id": "g2",
+       "want": [
+        "31.5"
+       ],
+       "one": true
+      },
+      {
+       "id": "g3",
+       "want": [
+        "else"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "<="
+      },
+      {
+       "id": "c1",
+       "x": "else if"
+      },
+      {
+       "id": "c2",
+       "x": "31.5"
+      },
+      {
+       "id": "c3",
+       "x": "else"
+      },
+      {
+       "id": "d0",
+       "x": "=<",
+       "why": "`=<` gibt es nicht. Es heißt `<=`."
+      },
+      {
+       "id": "d1",
+       "x": "if",
+       "why": "Ein neues `if` ohne `else` würde immer zusätzlich geprüft. Für die Staffel braucht man `else if`."
+      },
+      {
+       "id": "d2",
+       "x": "elseif",
+       "why": "In Java schreibt man `else if` getrennt."
+      },
+      {
+       "id": "d3",
+       "x": "else (gewicht > 31.5)",
+       "why": "`else` hat keine Bedingung."
+      }
+     ],
+     "code": "double kosten;\nif (gewicht ⟦g0⟧ 2)\n{\n    kosten = 4.5;\n}\n⟦g1⟧ (gewicht <= 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= ⟦g2⟧)\n{\n    kosten = 12.0;\n}\n⟦g3⟧\n{\n    kosten = 45.0;\n}"
     }
    ],
-   "hints": [
-    "Die größte Grenze steht oben."
+   "tips": [
+    "Oben steht der Vergleich „bis 2“. Die mittleren Stufen beginnen mit `else if`, die letzte mit `else`.",
+    [
+     {
+      "t": "p",
+      "x": "Zwei Lücken sind schon gefüllt:"
+     },
+     {
+      "t": "code",
+      "code": "if (gewicht <= 2)\n…\n___ (gewicht <= 10)\n…\nelse if (gewicht <= 31.5)\n…\n___"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Nur noch die letzte Lücke ist offen. Sie gilt für alles über 31.5 kg und hat keine Bedingung."
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "double prozent;\nif (netto >= 5000)\n{\n    prozent = 5;\n}\nelse if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= 500)\n{\n    prozent = 2;\n}\nelse\n{\n    prozent = 0;\n}\n"
+     "code": "double kosten;\nif (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht <= 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}\nelse\n{\n    kosten = 45.0;\n}\n"
     }
    ]
   },
@@ -320,7 +477,7 @@ window.CONTENT["12.1-E11"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Staffel in BlueJ",
+   "title": "Die Preisstaffel in BlueJ",
    "min": 8,
    "afb": "I",
    "vh": [
@@ -329,47 +486,103 @@ window.CONTENT["12.1-E11"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Ändern Sie `berechneRabattProzent()` in Ihrer Klasse Angebot. Benutzen Sie die ganze Staffel. Testen Sie mit 750, 1200 und 6000 Euro.",
-    "s": "Ändern Sie `berechneRabattProzent()` so, dass die ganze Staffel gilt (noch ohne Kundengruppe). Testen Sie per Rechtsklick mit 750, 1200 und 6000 Euro.",
-    "f": "Implementieren Sie die vollständige Staffel und testen Sie interaktiv."
+    "e": "Bauen Sie die Preisstaffel in `berechneKosten()` ein. Testen Sie mit 2, 10, 31.5 und 40 kg.",
+    "s": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber.",
+    "f": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Methode:",
+     "q": "Ihre Methode berechneKosten():",
      "starter": "",
      "checks": [
       {
-       "re": "netto\\s*>=\\s*5000[\\s\\S]*else\\s+if\\s*\\(\\s*netto\\s*>=\\s*1000[\\s\\S]*else\\s+if\\s*\\(\\s*netto\\s*>=\\s*500",
-       "ok": "Staffel in richtiger Reihenfolge",
-       "bad": "Reihenfolge: 5000, dann 1000, dann 500"
+       "re": "if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)",
+       "ok": "erste Stufe bis 2 kg",
+       "bad": "if (gewicht <= 2)"
       },
       {
-       "re": "else\\s*\\{",
-       "ok": "letzter else-Zweig",
-       "bad": "Ergänzen Sie else für 0 %."
+       "re": "else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*10(\\.0)?\\s*\\)",
+       "ok": "zweite Stufe bis 10 kg",
+       "bad": "else if (gewicht <= 10)"
+      },
+      {
+       "re": "else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*31\\.5\\s*\\)",
+       "ok": "dritte Stufe bis 31.5 kg",
+       "bad": "else if (gewicht <= 31.5)"
+      },
+      {
+       "re": "45(\\.0)?",
+       "ok": "Spedition 45.0",
+       "bad": "else { kosten = 45.0; }"
+      },
+      {
+       "re": "return\\s+kosten\\s*;",
+       "ok": "kosten wird zurückgegeben",
+       "bad": "return kosten;"
       }
+     ],
+     "fb": [
+      [
+       "elseif",
+       "Schreiben Sie `else if` getrennt."
+      ],
+      [
+       "if\\s*\\(\\s*gewicht\\s*<=\\s*31\\.5[\\s\\S]*if\\s*\\(\\s*gewicht\\s*<=\\s*2",
+       "Die Reihenfolge stimmt nicht: Prüfen Sie zuerst die kleinste Grenze (2 kg)."
+      ],
+      [
+       "else\\s*\\(",
+       "`else` hat keine Bedingung."
+      ]
      ]
     },
     {
      "id": "d",
      "type": "check",
-     "q": "Getestet:",
+     "q": "In BlueJ getestet:",
      "list": [
-      "750 € → 2.0",
-      "1200 € → 3.0",
-      "6000 € → 5.0"
+      "2 kg → 4.5",
+      "10 kg → 7.5",
+      "31.5 kg → 12.0",
+      "40 kg → 45.0"
      ]
     }
    ],
-   "hints": [
-    "Nutzen Sie eine Variable prozent und am Ende return prozent;"
+   "tips": [
+    "Statt sofort `return` speichern Sie den Preis in der Variablen `kosten` und geben ihn am Ende zurück.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "double kosten;\nif (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (___)\n{\n    kosten = 7.5;\n}\nelse if (___)\n{\n    kosten = 12.0;\n}\nelse\n{\n    kosten = ___;\n}\nreturn kosten;"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlen nur die Bedingungen der beiden mittleren Stufen:"
+     },
+     {
+      "t": "code",
+      "code": "else if (gewicht <= ___)\n…\nelse if (gewicht <= ___)"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Das Gerüst mit `kosten` und `return kosten;` steht. Ergänzen Sie die Bedingungen der Stufen in aufsteigender Reihenfolge der Grenzen."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public double berechneRabattProzent()\n{\n    double prozent;\n    if (netto >= 5000)\n    {\n        prozent = 5;\n    }\n    else if (netto >= 1000)\n    {\n        prozent = 3;\n    }\n    else if (netto >= 500)\n    {\n        prozent = 2;\n    }\n    else\n    {\n        prozent = 0;\n    }\n    return prozent;\n}"
+     "code": "public double berechneKosten()\n{\n    double kosten;\n    if (gewicht <= 2)\n    {\n        kosten = 4.5;\n    }\n    else if (gewicht <= 10)\n    {\n        kosten = 7.5;\n    }\n    else if (gewicht <= 31.5)\n    {\n        kosten = 12.0;\n    }\n    else\n    {\n        kosten = 45.0;\n    }\n    return kosten;\n}"
     }
    ]
   },
@@ -377,68 +590,95 @@ window.CONTENT["12.1-E11"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Testfälle mit Kundengruppe",
+   "title": "Testfälle mit Versandart",
    "min": 6,
    "afb": "II",
    "vh": [
-    4
+    1
    ],
    "x": {
-    "e": "Berechnen Sie die erwarteten Werte mit Staffel und Gruppe.",
-    "s": "Ermitteln Sie die erwarteten Ergebnisse – Staffel plus Zuschlag der Kundengruppe.",
-    "f": "Ermitteln Sie die Sollwerte (Staffel plus Gruppenzuschlag)."
+    "e": "Was kostet der Versand? Rechnen Sie mit Staffel und Versandart.",
+    "s": "Bestimmen Sie die Kosten für jeden Testfall: erst die Staffel, dann der switch.",
+    "f": "Bestimmen Sie die Kosten für jeden Testfall: erst die Staffel, dann der switch."
    },
    "items": [
     {
      "id": "a",
      "type": "trace",
      "head": [
-      "netto",
-      "gruppe",
-      "Prozent",
-      "Rabatt",
-      "Endbetrag"
+      "gewicht",
+      "art",
+      "nach der Staffel",
+      "nach dem switch"
      ],
      "rows": [
       [
-       "750.0",
-       "N",
-       "2.0",
-       "15.0",
-       "735.0"
+       "1.5",
+       "=\"S\"",
+       "4.5",
+       "4.5"
       ],
       [
-       "1200.0",
-       "S",
-       "4.0",
-       "48.0",
-       "1152.0"
+       "8.0",
+       "=\"E\"",
+       "7.5",
+       "15.0"
       ],
       [
-       "5000.0",
-       "G",
-       "7.0",
-       "350.0",
-       "4650.0"
+       "20.0",
+       "=\"A\"",
+       "12.0",
+       "0"
       ],
       [
-       "300.0",
-       "S",
-       "1.0",
-       "3.0",
-       "297.0"
+       "35.0",
+       "=\"E\"",
+       "45.0",
+       "52.5"
       ]
      ]
     }
    ],
-   "hints": [
-    "S: +1 Prozentpunkt, G: +2 Prozentpunkte, N: nichts.",
-    "Auch unter 500 € bekommen Stammkunden 1 %."
+   "tips": [
+    "Erst die Staffel: Welche Stufe passt zum Gewicht? Dann der switch: E +7.5, A → 0, sonst unverändert.",
+    "Zeile 1: 4.5 und 4.5. Zeile 2: Staffel 7.5, Express +7.5 → …",
+    "Staffel: 4.5, 7.5, 12.0, 45.0. Nach dem switch: 4.5, 15.0, 0, … – was ergibt 45.0 + 7.5?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "750/N: 2.0 · 15.0 · 735.0 — 1200/S: 4.0 · 48.0 · 1152.0 — 5000/G: 7.0 · 350.0 · 4650.0 — 300/S: 1.0 · 3.0 · 297.0"
+     "t": "table",
+     "head": [
+      "gewicht",
+      "art",
+      "Staffel",
+      "switch"
+     ],
+     "rows": [
+      [
+       "1.5",
+       "S",
+       "4.5",
+       "4.5"
+      ],
+      [
+       "8.0",
+       "E",
+       "7.5",
+       "15.0"
+      ],
+      [
+       "20.0",
+       "A",
+       "12.0",
+       "0.0"
+      ],
+      [
+       "35.0",
+       "E",
+       "45.0",
+       "52.5"
+      ]
+     ]
     }
    ]
   },
@@ -446,61 +686,64 @@ window.CONTENT["12.1-E11"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Fehlersuche",
+   "title": "Fehlersuche im switch",
    "min": 7,
    "afb": "II",
    "vh": [
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die drei Fehler im switch.",
+    "f": "Finden Sie die drei Fehler im switch."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "if (netto >= 500)",
-      "{ prozent = 2; }",
-      "else if (netto >= 5000)",
-      "{ prozent = 5; }",
-      "switch (gruppe)",
+      "switch (art)",
       "{",
-      "    case \"S\"",
-      "        prozent = prozent + 1;",
-      "    case \"G\":",
-      "        prozent = prozent + 2;",
+      "    case 'E':",
+      "        kosten = kosten + 7.5;",
+      "    case \"A\":",
+      "        kosten = 0;",
+      "        break;",
+      "    default",
       "        break;",
       "}"
      ],
      "errors": {
-      "1": "Reihenfolge: zuerst die größte Grenze (5000)",
-      "7": "Doppelpunkt fehlt: case \"S\":",
-      "8": "break fehlt danach – sonst läuft S in G weiter"
+      "3": "art ist ein String: case \"E\": mit doppelten Anführungszeichen.",
+      "8": "Nach default fehlt der Doppelpunkt: default:",
+      "4|5": "Nach dem Express-Zuschlag fehlt break; – sonst läuft Java in case \"A\" weiter und die Kosten werden 0."
      }
     },
     {
      "id": "b",
      "type": "open",
      "lbl": null,
-     "q": "Notieren Sie die Korrekturen.",
+     "q": "Was kostet eine Express-Sendung mit 8 kg in diesem fehlerhaften Code (wenn er übersetzt würde)?",
      "core": false
     }
    ],
-   "hints": [
-    "Prüfen Sie die Reihenfolge der Grenzen.",
-    "Jeder case endet mit Doppelpunkt; jeder Fall braucht break."
+   "tips": [
+    "Prüfen Sie: Anführungszeichen, break und Doppelpunkte.",
+    "Ein Fehler steckt in Zeile 3, einer in Zeile 8. Was fehlt zwischen dem Express-Zuschlag und case \"A\"?",
+    "Zwei Fehler haben Sie. Lesen Sie den Express-Fall von oben nach unten: Wo endet er?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 1/3: Grenzen tauschen, 5000 zuerst",
-      "Zeile 7: `case \"S\":`",
-      "nach Zeile 8: `break;`"
+      "Zeile 3: `case \"E\":`",
+      "Nach Zeile 4: `break;` fehlt",
+      "Zeile 8: `default:`"
      ]
+    },
+    {
+     "t": "p",
+     "x": "b) 0 Euro: Ohne break läuft Java in case \"A\" weiter und setzt die Kosten auf 0."
     }
    ]
   },
@@ -508,7 +751,7 @@ window.CONTENT["12.1-E11"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Die Kundengruppe mit switch",
+   "title": "Die Versandart mit switch",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -517,55 +760,105 @@ window.CONTENT["12.1-E11"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie das Attribut `gruppe` in die Klasse Angebot. Ändern Sie den Konstruktor. Ergänzen Sie den switch. Ändern Sie AngebotTest: 750 N, 1200 S und 5000 G.",
-    "s": "Ergänzen Sie das Attribut `gruppe`, erweitern Sie den Konstruktor und ergänzen Sie in `berechneRabattProzent()` den switch. Passen Sie `AngebotTest` an: Testfälle 750 € N, 1200 € S, 5000 € G.",
-    "f": "Erweitern Sie die Klasse um die Kundengruppe (Attribut, Konstruktor, switch) und aktualisieren Sie die Testklasse."
+    "e": "Ergänzen Sie in Sendung das Attribut `art` und den switch. Testen Sie: Zweirad Brenner 8 kg Express, Bäckerei Schmitz 40 kg Abholung.",
+    "s": "Erweitern Sie die Klasse Sendung um das Attribut `art` (Konstruktor mit drei Parametern) und den switch für die Versandart. Testen Sie in VersandTest: Zweirad Brenner, 8 kg, Express, und Bäckerei Schmitz, 40 kg, Abholung.",
+    "f": "Erweitern Sie die Klasse Sendung um das Attribut `art` (Konstruktor mit drei Parametern) und den switch für die Versandart. Testen Sie in VersandTest: Zweirad Brenner, 8 kg, Express, und Bäckerei Schmitz, 40 kg, Abholung."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse Angebot:",
+     "q": "Ihre Klasse Sendung (Ausschnitt) und VersandTest:",
      "starter": "",
      "checks": [
       {
-       "re": "private\\s+String\\s+gruppe\\s*;",
-       "ok": "Attribut gruppe",
-       "bad": "private String gruppe;"
+       "re": "private\\s+String\\s+art\\s*;",
+       "ok": "Attribut art",
+       "bad": "private String art;"
       },
       {
-       "re": "public\\s+Angebot\\s*\\(\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*\\)",
+       "re": "public\\s+Sendung\\s*\\(\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*\\)",
        "ok": "Konstruktor mit drei Parametern",
-       "bad": "public Angebot(String kunde, double netto, String gruppe)"
+       "bad": "public Sendung(String empfaenger, double gewicht, String art)"
       },
       {
-       "re": "switch\\s*\\(\\s*gruppe\\s*\\)",
-       "ok": "switch über gruppe",
-       "bad": "switch (gruppe)"
+       "re": "switch\\s*\\(\\s*art\\s*\\)",
+       "ok": "switch über art",
+       "bad": "switch (art)"
       },
       {
-       "re": "break\\s*;",
-       "ok": "break vorhanden",
-       "bad": "Jeder Fall endet mit break;"
+       "re": "case\\s+\"E\"\\s*:[\\s\\S]*?break\\s*;",
+       "ok": "Express mit break",
+       "bad": "case \"E\": kosten = kosten + 7.5; break;"
       },
       {
-       "re": "default\\s*:",
-       "ok": "default-Fall",
-       "bad": "default: für Neukunden"
+       "re": "case\\s+\"A\"\\s*:",
+       "ok": "Abholung",
+       "bad": "case \"A\": kosten = 0; break;"
+      },
+      {
+       "re": "new\\s+Sendung\\s*\\(\\s*\"Zweirad Brenner\"\\s*,\\s*8(\\.0)?\\s*,\\s*\"E\"\\s*\\)",
+       "ok": "Testfall Express",
+       "bad": "new Sendung(\"Zweirad Brenner\", 8.0, \"E\")"
       }
      ],
-     "out": "Rabatt: 15.0 Euro, Endbetrag: 735.0 Euro\nRabatt: 48.0 Euro, Endbetrag: 1152.0 Euro\nRabatt: 350.0 Euro, Endbetrag: 4650.0 Euro"
+     "fb": [
+      [
+       "case\\s+'",
+       "art ist ein String: doppelte Anführungszeichen, also case \"E\":"
+      ],
+      [
+       "art\\s*==\\s*\"",
+       "Texte vergleicht man mit equals: art.equals(\"E\")."
+      ],
+      [
+       "default\\s*\\n",
+       "Nach default fehlt der Doppelpunkt."
+      ]
+     ],
+     "out": "Zweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro"
     }
    ],
-   "hints": [
-    "new Angebot(\"Café Morgenrot\", 750.0, \"N\")",
-    "Der switch steht nach der Staffel und vor return prozent;"
+   "tips": [
+    "Drei Schritte: Attribut ergänzen, Konstruktor erweitern, switch vor `return kosten;` einfügen. Dann testen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst für den switch:"
+     },
+     {
+      "t": "code",
+      "code": "switch (art)\n{\n    case \"E\":\n        kosten = ___;\n        break;\n    case ___:\n        kosten = 0;\n        break;\n    default:\n        break;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Der switch fast fertig – nur der Express-Zuschlag fehlt:"
+     },
+     {
+      "t": "code",
+      "code": "case \"E\":\n    kosten = ___;\n    break;"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Attribut, Konstruktor und switch-Gerüst stehen. Ergänzen Sie im Express-Fall die Rechnung mit dem Zuschlag von 7.5 Euro."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class Angebot\n{\n    private String kunde;\n    private double netto;\n    private String gruppe;   // \"N\" Neukunde, \"S\" Stammkunde, \"G\" Großkunde\n\n    public Angebot(String kunde, double netto, String gruppe)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n        this.gruppe = gruppe;\n    }\n\n    public double berechneRabattProzent()\n    {\n        double prozent;\n        if (netto >= 5000)\n        {\n            prozent = 5;\n        }\n        else if (netto >= 1000)\n        {\n            prozent = 3;\n        }\n        else if (netto >= 500)\n        {\n            prozent = 2;\n        }\n        else\n        {\n            prozent = 0;\n        }\n        switch (gruppe)\n        {\n            case \"S\":\n                prozent = prozent + 1;\n                break;\n            case \"G\":\n                prozent = prozent + 2;\n                break;\n            default:\n                break;\n        }\n        return prozent;\n    }\n\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n}",
-     "title": "Angebot.java"
+     "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;   // in kg\n    private String art;       // \"S\" Standard, \"E\" Express, \"A\" Abholung\n\n    public Sendung(String empfaenger, double gewicht, String art)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n        this.art = art;\n    }\n\n    public double berechneKosten()\n    {\n        double kosten;\n        if (gewicht <= 2)\n        {\n            kosten = 4.5;\n        }\n        else if (gewicht <= 10)\n        {\n            kosten = 7.5;\n        }\n        else if (gewicht <= 31.5)\n        {\n            kosten = 12.0;\n        }\n        else\n        {\n            kosten = 45.0;\n        }\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n            default:\n                break;\n        }\n        return kosten;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(empfaenger + \": \" + gewicht + \" kg, \" + berechneKosten() + \" Euro\");\n    }\n}",
+     "title": "Sendung.java"
+    },
+    {
+     "t": "code",
+     "code": "Sendung s1 = new Sendung(\"Zweirad Brenner\", 8.0, \"E\");\nSendung s2 = new Sendung(\"Bäckerei Schmitz\", 40.0, \"A\");\ns1.anzeigen();\ns2.anzeigen();",
+     "title": "in VersandTest",
+     "out": "Zweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro"
     }
    ]
   },
@@ -573,16 +866,18 @@ window.CONTENT["12.1-E11"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Logische Operatoren: das Begrüßungsgeschenk",
+   "title": "Kein Express für Sperrgut",
    "min": 6,
    "afb": "III",
    "vh": [
+    2,
     3
    ],
+   "pc": true,
    "x": {
-    "e": "Neukunden über 2000 Euro bekommen ein Geschenk. Schreiben Sie `bekommtGeschenk()`. Sie gibt true oder false zurück.",
-    "s": "Herr Wolff: „Neukunden mit einem Angebot über 2000 Euro bekommen ein Begrüßungsgeschenk.“ Schreiben Sie `bekommtGeschenk()` mit dem Operator `&&`.",
-    "f": "Implementieren Sie `bekommtGeschenk()` (Neukunde UND netto > 2000) mit logischen Operatoren."
+    "e": "Express gibt es nur bis 31.5 kg. Schreiben Sie `pruefeVersandart()`. Sie gibt eine Meldung aus, wenn Express und über 31.5 kg.",
+    "s": "Express ist nur bis 31.5 kg möglich. Schreiben Sie die Methode `pruefeVersandart()`: Ist die Versandart Express und die Sendung schwerer als 31.5 kg, gibt sie „Express nicht möglich: Sperrgut.“ aus.",
+    "f": "Express ist nur bis 31.5 kg möglich. Schreiben Sie die Methode `pruefeVersandart()`: Ist die Versandart Express und die Sendung schwerer als 31.5 kg, gibt sie „Express nicht möglich: Sperrgut.“ aus."
    },
    "items": [
     {
@@ -592,43 +887,61 @@ window.CONTENT["12.1-E11"] = {
      "starter": "",
      "checks": [
       {
+       "re": "public\\s+void\\s+pruefeVersandart\\s*\\(\\s*\\)",
+       "ok": "Methodenkopf",
+       "bad": "public void pruefeVersandart()"
+      },
+      {
+       "re": "art\\.equals\\s*\\(\\s*\"E\"\\s*\\)",
+       "ok": "Text mit equals verglichen",
+       "bad": "art.equals(\"E\")"
+      },
+      {
        "re": "&&",
-       "ok": "Operator && benutzt",
+       "ok": "beide Bedingungen mit &&",
        "bad": "Verbinden Sie beide Bedingungen mit &&."
       },
       {
-       "re": "equals\\s*\\(\\s*\"N\"\\s*\\)",
-       "ok": "Text mit equals verglichen",
-       "bad": "gruppe.equals(\"N\")"
+       "re": "gewicht\\s*>\\s*31\\.5",
+       "ok": "Grenze 31.5",
+       "bad": "gewicht > 31.5"
       }
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "Was liefert sie für 2500 € und Gruppe G?",
-     "opts": [
-      "false",
-      "true"
      ],
-     "a": [
-      0
+     "fb": [
+      [
+       "art\\s*==\\s*\"E\"",
+       "Mit == vergleicht Java nicht den Text. Nutzen Sie art.equals(\"E\")."
+      ],
+      [
+       "\\|\\|",
+       "Mit || reicht eine Bedingung. Dann bekäme auch jedes Express-Päckchen die Meldung."
+      ]
      ]
     }
    ],
-   "hints": [
-    "&& heißt „und“: Beide Bedingungen müssen wahr sein.",
-    "|| heißt „oder“, ! heißt „nicht“."
+   "tips": [
+    "Zwei Bedingungen müssen beide gelten: Express und schwerer als 31.5 kg.",
+    [
+     {
+      "t": "code",
+      "code": "public void pruefeVersandart()\n{\n    if (___ && ___)\n    {\n        System.out.println(\"Express nicht möglich: Sperrgut.\");\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Die zweite Bedingung ist `gewicht > 31.5`. Wie vergleichen Sie den Text art mit \"E\"?"
+     },
+     {
+      "t": "code",
+      "code": "if (___ && gewicht > 31.5)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public boolean bekommtGeschenk()\n{\n    return gruppe.equals(\"N\") && netto > 2000;\n}"
-    },
-    {
-     "t": "p",
-     "x": "b) false – die Gruppe ist nicht N."
+     "code": "public void pruefeVersandart()\n{\n    if (art.equals(\"E\") && gewicht > 31.5)\n    {\n        System.out.println(\"Express nicht möglich: Sperrgut.\");\n    }\n}"
     }
    ]
   },
@@ -643,25 +956,81 @@ window.CONTENT["12.1-E11"] = {
     5
    ],
    "x": {
-    "e": "Wann nimmt man switch, wann else if? Begründen Sie an der Staffel und an der Gruppe.",
-    "s": "Begründen Sie, warum die Staffel mit else if und die Kundengruppe mit switch programmiert ist.",
-    "f": "Beurteilen Sie die Eignung von else if und switch für Staffel und Kundengruppe."
+    "e": "Wann nimmt man switch, wann else if? Ordnen Sie zu und begründen Sie.",
+    "s": "Ordnen Sie die Fälle zu und begründen Sie, wann switch und wann else if passt.",
+    "f": "Ordnen Sie die Fälle zu und begründen Sie, wann switch und wann else if passt."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
+     "type": "dd",
      "lbl": null,
-     "q": "Ihre Begründung:"
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "else if",
+       "want": [
+        "Gewicht in Stufen (bis 2, bis 10 …)",
+        "Bestellwert ab 500 Euro versandkostenfrei"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "switch",
+       "want": [
+        "Versandart S, E oder A",
+        "Menüauswahl 1, 2 oder 0"
+       ]
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "Gewicht in Stufen (bis 2, bis 10 …)",
+       "why": "Bereiche wie „bis 10 kg“ kann switch nicht prüfen, nur feste Werte."
+      },
+      {
+       "id": "c0_1",
+       "x": "Bestellwert ab 500 Euro versandkostenfrei",
+       "why": "„ab 500“ ist ein Bereich. Dafür braucht man einen Vergleich mit >=."
+      },
+      {
+       "id": "c1_0",
+       "x": "Versandart S, E oder A",
+       "why": "Drei feste Werte – genau dafür ist switch gemacht."
+      },
+      {
+       "id": "c1_1",
+       "x": "Menüauswahl 1, 2 oder 0",
+       "why": "Feste Zahlen als Auswahl – passt zu switch."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "type": "open",
+     "lbl": "b",
+     "q": "Formulieren Sie eine Regel: Wann nehmen Sie switch, wann else if?"
     }
    ],
-   "hints": [
-    "Kann man mit switch „ab 1000“ prüfen?"
+   "tips": [
+    "switch vergleicht einen Wert mit festen Möglichkeiten. else if kann beliebige Bedingungen prüfen, auch Bereiche.",
+    "Bei „bis 10 kg“ und „ab 500 Euro“ geht es um Bereiche. Wie ist es bei S, E, A und 1, 2, 0?",
+    "Bereiche → else if. Feste Werte → switch. Formulieren Sie das als Satz mit „wenn …, dann …“."
    ],
    "solution": [
     {
+     "t": "ul",
+     "items": [
+      "else if: Gewichtsstufen, Bestellwert ab 500 Euro",
+      "switch: Versandart, Menüauswahl"
+     ]
+    },
+    {
      "t": "p",
-     "x": "Die Staffel prüft Bereiche („ab 1000“) – das geht nur mit Vergleichen, also else if. Die Gruppe hat wenige feste Werte – dafür ist switch übersichtlicher."
+     "x": "b) Wenn ein Wert mit wenigen festen Möglichkeiten verglichen wird, ist switch übersichtlicher. Bei Bereichen oder zusammengesetzten Bedingungen braucht man else if."
     }
    ]
   }
@@ -669,64 +1038,64 @@ window.CONTENT["12.1-E11"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Welcher Zweig läuft bei else if?",
+   "q": "Welche Kosten liefert die Staffel für 10.0 kg (Standard)?",
    "opts": [
-    "der Zweig der ersten wahren Bedingung",
-    "alle wahren Zweige",
-    "der letzte Zweig",
-    "immer else"
+    "7.5",
+    "4.5",
+    "12.0",
+    "45.0"
    ],
    "a": [
     0
    ],
-   "expl": "Erste wahre Bedingung gewinnt."
+   "expl": "10.0 <= 10 ist wahr."
   },
   {
    "type": "mc",
-   "q": "Was passiert ohne break im switch?",
+   "q": "Was passiert, wenn nach einem case das break fehlt?",
    "opts": [
-    "Die Ausführung läuft in den nächsten Fall weiter.",
-    "Der switch endet sofort.",
-    "Java meldet immer einen Fehler.",
-    "default wird übersprungen."
+    "Java läuft in den nächsten case weiter.",
+    "Das Programm stürzt ab.",
+    "Der switch wird übersprungen.",
+    "Nichts, break ist freiwillig."
    ],
    "a": [
     0
    ],
-   "expl": "Fall-through."
+   "expl": "Ohne break „fällt“ Java durch."
   },
   {
    "type": "mc",
-   "q": "Wie vergleicht man Texte richtig?",
+   "q": "Wie vergleicht man den Text art mit \"E\" in einem if?",
    "opts": [
-    "gruppe.equals(\"S\")",
-    "gruppe == \"S\"",
-    "gruppe = \"S\"",
-    "equals(gruppe, S)"
+    "art.equals(\"E\")",
+    "art == \"E\"",
+    "art = \"E\"",
+    "art.equals('E')"
    ],
    "a": [
     0
    ],
-   "expl": "Strings mit equals."
+   "expl": "Texte vergleicht man mit equals."
   },
   {
    "type": "mc",
-   "q": "Warum steht `netto >= 5000` ganz oben?",
+   "q": "Warum steht `gewicht <= 2` vor `gewicht <= 10`?",
    "opts": [
-    "Sonst wäre schon eine kleinere Grenze wahr.",
-    "Weil 5000 die größte Zahl ist.",
-    "Java verlangt absteigende Zahlen.",
-    "Ist egal."
+    "Die erste wahre Bedingung entscheidet.",
+    "Java sortiert die Bedingungen selbst.",
+    "Das ist egal.",
+    "Wegen der Lesbarkeit."
    ],
    "a": [
     0
    ],
-   "expl": "Reihenfolge entscheidet."
+   "expl": "Sonst wäre schon <= 10 für 1 kg wahr."
   }
  ],
  "reflexion": {
-  "q": "Welcher Fehler aus dem Angebot für Zweirad Brenner wäre jetzt nicht mehr passiert, und warum?",
-  "a": "Der vergessene Stammkundenzuschlag: Der switch addiert für S automatisch einen Prozentpunkt."
+  "q": "Erklären Sie an Herrn Nowaks Preisliste, warum die Reihenfolge der else-if-Bedingungen wichtig ist.",
+  "a": "Java nimmt die erste wahre Bedingung. Stünde „bis 31,5 kg“ oben, würde auch ein Päckchen mit 1 kg 12 Euro kosten."
  },
  "eigen": true,
  "bild": {

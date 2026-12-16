@@ -1,402 +1,616 @@
-/* Reihe 3: Rabatte und Menüs – Angebotsrechner für den Vertrieb (Auftraggeber: Herr Wolff, Vertrieb)
-   Klassen Angebot (Rabattregeln mit if, else if, switch; Ratenplan mit for) und AngebotsMenue (Menü mit do-while, Eingabeprüfung mit while) */
+/* Reihe 3: Der Versandkostenrechner – Klasse Sendung und VersandMenue (Auftraggeber: Herr Nowak, Versand)
+   Neues Szenario seit 16.12.2026: setzt keine Dateien aus früheren Reihen voraus, nur Klasse, Konstruktor und Methode.
+   Inhalte: if/else, else if, switch, while, do-while, for. Jede Aufgabe hat drei Tipps (Richtung, Gerüst, Fast-Lösung).
+   Preise sind Vielfache von 0,5 Euro, damit Java beim Addieren keine Rundungsreste zeigt. */
 module.exports = function (H) {
-  const { L, T, mc, fld, opn, chk, ck, p, ul, ol, box, table, code, out, uml, sec, mq, LK, ablaufK, lkA, ablA, checkTask, REFL_A, ABLAUF_A } = H;
-  const codeIt = (q, starter, checks, o) => Object.assign({ id: "c", type: "code", q: q, starter: starter, checks: checks }, o);
+  const { L, T, mc, fld, opn, chk, ck, p, ul, ol, box, table, code, out, uml, sec, mq, LK, ablaufK, lkA, ablA, checkTask, REFL_A, ABLAUF_A,
+    puzzle, dgaps, zuordnen, gruppen, schachteln, markieren, codeFb } = H;
   const nsd = (body, title, cap) => Object.assign({ t: "nsd", body: body }, title ? { title: title } : {}, cap ? { cap: cap } : {});
-  const KOPF10 = "public class Angebot\n{\n    private String kunde;\n    private double netto;\n\n    public Angebot(String kunde, double netto)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n    }\n";
-  const RAB10 = "\n    public double berechneRabattProzent()\n    {\n        if (netto >= 1000)\n        {\n            return 3;\n        }\n        else\n        {\n            return 0;\n        }\n    }\n";
-  const REST = "\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n";
-  const M10_KLASSE = KOPF10 + RAB10 + REST + "}";
-  const KOPF11 = "public class Angebot\n{\n    private String kunde;\n    private double netto;\n    private String gruppe;   // \"N\" Neukunde, \"S\" Stammkunde, \"G\" Großkunde\n\n    public Angebot(String kunde, double netto, String gruppe)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n        this.gruppe = gruppe;\n    }\n";
-  const STAFFEL = "        double prozent;\n        if (netto >= 5000)\n        {\n            prozent = 5;\n        }\n        else if (netto >= 1000)\n        {\n            prozent = 3;\n        }\n        else if (netto >= 500)\n        {\n            prozent = 2;\n        }\n        else\n        {\n            prozent = 0;\n        }\n";
-  const SWITCH = "        switch (gruppe)\n        {\n            case \"S\":\n                prozent = prozent + 1;\n                break;\n            case \"G\":\n                prozent = prozent + 2;\n                break;\n            default:\n                break;\n        }\n";
-  const RAB11 = "\n    public double berechneRabattProzent()\n    {\n" + STAFFEL + SWITCH + "        return prozent;\n    }\n";
-  const RATEN = "\n    public void zeigeRatenplan(int monate)\n    {\n        double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\n        for (int monat = 1; monat <= monate; monat++)\n        {\n            System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n        }\n    }\n";
-  const M11_KLASSE = KOPF11 + RAB11 + REST + "}";
-  const FINAL = KOPF11 + RAB11 + REST + RATEN + "}";
-  const MENUE12 = "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Kunde:\");\n                String kunde = sc.next();\n                System.out.println(\"Nettobetrag:\");\n                double netto = sc.nextDouble();\n                while (netto <= 0)\n                {\n                    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                    netto = sc.nextDouble();\n                }\n                System.out.println(\"Gruppe (N, S oder G):\");\n                String gruppe = sc.next();\n                Angebot a = new Angebot(kunde, netto, gruppe);\n                System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen!\");\n    }\n}";
-  const MENUE_FINAL = "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        Angebot a = null;\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\");\n            wahl = sc.nextInt();\n            switch (wahl)\n            {\n                case 1:\n                    System.out.println(\"Kunde:\");\n                    String kunde = sc.next();\n                    System.out.println(\"Nettobetrag:\");\n                    double netto = sc.nextDouble();\n                    while (netto <= 0)\n                    {\n                        System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                        netto = sc.nextDouble();\n                    }\n                    System.out.println(\"Gruppe (N, S oder G):\");\n                    String gruppe = sc.next();\n                    a = new Angebot(kunde, netto, gruppe);\n                    System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                    System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n                    break;\n                case 2:\n                    System.out.println(\"Wie viele Monate?\");\n                    int monate = sc.nextInt();\n                    a.zeigeRatenplan(monate);\n                    break;\n                case 0:\n                    System.out.println(\"Auf Wiedersehen!\");\n                    break;\n                default:\n                    System.out.println(\"Ungültige Auswahl.\");\n            }\n        }\n        while (wahl != 0);\n    }\n}";
-  const LAUF = "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 1\nKunde:\n> Morgenrot\nNettobetrag:\n> -50\nBitte einen Betrag über 0 eingeben:\n> 1200\nGruppe (N, S oder G):\n> S\nRabatt: 4.0 % = 48.0 Euro\nEndbetrag: 1152.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 2\nWie viele Monate?\n> 6\nMonat 1: 192.0 Euro\nMonat 2: 192.0 Euro\nMonat 3: 192.0 Euro\nMonat 4: 192.0 Euro\nMonat 5: 192.0 Euro\nMonat 6: 192.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 0\nAuf Wiedersehen!";
-  const A2 = ["- kunde : String", "- netto : double"], A3 = A2.concat(["- gruppe : String"]);
-  const UML10 = uml("Angebot", A2, ["+ Angebot(kunde : String, netto : double)", "+ berechneRabattProzent() : double", "+ berechneRabatt() : double", "+ berechneEndbetrag() : double"], { cap: "Klasse Angebot nach dieser Stunde" });
-  const UML11 = uml("Angebot", A3, ["+ Angebot(kunde : String, netto : double, gruppe : String)", "+ berechneRabattProzent() : double", "+ berechneRabatt() : double", "+ berechneEndbetrag() : double"], { cap: "Klasse Angebot mit Kundengruppe" });
-  const UMLF = uml("Angebot", A3, ["+ Angebot(kunde : String, netto : double, gruppe : String)", "+ berechneRabattProzent() : double", "+ berechneRabatt() : double", "+ berechneEndbetrag() : double", "+ zeigeRatenplan(monate : int) : void"], { cap: "Die fertige Klasse Angebot" });
-  const NSD10 = nsd([{ if: "netto >= 1000", then: ["prozent = 3"], else: ["prozent = 0"] }, "gib prozent zurück"], "berechneRabattProzent()");
-  const NSD11 = nsd([{ if: "netto >= 5000", then: ["prozent = 5"], else: [{ if: "netto >= 1000", then: ["prozent = 3"], else: [{ if: "netto >= 500", then: ["prozent = 2"], else: ["prozent = 0"] }] }] }, "gib prozent zurück"], "Rabattstaffel mit else if");
-  const NSDSW = nsd([{ switch: "gruppe", cases: [["\"S\"", ["prozent = prozent + 1"]], ["\"G\"", ["prozent = prozent + 2"]], ["sonst", []]] }], "Zuschlag je Kundengruppe (switch)");
-  const NSDDO = nsd(["Scanner anlegen", { do: ["Menü anzeigen", "wahl einlesen", { if: "wahl == 1", then: ["Angebot berechnen und anzeigen"], else: [] }], until: "wahl != 0" }, "Auf Wiedersehen ausgeben"], "Menü mit do-while");
-  const NSDWH = nsd(["netto einlesen", { while: "netto <= 0", body: ["Hinweis ausgeben", "netto erneut einlesen"] }], "Eingabe prüfen mit while");
-  const NSDFOR = nsd(["rate = Endbetrag / monate (gerundet)", { for: "für monat von 1 bis monate", body: ["Ausgabe: Monat monat: rate Euro"] }], "zeigeRatenplan(monate)");
+
+  /* ---------- Code-Bausteine ---------- */
+  const KOPF10 = `public class Sendung
+{
+    private String empfaenger;
+    private double gewicht;   // in kg
+
+    public Sendung(String empfaenger, double gewicht)
+    {
+        this.empfaenger = empfaenger;
+        this.gewicht = gewicht;
+    }
+`;
+  const KOSTEN10 = `
+    public double berechneKosten()
+    {
+        if (gewicht <= 2)
+        {
+            return 4.5;
+        }
+        else
+        {
+            return 7.5;
+        }
+    }
+`;
+  const ANZ = `
+    public void anzeigen()
+    {
+        System.out.println(empfaenger + ": " + gewicht + " kg, " + berechneKosten() + " Euro");
+    }
+`;
+  const E10_KLASSE = KOPF10 + KOSTEN10 + ANZ + "}";
+  const KOPF11 = `public class Sendung
+{
+    private String empfaenger;
+    private double gewicht;   // in kg
+    private String art;       // "S" Standard, "E" Express, "A" Abholung
+
+    public Sendung(String empfaenger, double gewicht, String art)
+    {
+        this.empfaenger = empfaenger;
+        this.gewicht = gewicht;
+        this.art = art;
+    }
+`;
+  const STAFFEL = `        double kosten;
+        if (gewicht <= 2)
+        {
+            kosten = 4.5;
+        }
+        else if (gewicht <= 10)
+        {
+            kosten = 7.5;
+        }
+        else if (gewicht <= 31.5)
+        {
+            kosten = 12.0;
+        }
+        else
+        {
+            kosten = 45.0;
+        }
+`;
+  const SWITCH = `        switch (art)
+        {
+            case "E":
+                kosten = kosten + 7.5;
+                break;
+            case "A":
+                kosten = 0;
+                break;
+            default:
+                break;
+        }
+`;
+  const KOSTEN11 = "\n    public double berechneKosten()\n    {\n" + STAFFEL + SWITCH + "        return kosten;\n    }\n";
+  const ETIK = `
+    public void druckeEtiketten(int anzahl)
+    {
+        for (int i = 1; i <= anzahl; i++)
+        {
+            System.out.println("Paket " + i + " von " + anzahl + " – " + empfaenger);
+        }
+    }
+`;
+  const E11_KLASSE = KOPF11 + KOSTEN11 + ANZ + "}";
+  const FINAL = KOPF11 + KOSTEN11 + ANZ + ETIK + "}";
+  const MENUE = `import java.util.Scanner;
+
+public class VersandMenue
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        int wahl;
+        do
+        {
+            System.out.println("1 = Sendung berechnen, 0 = Ende");
+            wahl = sc.nextInt();
+            if (wahl == 1)
+            {
+                System.out.println("Empfänger:");
+                String empfaenger = sc.next();
+                System.out.println("Gewicht in kg:");
+                double gewicht = sc.nextDouble();
+                while (gewicht <= 0)
+                {
+                    System.out.println("Bitte ein Gewicht über 0 eingeben:");
+                    gewicht = sc.nextDouble();
+                }
+                Sendung s = new Sendung(empfaenger, gewicht, "S");
+                s.anzeigen();
+            }
+        }
+        while (wahl != 0);
+        System.out.println("Auf Wiedersehen.");
+    }
+}`;
+  const LAUF = "1 = Sendung berechnen, 0 = Ende\n> 1\nEmpfänger:\n> Thelen\nGewicht in kg:\n> 0\nBitte ein Gewicht über 0 eingeben:\n> 3\nThelen: 3.0 kg, 7.5 Euro\n1 = Sendung berechnen, 0 = Ende\n> 0\nAuf Wiedersehen.";
+  const TEST_FINAL = `public class VersandTest
+{
+    public static void main(String[] args)
+    {
+        Sendung s1 = new Sendung("Café Morgenrot", 2.0, "S");
+        Sendung s2 = new Sendung("Zweirad Brenner", 8.0, "E");
+        Sendung s3 = new Sendung("Bäckerei Schmitz", 40.0, "A");
+        s1.anzeigen();
+        s2.anzeigen();
+        s3.anzeigen();
+        s2.druckeEtiketten(2);
+    }
+}`;
+  const TEST_OUT = "Café Morgenrot: 2.0 kg, 4.5 Euro\nZweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro\nPaket 1 von 2 – Zweirad Brenner\nPaket 2 von 2 – Zweirad Brenner";
+  const A10 = ["- empfaenger : String", "- gewicht : double"], A11 = A10.concat(["- art : String"]);
+  const UML10 = uml("Sendung", A10, ["+ Sendung(empfaenger : String, gewicht : double)", "+ berechneKosten() : double", "+ anzeigen() : void"], { cap: "Klasse Sendung nach dieser Lerneinheit" });
+  const UML11 = uml("Sendung", A11, ["+ Sendung(empfaenger : String, gewicht : double, art : String)", "+ berechneKosten() : double", "+ anzeigen() : void"], { cap: "Klasse Sendung mit Versandart" });
+  const UMLF = uml("Sendung", A11, ["+ Sendung(empfaenger : String, gewicht : double, art : String)", "+ berechneKosten() : double", "+ anzeigen() : void", "+ druckeEtiketten(anzahl : int) : void"], { cap: "Die fertige Klasse Sendung" });
+  const NSD10 = nsd([{ if: "gewicht <= 2", then: ["gib 4.5 zurück"], else: ["gib 7.5 zurück"] }], "berechneKosten()");
+  const NSD11 = nsd([{ if: "gewicht <= 2", then: ["kosten = 4.5"], else: [{ if: "gewicht <= 10", then: ["kosten = 7.5"], else: [{ if: "gewicht <= 31.5", then: ["kosten = 12.0"], else: ["kosten = 45.0"] }] }] }, "gib kosten zurück"], "Preisstaffel mit else if");
+  const NSDSW = nsd([{ switch: "art", cases: [["\"E\"", ["kosten = kosten + 7.5"]], ["\"A\"", ["kosten = 0"]], ["sonst", []]] }], "Versandart mit switch");
+  const NSDDO = nsd(["Scanner anlegen", { do: ["Menü anzeigen", "wahl einlesen", { if: "wahl == 1", then: ["Sendung einlesen, berechnen und anzeigen"], else: [] }], until: "wahl != 0" }, "„Auf Wiedersehen.“ ausgeben"], "Menü mit do-while");
+  const NSDWH = nsd(["gewicht einlesen", { while: "gewicht <= 0", body: ["Hinweis ausgeben", "gewicht erneut einlesen"] }], "Eingabe prüfen mit while");
+  const NSDFOR = nsd([{ for: "für i von 1 bis anzahl", body: ["Ausgabe: Paket i von anzahl – empfaenger"] }], "druckeEtiketten(anzahl)");
+  const MAIN = "public static void main(String[] args)\n{";
 
   const sheets = {}, blatt = {};
 
-  /* ===================== M10 if und else ===================== */
+  /* ===================== E10 if und else ===================== */
   sheets["12.1-E10"] = [{
-    situation: "Ab 1000 Euro gibt es Rabatt – aber nur dann.",
-    ziel: { e: "Am Ende der Stunde gibt Ihr Angebot ab 1000 Euro automatisch 3 % Rabatt.", s: "Am Ende der Stunde können Sie mit if und else eine Rabattregel programmieren, als Struktogramm darstellen und mit Grenzwerten testen.", f: "Am Ende der Stunde können Sie Verzweigungen mit if und else implementieren, im Struktogramm modellieren und mit Grenzwertanalyse testen." },
-    ichkann: ["Ich kann eine [[Verzweigung]] mit if und else schreiben.", "Ich kann Vergleichsoperatoren richtig benutzen (zum Beispiel >= und ==).", "Ich kann eine Verzweigung als [[Struktogramm]] darstellen und mit Grenzwerten testen."],
+    situation: "Herr Nowak will wissen: Päckchen oder Paket?",
+    ziel: { e: "Am Ende der Lerneinheit können Sie mit if und else zwischen zwei Fällen entscheiden. Sie können Grenzwerte testen.", s: "Am Ende der Lerneinheit können Sie Verzweigungen mit if und else programmieren, Bedingungen mit Vergleichsoperatoren formulieren und Grenzwerte gezielt testen." },
+    ichkann: ["Ich kann eine [[Verzweigung]] mit if und else schreiben.", "Ich kann eine Bedingung mit <, <=, >, >=, == oder != formulieren.", "Ich kann ein [[Struktogramm]] lesen und Grenzwerte testen."],
     begriffe: ["Verzweigung", "Struktogramm", "Testfall", "Methode"],
     einstieg: [
-      mc("a", "a", L("Was liefert eine Methode mit dem Kopf `public double berechneNetto()`?", "Was liefert eine Methode mit dem Kopf `public double berechneNetto()`?", "Welchen Rückgabetyp hat `public double berechneNetto()`?"), ["eine Kommazahl", "nichts", "einen Text"], 0),
-      opn("b", "b", "Die Vertriebsrichtlinie sagt „ab 1000 Euro 3 % Rabatt“. Bekommt ein Angebot über genau 1000 Euro Rabatt? Begründen Sie.")],
-    einstiegLsg: [ul(["a) eine Kommazahl (double)", "b) Ja: „ab 1000“ heißt 1000 und mehr, also netto >= 1000."])],
+      mc("a", "a", L("Was liefert eine Methode mit dem Kopf `public double berechneKosten()`?", "Was liefert eine Methode mit dem Kopf `public double berechneKosten()`?"), ["eine Kommazahl", "nichts", "einen Text", "true oder false"], 0),
+      opn("b", "b", L("Ein Päckchen darf bis 2 kg wiegen. Ist eine Sendung mit genau 2 kg noch ein Päckchen?", "Laut Preisliste kostet eine Sendung „bis 2 kg“ 4,50 Euro. Gilt das auch für genau 2,0 kg? Begründen Sie."))],
+    einstiegLsg: [ul(["a) eine Kommazahl (double)", "b) Ja: „bis 2 kg“ heißt 2 kg und weniger, also gewicht <= 2."])],
     info: [
       sec("Die Verzweigung: if und else", [
-        p(L("Ein Programm muss manchmal entscheiden. Wenn das Angebot mindestens 1000 Euro hat, gibt es 3 % Rabatt. Sonst nicht. Das schreibt man mit **if** und **else**.", "Manchmal muss ein Programm entscheiden: **Wenn** das Angebot mindestens 1000 Euro beträgt, gibt es 3 % Rabatt, **sonst** keinen. In Java schreibt man das mit `if` und `else`.", "Eine Verzweigung führt abhängig von einer Bedingung genau einen von zwei Anweisungsblöcken aus.")),
-        code("if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse\n{\n    prozent = 0;\n}"),
-        ul([L("In der Klammer nach `if` steht eine **Bedingung**. Sie ist wahr oder falsch.", "In der runden Klammer steht die **Bedingung**. Sie ist entweder `true` oder `false`.", "Die Bedingung ist ein boolescher Ausdruck."), L("Ist sie wahr, läuft der erste Block. Sonst läuft der Block nach `else`.", "Ist sie wahr, wird der erste Block ausgeführt, sonst der Block nach `else`.", "Bei true wird der if-Block, sonst der else-Block ausgeführt."), L("Nach `if (…)` steht **kein** Semikolon.", "Nach `if (…)` steht **kein** Semikolon.", "Nach dem Bedingungsausdruck folgt kein Semikolon.")]),
-        NSD10]),
+        p(L("Ein Programm muss oft entscheiden. Bis 2 kg kostet der Versand 4,50 Euro, sonst 7,50 Euro. Dafür gibt es **if** (wenn) und **else** (sonst).", "Programme müssen oft zwischen Fällen entscheiden: Bis 2 kg kostet der Versand 4,50 Euro, schwerere Sendungen 7,50 Euro. Dafür gibt es die **Verzweigung** mit `if` (wenn) und `else` (sonst).")),
+        code(KOSTEN10.trim(), "in Sendung"),
+        NSD10,
+        ul([L("Hinter `if` steht die **Bedingung** in runden Klammern.", "Hinter `if` steht in runden Klammern eine **Bedingung**. Sie ist entweder wahr (true) oder falsch (false)."),
+          L("Ist sie wahr, läuft der if-Teil. Sonst läuft der else-Teil.", "Ist die Bedingung wahr, läuft der if-Zweig, sonst der else-Zweig. Es läuft immer genau einer der beiden."),
+          L("`else` hat **keine** eigene Bedingung.", "`else` hat **keine** eigene Bedingung – es gilt für alle übrigen Fälle.")]),
+        box("merke", L("Struktogramm: Oben steht die Bedingung. Links der Ja-Fall, rechts der Nein-Fall.", "Im **Struktogramm** steht die Bedingung im Dreieck. Links steht, was bei „ja“ (true) passiert, rechts der Fall „nein“ (false)."))]),
       sec("Vergleichsoperatoren", [
-        table(["**Operator**", "**Bedeutung**", "**Beispiel**"], [["`==`", "gleich", "`menge == 0`"], ["`!=`", "ungleich", "`wahl != 0`"], ["`<` / `<=`", "kleiner / kleiner gleich", "`netto < 500`"], ["`>` / `>=`", "größer / größer gleich", "`netto >= 1000`"]]),
-        box("achtung", L("`=` speichert einen Wert. `==` vergleicht. In der Bedingung steht immer `==`.", "`=` ist eine Zuweisung, `==` ein Vergleich. In einer Bedingung brauchen Sie `==`.", "Zuweisung (`=`) und Vergleich (`==`) nicht verwechseln."))]),
-      sec("Die Rabattregel in der Klasse Angebot", [
-        code(M10_KLASSE, "Angebot.java"),
-        p(L("Die Methode `berechneRabattProzent()` entscheidet. `berechneRabatt()` und `berechneEndbetrag()` benutzen sie.", "`berechneRabattProzent()` trifft die Entscheidung. `berechneRabatt()` und `berechneEndbetrag()` nutzen sie – die Regel steht also nur an einer Stelle.", "Die Entscheidungslogik ist in `berechneRabattProzent()` gekapselt und wird wiederverwendet.")),
+        table(["**Operator**", "**Bedeutung**", "**Beispiel**"], [["`<`", "kleiner", "`gewicht < 2`"], ["`<=`", "kleiner oder gleich (höchstens, bis)", "`gewicht <= 2`"], ["`>`", "größer", "`gewicht > 31.5`"], ["`>=`", "größer oder gleich (mindestens, ab)", "`gewicht >= 10`"], ["`==`", "gleich", "`anzahl == 1`"], ["`!=`", "ungleich", "`wahl != 0`"]]),
+        box("achtung", L("`=` speichert einen Wert. `==` vergleicht. In der Bedingung steht `==`.", "`=` ist eine Zuweisung, `==` ein Vergleich. Und `=<` oder `=>` gibt es in Java nicht: Es heißt `<=` und `>=`."))]),
+      sec("Die Regel in der Klasse Sendung", [
+        p(L("Die Klasse Sendung speichert Empfänger und Gewicht. Sie rechnet die Kosten selbst aus und zeigt sich an.", "Die Klasse `Sendung` speichert Empfänger und Gewicht, berechnet die Versandkosten selbst und zeigt sich mit `anzeigen()` an.")),
+        code(E10_KLASSE, "Sendung.java"),
+        code("Sendung s1 = new Sendung(\"Café Morgenrot\", 2.0);\ns1.anzeigen();", "in main", "Café Morgenrot: 2.0 kg, 4.5 Euro"),
         UML10]),
       sec("Grenzwerte testen", [
-        p(L("Fehler passieren oft genau an der Grenze. Testen Sie deshalb direkt an der Grenze und knapp daneben.", "Die meisten Fehler entstehen genau an der Grenze („ab“ oder „über“?). Darum testet man **direkt an der Grenze und knapp daneben**.", "Grenzwertanalyse: Testfälle unmittelbar an, unter und über der Grenze decken typische Fehler (`>` statt `>=`) auf.")),
-        table(["**Testfall**", "**netto**", "**erwartet: Rabatt**", "**erwartet: Endbetrag**"], [["knapp darunter", "999.99", "0.0", "999.99"], ["genau an der Grenze", "1000.0", "30.0", "970.0"], ["knapp darüber", "1000.01", "30.0", "970.01"]])])],
+        p(L("Fehler passieren oft genau an der Grenze. Testen Sie darum direkt an der Grenze und knapp daneben.", "Fehler stecken oft genau an der Grenze: `<` statt `<=` fällt bei 1,5 kg nicht auf, aber bei 2,0 kg. Testen Sie deshalb den **Grenzwert** und je einen Wert knapp darunter und darüber.")),
+        table(["**Testfall**", "**gewicht**", "**erwartet**"], [["unter der Grenze", "1.5", "4.5"], ["genau auf der Grenze", "2.0", "4.5"], ["knapp über der Grenze", "2.1", "7.5"]])])],
     aufgaben: [
-      T("A1", 1, "basis", "Bedingungen auswerten", 4, { vh: [1], x: L("Das Angebot hat netto = 1000. Ist die Bedingung wahr oder falsch?", "Für ein Angebot gilt `netto = 1000`. Ist die Bedingung wahr (true) oder falsch (false)?", "Werten Sie die Bedingungen für `netto = 1000` aus."), items: [
-        mc("a", "a", "`netto >= 1000`", ["true", "false"], 0), mc("b", "b", "`netto > 1000`", ["true", "false"], 1), mc("c", "c", "`netto == 1000`", ["true", "false"], 0), mc("d", "d", "`netto != 1000`", ["true", "false"], 1)],
-        hints: [">= heißt: größer oder gleich."], solution: [p("a) true b) false c) true d) false")] }),
-      T("A2", 2, "basis", "Das Struktogramm lesen", 5, { vh: [1], x: L("Schauen Sie auf das Struktogramm der Rabattregel. Welcher Rabatt kommt heraus?", "Lesen Sie das Struktogramm der Rabattregel. Welcher Prozentsatz ergibt sich?", "Bestimmen Sie mithilfe des Struktogramms den Prozentsatz."), blocks: [NSD10], items: [
-        fld("a", "a", "netto = 2400", { num: 3 }), fld("b", "b", "netto = 850", { num: 0 }), fld("c", "c", "netto = 1000", { num: 3 })],
-        hints: ["Prüfen Sie die Bedingung oben im Dreieck: ja links, nein rechts."], solution: [p("a) 3 b) 0 c) 3")] }),
-      T("A3", 3, "basis", "Die Klasse Angebot in BlueJ", 10, { vh: [3], pc: true, produkt: true, x: L("Legen Sie das Projekt `wheresoft-angebote` an. Schreiben Sie die Klasse `Angebot` aus der Information. Testen Sie per Rechtsklick mit 2400 und 850 Euro.", "Legen Sie das Projekt `wheresoft-angebote` an und schreiben Sie die Klasse `Angebot` aus der Information. Testen Sie per Rechtsklick mit 2400 und mit 850 Euro.", "Implementieren Sie die Klasse `Angebot` im Projekt `wheresoft-angebote` und testen Sie interaktiv."), items: [
-        codeIt("Ihre Klasse Angebot:", "", [ck("public\\s+double\\s+berechneRabattProzent\\s*\\(\\s*\\)", "Methode berechneRabattProzent()", "public double berechneRabattProzent()"), ck("if\\s*\\(\\s*netto\\s*>=\\s*1000\\s*\\)", "Bedingung netto >= 1000", "if (netto >= 1000)"), ck("else", "else-Zweig", "Ergänzen Sie else."), ck("public\\s+double\\s+berechneEndbetrag\\s*\\(\\s*\\)", "berechneEndbetrag()", "public double berechneEndbetrag()")]),
-        fld("b", "b", "Endbetrag für 2400 Euro?", { num: 2328 })],
-        hints: ["Konstruktor und Attribute kennen Sie aus Reihe 1 und 2.", "2400 · 3 % = 72 Euro Rabatt."], solution: [code(M10_KLASSE, "Angebot.java")] }),
-      T("A4", 4, "standard", "Testfälle mit Grenzwerten", 6, { vh: [4], x: L("Tragen Sie die erwarteten Werte ein.", "Ergänzen Sie die erwarteten Ergebnisse der Testfälle.", "Vervollständigen Sie die Testfalltabelle."), items: [
-        { id: "a", type: "trace", head: ["netto", "berechneRabattProzent()", "berechneRabatt()", "berechneEndbetrag()"], rows: [["999.99", "0.0", "0.0", "999.99"], ["1000.0", "3.0", "30.0", "970.0"], ["1200.0", "3.0", "36.0", "1164.0"]] }],
-        hints: ["Rabatt = netto · Prozent / 100, auf Cent gerundet.", "Java schreibt 3.0 und 30.0 mit Punkt und Nachkommastelle."], solution: [p("999.99 → 0.0 / 0.0 / 999.99 · 1000.0 → 3.0 / 30.0 / 970.0 · 1200.0 → 3.0 / 36.0 / 1164.0")] }),
-      T("A5", 5, "standard", "Fehlersuche", 6, { vh: [4], x: L("Klicken Sie die falschen Zeilen an.", "Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren Sie die vier Fehler."), items: [
-        { id: "a", type: "bugs", lines: ["public double berechneRabattProzent()", "{", "    if (netto => 1000);", "    {", "        return 3;", "    }", "    else (netto < 1000)", "    {", "        return 0", "    }", "}"], errors: { "3": "Operator heißt >= und nach if (…) kein Semikolon", "7": "else hat keine Bedingung", "9": "Semikolon fehlt" } },
+      T("A1", 1, "basis", "Bedingungen auswerten", 4, { vh: [1], x: L("Die Sendung wiegt genau 2.0 kg. Welche Bedingungen sind wahr, welche falsch? Ziehen Sie jede Karte auf die richtige Seite.", "Eine Sendung wiegt genau 2.0 kg. Sortieren Sie: Welche Bedingungen sind wahr (true), welche falsch (false)?"), items: [
+        gruppen("a", null, null, [["true", ["gewicht <= 2", "gewicht >= 2", "gewicht == 2"]], ["false", ["gewicht < 2", "gewicht > 2", "gewicht != 2"]]],
+          { "gewicht <= 2": "2 ist kleiner oder gleich 2 – das stimmt.", "gewicht >= 2": "2 ist größer oder gleich 2 – das stimmt.", "gewicht == 2": "2 ist gleich 2 – das stimmt.", "gewicht < 2": "2 ist nicht echt kleiner als 2.", "gewicht > 2": "2 ist nicht echt größer als 2.", "gewicht != 2": "!= heißt ungleich. 2 ist aber gleich 2." })],
+        tips: ["Setzen Sie für gewicht die Zahl 2 ein und lesen Sie die Bedingung laut: „2 kleiner oder gleich 2?“", "`<` und `>` sind „echt kleiner“ und „echt größer“. Bei genau 2 sind beide falsch. Wie ist es bei `<=`, `>=`, `==`, `!=`?", "Falsch sind `gewicht < 2` und `gewicht > 2`. Eine weitere Karte ist auch falsch: die mit „ungleich“."],
+        solution: [ul(["true: `gewicht <= 2`, `gewicht >= 2`, `gewicht == 2`", "false: `gewicht < 2`, `gewicht > 2`, `gewicht != 2`"])] }),
+      T("A2", 2, "basis", "Die Kostenregel zusammensetzen", 5, { vh: [3], x: L("Bauen Sie den Rumpf von `berechneKosten()`: bis 2 kg 4.5 Euro, sonst 7.5 Euro. Drei Bausteine passen nicht.", "Setzen Sie den Rumpf von `berechneKosten()` zusammen: bis 2 kg 4.5 Euro, sonst 7.5 Euro. Drei Bausteine sind Ablenker."), items: [
+        puzzle("a", null, null, ["if (gewicht <= 2)", "{", "    return 4.5;", "}", "else", "{", "    return 7.5;", "}"],
+          [{ x: "if (gewicht => 2)", why: "`=>` gibt es in Java nicht. „Kleiner oder gleich“ heißt `<=`." },
+           { x: "else (gewicht > 2)", why: "`else` hat keine Bedingung. Es gilt einfach für alle anderen Fälle." },
+           { x: "if gewicht <= 2", why: "Die Bedingung steht immer in runden Klammern: `if (gewicht <= 2)`." }],
+          { label: "Methode berechneKosten()", head: "public double berechneKosten()\n{", foot: "}" })],
+        tips: ["Erst kommt `if` mit der Bedingung, dann der Block für „ja“. Danach `else` und der Block für „nein“.", [p("Das Gerüst:"), code("if (___)\n{\n    return ___;\n}\nelse\n{\n    return ___;\n}")], [p("Fast fertig. Welche Bedingung gehört hinter if?"), code("if (___)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}")]],
+        solution: [code(KOSTEN10.trim())] }),
+      T("A3", 3, "basis", "Die Klasse Sendung in BlueJ", 10, { vh: [3], pc: true, produkt: true, x: L("Legen Sie das Projekt `wheresoft-versand` an. Schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie per Rechtsklick mit 1.5, 2.0 und 2.1 kg.", "Legen Sie in BlueJ das Projekt `wheresoft-versand` an und schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie `berechneKosten()` per Rechtsklick mit den drei Grenzwert-Testfällen."), items: [
+        codeFb("Ihre Klasse Sendung:", "", [ck("public\\s+class\\s+Sendung\\b", "Klasse Sendung", "Klassenkopf: public class Sendung"), ck("public\\s+double\\s+berechneKosten\\s*\\(\\s*\\)", "Methode berechneKosten()", "public double berechneKosten()"), ck("if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)", "Bedingung gewicht <= 2", "if (gewicht <= 2)"), ck("\\belse\\b", "else-Zweig", "else { return 7.5; }")],
+          [["if\\s*\\(\\s*gewicht\\s*<\\s*2(\\.0)?\\s*\\)", "Mit `<` kostet eine Sendung mit genau 2.0 kg schon 7.5 Euro. „Bis 2 kg“ heißt `<=`."], ["=<|=>", "`=<` und `=>` gibt es nicht. Schreiben Sie `<=` oder `>=`."], ["else\\s*\\(", "`else` hat keine Bedingung."], ["if\\s*\\([^)]*\\)\\s*;", "Nach `if (…)` steht kein Semikolon. Sonst gehört der Block nicht mehr zum if."]]),
+        chk("d", "In BlueJ getestet:", ["1.5 kg → 4.5", "2.0 kg → 4.5", "2.1 kg → 7.5"])],
+        tips: ["Die Klasse steht in der Information. Achten Sie besonders auf die Bedingung und die geschweiften Klammern.", [p("Das Gerüst der Methode:"), code("public double berechneKosten()\n{\n    if (___)\n    {\n        return 4.5;\n    }\n    else\n    {\n        return ___;\n    }\n}")], [p("Alles steht bis auf die Bedingung. „Bis 2 kg“ – welcher Operator?"), code("if (gewicht ___ 2)")]],
+        tip3s: [p("Methode und Zweige stehen wie in der Information. Prüfen Sie zum Schluss die Bedingung: „bis 2 kg“ schließt 2 kg mit ein.")],
+        solution: [code(E10_KLASSE)] }),
+      T("A4", 4, "standard", "Testfälle mit Grenzwerten", 6, { vh: [1], x: L("Füllen Sie die Tabelle aus. Was ergibt die Bedingung? Was kostet der Versand?", "Ergänzen Sie für jeden Testfall den Wert der Bedingung und die Versandkosten."), items: [
+        { id: "a", type: "trace", head: ["gewicht", "gewicht <= 2", "Kosten in Euro"], rows: [["0.5", "true", "4.5"], ["2.0", "true", "4.5"], ["2.1", "false", "7.5"], ["12.0", "false", "7.5"]] }],
+        tips: ["Setzen Sie jedes Gewicht in die Bedingung ein. true → 4.5, false → 7.5.", "0.5 und 2.0 erfüllen die Bedingung. Was ist mit 2.1 und 12.0?", "Die Bedingung ist true, true, false, false. Welche Kosten gehören dazu?"],
+        solution: [table(["gewicht", "gewicht <= 2", "Kosten"], [["0.5", "true", "4.5"], ["2.0", "true", "4.5"], ["2.1", "false", "7.5"], ["12.0", "false", "7.5"]])] }),
+      T("A5", 5, "standard", "Fehlersuche", 6, { vh: [4], x: L("Klicken Sie die Zeilen mit Fehlern an.", "Finden Sie die drei Fehler in dieser Methode."), items: [
+        { id: "a", type: "bugs", lines: ["public double berechneKosten()", "{", "    if (gewicht < 2)", "    {", "        return 4.5;", "    }", "    else (gewicht > 2)", "    {", "        return \"7.5\";", "    }", "}"], errors: { "3": "Mit < kostet genau 2.0 kg schon 7.5 Euro. Richtig: gewicht <= 2", "7": "else hat keine Bedingung. Richtig: else", "9": "Die Methode liefert double, keinen Text. Richtig: return 7.5;" } },
         opn("b", null, "Notieren Sie die Korrekturen.", { core: false })],
-        hints: ["Achten Sie auf die Reihenfolge der Zeichen im Operator.", "else braucht keine Bedingung."], solution: [ul(["Zeile 3: `if (netto >= 1000)` ohne Semikolon", "Zeile 7: nur `else`", "Zeile 9: `return 0;`"])] }),
-      T("A6", 6, "standard", "Das Testprogramm für Herrn Wolff", 10, { vh: [3, 4], pc: true, produkt: true, x: L("Schreiben Sie die Klasse `AngebotTest`. Sie macht drei Angebote: 999,99 Euro, 1000 Euro und 1000,01 Euro. Für jedes zeigt sie Rabatt und Endbetrag.", "Schreiben Sie die Klasse `AngebotTest` mit main: Sie erzeugt Angebote über 999,99 €, 1000 € und 1000,01 € und gibt jeweils Rabatt und Endbetrag aus. Vergleichen Sie mit der Testfalltabelle.", "Implementieren Sie eine Testklasse für die drei Grenzwert-Testfälle und vergleichen Sie Soll und Ist."), items: [
-        codeIt("Ihre Klasse AngebotTest:", "", [ck("999\\.99", "Testfall 999.99", "Testfall 999.99 fehlt"), ck("1000\\.01", "Testfall 1000.01", "Testfall 1000.01 fehlt"), ck("berechneEndbetrag\\s*\\(\\s*\\)", "Endbetrag wird ausgegeben", "a1.berechneEndbetrag()")], { out: "Rabatt: 0.0 Euro, Endbetrag: 999.99 Euro\nRabatt: 30.0 Euro, Endbetrag: 970.0 Euro\nRabatt: 30.0 Euro, Endbetrag: 970.01 Euro" })],
-        hints: ["Angebot a1 = new Angebot(\"Café Morgenrot\", 999.99);", "System.out.println(\"Rabatt: \" + a1.berechneRabatt() + \" Euro, Endbetrag: \" + a1.berechneEndbetrag() + \" Euro\");"], solution: [code("public class AngebotTest\n{\n    public static void main(String[] args)\n    {\n        Angebot a1 = new Angebot(\"Café Morgenrot\", 999.99);\n        Angebot a2 = new Angebot(\"Café Morgenrot\", 1000.0);\n        Angebot a3 = new Angebot(\"Café Morgenrot\", 1000.01);\n        System.out.println(\"Rabatt: \" + a1.berechneRabatt() + \" Euro, Endbetrag: \" + a1.berechneEndbetrag() + \" Euro\");\n        System.out.println(\"Rabatt: \" + a2.berechneRabatt() + \" Euro, Endbetrag: \" + a2.berechneEndbetrag() + \" Euro\");\n        System.out.println(\"Rabatt: \" + a3.berechneRabatt() + \" Euro, Endbetrag: \" + a3.berechneEndbetrag() + \" Euro\");\n    }\n}")] }),
-      T("A7", 7, "experte", "Mindermengenzuschlag als Struktogramm", 7, { vh: [2, 3], x: L("Unter 100 Euro netto kommen 15 Euro Zuschlag dazu. Zeichnen Sie das Struktogramm und schreiben Sie die Methode `berechneZuschlag()`.", "Herr Wolff ergänzt: Unter 100 Euro netto berechnen wir 15 Euro Mindermengenzuschlag, sonst nichts. Zeichnen Sie das Struktogramm und schreiben Sie die Methode `berechneZuschlag()`.", "Modellieren Sie die Regel „unter 100 € netto: 15 € Zuschlag, sonst 0 €“ als Struktogramm und implementieren Sie `berechneZuschlag()`."), items: [
-        opn("a", "a", "Ihr Struktogramm (auf Papier) und Ihre Methode:"), fld("b", "b", "Zuschlag bei netto = 100?", { num: 0 })],
-        hints: ["„unter 100“ heißt netto < 100.", "Bei genau 100 gibt es keinen Zuschlag."], solution: [nsd([{ if: "netto < 100", then: ["zuschlag = 15"], else: ["zuschlag = 0"] }, "gib zuschlag zurück"], "berechneZuschlag()"), code("public double berechneZuschlag()\n{\n    if (netto < 100)\n    {\n        return 15;\n    }\n    else\n    {\n        return 0;\n    }\n}")] }),
-      T("A8", 8, "experte", "Eine Bedingung als Rückgabewert", 6, { vh: [3, 5], x: L("Schreiben Sie `istRabattberechtigt()`. Sie gibt true oder false zurück. Geht das auch ohne if?", "Schreiben Sie die Methode `istRabattberechtigt()`, die true oder false zurückgibt. Geht das auch ohne if? Vergleichen Sie beide Lösungen.", "Implementieren Sie `istRabattberechtigt()` mit und ohne Verzweigung und bewerten Sie beide Varianten."), items: [opn("a", "a", "Ihre beiden Lösungen und Ihr Urteil:")],
-        hints: ["Ein Vergleich ist selbst schon true oder false."], solution: [code("public boolean istRabattberechtigt()\n{\n    return netto >= 1000;\n}"), p("Die kurze Lösung gibt den Vergleich direkt zurück. Sie ist übersichtlicher und vermeidet doppelten Code.")] })],
+        tips: ["Prüfen Sie: die Grenze, den else-Teil und den Rückgabewert.", "Ein Fehler steckt in der if-Bedingung, einer hinter else. Suchen Sie noch einen.", "Zwei Fehler haben Sie mit Tipp 2. Schauen Sie sich die Zeilen mit `return` an: Passt alles zum Rückgabetyp double?"],
+        solution: [ul(["Zeile 3: `if (gewicht <= 2)`", "Zeile 7: `else` ohne Bedingung", "Zeile 9: `return 7.5;` ohne Anführungszeichen"])] }),
+      T("A6", 6, "standard", "Das Testprogramm für Herrn Nowak", 12, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie `VersandTest`. Legen Sie drei Sendungen an: Zweirad Brenner 1.5 kg, Café Morgenrot 2.0 kg, Autohaus Ruhrblick GmbH 6.0 kg. Zeigen Sie alle drei an.", "Schreiben Sie die Klasse `VersandTest`. Sie erzeugt drei Sendungen (Zweirad Brenner 1.5 kg, Café Morgenrot 2.0 kg, Autohaus Ruhrblick GmbH 6.0 kg) und zeigt sie an. Prüfen Sie, ob der Grenzfall richtig berechnet wird."), items: [
+        codeFb("Ihre Klasse VersandTest:", "", [ck("new\\s+Sendung\\s*\\([^)]*\\)[\\s\\S]*new\\s+Sendung\\s*\\([^)]*\\)[\\s\\S]*new\\s+Sendung", "drei Sendungen erzeugt", "Erzeugen Sie drei Sendungen mit new."), ck("new\\s+Sendung\\s*\\(\\s*\"Café Morgenrot\"\\s*,\\s*2(\\.0)?\\s*\\)", "Grenzfall 2.0 kg dabei", "Café Morgenrot mit 2.0 kg"), ck("\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;", "alle drei angezeigt", "s1.anzeigen(); s2.anzeigen(); s3.anzeigen();")],
+          [["new\\s+Sendung\\s*\\(\\s*[\\d.]+\\s*,", "Erst kommt der Empfänger, dann das Gewicht: new Sendung(\"Café Morgenrot\", 2.0)."], ["(^|[;{}\\s])anzeigen\\s*\\(\\s*\\)\\s*;", "anzeigen() braucht ein Objekt: s1.anzeigen();"]],
+          { out: "Zweirad Brenner: 1.5 kg, 4.5 Euro\nCafé Morgenrot: 2.0 kg, 4.5 Euro\nAutohaus Ruhrblick GmbH: 6.0 kg, 7.5 Euro" })],
+        tips: ["Drei Objekte erzeugen, dann jedes anzeigen lassen.", [p("Das Gerüst:"), code("public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\n        Sendung s2 = ___;\n        Sendung s3 = ___;\n        s1.anzeigen();\n        ___\n    }\n}")], [p("Fast fertig:"), code("Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\nSendung s2 = new Sendung(\"Café Morgenrot\", 2.0);\nSendung s3 = new Sendung(\"Autohaus Ruhrblick GmbH\", 6.0);\ns1.anzeigen();\n___\n___")]],
+        tip3s: [p("Die drei Sendungen sind angelegt wie s1. Jetzt ruft jede Sendung anzeigen() auf.")],
+        solution: [code("public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\n        Sendung s2 = new Sendung(\"Café Morgenrot\", 2.0);\n        Sendung s3 = new Sendung(\"Autohaus Ruhrblick GmbH\", 6.0);\n        s1.anzeigen();\n        s2.anzeigen();\n        s3.anzeigen();\n    }\n}", "VersandTest.java", "Zweirad Brenner: 1.5 kg, 4.5 Euro\nCafé Morgenrot: 2.0 kg, 4.5 Euro\nAutohaus Ruhrblick GmbH: 6.0 kg, 7.5 Euro")] }),
+      T("A7", 7, "experte", "Sperrgut erkennen", 6, { vh: [2, 3], pc: true, x: L("Über 31.5 kg ist eine Sendung Sperrgut. Schreiben Sie `istSperrgut()`. Sie gibt true oder false zurück.", "Sendungen über 31.5 kg sind Sperrgut und gehen per Spedition. Schreiben Sie die Methode `istSperrgut()`, die true oder false zurückgibt. Zeichnen Sie dazu ein Struktogramm auf Papier."), items: [
+        codeFb("Ihre Methode:", "", [ck("public\\s+boolean\\s+istSperrgut\\s*\\(\\s*\\)", "Methodenkopf mit boolean", "public boolean istSperrgut()"), ck("gewicht\\s*>\\s*31\\.5", "Grenze 31.5 mit >", "gewicht > 31.5")], [["gewicht\\s*>=\\s*31\\.5", "Genau 31.5 kg ist noch ein Paket. „Über 31.5 kg“ heißt `>`."]]),
+        fld("b", "b", "Was liefert `istSperrgut()` bei genau 31.5 kg?", { accept: ["false"], fb: [["true", "31.5 > 31.5 ist falsch. Genau 31.5 kg ist noch kein Sperrgut."]] })],
+        tips: ["Die Methode liefert einen Wahrheitswert. Ein Vergleich ist selbst schon true oder false.", [code("public boolean istSperrgut()\n{\n    return ___;\n}")], [p("Vergleichen Sie gewicht mit 31.5. „Über“ heißt …"), code("return gewicht ___ 31.5;")]],
+        solution: [code("public boolean istSperrgut()\n{\n    return gewicht > 31.5;\n}"), p("b) false"), p("Auch richtig: mit if/else true bzw. false zurückgeben.")] }),
+      T("A8", 8, "experte", "Zwei Bedingungen verbinden", 6, { vh: [1, 2], x: L("Ein Päckchen wiegt mehr als 0 kg und höchstens 2 kg. Welche Bedingung passt?", "Ein gültiges Päckchen wiegt mehr als 0 kg und höchstens 2 kg. Wählen Sie die passende Bedingung und begründen Sie."), items: [
+        Object.assign(mc("a", "a", "Welche Bedingung beschreibt ein gültiges Päckchen?", ["gewicht > 0 && gewicht <= 2", "gewicht > 0 || gewicht <= 2", "0 < gewicht <= 2", "gewicht > 0 & <= 2"], 0), { why: [null, "Mit || (oder) reicht eine der beiden Bedingungen. Dann wäre auch −3 kg ein Päckchen, weil −3 <= 2 stimmt.", "So schreibt man es in Mathe. Java braucht zwei Vergleiche, verbunden mit &&.", "Nach && muss wieder ein vollständiger Vergleich stehen: gewicht <= 2."] }),
+        opn("b", "b", "Wozu braucht Herr Nowak die Prüfung auf „mehr als 0 kg“?")],
+        tips: ["&& heißt „und“: Beide Bedingungen müssen stimmen. || heißt „oder“: Eine reicht.", "Prüfen Sie jede Möglichkeit mit gewicht = −3. Welche Bedingung lässt −3 kg nicht durch?", "Richtig ist eine Bedingung mit && und zwei vollständigen Vergleichen. Für b): Was passiert, wenn jemand 0 oder −3 eintippt?"],
+        solution: [p("a) `gewicht > 0 && gewicht <= 2`"), p("b) Ein Gewicht von 0 kg oder weniger ist ein Tippfehler. Ohne Prüfung würde das Programm dafür trotzdem 4.5 Euro berechnen.")] })],
     quiz: [
-      mq("Wann wird der else-Block ausgeführt?", ["wenn die Bedingung false ist", "immer", "wenn die Bedingung true ist", "nie"], 0, "else = sonst."),
-      mq("Welche Bedingung passt zu „ab 1000 Euro“?", ["netto >= 1000", "netto > 1000", "netto == 1000", "netto => 1000"], 0, "„ab“ schließt die Grenze ein."),
-      mq("Welcher Testfall ist ein Grenzwert für „ab 1000“?", ["1000.0", "500.0", "5000.0", "0.0"], 0, "Direkt an der Grenze testen."),
-      mq("Was ist falsch an `if (netto >= 1000);`?", ["Das Semikolon beendet das if sofort.", "Es fehlt ein else.", ">= ist kein Operator.", "Nichts."], 0, "Kein Semikolon nach der Bedingung.")],
-    reflexion: { q: "Warum ist der Fall „genau 1000 Euro“ der wichtigste Testfall?", a: "Hier entscheidet sich, ob >= oder > programmiert wurde. Genau dort lag auch der Fehler beim Angebot für das Café Morgenrot." }
-  }, LK("Die Lernenden implementieren die Rabattregel mit if und else, stellen sie als Struktogramm dar und testen mit Grenzwerten.",
-    ablaufK(true, "Erste Stunde der Reihe: Haupt-Lernsituation gemeinsam lesen, das fehlerhafte Angebot (genau 1000 €) besprechen: Was heißt „ab“?", "Verzweigung, Vergleichsoperatoren, Struktogramm an der Tafel, Grenzwerttest.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im neuen Projekt wheresoft-angebote.", "Aufgabe 6 vorstellen (Soll-Ist-Vergleich), Fehler der Stunde (> statt >=), Kernsatz, Blitzcheck, Exit-Ticket."),
-    "Semikolon nach if (…). = statt ==. > statt >= (Grenzfall 1000). else mit Bedingung. Testfälle ohne Grenzwerte.", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-angebote“ – darin entsteht die ganze Reihe." })];
+      mq("Was passiert bei `if (gewicht <= 2)` mit gewicht = 2.0?", ["Der if-Zweig läuft.", "Der else-Zweig läuft.", "Beide Zweige laufen.", "Keiner läuft."], 0, "2.0 <= 2 ist true."),
+      mq("Welche Zeile ist korrekt?", ["else", "else (gewicht > 2)", "else if;", "else {gewicht > 2}"], 0, "else hat keine Bedingung."),
+      mq("Welcher Operator bedeutet „mindestens“?", [">=", "=>", ">", "=="], 0, "mindestens = größer oder gleich."),
+      mq("Mit welchen Werten testen Sie die Grenze 2 kg am besten?", ["1.5, 2.0 und 2.1", "1, 5 und 10", "nur 2.0", "0 und 100"], 0, "Unter, auf und über der Grenze.")],
+    reflexion: { q: "Warum reicht es nicht, ein Programm nur mit „normalen“ Werten wie 1 kg oder 8 kg zu testen?", a: "Fehler wie < statt <= zeigen sich nur genau an der Grenze. Darum testet man den Grenzwert und knapp daneben." }
+  }, LK("Die Lernenden programmieren eine Verzweigung mit if und else in der Klasse Sendung, formulieren Bedingungen mit Vergleichsoperatoren und testen Grenzwerte.",
+    ablaufK(true, "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen, Herrn Nowaks Preisliste und die falsch berechnete Sendung (genau 2,0 kg) zeigen.", "if und else, Struktogramm, Vergleichsoperatoren, Grenzwerte testen.", "Basis: Aufgaben 1–3 (Sortieren, Puzzle, BlueJ). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (< statt <=), Kernsatz, Blitzcheck, Exit-Ticket."),
+    "< statt <= an der Grenze. else mit Bedingung. Semikolon nach if (…). = statt == in der Bedingung. =< statt <=.", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-versand“ – darin entsteht die ganze Reihe. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information." })];
 
-  /* ===================== M11 else if und switch-case ===================== */
+  /* ===================== E11 else if und switch ===================== */
   sheets["12.1-E11"] = [{
-    situation: "Die Rabattstaffel hat mehr als zwei Stufen.",
-    ziel: { e: "Am Ende der Stunde berechnet Ihr Angebot den Rabatt nach der ganzen Staffel und nach der Kundengruppe.", s: "Am Ende der Stunde können Sie mehrere Fälle mit else if und switch-case unterscheiden und Texte richtig vergleichen.", f: "Am Ende der Stunde können Sie Mehrfachverzweigungen mit else if und switch-case implementieren, die Reihenfolge der Bedingungen begründen und Strings mit equals vergleichen." },
-    ichkann: ["Ich kann mehrere Fälle mit else if unterscheiden und die richtige Reihenfolge wählen.", "Ich kann eine [[switch-case|Mehrfachauswahl mit switch]] schreiben (case, break, default).", "Ich kann erklären, warum man Texte mit equals vergleicht."],
+    situation: "Die ganze Preisliste – und dazu Express und Abholung.",
+    ziel: { e: "Am Ende der Lerneinheit können Sie mehr als zwei Fälle mit else if unterscheiden. Sie können mit switch auf eine Auswahl reagieren.", s: "Am Ende der Lerneinheit können Sie Mehrfachverzweigungen mit else if und switch-case programmieren und begründen, wann welche Form passt." },
+    ichkann: ["Ich kann eine Preisstaffel mit else if programmieren.", "Ich kann eine [[switch-case|Mehrfachauswahl mit switch]] schreiben.", "Ich kann erklären, warum nach jedem case ein break steht."],
     begriffe: ["Verzweigung", "switch-case", "Struktogramm", "Testfall"],
     einstieg: [
-      mc("a", "a", "Was gibt `berechneRabattProzent()` aus Stunde 1 bei netto = 6000 zurück?", ["3.0", "5.0", "0.0"], 0),
-      opn("b", "b", "Schauen Sie auf die Rabattstaffel. Was müsste bei 6000 Euro herauskommen?")],
-    einstiegLsg: [ul(["a) 3.0 – die Regel kennt nur eine Stufe.", "b) 5 % (ab 5000 €), bei Stammkunden 6 %, bei Großkunden 7 %."])],
+      mc("a", "a", L("Was liefert `berechneKosten()` bei 2.0 kg, wenn die Regel `gewicht <= 2` lautet?", "Welche Kosten liefert die Regel aus der letzten Lerneinheit für genau 2.0 kg?"), ["4.5", "7.5", "0", "12.0"], 0),
+      opn("b", "b", L("Die Preisliste hat vier Gewichtsstufen. Warum reicht if und else allein nicht?", "Die vollständige Preisliste hat vier Gewichtsstufen. Warum reicht eine einfache Verzweigung mit if und else nicht aus?"))],
+    einstiegLsg: [ul(["a) 4.5", "b) if und else unterscheiden nur zwei Fälle. Für vier Stufen braucht man mehrere Bedingungen nacheinander."])],
     info: [
       sec("Mehrere Fälle mit else if", [
-        code("double prozent;\nif (netto >= 5000)\n{\n    prozent = 5;\n}\nelse if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= 500)\n{\n    prozent = 2;\n}\nelse\n{\n    prozent = 0;\n}"),
-        p(L("Java prüft die Bedingungen von oben nach unten. Die **erste wahre** Bedingung gewinnt. Alle anderen werden übersprungen.", "Java prüft die Bedingungen von oben nach unten. Der Block der **ersten wahren** Bedingung wird ausgeführt, alle weiteren werden übersprungen.", "Die Bedingungen werden sequenziell geprüft; nur der Zweig der ersten zutreffenden Bedingung wird ausgeführt.")),
+        p(L("Herr Nowaks Preisliste hat vier Stufen. Mit **else if** prüft Java eine Bedingung nach der anderen. Die erste wahre gewinnt.", "Herrn Nowaks Preisliste hat vier Gewichtsstufen. Mit `else if` prüft Java die Bedingungen der Reihe nach – die **erste** wahre Bedingung entscheidet, alle weiteren werden übersprungen.")),
+        table(["**Gewicht**", "**Kosten**"], [["bis 2 kg", "4,50 €"], ["bis 10 kg", "7,50 €"], ["bis 31,5 kg", "12,00 €"], ["darüber (Spedition)", "45,00 €"]]),
+        code(STAFFEL.replace(/^ {8}/gm, ""), "Rumpf von berechneKosten() – Teil 1"),
         NSD11,
-        box("achtung", L("Die größte Grenze muss **oben** stehen. Steht `netto >= 500` oben, bekommen auch 6000 Euro nur 2 %.", "Die Reihenfolge entscheidet: Die größte Grenze muss zuerst geprüft werden. Stünde `netto >= 500` oben, wäre diese Bedingung auch bei 6000 € wahr – es gäbe nur 2 %.", "Bei absteigend geprüften Schwellen muss die größte Schwelle zuerst stehen, sonst sind die folgenden Zweige unerreichbar."))]),
+        box("merke", L("Die Reihenfolge zählt. Prüft man zuerst `<= 31.5`, kostet auch 1 kg schon 12 Euro.", "Die Reihenfolge der Bedingungen ist entscheidend: Stünde `gewicht <= 31.5` oben, wäre diese Bedingung auch für 1 kg wahr – und jedes Päckchen kostete 12 Euro."))]),
       sec("Mehrfachauswahl mit switch-case", [
-        p(L("Für die Kundengruppe gibt es feste Werte: N, S oder G. Dafür ist **switch** praktisch.", "Für die Kundengruppe gibt es feste Werte – „N“, „S“ oder „G“. Für solche Fälle ist `switch` übersichtlicher als viele else if.", "Bei Vergleichen eines Ausdrucks mit festen Werten ist `switch` übersichtlicher.")),
-        code(SWITCH.replace(/^ {8}/gm, "")),
-        ul([L("`case \"S\":` ist ein Fall. Danach stehen die Anweisungen.", "Jeder `case` nennt einen Wert. Passt der Wert, laufen die Anweisungen dahinter.", "Jeder `case` vergleicht mit einem konstanten Wert."), L("`break;` beendet den switch. Ohne break läuft Java in den nächsten Fall weiter.", "`break;` beendet den switch. Fehlt es, läuft die Ausführung in den nächsten Fall weiter.", "`break;` beendet den switch. Ohne `break` läuft die Ausführung im nächsten Fall weiter (fall-through)."), L("`default:` gilt für alle anderen Werte.", "`default:` gilt für alle anderen Werte (hier: Neukunden).", "`default` behandelt alle übrigen Werte.")]),
-        NSDSW]),
-      sec("Texte vergleichen", [
-        box("achtung", L("Texte vergleicht man mit **equals**: `gruppe.equals(\"S\")`. `==` geht bei Text oft schief.", "Texte (Strings) vergleicht man mit **equals**: `gruppe.equals(\"S\")`. `==` vergleicht bei Objekten, ob es dasselbe Objekt ist, nicht ob der Text gleich ist – das geht oft schief. `switch` vergleicht Texte automatisch richtig.", "Strings sind Objekte: `==` vergleicht Referenzen, `equals` den Inhalt. `switch` über Strings nutzt intern `equals`."))]),
-      sec("Die erweiterte Klasse Angebot", [code(M11_KLASSE, "Angebot.java"), UML11])],
+        p(L("Neu ist die Versandart: S = Standard, E = Express, A = Abholung. Express kostet 7,50 Euro mehr. Abholung kostet nichts. Für so eine Auswahl gibt es **switch**.", "Zusätzlich gibt es drei Versandarten: S (Standard), E (Express, 7,50 Euro Zuschlag) und A (Abholung, kostenlos). Wird ein Wert mit mehreren festen Möglichkeiten verglichen, ist `switch` übersichtlicher als viele `else if`.")),
+        code(SWITCH.replace(/^ {8}/gm, ""), "Rumpf von berechneKosten() – Teil 2"),
+        NSDSW,
+        ul([L("Hinter `case` steht ein möglicher Wert.", "Hinter `case` steht ein möglicher Wert, gefolgt von einem Doppelpunkt."),
+          L("`break` beendet den switch. Ohne break läuft Java in den nächsten case weiter.", "`break` beendet den switch. Fehlt es, läuft Java in den nächsten case weiter („Durchfallen“)."),
+          L("`default` gilt für alle anderen Werte.", "`default` fängt alle übrigen Werte ab – hier Standardversand ohne Zuschlag.")]),
+        box("achtung", L("Texte stehen in doppelten Anführungszeichen: `case \"E\":`", "Die Versandart ist ein String, darum `case \"E\":` mit doppelten Anführungszeichen. Texte vergleicht man außerhalb von switch mit `equals`: `art.equals(\"E\")`, nicht mit `==`."))]),
+      sec("Die erweiterte Klasse Sendung", [code(E11_KLASSE, "Sendung.java"), code("Sendung s = new Sendung(\"Zweirad Brenner\", 8.0, \"E\");\ns.anzeigen();", "in main", "Zweirad Brenner: 8.0 kg, 15.0 Euro"), UML11])],
     aufgaben: [
-      T("A1", 1, "basis", "Welcher Zweig läuft?", 4, { vh: [1], x: L("Schauen Sie auf die Staffel mit else if. Wie viel Prozent gibt es?", "Bestimmen Sie mit der Staffel (else if) den Prozentsatz – noch ohne Kundengruppe.", "Ermitteln Sie den Prozentsatz der Staffel ohne Gruppenzuschlag."), items: [
-        fld("a", "a", "netto = 750", { num: 2 }), fld("b", "b", "netto = 4999.99", { num: 3 }), fld("c", "c", "netto = 5000", { num: 5 }), fld("d", "d", "netto = 300", { num: 0 })],
-        hints: ["Von oben nach unten prüfen – die erste wahre Bedingung gewinnt."], solution: [p("a) 2 b) 3 c) 5 d) 0")] }),
-      T("A2", 2, "basis", "Lückencode: die Staffel", 5, { vh: [3], produkt: true, x: L("Füllen Sie die Lücken.", "Ergänzen Sie die Lücken.", "Vervollständigen Sie die Staffel."), items: [
-        { id: "a", type: "gaps", code: "if (netto >= ⟦⟧)\n{\n    prozent = 5;\n}\n⟦⟧ (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= ⟦⟧)\n{\n    prozent = 2;\n}\n⟦⟧\n{\n    prozent = 0;\n}", gaps: [["5000"], ["else if"], ["500"], ["else"]] }],
-        hints: ["Die größte Grenze steht oben."], solution: [code(STAFFEL.replace(/^ {8}/gm, ""))] }),
-      T("A3", 3, "basis", "Die Staffel in BlueJ", 8, { vh: [3], pc: true, produkt: true, x: L("Ändern Sie `berechneRabattProzent()` in Ihrer Klasse Angebot. Benutzen Sie die ganze Staffel. Testen Sie mit 750, 1200 und 6000 Euro.", "Ändern Sie `berechneRabattProzent()` so, dass die ganze Staffel gilt (noch ohne Kundengruppe). Testen Sie per Rechtsklick mit 750, 1200 und 6000 Euro.", "Implementieren Sie die vollständige Staffel und testen Sie interaktiv."), items: [
-        codeIt("Ihre Methode:", "", [ck("netto\\s*>=\\s*5000[\\s\\S]*else\\s+if\\s*\\(\\s*netto\\s*>=\\s*1000[\\s\\S]*else\\s+if\\s*\\(\\s*netto\\s*>=\\s*500", "Staffel in richtiger Reihenfolge", "Reihenfolge: 5000, dann 1000, dann 500"), ck("else\\s*\\{", "letzter else-Zweig", "Ergänzen Sie else für 0 %.")]),
-        chk("d", "Getestet:", ["750 € → 2.0", "1200 € → 3.0", "6000 € → 5.0"])],
-        hints: ["Nutzen Sie eine Variable prozent und am Ende return prozent;"], solution: [code("public double berechneRabattProzent()\n{\n" + STAFFEL.replace(/^ {4}/gm, "") + "    return prozent;\n}")] }),
-      T("A4", 4, "standard", "Testfälle mit Kundengruppe", 6, { vh: [4], x: L("Berechnen Sie die erwarteten Werte mit Staffel und Gruppe.", "Ermitteln Sie die erwarteten Ergebnisse – Staffel plus Zuschlag der Kundengruppe.", "Ermitteln Sie die Sollwerte (Staffel plus Gruppenzuschlag)."), items: [
-        { id: "a", type: "trace", head: ["netto", "gruppe", "Prozent", "Rabatt", "Endbetrag"], rows: [["750.0", "N", "2.0", "15.0", "735.0"], ["1200.0", "S", "4.0", "48.0", "1152.0"], ["5000.0", "G", "7.0", "350.0", "4650.0"], ["300.0", "S", "1.0", "3.0", "297.0"]] }],
-        hints: ["S: +1 Prozentpunkt, G: +2 Prozentpunkte, N: nichts.", "Auch unter 500 € bekommen Stammkunden 1 %."], solution: [p("750/N: 2.0 · 15.0 · 735.0 — 1200/S: 4.0 · 48.0 · 1152.0 — 5000/G: 7.0 · 350.0 · 4650.0 — 300/S: 1.0 · 3.0 · 297.0")] }),
-      T("A5", 5, "standard", "Fehlersuche", 7, { vh: [4], x: L("Klicken Sie die falschen Zeilen an.", "Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren Sie die vier Fehler."), items: [
-        { id: "a", type: "bugs", lines: ["if (netto >= 500)", "{ prozent = 2; }", "else if (netto >= 5000)", "{ prozent = 5; }", "switch (gruppe)", "{", "    case \"S\"", "        prozent = prozent + 1;", "    case \"G\":", "        prozent = prozent + 2;", "        break;", "}"], errors: { "1": "Reihenfolge: zuerst die größte Grenze (5000)", "7": "Doppelpunkt fehlt: case \"S\":", "8": "break fehlt danach – sonst läuft S in G weiter" } },
-        opn("b", null, "Notieren Sie die Korrekturen.", { core: false })],
-        hints: ["Prüfen Sie die Reihenfolge der Grenzen.", "Jeder case endet mit Doppelpunkt; jeder Fall braucht break."], solution: [ul(["Zeile 1/3: Grenzen tauschen, 5000 zuerst", "Zeile 7: `case \"S\":`", "nach Zeile 8: `break;`"])] }),
-      T("A6", 6, "standard", "Die Kundengruppe mit switch", 12, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie das Attribut `gruppe` in die Klasse Angebot. Ändern Sie den Konstruktor. Ergänzen Sie den switch. Ändern Sie AngebotTest: 750 N, 1200 S und 5000 G.", "Ergänzen Sie das Attribut `gruppe`, erweitern Sie den Konstruktor und ergänzen Sie in `berechneRabattProzent()` den switch. Passen Sie `AngebotTest` an: Testfälle 750 € N, 1200 € S, 5000 € G.", "Erweitern Sie die Klasse um die Kundengruppe (Attribut, Konstruktor, switch) und aktualisieren Sie die Testklasse."), items: [
-        codeIt("Ihre Klasse Angebot:", "", [ck("private\\s+String\\s+gruppe\\s*;", "Attribut gruppe", "private String gruppe;"), ck("public\\s+Angebot\\s*\\(\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*\\)", "Konstruktor mit drei Parametern", "public Angebot(String kunde, double netto, String gruppe)"), ck("switch\\s*\\(\\s*gruppe\\s*\\)", "switch über gruppe", "switch (gruppe)"), ck("break\\s*;", "break vorhanden", "Jeder Fall endet mit break;"), ck("default\\s*:", "default-Fall", "default: für Neukunden")], { out: "Rabatt: 15.0 Euro, Endbetrag: 735.0 Euro\nRabatt: 48.0 Euro, Endbetrag: 1152.0 Euro\nRabatt: 350.0 Euro, Endbetrag: 4650.0 Euro" })],
-        hints: ["new Angebot(\"Café Morgenrot\", 750.0, \"N\")", "Der switch steht nach der Staffel und vor return prozent;"], solution: [code(M11_KLASSE, "Angebot.java")] }),
-      T("A7", 7, "experte", "Logische Operatoren: das Begrüßungsgeschenk", 6, { vh: [3], x: L("Neukunden über 2000 Euro bekommen ein Geschenk. Schreiben Sie `bekommtGeschenk()`. Sie gibt true oder false zurück.", "Herr Wolff: „Neukunden mit einem Angebot über 2000 Euro bekommen ein Begrüßungsgeschenk.“ Schreiben Sie `bekommtGeschenk()` mit dem Operator `&&`.", "Implementieren Sie `bekommtGeschenk()` (Neukunde UND netto > 2000) mit logischen Operatoren."), items: [
-        codeIt("Ihre Methode:", "", [ck("&&", "Operator && benutzt", "Verbinden Sie beide Bedingungen mit &&."), ck("equals\\s*\\(\\s*\"N\"\\s*\\)", "Text mit equals verglichen", "gruppe.equals(\"N\")")]),
-        mc("b", "b", "Was liefert sie für 2500 € und Gruppe G?", ["false", "true"], 0)],
-        hints: ["&& heißt „und“: Beide Bedingungen müssen wahr sein.", "|| heißt „oder“, ! heißt „nicht“."], solution: [code("public boolean bekommtGeschenk()\n{\n    return gruppe.equals(\"N\") && netto > 2000;\n}"), p("b) false – die Gruppe ist nicht N.")] }),
-      T("A8", 8, "experte", "switch oder else if?", 6, { vh: [5], x: L("Wann nimmt man switch, wann else if? Begründen Sie an der Staffel und an der Gruppe.", "Begründen Sie, warum die Staffel mit else if und die Kundengruppe mit switch programmiert ist.", "Beurteilen Sie die Eignung von else if und switch für Staffel und Kundengruppe."), items: [opn("a", null, "Ihre Begründung:")],
-        hints: ["Kann man mit switch „ab 1000“ prüfen?"], solution: [p("Die Staffel prüft Bereiche („ab 1000“) – das geht nur mit Vergleichen, also else if. Die Gruppe hat wenige feste Werte – dafür ist switch übersichtlicher.")] })],
+      T("A1", 1, "basis", "Welcher Zweig läuft?", 4, { vh: [1], x: L("Welche Kosten berechnet die Preisstaffel? Ziehen Sie den Preis zum Gewicht.", "Ordnen Sie jedem Gewicht die Kosten zu, die die Preisstaffel (Standardversand) berechnet."), items: [
+        zuordnen("a", null, null, [["0.8 kg", "4.5 Euro"], ["7.0 kg", "7.5 Euro"], ["31.5 kg", "12.0 Euro", "31.5 kg ist genau die Grenze: gewicht <= 31.5 ist noch wahr."], ["40.0 kg", "45.0 Euro", "40 kg ist über allen Grenzen. Dann läuft der else-Zweig."]],
+          [{ x: "0.0 Euro", why: "0 Euro kostet nur die Abholung (Versandart A). Hier geht es um Standardversand." }])],
+        tips: ["Gehen Sie die Bedingungen von oben nach unten durch. Die erste wahre entscheidet.", "0.8 kg → 4.5 Euro. 7.0 kg: Ist 7.0 <= 2? Nein. Ist 7.0 <= 10? …", "Drei sind klar. Bei 31.5 kg: Ist `31.5 <= 31.5` wahr?"],
+        solution: [ul(["0.8 kg → 4.5 Euro", "7.0 kg → 7.5 Euro", "31.5 kg → 12.0 Euro", "40.0 kg → 45.0 Euro"])] }),
+      T("A2", 2, "basis", "Lücken in der Preisstaffel", 5, { vh: [3], x: L("Füllen Sie die Lücken mit den Bausteinen. Nicht alle passen.", "Vervollständigen Sie die Preisstaffel. Einige Bausteine sind Ablenker."), items: [
+        dgaps("a", null, null, "double kosten;\nif (gewicht ⟦⟧ 2)\n{\n    kosten = 4.5;\n}\n⟦⟧ (gewicht <= 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= ⟦⟧)\n{\n    kosten = 12.0;\n}\n⟦⟧\n{\n    kosten = 45.0;\n}", ["<=", "else if", "31.5", "else"],
+          [{ x: "=<", why: "`=<` gibt es nicht. Es heißt `<=`." }, { x: "if", why: "Ein neues `if` ohne `else` würde immer zusätzlich geprüft. Für die Staffel braucht man `else if`." }, { x: "elseif", why: "In Java schreibt man `else if` getrennt." }, { x: "else (gewicht > 31.5)", why: "`else` hat keine Bedingung." }])],
+        tips: ["Oben steht der Vergleich „bis 2“. Die mittleren Stufen beginnen mit `else if`, die letzte mit `else`.", [p("Zwei Lücken sind schon gefüllt:"), code("if (gewicht <= 2)\n…\n___ (gewicht <= 10)\n…\nelse if (gewicht <= 31.5)\n…\n___")], [p("Nur noch die letzte Lücke ist offen. Sie gilt für alles über 31.5 kg und hat keine Bedingung.")]],
+        solution: [code(STAFFEL.replace(/^ {8}/gm, ""))] }),
+      T("A3", 3, "basis", "Die Preisstaffel in BlueJ", 8, { vh: [3], pc: true, produkt: true, x: L("Bauen Sie die Preisstaffel in `berechneKosten()` ein. Testen Sie mit 2, 10, 31.5 und 40 kg.", "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber."), items: [
+        codeFb("Ihre Methode berechneKosten():", "", [ck("if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)", "erste Stufe bis 2 kg", "if (gewicht <= 2)"), ck("else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*10(\\.0)?\\s*\\)", "zweite Stufe bis 10 kg", "else if (gewicht <= 10)"), ck("else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*31\\.5\\s*\\)", "dritte Stufe bis 31.5 kg", "else if (gewicht <= 31.5)"), ck("45(\\.0)?", "Spedition 45.0", "else { kosten = 45.0; }"), ck("return\\s+kosten\\s*;", "kosten wird zurückgegeben", "return kosten;")],
+          [["elseif", "Schreiben Sie `else if` getrennt."], ["if\\s*\\(\\s*gewicht\\s*<=\\s*31\\.5[\\s\\S]*if\\s*\\(\\s*gewicht\\s*<=\\s*2", "Die Reihenfolge stimmt nicht: Prüfen Sie zuerst die kleinste Grenze (2 kg)."], ["else\\s*\\(", "`else` hat keine Bedingung."]]),
+        chk("d", "In BlueJ getestet:", ["2 kg → 4.5", "10 kg → 7.5", "31.5 kg → 12.0", "40 kg → 45.0"])],
+        tips: ["Statt sofort `return` speichern Sie den Preis in der Variablen `kosten` und geben ihn am Ende zurück.", [p("Das Gerüst:"), code("double kosten;\nif (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (___)\n{\n    kosten = 7.5;\n}\nelse if (___)\n{\n    kosten = 12.0;\n}\nelse\n{\n    kosten = ___;\n}\nreturn kosten;")], [p("Fast fertig. Es fehlen nur die Bedingungen der beiden mittleren Stufen:"), code("else if (gewicht <= ___)\n…\nelse if (gewicht <= ___)")]],
+        tip3s: [p("Das Gerüst mit `kosten` und `return kosten;` steht. Ergänzen Sie die Bedingungen der Stufen in aufsteigender Reihenfolge der Grenzen.")],
+        solution: [code("public double berechneKosten()\n{\n" + STAFFEL.replace(/^ {4}/gm, "") + "    return kosten;\n}")] }),
+      T("A4", 4, "standard", "Testfälle mit Versandart", 6, { vh: [1], x: L("Was kostet der Versand? Rechnen Sie mit Staffel und Versandart.", "Bestimmen Sie die Kosten für jeden Testfall: erst die Staffel, dann der switch."), items: [
+        { id: "a", type: "trace", head: ["gewicht", "art", "nach der Staffel", "nach dem switch"], rows: [["1.5", "=\"S\"", "4.5", "4.5"], ["8.0", "=\"E\"", "7.5", "15.0"], ["20.0", "=\"A\"", "12.0", "0"], ["35.0", "=\"E\"", "45.0", "52.5"]] }],
+        tips: ["Erst die Staffel: Welche Stufe passt zum Gewicht? Dann der switch: E +7.5, A → 0, sonst unverändert.", "Zeile 1: 4.5 und 4.5. Zeile 2: Staffel 7.5, Express +7.5 → …", "Staffel: 4.5, 7.5, 12.0, 45.0. Nach dem switch: 4.5, 15.0, 0, … – was ergibt 45.0 + 7.5?"],
+        solution: [table(["gewicht", "art", "Staffel", "switch"], [["1.5", "S", "4.5", "4.5"], ["8.0", "E", "7.5", "15.0"], ["20.0", "A", "12.0", "0.0"], ["35.0", "E", "45.0", "52.5"]])] }),
+      T("A5", 5, "standard", "Fehlersuche im switch", 7, { vh: [4], x: L("Klicken Sie die Zeilen mit Fehlern an.", "Finden Sie die drei Fehler im switch."), items: [
+        { id: "a", type: "bugs", lines: ["switch (art)", "{", "    case 'E':", "        kosten = kosten + 7.5;", "    case \"A\":", "        kosten = 0;", "        break;", "    default", "        break;", "}"], errors: { "3": "art ist ein String: case \"E\": mit doppelten Anführungszeichen.", "4|5": "Nach dem Express-Zuschlag fehlt break; – sonst läuft Java in case \"A\" weiter und die Kosten werden 0.", "8": "Nach default fehlt der Doppelpunkt: default:" } },
+        opn("b", null, "Was kostet eine Express-Sendung mit 8 kg in diesem fehlerhaften Code (wenn er übersetzt würde)?", { core: false })],
+        tips: ["Prüfen Sie: Anführungszeichen, break und Doppelpunkte.", "Ein Fehler steckt in Zeile 3, einer in Zeile 8. Was fehlt zwischen dem Express-Zuschlag und case \"A\"?", "Zwei Fehler haben Sie. Lesen Sie den Express-Fall von oben nach unten: Wo endet er?"],
+        solution: [ul(["Zeile 3: `case \"E\":`", "Nach Zeile 4: `break;` fehlt", "Zeile 8: `default:`"]), p("b) 0 Euro: Ohne break läuft Java in case \"A\" weiter und setzt die Kosten auf 0.")] }),
+      T("A6", 6, "standard", "Die Versandart mit switch", 12, { vh: [3], pc: true, produkt: true, x: L("Ergänzen Sie in Sendung das Attribut `art` und den switch. Testen Sie: Zweirad Brenner 8 kg Express, Bäckerei Schmitz 40 kg Abholung.", "Erweitern Sie die Klasse Sendung um das Attribut `art` (Konstruktor mit drei Parametern) und den switch für die Versandart. Testen Sie in VersandTest: Zweirad Brenner, 8 kg, Express, und Bäckerei Schmitz, 40 kg, Abholung."), items: [
+        codeFb("Ihre Klasse Sendung (Ausschnitt) und VersandTest:", "", [ck("private\\s+String\\s+art\\s*;", "Attribut art", "private String art;"), ck("public\\s+Sendung\\s*\\(\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*\\)", "Konstruktor mit drei Parametern", "public Sendung(String empfaenger, double gewicht, String art)"), ck("switch\\s*\\(\\s*art\\s*\\)", "switch über art", "switch (art)"), ck("case\\s+\"E\"\\s*:[\\s\\S]*?break\\s*;", "Express mit break", "case \"E\": kosten = kosten + 7.5; break;"), ck("case\\s+\"A\"\\s*:", "Abholung", "case \"A\": kosten = 0; break;"), ck("new\\s+Sendung\\s*\\(\\s*\"Zweirad Brenner\"\\s*,\\s*8(\\.0)?\\s*,\\s*\"E\"\\s*\\)", "Testfall Express", "new Sendung(\"Zweirad Brenner\", 8.0, \"E\")")],
+          [["case\\s+'", "art ist ein String: doppelte Anführungszeichen, also case \"E\":"], ["art\\s*==\\s*\"", "Texte vergleicht man mit equals: art.equals(\"E\")."], ["default\\s*\\n", "Nach default fehlt der Doppelpunkt."]],
+          { out: "Zweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro" })],
+        tips: ["Drei Schritte: Attribut ergänzen, Konstruktor erweitern, switch vor `return kosten;` einfügen. Dann testen.", [p("Das Gerüst für den switch:"), code("switch (art)\n{\n    case \"E\":\n        kosten = ___;\n        break;\n    case ___:\n        kosten = 0;\n        break;\n    default:\n        break;\n}")], [p("Der switch fast fertig – nur der Express-Zuschlag fehlt:"), code("case \"E\":\n    kosten = ___;\n    break;")]],
+        tip3s: [p("Attribut, Konstruktor und switch-Gerüst stehen. Ergänzen Sie im Express-Fall die Rechnung mit dem Zuschlag von 7.5 Euro.")],
+        solution: [code(E11_KLASSE, "Sendung.java"), code("Sendung s1 = new Sendung(\"Zweirad Brenner\", 8.0, \"E\");\nSendung s2 = new Sendung(\"Bäckerei Schmitz\", 40.0, \"A\");\ns1.anzeigen();\ns2.anzeigen();", "in VersandTest", "Zweirad Brenner: 8.0 kg, 15.0 Euro\nBäckerei Schmitz: 40.0 kg, 0.0 Euro")] }),
+      T("A7", 7, "experte", "Kein Express für Sperrgut", 6, { vh: [2, 3], pc: true, x: L("Express gibt es nur bis 31.5 kg. Schreiben Sie `pruefeVersandart()`. Sie gibt eine Meldung aus, wenn Express und über 31.5 kg.", "Express ist nur bis 31.5 kg möglich. Schreiben Sie die Methode `pruefeVersandart()`: Ist die Versandart Express und die Sendung schwerer als 31.5 kg, gibt sie „Express nicht möglich: Sperrgut.“ aus."), items: [
+        codeFb("Ihre Methode:", "", [ck("public\\s+void\\s+pruefeVersandart\\s*\\(\\s*\\)", "Methodenkopf", "public void pruefeVersandart()"), ck("art\\.equals\\s*\\(\\s*\"E\"\\s*\\)", "Text mit equals verglichen", "art.equals(\"E\")"), ck("&&", "beide Bedingungen mit &&", "Verbinden Sie beide Bedingungen mit &&."), ck("gewicht\\s*>\\s*31\\.5", "Grenze 31.5", "gewicht > 31.5")], [["art\\s*==\\s*\"E\"", "Mit == vergleicht Java nicht den Text. Nutzen Sie art.equals(\"E\")."], ["\\|\\|", "Mit || reicht eine Bedingung. Dann bekäme auch jedes Express-Päckchen die Meldung."]])],
+        tips: ["Zwei Bedingungen müssen beide gelten: Express und schwerer als 31.5 kg.", [code("public void pruefeVersandart()\n{\n    if (___ && ___)\n    {\n        System.out.println(\"Express nicht möglich: Sperrgut.\");\n    }\n}")], [p("Die zweite Bedingung ist `gewicht > 31.5`. Wie vergleichen Sie den Text art mit \"E\"?"), code("if (___ && gewicht > 31.5)")]],
+        solution: [code("public void pruefeVersandart()\n{\n    if (art.equals(\"E\") && gewicht > 31.5)\n    {\n        System.out.println(\"Express nicht möglich: Sperrgut.\");\n    }\n}")] }),
+      T("A8", 8, "experte", "switch oder else if?", 6, { vh: [5], x: L("Wann nimmt man switch, wann else if? Ordnen Sie zu und begründen Sie.", "Ordnen Sie die Fälle zu und begründen Sie, wann switch und wann else if passt."), items: [
+        gruppen("a", null, null, [["else if", ["Gewicht in Stufen (bis 2, bis 10 …)", "Bestellwert ab 500 Euro versandkostenfrei"]], ["switch", ["Versandart S, E oder A", "Menüauswahl 1, 2 oder 0"]]],
+          { "Gewicht in Stufen (bis 2, bis 10 …)": "Bereiche wie „bis 10 kg“ kann switch nicht prüfen, nur feste Werte.", "Bestellwert ab 500 Euro versandkostenfrei": "„ab 500“ ist ein Bereich. Dafür braucht man einen Vergleich mit >=.", "Versandart S, E oder A": "Drei feste Werte – genau dafür ist switch gemacht.", "Menüauswahl 1, 2 oder 0": "Feste Zahlen als Auswahl – passt zu switch." }),
+        opn("b", "b", "Formulieren Sie eine Regel: Wann nehmen Sie switch, wann else if?")],
+        tips: ["switch vergleicht einen Wert mit festen Möglichkeiten. else if kann beliebige Bedingungen prüfen, auch Bereiche.", "Bei „bis 10 kg“ und „ab 500 Euro“ geht es um Bereiche. Wie ist es bei S, E, A und 1, 2, 0?", "Bereiche → else if. Feste Werte → switch. Formulieren Sie das als Satz mit „wenn …, dann …“."],
+        solution: [ul(["else if: Gewichtsstufen, Bestellwert ab 500 Euro", "switch: Versandart, Menüauswahl"]), p("b) Wenn ein Wert mit wenigen festen Möglichkeiten verglichen wird, ist switch übersichtlicher. Bei Bereichen oder zusammengesetzten Bedingungen braucht man else if.")] })],
     quiz: [
-      mq("Welcher Zweig läuft bei else if?", ["der Zweig der ersten wahren Bedingung", "alle wahren Zweige", "der letzte Zweig", "immer else"], 0, "Erste wahre Bedingung gewinnt."),
-      mq("Was passiert ohne break im switch?", ["Die Ausführung läuft in den nächsten Fall weiter.", "Der switch endet sofort.", "Java meldet immer einen Fehler.", "default wird übersprungen."], 0, "Fall-through."),
-      mq("Wie vergleicht man Texte richtig?", ["gruppe.equals(\"S\")", "gruppe == \"S\"", "gruppe = \"S\"", "equals(gruppe, S)"], 0, "Strings mit equals."),
-      mq("Warum steht `netto >= 5000` ganz oben?", ["Sonst wäre schon eine kleinere Grenze wahr.", "Weil 5000 die größte Zahl ist.", "Java verlangt absteigende Zahlen.", "Ist egal."], 0, "Reihenfolge entscheidet.")],
-    reflexion: { q: "Welcher Fehler aus dem Angebot für Zweirad Brenner wäre jetzt nicht mehr passiert, und warum?", a: "Der vergessene Stammkundenzuschlag: Der switch addiert für S automatisch einen Prozentpunkt." }
-  }, LK("Die Lernenden implementieren die Rabattstaffel mit else if und den Gruppenzuschlag mit switch-case und begründen die Reihenfolge der Bedingungen.",
-    ablaufK(false, "Rabattstaffel und das Angebot an Zweirad Brenner: Was fehlt der Regel aus Stunde 1?", "else if mit Reihenfolge, switch-case mit break und default, equals; Struktogramme.", "Aufgaben 1–6; 3 und 6 am Rechner.", "Aufgabe 6 vorstellen, Fehler der Stunde (falsche Reihenfolge), Blitzcheck, Exit-Ticket."),
-    "Falsche Reihenfolge der Grenzen. break vergessen. Doppelpunkt nach case vergessen. Strings mit == verglichen. Konstruktor geändert, aber Aufrufe in AngebotTest nicht angepasst.")];
+      mq("Welche Kosten liefert die Staffel für 10.0 kg (Standard)?", ["7.5", "4.5", "12.0", "45.0"], 0, "10.0 <= 10 ist wahr."),
+      mq("Was passiert, wenn nach einem case das break fehlt?", ["Java läuft in den nächsten case weiter.", "Das Programm stürzt ab.", "Der switch wird übersprungen.", "Nichts, break ist freiwillig."], 0, "Ohne break „fällt“ Java durch."),
+      mq("Wie vergleicht man den Text art mit \"E\" in einem if?", ["art.equals(\"E\")", "art == \"E\"", "art = \"E\"", "art.equals('E')"], 0, "Texte vergleicht man mit equals."),
+      mq("Warum steht `gewicht <= 2` vor `gewicht <= 10`?", ["Die erste wahre Bedingung entscheidet.", "Java sortiert die Bedingungen selbst.", "Das ist egal.", "Wegen der Lesbarkeit."], 0, "Sonst wäre schon <= 10 für 1 kg wahr.")],
+    reflexion: { q: "Erklären Sie an Herrn Nowaks Preisliste, warum die Reihenfolge der else-if-Bedingungen wichtig ist.", a: "Java nimmt die erste wahre Bedingung. Stünde „bis 31,5 kg“ oben, würde auch ein Päckchen mit 1 kg 12 Euro kosten." }
+  }, LK("Die Lernenden programmieren eine Preisstaffel mit else if und die Versandart mit switch-case und begründen, wann welche Form passt.",
+    ablaufK(false, "Herrn Nowaks vollständige Preisliste: vier Stufen und drei Versandarten – reicht if/else?", "else if (Reihenfolge!), switch-case mit break und default, Texte mit equals vergleichen.", "Basis: Aufgaben 1–3. Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (break vergessen), Kernsatz, Blitzcheck, Exit-Ticket."),
+    "Reihenfolge der Bedingungen vertauscht. elseif zusammengeschrieben. break vergessen (Express wird zu Abholung). case 'E' statt case \"E\". Texte mit == verglichen.")];
 
-  /* ===================== M12 while und do-while ===================== */
+  /* ===================== E12 while und do-while ===================== */
   sheets["12.1-E12"] = [{
-    situation: "Das Menü soll immer wiederkommen.",
-    ziel: { e: "Am Ende der Stunde hat Ihr Angebotsrechner ein Menü. Es kommt immer wieder, bis man 0 tippt.", s: "Am Ende der Stunde können Sie mit do-while ein Menü wiederholen und mit while falsche Eingaben abfangen.", f: "Am Ende der Stunde können Sie fuß- und kopfgesteuerte Schleifen implementieren, unterscheiden und gegen Endlosschleifen absichern." },
-    ichkann: ["Ich kann ein Menü mit [[do-while]] wiederholen.", "Ich kann mit einer while-Schleife eine Eingabe so lange abfragen, bis sie stimmt.", "Ich kann kopf- und fußgesteuerte Schleifen unterscheiden."],
+    situation: "Herr Nowak will viele Sendungen hintereinander berechnen.",
+    ziel: { e: "Am Ende der Lerneinheit können Sie mit do-while ein Menü wiederholen. Sie können mit while eine falsche Eingabe neu abfragen.", s: "Am Ende der Lerneinheit können Sie Wiederholungen mit while und do-while programmieren und begründen, welche Schleife zu welcher Aufgabe passt." },
+    ichkann: ["Ich kann ein Menü mit [[do-while]] wiederholen.", "Ich kann eine Eingabe mit while so lange abfragen, bis sie gültig ist.", "Ich kann erklären, wann eine Schleife endet."],
     begriffe: ["do-while", "Verzweigung", "Struktogramm", "Variable"],
     einstieg: [
-      fld("a", "a", "Welchen Endbetrag liefert ein Angebot über 1200 € für Stammkunden (S)?", { num: 1152 }),
-      opn("b", "b", "Frau Seidel aus dem Vertrieb startet den Angebotsrechner für jedes Angebot neu. Was stört daran?")],
-    einstiegLsg: [ul(["a) 1152.0", "b) Bei 20 Angeboten am Tag muss sie das Programm 20-mal starten. Besser wäre ein Menü, das immer wiederkommt."])],
+      mc("a", "a", L("Was kostet eine Express-Sendung mit 8 kg?", "Welche Kosten berechnet die Klasse Sendung für 8 kg Express?"), ["15.0 Euro", "7.5 Euro", "12.0 Euro", "0 Euro"], 0),
+      opn("b", "b", L("Herr Nowak muss das Programm für jede Sendung neu starten. Und bei 0 kg rechnet es trotzdem. Was soll das Programm besser machen?", "Herr Nowak startet das Programm für jede Sendung neu, und bei einer Eingabe von 0 kg rechnet es einfach weiter. Was sollte das Programm stattdessen tun?"))],
+    einstiegLsg: [ul(["a) 15.0 Euro (7.5 + 7.5 Express)", "b) Das Menü sollte wiederkommen, bis er „Ende“ wählt, und bei 0 kg noch einmal fragen."])],
     info: [
       sec("Das Menü mit do-while", [
-        code("int wahl;\ndo\n{\n    System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    // … bei 1 ein Angebot berechnen …\n}\nwhile (wahl != 0);"),
-        ul([L("Der Block nach `do` läuft **mindestens einmal**.", "Der Block nach `do` wird **mindestens einmal** ausgeführt.", "Die do-while-Schleife ist **fußgesteuert**: Der Rumpf wird mindestens einmal ausgeführt."), L("Am Ende prüft Java: Ist `wahl != 0`? Dann geht es wieder nach oben.", "Am Ende prüft `while (wahl != 0)`: Solange die Bedingung wahr ist, beginnt der Block von vorn.", "Die Bedingung wird nach jedem Durchlauf geprüft."), L("Hinter `while (…)` steht hier ein **Semikolon**.", "Hinter `while (wahl != 0)` steht bei do-while ein **Semikolon**.", "Bei do-while endet die Anweisung mit `;`."), L("`wahl` steht **vor** dem do. Sonst kennt die Bedingung sie nicht.", "`int wahl;` steht **vor** `do` – sonst ist die Variable in der Bedingung unbekannt.", "Die Schleifenvariable muss außerhalb des Rumpfs deklariert sein (Gültigkeitsbereich).")]),
-        NSDDO]),
+        p(L("Ein Menü soll **mindestens einmal** erscheinen. Dann wiederholt es sich, bis man 0 tippt. Dafür gibt es **do-while**.", "Ein Menü soll **mindestens einmal** erscheinen und sich dann so lange wiederholen, bis Herr Nowak „0 = Ende“ wählt. Dafür gibt es die fußgesteuerte Schleife `do-while`: Die Bedingung wird erst **nach** dem Durchlauf geprüft.")),
+        code("int wahl;\ndo\n{\n    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    // …\n}\nwhile (wahl != 0);", "Menü"),
+        NSDDO,
+        box("achtung", L("Nach `while (wahl != 0)` steht bei do-while ein Semikolon.", "Bei `do-while` steht nach der Bedingung ein Semikolon: `while (wahl != 0);`"))]),
       sec("Eingaben prüfen mit while", [
-        code("double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n}"),
-        p(L("`while` prüft **zuerst**. Stimmt der Betrag schon, läuft die Schleife gar nicht.", "`while` prüft die Bedingung **vorher**. Ist der Betrag schon gültig, wird der Rumpf kein einziges Mal ausgeführt.", "Die while-Schleife ist **kopfgesteuert**; ihr Rumpf kann null-mal ausgeführt werden.")),
+        p(L("Tippt Herr Nowak 0 oder −3 kg, soll das Programm noch einmal fragen. So lange, bis die Eingabe stimmt. Dafür gibt es **while**.", "Tippt Herr Nowak 0 oder ein negatives Gewicht ein, soll das Programm erneut fragen – so lange, bis die Eingabe gültig ist. Dafür gibt es die kopfgesteuerte Schleife `while`: Die Bedingung wird **vor** jedem Durchlauf geprüft. Ist die erste Eingabe gleich richtig, läuft die Schleife gar nicht.")),
+        code("double gewicht = sc.nextDouble();\nwhile (gewicht <= 0)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}"),
         NSDWH,
-        table(["", "**while**", "**do-while**"], [["prüft …", "vor dem Durchlauf (kopfgesteuert)", "nach dem Durchlauf (fußgesteuert)"], ["läuft mindestens …", "0-mal", "1-mal"], ["typisch für …", "Eingabe prüfen", "Menü"]]),
-        box("achtung", L("In der Schleife muss sich etwas ändern. Sonst läuft sie endlos.", "Im Schleifenrumpf muss sich die Bedingung irgendwann ändern – sonst entsteht eine **Endlosschleife**. In BlueJ stoppen Sie sie mit Rechtsklick auf den Balken unten rechts → „Zurücksetzen“.", "Fehlt im Rumpf eine Änderung der Bedingungsvariablen, terminiert die Schleife nicht (Endlosschleife)."))]),
+        table(["", "**while**", "**do-while**"], [["Prüfung", "vor dem Durchlauf (Kopf)", "nach dem Durchlauf (Fuß)"], ["läuft …", "eventuell gar nicht", "mindestens einmal"], ["typisch für", "Eingabe prüfen", "Menü"]]),
+        box("merke", L("In der Schleife muss sich etwas ändern. Sonst läuft sie endlos.", "Im Schleifenrumpf muss sich die Bedingung ändern können (hier: neue Eingabe). Sonst entsteht eine **Endlosschleife**.")),
+        box("tipp", L("Kommazahlen tippen Sie im Terminal mit Komma ein: 2,5. Ganze Zahlen gehen immer.", "Kommazahlen tippen Sie im BlueJ-Terminal auf deutschen Rechnern mit Komma ein (2,5). Ganze Zahlen wie 3 funktionieren immer."))]),
       sec("Das Menüprogramm", [
-        code(MENUE12, "AngebotsMenue.java", "1 = Angebot berechnen, 0 = Ende\n> 1\nKunde:\n> Morgenrot\nNettobetrag:\n> -50\nBitte einen Betrag über 0 eingeben:\n> 1200\nGruppe (N, S oder G):\n> S\nRabatt: 4.0 % = 48.0 Euro\nEndbetrag: 1152.0 Euro\n1 = Angebot berechnen, 0 = Ende\n> 0\nAuf Wiedersehen!"),
-        box("tipp", L("`sc.next()` liest ein Wort. Das reicht für den Kundennamen ohne Leerzeichen und für die Gruppe.", "`sc.next()` liest ein einzelnes Wort ein – für die Gruppe und einen Kurznamen des Kunden reicht das, und die nextLine-Falle tritt nicht auf.", "`next()` liest das nächste Token; damit entfällt die nextLine-Problematik."))])],
+        p(L("Das ganze Programm: Es liest Empfänger und Gewicht ein und benutzt die Klasse Sendung.", "Das vollständige Programm liest Empfänger und Gewicht ein, prüft das Gewicht und nutzt die Klasse Sendung aus den letzten Lerneinheiten.")),
+        code(MENUE, "VersandMenue.java"),
+        out(LAUF)])],
     aufgaben: [
-      T("A1", 1, "basis", "Kopf oder Fuß?", 4, { vh: [1], x: L("Welche Schleife passt?", "Ordnen Sie zu.", "Ordnen Sie die Eigenschaften zu."), items: [
-        mc("a", "a", "prüft die Bedingung, bevor der Block läuft", ["while", "do-while"], 0), mc("b", "b", "läuft mindestens einmal", ["while", "do-while"], 1), mc("c", "c", "passt gut für ein Menü", ["while", "do-while"], 1), mc("d", "d", "kann 0-mal laufen", ["while", "do-while"], 0)],
-        hints: ["do-while: erst tun, dann prüfen."], solution: [p("a) while b) do-while c) do-while d) while")] }),
-      T("A2", 2, "basis", "Die Eingabeprüfung verfolgen", 5, { vh: [1], x: L("Frau Seidel tippt nacheinander -50, 0 und 1200. Wie oft erscheint der Hinweis?", "Frau Seidel tippt nacheinander −50, 0 und 1200 ein. Verfolgen Sie die while-Schleife.", "Verfolgen Sie die Schleife für die Eingabefolge −50, 0, 1200."), blocks: [code("double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n}")], items: [
-        fld("a", "a", "Wie oft erscheint der Hinweis?", { num: 2 }), fld("b", "b", "Welchen Wert hat netto danach?", { num: 1200 })],
-        hints: ["−50 ≤ 0: Hinweis. 0 ≤ 0: noch ein Hinweis. 1200: Schleife endet."], solution: [p("a) zweimal b) 1200.0")] }),
-      T("A3", 3, "basis", "Das Menü in BlueJ", 10, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie die Klasse `AngebotsMenue` aus der Information. Testen Sie: erst 1 mit einem Angebot, dann 0.", "Legen Sie die Klasse `AngebotsMenue` aus der Information an. Testen Sie: erst Auswahl 1 mit einem Angebot, dann 0.", "Implementieren Sie `AngebotsMenue` und testen Sie den Ablauf 1 → Angebot → 0."), items: [
-        codeIt("Ihre Klasse AngebotsMenue:", "", [ck("do\\s*\\{", "do-Block", "do { … }"), ck("while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*;", "Bedingung am Ende mit Semikolon", "while (wahl != 0);"), ck("int\\s+wahl\\s*;[\\s\\S]*do", "wahl vor do deklariert", "int wahl; vor do")]),
-        chk("d", "Getestet:", ["Menü erscheint nach jedem Angebot wieder", "Eingabe 0 beendet das Programm mit „Auf Wiedersehen!“"])],
-        hints: ["Übernehmen Sie das Programm aus der Information.", "Starten: Rechtsklick auf AngebotsMenue → void main."], solution: [code(MENUE12, "AngebotsMenue.java")] }),
-      T("A4", 4, "standard", "Schleifen verfolgen", 6, { vh: [1], x: L("Wie oft läuft jede Schleife? Was wird ausgegeben?", "Bestimmen Sie für jede Schleife die Anzahl der Durchläufe und die Ausgabe.", "Bestimmen Sie Iterationsanzahl und Ausgabe."), blocks: [code("int z = 3;\nwhile (z > 3)\n{\n    System.out.println(\"while: \" + z);\n    z = z - 1;\n}\ndo\n{\n    System.out.println(\"do: \" + z);\n    z = z - 1;\n}\nwhile (z > 3);")], items: [
-        { id: "a", type: "predict", q: "Ausgabe:", lines: ["do: 3"] }, fld("b", "b", "Wie oft läuft die while-Schleife?", { num: 0 })],
-        hints: ["3 > 3 ist falsch.", "do-while läuft trotzdem einmal."], solution: [out("do: 3"), p("while läuft 0-mal, do-while 1-mal – genau der Unterschied zwischen kopf- und fußgesteuert.")] }),
-      T("A5", 5, "standard", "Fehlersuche", 6, { vh: [4], x: L("Klicken Sie die falschen Zeilen an.", "Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren Sie die vier Fehler."), items: [
-        { id: "a", type: "bugs", lines: ["do", "{", "    int wahl = sc.nextInt();", "    System.out.println(\"Gewählt: \" + wahl);", "}", "while (wahl != 0)", "double netto = sc.nextDouble();", "while (netto <= 0);", "{", "    System.out.println(\"Bitte über 0:\");", "}"], errors: { "3": "wahl vor do deklarieren, sonst unbekannt in der Bedingung", "6": "Semikolon fehlt nach while (…)", "8": "kein Semikolon nach while (…) bei while-Schleife", "10": "netto wird nicht neu eingelesen – Endlosschleife" } },
+      T("A1", 1, "basis", "while oder do-while?", 4, { vh: [1], x: L("Ziehen Sie jede Eigenschaft zur passenden Schleife.", "Ordnen Sie die Eigenschaften der passenden Schleife zu."), items: [
+        gruppen("a", null, null, [["while (prüft vorher)", ["läuft eventuell gar nicht", "typisch: Eingabe prüfen", "Bedingung steht im Kopf"]], ["do-while (prüft nachher)", ["läuft mindestens einmal", "typisch: Menü", "Bedingung steht im Fuß, danach ein Semikolon"]]],
+          { "läuft eventuell gar nicht": "Ist die Bedingung gleich am Anfang falsch, überspringt Java den Rumpf von while.", "läuft mindestens einmal": "do-while prüft erst am Ende. Darum läuft der Rumpf immer mindestens einmal.", "typisch: Menü": "Ein Menü soll immer mindestens einmal erscheinen.", "typisch: Eingabe prüfen": "Ist die erste Eingabe richtig, muss nicht nachgefragt werden.", "Bedingung steht im Kopf": "Bei while steht die Bedingung oben, vor dem Rumpf.", "Bedingung steht im Fuß, danach ein Semikolon": "Bei do-while steht while (…); unten." })],
+        tips: ["Stellen Sie sich vor, die Bedingung ist schon beim ersten Mal falsch. Welche Schleife läuft trotzdem einmal?", "do-while läuft mindestens einmal, darum passt es zum Menü. Was gilt dann für while?", "Vier Karten sind klar. Wo steht bei welcher Schleife die Bedingung – oben oder unten?"],
+        solution: [ul(["while: läuft eventuell gar nicht, Eingabe prüfen, Bedingung im Kopf", "do-while: mindestens einmal, Menü, Bedingung im Fuß mit Semikolon"])] }),
+      T("A2", 2, "basis", "Die Eingabeprüfung zusammensetzen", 5, { vh: [3], x: L("Bauen Sie die Prüfung: Das Programm fragt so lange, bis das Gewicht über 0 ist. Drei Bausteine passen nicht.", "Setzen Sie die Eingabeprüfung zusammen: Das Programm fragt so lange nach, bis das Gewicht größer als 0 ist. Drei Bausteine sind Ablenker."), items: [
+        puzzle("a", null, null, ["double gewicht = sc.nextDouble();", "while (gewicht <= 0)", "{", "    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");", "    gewicht = sc.nextDouble();", "}"],
+          [{ x: "while (gewicht > 0)", why: "Die Schleife soll laufen, solange die Eingabe ungültig ist – also bei gewicht <= 0." },
+           { x: "if (gewicht <= 0)", why: "if fragt nur einmal nach. Wer zweimal falsch tippt, kommt trotzdem durch." },
+           { x: "while (gewicht <= 0);", why: "Mit Semikolon nach while gehört der Rumpf nicht mehr zur Schleife: Endlosschleife." }],
+          { label: "Ausschnitt aus main" })],
+        tips: ["Erst einlesen, dann prüfen: Solange die Eingabe ungültig ist, Hinweis ausgeben und neu einlesen.", [p("Das Gerüst:"), code("double gewicht = sc.nextDouble();\nwhile (___)\n{\n    System.out.println(___);\n    ___\n}")], [p("Fast fertig. Welche Bedingung beschreibt eine ungültige Eingabe?"), code("double gewicht = sc.nextDouble();\nwhile (___)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}")]],
+        solution: [code("double gewicht = sc.nextDouble();\nwhile (gewicht <= 0)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}")] }),
+      T("A3", 3, "basis", "Das Menü in BlueJ", 10, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie `VersandMenue` aus der Information. Starten Sie es und probieren Sie: 1, Thelen, 0, 3, dann 0.", "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende."), items: [
+        codeFb("Ihre Klasse VersandMenue:", "", [ck("import\\s+java\\.util\\.Scanner\\s*;", "Scanner importiert", "import java.util.Scanner;"), ck("\\bdo\\s*\\{", "do-Schleife", "do { … }"), ck("while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*;", "Fußbedingung mit Semikolon", "while (wahl != 0);"), ck("while\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)\\s*\\{", "Eingabeprüfung mit while", "while (gewicht <= 0) { … }"), ck("new\\s+Sendung\\s*\\(", "Sendung wird erzeugt", "Sendung s = new Sendung(empfaenger, gewicht, \"S\");")],
+          [["while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*\\n", "Nach while (wahl != 0) fehlt bei do-while das Semikolon."], ["while\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)\\s*;", "Kein Semikolon nach while (gewicht <= 0) – sonst Endlosschleife."], ["if\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)", "if fragt nur einmal nach. Für eine echte Prüfung brauchen Sie while."]]),
+        chk("d", "Testlauf in BlueJ:", ["0 kg wird abgelehnt und neu abgefragt", "3 kg ergibt 7.5 Euro", "0 im Menü beendet das Programm"])],
+        tips: ["Das Programm steht in der Information. Achten Sie auf import, die zwei Schleifen und das Semikolon nach do-while.", [p("Das Gerüst von main:"), code("Scanner sc = new Scanner(System.in);\nint wahl;\ndo\n{\n    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    if (wahl == 1)\n    {\n        // Empfänger und Gewicht einlesen, Gewicht prüfen\n        // Sendung erzeugen und anzeigen\n    }\n}\nwhile (___);")], [p("Menü und Einlesen stehen. Es fehlt die Eingabeprüfung:"), code("double gewicht = sc.nextDouble();\nwhile (___)\n{\n    …\n}")]],
+        tip3s: [p("Menü, Einlesen und Ausgabe stehen. Ergänzen Sie die Bedingung der do-while-Schleife: Wann soll das Menü wiederkommen?")],
+        solution: [code(MENUE)] }),
+      T("A4", 4, "standard", "Die Eingabeprüfung verfolgen", 6, { vh: [1], x: L("Herr Nowak tippt nacheinander −2, 0 und 3. Füllen Sie die Tabelle aus.", "Herr Nowak gibt nacheinander −2, 0 und 3 ein. Verfolgen Sie die while-Schleife."), items: [
+        { id: "a", type: "trace", head: ["Eingabe", "gewicht <= 0", "Schleife läuft weiter? (ja/nein)"], rows: [["-2", "true", "ja"], ["0", "true", "ja"], ["3", "false", "nein"]] },
+        fld("b", "b", "Wie oft erscheint „Bitte ein Gewicht über 0 eingeben:“?", { accept: ["2", "zwei", "2-mal", "2 mal"], fb: [["^\\s*3", "Nach der Eingabe 3 ist die Bedingung falsch. Der Hinweis erscheint nur nach −2 und 0."]] })],
+        tips: ["Setzen Sie jede Eingabe in `gewicht <= 0` ein. Ist sie true, läuft die Schleife noch einmal.", "−2 → true → ja. 0 → true → ja. Und 3?", "Die Tabelle ist klar. Für b): Der Hinweis erscheint bei jedem Durchlauf des Rumpfs – wie oft lief er?"],
+        solution: [table(["Eingabe", "gewicht <= 0", "weiter?"], [["−2", "true", "ja"], ["0", "true", "ja"], ["3", "false", "nein"]]), p("b) zweimal")] }),
+      T("A5", 5, "standard", "Fehlersuche: das Menü hängt", 6, { vh: [4], x: L("Das Menü hört nicht mehr auf. Klicken Sie die Zeilen mit Fehlern an.", "Das Menü reagiert nicht richtig. Finden Sie die drei Fehler."), items: [
+        { id: "a", type: "bugs", lines: ["int wahl = sc.nextInt();", "do", "{", "    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");", "    // … Sendung berechnen …", "}", "while (wahl != 0)", "double gewicht = sc.nextDouble();", "while (gewicht <= 0);", "{", "    gewicht = sc.nextDouble();", "}"], errors: { "1|5": "wahl wird nur einmal vor der Schleife eingelesen. In der Schleife fehlt wahl = sc.nextInt(); – sonst ändert sich wahl nie.", "7": "Nach while (wahl != 0) fehlt bei do-while das Semikolon.", "9": "Kein Semikolon nach while (gewicht <= 0) – sonst läuft eine leere Schleife endlos." } },
         opn("b", null, "Notieren Sie die Korrekturen.", { core: false })],
-        hints: ["Wo muss wahl deklariert sein?", "Ändert sich netto in der Schleife?"], solution: [ul(["Zeile 3: `int wahl;` vor `do`, hier nur `wahl = sc.nextInt();`", "Zeile 6: `while (wahl != 0);`", "Zeile 8: ohne Semikolon", "Zeile 10: danach `netto = sc.nextDouble();`"])] }),
-      T("A6", 6, "standard", "Tagesbilanz für den Vertrieb", 12, { vh: [3], pc: true, produkt: true, x: L("Frau Seidel will am Ende wissen: Wie viele Angebote? Welche Summe? Zählen und addieren Sie im Menü mit. Zeigen Sie beides vor „Auf Wiedersehen!“.", "Frau Seidel möchte am Ende des Tages wissen, wie viele Angebote sie berechnet hat und wie hoch die Summe der Endbeträge ist. Erweitern Sie das Menü um einen Zähler und eine Summe und geben Sie beides vor „Auf Wiedersehen!“ aus.", "Erweitern Sie das Menü um Zähler und Summe der Endbeträge (Akkumulator) und eine Abschlussausgabe."), items: [
-        codeIt("Ihr erweitertes Menü:", MENUE12, [ck("int\\s+anzahl\\s*=\\s*0", "Zähler mit 0 begonnen", "int anzahl = 0; vor do"), ck("double\\s+summe\\s*=\\s*0", "Summe mit 0 begonnen", "double summe = 0; vor do"), ck("anzahl\\s*(=\\s*anzahl\\s*\\+\\s*1|\\+\\+|\\+=\\s*1)", "Zähler erhöht", "anzahl = anzahl + 1;"), ck("summe\\s*(=\\s*summe\\s*\\+|\\+=)", "Summe erhöht", "summe = summe + a.berechneEndbetrag();")], { out: "…\n> 0\nAngebote heute: 2, Summe: 1887.0 Euro\nAuf Wiedersehen!" })],
-        hints: ["Zähler und Summe beginnen vor der Schleife bei 0.", "Im Fall 1: anzahl = anzahl + 1; summe = summe + a.berechneEndbetrag();"], solution: [code("int anzahl = 0;\ndouble summe = 0;\n// … in der Schleife, nach dem Berechnen:\nanzahl = anzahl + 1;\nsumme = summe + a.berechneEndbetrag();\n// … nach der Schleife:\nSystem.out.println(\"Angebote heute: \" + anzahl + \", Summe: \" + summe + \" Euro\");"), p("Beispiel: 1200 € S (1152.0) und 750 € N (735.0) ergeben 2 Angebote mit 1887.0 Euro.")] }),
-      T("A7", 7, "experte", "Höchstens drei Versuche", 7, { vh: [3, 5], x: L("Nach drei falschen Beträgen soll das Programm aufhören zu fragen. Ändern Sie die while-Schleife.", "Nach drei ungültigen Beträgen soll das Programm aufgeben und das Angebot abbrechen. Ändern Sie die Eingabeprüfung.", "Begrenzen Sie die Eingabeprüfung auf drei Versuche (zusammengesetzte Bedingung)."), items: [opn("a", null, "Ihre Lösung:")],
-        hints: ["Zählen Sie die Versuche mit. Bedingung: netto <= 0 && versuche < 3"], solution: [code("int versuche = 1;\ndouble netto = sc.nextDouble();\nwhile (netto <= 0 && versuche < 3)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n    versuche = versuche + 1;\n}\nif (netto <= 0)\n{\n    System.out.println(\"Abbruch nach drei ungültigen Eingaben.\");\n}")] }),
-      T("A8", 8, "experte", "Endlosschleife oder nicht?", 5, { vh: [5], x: L("Läuft die Schleife endlos? Begründen Sie.", "Entscheiden und begründen Sie, ob eine Endlosschleife entsteht.", "Beurteilen Sie das Terminierungsverhalten."), blocks: [code("int i = 10;\nwhile (i != 0)\n{\n    i = i - 3;\n}")], items: [opn("a", null, "Ihre Begründung:")],
-        hints: ["Schreiben Sie die Werte von i auf: 10, 7, 4, …"], solution: [p("Ja: i nimmt die Werte 10, 7, 4, 1, −2, … an und wird nie genau 0. Sicherer wäre `while (i > 0)`.")] })],
+        tips: ["Eine Schleife endet nur, wenn sich in ihr die Bedingung ändern kann. Und achten Sie auf Semikolons.", "Ein Fehler steckt in Zeile 7, einer in Zeile 9. Wo wird wahl eingelesen?", "Zwei Fehler haben Sie mit Tipp 2. Wird wahl innerhalb der do-Schleife neu eingelesen?"],
+        solution: [ul(["Zeile 1/5: `wahl = sc.nextInt();` gehört in die Schleife", "Zeile 7: `while (wahl != 0);`", "Zeile 9: `while (gewicht <= 0)` ohne Semikolon"])] }),
+      T("A6", 6, "standard", "Tagesbilanz für Herrn Nowak", 12, { vh: [3], pc: true, produkt: true, x: L("Herr Nowak will am Ende sehen: Wie viele Sendungen? Wie viel Euro? Erweitern Sie das Menü. Ausgabe am Ende zum Beispiel: `Heute: 2 Sendungen, 12.0 Euro`", "Erweitern Sie VersandMenue um eine Tagesbilanz: Zählen Sie die berechneten Sendungen und addieren Sie die Kosten. Nach „Ende“ erscheint zum Beispiel `Heute: 2 Sendungen, 12.0 Euro`."), items: [
+        codeFb("Ihre Klasse VersandMenue:", "", [ck("int\\s+anzahl\\s*=\\s*0\\s*;", "Zähler anzahl startet bei 0", "int anzahl = 0; vor der Schleife"), ck("double\\s+summe\\s*=\\s*0(\\.0)?\\s*;", "summe startet bei 0", "double summe = 0; vor der Schleife"), ck("anzahl\\s*(\\+\\+|=\\s*anzahl\\s*\\+\\s*1|\\+=\\s*1)", "Zähler wird erhöht", "anzahl++;"), ck("summe\\s*(=\\s*summe\\s*\\+|\\+=)\\s*\\w+\\.berechneKosten\\s*\\(\\s*\\)", "Kosten werden addiert", "summe = summe + s.berechneKosten();"), ck("Heute:", "Bilanz wird ausgegeben", "System.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");")],
+          [["do\\s*\\{\\s*\\n?\\s*int\\s+anzahl\\s*=\\s*0", "Steht int anzahl = 0; in der Schleife, beginnt der Zähler jedes Mal neu. Er gehört vor die Schleife."]],
+          { out: "…\nAuf Wiedersehen.\nHeute: 2 Sendungen, 12.0 Euro" })],
+        tips: ["Zwei Variablen vor der Schleife anlegen (Zähler und Summe). In der Schleife nach jeder Sendung erhöhen. Nach der Schleife ausgeben.", [p("Das Gerüst:"), code("int anzahl = 0;\ndouble summe = 0;\ndo\n{\n    …\n    Sendung s = new Sendung(empfaenger, gewicht, \"S\");\n    s.anzeigen();\n    anzahl = ___;\n    summe = ___;\n    …\n}\nwhile (wahl != 0);\nSystem.out.println(\"Heute: \" + ___ + \" Sendungen, \" + ___ + \" Euro\");")], [p("Fast fertig. Wie kommen die Kosten der Sendung in die Summe?"), code("anzahl = anzahl + 1;\nsumme = summe + ___;")]],
+        tip3s: [p("Zähler und Summe sind angelegt und werden ausgegeben. Erhöhen Sie in der Schleife den Zähler um 1 und addieren Sie die Kosten der aktuellen Sendung.")],
+        solution: [code("int anzahl = 0;\ndouble summe = 0;\n// … im if-Zweig nach s.anzeigen();\nanzahl = anzahl + 1;\nsumme = summe + s.berechneKosten();\n// … nach der Schleife:\nSystem.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");")] }),
+      T("A7", 7, "experte", "Höchstens drei Versuche", 7, { vh: [2, 3], pc: true, x: L("Nach drei falschen Eingaben soll das Programm abbrechen: „Zu viele Fehlversuche.“ Erweitern Sie die Eingabeprüfung.", "Nach drei ungültigen Eingaben soll die Prüfung abbrechen und „Zu viele Fehlversuche.“ melden. Erweitern Sie die while-Schleife um einen Zähler."), items: [
+        codeFb("Ihre Eingabeprüfung:", "", [ck("int\\s+versuche\\s*=\\s*[01]\\s*;", "Zähler versuche", "int versuche = 1;"), ck("while\\s*\\([^)]*gewicht\\s*<=\\s*0[^)]*&&[^)]*versuche|while\\s*\\([^)]*versuche[^)]*&&[^)]*gewicht\\s*<=\\s*0", "zwei Bedingungen mit &&", "while (gewicht <= 0 && versuche < 3)"), ck("versuche\\s*(\\+\\+|=\\s*versuche\\s*\\+\\s*1|\\+=\\s*1)", "Zähler wird erhöht", "versuche++;"), ck("Zu viele Fehlversuche", "Meldung", "System.out.println(\"Zu viele Fehlversuche.\");")], [["\\|\\|", "Mit || läuft die Schleife weiter, solange eine Bedingung stimmt – also auch nach drei Versuchen. Nutzen Sie &&."]])],
+        tips: ["Die Schleife soll laufen, solange die Eingabe ungültig ist UND noch Versuche übrig sind.", [code("int versuche = 1;\ndouble gewicht = sc.nextDouble();\nwhile (gewicht <= 0 && ___)\n{\n    …\n    versuche = ___;\n}\nif (gewicht <= 0)\n{\n    System.out.println(\"Zu viele Fehlversuche.\");\n}")], [p("Nur die Bedingung fehlt noch:"), code("while (gewicht <= 0 && versuche ___ 3)")]],
+        solution: [code("int versuche = 1;\ndouble gewicht = sc.nextDouble();\nwhile (gewicht <= 0 && versuche < 3)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n    versuche = versuche + 1;\n}\nif (gewicht <= 0)\n{\n    System.out.println(\"Zu viele Fehlversuche.\");\n}")] }),
+      T("A8", 8, "experte", "Endlosschleife oder nicht?", 5, { vh: [1, 2], x: L("Welche Schleife endet? Begründen Sie.", "Entscheiden Sie für jede Schleife, ob sie endet, und begründen Sie."), blocks: [code("// (1)\nint i = 0;\nwhile (i < 3)\n{\n    System.out.println(i);\n}\n\n// (2)\nint k = 5;\ndo\n{\n    k = k - 2;\n}\nwhile (k > 0);")], items: [
+        Object.assign(mc("a", "a", "Welche Aussage stimmt?", ["(1) läuft endlos, (2) endet.", "Beide enden.", "(1) endet, (2) läuft endlos.", "Beide laufen endlos."], 0), { why: [null, "In (1) ändert sich i nie. i < 3 bleibt immer wahr.", "In (1) ändert sich i nie, in (2) wird k kleiner: 3, 1, −1.", "In (2) wird k bei jedem Durchlauf kleiner und ist irgendwann nicht mehr > 0."] }),
+        opn("b", "b", "Wie reparieren Sie Schleife (1)?")],
+        tips: ["Fragen Sie bei jeder Schleife: Ändert sich im Rumpf etwas, das in der Bedingung vorkommt?", "In (2) wird k bei jedem Durchlauf um 2 kleiner: 5 → 3 → 1 → … Was passiert mit i in (1)?", "(1) läuft endlos, weil i immer 0 bleibt. Welche Anweisung fehlt im Rumpf?"],
+        solution: [p("a) (1) läuft endlos, (2) endet (k: 3, 1, −1)."), p("b) Im Rumpf `i = i + 1;` ergänzen.")] })],
     quiz: [
-      mq("Welche Schleife läuft mindestens einmal?", ["do-while", "while", "beide", "keine"], 0, "Fußgesteuert."),
-      mq("Was fehlt bei `do { … } while (wahl != 0)`?", ["das Semikolon am Ende", "eine Klammer vor do", "break", "nichts"], 0, "do-while endet mit ;"),
-      mq("Wozu dient `while (netto <= 0)` nach der Eingabe?", ["Es fragt so lange erneut, bis der Betrag gültig ist.", "Es berechnet den Rabatt.", "Es beendet das Programm.", "Es zählt die Angebote."], 0, "Eingabeprüfung."),
-      mq("Wann entsteht eine Endlosschleife?", ["wenn sich die Bedingung im Rumpf nie ändert", "wenn die Schleife do-while ist", "wenn break fehlt", "wenn die Variable int ist"], 0, "Die Bedingung muss irgendwann falsch werden.")],
-    reflexion: { q: "Warum ist für das Menü do-while besser geeignet als while?", a: "Das Menü soll mindestens einmal erscheinen. Erst danach weiß man, ob die Nutzerin aufhören will." }
-  }, LK("Die Lernenden implementieren ein Menü mit do-while und eine Eingabeprüfung mit while und unterscheiden kopf- und fußgesteuerte Schleifen.",
-    ablaufK(false, "Frau Seidels Wunsch: Das Programm nicht für jedes Angebot neu starten.", "do-while für das Menü, while für die Eingabeprüfung, Struktogramme, Endlosschleife zeigen und stoppen.", "Aufgaben 1–6; 3 und 6 am Rechner.", "Aufgabe 6 vorstellen (Zähler und Summe), Fehler der Stunde (Semikolon nach while), Blitzcheck, Exit-Ticket."),
-    "Semikolon nach do-while vergessen bzw. fälschlich nach while-Kopf gesetzt. wahl im Block deklariert. Endlosschleife, weil netto nicht neu eingelesen wird – Stoppen in BlueJ zeigen. Zähler/Summe in der Schleife mit 0 begonnen.")];
+      mq("Welche Schleife läuft mindestens einmal?", ["do-while", "while", "beide", "keine"], 0, "do-while prüft erst am Ende."),
+      mq("Was steht hinter der Bedingung von do-while?", ["ein Semikolon", "eine geschweifte Klammer", "nichts", "ein Doppelpunkt"], 0, "while (wahl != 0);"),
+      mq("Wann endet `while (gewicht <= 0)`?", ["wenn gewicht größer als 0 ist", "wenn gewicht 0 ist", "nie", "nach einem Durchlauf"], 0, "Die Schleife läuft, solange die Bedingung wahr ist."),
+      mq("Warum entsteht eine Endlosschleife?", ["Im Rumpf ändert sich nichts an der Bedingung.", "Die Bedingung ist falsch.", "Es fehlt ein import.", "Die Schleife hat zu wenig Zeilen."], 0, "Die Bedingung bleibt immer wahr.")],
+    reflexion: { q: "Warum passt do-while zum Menü und while zur Eingabeprüfung?", a: "Das Menü soll mindestens einmal erscheinen, darum prüft man am Ende. Die Eingabeprüfung soll nur nachfragen, wenn die erste Eingabe falsch war, darum prüft man vorher." }
+  }, LK("Die Lernenden programmieren ein Menü mit do-while und eine Eingabeprüfung mit while und unterscheiden kopf- und fußgesteuerte Schleifen.",
+    ablaufK(false, "Herr Nowak startet das Programm für jede Sendung neu – und 0 kg wird berechnet. Was soll anders werden?", "do-while (Menü), while (Eingabeprüfung), Endlosschleifen erkennen. Hinweis: Kommazahlen im Terminal mit Komma.", "Basis: Aufgaben 1–3. Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Semikolon nach while), Kernsatz, Blitzcheck, Exit-Ticket."),
+    "Semikolon nach while (…) bei while-Schleife. Fehlendes Semikolon bei do-while. Eingabe nur vor der Schleife gelesen (Endlosschleife). if statt while bei der Eingabeprüfung. Zähler in der Schleife initialisiert. Kommazahlen mit Punkt im deutschen Terminal (InputMismatchException).")];
 
-  /* ===================== M12b for ===================== */
+  /* ===================== E12b for ===================== */
   sheets["12.1-E12b"] = [{
-    situation: "Die Bäckerei möchte in Monatsraten zahlen.",
-    ziel: { e: "Am Ende der Stunde zeigt Ihr Angebot einen Ratenplan für mehrere Monate an.", s: "Am Ende der Stunde können Sie mit der Zählschleife for einen Ratenplan ausgeben und das Menü mit switch um diese Funktion erweitern.", f: "Am Ende der Stunde können Sie Zählschleifen implementieren, Schleifenköpfe analysieren und die passende Schleifenart begründet auswählen." },
-    ichkann: ["Ich kann den Kopf einer [[for-Schleife]] lesen: Start, Bedingung, Schritt.", "Ich kann mit for einen Ratenplan ausgeben.", "Ich kann begründen, wann for und wann while passt."],
+    situation: "Vier Kassensysteme, vier Pakete, vier Etiketten.",
+    ziel: { e: "Am Ende der Lerneinheit können Sie mit einer for-Schleife etwas genau n-mal wiederholen.", s: "Am Ende der Lerneinheit können Sie Zählschleifen mit for programmieren, Start, Bedingung und Schritt erklären und begründen, wann for statt while passt." },
+    ichkann: ["Ich kann die drei Teile eines for-Kopfs benennen.", "Ich kann mit einer [[for-Schleife]] Etiketten drucken.", "Ich kann for, while und do-while begründet auswählen."],
     begriffe: ["for-Schleife", "do-while", "switch-case", "Variable"],
     einstieg: [
-      mc("a", "a", "Welche Schleife läuft mindestens einmal?", ["do-while", "while"], 0),
-      fld("b", "b", "Ein Angebot über 1152 € soll in 6 gleichen Monatsraten bezahlt werden. Wie hoch ist eine Rate?", { num: 192 })],
-    einstiegLsg: [ul(["a) do-while", "b) 1152 : 6 = 192 Euro"])],
+      mc("a", "a", L("Welche Schleife läuft mindestens einmal?", "Welche Schleife wird mindestens einmal durchlaufen?"), ["do-while", "while", "keine"], 0),
+      opn("b", "b", L("Herr Nowak schreibt für vier Pakete vier Etiketten von Hand. Was kann schiefgehen?", "Herr Nowak beschriftet für eine Sendung mit vier Paketen jedes Etikett von Hand („Paket 1 von 4 …“). Was kann dabei schiefgehen?"))],
+    einstiegLsg: [ul(["a) do-while", "b) Er verzählt sich, vergisst ein Etikett oder schreibt zweimal „Paket 2“."])],
     info: [
       sec("Die Zählschleife for", [
-        code("for (int monat = 1; monat <= 6; monat++)\n{\n    System.out.println(\"Monat \" + monat);\n}", null, "Monat 1\nMonat 2\nMonat 3\nMonat 4\nMonat 5\nMonat 6"),
-        table(["**Teil**", "**Beispiel**", "**Bedeutung**"], [["Start", "`int monat = 1`", "einmal zu Beginn"], ["Bedingung", "`monat <= 6`", "vor jedem Durchlauf geprüft"], ["Schritt", "`monat++`", "nach jedem Durchlauf: monat um 1 erhöhen"]]),
-        p(L("`for` nimmt man, wenn man **vorher weiß, wie oft** etwas passieren soll.", "`for` ist die richtige Schleife, wenn die **Anzahl der Durchläufe vorher feststeht** – hier die Zahl der Monate.", "Die Zählschleife eignet sich bei vorab bekannter Iterationsanzahl.")),
+        p(L("Weiß man vorher, **wie oft** etwas passieren soll, nimmt man **for**. Die Schleife zählt selbst mit.", "Steht vorher fest, **wie oft** etwas wiederholt werden soll, ist die Zählschleife `for` am übersichtlichsten: Start, Bedingung und Schritt stehen zusammen im Kopf.")),
+        code("for (int i = 1; i <= 4; i++)\n{\n    System.out.println(\"Paket \" + i + \" von 4\");\n}", "Zählschleife", "Paket 1 von 4\nPaket 2 von 4\nPaket 3 von 4\nPaket 4 von 4"),
+        table(["**Teil**", "**Bedeutung**"], [["`int i = 1`", "Start: Der Zähler beginnt bei 1."], ["`i <= 4`", "Bedingung: Weiter, solange i höchstens 4 ist."], ["`i++`", "Schritt: Nach jedem Durchlauf wird i um 1 erhöht."]]),
         NSDFOR]),
-      sec("Der Ratenplan in der Klasse Angebot", [
-        code(RATEN, "neue Methode in Angebot"),
-        ul([L("`monate` ist ein Parameter. Er sagt, wie oft die Schleife läuft.", "Der Parameter `monate` legt fest, wie oft die Schleife läuft.", "Die Iterationsanzahl wird über den Parameter gesteuert."), L("Die Rate wird **vor** der Schleife ausgerechnet. Sie ist jeden Monat gleich.", "Die Rate wird einmal **vor** der Schleife berechnet und auf Cent gerundet.", "Schleifeninvariante Berechnungen gehören vor die Schleife.")]),
+      sec("Etiketten drucken in der Klasse Sendung", [
+        p(L("Die Methode `druckeEtiketten(int anzahl)` druckt für jedes Paket ein Etikett. Die Anzahl gibt man beim Aufruf mit.", "Die Methode `druckeEtiketten(int anzahl)` druckt für jedes Paket einer Sendung ein Etikett. Die Anzahl der Pakete wird als Parameter übergeben und steuert die Bedingung der Schleife.")),
+        code(ETIK.trim(), "in Sendung"),
+        code("Sendung s = new Sendung(\"Autohaus Ruhrblick GmbH\", 24.0, \"S\");\ns.druckeEtiketten(4);", "in main", "Paket 1 von 4 – Autohaus Ruhrblick GmbH\nPaket 2 von 4 – Autohaus Ruhrblick GmbH\nPaket 3 von 4 – Autohaus Ruhrblick GmbH\nPaket 4 von 4 – Autohaus Ruhrblick GmbH"),
         UMLF]),
-      sec("Das Menü mit switch", [
-        code(MENUE_FINAL, "AngebotsMenue.java"),
-        p(L("Jetzt gibt es drei Möglichkeiten: 1, 2 und 0. Dafür passt **switch**.", "Mit drei Menüpunkten wird `switch (wahl)` übersichtlicher als if. `default` fängt ungültige Eingaben ab.", "Die Menüauswahl wird mit `switch` umgesetzt; `default` behandelt ungültige Werte.")),
-        box("achtung", L("Erst 1 wählen, dann 2. Sonst gibt es noch kein Angebot.", "Wer zuerst 2 wählt, hat noch kein Angebot: `a` ist dann `null`, und das Programm stürzt ab. Wählen Sie im Test zuerst 1.", "Ohne vorheriges Angebot ist `a == null` (NullPointerException); eine Prüfung `if (a != null)` würde das verhindern."))]),
-      sec("for oder while?", [
-        table(["", "**for**", "**while / do-while**"], [["Anzahl vorher bekannt?", "ja (6 Monate)", "nein (bis 0 getippt wird)"], ["Beispiel", "Ratenplan", "Menü, Eingabeprüfung"]])])],
+      sec("for, while oder do-while?", [
+        table(["**Schleife**", "**passt, wenn …**", "**Beispiel**"], [["for", "die Anzahl der Durchläufe vorher feststeht", "4 Etiketten drucken"], ["while", "es eventuell gar keinen Durchlauf braucht", "Eingabe prüfen"], ["do-while", "es mindestens einen Durchlauf braucht", "Menü anzeigen"]]),
+        box("achtung", L("`i < anzahl` statt `i <= anzahl` druckt ein Etikett zu wenig.", "Ein häufiger Fehler ist `i < anzahl` statt `i <= anzahl`: Bei Start 1 fehlt dann das letzte Etikett."))])],
     aufgaben: [
-      T("A1", 1, "basis", "Den Schleifenkopf lesen", 4, { vh: [1], x: L("Schauen Sie auf `for (int monat = 1; monat <= 4; monat++)`.", "Gegeben ist der Kopf `for (int monat = 1; monat <= 4; monat++)`.", "Analysieren Sie `for (int monat = 1; monat <= 4; monat++)`."), items: [
-        fld("a", "a", "Mit welchem Wert beginnt monat?", { num: 1 }), fld("b", "b", "Wie oft läuft die Schleife?", { num: 4 }), fld("c", "c", "Welchen Wert hat monat, wenn die Schleife endet?", { num: 5 })],
-        hints: ["Die Schleife endet, wenn monat <= 4 falsch ist."], solution: [p("a) 1 b) 4-mal c) 5")] }),
-      T("A2", 2, "basis", "Ausgabe vorhersagen", 5, { vh: [1], x: L("Was steht im Terminal?", "Bestimmen Sie die Ausgabe.", "Bestimmen Sie die Ausgabe."), blocks: [code("Angebot a = new Angebot(\"Bäckerei Schmitz\", 750.0, \"N\");\na.zeigeRatenplan(3);")], items: [{ id: "a", type: "predict", q: "Ausgabe:", lines: ["Monat 1: 245.0 Euro", "Monat 2: 245.0 Euro", "Monat 3: 245.0 Euro"] }],
-        hints: ["750 € bei N: 2 % Rabatt, Endbetrag 735 €.", "735 : 3 = 245."], solution: [out("Monat 1: 245.0 Euro\nMonat 2: 245.0 Euro\nMonat 3: 245.0 Euro")] }),
-      T("A3", 3, "basis", "Der Ratenplan in BlueJ", 9, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie `zeigeRatenplan(int monate)` in Ihre Klasse Angebot. Testen Sie per Rechtsklick: 1200 Euro, Gruppe S, 6 Monate.", "Ergänzen Sie in `Angebot` die Methode `zeigeRatenplan(int monate)`. Testen Sie per Rechtsklick mit 1200 €, Gruppe S und 6 Monaten.", "Implementieren Sie `zeigeRatenplan(int)` und testen Sie interaktiv."), items: [
-        codeIt("Ihre Methode:", "", [ck("public\\s+void\\s+zeigeRatenplan\\s*\\(\\s*int\\s+\\w+\\s*\\)", "Methodenkopf", "public void zeigeRatenplan(int monate)"), ck("for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1\\s*;\\s*\\w+\\s*<=\\s*monate\\s*;\\s*\\w+\\+\\+\\s*\\)", "Schleifenkopf von 1 bis monate", "for (int monat = 1; monat <= monate; monat++)")], { out: "Monat 1: 192.0 Euro\n…\nMonat 6: 192.0 Euro" })],
-        hints: ["Rate vor der Schleife ausrechnen.", "Endbetrag 1152 € : 6 = 192 €."], solution: [code(RATEN.trim())] }),
-      T("A4", 4, "standard", "Wertetabelle", 6, { vh: [1], x: L("Füllen Sie die Tabelle aus.", "Verfolgen Sie die Schleife in der Tabelle.", "Erstellen Sie die Wertetabelle."), blocks: [code("double summe = 0;\nfor (int monat = 1; monat <= 3; monat++)\n{\n    summe = summe + 245.0;\n}")], items: [
-        { id: "a", type: "trace", head: ["Durchlauf", "monat", "summe danach"], rows: [["1", "1", "245.0"], ["2", "2", "490.0"], ["3", "3", "735.0"]] }],
-        hints: ["Jeder Durchlauf addiert eine Rate."], solution: [p("Nach drei Raten ist der Endbetrag 735.0 Euro erreicht.")] }),
-      T("A5", 5, "standard", "Fehlersuche", 6, { vh: [4], x: L("Klicken Sie die falschen Zeilen an.", "Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren Sie die drei Fehler."), items: [
-        { id: "a", type: "bugs", lines: ["public void zeigeRatenplan(int monate)", "{", "    for (int monat = 1; monat < monate; monat++);", "    {", "        double rate = berechneEndbetrag() / monate;", "        System.out.println(\"Monat \" + monat + \": \" + rate);", "    }", "}"], errors: { "3": "< statt <= (ein Monat fehlt) und kein Semikolon nach dem Kopf", "5": "Rate vor die Schleife und auf Cent runden" } },
+      T("A1", 1, "basis", "Den Schleifenkopf lesen", 4, { vh: [1], x: L("Ziehen Sie jede Bedeutung zum passenden Teil von `for (int i = 1; i <= anzahl; i++)`.", "Ordnen Sie jedem Teil des Kopfs `for (int i = 1; i <= anzahl; i++)` seine Bedeutung zu."), items: [
+        zuordnen("a", null, null, [["`int i = 1`", "Start: Der Zähler beginnt bei 1.", "Hier wird der Zähler angelegt und auf den Startwert gesetzt."], ["`i <= anzahl`", "Bedingung: Weiter, solange sie stimmt.", "Hier wird vor jedem Durchlauf geprüft."], ["`i++`", "Schritt: i wird um 1 erhöht.", "i++ ist die Kurzform von i = i + 1."]],
+          [{ x: "Rumpf: Das wird wiederholt.", why: "Der Rumpf steht nicht im Kopf, sondern in den geschweiften Klammern darunter." }])],
+        tips: ["Ein for-Kopf hat drei Teile, getrennt durch Semikolons: Start; Bedingung; Schritt.", "`int i = 1` ist der Start. Was davon ist die Bedingung, was der Schritt?", "Start und Bedingung haben Sie. Was macht `i++`?"],
+        solution: [ul(["`int i = 1`: Start", "`i <= anzahl`: Bedingung", "`i++`: Schritt"])] }),
+      T("A2", 2, "basis", "Ausgabe vorhersagen", 5, { vh: [1], x: L("Was steht im Terminal?", "Notieren Sie die Ausgabe Zeile für Zeile."), blocks: [code("Sendung s = new Sendung(\"Bäckerei Schmitz\", 9.0, \"S\");\ns.druckeEtiketten(3);", "in main")], items: [
+        { id: "a", type: "predict", q: "Ausgabe:", lines: ["Paket 1 von 3 – Bäckerei Schmitz", "Paket 2 von 3 – Bäckerei Schmitz", "Paket 3 von 3 – Bäckerei Schmitz"], fb: [["Paket 0", "Der Zähler startet bei 1, nicht bei 0."], ["Paket 4", "Bei i = 4 ist i <= 3 falsch. Die Schleife endet vorher."]] }],
+        tips: ["Die Schleife läuft für i = 1, 2, 3. Bei jedem Durchlauf entsteht eine Zeile.", [p("So sieht die erste Zeile aus:"), out("Paket 1 von 3 – Bäckerei Schmitz")], "Erste Zeile: `Paket 1 von 3 – Bäckerei Schmitz`. Was ändert sich in Zeile 2 und 3?"],
+        solution: [out("Paket 1 von 3 – Bäckerei Schmitz\nPaket 2 von 3 – Bäckerei Schmitz\nPaket 3 von 3 – Bäckerei Schmitz")] }),
+      T("A3", 3, "basis", "Etiketten drucken in BlueJ", 9, { vh: [3], pc: true, produkt: true, x: L("Ergänzen Sie in Sendung die Methode `druckeEtiketten(int anzahl)`. Testen Sie per Rechtsklick mit 4.", "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)` und testen Sie per Rechtsklick mit 4 Paketen."), items: [
+        codeFb("Ihre Methode:", "", [ck("public\\s+void\\s+druckeEtiketten\\s*\\(\\s*int\\s+\\w+\\s*\\)", "Methodenkopf mit Parameter", "public void druckeEtiketten(int anzahl)"), ck("for\\s*\\(\\s*int\\s+i\\s*=\\s*1\\s*;\\s*i\\s*<=\\s*anzahl\\s*;\\s*i\\+\\+\\s*\\)", "for-Kopf richtig", "for (int i = 1; i <= anzahl; i++)"), ck("println\\s*\\(\\s*\"Paket \"\\s*\\+\\s*i", "Ausgabe mit Zähler", "System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);")],
+          [["i\\s*<\\s*anzahl\\s*;", "Mit i < anzahl fehlt das letzte Etikett. Nutzen Sie i <= anzahl."], ["for\\s*\\([^;)]*,[^;)]*,", "Im for-Kopf trennen Semikolons die Teile, keine Kommas."], ["for\\s*\\([^)]*\\)\\s*;", "Kein Semikolon nach dem for-Kopf – sonst gehört der Rumpf nicht zur Schleife."]]),
+        chk("d", "In BlueJ getestet:", ["druckeEtiketten(4) druckt vier Zeilen", "Die letzte Zeile heißt „Paket 4 von 4 …“"])],
+        tips: ["Kopf mit Parameter, darin eine for-Schleife von 1 bis anzahl, im Rumpf eine Ausgabe.", [p("Das Gerüst:"), code("public void druckeEtiketten(int anzahl)\n{\n    for (int i = ___; i ___ anzahl; i++)\n    {\n        System.out.println(___);\n    }\n}")], [p("Der Kopf steht. Es fehlt nur die Ausgabe:"), code("for (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Paket \" + ___ + \" von \" + ___ + \" – \" + empfaenger);\n}")]],
+        tip3s: [p("Methodenkopf und for-Schleife stehen. Setzen Sie die Ausgabe aus festem Text, dem Zähler i, der anzahl und dem empfaenger zusammen.")],
+        solution: [code(ETIK.trim())] }),
+      T("A4", 4, "standard", "Wertetabelle", 6, { vh: [1], x: L("Füllen Sie die Tabelle für diese Schleife aus.", "Verfolgen Sie die Schleife und füllen Sie die Wertetabelle aus."), blocks: [code("double summe = 0;\nfor (int kg = 2; kg <= 8; kg = kg + 3)\n{\n    summe = summe + kg;\n}")], items: [
+        { id: "a", type: "trace", head: ["Durchlauf", "kg", "kg <= 8", "summe danach"], rows: [["1", "2", "true", "2"], ["2", "5", "true", "7"], ["3", "8", "true", "15"], ["Ende", "11", "false", "=15 (unverändert)"]] }],
+        tips: ["Der Zähler heißt hier kg, startet bei 2 und steigt jeweils um 3.", "kg: 2, 5, 8, 11. Für jeden Wert prüfen Sie kg <= 8 und addieren kg zur Summe.", "Durchlauf 1 und 2: summe 2 und 7. Was kommt bei kg = 8 dazu? Was passiert bei 11?"],
+        solution: [table(["Durchlauf", "kg", "kg <= 8", "summe"], [["1", "2", "true", "2"], ["2", "5", "true", "7"], ["3", "8", "true", "15"], ["Ende", "11", "false", "15"]])] }),
+      T("A5", 5, "standard", "Fehlersuche", 6, { vh: [4], x: L("Klicken Sie die Zeilen mit Fehlern an.", "Finden Sie die drei Fehler."), items: [
+        { id: "a", type: "bugs", lines: ["public void druckeEtiketten(int anzahl)", "{", "    for (int i = 1, i <= anzahl, i++)", "    {", "        System.out.println(\"Paket \" + i);", "    }", "    for (int k = 1; k < anzahl; k++)", "    {", "        System.out.println(\"Kontrolle \" + k);", "    }", "    for (int j = anzahl; j >= 1; j++)", "    {", "        System.out.println(\"Rückwärts \" + j);", "    }", "}"], errors: { "3": "Die Teile im for-Kopf trennt man mit Semikolons: for (int i = 1; i <= anzahl; i++)", "7": "k < anzahl druckt eine Kontrollzeile zu wenig. Richtig: k <= anzahl", "11": "Rückwärts zählen braucht j--. Mit j++ wird j immer größer: Endlosschleife." } },
         opn("b", null, "Notieren Sie die Korrekturen.", { core: false })],
-        hints: ["Wie oft läuft die Schleife bei monate = 6?", "Muss die Rate jedes Mal neu berechnet werden?"], solution: [ul(["Zeile 3: `monat <= monate`, ohne Semikolon", "Zeile 5: vor die Schleife, `Math.round(… * 100) / 100.0`"])] }),
-      T("A6", 6, "standard", "Das Menü mit switch und Ratenplan", 12, { vh: [3], pc: true, produkt: true, x: L("Bauen Sie Ihr Menü auf switch um: 1 Angebot, 2 Ratenplan, 0 Ende. Bei anderen Zahlen kommt „Ungültige Auswahl.“", "Bauen Sie das Menü auf `switch (wahl)` um: 1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende, sonst „Ungültige Auswahl.“ Testen Sie den Ablauf aus der Information.", "Strukturieren Sie das Menü mit switch (Fälle 1, 2, 0, default) und testen Sie."), items: [
-        codeIt("Ihr Menü:", "", [ck("switch\\s*\\(\\s*wahl\\s*\\)", "switch (wahl)", "switch (wahl)"), ck("case\\s+2\\s*:[\\s\\S]*zeigeRatenplan", "Fall 2 zeigt den Ratenplan", "case 2: … a.zeigeRatenplan(monate);"), ck("default\\s*:", "default für ungültige Eingaben", "default: System.out.println(\"Ungültige Auswahl.\");"), ck("Angebot\\s+a\\s*=\\s*null", "a vor der Schleife deklariert", "Angebot a = null; vor do")], { out: LAUF })],
-        hints: ["Angebot a = null; steht vor do, damit Fall 2 das Angebot aus Fall 1 kennt.", "Jeder Fall endet mit break;"], solution: [code(MENUE_FINAL, "AngebotsMenue.java")] }),
-      T("A7", 7, "experte", "Die letzte Rate korrigieren", 8, { vh: [3, 5], x: L("970 Euro in 12 Raten: 12 × 80,83 = 969,96. Es fehlen 4 Cent. Die letzte Rate soll den Rest ausgleichen.", "Bei 970 € in 12 Raten ergibt 12 · 80,83 nur 969,96 € – 4 Cent fehlen. Ändern Sie den Ratenplan so, dass die letzte Rate den Rest ausgleicht.", "Korrigieren Sie den Rundungsrest: Die letzte Rate ergibt sich aus Endbetrag minus Summe der vorherigen Raten."), items: [
-        opn("a", "a", "Ihre geänderte Methode:"), fld("b", "b", "Wie hoch ist die letzte Rate bei 970 € und 12 Monaten?", { num: 80.87 })],
-        hints: ["letzte Rate = Endbetrag − (monate − 1) · rate, auf Cent gerundet.", "In der Schleife: if (monat == monate) …"], solution: [code("double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\ndouble letzte = Math.round((berechneEndbetrag() - (monate - 1) * rate) * 100) / 100.0;\nfor (int monat = 1; monat <= monate; monat++)\n{\n    if (monat == monate)\n    {\n        System.out.println(\"Monat \" + monat + \": \" + letzte + \" Euro\");\n    }\n    else\n    {\n        System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n    }\n}"), p("b) 970 − 11 · 80,83 = 80,87 Euro")] }),
-      T("A8", 8, "experte", "Die passende Schleife wählen", 5, { vh: [5], x: L("Welche Schleife passt? Begründen Sie kurz.", "Welche Schleife passt jeweils? Begründen Sie.", "Wählen Sie jeweils die geeignete Schleifenart und begründen Sie."), items: [
-        opn("a", "a", "Alle Rechnungen eines Jahres nummerieren: 1 bis 12"), opn("b", "b", "So lange Angebote eingeben, bis die Nutzerin 0 tippt"), opn("c", "c", "Ein Passwort so lange abfragen, bis es stimmt")],
-        hints: ["Steht die Anzahl vorher fest?"], solution: [p("a) for – Anzahl bekannt. b) do-while – mindestens eine Eingabe, Ende offen. c) do-while (mindestens einmal fragen) oder while nach erster Eingabe – Ende offen.")] })],
+        tips: ["Prüfen Sie bei jeder Schleife: Trennzeichen, Bedingung und Schritt.", "Zeile 3 hat ein Problem mit den Trennzeichen. Prüfen Sie bei den anderen beiden Schleifen Bedingung und Schritt.", "Zwei Fehler haben Sie. Bei der Rückwärts-Schleife: Wird j größer oder kleiner?"],
+        solution: [ul(["Zeile 3: Semikolons statt Kommas", "Zeile 7: `k <= anzahl`", "Zeile 11: `j--` statt `j++`"])] }),
+      T("A6", 6, "standard", "Die Preistabelle für die Website", 12, { vh: [3], pc: true, produkt: true, x: L("Herr Nowak will eine Preistabelle von 1 bis 12 kg. Schreiben Sie das in `VersandTest` mit einer for-Schleife. Ausgabe zum Beispiel: `1 kg: 4.5 Euro`", "Für die Website braucht Herr Nowak eine Preistabelle für 1 bis 12 kg (Standardversand). Schreiben Sie in VersandTest eine for-Schleife, die für jedes Gewicht eine Sendung erzeugt und `1 kg: 4.5 Euro` usw. ausgibt."), items: [
+        codeFb("Ihre Klasse VersandTest:", "", [ck("for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1\\s*;\\s*\\w+\\s*<=\\s*12\\s*;\\s*\\w+\\+\\+\\s*\\)", "for von 1 bis 12", "for (int kg = 1; kg <= 12; kg++)"), ck("new\\s+Sendung\\s*\\(\\s*\"[^\"]*\"\\s*,\\s*\\w+\\s*,\\s*\"S\"\\s*\\)", "Sendung im Rumpf mit dem Zähler erzeugt", "Sendung s = new Sendung(\"Test\", kg, \"S\");"), ck("\\.berechneKosten\\s*\\(\\s*\\)", "Kosten berechnet", "s.berechneKosten()"), ck("\" kg: \"", "Ausgabeformat", "System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");")],
+          [["\\w+\\s*<\\s*12\\s*;", "Mit < 12 fehlt die Zeile für 12 kg."], ["for\\s*\\([^)]*\\)\\s*;", "Kein Semikolon nach dem for-Kopf."]],
+          { out: "1 kg: 4.5 Euro\n2 kg: 4.5 Euro\n3 kg: 7.5 Euro\n…\n10 kg: 7.5 Euro\n11 kg: 12.0 Euro\n12 kg: 12.0 Euro" })],
+        tips: ["In der Schleife: für jedes Gewicht eine Sendung erzeugen und deren Kosten ausgeben.", [p("Das Gerüst:"), code("for (int kg = 1; kg <= ___; kg++)\n{\n    Sendung s = new Sendung(\"Test\", ___, \"S\");\n    System.out.println(___ + \" kg: \" + ___ + \" Euro\");\n}")], [p("Fast fertig. Was setzen Sie als Gewicht in die neue Sendung ein?"), code("for (int kg = 1; kg <= 12; kg++)\n{\n    Sendung s = new Sendung(\"Test\", ___, \"S\");\n    System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");\n}")]],
+        tip3s: [p("Der Schleifenkopf von 1 bis 12 steht, ebenso die Ausgabe. Erzeugen Sie im Rumpf die Sendung mit dem Zähler als Gewicht.")],
+        solution: [code("public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        for (int kg = 1; kg <= 12; kg++)\n        {\n            Sendung s = new Sendung(\"Test\", kg, \"S\");\n            System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");\n        }\n    }\n}")] }),
+      T("A7", 7, "experte", "Schwere Sendungen aufteilen", 8, { vh: [2, 3], pc: true, x: L("Ein Paket darf höchstens 31.5 kg wiegen. Schreiben Sie `berechnePaketanzahl()`. Bei 70 kg kommt 3 heraus.", "Ein Paket darf höchstens 31.5 kg wiegen. Schreiben Sie `berechnePaketanzahl()`, die mit einer Schleife ermittelt, wie viele Pakete nötig sind (70 kg → 3 Pakete)."), items: [
+        codeFb("Ihre Methode:", "", [ck("public\\s+int\\s+berechnePaketanzahl\\s*\\(\\s*\\)", "Methodenkopf mit int", "public int berechnePaketanzahl()"), ck("while\\s*\\(|for\\s*\\(", "Schleife", "Nutzen Sie eine while-Schleife."), ck("31\\.5", "Grenze 31.5", "31.5 pro Paket"), ck("return\\s+\\w+\\s*;", "Ergebnis zurückgeben", "return pakete;")], [["gewicht\\s*=\\s*gewicht\\s*-", "Ändern Sie nicht das Attribut gewicht. Rechnen Sie mit einer Hilfsvariablen rest."]])],
+        tips: ["Ziehen Sie so lange 31.5 kg ab, bis nichts mehr übrig ist. Zählen Sie dabei mit.", [code("public int berechnePaketanzahl()\n{\n    double rest = gewicht;\n    int pakete = 0;\n    while (rest > 0)\n    {\n        rest = ___;\n        pakete = ___;\n    }\n    return pakete;\n}")], [p("Fast fertig:"), code("while (rest > 0)\n{\n    rest = rest - 31.5;\n    pakete = ___;\n}")]],
+        solution: [code("public int berechnePaketanzahl()\n{\n    double rest = gewicht;\n    int pakete = 0;\n    while (rest > 0)\n    {\n        rest = rest - 31.5;\n        pakete = pakete + 1;\n    }\n    return pakete;\n}"), p("Hier passt while: Die Zahl der Durchläufe steht vorher nicht fest.")] }),
+      T("A8", 8, "experte", "Die passende Schleife wählen", 5, { vh: [5], x: L("Welche Schleife passt? Ziehen Sie jede Situation zur Schleife.", "Ordnen Sie jede Situation der passenden Schleife zu."), items: [
+        gruppen("a", null, null, [["for", ["10 Rücksendeaufkleber drucken", "Preistabelle 1 bis 12 kg"]], ["while", ["Gewicht abfragen, bis es gültig ist", "Pakete abziehen, bis nichts übrig ist"]], ["do-while", ["Menü anzeigen, bis „Ende“ gewählt wird"]]],
+          { "10 Rücksendeaufkleber drucken": "Die Anzahl steht vorher fest: for.", "Preistabelle 1 bis 12 kg": "Von 1 bis 12 – feste Anzahl: for.", "Gewicht abfragen, bis es gültig ist": "Ist die erste Eingabe richtig, braucht es keinen Durchlauf: while.", "Pakete abziehen, bis nichts übrig ist": "Wie oft, hängt vom Gewicht ab: while.", "Menü anzeigen, bis „Ende“ gewählt wird": "Das Menü erscheint mindestens einmal: do-while." })],
+        tips: ["Fragen Sie: Steht die Anzahl vorher fest? Muss es mindestens einmal laufen?", "Feste Anzahl → for. Mindestens einmal → do-while. Sonst → while.", "Zwei Situationen haben eine feste Anzahl. Bei welcher Situation muss etwas mindestens einmal passieren?"],
+        solution: [ul(["for: Rücksendeaufkleber, Preistabelle", "while: Gewicht abfragen, Pakete abziehen", "do-while: Menü"])] })],
     quiz: [
-      mq("Wann passt for besonders gut?", ["wenn die Anzahl der Durchläufe vorher feststeht", "bei einem Menü", "wenn man nicht weiß, wie oft", "nie"], 0, "Zählschleife."),
-      mq("Wie oft läuft `for (int i = 0; i < 5; i++)`?", ["5-mal", "4-mal", "6-mal", "endlos"], 0, "i = 0, 1, 2, 3, 4."),
-      mq("Was bewirkt `monat++`?", ["monat wird um 1 erhöht", "monat wird verdoppelt", "monat wird 0", "die Schleife endet"], 0, "Inkrement."),
-      mq("Warum steht die Berechnung der Rate vor der Schleife?", ["Sie ist jeden Monat gleich und muss nur einmal berechnet werden.", "Java verlangt das.", "Sonst läuft die Schleife nicht.", "Damit monat bekannt ist."], 0, "Nicht unnötig wiederholen.")],
-    reflexion: { q: "Erklären Sie Herrn Wolff in zwei Sätzen, wie Ihr Programm einen Ratenplan erstellt.", a: "Das Programm teilt den Endbetrag durch die Zahl der Monate und rundet auf Cent. Dann zählt es die Monate von 1 bis zur gewünschten Zahl hoch und gibt für jeden Monat die Rate aus." }
-  }, LK("Die Lernenden implementieren mit der Zählschleife einen Ratenplan und erweitern das Menü mit switch um diese Funktion.",
-    ablaufK(false, "Anfrage der Bäckerei Schmitz: Ratenzahlung – Rate von Hand ausrechnen.", "for-Kopf (Start, Bedingung, Schritt), Ratenplan, Menü mit switch, for oder while.", "Aufgaben 1–6; 3 und 6 am Rechner.", "Aufgabe 6 vorstellen (Ablauf mit 1, 2, 0), Fehler der Stunde (< statt <=), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme."),
-    "< statt <= (ein Monat fehlt). Semikolon nach dem for-Kopf. Rate in der Schleife neu berechnet. Fall 2 vor Fall 1 gewählt (a ist null) – Testreihenfolge vorgeben. break im switch vergessen.")];
+      mq("Wie oft läuft `for (int i = 1; i <= 5; i++)`?", ["5-mal", "4-mal", "6-mal", "endlos"], 0, "i = 1, 2, 3, 4, 5."),
+      mq("Was bedeutet `i++`?", ["i wird um 1 erhöht.", "i wird verdoppelt.", "i wird auf 1 gesetzt.", "i wird ausgegeben."], 0, "Kurzform von i = i + 1."),
+      mq("Welche Schleife passt, wenn die Anzahl der Durchläufe vorher feststeht?", ["for", "while", "do-while", "switch"], 0, "Zählschleife."),
+      mq("Was trennt die drei Teile im for-Kopf?", ["Semikolons", "Kommas", "Doppelpunkte", "Leerzeichen"], 0, "for (Start; Bedingung; Schritt)")],
+    reflexion: { q: "Woran erkennen Sie, dass eine for-Schleife besser passt als while?", a: "Wenn die Anzahl der Durchläufe vorher feststeht, zum Beispiel 4 Etiketten für 4 Pakete." }
+  }, LK("Die Lernenden programmieren Zählschleifen mit for, erklären Start, Bedingung und Schritt und wählen begründet zwischen for, while und do-while.",
+    ablaufK(false, "Vier Kassensysteme für das Autohaus Ruhrblick: vier Etiketten von Hand?", "for-Kopf (Start, Bedingung, Schritt), druckeEtiketten, Auswahl der passenden Schleife.", "Basis: Aufgaben 1–3. Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (< statt <=), Kernsatz, Blitzcheck, Exit-Ticket."),
+    "Kommas statt Semikolons im for-Kopf. i < anzahl statt i <= anzahl (ein Durchlauf zu wenig). Semikolon nach dem for-Kopf. Rückwärts zählen mit i++.")];
 
   /* ===================== A3 Abnahme ===================== */
   sheets["12.1-A3"] = [{
-    situation: "Abnahme: Herr Wolff testet den Angebotsrechner.",
-    bild: { id: "IMG-12.1-A3-01", alt: "Ein Vertriebsleiter und eine Auszubildende testen ein Menü, das sich im Kreis wiederholt.", cap: "Abnahme: Rabattstaffel und Menü werden mit Grenzwerten getestet." },
-    ziel: L("Sie zeigen Herrn Wolff, dass der Angebotsrechner alles kann, was vereinbart war.", "Sie weisen nach, dass der Angebotsrechner alle vereinbarten Regeln erfüllt, und übergeben ihn mit Erklärungen an Herrn Wolff.", "Sie weisen die Erfüllung der Anforderungen mit Grenzwerttests nach und übergeben das Produkt dokumentiert an den Auftraggeber."),
+    situation: "Abnahme: Herr Nowak testet den Versandkostenrechner.",
+    ziel: L("Sie zeigen Herrn Nowak, dass der Versandkostenrechner alles kann, was vereinbart war. Sie erklären den Code.", "Sie weisen nach, dass der Versandkostenrechner alle vereinbarten Anforderungen erfüllt, und übergeben ihn mit Erklärungen an Herrn Nowak."),
     ablauf: ABLAUF_A,
-    ichkann: ["Ich kann Verzweigungen und Schleifen im Code zeigen und erklären.", "Ich kann Testfälle mit Grenzwerten aufstellen.", "Ich kann begründen, welche Schleife oder Verzweigung passt."],
+    ichkann: ["Ich kann if, else if und switch an der Preisliste erklären.", "Ich kann erklären, welche Schleife wofür benutzt wird.", "Ich kann Grenzwerte gezielt testen."],
     begriffe: ["Verzweigung", "switch-case", "do-while", "for-Schleife", "Testfall"],
-    info: [ablA(true, "den Vertrieb"), sec("Das Produkt: Angebot und AngebotsMenue", [code(FINAL, "Angebot.java"), code(MENUE_FINAL, "AngebotsMenue.java"), UMLF, p("Ihr eigener Code darf anders aussehen. Erklären Sie dann Ihren Code, und nutzen Sie diesen hier zum Vergleichen.")])],
+    bild: { cap: "Abnahme: Stimmen die Preise an jeder Grenze, und kommt das Menü zuverlässig wieder?" },
+    info: [ablA(true, "Herrn Nowak"), sec("Das Produkt: Sendung, VersandMenue und VersandTest", [code(FINAL, "Sendung.java"), code(TEST_FINAL, "VersandTest.java", TEST_OUT), code(MENUE, "VersandMenue.java"), UMLF, p("Ihr eigener Code darf anders aussehen. Erklären Sie dann Ihren Code, und nutzen Sie diesen hier zum Vergleichen.")])],
     aufgaben: [
-      checkTask(["Die Staffel stimmt an allen Grenzen (499.99/500, 999.99/1000, 4999.99/5000).", "Stammkunden bekommen +1, Großkunden +2 Prozentpunkte.", "Das Menü wiederholt sich, bis 0 gewählt wird; ungültige Auswahl wird gemeldet.", "Beträge ≤ 0 werden abgelehnt und neu abgefragt.", "Der Ratenplan zeigt jeden Monat die gerundete Rate."], 1),
-      T("A2", 2, "basis", "Testfälle mit Grenzwerten", 10, { vh: [4], x: L("Rechnen Sie die erwarteten Werte aus. Testen Sie dann im Programm.", "Ermitteln Sie die Sollwerte und prüfen Sie sie im Programm (Ist).", "Ermitteln Sie Sollwerte und vergleichen Sie mit dem Ist-Ergebnis."), items: [
-        { id: "a", type: "trace", head: ["netto", "gruppe", "Prozent", "Endbetrag"], rows: [["499.99", "N", "0.0", "499.99"], ["500.0", "N", "2.0", "490.0"], ["4999.99", "N", "3.0", "4849.99"], ["5000.0", "G", "7.0", "4650.0"]] },
-        opn("b", null, "Wo weicht Ihr Programm ab?", { core: false })],
-        hints: ["An jeder Grenze gilt „ab“, also >=."], solution: [p("499.99/N: 0.0 · 499.99 — 500/N: 2.0 · 490.0 — 4999.99/N: 3.0 · 4849.99 — 5000/G: 7.0 · 4650.0")] }),
-      T("A3", 3, "standard", "Testlauf: Ausgabe vorhersagen", 8, { vh: [4], x: L("Frau Seidel tippt: 1, Morgenrot, -50, 1200, S, 2, 6, 0. Was zeigt das Programm?", "Frau Seidel gibt nacheinander ein: 1, Morgenrot, −50, 1200, S, 2, 6, 0. Notieren Sie die Ausgaben des Programms.", "Bestimmen Sie die Ausgaben für die Eingabefolge 1, Morgenrot, −50, 1200, S, 2, 6, 0."), items: [
-        { id: "a", type: "predict", q: "Ausgaben des Programms (ohne Eingaben):", lines: LAUF.split("\n").filter(function (l) { return l.indexOf("> ") !== 0; }) }],
-        hints: ["Nach −50 kommt der Hinweis.", "1200 € S: 4 %, Endbetrag 1152 €, Rate 192 €."], solution: [out(LAUF)] }),
-      T("A4", 4, "standard", "Übergabe: den Code erklären", 10, { vh: [4], pa: true, x: L("Erklären Sie den Code mit Fachwörtern.", "Erklären Sie Herrn Wolff und einer Kollegin die wichtigsten Stellen mit Fachbegriffen.", "Erläutern Sie die Kontrollstrukturen fachsprachlich."), items: [
-        opn("a", "a", "Warum steht `netto >= 5000` vor `netto >= 1000`?"), opn("b", "b", "Warum ist das Menü eine do-while-Schleife und die Eingabeprüfung eine while-Schleife?"), opn("c", "c", "Wozu dient `default` im switch des Menüs?")],
-        hints: ["Erste wahre Bedingung gewinnt.", "Mindestens einmal oder vielleicht gar nicht?"], solution: [ul(["a) Bei else if gewinnt die erste wahre Bedingung. Stünde 1000 oben, bekämen auch 6000 € nur 3 %.", "b) Das Menü soll mindestens einmal erscheinen (fußgesteuert). Die Prüfung soll nur laufen, wenn der Betrag ungültig ist (kopfgesteuert).", "c) default fängt alle Eingaben ab, die keinem Fall entsprechen, und meldet „Ungültige Auswahl.“"])] }),
-      T("A5", 5, "standard", "Rückfragen von Herrn Wolff", 6, { vh: [5], afb: "III", x: L("Herr Wolff fragt nach. Antworten Sie.", "Beantworten Sie die Rückfragen von Herrn Wolff.", "Beantworten Sie die Rückfragen begründet."), items: [
-        opn("a", "a", "„Was passiert, wenn jemand bei der Gruppe ein kleines s eintippt?“"), opn("b", "b", "„Warum stürzt das Programm ab, wenn ich gleich die 2 wähle?“")],
-        hints: ["switch vergleicht genau – auch Groß- und Kleinschreibung.", "Gibt es vor Fall 1 schon ein Angebot?"], solution: [ul(["a) Das kleine s passt zu keinem case, es gilt default: kein Zuschlag. Abhilfe: `gruppe.toUpperCase()` oder Eingabe prüfen.", "b) Ohne Fall 1 ist a noch null. Abhilfe: in Fall 2 erst `if (a != null)` prüfen."])] }),
-      T("A6", 6, "experte", "Änderungswunsch: Partnerkunden", 10, { vh: [3], pc: true, x: L("Neue Gruppe P (Partner): +3 Prozentpunkte. Außerdem soll Fall 2 ohne Angebot eine Meldung zeigen statt abzustürzen.", "Herr Wolff wünscht eine neue Gruppe „P“ (Partner) mit +3 Prozentpunkten. Außerdem soll Menüpunkt 2 ohne Angebot eine Meldung zeigen, statt abzustürzen.", "Erweitern Sie den switch um Gruppe P (+3) und sichern Sie Menüpunkt 2 gegen fehlendes Angebot ab."), items: [
-        codeIt("Ihre Änderungen:", "", [ck("case\\s+\"P\"\\s*:", "Fall P", "case \"P\":"), ck("prozent\\s*\\+\\s*3|prozent\\s*\\+=\\s*3", "+3 Prozentpunkte", "prozent = prozent + 3;"), ck("a\\s*!=\\s*null|a\\s*==\\s*null", "Prüfung auf null", "if (a != null) … else …")])],
-        hints: ["Neuer case vor default.", "if (a != null) { a.zeigeRatenplan(monate); } else { System.out.println(\"Bitte zuerst ein Angebot berechnen.\"); }"], solution: [code("case \"P\":\n    prozent = prozent + 3;\n    break;"), code("case 2:\n    if (a != null)\n    {\n        System.out.println(\"Wie viele Monate?\");\n        a.zeigeRatenplan(sc.nextInt());\n    }\n    else\n    {\n        System.out.println(\"Bitte zuerst ein Angebot berechnen.\");\n    }\n    break;")] })],
+      checkTask(["Die Preisstaffel stimmt an allen Grenzen (2, 10, 31.5 kg).", "Express kostet 7.5 Euro mehr, Abholung kostet nichts.", "Das Menü kommt wieder, bis 0 gewählt wird.", "Ein Gewicht von 0 oder weniger wird neu abgefragt.", "druckeEtiketten(n) druckt genau n Etiketten."], 1),
+      T("A2", 2, "basis", "Testfälle mit Grenzwerten", 10, { vh: [4], x: L("Was muss der Rechner liefern? Füllen Sie die Tabelle aus und prüfen Sie in BlueJ.", "Bestimmen Sie die erwarteten Kosten und prüfen Sie sie anschließend in BlueJ."), items: [
+        { id: "a", type: "trace", head: ["Empfänger", "gewicht", "art", "erwartete Kosten"], rows: [["Blumenhaus Thelen", "=2.0", "=\"S\"", "4.5"], ["Café Morgenrot", "=10.0", "=\"E\"", "15.0"], ["Autohaus Ruhrblick GmbH", "=31.5", "=\"S\"", "12.0"], ["Bäckerei Schmitz", "=40.0", "=\"A\"", "0"]] }],
+        tips: ["Erst die Gewichtsstufe bestimmen, dann die Versandart anwenden.", "2.0 kg liegt genau auf der ersten Grenze: 4.5. 10.0 kg Express: Stufe 7.5 plus Zuschlag …", "Die ersten beiden: 4.5 und 15.0. 31.5 kg ist noch Paket, 40 kg wird abgeholt."],
+        solution: [table(["Empfänger", "gewicht", "art", "Kosten"], [["Blumenhaus Thelen", "2.0", "S", "4.5"], ["Café Morgenrot", "10.0", "E", "15.0"], ["Autohaus Ruhrblick GmbH", "31.5", "S", "12.0"], ["Bäckerei Schmitz", "40.0", "A", "0.0"]])] }),
+      T("A3", 3, "standard", "Testlauf: Ausgabe vorhersagen", 8, { vh: [4], x: L("Was gibt VersandTest aus? Schreiben Sie jede Zeile auf.", "Notieren Sie die Ausgabe von VersandTest Zeile für Zeile."), items: [
+        { id: "a", type: "predict", q: "Ausgabe:", lines: TEST_OUT.split("\n"), fb: [["8.0 kg, 7.5", "Zweirad Brenner hat Express gewählt: 7.5 + 7.5 = 15.0."], ["40.0 kg, 45", "Bäckerei Schmitz holt ab (A): Die Kosten werden 0."], ["Paket 3", "druckeEtiketten(2) druckt nur zwei Etiketten."]] }],
+        tips: ["Gehen Sie VersandTest Zeile für Zeile durch. Für jede Sendung: Stufe, dann Versandart.", "s1: 2.0 kg Standard → 4.5. s2: 8.0 kg Express → … s3: Abholung → …", "Die drei Sendungszeilen: 4.5, 15.0, 0.0 Euro. Danach druckt s2 zwei Etiketten."],
+        solution: [out(TEST_OUT)] }),
+      T("A4", 4, "standard", "Übergabe: den Code erklären", 10, { vh: [4], pa: true, x: L("Erklären Sie Herrn Nowak den Code. Benutzen Sie Fachwörter.", "Erklären Sie Herrn Nowak den Code so, dass ein Kollege ihn später pflegen kann. Nutzen Sie Fachbegriffe."), items: [
+        zuordnen("z", "a", "Ordnen Sie zu, bevor Sie erklären:", [["Preisstaffel nach Gewicht", "else if"], ["Versandart S, E, A", "switch-case"], ["Menü bis „Ende“", "do-while"], ["Etiketten für n Pakete", "for"]], [{ x: "while", why: "while nutzt das Programm für die Eingabeprüfung, nicht für diese vier Teile." }]),
+        opn("a", "b", "Erklären Sie die Preisstaffel und die Versandart in ganzen Sätzen."),
+        opn("b", "c", "Erklären Sie, warum das Menü do-while und die Eingabeprüfung while nutzt.")],
+        tips: ["Fachbegriffe: Verzweigung, Bedingung, else if, switch-case, break, Schleife, kopfgesteuert, fußgesteuert.", "Satzanfänge: „Die Preisstaffel prüft der Reihe nach …“ – „Der switch reagiert auf …“", "Für c): „Das Menü soll mindestens einmal erscheinen, darum … Die Eingabeprüfung soll nur nachfragen, wenn …“"],
+        solution: [ul(["a) else if, switch-case, do-while, for", "b) Die Preisstaffel prüft mit else if die Grenzen von unten nach oben; die erste wahre Bedingung bestimmt den Preis. Danach passt der switch die Kosten an die Versandart an: Express +7.5, Abholung 0, sonst unverändert. break beendet jeden Fall.", "c) Das Menü soll mindestens einmal erscheinen, darum prüft do-while am Ende. Die Eingabeprüfung soll nur bei einer falschen Eingabe nachfragen, darum prüft while vorher."])] }),
+      T("A5", 5, "standard", "Rückfragen von Herrn Nowak", 6, { vh: [5], afb: "III", x: L("Herr Nowak fragt nach. Antworten Sie.", "Beantworten Sie die Rückfragen von Herrn Nowak."), items: [
+        opn("a", "a", "„Was passiert, wenn ich aus Versehen ein kleines e für Express eingebe?“"), opn("b", "b", "„Warum haben Sie genau 2.0, 10.0 und 31.5 kg getestet?“")],
+        tips: ["Zu a): Was macht der switch mit Werten, für die es keinen case gibt?", "Zu b): Wo passieren Fehler wie < statt <= am ehesten?", "a) Der switch findet keinen case für \"e\" und nimmt default … b) An den Grenzen …"],
+        solution: [ul(["a) \"e\" ist nicht \"E\". Der switch nimmt default: Die Sendung wird ohne Express-Zuschlag berechnet. Abhilfe: Eingabe in Großbuchstaben umwandeln (toUpperCase) oder einen Hinweis ausgeben.", "b) Das sind die Grenzwerte der Preisliste. Ein Fehler wie < statt <= zeigt sich nur genau dort."])] }),
+      T("A6", 6, "experte", "Änderungswunsch: Inselzuschlag", 10, { vh: [3], pc: true, x: L("Lieferungen auf eine Insel kosten 15 Euro mehr. Ergänzen Sie das Attribut `insel` (boolean) und den Zuschlag.", "Herr Nowak hat einen Änderungswunsch: Zustellungen auf eine Insel kosten 15 Euro Aufschlag (außer bei Abholung). Ergänzen Sie ein Attribut `insel` vom Typ boolean und den Zuschlag in `berechneKosten()`."), items: [
+        codeFb("Ihre Änderungen:", "", [ck("private\\s+boolean\\s+insel\\s*;", "Attribut insel", "private boolean insel;"), ck("if\\s*\\(\\s*insel\\b", "Prüfung auf insel", "if (insel && !art.equals(\"A\"))"), ck("kosten\\s*(=\\s*kosten\\s*\\+|\\+=)\\s*15", "Zuschlag 15 Euro", "kosten = kosten + 15;")], [["insel\\s*==\\s*\"", "insel ist ein boolean, kein Text. Prüfen Sie einfach if (insel)."]])],
+        tips: ["Ein boolean speichert true oder false. Der Zuschlag kommt nach dem switch, aber nicht bei Abholung.", [code("private boolean insel;\n…\nif (___ && !art.equals(\"A\"))\n{\n    kosten = ___;\n}\nreturn kosten;")], [p("Fast fertig:"), code("if (insel && !art.equals(\"A\"))\n{\n    kosten = kosten + ___;\n}")]],
+        solution: [code("private boolean insel;\n// Konstruktor um boolean insel erweitern: this.insel = insel;\n// in berechneKosten() nach dem switch:\nif (insel && !art.equals(\"A\"))\n{\n    kosten = kosten + 15;\n}\nreturn kosten;")] })],
     quiz: [
-      mq("Welcher Testfall prüft die Grenze „ab 500“?", ["500.0 und 499.99", "600.0", "1000.0", "0.0"], 0, "Direkt an und unter der Grenze."),
-      mq("Welche Schleife steuert das Menü?", ["do-while", "for", "while", "keine"], 0, "Mindestens einmal."),
-      mq("Was zeigt `zeigeRatenplan(6)` bei 1152 € Endbetrag?", ["sechs Zeilen mit 192.0 Euro", "eine Zeile mit 1152.0", "sechs Zeilen mit 1152.0", "nichts"], 0, "1152 : 6 = 192.")],
+      mq("Was kostet eine Sendung mit 10.0 kg Express?", ["15.0 Euro", "7.5 Euro", "19.5 Euro", "12.0 Euro"], 0, "Stufe bis 10 kg: 7.5, Express +7.5."),
+      mq("Welche Schleife steuert das Menü?", ["do-while", "for", "while", "switch"], 0, "Das Menü erscheint mindestens einmal."),
+      mq("Wie viele Etiketten druckt `druckeEtiketten(2)`?", ["2", "1", "3", "0"], 0, "i = 1 und i = 2.")],
     reflexion: REFL_A
-  }, lkA("Die Lernenden weisen mit Grenzwerttests nach, dass der Angebotsrechner die vereinbarten Regeln erfüllt, und erklären Verzweigungen und Schleifen im Rahmen der Abnahme.", "Grenzwerte werden nicht getestet, nur „schöne“ Zahlen. Menüpunkt 2 vor 1 – NullPointerException. Erklärung „weil es so funktioniert“ statt Begründung.")];
+  }, lkA("Die Lernenden weisen nach, dass der Versandkostenrechner die vereinbarten Anforderungen erfüllt, testen Grenzwerte und erklären Verzweigungen und Schleifen im Rahmen der Abnahme.", "Grenzwerte werden nicht getestet. Fachbegriffe kopf- und fußgesteuert fehlen – Satzanfänge an die Tafel. Express und Abholung werden verwechselt.")];
 
   /* ===================== Didaktik ===================== */
   const haupt = {
-    titel: "Rabatte und Menüs", auftraggeber: "Vertrieb (Herr Wolff)", produkt: "Angebotsrechner mit Menü (Klassen Angebot und AngebotsMenue)",
-    kurz: ["Der Vertrieb rechnet Rabatte von Hand aus und macht Fehler. Sie bauen einen Angebotsrechner mit Menü.", "Ziel der Reihe: ein Angebotsrechner, der die Rabattstaffel und die Kundengruppen kennt, über ein Menü bedient wird und Ratenpläne erstellt.", "Ziel der Reihe ist ein menügesteuerter Angebotsrechner mit Mehrfachverzweigungen, Eingabevalidierung und Ratenplan."],
+    titel: "Der Versandkostenrechner", auftraggeber: "Versand (Herr Nowak)", produkt: "Klasse Sendung mit VersandMenue",
+    kurz: ["Herr Nowak aus dem Versand rechnet Versandkosten von Hand aus. Dabei passieren Fehler. Sie bauen einen Versandkostenrechner mit Preisstaffel, Versandart, Menü und Etiketten.", "Herr Nowak aus dem Versand berechnet Versandkosten bisher von Hand und macht dabei Fehler. Ziel der Reihe: ein Versandkostenrechner mit Preisstaffel, Versandarten, Menü mit Eingabeprüfung und Etikettendruck."],
     lage: [
-      "Im Vertrieb der wheresoft GmbH arbeiten Herr Wolff und Frau Seidel. Sie machen Angebote für Kunden. Oft telefonieren sie dabei mit dem Kunden. Den Rabatt suchen sie in einer Tabelle, der **Rabattstaffel**. Dann rechnen sie mit dem Taschenrechner.\n\nLetzten Monat gab es zwei Fehler. Das Café Morgenrot bekam für genau 1000 Euro keinen Rabatt. Dabei steht in der Staffel „ab 1000 Euro“. Und Zweirad Brenner ist Stammkunde. Es hat den Extra-Prozentpunkt nicht bekommen. Der Kunde hat sich beschwert.\n\nHerr Wolff möchte einen **Angebotsrechner**. Er soll die Regeln kennen. Er soll ein Menü haben. Und er soll Ratenpläne zeigen, denn manche Kunden zahlen in Monatsraten.",
-      "Im Vertrieb der wheresoft GmbH erstellen Herr Wolff und Frau Seidel täglich Angebote – oft direkt am Telefon mit dem Kunden. Den Rabatt schlagen sie in der **Rabattstaffel** der Vertriebsrichtlinie nach und rechnen ihn mit dem Taschenrechner aus.\n\nIm letzten Monat ist das zweimal schiefgegangen: Das Café Morgenrot hat für ein Angebot über genau 1000 Euro keinen Rabatt bekommen, obwohl die Staffel „ab 1000 Euro“ sagt. Und der Stammkunde Zweirad Brenner hat seinen zusätzlichen Prozentpunkt nicht erhalten und sich beschwert.\n\nHerr Wolff wünscht sich deshalb einen **Angebotsrechner**: Er soll alle Regeln der Staffel und die Kundengruppen kennen, über ein Menü bedient werden und auf Wunsch einen Ratenplan zeigen, denn einige kleine Kunden zahlen in Monatsraten.",
-      "Der Vertrieb (Herr Wolff, Frau Seidel) ermittelt Angebotsrabatte manuell anhand der Rabattstaffel. Im Vormonat traten Fehler an einer Staffelgrenze (genau 1000 €) und beim Stammkundenzuschlag auf.\n\nGefordert ist ein menügesteuerter Angebotsrechner, der die Staffel samt Kundengruppenzuschlag regelkonform anwendet, ungültige Eingaben abfängt und Ratenpläne ausgibt."],
+      "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in BlueJ ein neues Projekt an.",
+      "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür legen Sie in BlueJ ein neues Projekt an. Vorkenntnisse: Klassen, Konstruktoren und Methoden."],
     material: [
-      { typ: "tabelle", titel: "Vertriebsrichtlinie: Rabattstaffel (gültig ab 01.10.2026)", head: ["**Nettobetrag des Angebots**", "**Rabatt**"], rows: [["unter 500 €", "0 %"], ["ab 500 €", "2 %"], ["ab 1.000 €", "3 %"], ["ab 5.000 €", "5 %"], ["Zuschlag Stammkunde (S)", "+1 Prozentpunkt"], ["Zuschlag Großkunde (G)", "+2 Prozentpunkte"]] },
-      { typ: "mail", von: "Jan Wolff, Vertrieb", an: "Sie", betreff: "Angebotsrechner für den Vertrieb", text: [
-        "Hallo,\n\nwir brauchen einen Angebotsrechner. Er soll Folgendes können:\n\n1. Ab 1000 Euro gibt es 3 % Rabatt. Genau 1000 Euro zählen mit!\n2. Er kennt die ganze Staffel und die Kundengruppen N, S und G.\n3. Er hat ein Menü. Das Menü kommt immer wieder, bis wir 0 tippen. Falsche Beträge (0 oder weniger) fragt er neu ab.\n4. Er zeigt einen Ratenplan für mehrere Monate.\n5. Sie testen alles mit den Grenzen der Staffel.\n\nViele Grüße\nJan Wolff",
-        "Hallo,\n\nfür den Vertrieb brauchen wir einen Angebotsrechner mit folgenden Funktionen:\n\n1. Ab 1000 Euro netto gibt es 3 % Rabatt – genau 1000 Euro zählen ausdrücklich mit.\n2. Er wendet die vollständige Staffel an und berücksichtigt die Kundengruppen N, S und G.\n3. Er wird über ein Menü bedient, das sich wiederholt, bis 0 gewählt wird. Ungültige Beträge (0 oder weniger) werden erneut abgefragt.\n4. Er erstellt auf Wunsch einen Ratenplan für eine wählbare Zahl von Monaten.\n5. Alle Regeln werden mit den Grenzwerten der Staffel getestet.\n\nViele Grüße\nJan Wolff"] }],
-    problem: ["Wie trifft ein Programm Entscheidungen und wiederholt Abläufe?", "Wie kann ein Programm je nach Betrag und Kunde richtig entscheiden und Abläufe wiederholen?", "Wie werden Entscheidungs- und Wiederholungsstrukturen zur Umsetzung von Geschäftsregeln eingesetzt?"],
-    auftrag: ["Sie bauen den Angebotsrechner in vier Schritten: Rabattregel, Staffel, Menü, Ratenplan. Dann prüft Herr Wolff ihn.", "Entwickeln Sie den Angebotsrechner in vier Schritten: Rabattregel mit if, Staffel und Kundengruppen, Menü mit Eingabeprüfung, Ratenplan. Zum Schluss nimmt Herr Wolff ihn mit Grenzwerttests ab.", "Implementieren Sie den Angebotsrechner (Verzweigungen, Mehrfachauswahl, kopf- und fußgesteuerte Schleifen, Zählschleife) und übergeben Sie ihn nach Grenzwerttests zur Abnahme."],
+      { typ: "mail", von: "Piotr Nowak, Versand", an: "Sie", betreff: "Versandkosten automatisch berechnen", text: [
+        "Hallo,\n\nich brauche ein Programm für die Versandkosten. Es soll:\n\n1. die Kosten nach der Preisliste berechnen (siehe Tabelle),\n2. Express (+7,50 Euro) und Abholung (kostenlos) kennen,\n3. viele Sendungen hintereinander berechnen, bis ich „Ende“ wähle,\n4. falsche Gewichte (0 oder weniger) noch einmal abfragen,\n5. für jede Sendung die Etiketten drucken: „Paket 1 von 4 …“.\n\nDanke!\nPiotr Nowak",
+        "Hallo,\n\nich brauche ein Programm für die Versandkosten. Anforderungen:\n\n1. Kosten nach der Preisliste (Tabelle unten), Grenzen jeweils einschließlich.\n2. Versandarten: Standard, Express (+7,50 Euro), Abholung (kostenlos).\n3. Mehrere Sendungen nacheinander berechnen, bis ich „Ende“ wähle.\n4. Ungültige Gewichte (0 kg oder weniger) erneut abfragen.\n5. Etiketten für jede Sendung drucken: „Paket 1 von 4 – Empfänger“.\n\nVielen Dank\nPiotr Nowak"] },
+      { typ: "tabelle", titel: "Anhang: Preisliste Versand", head: ["Gewicht", "Standard", "Express"], rows: [["bis 2 kg", "4,50 €", "12,00 €"], ["bis 10 kg", "7,50 €", "15,00 €"], ["bis 31,5 kg", "12,00 €", "19,50 €"], ["über 31,5 kg (Spedition)", "45,00 €", "–"], ["Abholung", "0,00 €", "–"]] }],
+    problem: ["Wie rechnet ein Programm die Versandkosten richtig aus – für jede Sendung?", "Wie berechnet ein Programm die Versandkosten zuverlässig nach der Preisliste – für beliebig viele Sendungen und mit Prüfung der Eingaben?"],
+    auftrag: ["Sie bauen den Versandkostenrechner in vier Schritten: zwei Preise, ganze Preisliste, Menü, Etiketten. Dann prüft Herr Nowak den Rechner.", "Entwickeln Sie den Versandkostenrechner in vier Schritten: Verzweigung (if/else), Preisstaffel und Versandart (else if, switch), Menü und Eingabeprüfung (do-while, while), Etiketten (for). Zum Schluss übergeben Sie das Produkt an Herrn Nowak."],
     fertig: [
-      { id: "12.1-E10", t: "Ab 1000 Euro gibt es 3 % – getestet an der Grenze." },
-      { id: "12.1-E11", t: "Die ganze Staffel und die Kundengruppen werden richtig angewendet." },
-      { id: "12.1-E12", t: "Ein Menü wiederholt sich; falsche Beträge werden neu abgefragt." },
-      { id: "12.1-E12b", t: "Der Angebotsrechner zeigt einen Ratenplan." },
-      { id: "12.1-A3", t: "Herr Wolff hat den Angebotsrechner abgenommen." }]
+      { id: "12.1-E10", t: "Päckchen oder Paket: Die Kosten hängen vom Gewicht ab." },
+      { id: "12.1-E11", t: "Die ganze Preisliste mit Express und Abholung stimmt." },
+      { id: "12.1-E12", t: "Das Menü läuft bis „Ende“, falsche Gewichte werden neu abgefragt." },
+      { id: "12.1-E12b", t: "Für jedes Paket wird ein Etikett gedruckt." },
+      { id: "12.1-A3", t: "Herr Nowak hat den Versandkostenrechner abgenommen." }]
   };
   blatt["12.1-E10"] = {
-    tls: ["Frau Seidel zeigt Ihnen das Angebot für das Café Morgenrot. Es hat genau 1000 Euro. Rabatt: 0 Euro. „Ich dachte, ab heißt über“, sagt sie. Heute bauen Sie die erste Regel in den Rechner ein: Ab 1000 Euro gibt es 3 % Rabatt. Das Programm muss also entscheiden.",
-      "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe „ab 1000“ als „über 1000“ gelesen“, gibt sie zu. Heute bauen Sie die erste Regel in den Angebotsrechner ein: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Dafür muss das Programm eine **Entscheidung** treffen – und genau an der Grenze richtig liegen.",
-      "Das Angebot an das Café Morgenrot (exakt 1000 €) wurde fälschlich ohne Rabatt erstellt. Heute wird die Grundregel „ab 1000 € netto 3 % Rabatt“ als Verzweigung implementiert und an der Grenze getestet."],
-    material: [{ typ: "tabelle", titel: "Angebot an das Café Morgenrot (Auszug)", head: ["**Position**", "**Betrag**"], rows: [["Netto", "1.000,00 €"], ["Rabatt", "0,00 € ✗"], ["Endbetrag netto", "1.000,00 €"]] }],
-    erkunden: ["Was hätte beim Café Morgenrot herauskommen müssen? Rechnen Sie nach.", "Welcher Rabatt und welcher Endbetrag wären richtig gewesen? Wo genau lag der Denkfehler?", "Ermitteln Sie die korrekten Werte und benennen Sie die Fehlerursache."],
-    frage: ["Wie entscheidet ein Programm, ob es Rabatt gibt?", "Wie entscheidet ein Programm je nach Betrag, ob es Rabatt gibt – auch genau an der Grenze?", "Wie wird eine Geschäftsregel als Verzweigung implementiert und abgesichert?"],
-    weg: ["Wir schreiben eine Verzweigung mit if und else und testen an der Grenze.", "Wir programmieren die Regel mit `if` und `else`, zeichnen ein Struktogramm und testen mit 999,99 €, 1000 € und 1000,01 €."],
-    ideen: ["wenn … dann …, sonst …", "eine Bedingung prüfen", "genau 1000 testen"],
-    fehler: { x: "So hat ein Teammitglied die Regel programmiert:", code: "if (netto > 1000)\n{\n    return 3;\n}\nelse\n{\n    return 0;\n}", q: "Welcher Testfall deckt den Fehler auf? Wie lautet die Korrektur?", a: "Der Testfall 1000.0 liefert 0 statt 3. „Ab 1000“ bedeutet größer oder gleich: `if (netto >= 1000)`." },
-    kern: ["Mit if und else entscheidet das Programm. Getestet wird direkt an der Grenze.", "Eine Verzweigung führt je nach Bedingung den if- oder den else-Block aus. Grenzwerte (999,99 / 1000 / 1000,01) decken Fehler wie > statt >= auf.", "Verzweigungen setzen Geschäftsregeln um; die Grenzwertanalyse ist die zentrale Teststrategie für Bedingungen."],
-    praes: "A6",
-    cdt: { code: "public void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n}", q: "Was passiert bei setMenge(0) und bei setMenge(5)?", a: "Bei 0 ist die Bedingung falsch – nichts wird gespeichert. Bei 5 ist sie wahr – die Menge wird 5." }
+    neu: true,
+    tls: ["Café Morgenrot ruft an: „Unser Päckchen wog genau 2 kg. Warum haben wir 7,50 Euro bezahlt?“ Herr Nowak schaut in die Preisliste: Bis 2 kg kostet es 4,50 Euro. Er hat sich vertan. Heute bauen Sie die erste Regel: Bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm **entscheiden**.",
+      "Das Café Morgenrot reklamiert: „Unser Päckchen wog genau 2,0 kg – warum wurden 7,50 Euro berechnet?“ Laut Preisliste kostet eine Sendung bis 2 kg nur 4,50 Euro. Herr Nowak hat sich an der Grenze vertan. Heute programmieren Sie die erste Regel: bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm zwischen zwei Fällen **entscheiden**."],
+    material: [{ typ: "notiz", von: "Herr Nowak", text: ["**Reklamation Café Morgenrot**\nGewicht: 2,0 kg\nberechnet: 7,50 €\nlaut Liste: bis 2 kg = 4,50 €", "**Reklamation Café Morgenrot**\nGewicht der Sendung: 2,0 kg\nberechnet: 7,50 €\nlaut Preisliste: bis 2 kg 4,50 €, darüber 7,50 €"] }],
+    erkunden: ["Welche zwei Fälle gibt es? Wo genau liegt die Grenze?", "Welche zwei Fälle unterscheidet die Regel, und zu welchem Fall gehört genau 2,0 kg?"],
+    frage: ["Wie entscheidet ein Programm zwischen zwei Preisen?", "Wie lässt man ein Programm abhängig vom Gewicht zwischen zwei Preisen entscheiden – auch genau an der Grenze?"],
+    weg: ["Wir schreiben eine Verzweigung mit if und else und testen die Grenze.", "Wir programmieren eine Verzweigung mit if und else in berechneKosten() und testen gezielt den Grenzwert."],
+    ideen: ["wenn … dann … sonst", "eine Bedingung mit dem Gewicht", "genau an der Grenze testen"],
+    fehler: { x: "So hat ein Teammitglied die Regel programmiert:", code: "if (gewicht < 2)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}", q: "Welche Sendung wird falsch berechnet? Wie lautet die richtige Bedingung?", a: "Eine Sendung mit genau 2,0 kg kostet hier 7,50 Euro. „Bis 2 kg“ schließt 2 kg ein: `if (gewicht <= 2)`." },
+    kern: ["Mit if und else entscheidet ein Programm zwischen zwei Fällen. Grenzen testet man genau an der Grenze.", "Eine Verzweigung mit if und else führt abhängig von einer Bedingung genau einen von zwei Zweigen aus. Grenzwerte testet man auf, unter und über der Grenze."],
+    praes: { 1: "A3", 2: "A6", 3: "A6" },
+    cdt: { code: "public String getEmpfaenger()\n{\n    return empfaenger;\n}", q: "Was liefert die Methode? Woran erkennen Sie das?", a: "Einen Text (String), nämlich den Wert des Attributs empfaenger. Das zeigen der Rückgabetyp String und return." }
   };
   blatt["12.1-E11"] = {
-    tls: ["Die Regel aus Stunde 1 klappt. Aber die Staffel hat mehr Stufen: 2 %, 3 % und 5 %. Und Stammkunden bekommen einen Prozentpunkt mehr. Das hat bei Zweirad Brenner gefehlt. Heute kann Ihr Rechner viele Fälle unterscheiden.",
-      "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Brenner zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Heute lernt der Angebotsrechner, **mehrere Fälle** zu unterscheiden.",
-      "Die Rabattstaffel umfasst vier Stufen und einen gruppenabhängigen Zuschlag; beim Stammkunden Zweirad Brenner wurde dieser vergessen. Heute werden Mehrfachverzweigungen implementiert."],
-    material: [{ typ: "mail", von: "Zweirad Brenner, Einkauf", an: "Vertrieb wheresoft", betreff: "Unser Angebot vom 12.11.", text: ["Guten Tag,\n\nwir sind seit drei Jahren Ihr Kunde. Im Angebot über 1.200 Euro stehen nur 3 % Rabatt. Als Stammkunde bekommen wir doch 4 %. Bitte prüfen Sie das.\n\nMit freundlichen Grüßen\nZweirad Brenner", "Guten Tag,\n\nwir sind seit drei Jahren Stammkunde bei Ihnen. In Ihrem Angebot über 1.200 Euro netto sind jedoch nur 3 % Rabatt berücksichtigt – laut Ihrer Vertriebsrichtlinie stehen uns 4 % zu. Wir bitten um Korrektur.\n\nMit freundlichen Grüßen\nZweirad Brenner, Einkauf"] }],
-    erkunden: ["Wie viel Rabatt in Euro hätte Zweirad Brenner bekommen müssen?", "Wie viel Rabatt hätte Zweirad Brenner erhalten müssen, und wie viel Euro macht der Fehler aus?", "Quantifizieren Sie den Fehler im Angebot an Zweirad Brenner."],
-    frage: ["Wie unterscheidet ein Programm viele Fälle?", "Wie unterscheidet ein Programm mehr als zwei Fälle – nach Betrag und nach Kundengruppe?", "Wie werden Mehrfachverzweigungen strukturiert umgesetzt?"],
-    weg: ["Wir benutzen else if für die Staffel und switch für die Gruppe.", "Wir programmieren die Staffel mit `else if` (Reihenfolge beachten!) und den Gruppenzuschlag mit `switch-case`."],
-    ideen: ["mehrere if hintereinander", "von der größten Grenze aus prüfen", "für jede Gruppe einen Fall"],
-    fehler: { x: "Diese Staffel liefert bei 6000 Euro nur 2 %:", code: "if (netto >= 500)\n{\n    prozent = 2;\n}\nelse if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= 5000)\n{\n    prozent = 5;\n}", q: "Warum? Wie muss die Reihenfolge sein?", a: "Die erste wahre Bedingung gewinnt: 6000 ≥ 500 ist schon wahr, die weiteren Zweige werden übersprungen. Die größte Grenze muss zuerst geprüft werden: 5000, dann 1000, dann 500." },
-    kern: ["`else if`: die erste wahre Bedingung gewinnt. `switch`: ein Fall pro Wert, mit `break`.", "Bei `else if` wird nur der Zweig der ersten wahren Bedingung ausgeführt – die Reihenfolge entscheidet. `switch-case` unterscheidet feste Werte; `break` beendet den Fall, `default` fängt den Rest.", "Mehrfachverzweigungen: else-if-Ketten für Bereiche (Reihenfolge relevant), switch für diskrete Werte (break, default); Strings werden inhaltlich mit equals verglichen."],
-    praes: "A6",
-    cdt: { code: "if (netto >= 1000)\n{\n    return 3;\n}\nelse\n{\n    return 0;\n}", q: "Was liefert der Code für 1000 und für 999.99?", a: "Für 1000 die 3 (>= schließt die Grenze ein), für 999.99 die 0." }
+    neu: true,
+    tls: ["Die Regel für 2 kg stimmt jetzt. Aber Herrn Nowaks Preisliste hat vier Stufen. Und dazu kommen Express und Abholung. Zweirad Brenner schickt 8 kg Express. Was kostet das? Heute bauen Sie die ganze Preisliste ein.",
+      "Die Grenze bei 2 kg stimmt jetzt – doch Herrn Nowaks Preisliste hat vier Gewichtsstufen, und dazu kommen die Versandarten Express und Abholung. Zweirad Brenner möchte 8 kg per Express verschicken. Heute bilden Sie die vollständige Preisliste im Programm ab."],
+    material: [{ typ: "tabelle", titel: "Herrn Nowaks Preisliste", head: ["Gewicht", "Standard"], rows: [["bis 2 kg", "4,50 €"], ["bis 10 kg", "7,50 €"], ["bis 31,5 kg", "12,00 €"], ["darüber", "45,00 €"]] }, { typ: "notiz", von: "Herr Nowak", text: ["Express: plus 7,50 €. Abholung: kostet nichts.", "Versandart Express: Zuschlag 7,50 €. Abholung im Lager: keine Versandkosten."] }],
+    erkunden: ["Wie viele Fälle gibt es beim Gewicht? Wie viele bei der Versandart?", "Wie viele Fälle unterscheidet die Gewichtsstaffel, wie viele die Versandart – und wie unterscheiden sich diese Fälle?"],
+    frage: ["Wie bringt man vier Preisstufen und drei Versandarten ins Programm?", "Wie lassen sich mehr als zwei Fälle übersichtlich programmieren – für Gewichtsbereiche und für feste Versandarten?"],
+    weg: ["Wir nutzen else if für die Stufen und switch für die Versandart.", "Wir programmieren die Staffel mit else if und die Versandart mit switch-case und testen jede Grenze."],
+    ideen: ["mehrere if hintereinander", "von der kleinsten Grenze aufwärts prüfen", "für jede Versandart einen Fall"],
+    fehler: { x: "Mit diesem switch kostet Express plötzlich nichts:", code: "switch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n    case \"A\":\n        kosten = 0;\n        break;\n}", q: "Warum kostet eine Express-Sendung 0 Euro?", a: "Nach dem Express-Zuschlag fehlt `break;`. Java läuft in `case \"A\"` weiter und setzt die Kosten auf 0." },
+    kern: ["else if prüft Stufen der Reihe nach. switch wählt einen von mehreren festen Werten aus. Nach jedem case steht break.", "Mehrfachverzweigungen: else if prüft Bedingungen der Reihe nach (die erste wahre entscheidet), switch-case vergleicht einen Wert mit festen Fällen; break beendet den jeweiligen Fall."],
+    praes: { 1: "A3", 2: "A6", 3: "A6" },
+    cdt: { code: "if (gewicht <= 2)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}", q: "Was liefert der Code bei 2.0 kg und bei 2.1 kg?", a: "4.5 bei 2.0 kg (2.0 <= 2 ist wahr), 7.5 bei 2.1 kg." }
   };
   blatt["12.1-E12"] = {
-    tls: ["Frau Seidel arbeitet jetzt mit dem Rechner. Aber für jedes Angebot startet sie das Programm neu. Und einmal hat sie aus Versehen −50 eingetippt. Sie wünscht sich ein Menü. Es soll immer wiederkommen. Und falsche Beträge soll es nicht annehmen.",
-      "Frau Seidel nutzt den Angebotsrechner inzwischen täglich. Doch für jedes Angebot muss sie das Programm neu starten – bei zwanzig Angeboten am Tag lästig. Außerdem hat sie neulich versehentlich −50 eingetippt, und das Programm hat ein unsinniges Angebot berechnet. Sie wünscht sich ein **Menü**, das immer wiederkommt, und eine Eingabe, die falsche Beträge gar nicht erst annimmt.",
-      "Der Angebotsrechner muss bislang für jedes Angebot neu gestartet werden und akzeptiert ungültige Beträge. Gefordert sind ein wiederholbares Menü und eine Eingabevalidierung."],
-    material: [{ typ: "notiz", von: "Frau Seidel", text: ["**Wunschliste:**\n– nicht jedes Mal neu starten\n– Menü: 1 = Angebot, 0 = Ende\n– bei −50 oder 0 bitte noch mal fragen\n– am Abend: wie viele Angebote, welche Summe?", "**Wunschliste für den Angebotsrechner:**\n– nicht für jedes Angebot neu starten müssen\n– Menü: 1 = Angebot berechnen, 0 = Ende\n– Beträge von 0 oder weniger sofort neu abfragen\n– am Ende des Tages: Anzahl der Angebote und Summe"] }],
-    erkunden: ["Welche Wünsche brauchen eine Wiederholung? Welcher Wunsch braucht eine Prüfung?", "Welche Wünsche erfordern, dass sich etwas wiederholt? Wie oft jeweils?", "Welche Wiederholungsstrukturen erfordern die Wünsche, und ist die Anzahl der Wiederholungen jeweils bekannt?"],
-    frage: ["Wie wiederholt ein Programm etwas?", "Wie lässt man ein Programm etwas wiederholen, bis die Nutzerin aufhören will oder die Eingabe stimmt?", "Wie werden bedingte Wiederholungen implementiert?"],
-    weg: ["Wir benutzen do-while für das Menü und while für die Prüfung.", "Wir bauen das Menü mit `do-while` (läuft mindestens einmal) und prüfen die Eingabe mit `while` (läuft nur bei Fehlern)."],
-    ideen: ["so lange, bis 0 kommt", "noch mal fragen, solange falsch", "zählen und addieren"],
-    fehler: { x: "Dieses Programm hängt nach der Eingabe −50 fest:", code: "double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte über 0 eingeben:\");\n}", q: "Warum? Wie lautet die Korrektur?", a: "netto ändert sich in der Schleife nie – Endlosschleife. In den Rumpf gehört `netto = sc.nextDouble();`." },
-    kern: ["do-while läuft mindestens einmal, while vielleicht gar nicht.", "do-while ist fußgesteuert und läuft mindestens einmal (Menü). while ist kopfgesteuert und läuft nur, solange die Bedingung gilt (Eingabeprüfung). Im Rumpf muss sich die Bedingung ändern.", "Fußgesteuerte Schleifen garantieren eine Ausführung, kopfgesteuerte prüfen vorab; Terminierung erfordert eine Änderung der Bedingungsvariablen im Rumpf."],
-    praes: "A6",
-    cdt: { code: "switch (gruppe)\n{\n    case \"S\":\n        prozent = prozent + 1;\n        break;\n    case \"G\":\n        prozent = prozent + 2;\n        break;\n    default:\n        break;\n}", q: "Was passiert bei gruppe = \"S\", wenn das erste break fehlt?", a: "Die Ausführung läuft in den Fall G weiter: Es kommen 1 + 2 = 3 Prozentpunkte dazu statt 1." }
+    neu: true,
+    tls: ["Herr Nowak muss das Programm für jede Sendung neu starten. Das nervt. Und als er aus Versehen 0 kg eintippt, rechnet das Programm trotzdem. Heute soll das Programm sich **wiederholen**: Das Menü kommt wieder, bis er „Ende“ wählt. Falsche Gewichte fragt es neu ab.",
+      "Herr Nowak muss das Programm für jede Sendung neu starten – an einem Tag mit 40 Sendungen ist das mühsam. Außerdem hat er versehentlich 0 kg eingetippt, und das Programm hat trotzdem gerechnet. Heute lernt das Programm, sich zu **wiederholen**: Das Menü erscheint, bis „Ende“ gewählt wird, und ungültige Gewichte werden erneut abgefragt."],
+    erkunden: ["Was soll immer wieder passieren? Wann soll es aufhören?", "Welche Teile des Programms sollen sich wiederholen, und woran erkennt das Programm, wann es aufhören soll?"],
+    frage: ["Wie wiederholt ein Programm etwas, bis eine Bedingung erfüllt ist?", "Wie lässt man ein Programm Anweisungen wiederholen, bis eine Bedingung erfüllt ist – mindestens einmal oder nur bei Bedarf?"],
+    weg: ["Wir bauen ein Menü mit do-while und eine Prüfung mit while.", "Wir programmieren das Menü mit do-while (fußgesteuert) und die Eingabeprüfung mit while (kopfgesteuert)."],
+    ideen: ["das Menü immer wieder anzeigen", "so lange fragen, bis die Eingabe stimmt", "eine Zahl für „Ende“"],
+    fehler: { x: "Diese Eingabeprüfung hängt sich auf:", code: "double gewicht = sc.nextDouble();\nwhile (gewicht <= 0);\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}", q: "Warum hängt das Programm bei einer Eingabe von 0?", a: "Das Semikolon nach `while (gewicht <= 0)` beendet die Schleife sofort – ihr Rumpf ist leer. Die Bedingung bleibt wahr, die Schleife läuft endlos. Ohne Semikolon gehört der Block zur Schleife." },
+    kern: ["while prüft vorher und läuft vielleicht gar nicht. do-while prüft nachher und läuft mindestens einmal.", "while ist kopfgesteuert (Prüfung vor dem Durchlauf), do-while fußgesteuert (mindestens ein Durchlauf). Im Rumpf muss sich die Bedingung ändern können, sonst entsteht eine Endlosschleife."],
+    praes: { 1: "A3", 2: "A6", 3: "A6" },
+    cdt: { code: "switch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n        break;\n    default:\n        break;\n}", q: "Was passiert bei art = \"S\"? Wozu dient break?", a: "Bei \"S\" greift default, die Kosten bleiben gleich. break beendet den switch, damit Java nicht in den nächsten Fall weiterläuft." }
   };
   blatt["12.1-E12b"] = {
-    tls: ["Die Bäckerei Schmitz ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
-      "Die Bäckerei Schmitz möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
-      "Für Ratenzahlungen soll der Angebotsrechner einen Ratenplan für eine vorgegebene Zahl von Monaten ausgeben. Die Anzahl der Wiederholungen ist vorab bekannt."],
-    material: [{ typ: "notiz", von: "Frau Seidel", text: ["**Ratenplan Bäckerei Schmitz**\nEndbetrag: 1.152,00 €\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\n(von Hand – dauert!)", "**Ratenplan Bäckerei Schmitz (von Hand)**\nEndbetrag: 1.152,00 €, 6 Monate\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\nBei 12 oder 24 Monaten wird das mühsam."] }],
-    erkunden: ["Was ist in jeder Zeile gleich? Was ändert sich von Zeile zu Zeile?", "Was bleibt in jeder Zeile gleich, was zählt hoch? Wie oft wiederholt sich die Zeile?", "Identifizieren Sie Laufvariable, Startwert, Endwert und Schrittweite."],
-    frage: ["Wie gibt das Programm genau sechs Raten aus?", "Wie wiederholt ein Programm etwas genau so oft, wie es vorher feststeht?", "Wie wird eine Wiederholung mit bekannter Iterationszahl umgesetzt?"],
-    weg: ["Wir benutzen die Zählschleife for.", "Wir schreiben die Methode `zeigeRatenplan(int monate)` mit einer `for`-Schleife und bauen das Menü auf `switch` um."],
-    ideen: ["von 1 bis 6 zählen", "die Rate einmal ausrechnen", "die Zahl der Monate mitgeben"],
-    fehler: { x: "Dieser Ratenplan zeigt nur fünf Monate:", code: "for (int monat = 1; monat < 6; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate);\n}", q: "Warum? Wie lautet die Korrektur?", a: "Die Bedingung `monat < 6` ist bei 6 falsch – Monat 6 fehlt. Richtig: `monat <= 6` (bzw. `monat <= monate`)." },
-    kern: ["for zählt: Start, Bedingung, Schritt.", "Die Zählschleife for verbindet Start, Bedingung und Schritt in einem Kopf; sie passt, wenn die Zahl der Durchläufe vorher feststeht.", "Die for-Schleife kapselt Initialisierung, Abbruchbedingung und Inkrement; sie ist die Wahl bei vorab bekannter Iterationszahl."],
-    praes: "A6",
-    cdt: { code: "int wahl;\ndo\n{\n    wahl = sc.nextInt();\n}\nwhile (wahl != 0);", q: "Wie oft läuft die Schleife mindestens? Wann endet sie?", a: "Mindestens einmal (fußgesteuert). Sie endet, sobald 0 eingegeben wird." }
+    neu: true,
+    tls: ["Das Autohaus Ruhrblick bestellt vier Kassensysteme. Jedes kommt in ein eigenes Paket. Letztes Mal hatte ein Paket kein Etikett. Herr Nowak möchte: Das Programm druckt genau so viele Etiketten, wie Pakete da sind.",
+      "Das Autohaus Ruhrblick hat vier Kassensysteme bestellt, jedes kommt in ein eigenes Paket. Beim letzten Mal war ein Paket nicht beschriftet. Herr Nowak wünscht sich, dass das Programm für jede Sendung genau so viele Etiketten druckt, wie Pakete verschickt werden."],
+    erkunden: ["Wie oft soll das Etikett gedruckt werden? Wissen Sie das vorher?", "Wie oft muss gedruckt werden, und steht diese Zahl schon vor dem Drucken fest?"],
+    frage: ["Wie druckt ein Programm genau n Etiketten?", "Wie wiederholt man eine Anweisung genau so oft, wie es Pakete gibt?"],
+    weg: ["Wir nutzen eine for-Schleife, die bis zur Anzahl zählt.", "Wir programmieren eine Zählschleife mit for, die von 1 bis zur Paketanzahl zählt."],
+    ideen: ["mitzählen", "von 1 bis zur Anzahl", "die Anzahl als Parameter"],
+    fehler: { x: "Mit dieser Methode fehlt immer ein Etikett:", code: "for (int i = 1; i < anzahl; i++)\n{\n    System.out.println(\"Paket \" + i + \" von \" + anzahl);\n}", q: "Warum werden bei 4 Paketen nur 3 Etiketten gedruckt?", a: "Bei i = 4 ist `i < 4` falsch, die Schleife endet vorher. Richtig: `i <= anzahl`." },
+    kern: ["Steht die Anzahl vorher fest, nimmt man for: Start, Bedingung, Schritt.", "Die Zählschleife for eignet sich, wenn die Anzahl der Durchläufe vorher feststeht; ihr Kopf enthält Start, Bedingung und Schritt."],
+    praes: { 1: "A3", 2: "A6", 3: "A6" },
+    cdt: { code: "int wahl;\ndo\n{\n    wahl = sc.nextInt();\n}\nwhile (wahl != 0);", q: "Wie oft läuft die Schleife mindestens? Wann endet sie?", a: "Mindestens einmal, weil do-while erst am Ende prüft. Sie endet, wenn 0 eingegeben wird." }
   };
   blatt["12.1-A3"] = {
-    tls: ["Heute nimmt Herr Wolff den Angebotsrechner ab. Er testet genau an den Grenzen der Staffel. Er tippt absichtlich falsche Zahlen. Und er will einen Ratenplan sehen.", "Heute ist Abnahme: Herr Wolff testet den Angebotsrechner gezielt an den Grenzen der Staffel, gibt absichtlich ungültige Werte ein und lässt sich einen Ratenplan zeigen. Danach hat er Rückfragen – und einen Änderungswunsch.", "Abnahme des Angebotsrechners durch den Vertrieb: Grenzwerttests, Robustheit gegenüber Fehleingaben, Erläuterung der Kontrollstrukturen, Änderungswunsch."],
-    material: [{ typ: "mail", von: "Jan Wolff, Vertrieb", an: "Sie", betreff: "Abnahme Angebotsrechner", text: ["Hallo,\n\nich teste heute:\n1. 499,99 € und 500 € (Gruppe N)\n2. 4.999,99 € (N) und 5.000 € (G)\n3. Betrag −50: muss neu gefragt werden\n4. Ratenplan: 1.200 € S in 6 Monaten\n\nJan Wolff", "Hallo,\n\nfür die Abnahme teste ich:\n1. die Grenze 500 € mit 499,99 € und 500 € (Gruppe N),\n2. die Grenze 5.000 € mit 4.999,99 € (N) und 5.000 € (G),\n3. die Eingabe −50 – sie muss erneut abgefragt werden,\n4. den Ratenplan für 1.200 € (S) in 6 Monaten.\n\nViele Grüße\nJan Wolff"] }],
-    erkunden: ["Welche Ergebnisse erwartet Herr Wolff bei seinen Tests? Rechnen Sie vorher.", "Welche Sollwerte ergeben sich für seine Testfälle?", "Bestimmen Sie die Sollwerte aller Testfälle."],
-    frage: ["Rechnet der Angebotsrechner an allen Grenzen richtig?", "Erfüllt der Angebotsrechner alle Regeln – auch an den Grenzen und bei falschen Eingaben?", "Erfüllt das Produkt die Anforderungen, insbesondere an Grenzwerten und bei Fehleingaben?"],
-    weg: ["Wir testen mit Grenzwerten und erklären den Code.", "Wir stellen Soll-Werte auf, testen das Programm, erklären die Kontrollstrukturen und setzen einen Änderungswunsch um."],
-    ideen: ["jede Grenze testen", "absichtlich falsch eingeben"],
-    fehler: { x: "Ein Team testet die Staffel nur mit diesen Werten:", code: "300 €, 800 €, 2000 €, 8000 €", q: "Warum reichen diese Tests nicht?", a: "Keiner der Werte liegt an einer Grenze. Ein Fehler wie > statt >= bei 1000 bliebe unentdeckt. Nötig sind Werte direkt an und knapp unter jeder Grenze." },
-    kern: ["Gut getestet heißt: an jeder Grenze testen.", "Ein Produkt mit Verzweigungen ist erst abgenommen, wenn es an allen Grenzen und bei ungültigen Eingaben richtig reagiert.", "Abnahmetests für regelbasierte Software umfassen systematische Grenzwert- und Robustheitstests."],
-    praes: "A3",
-    cdt: { code: "for (int monat = 1; monat <= monate; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n}", q: "Wie viele Zeilen erscheinen bei monate = 4?", a: "Vier: Monat 1 bis Monat 4." }
+    neu: true,
+    tls: ["Heute ist Abnahme. Herr Nowak testet den Versandkostenrechner: Stimmen die Preise an jeder Grenze? Kommt das Menü immer wieder? Werden falsche Gewichte abgelehnt? Dann stellt er Fragen.",
+      "Heute ist Abnahmetermin. Herr Nowak prüft mit seiner Checkliste, ob der Versandkostenrechner alles kann, was vereinbart war: richtige Preise an jeder Grenze, Express und Abholung, ein Menü bis „Ende“, die Prüfung ungültiger Gewichte und den Etikettendruck. Danach stellt er Rückfragen – und hat einen Änderungswunsch."],
+    material: [{ typ: "mail", von: "Piotr Nowak, Versand", an: "Sie", betreff: "Abnahme Versandkostenrechner", text: [
+      "Hallo,\n\nich teste heute:\n1. 2 kg Standard, 10 kg Express, 31,5 kg Standard, 40 kg Abholung.\n2. Ich tippe 0 kg ein. Das Programm muss neu fragen.\n3. Das Menü muss wiederkommen, bis ich 0 wähle.\n4. Für 2 Pakete will ich 2 Etiketten.\n\nViele Grüße\nPiotr Nowak",
+      "Hallo,\n\nfür die Abnahme prüfe ich:\n1. die Grenzen: 2 kg Standard, 10 kg Express, 31,5 kg Standard, 40 kg Abholung,\n2. die Eingabe 0 kg – das Programm muss erneut fragen,\n3. das Menü – es muss wiederkommen, bis ich 0 wähle,\n4. den Etikettendruck für eine Sendung mit 2 Paketen.\n\nViele Grüße\nPiotr Nowak"] }],
+    erkunden: ["Welcher Testfall prüft welche Anforderung?", "Ordnen Sie jedem Testfall von Herrn Nowak die Anforderung zu, die er überprüft."],
+    frage: ["Kann der Versandkostenrechner alles, was Herr Nowak will?", "Erfüllt der Versandkostenrechner alle Anforderungen von Herrn Nowak?"],
+    weg: ["Wir testen mit Grenzwerten, sagen die Ausgabe voraus und erklären den Code.", "Wir testen gezielt mit Grenzwerten, sagen die Ausgabe von VersandTest voraus und übergeben das Produkt mit Erklärung."],
+    ideen: ["jede Grenze testen", "vorher aufschreiben, was herauskommen muss", "Fachwörter benutzen"],
+    fehler: { x: "Bei der Abnahme kostet 10 kg Express plötzlich 19.5 Euro:", code: "if (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht < 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}", q: "Wo steckt der Fehler?", a: "`gewicht < 10` ist bei genau 10 kg falsch, darum greift die nächste Stufe (12.0 + 7.5 = 19.5). Richtig: `gewicht <= 10`." },
+    kern: ["Ein Programm ist fertig, wenn es alle Anforderungen erfüllt – auch an den Grenzen – und man den Code erklären kann.", "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft, besonders an den Grenzwerten; Verzweigungen und Schleifen werden fachgerecht erklärt."],
+    praes: "A4",
+    cdt: { code: "for (int i = 1; i <= 3; i++)\n{\n    System.out.println(\"Paket \" + i);\n}", q: "Was gibt die Schleife aus?", a: "Paket 1, Paket 2, Paket 3 – je in einer Zeile." }
   };
   return { rid: "12.1-R3", haupt: haupt, sheets: sheets, blatt: blatt };
 };

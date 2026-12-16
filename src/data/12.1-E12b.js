@@ -1,16 +1,15 @@
 /* 12.1-E12b (erzeugt mit tools/reihen/r3.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E12b"] = {
- "situation": "Die Bäckerei möchte in Monatsraten zahlen.",
+ "situation": "Vier Kassensysteme, vier Pakete, vier Etiketten.",
  "ziel": {
-  "e": "Am Ende der Stunde zeigt Ihr Angebot einen Ratenplan für mehrere Monate an.",
-  "s": "Am Ende der Stunde können Sie mit der Zählschleife for einen Ratenplan ausgeben und das Menü mit switch um diese Funktion erweitern.",
-  "f": "Am Ende der Stunde können Sie Zählschleifen implementieren, Schleifenköpfe analysieren und die passende Schleifenart begründet auswählen."
+  "e": "Am Ende der Lerneinheit können Sie mit einer for-Schleife etwas genau n-mal wiederholen.",
+  "s": "Am Ende der Lerneinheit können Sie Zählschleifen mit for programmieren, Start, Bedingung und Schritt erklären und begründen, wann for statt while passt."
  },
  "ichkann": [
-  "Ich kann den Kopf einer [[for-Schleife]] lesen: Start, Bedingung, Schritt.",
-  "Ich kann mit for einen Ratenplan ausgeben.",
-  "Ich kann begründen, wann for und wann while passt."
+  "Ich kann die drei Teile eines for-Kopfs benennen.",
+  "Ich kann mit einer [[for-Schleife]] Etiketten drucken.",
+  "Ich kann for, while und do-while begründet auswählen."
  ],
  "begriffe": [
   "for-Schleife",
@@ -23,10 +22,15 @@ window.CONTENT["12.1-E12b"] = {
    "id": "a",
    "type": "mc",
    "lbl": "a",
-   "q": "Welche Schleife läuft mindestens einmal?",
+   "q": {
+    "e": "Welche Schleife läuft mindestens einmal?",
+    "s": "Welche Schleife wird mindestens einmal durchlaufen?",
+    "f": "Welche Schleife wird mindestens einmal durchlaufen?"
+   },
    "opts": [
     "do-while",
-    "while"
+    "while",
+    "keine"
    ],
    "a": [
     0
@@ -34,10 +38,13 @@ window.CONTENT["12.1-E12b"] = {
   },
   {
    "id": "b",
-   "type": "field",
+   "type": "open",
    "lbl": "b",
-   "q": "Ein Angebot über 1152 € soll in 6 gleichen Monatsraten bezahlt werden. Wie hoch ist eine Rate?",
-   "num": 192
+   "q": {
+    "e": "Herr Nowak schreibt für vier Pakete vier Etiketten von Hand. Was kann schiefgehen?",
+    "s": "Herr Nowak beschriftet für eine Sendung mit vier Paketen jedes Etikett von Hand („Paket 1 von 4 …“). Was kann dabei schiefgehen?",
+    "f": "Herr Nowak beschriftet für eine Sendung mit vier Paketen jedes Etikett von Hand („Paket 1 von 4 …“). Was kann dabei schiefgehen?"
+   }
   }
  ],
  "einstiegLsg": [
@@ -45,7 +52,7 @@ window.CONTENT["12.1-E12b"] = {
    "t": "ul",
    "items": [
     "a) do-while",
-    "b) 1152 : 6 = 192 Euro"
+    "b) Er verzählt sich, vergisst ein Etikett oder schreibt zweimal „Paket 2“."
    ]
   }
  ],
@@ -54,149 +61,130 @@ window.CONTENT["12.1-E12b"] = {
    "title": "Die Zählschleife for",
    "blocks": [
     {
+     "t": "p",
+     "x": {
+      "e": "Weiß man vorher, **wie oft** etwas passieren soll, nimmt man **for**. Die Schleife zählt selbst mit.",
+      "s": "Steht vorher fest, **wie oft** etwas wiederholt werden soll, ist die Zählschleife `for` am übersichtlichsten: Start, Bedingung und Schritt stehen zusammen im Kopf.",
+      "f": "Steht vorher fest, **wie oft** etwas wiederholt werden soll, ist die Zählschleife `for` am übersichtlichsten: Start, Bedingung und Schritt stehen zusammen im Kopf."
+     }
+    },
+    {
      "t": "code",
-     "code": "for (int monat = 1; monat <= 6; monat++)\n{\n    System.out.println(\"Monat \" + monat);\n}",
-     "out": "Monat 1\nMonat 2\nMonat 3\nMonat 4\nMonat 5\nMonat 6"
+     "code": "for (int i = 1; i <= 4; i++)\n{\n    System.out.println(\"Paket \" + i + \" von 4\");\n}",
+     "title": "Zählschleife",
+     "out": "Paket 1 von 4\nPaket 2 von 4\nPaket 3 von 4\nPaket 4 von 4"
     },
     {
      "t": "table",
      "head": [
       "**Teil**",
-      "**Beispiel**",
       "**Bedeutung**"
      ],
      "rows": [
       [
-       "Start",
-       "`int monat = 1`",
-       "einmal zu Beginn"
+       "`int i = 1`",
+       "Start: Der Zähler beginnt bei 1."
       ],
       [
-       "Bedingung",
-       "`monat <= 6`",
-       "vor jedem Durchlauf geprüft"
+       "`i <= 4`",
+       "Bedingung: Weiter, solange i höchstens 4 ist."
       ],
       [
-       "Schritt",
-       "`monat++`",
-       "nach jedem Durchlauf: monat um 1 erhöhen"
+       "`i++`",
+       "Schritt: Nach jedem Durchlauf wird i um 1 erhöht."
       ]
      ]
     },
     {
-     "t": "p",
-     "x": {
-      "e": "`for` nimmt man, wenn man **vorher weiß, wie oft** etwas passieren soll.",
-      "s": "`for` ist die richtige Schleife, wenn die **Anzahl der Durchläufe vorher feststeht** – hier die Zahl der Monate.",
-      "f": "Die Zählschleife eignet sich bei vorab bekannter Iterationsanzahl."
-     }
-    },
-    {
      "t": "nsd",
      "body": [
-      "rate = Endbetrag / monate (gerundet)",
       {
-       "for": "für monat von 1 bis monate",
+       "for": "für i von 1 bis anzahl",
        "body": [
-        "Ausgabe: Monat monat: rate Euro"
+        "Ausgabe: Paket i von anzahl – empfaenger"
        ]
       }
      ],
-     "title": "zeigeRatenplan(monate)"
+     "title": "druckeEtiketten(anzahl)"
     }
    ]
   },
   {
-   "title": "Der Ratenplan in der Klasse Angebot",
+   "title": "Etiketten drucken in der Klasse Sendung",
    "blocks": [
-    {
-     "t": "code",
-     "code": "\n    public void zeigeRatenplan(int monate)\n    {\n        double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\n        for (int monat = 1; monat <= monate; monat++)\n        {\n            System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n        }\n    }\n",
-     "title": "neue Methode in Angebot"
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "e": "`monate` ist ein Parameter. Er sagt, wie oft die Schleife läuft.",
-       "s": "Der Parameter `monate` legt fest, wie oft die Schleife läuft.",
-       "f": "Die Iterationsanzahl wird über den Parameter gesteuert."
-      },
-      {
-       "e": "Die Rate wird **vor** der Schleife ausgerechnet. Sie ist jeden Monat gleich.",
-       "s": "Die Rate wird einmal **vor** der Schleife berechnet und auf Cent gerundet.",
-       "f": "Schleifeninvariante Berechnungen gehören vor die Schleife."
-      }
-     ]
-    },
-    {
-     "t": "uml",
-     "name": "Angebot",
-     "attrs": [
-      "- kunde : String",
-      "- netto : double",
-      "- gruppe : String"
-     ],
-     "meths": [
-      "+ Angebot(kunde : String, netto : double, gruppe : String)",
-      "+ berechneRabattProzent() : double",
-      "+ berechneRabatt() : double",
-      "+ berechneEndbetrag() : double",
-      "+ zeigeRatenplan(monate : int) : void"
-     ],
-     "cap": "Die fertige Klasse Angebot"
-    }
-   ]
-  },
-  {
-   "title": "Das Menü mit switch",
-   "blocks": [
-    {
-     "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        Angebot a = null;\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\");\n            wahl = sc.nextInt();\n            switch (wahl)\n            {\n                case 1:\n                    System.out.println(\"Kunde:\");\n                    String kunde = sc.next();\n                    System.out.println(\"Nettobetrag:\");\n                    double netto = sc.nextDouble();\n                    while (netto <= 0)\n                    {\n                        System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                        netto = sc.nextDouble();\n                    }\n                    System.out.println(\"Gruppe (N, S oder G):\");\n                    String gruppe = sc.next();\n                    a = new Angebot(kunde, netto, gruppe);\n                    System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                    System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n                    break;\n                case 2:\n                    System.out.println(\"Wie viele Monate?\");\n                    int monate = sc.nextInt();\n                    a.zeigeRatenplan(monate);\n                    break;\n                case 0:\n                    System.out.println(\"Auf Wiedersehen!\");\n                    break;\n                default:\n                    System.out.println(\"Ungültige Auswahl.\");\n            }\n        }\n        while (wahl != 0);\n    }\n}",
-     "title": "AngebotsMenue.java"
-    },
     {
      "t": "p",
      "x": {
-      "e": "Jetzt gibt es drei Möglichkeiten: 1, 2 und 0. Dafür passt **switch**.",
-      "s": "Mit drei Menüpunkten wird `switch (wahl)` übersichtlicher als if. `default` fängt ungültige Eingaben ab.",
-      "f": "Die Menüauswahl wird mit `switch` umgesetzt; `default` behandelt ungültige Werte."
+      "e": "Die Methode `druckeEtiketten(int anzahl)` druckt für jedes Paket ein Etikett. Die Anzahl gibt man beim Aufruf mit.",
+      "s": "Die Methode `druckeEtiketten(int anzahl)` druckt für jedes Paket einer Sendung ein Etikett. Die Anzahl der Pakete wird als Parameter übergeben und steuert die Bedingung der Schleife.",
+      "f": "Die Methode `druckeEtiketten(int anzahl)` druckt für jedes Paket einer Sendung ein Etikett. Die Anzahl der Pakete wird als Parameter übergeben und steuert die Bedingung der Schleife."
      }
+    },
+    {
+     "t": "code",
+     "code": "public void druckeEtiketten(int anzahl)\n    {\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);\n        }\n    }",
+     "title": "in Sendung"
+    },
+    {
+     "t": "code",
+     "code": "Sendung s = new Sendung(\"Autohaus Ruhrblick GmbH\", 24.0, \"S\");\ns.druckeEtiketten(4);",
+     "title": "in main",
+     "out": "Paket 1 von 4 – Autohaus Ruhrblick GmbH\nPaket 2 von 4 – Autohaus Ruhrblick GmbH\nPaket 3 von 4 – Autohaus Ruhrblick GmbH\nPaket 4 von 4 – Autohaus Ruhrblick GmbH"
+    },
+    {
+     "t": "uml",
+     "name": "Sendung",
+     "attrs": [
+      "- empfaenger : String",
+      "- gewicht : double",
+      "- art : String"
+     ],
+     "meths": [
+      "+ Sendung(empfaenger : String, gewicht : double, art : String)",
+      "+ berechneKosten() : double",
+      "+ anzeigen() : void",
+      "+ druckeEtiketten(anzahl : int) : void"
+     ],
+     "cap": "Die fertige Klasse Sendung"
+    }
+   ]
+  },
+  {
+   "title": "for, while oder do-while?",
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "**Schleife**",
+      "**passt, wenn …**",
+      "**Beispiel**"
+     ],
+     "rows": [
+      [
+       "for",
+       "die Anzahl der Durchläufe vorher feststeht",
+       "4 Etiketten drucken"
+      ],
+      [
+       "while",
+       "es eventuell gar keinen Durchlauf braucht",
+       "Eingabe prüfen"
+      ],
+      [
+       "do-while",
+       "es mindestens einen Durchlauf braucht",
+       "Menü anzeigen"
+      ]
+     ]
     },
     {
      "t": "box",
      "kind": "achtung",
      "x": {
-      "e": "Erst 1 wählen, dann 2. Sonst gibt es noch kein Angebot.",
-      "s": "Wer zuerst 2 wählt, hat noch kein Angebot: `a` ist dann `null`, und das Programm stürzt ab. Wählen Sie im Test zuerst 1.",
-      "f": "Ohne vorheriges Angebot ist `a == null` (NullPointerException); eine Prüfung `if (a != null)` würde das verhindern."
+      "e": "`i < anzahl` statt `i <= anzahl` druckt ein Etikett zu wenig.",
+      "s": "Ein häufiger Fehler ist `i < anzahl` statt `i <= anzahl`: Bei Start 1 fehlt dann das letzte Etikett.",
+      "f": "Ein häufiger Fehler ist `i < anzahl` statt `i <= anzahl`: Bei Start 1 fehlt dann das letzte Etikett."
      }
-    }
-   ]
-  },
-  {
-   "title": "for oder while?",
-   "blocks": [
-    {
-     "t": "table",
-     "head": [
-      "",
-      "**for**",
-      "**while / do-while**"
-     ],
-     "rows": [
-      [
-       "Anzahl vorher bekannt?",
-       "ja (6 Monate)",
-       "nein (bis 0 getippt wird)"
-      ],
-      [
-       "Beispiel",
-       "Ratenplan",
-       "Menü, Eingabeprüfung"
-      ]
-     ]
     }
    ]
   }
@@ -213,40 +201,84 @@ window.CONTENT["12.1-E12b"] = {
     1
    ],
    "x": {
-    "e": "Schauen Sie auf `for (int monat = 1; monat <= 4; monat++)`.",
-    "s": "Gegeben ist der Kopf `for (int monat = 1; monat <= 4; monat++)`.",
-    "f": "Analysieren Sie `for (int monat = 1; monat <= 4; monat++)`."
+    "e": "Ziehen Sie jede Bedeutung zum passenden Teil von `for (int i = 1; i <= anzahl; i++)`.",
+    "s": "Ordnen Sie jedem Teil des Kopfs `for (int i = 1; i <= anzahl; i++)` seine Bedeutung zu.",
+    "f": "Ordnen Sie jedem Teil des Kopfs `for (int i = 1; i <= anzahl; i++)` seine Bedeutung zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "Mit welchem Wert beginnt monat?",
-     "num": 1
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Wie oft läuft die Schleife?",
-     "num": 4
-    },
-    {
-     "id": "c",
-     "type": "field",
-     "lbl": "c",
-     "q": "Welchen Wert hat monat, wenn die Schleife endet?",
-     "num": 5
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "`int i = 1`",
+       "want": [
+        "Start: Der Zähler beginnt bei 1."
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "`i <= anzahl`",
+       "want": [
+        "Bedingung: Weiter, solange sie stimmt."
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "`i++`",
+       "want": [
+        "Schritt: i wird um 1 erhöht."
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "Start: Der Zähler beginnt bei 1.",
+       "code": false,
+       "why": "Hier wird der Zähler angelegt und auf den Startwert gesetzt."
+      },
+      {
+       "id": "c1",
+       "x": "Bedingung: Weiter, solange sie stimmt.",
+       "code": false,
+       "why": "Hier wird vor jedem Durchlauf geprüft."
+      },
+      {
+       "id": "c2",
+       "x": "Schritt: i wird um 1 erhöht.",
+       "code": false,
+       "why": "i++ ist die Kurzform von i = i + 1."
+      },
+      {
+       "id": "d0",
+       "x": "Rumpf: Das wird wiederholt.",
+       "code": false,
+       "why": "Der Rumpf steht nicht im Kopf, sondern in den geschweiften Klammern darunter."
+      }
+     ]
     }
    ],
-   "hints": [
-    "Die Schleife endet, wenn monat <= 4 falsch ist."
+   "tips": [
+    "Ein for-Kopf hat drei Teile, getrennt durch Semikolons: Start; Bedingung; Schritt.",
+    "`int i = 1` ist der Start. Was davon ist die Bedingung, was der Schritt?",
+    "Start und Bedingung haben Sie. Was macht `i++`?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) 1 b) 4-mal c) 5"
+     "t": "ul",
+     "items": [
+      "`int i = 1`: Start",
+      "`i <= anzahl`: Bedingung",
+      "`i++`: Schritt"
+     ]
     }
    ]
   },
@@ -262,13 +294,14 @@ window.CONTENT["12.1-E12b"] = {
    ],
    "x": {
     "e": "Was steht im Terminal?",
-    "s": "Bestimmen Sie die Ausgabe.",
-    "f": "Bestimmen Sie die Ausgabe."
+    "s": "Notieren Sie die Ausgabe Zeile für Zeile.",
+    "f": "Notieren Sie die Ausgabe Zeile für Zeile."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "Angebot a = new Angebot(\"Bäckerei Schmitz\", 750.0, \"N\");\na.zeigeRatenplan(3);"
+     "code": "Sendung s = new Sendung(\"Bäckerei Schmitz\", 9.0, \"S\");\ns.druckeEtiketten(3);",
+     "title": "in main"
     }
    ],
    "items": [
@@ -277,20 +310,40 @@ window.CONTENT["12.1-E12b"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "Monat 1: 245.0 Euro",
-      "Monat 2: 245.0 Euro",
-      "Monat 3: 245.0 Euro"
+      "Paket 1 von 3 – Bäckerei Schmitz",
+      "Paket 2 von 3 – Bäckerei Schmitz",
+      "Paket 3 von 3 – Bäckerei Schmitz"
+     ],
+     "fb": [
+      [
+       "Paket 0",
+       "Der Zähler startet bei 1, nicht bei 0."
+      ],
+      [
+       "Paket 4",
+       "Bei i = 4 ist i <= 3 falsch. Die Schleife endet vorher."
+      ]
      ]
     }
    ],
-   "hints": [
-    "750 € bei N: 2 % Rabatt, Endbetrag 735 €.",
-    "735 : 3 = 245."
+   "tips": [
+    "Die Schleife läuft für i = 1, 2, 3. Bei jedem Durchlauf entsteht eine Zeile.",
+    [
+     {
+      "t": "p",
+      "x": "So sieht die erste Zeile aus:"
+     },
+     {
+      "t": "out",
+      "x": "Paket 1 von 3 – Bäckerei Schmitz"
+     }
+    ],
+    "Erste Zeile: `Paket 1 von 3 – Bäckerei Schmitz`. Was ändert sich in Zeile 2 und 3?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "Monat 1: 245.0 Euro\nMonat 2: 245.0 Euro\nMonat 3: 245.0 Euro"
+     "x": "Paket 1 von 3 – Bäckerei Schmitz\nPaket 2 von 3 – Bäckerei Schmitz\nPaket 3 von 3 – Bäckerei Schmitz"
     }
    ]
   },
@@ -298,7 +351,7 @@ window.CONTENT["12.1-E12b"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Der Ratenplan in BlueJ",
+   "title": "Etiketten drucken in BlueJ",
    "min": 9,
    "afb": "I",
    "vh": [
@@ -307,9 +360,9 @@ window.CONTENT["12.1-E12b"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `zeigeRatenplan(int monate)` in Ihre Klasse Angebot. Testen Sie per Rechtsklick: 1200 Euro, Gruppe S, 6 Monate.",
-    "s": "Ergänzen Sie in `Angebot` die Methode `zeigeRatenplan(int monate)`. Testen Sie per Rechtsklick mit 1200 €, Gruppe S und 6 Monaten.",
-    "f": "Implementieren Sie `zeigeRatenplan(int)` und testen Sie interaktiv."
+    "e": "Ergänzen Sie in Sendung die Methode `druckeEtiketten(int anzahl)`. Testen Sie per Rechtsklick mit 4.",
+    "s": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)` und testen Sie per Rechtsklick mit 4 Paketen.",
+    "f": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)` und testen Sie per Rechtsklick mit 4 Paketen."
    },
    "items": [
     {
@@ -319,27 +372,79 @@ window.CONTENT["12.1-E12b"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+void\\s+zeigeRatenplan\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "ok": "Methodenkopf",
-       "bad": "public void zeigeRatenplan(int monate)"
+       "re": "public\\s+void\\s+druckeEtiketten\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "ok": "Methodenkopf mit Parameter",
+       "bad": "public void druckeEtiketten(int anzahl)"
       },
       {
-       "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1\\s*;\\s*\\w+\\s*<=\\s*monate\\s*;\\s*\\w+\\+\\+\\s*\\)",
-       "ok": "Schleifenkopf von 1 bis monate",
-       "bad": "for (int monat = 1; monat <= monate; monat++)"
+       "re": "for\\s*\\(\\s*int\\s+i\\s*=\\s*1\\s*;\\s*i\\s*<=\\s*anzahl\\s*;\\s*i\\+\\+\\s*\\)",
+       "ok": "for-Kopf richtig",
+       "bad": "for (int i = 1; i <= anzahl; i++)"
+      },
+      {
+       "re": "println\\s*\\(\\s*\"Paket \"\\s*\\+\\s*i",
+       "ok": "Ausgabe mit Zähler",
+       "bad": "System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);"
       }
      ],
-     "out": "Monat 1: 192.0 Euro\n…\nMonat 6: 192.0 Euro"
+     "fb": [
+      [
+       "i\\s*<\\s*anzahl\\s*;",
+       "Mit i < anzahl fehlt das letzte Etikett. Nutzen Sie i <= anzahl."
+      ],
+      [
+       "for\\s*\\([^;)]*,[^;)]*,",
+       "Im for-Kopf trennen Semikolons die Teile, keine Kommas."
+      ],
+      [
+       "for\\s*\\([^)]*\\)\\s*;",
+       "Kein Semikolon nach dem for-Kopf – sonst gehört der Rumpf nicht zur Schleife."
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ getestet:",
+     "list": [
+      "druckeEtiketten(4) druckt vier Zeilen",
+      "Die letzte Zeile heißt „Paket 4 von 4 …“"
+     ]
     }
    ],
-   "hints": [
-    "Rate vor der Schleife ausrechnen.",
-    "Endbetrag 1152 € : 6 = 192 €."
+   "tips": [
+    "Kopf mit Parameter, darin eine for-Schleife von 1 bis anzahl, im Rumpf eine Ausgabe.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public void druckeEtiketten(int anzahl)\n{\n    for (int i = ___; i ___ anzahl; i++)\n    {\n        System.out.println(___);\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Der Kopf steht. Es fehlt nur die Ausgabe:"
+     },
+     {
+      "t": "code",
+      "code": "for (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Paket \" + ___ + \" von \" + ___ + \" – \" + empfaenger);\n}"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Methodenkopf und for-Schleife stehen. Setzen Sie die Ausgabe aus festem Text, dem Zähler i, der anzahl und dem empfaenger zusammen."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void zeigeRatenplan(int monate)\n    {\n        double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\n        for (int monat = 1; monat <= monate; monat++)\n        {\n            System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n        }\n    }"
+     "code": "public void druckeEtiketten(int anzahl)\n    {\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);\n        }\n    }"
     }
    ]
   },
@@ -354,14 +459,14 @@ window.CONTENT["12.1-E12b"] = {
     1
    ],
    "x": {
-    "e": "Füllen Sie die Tabelle aus.",
-    "s": "Verfolgen Sie die Schleife in der Tabelle.",
-    "f": "Erstellen Sie die Wertetabelle."
+    "e": "Füllen Sie die Tabelle für diese Schleife aus.",
+    "s": "Verfolgen Sie die Schleife und füllen Sie die Wertetabelle aus.",
+    "f": "Verfolgen Sie die Schleife und füllen Sie die Wertetabelle aus."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "double summe = 0;\nfor (int monat = 1; monat <= 3; monat++)\n{\n    summe = summe + 245.0;\n}"
+     "code": "double summe = 0;\nfor (int kg = 2; kg <= 8; kg = kg + 3)\n{\n    summe = summe + kg;\n}"
     }
    ],
    "items": [
@@ -370,35 +475,78 @@ window.CONTENT["12.1-E12b"] = {
      "type": "trace",
      "head": [
       "Durchlauf",
-      "monat",
+      "kg",
+      "kg <= 8",
       "summe danach"
      ],
      "rows": [
       [
        "1",
-       "1",
-       "245.0"
+       "2",
+       "true",
+       "2"
       ],
       [
        "2",
-       "2",
-       "490.0"
+       "5",
+       "true",
+       "7"
       ],
       [
        "3",
-       "3",
-       "735.0"
+       "8",
+       "true",
+       "15"
+      ],
+      [
+       "Ende",
+       "11",
+       "false",
+       "=15 (unverändert)"
       ]
      ]
     }
    ],
-   "hints": [
-    "Jeder Durchlauf addiert eine Rate."
+   "tips": [
+    "Der Zähler heißt hier kg, startet bei 2 und steigt jeweils um 3.",
+    "kg: 2, 5, 8, 11. Für jeden Wert prüfen Sie kg <= 8 und addieren kg zur Summe.",
+    "Durchlauf 1 und 2: summe 2 und 7. Was kommt bei kg = 8 dazu? Was passiert bei 11?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "Nach drei Raten ist der Endbetrag 735.0 Euro erreicht."
+     "t": "table",
+     "head": [
+      "Durchlauf",
+      "kg",
+      "kg <= 8",
+      "summe"
+     ],
+     "rows": [
+      [
+       "1",
+       "2",
+       "true",
+       "2"
+      ],
+      [
+       "2",
+       "5",
+       "true",
+       "7"
+      ],
+      [
+       "3",
+       "8",
+       "true",
+       "15"
+      ],
+      [
+       "Ende",
+       "11",
+       "false",
+       "15"
+      ]
+     ]
     }
    ]
   },
@@ -413,27 +561,35 @@ window.CONTENT["12.1-E12b"] = {
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die drei Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die drei Fehler.",
+    "f": "Finden Sie die drei Fehler."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "public void zeigeRatenplan(int monate)",
+      "public void druckeEtiketten(int anzahl)",
       "{",
-      "    for (int monat = 1; monat < monate; monat++);",
+      "    for (int i = 1, i <= anzahl, i++)",
       "    {",
-      "        double rate = berechneEndbetrag() / monate;",
-      "        System.out.println(\"Monat \" + monat + \": \" + rate);",
+      "        System.out.println(\"Paket \" + i);",
+      "    }",
+      "    for (int k = 1; k < anzahl; k++)",
+      "    {",
+      "        System.out.println(\"Kontrolle \" + k);",
+      "    }",
+      "    for (int j = anzahl; j >= 1; j++)",
+      "    {",
+      "        System.out.println(\"Rückwärts \" + j);",
       "    }",
       "}"
      ],
      "errors": {
-      "3": "< statt <= (ein Monat fehlt) und kein Semikolon nach dem Kopf",
-      "5": "Rate vor die Schleife und auf Cent runden"
+      "3": "Die Teile im for-Kopf trennt man mit Semikolons: for (int i = 1; i <= anzahl; i++)",
+      "7": "k < anzahl druckt eine Kontrollzeile zu wenig. Richtig: k <= anzahl",
+      "11": "Rückwärts zählen braucht j--. Mit j++ wird j immer größer: Endlosschleife."
      }
     },
     {
@@ -444,16 +600,18 @@ window.CONTENT["12.1-E12b"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Wie oft läuft die Schleife bei monate = 6?",
-    "Muss die Rate jedes Mal neu berechnet werden?"
+   "tips": [
+    "Prüfen Sie bei jeder Schleife: Trennzeichen, Bedingung und Schritt.",
+    "Zeile 3 hat ein Problem mit den Trennzeichen. Prüfen Sie bei den anderen beiden Schleifen Bedingung und Schritt.",
+    "Zwei Fehler haben Sie. Bei der Rückwärts-Schleife: Wird j größer oder kleiner?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 3: `monat <= monate`, ohne Semikolon",
-      "Zeile 5: vor die Schleife, `Math.round(… * 100) / 100.0`"
+      "Zeile 3: Semikolons statt Kommas",
+      "Zeile 7: `k <= anzahl`",
+      "Zeile 11: `j--` statt `j++`"
      ]
     }
    ]
@@ -462,7 +620,7 @@ window.CONTENT["12.1-E12b"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Das Menü mit switch und Ratenplan",
+   "title": "Die Preistabelle für die Website",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -471,50 +629,84 @@ window.CONTENT["12.1-E12b"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Bauen Sie Ihr Menü auf switch um: 1 Angebot, 2 Ratenplan, 0 Ende. Bei anderen Zahlen kommt „Ungültige Auswahl.“",
-    "s": "Bauen Sie das Menü auf `switch (wahl)` um: 1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende, sonst „Ungültige Auswahl.“ Testen Sie den Ablauf aus der Information.",
-    "f": "Strukturieren Sie das Menü mit switch (Fälle 1, 2, 0, default) und testen Sie."
+    "e": "Herr Nowak will eine Preistabelle von 1 bis 12 kg. Schreiben Sie das in `VersandTest` mit einer for-Schleife. Ausgabe zum Beispiel: `1 kg: 4.5 Euro`",
+    "s": "Für die Website braucht Herr Nowak eine Preistabelle für 1 bis 12 kg (Standardversand). Schreiben Sie in VersandTest eine for-Schleife, die für jedes Gewicht eine Sendung erzeugt und `1 kg: 4.5 Euro` usw. ausgibt.",
+    "f": "Für die Website braucht Herr Nowak eine Preistabelle für 1 bis 12 kg (Standardversand). Schreiben Sie in VersandTest eine for-Schleife, die für jedes Gewicht eine Sendung erzeugt und `1 kg: 4.5 Euro` usw. ausgibt."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihr Menü:",
+     "q": "Ihre Klasse VersandTest:",
      "starter": "",
      "checks": [
       {
-       "re": "switch\\s*\\(\\s*wahl\\s*\\)",
-       "ok": "switch (wahl)",
-       "bad": "switch (wahl)"
+       "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1\\s*;\\s*\\w+\\s*<=\\s*12\\s*;\\s*\\w+\\+\\+\\s*\\)",
+       "ok": "for von 1 bis 12",
+       "bad": "for (int kg = 1; kg <= 12; kg++)"
       },
       {
-       "re": "case\\s+2\\s*:[\\s\\S]*zeigeRatenplan",
-       "ok": "Fall 2 zeigt den Ratenplan",
-       "bad": "case 2: … a.zeigeRatenplan(monate);"
+       "re": "new\\s+Sendung\\s*\\(\\s*\"[^\"]*\"\\s*,\\s*\\w+\\s*,\\s*\"S\"\\s*\\)",
+       "ok": "Sendung im Rumpf mit dem Zähler erzeugt",
+       "bad": "Sendung s = new Sendung(\"Test\", kg, \"S\");"
       },
       {
-       "re": "default\\s*:",
-       "ok": "default für ungültige Eingaben",
-       "bad": "default: System.out.println(\"Ungültige Auswahl.\");"
+       "re": "\\.berechneKosten\\s*\\(\\s*\\)",
+       "ok": "Kosten berechnet",
+       "bad": "s.berechneKosten()"
       },
       {
-       "re": "Angebot\\s+a\\s*=\\s*null",
-       "ok": "a vor der Schleife deklariert",
-       "bad": "Angebot a = null; vor do"
+       "re": "\" kg: \"",
+       "ok": "Ausgabeformat",
+       "bad": "System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");"
       }
      ],
-     "out": "1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 1\nKunde:\n> Morgenrot\nNettobetrag:\n> -50\nBitte einen Betrag über 0 eingeben:\n> 1200\nGruppe (N, S oder G):\n> S\nRabatt: 4.0 % = 48.0 Euro\nEndbetrag: 1152.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 2\nWie viele Monate?\n> 6\nMonat 1: 192.0 Euro\nMonat 2: 192.0 Euro\nMonat 3: 192.0 Euro\nMonat 4: 192.0 Euro\nMonat 5: 192.0 Euro\nMonat 6: 192.0 Euro\n1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\n> 0\nAuf Wiedersehen!"
+     "fb": [
+      [
+       "\\w+\\s*<\\s*12\\s*;",
+       "Mit < 12 fehlt die Zeile für 12 kg."
+      ],
+      [
+       "for\\s*\\([^)]*\\)\\s*;",
+       "Kein Semikolon nach dem for-Kopf."
+      ]
+     ],
+     "out": "1 kg: 4.5 Euro\n2 kg: 4.5 Euro\n3 kg: 7.5 Euro\n…\n10 kg: 7.5 Euro\n11 kg: 12.0 Euro\n12 kg: 12.0 Euro"
     }
    ],
-   "hints": [
-    "Angebot a = null; steht vor do, damit Fall 2 das Angebot aus Fall 1 kennt.",
-    "Jeder Fall endet mit break;"
+   "tips": [
+    "In der Schleife: für jedes Gewicht eine Sendung erzeugen und deren Kosten ausgeben.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "for (int kg = 1; kg <= ___; kg++)\n{\n    Sendung s = new Sendung(\"Test\", ___, \"S\");\n    System.out.println(___ + \" kg: \" + ___ + \" Euro\");\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Was setzen Sie als Gewicht in die neue Sendung ein?"
+     },
+     {
+      "t": "code",
+      "code": "for (int kg = 1; kg <= 12; kg++)\n{\n    Sendung s = new Sendung(\"Test\", ___, \"S\");\n    System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");\n}"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Der Schleifenkopf von 1 bis 12 steht, ebenso die Ausgabe. Erzeugen Sie im Rumpf die Sendung mit dem Zähler als Gewicht."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        Angebot a = null;\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 2 = Ratenplan, 0 = Ende\");\n            wahl = sc.nextInt();\n            switch (wahl)\n            {\n                case 1:\n                    System.out.println(\"Kunde:\");\n                    String kunde = sc.next();\n                    System.out.println(\"Nettobetrag:\");\n                    double netto = sc.nextDouble();\n                    while (netto <= 0)\n                    {\n                        System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                        netto = sc.nextDouble();\n                    }\n                    System.out.println(\"Gruppe (N, S oder G):\");\n                    String gruppe = sc.next();\n                    a = new Angebot(kunde, netto, gruppe);\n                    System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                    System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n                    break;\n                case 2:\n                    System.out.println(\"Wie viele Monate?\");\n                    int monate = sc.nextInt();\n                    a.zeigeRatenplan(monate);\n                    break;\n                case 0:\n                    System.out.println(\"Auf Wiedersehen!\");\n                    break;\n                default:\n                    System.out.println(\"Ungültige Auswahl.\");\n            }\n        }\n        while (wahl != 0);\n    }\n}",
-     "title": "AngebotsMenue.java"
+     "code": "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        for (int kg = 1; kg <= 12; kg++)\n        {\n            Sendung s = new Sendung(\"Test\", kg, \"S\");\n            System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");\n        }\n    }\n}"
     }
    ]
   },
@@ -522,45 +714,82 @@ window.CONTENT["12.1-E12b"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Die letzte Rate korrigieren",
+   "title": "Schwere Sendungen aufteilen",
    "min": 8,
    "afb": "III",
    "vh": [
-    3,
-    5
+    2,
+    3
    ],
+   "pc": true,
    "x": {
-    "e": "970 Euro in 12 Raten: 12 × 80,83 = 969,96. Es fehlen 4 Cent. Die letzte Rate soll den Rest ausgleichen.",
-    "s": "Bei 970 € in 12 Raten ergibt 12 · 80,83 nur 969,96 € – 4 Cent fehlen. Ändern Sie den Ratenplan so, dass die letzte Rate den Rest ausgleicht.",
-    "f": "Korrigieren Sie den Rundungsrest: Die letzte Rate ergibt sich aus Endbetrag minus Summe der vorherigen Raten."
+    "e": "Ein Paket darf höchstens 31.5 kg wiegen. Schreiben Sie `berechnePaketanzahl()`. Bei 70 kg kommt 3 heraus.",
+    "s": "Ein Paket darf höchstens 31.5 kg wiegen. Schreiben Sie `berechnePaketanzahl()`, die mit einer Schleife ermittelt, wie viele Pakete nötig sind (70 kg → 3 Pakete).",
+    "f": "Ein Paket darf höchstens 31.5 kg wiegen. Schreiben Sie `berechnePaketanzahl()`, die mit einer Schleife ermittelt, wie viele Pakete nötig sind (70 kg → 3 Pakete)."
    },
    "items": [
     {
-     "id": "a",
-     "type": "open",
-     "lbl": "a",
-     "q": "Ihre geänderte Methode:"
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Wie hoch ist die letzte Rate bei 970 € und 12 Monaten?",
-     "num": 80.87
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Methode:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+int\\s+berechnePaketanzahl\\s*\\(\\s*\\)",
+       "ok": "Methodenkopf mit int",
+       "bad": "public int berechnePaketanzahl()"
+      },
+      {
+       "re": "while\\s*\\(|for\\s*\\(",
+       "ok": "Schleife",
+       "bad": "Nutzen Sie eine while-Schleife."
+      },
+      {
+       "re": "31\\.5",
+       "ok": "Grenze 31.5",
+       "bad": "31.5 pro Paket"
+      },
+      {
+       "re": "return\\s+\\w+\\s*;",
+       "ok": "Ergebnis zurückgeben",
+       "bad": "return pakete;"
+      }
+     ],
+     "fb": [
+      [
+       "gewicht\\s*=\\s*gewicht\\s*-",
+       "Ändern Sie nicht das Attribut gewicht. Rechnen Sie mit einer Hilfsvariablen rest."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "letzte Rate = Endbetrag − (monate − 1) · rate, auf Cent gerundet.",
-    "In der Schleife: if (monat == monate) …"
+   "tips": [
+    "Ziehen Sie so lange 31.5 kg ab, bis nichts mehr übrig ist. Zählen Sie dabei mit.",
+    [
+     {
+      "t": "code",
+      "code": "public int berechnePaketanzahl()\n{\n    double rest = gewicht;\n    int pakete = 0;\n    while (rest > 0)\n    {\n        rest = ___;\n        pakete = ___;\n    }\n    return pakete;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig:"
+     },
+     {
+      "t": "code",
+      "code": "while (rest > 0)\n{\n    rest = rest - 31.5;\n    pakete = ___;\n}"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "double rate = Math.round(berechneEndbetrag() / monate * 100) / 100.0;\ndouble letzte = Math.round((berechneEndbetrag() - (monate - 1) * rate) * 100) / 100.0;\nfor (int monat = 1; monat <= monate; monat++)\n{\n    if (monat == monate)\n    {\n        System.out.println(\"Monat \" + monat + \": \" + letzte + \" Euro\");\n    }\n    else\n    {\n        System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n    }\n}"
+     "code": "public int berechnePaketanzahl()\n{\n    double rest = gewicht;\n    int pakete = 0;\n    while (rest > 0)\n    {\n        rest = rest - 31.5;\n        pakete = pakete + 1;\n    }\n    return pakete;\n}"
     },
     {
      "t": "p",
-     "x": "b) 970 − 11 · 80,83 = 80,87 Euro"
+     "x": "Hier passt while: Die Zahl der Durchläufe steht vorher nicht fest."
     }
    ]
   },
@@ -575,37 +804,84 @@ window.CONTENT["12.1-E12b"] = {
     5
    ],
    "x": {
-    "e": "Welche Schleife passt? Begründen Sie kurz.",
-    "s": "Welche Schleife passt jeweils? Begründen Sie.",
-    "f": "Wählen Sie jeweils die geeignete Schleifenart und begründen Sie."
+    "e": "Welche Schleife passt? Ziehen Sie jede Situation zur Schleife.",
+    "s": "Ordnen Sie jede Situation der passenden Schleife zu.",
+    "f": "Ordnen Sie jede Situation der passenden Schleife zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
-     "lbl": "a",
-     "q": "Alle Rechnungen eines Jahres nummerieren: 1 bis 12"
-    },
-    {
-     "id": "b",
-     "type": "open",
-     "lbl": "b",
-     "q": "So lange Angebote eingeben, bis die Nutzerin 0 tippt"
-    },
-    {
-     "id": "c",
-     "type": "open",
-     "lbl": "c",
-     "q": "Ein Passwort so lange abfragen, bis es stimmt"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "for",
+       "want": [
+        "10 Rücksendeaufkleber drucken",
+        "Preistabelle 1 bis 12 kg"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "while",
+       "want": [
+        "Gewicht abfragen, bis es gültig ist",
+        "Pakete abziehen, bis nichts übrig ist"
+       ]
+      },
+      {
+       "id": "g2",
+       "label": "do-while",
+       "want": [
+        "Menü anzeigen, bis „Ende“ gewählt wird"
+       ]
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "10 Rücksendeaufkleber drucken",
+       "why": "Die Anzahl steht vorher fest: for."
+      },
+      {
+       "id": "c0_1",
+       "x": "Preistabelle 1 bis 12 kg",
+       "why": "Von 1 bis 12 – feste Anzahl: for."
+      },
+      {
+       "id": "c1_0",
+       "x": "Gewicht abfragen, bis es gültig ist",
+       "why": "Ist die erste Eingabe richtig, braucht es keinen Durchlauf: while."
+      },
+      {
+       "id": "c1_1",
+       "x": "Pakete abziehen, bis nichts übrig ist",
+       "why": "Wie oft, hängt vom Gewicht ab: while."
+      },
+      {
+       "id": "c2_0",
+       "x": "Menü anzeigen, bis „Ende“ gewählt wird",
+       "why": "Das Menü erscheint mindestens einmal: do-while."
+      }
+     ]
     }
    ],
-   "hints": [
-    "Steht die Anzahl vorher fest?"
+   "tips": [
+    "Fragen Sie: Steht die Anzahl vorher fest? Muss es mindestens einmal laufen?",
+    "Feste Anzahl → for. Mindestens einmal → do-while. Sonst → while.",
+    "Zwei Situationen haben eine feste Anzahl. Bei welcher Situation muss etwas mindestens einmal passieren?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) for – Anzahl bekannt. b) do-while – mindestens eine Eingabe, Ende offen. c) do-while (mindestens einmal fragen) oder while nach erster Eingabe – Ende offen."
+     "t": "ul",
+     "items": [
+      "for: Rücksendeaufkleber, Preistabelle",
+      "while: Gewicht abfragen, Pakete abziehen",
+      "do-while: Menü"
+     ]
     }
    ]
   }
@@ -613,21 +889,7 @@ window.CONTENT["12.1-E12b"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Wann passt for besonders gut?",
-   "opts": [
-    "wenn die Anzahl der Durchläufe vorher feststeht",
-    "bei einem Menü",
-    "wenn man nicht weiß, wie oft",
-    "nie"
-   ],
-   "a": [
-    0
-   ],
-   "expl": "Zählschleife."
-  },
-  {
-   "type": "mc",
-   "q": "Wie oft läuft `for (int i = 0; i < 5; i++)`?",
+   "q": "Wie oft läuft `for (int i = 1; i <= 5; i++)`?",
    "opts": [
     "5-mal",
     "4-mal",
@@ -637,40 +899,54 @@ window.CONTENT["12.1-E12b"] = {
    "a": [
     0
    ],
-   "expl": "i = 0, 1, 2, 3, 4."
+   "expl": "i = 1, 2, 3, 4, 5."
   },
   {
    "type": "mc",
-   "q": "Was bewirkt `monat++`?",
+   "q": "Was bedeutet `i++`?",
    "opts": [
-    "monat wird um 1 erhöht",
-    "monat wird verdoppelt",
-    "monat wird 0",
-    "die Schleife endet"
+    "i wird um 1 erhöht.",
+    "i wird verdoppelt.",
+    "i wird auf 1 gesetzt.",
+    "i wird ausgegeben."
    ],
    "a": [
     0
    ],
-   "expl": "Inkrement."
+   "expl": "Kurzform von i = i + 1."
   },
   {
    "type": "mc",
-   "q": "Warum steht die Berechnung der Rate vor der Schleife?",
+   "q": "Welche Schleife passt, wenn die Anzahl der Durchläufe vorher feststeht?",
    "opts": [
-    "Sie ist jeden Monat gleich und muss nur einmal berechnet werden.",
-    "Java verlangt das.",
-    "Sonst läuft die Schleife nicht.",
-    "Damit monat bekannt ist."
+    "for",
+    "while",
+    "do-while",
+    "switch"
    ],
    "a": [
     0
    ],
-   "expl": "Nicht unnötig wiederholen."
+   "expl": "Zählschleife."
+  },
+  {
+   "type": "mc",
+   "q": "Was trennt die drei Teile im for-Kopf?",
+   "opts": [
+    "Semikolons",
+    "Kommas",
+    "Doppelpunkte",
+    "Leerzeichen"
+   ],
+   "a": [
+    0
+   ],
+   "expl": "for (Start; Bedingung; Schritt)"
   }
  ],
  "reflexion": {
-  "q": "Erklären Sie Herrn Wolff in zwei Sätzen, wie Ihr Programm einen Ratenplan erstellt.",
-  "a": "Das Programm teilt den Endbetrag durch die Zahl der Monate und rundet auf Cent. Dann zählt es die Monate von 1 bis zur gewünschten Zahl hoch und gibt für jeden Monat die Rate aus."
+  "q": "Woran erkennen Sie, dass eine for-Schleife besser passt als while?",
+  "a": "Wenn die Anzahl der Durchläufe vorher feststeht, zum Beispiel 4 Etiketten für 4 Pakete."
  },
  "eigen": true,
  "bild": {

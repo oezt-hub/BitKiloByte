@@ -1,16 +1,15 @@
 /* 12.1-E10 (erzeugt mit tools/reihen/r3.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E10"] = {
- "situation": "Ab 1000 Euro gibt es Rabatt – aber nur dann.",
+ "situation": "Herr Nowak will wissen: Päckchen oder Paket?",
  "ziel": {
-  "e": "Am Ende der Stunde gibt Ihr Angebot ab 1000 Euro automatisch 3 % Rabatt.",
-  "s": "Am Ende der Stunde können Sie mit if und else eine Rabattregel programmieren, als Struktogramm darstellen und mit Grenzwerten testen.",
-  "f": "Am Ende der Stunde können Sie Verzweigungen mit if und else implementieren, im Struktogramm modellieren und mit Grenzwertanalyse testen."
+  "e": "Am Ende der Lerneinheit können Sie mit if und else zwischen zwei Fällen entscheiden. Sie können Grenzwerte testen.",
+  "s": "Am Ende der Lerneinheit können Sie Verzweigungen mit if und else programmieren, Bedingungen mit Vergleichsoperatoren formulieren und Grenzwerte gezielt testen."
  },
  "ichkann": [
   "Ich kann eine [[Verzweigung]] mit if und else schreiben.",
-  "Ich kann Vergleichsoperatoren richtig benutzen (zum Beispiel >= und ==).",
-  "Ich kann eine Verzweigung als [[Struktogramm]] darstellen und mit Grenzwerten testen."
+  "Ich kann eine Bedingung mit <, <=, >, >=, == oder != formulieren.",
+  "Ich kann ein [[Struktogramm]] lesen und Grenzwerte testen."
  ],
  "begriffe": [
   "Verzweigung",
@@ -24,14 +23,15 @@ window.CONTENT["12.1-E10"] = {
    "type": "mc",
    "lbl": "a",
    "q": {
-    "e": "Was liefert eine Methode mit dem Kopf `public double berechneNetto()`?",
-    "s": "Was liefert eine Methode mit dem Kopf `public double berechneNetto()`?",
-    "f": "Welchen Rückgabetyp hat `public double berechneNetto()`?"
+    "e": "Was liefert eine Methode mit dem Kopf `public double berechneKosten()`?",
+    "s": "Was liefert eine Methode mit dem Kopf `public double berechneKosten()`?",
+    "f": "Was liefert eine Methode mit dem Kopf `public double berechneKosten()`?"
    },
    "opts": [
     "eine Kommazahl",
     "nichts",
-    "einen Text"
+    "einen Text",
+    "true oder false"
    ],
    "a": [
     0
@@ -41,7 +41,11 @@ window.CONTENT["12.1-E10"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Die Vertriebsrichtlinie sagt „ab 1000 Euro 3 % Rabatt“. Bekommt ein Angebot über genau 1000 Euro Rabatt? Begründen Sie."
+   "q": {
+    "e": "Ein Päckchen darf bis 2 kg wiegen. Ist eine Sendung mit genau 2 kg noch ein Päckchen?",
+    "s": "Laut Preisliste kostet eine Sendung „bis 2 kg“ 4,50 Euro. Gilt das auch für genau 2,0 kg? Begründen Sie.",
+    "f": "Laut Preisliste kostet eine Sendung „bis 2 kg“ 4,50 Euro. Gilt das auch für genau 2,0 kg? Begründen Sie."
+   }
   }
  ],
  "einstiegLsg": [
@@ -49,7 +53,7 @@ window.CONTENT["12.1-E10"] = {
    "t": "ul",
    "items": [
     "a) eine Kommazahl (double)",
-    "b) Ja: „ab 1000“ heißt 1000 und mehr, also netto >= 1000."
+    "b) Ja: „bis 2 kg“ heißt 2 kg und weniger, also gewicht <= 2."
    ]
   }
  ],
@@ -60,50 +64,59 @@ window.CONTENT["12.1-E10"] = {
     {
      "t": "p",
      "x": {
-      "e": "Ein Programm muss manchmal entscheiden. Wenn das Angebot mindestens 1000 Euro hat, gibt es 3 % Rabatt. Sonst nicht. Das schreibt man mit **if** und **else**.",
-      "s": "Manchmal muss ein Programm entscheiden: **Wenn** das Angebot mindestens 1000 Euro beträgt, gibt es 3 % Rabatt, **sonst** keinen. In Java schreibt man das mit `if` und `else`.",
-      "f": "Eine Verzweigung führt abhängig von einer Bedingung genau einen von zwei Anweisungsblöcken aus."
+      "e": "Ein Programm muss oft entscheiden. Bis 2 kg kostet der Versand 4,50 Euro, sonst 7,50 Euro. Dafür gibt es **if** (wenn) und **else** (sonst).",
+      "s": "Programme müssen oft zwischen Fällen entscheiden: Bis 2 kg kostet der Versand 4,50 Euro, schwerere Sendungen 7,50 Euro. Dafür gibt es die **Verzweigung** mit `if` (wenn) und `else` (sonst).",
+      "f": "Programme müssen oft zwischen Fällen entscheiden: Bis 2 kg kostet der Versand 4,50 Euro, schwerere Sendungen 7,50 Euro. Dafür gibt es die **Verzweigung** mit `if` (wenn) und `else` (sonst)."
      }
     },
     {
      "t": "code",
-     "code": "if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse\n{\n    prozent = 0;\n}"
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "e": "In der Klammer nach `if` steht eine **Bedingung**. Sie ist wahr oder falsch.",
-       "s": "In der runden Klammer steht die **Bedingung**. Sie ist entweder `true` oder `false`.",
-       "f": "Die Bedingung ist ein boolescher Ausdruck."
-      },
-      {
-       "e": "Ist sie wahr, läuft der erste Block. Sonst läuft der Block nach `else`.",
-       "s": "Ist sie wahr, wird der erste Block ausgeführt, sonst der Block nach `else`.",
-       "f": "Bei true wird der if-Block, sonst der else-Block ausgeführt."
-      },
-      {
-       "e": "Nach `if (…)` steht **kein** Semikolon.",
-       "s": "Nach `if (…)` steht **kein** Semikolon.",
-       "f": "Nach dem Bedingungsausdruck folgt kein Semikolon."
-      }
-     ]
+     "code": "public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }",
+     "title": "in Sendung"
     },
     {
      "t": "nsd",
      "body": [
       {
-       "if": "netto >= 1000",
+       "if": "gewicht <= 2",
        "then": [
-        "prozent = 3"
+        "gib 4.5 zurück"
        ],
        "else": [
-        "prozent = 0"
+        "gib 7.5 zurück"
        ]
-      },
-      "gib prozent zurück"
+      }
      ],
-     "title": "berechneRabattProzent()"
+     "title": "berechneKosten()"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "e": "Hinter `if` steht die **Bedingung** in runden Klammern.",
+       "s": "Hinter `if` steht in runden Klammern eine **Bedingung**. Sie ist entweder wahr (true) oder falsch (false).",
+       "f": "Hinter `if` steht in runden Klammern eine **Bedingung**. Sie ist entweder wahr (true) oder falsch (false)."
+      },
+      {
+       "e": "Ist sie wahr, läuft der if-Teil. Sonst läuft der else-Teil.",
+       "s": "Ist die Bedingung wahr, läuft der if-Zweig, sonst der else-Zweig. Es läuft immer genau einer der beiden.",
+       "f": "Ist die Bedingung wahr, läuft der if-Zweig, sonst der else-Zweig. Es läuft immer genau einer der beiden."
+      },
+      {
+       "e": "`else` hat **keine** eigene Bedingung.",
+       "s": "`else` hat **keine** eigene Bedingung – es gilt für alle übrigen Fälle.",
+       "f": "`else` hat **keine** eigene Bedingung – es gilt für alle übrigen Fälle."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "kind": "merke",
+     "x": {
+      "e": "Struktogramm: Oben steht die Bedingung. Links der Ja-Fall, rechts der Nein-Fall.",
+      "s": "Im **Struktogramm** steht die Bedingung im Dreieck. Links steht, was bei „ja“ (true) passiert, rechts der Fall „nein“ (false).",
+      "f": "Im **Struktogramm** steht die Bedingung im Dreieck. Links steht, was bei „ja“ (true) passiert, rechts der Fall „nein“ (false)."
+     }
     }
    ]
   },
@@ -119,24 +132,34 @@ window.CONTENT["12.1-E10"] = {
      ],
      "rows": [
       [
+       "`<`",
+       "kleiner",
+       "`gewicht < 2`"
+      ],
+      [
+       "`<=`",
+       "kleiner oder gleich (höchstens, bis)",
+       "`gewicht <= 2`"
+      ],
+      [
+       "`>`",
+       "größer",
+       "`gewicht > 31.5`"
+      ],
+      [
+       "`>=`",
+       "größer oder gleich (mindestens, ab)",
+       "`gewicht >= 10`"
+      ],
+      [
        "`==`",
        "gleich",
-       "`menge == 0`"
+       "`anzahl == 1`"
       ],
       [
        "`!=`",
        "ungleich",
        "`wahl != 0`"
-      ],
-      [
-       "`<` / `<=`",
-       "kleiner / kleiner gleich",
-       "`netto < 500`"
-      ],
-      [
-       "`>` / `>=`",
-       "größer / größer gleich",
-       "`netto >= 1000`"
       ]
      ]
     },
@@ -144,43 +167,48 @@ window.CONTENT["12.1-E10"] = {
      "t": "box",
      "kind": "achtung",
      "x": {
-      "e": "`=` speichert einen Wert. `==` vergleicht. In der Bedingung steht immer `==`.",
-      "s": "`=` ist eine Zuweisung, `==` ein Vergleich. In einer Bedingung brauchen Sie `==`.",
-      "f": "Zuweisung (`=`) und Vergleich (`==`) nicht verwechseln."
+      "e": "`=` speichert einen Wert. `==` vergleicht. In der Bedingung steht `==`.",
+      "s": "`=` ist eine Zuweisung, `==` ein Vergleich. Und `=<` oder `=>` gibt es in Java nicht: Es heißt `<=` und `>=`.",
+      "f": "`=` ist eine Zuweisung, `==` ein Vergleich. Und `=<` oder `=>` gibt es in Java nicht: Es heißt `<=` und `>=`."
      }
     }
    ]
   },
   {
-   "title": "Die Rabattregel in der Klasse Angebot",
+   "title": "Die Regel in der Klasse Sendung",
    "blocks": [
-    {
-     "t": "code",
-     "code": "public class Angebot\n{\n    private String kunde;\n    private double netto;\n\n    public Angebot(String kunde, double netto)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n    }\n\n    public double berechneRabattProzent()\n    {\n        if (netto >= 1000)\n        {\n            return 3;\n        }\n        else\n        {\n            return 0;\n        }\n    }\n\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n}",
-     "title": "Angebot.java"
-    },
     {
      "t": "p",
      "x": {
-      "e": "Die Methode `berechneRabattProzent()` entscheidet. `berechneRabatt()` und `berechneEndbetrag()` benutzen sie.",
-      "s": "`berechneRabattProzent()` trifft die Entscheidung. `berechneRabatt()` und `berechneEndbetrag()` nutzen sie – die Regel steht also nur an einer Stelle.",
-      "f": "Die Entscheidungslogik ist in `berechneRabattProzent()` gekapselt und wird wiederverwendet."
+      "e": "Die Klasse Sendung speichert Empfänger und Gewicht. Sie rechnet die Kosten selbst aus und zeigt sich an.",
+      "s": "Die Klasse `Sendung` speichert Empfänger und Gewicht, berechnet die Versandkosten selbst und zeigt sich mit `anzeigen()` an.",
+      "f": "Die Klasse `Sendung` speichert Empfänger und Gewicht, berechnet die Versandkosten selbst und zeigt sich mit `anzeigen()` an."
      }
     },
     {
+     "t": "code",
+     "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;   // in kg\n\n    public Sendung(String empfaenger, double gewicht)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n    }\n\n    public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(empfaenger + \": \" + gewicht + \" kg, \" + berechneKosten() + \" Euro\");\n    }\n}",
+     "title": "Sendung.java"
+    },
+    {
+     "t": "code",
+     "code": "Sendung s1 = new Sendung(\"Café Morgenrot\", 2.0);\ns1.anzeigen();",
+     "title": "in main",
+     "out": "Café Morgenrot: 2.0 kg, 4.5 Euro"
+    },
+    {
      "t": "uml",
-     "name": "Angebot",
+     "name": "Sendung",
      "attrs": [
-      "- kunde : String",
-      "- netto : double"
+      "- empfaenger : String",
+      "- gewicht : double"
      ],
      "meths": [
-      "+ Angebot(kunde : String, netto : double)",
-      "+ berechneRabattProzent() : double",
-      "+ berechneRabatt() : double",
-      "+ berechneEndbetrag() : double"
+      "+ Sendung(empfaenger : String, gewicht : double)",
+      "+ berechneKosten() : double",
+      "+ anzeigen() : void"
      ],
-     "cap": "Klasse Angebot nach dieser Stunde"
+     "cap": "Klasse Sendung nach dieser Lerneinheit"
     }
    ]
   },
@@ -190,37 +218,33 @@ window.CONTENT["12.1-E10"] = {
     {
      "t": "p",
      "x": {
-      "e": "Fehler passieren oft genau an der Grenze. Testen Sie deshalb direkt an der Grenze und knapp daneben.",
-      "s": "Die meisten Fehler entstehen genau an der Grenze („ab“ oder „über“?). Darum testet man **direkt an der Grenze und knapp daneben**.",
-      "f": "Grenzwertanalyse: Testfälle unmittelbar an, unter und über der Grenze decken typische Fehler (`>` statt `>=`) auf."
+      "e": "Fehler passieren oft genau an der Grenze. Testen Sie darum direkt an der Grenze und knapp daneben.",
+      "s": "Fehler stecken oft genau an der Grenze: `<` statt `<=` fällt bei 1,5 kg nicht auf, aber bei 2,0 kg. Testen Sie deshalb den **Grenzwert** und je einen Wert knapp darunter und darüber.",
+      "f": "Fehler stecken oft genau an der Grenze: `<` statt `<=` fällt bei 1,5 kg nicht auf, aber bei 2,0 kg. Testen Sie deshalb den **Grenzwert** und je einen Wert knapp darunter und darüber."
      }
     },
     {
      "t": "table",
      "head": [
       "**Testfall**",
-      "**netto**",
-      "**erwartet: Rabatt**",
-      "**erwartet: Endbetrag**"
+      "**gewicht**",
+      "**erwartet**"
      ],
      "rows": [
       [
-       "knapp darunter",
-       "999.99",
-       "0.0",
-       "999.99"
+       "unter der Grenze",
+       "1.5",
+       "4.5"
       ],
       [
-       "genau an der Grenze",
-       "1000.0",
-       "30.0",
-       "970.0"
+       "genau auf der Grenze",
+       "2.0",
+       "4.5"
       ],
       [
-       "knapp darüber",
-       "1000.01",
-       "30.0",
-       "970.01"
+       "knapp über der Grenze",
+       "2.1",
+       "7.5"
       ]
      ]
     }
@@ -239,71 +263,83 @@ window.CONTENT["12.1-E10"] = {
     1
    ],
    "x": {
-    "e": "Das Angebot hat netto = 1000. Ist die Bedingung wahr oder falsch?",
-    "s": "Für ein Angebot gilt `netto = 1000`. Ist die Bedingung wahr (true) oder falsch (false)?",
-    "f": "Werten Sie die Bedingungen für `netto = 1000` aus."
+    "e": "Die Sendung wiegt genau 2.0 kg. Welche Bedingungen sind wahr, welche falsch? Ziehen Sie jede Karte auf die richtige Seite.",
+    "s": "Eine Sendung wiegt genau 2.0 kg. Sortieren Sie: Welche Bedingungen sind wahr (true), welche falsch (false)?",
+    "f": "Eine Sendung wiegt genau 2.0 kg. Sortieren Sie: Welche Bedingungen sind wahr (true), welche falsch (false)?"
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "`netto >= 1000`",
-     "opts": [
-      "true",
-      "false"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "true",
+       "want": [
+        "gewicht <= 2",
+        "gewicht >= 2",
+        "gewicht == 2"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "false",
+       "want": [
+        "gewicht < 2",
+        "gewicht > 2",
+        "gewicht != 2"
+       ]
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "`netto > 1000`",
-     "opts": [
-      "true",
-      "false"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "`netto == 1000`",
-     "opts": [
-      "true",
-      "false"
-     ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "d",
-     "type": "mc",
-     "lbl": "d",
-     "q": "`netto != 1000`",
-     "opts": [
-      "true",
-      "false"
-     ],
-     "a": [
-      1
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "gewicht <= 2",
+       "why": "2 ist kleiner oder gleich 2 – das stimmt."
+      },
+      {
+       "id": "c0_1",
+       "x": "gewicht >= 2",
+       "why": "2 ist größer oder gleich 2 – das stimmt."
+      },
+      {
+       "id": "c0_2",
+       "x": "gewicht == 2",
+       "why": "2 ist gleich 2 – das stimmt."
+      },
+      {
+       "id": "c1_0",
+       "x": "gewicht < 2",
+       "why": "2 ist nicht echt kleiner als 2."
+      },
+      {
+       "id": "c1_1",
+       "x": "gewicht > 2",
+       "why": "2 ist nicht echt größer als 2."
+      },
+      {
+       "id": "c1_2",
+       "x": "gewicht != 2",
+       "why": "!= heißt ungleich. 2 ist aber gleich 2."
+      }
      ]
     }
    ],
-   "hints": [
-    ">= heißt: größer oder gleich."
+   "tips": [
+    "Setzen Sie für gewicht die Zahl 2 ein und lesen Sie die Bedingung laut: „2 kleiner oder gleich 2?“",
+    "`<` und `>` sind „echt kleiner“ und „echt größer“. Bei genau 2 sind beide falsch. Wie ist es bei `<=`, `>=`, `==`, `!=`?",
+    "Falsch sind `gewicht < 2` und `gewicht > 2`. Eine weitere Karte ist auch falsch: die mit „ungleich“."
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) true b) false c) true d) false"
+     "t": "ul",
+     "items": [
+      "true: `gewicht <= 2`, `gewicht >= 2`, `gewicht == 2`",
+      "false: `gewicht < 2`, `gewicht > 2`, `gewicht != 2`"
+     ]
     }
    ]
   },
@@ -311,65 +347,122 @@ window.CONTENT["12.1-E10"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Das Struktogramm lesen",
+   "title": "Die Kostenregel zusammensetzen",
    "min": 5,
    "afb": "I",
    "vh": [
-    1
+    3
    ],
    "x": {
-    "e": "Schauen Sie auf das Struktogramm der Rabattregel. Welcher Rabatt kommt heraus?",
-    "s": "Lesen Sie das Struktogramm der Rabattregel. Welcher Prozentsatz ergibt sich?",
-    "f": "Bestimmen Sie mithilfe des Struktogramms den Prozentsatz."
+    "e": "Bauen Sie den Rumpf von `berechneKosten()`: bis 2 kg 4.5 Euro, sonst 7.5 Euro. Drei Bausteine passen nicht.",
+    "s": "Setzen Sie den Rumpf von `berechneKosten()` zusammen: bis 2 kg 4.5 Euro, sonst 7.5 Euro. Drei Bausteine sind Ablenker.",
+    "f": "Setzen Sie den Rumpf von `berechneKosten()` zusammen: bis 2 kg 4.5 Euro, sonst 7.5 Euro. Drei Bausteine sind Ablenker."
    },
-   "blocks": [
-    {
-     "t": "nsd",
-     "body": [
-      {
-       "if": "netto >= 1000",
-       "then": [
-        "prozent = 3"
-       ],
-       "else": [
-        "prozent = 0"
-       ]
-      },
-      "gib prozent zurück"
-     ],
-     "title": "berechneRabattProzent()"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "netto = 2400",
-     "num": 3
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "netto = 850",
-     "num": 0
-    },
-    {
-     "id": "c",
-     "type": "field",
-     "lbl": "c",
-     "q": "netto = 1000",
-     "num": 3
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Methode berechneKosten()",
+       "head": "public double berechneKosten()\n{",
+       "foot": "}",
+       "want": [
+        "if (gewicht <= 2)",
+        "{",
+        "    return 4.5;",
+        "}",
+        "else",
+        "{",
+        "    return 7.5;",
+        "}"
+       ],
+       "ord": true,
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "if (gewicht <= 2)"
+      },
+      {
+       "id": "p1",
+       "x": "{"
+      },
+      {
+       "id": "p2",
+       "x": "    return 4.5;"
+      },
+      {
+       "id": "p3",
+       "x": "}"
+      },
+      {
+       "id": "p4",
+       "x": "else"
+      },
+      {
+       "id": "p5",
+       "x": "{"
+      },
+      {
+       "id": "p6",
+       "x": "    return 7.5;"
+      },
+      {
+       "id": "p7",
+       "x": "}"
+      },
+      {
+       "id": "d0",
+       "x": "if (gewicht => 2)",
+       "why": "`=>` gibt es in Java nicht. „Kleiner oder gleich“ heißt `<=`."
+      },
+      {
+       "id": "d1",
+       "x": "else (gewicht > 2)",
+       "why": "`else` hat keine Bedingung. Es gilt einfach für alle anderen Fälle."
+      },
+      {
+       "id": "d2",
+       "x": "if gewicht <= 2",
+       "why": "Die Bedingung steht immer in runden Klammern: `if (gewicht <= 2)`."
+      }
+     ]
     }
    ],
-   "hints": [
-    "Prüfen Sie die Bedingung oben im Dreieck: ja links, nein rechts."
+   "tips": [
+    "Erst kommt `if` mit der Bedingung, dann der Block für „ja“. Danach `else` und der Block für „nein“.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "if (___)\n{\n    return ___;\n}\nelse\n{\n    return ___;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Bedingung gehört hinter if?"
+     },
+     {
+      "t": "code",
+      "code": "if (___)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) 3 b) 0 c) 3"
+     "t": "code",
+     "code": "public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }"
     }
    ]
   },
@@ -377,7 +470,7 @@ window.CONTENT["12.1-E10"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Klasse Angebot in BlueJ",
+   "title": "Die Klasse Sendung in BlueJ",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -386,56 +479,101 @@ window.CONTENT["12.1-E10"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie das Projekt `wheresoft-angebote` an. Schreiben Sie die Klasse `Angebot` aus der Information. Testen Sie per Rechtsklick mit 2400 und 850 Euro.",
-    "s": "Legen Sie das Projekt `wheresoft-angebote` an und schreiben Sie die Klasse `Angebot` aus der Information. Testen Sie per Rechtsklick mit 2400 und mit 850 Euro.",
-    "f": "Implementieren Sie die Klasse `Angebot` im Projekt `wheresoft-angebote` und testen Sie interaktiv."
+    "e": "Legen Sie das Projekt `wheresoft-versand` an. Schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie per Rechtsklick mit 1.5, 2.0 und 2.1 kg.",
+    "s": "Legen Sie in BlueJ das Projekt `wheresoft-versand` an und schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie `berechneKosten()` per Rechtsklick mit den drei Grenzwert-Testfällen.",
+    "f": "Legen Sie in BlueJ das Projekt `wheresoft-versand` an und schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie `berechneKosten()` per Rechtsklick mit den drei Grenzwert-Testfällen."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse Angebot:",
+     "q": "Ihre Klasse Sendung:",
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+double\\s+berechneRabattProzent\\s*\\(\\s*\\)",
-       "ok": "Methode berechneRabattProzent()",
-       "bad": "public double berechneRabattProzent()"
+       "re": "public\\s+class\\s+Sendung\\b",
+       "ok": "Klasse Sendung",
+       "bad": "Klassenkopf: public class Sendung"
       },
       {
-       "re": "if\\s*\\(\\s*netto\\s*>=\\s*1000\\s*\\)",
-       "ok": "Bedingung netto >= 1000",
-       "bad": "if (netto >= 1000)"
+       "re": "public\\s+double\\s+berechneKosten\\s*\\(\\s*\\)",
+       "ok": "Methode berechneKosten()",
+       "bad": "public double berechneKosten()"
       },
       {
-       "re": "else",
+       "re": "if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)",
+       "ok": "Bedingung gewicht <= 2",
+       "bad": "if (gewicht <= 2)"
+      },
+      {
+       "re": "\\belse\\b",
        "ok": "else-Zweig",
-       "bad": "Ergänzen Sie else."
-      },
-      {
-       "re": "public\\s+double\\s+berechneEndbetrag\\s*\\(\\s*\\)",
-       "ok": "berechneEndbetrag()",
-       "bad": "public double berechneEndbetrag()"
+       "bad": "else { return 7.5; }"
       }
+     ],
+     "fb": [
+      [
+       "if\\s*\\(\\s*gewicht\\s*<\\s*2(\\.0)?\\s*\\)",
+       "Mit `<` kostet eine Sendung mit genau 2.0 kg schon 7.5 Euro. „Bis 2 kg“ heißt `<=`."
+      ],
+      [
+       "=<|=>",
+       "`=<` und `=>` gibt es nicht. Schreiben Sie `<=` oder `>=`."
+      ],
+      [
+       "else\\s*\\(",
+       "`else` hat keine Bedingung."
+      ],
+      [
+       "if\\s*\\([^)]*\\)\\s*;",
+       "Nach `if (…)` steht kein Semikolon. Sonst gehört der Block nicht mehr zum if."
+      ]
      ]
     },
     {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Endbetrag für 2400 Euro?",
-     "num": 2328
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ getestet:",
+     "list": [
+      "1.5 kg → 4.5",
+      "2.0 kg → 4.5",
+      "2.1 kg → 7.5"
+     ]
     }
    ],
-   "hints": [
-    "Konstruktor und Attribute kennen Sie aus Reihe 1 und 2.",
-    "2400 · 3 % = 72 Euro Rabatt."
+   "tips": [
+    "Die Klasse steht in der Information. Achten Sie besonders auf die Bedingung und die geschweiften Klammern.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst der Methode:"
+     },
+     {
+      "t": "code",
+      "code": "public double berechneKosten()\n{\n    if (___)\n    {\n        return 4.5;\n    }\n    else\n    {\n        return ___;\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Alles steht bis auf die Bedingung. „Bis 2 kg“ – welcher Operator?"
+     },
+     {
+      "t": "code",
+      "code": "if (gewicht ___ 2)"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Methode und Zweige stehen wie in der Information. Prüfen Sie zum Schluss die Bedingung: „bis 2 kg“ schließt 2 kg mit ein."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class Angebot\n{\n    private String kunde;\n    private double netto;\n\n    public Angebot(String kunde, double netto)\n    {\n        this.kunde = kunde;\n        this.netto = netto;\n    }\n\n    public double berechneRabattProzent()\n    {\n        if (netto >= 1000)\n        {\n            return 3;\n        }\n        else\n        {\n            return 0;\n        }\n    }\n\n    public double berechneRabatt()\n    {\n        double rabatt = netto * berechneRabattProzent() / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public double berechneEndbetrag()\n    {\n        return Math.round((netto - berechneRabatt()) * 100) / 100.0;\n    }\n}",
-     "title": "Angebot.java"
+     "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;   // in kg\n\n    public Sendung(String empfaenger, double gewicht)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n    }\n\n    public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(empfaenger + \": \" + gewicht + \" kg, \" + berechneKosten() + \" Euro\");\n    }\n}"
     }
    ]
   },
@@ -447,53 +585,81 @@ window.CONTENT["12.1-E10"] = {
    "min": 6,
    "afb": "II",
    "vh": [
-    4
+    1
    ],
    "x": {
-    "e": "Tragen Sie die erwarteten Werte ein.",
-    "s": "Ergänzen Sie die erwarteten Ergebnisse der Testfälle.",
-    "f": "Vervollständigen Sie die Testfalltabelle."
+    "e": "Füllen Sie die Tabelle aus. Was ergibt die Bedingung? Was kostet der Versand?",
+    "s": "Ergänzen Sie für jeden Testfall den Wert der Bedingung und die Versandkosten.",
+    "f": "Ergänzen Sie für jeden Testfall den Wert der Bedingung und die Versandkosten."
    },
    "items": [
     {
      "id": "a",
      "type": "trace",
      "head": [
-      "netto",
-      "berechneRabattProzent()",
-      "berechneRabatt()",
-      "berechneEndbetrag()"
+      "gewicht",
+      "gewicht <= 2",
+      "Kosten in Euro"
      ],
      "rows": [
       [
-       "999.99",
-       "0.0",
-       "0.0",
-       "999.99"
+       "0.5",
+       "true",
+       "4.5"
       ],
       [
-       "1000.0",
-       "3.0",
-       "30.0",
-       "970.0"
+       "2.0",
+       "true",
+       "4.5"
       ],
       [
-       "1200.0",
-       "3.0",
-       "36.0",
-       "1164.0"
+       "2.1",
+       "false",
+       "7.5"
+      ],
+      [
+       "12.0",
+       "false",
+       "7.5"
       ]
      ]
     }
    ],
-   "hints": [
-    "Rabatt = netto · Prozent / 100, auf Cent gerundet.",
-    "Java schreibt 3.0 und 30.0 mit Punkt und Nachkommastelle."
+   "tips": [
+    "Setzen Sie jedes Gewicht in die Bedingung ein. true → 4.5, false → 7.5.",
+    "0.5 und 2.0 erfüllen die Bedingung. Was ist mit 2.1 und 12.0?",
+    "Die Bedingung ist true, true, false, false. Welche Kosten gehören dazu?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "999.99 → 0.0 / 0.0 / 999.99 · 1000.0 → 3.0 / 30.0 / 970.0 · 1200.0 → 3.0 / 36.0 / 1164.0"
+     "t": "table",
+     "head": [
+      "gewicht",
+      "gewicht <= 2",
+      "Kosten"
+     ],
+     "rows": [
+      [
+       "0.5",
+       "true",
+       "4.5"
+      ],
+      [
+       "2.0",
+       "true",
+       "4.5"
+      ],
+      [
+       "2.1",
+       "false",
+       "7.5"
+      ],
+      [
+       "12.0",
+       "false",
+       "7.5"
+      ]
+     ]
     }
    ]
   },
@@ -508,31 +674,31 @@ window.CONTENT["12.1-E10"] = {
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die drei Fehler in dieser Methode.",
+    "f": "Finden Sie die drei Fehler in dieser Methode."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "public double berechneRabattProzent()",
+      "public double berechneKosten()",
       "{",
-      "    if (netto => 1000);",
+      "    if (gewicht < 2)",
       "    {",
-      "        return 3;",
+      "        return 4.5;",
       "    }",
-      "    else (netto < 1000)",
+      "    else (gewicht > 2)",
       "    {",
-      "        return 0",
+      "        return \"7.5\";",
       "    }",
       "}"
      ],
      "errors": {
-      "3": "Operator heißt >= und nach if (…) kein Semikolon",
-      "7": "else hat keine Bedingung",
-      "9": "Semikolon fehlt"
+      "3": "Mit < kostet genau 2.0 kg schon 7.5 Euro. Richtig: gewicht <= 2",
+      "7": "else hat keine Bedingung. Richtig: else",
+      "9": "Die Methode liefert double, keinen Text. Richtig: return 7.5;"
      }
     },
     {
@@ -543,17 +709,18 @@ window.CONTENT["12.1-E10"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Achten Sie auf die Reihenfolge der Zeichen im Operator.",
-    "else braucht keine Bedingung."
+   "tips": [
+    "Prüfen Sie: die Grenze, den else-Teil und den Rückgabewert.",
+    "Ein Fehler steckt in der if-Bedingung, einer hinter else. Suchen Sie noch einen.",
+    "Zwei Fehler haben Sie mit Tipp 2. Schauen Sie sich die Zeilen mit `return` an: Passt alles zum Rückgabetyp double?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 3: `if (netto >= 1000)` ohne Semikolon",
-      "Zeile 7: nur `else`",
-      "Zeile 9: `return 0;`"
+      "Zeile 3: `if (gewicht <= 2)`",
+      "Zeile 7: `else` ohne Bedingung",
+      "Zeile 9: `return 7.5;` ohne Anführungszeichen"
      ]
     }
    ]
@@ -562,54 +729,90 @@ window.CONTENT["12.1-E10"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Das Testprogramm für Herrn Wolff",
-   "min": 10,
+   "title": "Das Testprogramm für Herrn Nowak",
+   "min": 12,
    "afb": "II",
    "vh": [
-    3,
-    4
+    3
    ],
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `AngebotTest`. Sie macht drei Angebote: 999,99 Euro, 1000 Euro und 1000,01 Euro. Für jedes zeigt sie Rabatt und Endbetrag.",
-    "s": "Schreiben Sie die Klasse `AngebotTest` mit main: Sie erzeugt Angebote über 999,99 €, 1000 € und 1000,01 € und gibt jeweils Rabatt und Endbetrag aus. Vergleichen Sie mit der Testfalltabelle.",
-    "f": "Implementieren Sie eine Testklasse für die drei Grenzwert-Testfälle und vergleichen Sie Soll und Ist."
+    "e": "Schreiben Sie `VersandTest`. Legen Sie drei Sendungen an: Zweirad Brenner 1.5 kg, Café Morgenrot 2.0 kg, Autohaus Ruhrblick GmbH 6.0 kg. Zeigen Sie alle drei an.",
+    "s": "Schreiben Sie die Klasse `VersandTest`. Sie erzeugt drei Sendungen (Zweirad Brenner 1.5 kg, Café Morgenrot 2.0 kg, Autohaus Ruhrblick GmbH 6.0 kg) und zeigt sie an. Prüfen Sie, ob der Grenzfall richtig berechnet wird.",
+    "f": "Schreiben Sie die Klasse `VersandTest`. Sie erzeugt drei Sendungen (Zweirad Brenner 1.5 kg, Café Morgenrot 2.0 kg, Autohaus Ruhrblick GmbH 6.0 kg) und zeigt sie an. Prüfen Sie, ob der Grenzfall richtig berechnet wird."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse AngebotTest:",
+     "q": "Ihre Klasse VersandTest:",
      "starter": "",
      "checks": [
       {
-       "re": "999\\.99",
-       "ok": "Testfall 999.99",
-       "bad": "Testfall 999.99 fehlt"
+       "re": "new\\s+Sendung\\s*\\([^)]*\\)[\\s\\S]*new\\s+Sendung\\s*\\([^)]*\\)[\\s\\S]*new\\s+Sendung",
+       "ok": "drei Sendungen erzeugt",
+       "bad": "Erzeugen Sie drei Sendungen mit new."
       },
       {
-       "re": "1000\\.01",
-       "ok": "Testfall 1000.01",
-       "bad": "Testfall 1000.01 fehlt"
+       "re": "new\\s+Sendung\\s*\\(\\s*\"Café Morgenrot\"\\s*,\\s*2(\\.0)?\\s*\\)",
+       "ok": "Grenzfall 2.0 kg dabei",
+       "bad": "Café Morgenrot mit 2.0 kg"
       },
       {
-       "re": "berechneEndbetrag\\s*\\(\\s*\\)",
-       "ok": "Endbetrag wird ausgegeben",
-       "bad": "a1.berechneEndbetrag()"
+       "re": "\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;",
+       "ok": "alle drei angezeigt",
+       "bad": "s1.anzeigen(); s2.anzeigen(); s3.anzeigen();"
       }
      ],
-     "out": "Rabatt: 0.0 Euro, Endbetrag: 999.99 Euro\nRabatt: 30.0 Euro, Endbetrag: 970.0 Euro\nRabatt: 30.0 Euro, Endbetrag: 970.01 Euro"
+     "fb": [
+      [
+       "new\\s+Sendung\\s*\\(\\s*[\\d.]+\\s*,",
+       "Erst kommt der Empfänger, dann das Gewicht: new Sendung(\"Café Morgenrot\", 2.0)."
+      ],
+      [
+       "(^|[;{}\\s])anzeigen\\s*\\(\\s*\\)\\s*;",
+       "anzeigen() braucht ein Objekt: s1.anzeigen();"
+      ]
+     ],
+     "out": "Zweirad Brenner: 1.5 kg, 4.5 Euro\nCafé Morgenrot: 2.0 kg, 4.5 Euro\nAutohaus Ruhrblick GmbH: 6.0 kg, 7.5 Euro"
     }
    ],
-   "hints": [
-    "Angebot a1 = new Angebot(\"Café Morgenrot\", 999.99);",
-    "System.out.println(\"Rabatt: \" + a1.berechneRabatt() + \" Euro, Endbetrag: \" + a1.berechneEndbetrag() + \" Euro\");"
+   "tips": [
+    "Drei Objekte erzeugen, dann jedes anzeigen lassen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\n        Sendung s2 = ___;\n        Sendung s3 = ___;\n        s1.anzeigen();\n        ___\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig:"
+     },
+     {
+      "t": "code",
+      "code": "Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\nSendung s2 = new Sendung(\"Café Morgenrot\", 2.0);\nSendung s3 = new Sendung(\"Autohaus Ruhrblick GmbH\", 6.0);\ns1.anzeigen();\n___\n___"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Die drei Sendungen sind angelegt wie s1. Jetzt ruft jede Sendung anzeigen() auf."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class AngebotTest\n{\n    public static void main(String[] args)\n    {\n        Angebot a1 = new Angebot(\"Café Morgenrot\", 999.99);\n        Angebot a2 = new Angebot(\"Café Morgenrot\", 1000.0);\n        Angebot a3 = new Angebot(\"Café Morgenrot\", 1000.01);\n        System.out.println(\"Rabatt: \" + a1.berechneRabatt() + \" Euro, Endbetrag: \" + a1.berechneEndbetrag() + \" Euro\");\n        System.out.println(\"Rabatt: \" + a2.berechneRabatt() + \" Euro, Endbetrag: \" + a2.berechneEndbetrag() + \" Euro\");\n        System.out.println(\"Rabatt: \" + a3.berechneRabatt() + \" Euro, Endbetrag: \" + a3.berechneEndbetrag() + \" Euro\");\n    }\n}"
+     "code": "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Zweirad Brenner\", 1.5);\n        Sendung s2 = new Sendung(\"Café Morgenrot\", 2.0);\n        Sendung s3 = new Sendung(\"Autohaus Ruhrblick GmbH\", 6.0);\n        s1.anzeigen();\n        s2.anzeigen();\n        s3.anzeigen();\n    }\n}",
+     "title": "VersandTest.java",
+     "out": "Zweirad Brenner: 1.5 kg, 4.5 Euro\nCafé Morgenrot: 2.0 kg, 4.5 Euro\nAutohaus Ruhrblick GmbH: 6.0 kg, 7.5 Euro"
     }
    ]
   },
@@ -617,57 +820,91 @@ window.CONTENT["12.1-E10"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Mindermengenzuschlag als Struktogramm",
-   "min": 7,
+   "title": "Sperrgut erkennen",
+   "min": 6,
    "afb": "III",
    "vh": [
     2,
     3
    ],
+   "pc": true,
    "x": {
-    "e": "Unter 100 Euro netto kommen 15 Euro Zuschlag dazu. Zeichnen Sie das Struktogramm und schreiben Sie die Methode `berechneZuschlag()`.",
-    "s": "Herr Wolff ergänzt: Unter 100 Euro netto berechnen wir 15 Euro Mindermengenzuschlag, sonst nichts. Zeichnen Sie das Struktogramm und schreiben Sie die Methode `berechneZuschlag()`.",
-    "f": "Modellieren Sie die Regel „unter 100 € netto: 15 € Zuschlag, sonst 0 €“ als Struktogramm und implementieren Sie `berechneZuschlag()`."
+    "e": "Über 31.5 kg ist eine Sendung Sperrgut. Schreiben Sie `istSperrgut()`. Sie gibt true oder false zurück.",
+    "s": "Sendungen über 31.5 kg sind Sperrgut und gehen per Spedition. Schreiben Sie die Methode `istSperrgut()`, die true oder false zurückgibt. Zeichnen Sie dazu ein Struktogramm auf Papier.",
+    "f": "Sendungen über 31.5 kg sind Sperrgut und gehen per Spedition. Schreiben Sie die Methode `istSperrgut()`, die true oder false zurückgibt. Zeichnen Sie dazu ein Struktogramm auf Papier."
    },
    "items": [
     {
-     "id": "a",
-     "type": "open",
-     "lbl": "a",
-     "q": "Ihr Struktogramm (auf Papier) und Ihre Methode:"
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Methode:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+boolean\\s+istSperrgut\\s*\\(\\s*\\)",
+       "ok": "Methodenkopf mit boolean",
+       "bad": "public boolean istSperrgut()"
+      },
+      {
+       "re": "gewicht\\s*>\\s*31\\.5",
+       "ok": "Grenze 31.5 mit >",
+       "bad": "gewicht > 31.5"
+      }
+     ],
+     "fb": [
+      [
+       "gewicht\\s*>=\\s*31\\.5",
+       "Genau 31.5 kg ist noch ein Paket. „Über 31.5 kg“ heißt `>`."
+      ]
+     ]
     },
     {
      "id": "b",
      "type": "field",
      "lbl": "b",
-     "q": "Zuschlag bei netto = 100?",
-     "num": 0
+     "q": "Was liefert `istSperrgut()` bei genau 31.5 kg?",
+     "accept": [
+      "false"
+     ],
+     "fb": [
+      [
+       "true",
+       "31.5 > 31.5 ist falsch. Genau 31.5 kg ist noch kein Sperrgut."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "„unter 100“ heißt netto < 100.",
-    "Bei genau 100 gibt es keinen Zuschlag."
+   "tips": [
+    "Die Methode liefert einen Wahrheitswert. Ein Vergleich ist selbst schon true oder false.",
+    [
+     {
+      "t": "code",
+      "code": "public boolean istSperrgut()\n{\n    return ___;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Vergleichen Sie gewicht mit 31.5. „Über“ heißt …"
+     },
+     {
+      "t": "code",
+      "code": "return gewicht ___ 31.5;"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "nsd",
-     "body": [
-      {
-       "if": "netto < 100",
-       "then": [
-        "zuschlag = 15"
-       ],
-       "else": [
-        "zuschlag = 0"
-       ]
-      },
-      "gib zuschlag zurück"
-     ],
-     "title": "berechneZuschlag()"
+     "t": "code",
+     "code": "public boolean istSperrgut()\n{\n    return gewicht > 31.5;\n}"
     },
     {
-     "t": "code",
-     "code": "public double berechneZuschlag()\n{\n    if (netto < 100)\n    {\n        return 15;\n    }\n    else\n    {\n        return 0;\n    }\n}"
+     "t": "p",
+     "x": "b) false"
+    },
+    {
+     "t": "p",
+     "x": "Auch richtig: mit if/else true bzw. false zurückgeben."
     }
    ]
   },
@@ -675,37 +912,60 @@ window.CONTENT["12.1-E10"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Eine Bedingung als Rückgabewert",
+   "title": "Zwei Bedingungen verbinden",
    "min": 6,
    "afb": "III",
    "vh": [
-    3,
-    5
+    1,
+    2
    ],
    "x": {
-    "e": "Schreiben Sie `istRabattberechtigt()`. Sie gibt true oder false zurück. Geht das auch ohne if?",
-    "s": "Schreiben Sie die Methode `istRabattberechtigt()`, die true oder false zurückgibt. Geht das auch ohne if? Vergleichen Sie beide Lösungen.",
-    "f": "Implementieren Sie `istRabattberechtigt()` mit und ohne Verzweigung und bewerten Sie beide Varianten."
+    "e": "Ein Päckchen wiegt mehr als 0 kg und höchstens 2 kg. Welche Bedingung passt?",
+    "s": "Ein gültiges Päckchen wiegt mehr als 0 kg und höchstens 2 kg. Wählen Sie die passende Bedingung und begründen Sie.",
+    "f": "Ein gültiges Päckchen wiegt mehr als 0 kg und höchstens 2 kg. Wählen Sie die passende Bedingung und begründen Sie."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
+     "type": "mc",
      "lbl": "a",
-     "q": "Ihre beiden Lösungen und Ihr Urteil:"
+     "q": "Welche Bedingung beschreibt ein gültiges Päckchen?",
+     "opts": [
+      "gewicht > 0 && gewicht <= 2",
+      "gewicht > 0 || gewicht <= 2",
+      "0 < gewicht <= 2",
+      "gewicht > 0 & <= 2"
+     ],
+     "a": [
+      0
+     ],
+     "why": [
+      null,
+      "Mit || (oder) reicht eine der beiden Bedingungen. Dann wäre auch −3 kg ein Päckchen, weil −3 <= 2 stimmt.",
+      "So schreibt man es in Mathe. Java braucht zwei Vergleiche, verbunden mit &&.",
+      "Nach && muss wieder ein vollständiger Vergleich stehen: gewicht <= 2."
+     ]
+    },
+    {
+     "id": "b",
+     "type": "open",
+     "lbl": "b",
+     "q": "Wozu braucht Herr Nowak die Prüfung auf „mehr als 0 kg“?"
     }
    ],
-   "hints": [
-    "Ein Vergleich ist selbst schon true oder false."
+   "tips": [
+    "&& heißt „und“: Beide Bedingungen müssen stimmen. || heißt „oder“: Eine reicht.",
+    "Prüfen Sie jede Möglichkeit mit gewicht = −3. Welche Bedingung lässt −3 kg nicht durch?",
+    "Richtig ist eine Bedingung mit && und zwei vollständigen Vergleichen. Für b): Was passiert, wenn jemand 0 oder −3 eintippt?"
    ],
    "solution": [
     {
-     "t": "code",
-     "code": "public boolean istRabattberechtigt()\n{\n    return netto >= 1000;\n}"
+     "t": "p",
+     "x": "a) `gewicht > 0 && gewicht <= 2`"
     },
     {
      "t": "p",
-     "x": "Die kurze Lösung gibt den Vergleich direkt zurück. Sie ist übersichtlicher und vermeidet doppelten Code."
+     "x": "b) Ein Gewicht von 0 kg oder weniger ist ein Tippfehler. Ohne Prüfung würde das Programm dafür trotzdem 4.5 Euro berechnen."
     }
    ]
   }
@@ -713,64 +973,64 @@ window.CONTENT["12.1-E10"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Wann wird der else-Block ausgeführt?",
+   "q": "Was passiert bei `if (gewicht <= 2)` mit gewicht = 2.0?",
    "opts": [
-    "wenn die Bedingung false ist",
-    "immer",
-    "wenn die Bedingung true ist",
-    "nie"
+    "Der if-Zweig läuft.",
+    "Der else-Zweig läuft.",
+    "Beide Zweige laufen.",
+    "Keiner läuft."
    ],
    "a": [
     0
    ],
-   "expl": "else = sonst."
+   "expl": "2.0 <= 2 ist true."
   },
   {
    "type": "mc",
-   "q": "Welche Bedingung passt zu „ab 1000 Euro“?",
+   "q": "Welche Zeile ist korrekt?",
    "opts": [
-    "netto >= 1000",
-    "netto > 1000",
-    "netto == 1000",
-    "netto => 1000"
+    "else",
+    "else (gewicht > 2)",
+    "else if;",
+    "else {gewicht > 2}"
    ],
    "a": [
     0
    ],
-   "expl": "„ab“ schließt die Grenze ein."
+   "expl": "else hat keine Bedingung."
   },
   {
    "type": "mc",
-   "q": "Welcher Testfall ist ein Grenzwert für „ab 1000“?",
+   "q": "Welcher Operator bedeutet „mindestens“?",
    "opts": [
-    "1000.0",
-    "500.0",
-    "5000.0",
-    "0.0"
+    ">=",
+    "=>",
+    ">",
+    "=="
    ],
    "a": [
     0
    ],
-   "expl": "Direkt an der Grenze testen."
+   "expl": "mindestens = größer oder gleich."
   },
   {
    "type": "mc",
-   "q": "Was ist falsch an `if (netto >= 1000);`?",
+   "q": "Mit welchen Werten testen Sie die Grenze 2 kg am besten?",
    "opts": [
-    "Das Semikolon beendet das if sofort.",
-    "Es fehlt ein else.",
-    ">= ist kein Operator.",
-    "Nichts."
+    "1.5, 2.0 und 2.1",
+    "1, 5 und 10",
+    "nur 2.0",
+    "0 und 100"
    ],
    "a": [
     0
    ],
-   "expl": "Kein Semikolon nach der Bedingung."
+   "expl": "Unter, auf und über der Grenze."
   }
  ],
  "reflexion": {
-  "q": "Warum ist der Fall „genau 1000 Euro“ der wichtigste Testfall?",
-  "a": "Hier entscheidet sich, ob >= oder > programmiert wurde. Genau dort lag auch der Fehler beim Angebot für das Café Morgenrot."
+  "q": "Warum reicht es nicht, ein Programm nur mit „normalen“ Werten wie 1 kg oder 8 kg zu testen?",
+  "a": "Fehler wie < statt <= zeigen sich nur genau an der Grenze. Darum testet man den Grenzwert und knapp daneben."
  },
  "eigen": true,
  "bild": {

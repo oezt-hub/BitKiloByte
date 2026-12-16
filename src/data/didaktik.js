@@ -174,95 +174,93 @@ window.DIDAKTIK = {
    ]
   },
   "12.1-R3": {
-   "titel": "Rabatte und Menüs",
-   "auftraggeber": "Vertrieb (Herr Wolff)",
-   "produkt": "Angebotsrechner mit Menü (Klassen Angebot und AngebotsMenue)",
+   "titel": "Der Versandkostenrechner",
+   "auftraggeber": "Versand (Herr Nowak)",
+   "produkt": "Klasse Sendung mit VersandMenue",
    "kurz": [
-    "Der Vertrieb rechnet Rabatte von Hand aus und macht Fehler. Sie bauen einen Angebotsrechner mit Menü.",
-    "Ziel der Reihe: ein Angebotsrechner, der die Rabattstaffel und die Kundengruppen kennt, über ein Menü bedient wird und Ratenpläne erstellt.",
-    "Ziel der Reihe ist ein menügesteuerter Angebotsrechner mit Mehrfachverzweigungen, Eingabevalidierung und Ratenplan."
+    "Herr Nowak aus dem Versand rechnet Versandkosten von Hand aus. Dabei passieren Fehler. Sie bauen einen Versandkostenrechner mit Preisstaffel, Versandart, Menü und Etiketten.",
+    "Herr Nowak aus dem Versand berechnet Versandkosten bisher von Hand und macht dabei Fehler. Ziel der Reihe: ein Versandkostenrechner mit Preisstaffel, Versandarten, Menü mit Eingabeprüfung und Etikettendruck."
    ],
    "lage": [
-    "Im Vertrieb der wheresoft GmbH arbeiten Herr Wolff und Frau Seidel. Sie machen Angebote für Kunden. Oft telefonieren sie dabei mit dem Kunden. Den Rabatt suchen sie in einer Tabelle, der **Rabattstaffel**. Dann rechnen sie mit dem Taschenrechner.\n\nLetzten Monat gab es zwei Fehler. Das Café Morgenrot bekam für genau 1000 Euro keinen Rabatt. Dabei steht in der Staffel „ab 1000 Euro“. Und Zweirad Brenner ist Stammkunde. Es hat den Extra-Prozentpunkt nicht bekommen. Der Kunde hat sich beschwert.\n\nHerr Wolff möchte einen **Angebotsrechner**. Er soll die Regeln kennen. Er soll ein Menü haben. Und er soll Ratenpläne zeigen, denn manche Kunden zahlen in Monatsraten.",
-    "Im Vertrieb der wheresoft GmbH erstellen Herr Wolff und Frau Seidel täglich Angebote – oft direkt am Telefon mit dem Kunden. Den Rabatt schlagen sie in der **Rabattstaffel** der Vertriebsrichtlinie nach und rechnen ihn mit dem Taschenrechner aus.\n\nIm letzten Monat ist das zweimal schiefgegangen: Das Café Morgenrot hat für ein Angebot über genau 1000 Euro keinen Rabatt bekommen, obwohl die Staffel „ab 1000 Euro“ sagt. Und der Stammkunde Zweirad Brenner hat seinen zusätzlichen Prozentpunkt nicht erhalten und sich beschwert.\n\nHerr Wolff wünscht sich deshalb einen **Angebotsrechner**: Er soll alle Regeln der Staffel und die Kundengruppen kennen, über ein Menü bedient werden und auf Wunsch einen Ratenplan zeigen, denn einige kleine Kunden zahlen in Monatsraten.",
-    "Der Vertrieb (Herr Wolff, Frau Seidel) ermittelt Angebotsrabatte manuell anhand der Rabattstaffel. Im Vormonat traten Fehler an einer Staffelgrenze (genau 1000 €) und beim Stammkundenzuschlag auf.\n\nGefordert ist ein menügesteuerter Angebotsrechner, der die Staffel samt Kundengruppenzuschlag regelkonform anwendet, ungültige Eingaben abfängt und Ratenpläne ausgibt."
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in BlueJ ein neues Projekt an.",
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür legen Sie in BlueJ ein neues Projekt an. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
    ],
    "material": [
     {
-     "typ": "tabelle",
-     "titel": "Vertriebsrichtlinie: Rabattstaffel (gültig ab 01.10.2026)",
-     "head": [
-      "**Nettobetrag des Angebots**",
-      "**Rabatt**"
-     ],
-     "rows": [
-      [
-       "unter 500 €",
-       "0 %"
-      ],
-      [
-       "ab 500 €",
-       "2 %"
-      ],
-      [
-       "ab 1.000 €",
-       "3 %"
-      ],
-      [
-       "ab 5.000 €",
-       "5 %"
-      ],
-      [
-       "Zuschlag Stammkunde (S)",
-       "+1 Prozentpunkt"
-      ],
-      [
-       "Zuschlag Großkunde (G)",
-       "+2 Prozentpunkte"
-      ]
+     "typ": "mail",
+     "von": "Piotr Nowak, Versand",
+     "an": "Sie",
+     "betreff": "Versandkosten automatisch berechnen",
+     "text": [
+      "Hallo,\n\nich brauche ein Programm für die Versandkosten. Es soll:\n\n1. die Kosten nach der Preisliste berechnen (siehe Tabelle),\n2. Express (+7,50 Euro) und Abholung (kostenlos) kennen,\n3. viele Sendungen hintereinander berechnen, bis ich „Ende“ wähle,\n4. falsche Gewichte (0 oder weniger) noch einmal abfragen,\n5. für jede Sendung die Etiketten drucken: „Paket 1 von 4 …“.\n\nDanke!\nPiotr Nowak",
+      "Hallo,\n\nich brauche ein Programm für die Versandkosten. Anforderungen:\n\n1. Kosten nach der Preisliste (Tabelle unten), Grenzen jeweils einschließlich.\n2. Versandarten: Standard, Express (+7,50 Euro), Abholung (kostenlos).\n3. Mehrere Sendungen nacheinander berechnen, bis ich „Ende“ wähle.\n4. Ungültige Gewichte (0 kg oder weniger) erneut abfragen.\n5. Etiketten für jede Sendung drucken: „Paket 1 von 4 – Empfänger“.\n\nVielen Dank\nPiotr Nowak"
      ]
     },
     {
-     "typ": "mail",
-     "von": "Jan Wolff, Vertrieb",
-     "an": "Sie",
-     "betreff": "Angebotsrechner für den Vertrieb",
-     "text": [
-      "Hallo,\n\nwir brauchen einen Angebotsrechner. Er soll Folgendes können:\n\n1. Ab 1000 Euro gibt es 3 % Rabatt. Genau 1000 Euro zählen mit!\n2. Er kennt die ganze Staffel und die Kundengruppen N, S und G.\n3. Er hat ein Menü. Das Menü kommt immer wieder, bis wir 0 tippen. Falsche Beträge (0 oder weniger) fragt er neu ab.\n4. Er zeigt einen Ratenplan für mehrere Monate.\n5. Sie testen alles mit den Grenzen der Staffel.\n\nViele Grüße\nJan Wolff",
-      "Hallo,\n\nfür den Vertrieb brauchen wir einen Angebotsrechner mit folgenden Funktionen:\n\n1. Ab 1000 Euro netto gibt es 3 % Rabatt – genau 1000 Euro zählen ausdrücklich mit.\n2. Er wendet die vollständige Staffel an und berücksichtigt die Kundengruppen N, S und G.\n3. Er wird über ein Menü bedient, das sich wiederholt, bis 0 gewählt wird. Ungültige Beträge (0 oder weniger) werden erneut abgefragt.\n4. Er erstellt auf Wunsch einen Ratenplan für eine wählbare Zahl von Monaten.\n5. Alle Regeln werden mit den Grenzwerten der Staffel getestet.\n\nViele Grüße\nJan Wolff"
+     "typ": "tabelle",
+     "titel": "Anhang: Preisliste Versand",
+     "head": [
+      "Gewicht",
+      "Standard",
+      "Express"
+     ],
+     "rows": [
+      [
+       "bis 2 kg",
+       "4,50 €",
+       "12,00 €"
+      ],
+      [
+       "bis 10 kg",
+       "7,50 €",
+       "15,00 €"
+      ],
+      [
+       "bis 31,5 kg",
+       "12,00 €",
+       "19,50 €"
+      ],
+      [
+       "über 31,5 kg (Spedition)",
+       "45,00 €",
+       "–"
+      ],
+      [
+       "Abholung",
+       "0,00 €",
+       "–"
+      ]
      ]
     }
    ],
    "problem": [
-    "Wie trifft ein Programm Entscheidungen und wiederholt Abläufe?",
-    "Wie kann ein Programm je nach Betrag und Kunde richtig entscheiden und Abläufe wiederholen?",
-    "Wie werden Entscheidungs- und Wiederholungsstrukturen zur Umsetzung von Geschäftsregeln eingesetzt?"
+    "Wie rechnet ein Programm die Versandkosten richtig aus – für jede Sendung?",
+    "Wie berechnet ein Programm die Versandkosten zuverlässig nach der Preisliste – für beliebig viele Sendungen und mit Prüfung der Eingaben?"
    ],
    "auftrag": [
-    "Sie bauen den Angebotsrechner in vier Schritten: Rabattregel, Staffel, Menü, Ratenplan. Dann prüft Herr Wolff ihn.",
-    "Entwickeln Sie den Angebotsrechner in vier Schritten: Rabattregel mit if, Staffel und Kundengruppen, Menü mit Eingabeprüfung, Ratenplan. Zum Schluss nimmt Herr Wolff ihn mit Grenzwerttests ab.",
-    "Implementieren Sie den Angebotsrechner (Verzweigungen, Mehrfachauswahl, kopf- und fußgesteuerte Schleifen, Zählschleife) und übergeben Sie ihn nach Grenzwerttests zur Abnahme."
+    "Sie bauen den Versandkostenrechner in vier Schritten: zwei Preise, ganze Preisliste, Menü, Etiketten. Dann prüft Herr Nowak den Rechner.",
+    "Entwickeln Sie den Versandkostenrechner in vier Schritten: Verzweigung (if/else), Preisstaffel und Versandart (else if, switch), Menü und Eingabeprüfung (do-while, while), Etiketten (for). Zum Schluss übergeben Sie das Produkt an Herrn Nowak."
    ],
    "fertig": [
     {
      "id": "12.1-E10",
-     "t": "Ab 1000 Euro gibt es 3 % – getestet an der Grenze."
+     "t": "Päckchen oder Paket: Die Kosten hängen vom Gewicht ab."
     },
     {
      "id": "12.1-E11",
-     "t": "Die ganze Staffel und die Kundengruppen werden richtig angewendet."
+     "t": "Die ganze Preisliste mit Express und Abholung stimmt."
     },
     {
      "id": "12.1-E12",
-     "t": "Ein Menü wiederholt sich; falsche Beträge werden neu abgefragt."
+     "t": "Das Menü läuft bis „Ende“, falsche Gewichte werden neu abgefragt."
     },
     {
      "id": "12.1-E12b",
-     "t": "Der Angebotsrechner zeigt einen Ratenplan."
+     "t": "Für jedes Paket wird ein Etikett gedruckt."
     },
     {
      "id": "12.1-A3",
-     "t": "Herr Wolff hat den Angebotsrechner abgenommen."
+     "t": "Herr Nowak hat den Versandkostenrechner abgenommen."
     }
    ]
   },
@@ -1819,568 +1817,567 @@ window.DIDAKTIK = {
   },
   "12.1-E10": {
    "tls": [
-    "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, sagt sie. Der Angebotsrechner soll diese Regel künftig selbst richtig anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Auch genau an der Grenze soll er richtig liegen.",
-    "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, gibt sie zu. Künftig soll der Angebotsrechner die erste Regel der Staffel selbst anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen – und zwar auch genau an der Grenze richtig."
+    "Café Morgenrot ruft an: „Unser Päckchen wog genau 2 kg. Warum haben wir 7,50 Euro bezahlt?“ Herr Nowak schaut in die Preisliste: Bis 2 kg kostet es 4,50 Euro. Er hat sich vertan. Heute bauen Sie die erste Regel: Bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm **entscheiden**.",
+    "Das Café Morgenrot reklamiert: „Unser Päckchen wog genau 2,0 kg – warum wurden 7,50 Euro berechnet?“ Laut Preisliste kostet eine Sendung bis 2 kg nur 4,50 Euro. Herr Nowak hat sich an der Grenze vertan. Heute programmieren Sie die erste Regel: bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm zwischen zwei Fällen **entscheiden**."
    ],
    "frage": [
-    "Ab 1000 Euro gibt es 3 % Rabatt. Sonst gibt es keinen. Wie macht der Angebotsrechner das selbst richtig – auch bei genau 1000 Euro?",
-    "Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Wie sorgt der Angebotsrechner selbst dafür, dass jeder Betrag richtig behandelt wird – auch genau 1000 Euro?"
+    "Wie entscheidet ein Programm zwischen zwei Preisen?",
+    "Wie lässt man ein Programm abhängig vom Gewicht zwischen zwei Preisen entscheiden – auch genau an der Grenze?"
    ],
    "ideen": [
-    "wenn … dann …, sonst …",
-    "eine Bedingung prüfen",
-    "genau 1000 testen"
+    "wenn … dann … sonst",
+    "eine Bedingung mit dem Gewicht",
+    "genau an der Grenze testen"
    ],
    "weg": [
-    "Wir schreiben eine Verzweigung mit if und else und testen an der Grenze.",
-    "Wir programmieren die Regel mit `if` und `else`, zeichnen ein Struktogramm und testen mit 999,99 €, 1000 € und 1000,01 €."
+    "Wir schreiben eine Verzweigung mit if und else und testen die Grenze.",
+    "Wir programmieren eine Verzweigung mit if und else in berechneKosten() und testen gezielt den Grenzwert."
    ],
    "fehler": {
     "x": "So hat ein Teammitglied die Regel programmiert:",
-    "code": "if (netto > 1000)\n{\n    return 3;\n}\nelse\n{\n    return 0;\n}",
-    "q": "Welcher Testfall deckt den Fehler auf? Wie lautet die Korrektur?",
-    "a": "Der Testfall 1000.0 liefert 0 statt 3. „Ab 1000“ bedeutet größer oder gleich: `if (netto >= 1000)`."
+    "code": "if (gewicht < 2)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}",
+    "q": "Welche Sendung wird falsch berechnet? Wie lautet die richtige Bedingung?",
+    "a": "Eine Sendung mit genau 2,0 kg kostet hier 7,50 Euro. „Bis 2 kg“ schließt 2 kg ein: `if (gewicht <= 2)`."
    },
    "kern": [
-    "Mit if und else entscheidet das Programm. Getestet wird direkt an der Grenze.",
-    "Eine Verzweigung führt je nach Bedingung den if- oder den else-Block aus. Grenzwerte (999,99 / 1000 / 1000,01) decken Fehler wie > statt >= auf.",
-    "Verzweigungen setzen Geschäftsregeln um; die Grenzwertanalyse ist die zentrale Teststrategie für Bedingungen."
+    "Mit if und else entscheidet ein Programm zwischen zwei Fällen. Grenzen testet man genau an der Grenze.",
+    "Eine Verzweigung mit if und else führt abhängig von einer Bedingung genau einen von zwei Zweigen aus. Grenzwerte testet man auf, unter und über der Grenze."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "material": [
     {
-     "typ": "tabelle",
-     "titel": "Angebot an das Café Morgenrot (Auszug)",
-     "head": [
-      "**Position**",
-      "**Betrag**"
-     ],
-     "rows": [
-      [
-       "Netto",
-       "1.000,00 €"
-      ],
-      [
-       "Rabatt",
-       "0,00 € ✗"
-      ],
-      [
-       "Endbetrag netto",
-       "1.000,00 €"
-      ]
+     "typ": "notiz",
+     "von": "Herr Nowak",
+     "text": [
+      "**Reklamation Café Morgenrot**\nGewicht: 2,0 kg\nberechnet: 7,50 €\nlaut Liste: bis 2 kg = 4,50 €",
+      "**Reklamation Café Morgenrot**\nGewicht der Sendung: 2,0 kg\nberechnet: 7,50 €\nlaut Preisliste: bis 2 kg 4,50 €, darüber 7,50 €"
      ]
     }
    ],
    "erkunden": [
-    "Was hätte beim Café Morgenrot herauskommen müssen? Rechnen Sie nach.",
-    "Welcher Rabatt und welcher Endbetrag wären richtig gewesen? Wo genau lag der Denkfehler?",
-    "Ermitteln Sie die korrekten Werte und benennen Sie die Fehlerursache."
+    "Welche zwei Fälle gibt es? Wo genau liegt die Grenze?",
+    "Welche zwei Fälle unterscheidet die Regel, und zu welchem Fall gehört genau 2,0 kg?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Das Café Morgenrot bestellt für genau 1.000,00 € netto. Ab 1000 € gibt es 3 % Rabatt. Wie hoch ist der richtige Endbetrag netto?",
-      "Das Café Morgenrot bestellt für genau 1.000,00 € netto, ab 1000 € gibt es 3 % Rabatt. Wie hoch wäre der richtige Endbetrag netto gewesen?"
+      "Das Päckchen ans Café Morgenrot wog genau 2,0 kg. Laut Liste: bis 2 kg 4,50 €, sonst 7,50 €. Was hätte es kosten müssen?",
+      "Das Päckchen an das Café Morgenrot wog genau 2,0 kg. Laut Preisliste kosten Sendungen bis 2 kg 4,50 €, schwerere 7,50 €. Welcher Betrag wäre richtig gewesen?"
      ],
      "opts": [
-      "1.000,00 €",
-      "970,00 €",
-      "1.030,00 €",
-      "997,00 €"
+      [
+       "4,50 €, weil „bis 2 kg“ die 2 kg mit einschließt.",
+       "4,50 € – „bis 2 kg“ schließt 2,0 kg mit ein."
+      ],
+      "7,50 €, weil 2 kg schon zu schwer ist.",
+      "6,00 €, der Mittelwert.",
+      "Das kann man nicht sagen."
      ],
-     "ok": 1,
+     "ok": 0,
      "fb": [
-      "„Ab 1000“ heißt: 1000 gehört schon dazu. 3 % von 1000 € sind 30 €. Also 970 €. Genau an dieser Grenze muss das Programm richtig entscheiden.",
-      "„Ab 1000“ heißt: 1000 gehört schon dazu. 3 % von 1000 € sind 30 €, also 970 €. Genau an dieser Grenze muss das Programm richtig entscheiden."
+      "Genau an der Grenze passieren die meisten Fehler. „Bis 2 kg“ heißt: 2 kg zählen noch dazu.",
+      "An Grenzen entstehen die meisten Fehler. „Bis 2 kg“ heißt „höchstens 2 kg“ – 2,0 kg gehören noch zum günstigen Preis."
      ]
     },
     "start": [
      "Wenn …, dann …, sonst …",
-     "Ich würde …, damit …"
+     "Das Programm müsste prüfen, ob …, und dann …"
     ],
     "anstoss": [
      [
-      "Wie sagen Sie einer neuen Kollegin die Regel in einem Satz? Beginnen Sie mit „Wenn …“.",
-      "Wie erklären Sie einer neuen Kollegin die Regel in einem einzigen Satz? Beginnen Sie mit „Wenn …“."
+      "Welche Frage muss das Programm zu jeder Sendung stellen?",
+      "Welche Ja-nein-Frage muss das Programm zu jeder Sendung beantworten?"
      ],
      [
-      "Mit welchen Beträgen würden Sie testen, ob die Regel genau an der Grenze stimmt?",
-      "Mit welchen Beträgen würden Sie prüfen, ob die Regel genau an der Grenze stimmt?"
+      "Wie formulieren Sie „bis 2 kg“ als Vergleich?",
+      "Wie lässt sich „bis 2 kg“ als Vergleich mit dem Gewicht ausdrücken?"
      ]
     ],
     "ideen": [
      {
-      "x": "Frau Seidel bekommt einen Zettel mit der Regel an den Bildschirm.",
+      "x": "Herr Nowak soll sich die Grenze besser merken.",
       "k": [
-       "Hilft. Aber ein Mensch kann sich immer noch verlesen – genau das ist passiert.",
-       "Hilft, aber ein Mensch kann sich immer noch verlesen – genau das ist passiert."
+       "Bleibt fehleranfällig. Bei vielen Sendungen vertut man sich wieder.",
+       "Bleibt fehleranfällig – bei vielen Sendungen am Tag passiert der Fehler wieder."
       ]
      },
      {
       "x": [
-       "Das Programm prüft den Betrag: Wenn er mindestens 1000 ist, zieht es 3 % ab. Sonst nicht.",
-       "Das Programm prüft den Betrag: Wenn er mindestens 1000 ist, zieht es 3 % ab, sonst nicht."
+       "Das Programm prüft: Ist das Gewicht höchstens 2 kg? Wenn ja, 4,50 €, sonst 7,50 €.",
+       "Das Programm prüft eine Bedingung: Gewicht höchstens 2 kg? Wenn ja 4,50 €, sonst 7,50 €."
       ],
       "k": [
-       "Das ist die Idee der Stunde: eine **Verzweigung** mit `if (netto >= 1000) … else …`. Das `>=` sorgt dafür, dass genau 1000 dazugehört.",
-       "Das ist die Idee der Stunde: eine **Verzweigung** mit `if (netto >= 1000) … else …`. Das `>=` sorgt dafür, dass genau 1000 dazugehört."
+       "Genau. Eine Frage, zwei Antworten.",
+       "Genau: eine Bedingung, zwei mögliche Wege."
       ]
      },
      {
-      "x": "Immer 3 % Rabatt geben, dann gibt es keinen Ärger.",
+      "x": "Für jedes mögliche Gewicht den Preis einzeln eintragen.",
       "k": [
-       "Dann verschenkt die wheresoft GmbH bei jedem kleinen Angebot Geld.",
-       "Dann verschenkt die wheresoft GmbH bei jedem kleinen Angebot Geld."
+       "Es gibt unendlich viele Gewichte, zum Beispiel 1,37 kg.",
+       "Gewichte sind Kommazahlen – es gibt unendlich viele davon."
       ]
      },
      {
-      "x": "Das Programm prüft, ob der Betrag über 1000 ist.",
+      "x": "Immer 7,50 € nehmen, dann ist es nie zu wenig.",
       "k": [
-       "Fast. Aber „über 1000“ ist `> 1000`. Dann bekommt genau 1000 keinen Rabatt. Das war Frau Seidels Fehler.",
-       "Fast – aber „über 1000“ ist `> 1000`. Dann bekäme genau 1000 Euro keinen Rabatt. Das war Frau Seidels Fehler."
+       "Dann zahlen Kunden zu viel. Das gibt Ärger.",
+       "Dann zahlen Kunden zu viel – das führt zu Reklamationen."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Wenn der Betrag mindestens 1000 ist, dann …, sonst …“ heißt in Java **Verzweigung**: `if (netto >= 1000) { … } else { … }`. Die Bedingung in der Klammer ist wahr oder falsch. Im **Struktogramm** zeichnet man sie mit zwei Zweigen. Man testet genau an der Grenze: 999,99 €, 1000 € und 1000,01 €.",
-     "Ihre Idee „wenn der Betrag mindestens 1000 ist, dann …, sonst …“ heißt in Java **Verzweigung**: `if (netto >= 1000) { … } else { … }`. Die Bedingung in der Klammer ist wahr oder falsch; im **Struktogramm** zeichnet man sie mit zwei Zweigen. Getestet wird genau an der Grenze: 999,99 €, 1000 € und 1000,01 €."
+     "„Wenn …, dann …, sonst …“ heißt in Java **if** und **else**: `if (gewicht <= 2) { … } else { … }`. Das nennt man **Verzweigung**.",
+     "„Wenn – dann – sonst“ heißt in Java `if` und `else`: `if (gewicht <= 2) { … } else { … }`. Diese Kontrollstruktur heißt **Verzweigung**."
     ]
    },
    "cdt": {
-    "code": "public void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n}",
-    "q": "Was passiert bei setMenge(0) und bei setMenge(5)?",
-    "a": "Bei 0 ist die Bedingung falsch – nichts wird gespeichert. Bei 5 ist sie wahr – die Menge wird 5."
+    "code": "public String getEmpfaenger()\n{\n    return empfaenger;\n}",
+    "q": "Was liefert die Methode? Woran erkennen Sie das?",
+    "a": "Einen Text (String), nämlich den Wert des Attributs empfaenger. Das zeigen der Rückgabetyp String und return."
    }
   },
   "12.1-E11": {
    "tls": [
-    "Die Regel aus der letzten Stunde funktioniert. Aber die Rabattstaffel hat mehr als zwei Stufen. Und die Kundengruppen fehlen noch. Genau das war das Problem bei Zweirad Brenner: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“",
-    "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Brenner zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“"
+    "Die Regel für 2 kg stimmt jetzt. Aber Herrn Nowaks Preisliste hat vier Stufen. Und dazu kommen Express und Abholung. Zweirad Brenner schickt 8 kg Express. Was kostet das? Heute bauen Sie die ganze Preisliste ein.",
+    "Die Grenze bei 2 kg stimmt jetzt – doch Herrn Nowaks Preisliste hat vier Gewichtsstufen, und dazu kommen die Versandarten Express und Abholung. Zweirad Brenner möchte 8 kg per Express verschicken. Heute bilden Sie die vollständige Preisliste im Programm ab."
    ],
    "frage": [
-    "Die Staffel hat vier Stufen. Dazu kommen drei Kundengruppen. Wie findet der Angebotsrechner immer den richtigen Rabatt?",
-    "Die Staffel hat vier Stufen, dazu kommen drei Kundengruppen. Wie findet der Angebotsrechner für jeden Betrag und jede Gruppe den richtigen Rabatt?"
+    "Wie bringt man vier Preisstufen und drei Versandarten ins Programm?",
+    "Wie lassen sich mehr als zwei Fälle übersichtlich programmieren – für Gewichtsbereiche und für feste Versandarten?"
    ],
    "ideen": [
     "mehrere if hintereinander",
-    "von der größten Grenze aus prüfen",
-    "für jede Gruppe einen Fall"
+    "von der kleinsten Grenze aufwärts prüfen",
+    "für jede Versandart einen Fall"
    ],
    "weg": [
-    "Wir benutzen else if für die Staffel und switch für die Gruppe.",
-    "Wir programmieren die Staffel mit `else if` (Reihenfolge beachten!) und den Gruppenzuschlag mit `switch-case`."
+    "Wir nutzen else if für die Stufen und switch für die Versandart.",
+    "Wir programmieren die Staffel mit else if und die Versandart mit switch-case und testen jede Grenze."
    ],
    "fehler": {
-    "x": "Diese Staffel liefert bei 6000 Euro nur 2 %:",
-    "code": "if (netto >= 500)\n{\n    prozent = 2;\n}\nelse if (netto >= 1000)\n{\n    prozent = 3;\n}\nelse if (netto >= 5000)\n{\n    prozent = 5;\n}",
-    "q": "Warum? Wie muss die Reihenfolge sein?",
-    "a": "Die erste wahre Bedingung gewinnt: 6000 ≥ 500 ist schon wahr, die weiteren Zweige werden übersprungen. Die größte Grenze muss zuerst geprüft werden: 5000, dann 1000, dann 500."
+    "x": "Mit diesem switch kostet Express plötzlich nichts:",
+    "code": "switch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n    case \"A\":\n        kosten = 0;\n        break;\n}",
+    "q": "Warum kostet eine Express-Sendung 0 Euro?",
+    "a": "Nach dem Express-Zuschlag fehlt `break;`. Java läuft in `case \"A\"` weiter und setzt die Kosten auf 0."
    },
    "kern": [
-    "`else if`: die erste wahre Bedingung gewinnt. `switch`: ein Fall pro Wert, mit `break`.",
-    "Bei `else if` wird nur der Zweig der ersten wahren Bedingung ausgeführt – die Reihenfolge entscheidet. `switch-case` unterscheidet feste Werte; `break` beendet den Fall, `default` fängt den Rest.",
-    "Mehrfachverzweigungen: else-if-Ketten für Bereiche (Reihenfolge relevant), switch für diskrete Werte (break, default); Strings werden inhaltlich mit equals verglichen."
+    "else if prüft Stufen der Reihe nach. switch wählt einen von mehreren festen Werten aus. Nach jedem case steht break.",
+    "Mehrfachverzweigungen: else if prüft Bedingungen der Reihe nach (die erste wahre entscheidet), switch-case vergleicht einen Wert mit festen Fällen; break beendet den jeweiligen Fall."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "material": [
     {
-     "typ": "mail",
-     "von": "Zweirad Brenner, Einkauf",
-     "an": "Vertrieb wheresoft",
-     "betreff": "Unser Angebot vom 12.11.",
+     "typ": "tabelle",
+     "titel": "Herrn Nowaks Preisliste",
+     "head": [
+      "Gewicht",
+      "Standard"
+     ],
+     "rows": [
+      [
+       "bis 2 kg",
+       "4,50 €"
+      ],
+      [
+       "bis 10 kg",
+       "7,50 €"
+      ],
+      [
+       "bis 31,5 kg",
+       "12,00 €"
+      ],
+      [
+       "darüber",
+       "45,00 €"
+      ]
+     ]
+    },
+    {
+     "typ": "notiz",
+     "von": "Herr Nowak",
      "text": [
-      "Guten Tag,\n\nwir sind seit drei Jahren Ihr Kunde. Im Angebot über 1.200 Euro stehen nur 3 % Rabatt. Als Stammkunde bekommen wir doch 4 %. Bitte prüfen Sie das.\n\nMit freundlichen Grüßen\nZweirad Brenner",
-      "Guten Tag,\n\nwir sind seit drei Jahren Stammkunde bei Ihnen. In Ihrem Angebot über 1.200 Euro netto sind jedoch nur 3 % Rabatt berücksichtigt – laut Ihrer Vertriebsrichtlinie stehen uns 4 % zu. Wir bitten um Korrektur.\n\nMit freundlichen Grüßen\nZweirad Brenner, Einkauf"
+      "Express: plus 7,50 €. Abholung: kostet nichts.",
+      "Versandart Express: Zuschlag 7,50 €. Abholung im Lager: keine Versandkosten."
      ]
     }
    ],
    "erkunden": [
-    "Wie viel Rabatt in Euro hätte Zweirad Brenner bekommen müssen?",
-    "Wie viel Rabatt hätte Zweirad Brenner erhalten müssen, und wie viel Euro macht der Fehler aus?",
-    "Quantifizieren Sie den Fehler im Angebot an Zweirad Brenner."
+    "Wie viele Fälle gibt es beim Gewicht? Wie viele bei der Versandart?",
+    "Wie viele Fälle unterscheidet die Gewichtsstaffel, wie viele die Versandart – und wie unterscheiden sich diese Fälle?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Zweirad Brenner ist Stammkunde (S). Es bestellt für 1.200 € netto. Welcher Rabatt ist richtig? Schauen Sie in die Staffel.",
-      "Der Stammkunde Zweirad Brenner (Gruppe S) bestellt für 1.200 € netto. Welcher Rabatt wäre laut Staffel richtig gewesen?"
+      "Ein Teammitglied prüft zuerst `gewicht <= 31.5`, dann `gewicht <= 10`, dann `gewicht <= 2`. Was kostet 1 kg?",
+      "Ein Teammitglied prüft die Stufen in der Reihenfolge `<= 31.5`, `<= 10`, `<= 2`. Welchen Preis bekommt eine Sendung mit 1 kg?"
      ],
      "opts": [
-      "3 %",
-      "4 %",
-      "5 %",
-      "1 %"
+      "4,50 €",
+      "7,50 €",
+      [
+       "12,00 €, weil schon die erste Bedingung stimmt.",
+       "12,00 € – schon die erste Bedingung ist wahr."
+      ],
+      "gar keinen"
      ],
-     "ok": 1,
+     "ok": 2,
      "fb": [
-      "Ab 1000 € gilt die Stufe 3 %. Stammkunden bekommen 1 Prozentpunkt dazu: 4 %. Der Rechner muss also zwei Dinge prüfen: die Stufe und die Kundengruppe. Der Fehler hat den Kunden 12 € gekostet.",
-      "Ab 1000 € gilt die Stufe 3 %, Stammkunden bekommen 1 Prozentpunkt dazu: 4 %. Der Rechner muss also zwei Dinge prüfen – die Stufe nach dem Betrag und die Kundengruppe. Der Fehler hat den Kunden 12 € gekostet."
+      "1 ist kleiner als 31,5. Darum greift schon die erste Stufe. Die Reihenfolge ist wichtig.",
+      "1 <= 31,5 ist bereits wahr, alle weiteren Stufen werden übersprungen. Die Reihenfolge der Bedingungen entscheidet."
      ]
     },
     "start": [
-     "Zuerst würde ich …, dann …",
-     "Ich würde …, damit …"
+     "Zuerst prüft man …, dann …",
+     "Für die Versandart könnte man …"
     ],
     "anstoss": [
      [
-      "Sie wenden die Staffel von Hand an. Prüfen Sie zuerst „ab 500“ oder zuerst „ab 5000“? Was passiert bei 6000 € in beiden Fällen?",
-      "Wenn Sie die Staffel von Hand anwenden: Prüfen Sie zuerst „ab 500“ oder zuerst „ab 5000“? Was passiert bei 6000 € in beiden Fällen?"
+      "Mit welcher Grenze sollte man anfangen?",
+      "Mit welcher Grenze sollte die Prüfung beginnen, damit jede Sendung in der richtigen Stufe landet?"
      ],
      [
-      "Die Kundengruppe ist N, S oder G. Wie legen Sie für jeden Buchstaben fest, was passiert?",
-      "Die Kundengruppe ist N, S oder G. Wie würden Sie für jeden Buchstaben festlegen, was passiert?"
+      "Bei der Versandart gibt es nur S, E und A. Braucht man dafür Vergleiche wie „kleiner als“?",
+      "Die Versandart hat genau drei feste Werte. Braucht man dafür Bereichsvergleiche?"
      ]
     ],
     "ideen": [
      {
-      "x": "Für jede Stufe ein eigenes, unabhängiges „Wenn“.",
+      "x": "Für jede Stufe ein eigenes if, ohne else.",
       "k": [
-       "Dann passen bei 6000 € mehrere Stufen. Welcher Rabatt gilt dann? Es darf immer nur eine Stufe gelten.",
-       "Dann passen bei 6000 € gleich mehrere Stufen – welcher Rabatt gilt dann? Die Stufen müssen sich gegenseitig ausschließen."
+       "Dann werden mehrere ifs wahr. Der letzte Preis überschreibt die anderen.",
+       "Dann können mehrere Bedingungen wahr sein, und der zuletzt gesetzte Preis gewinnt."
       ]
      },
      {
       "x": [
-       "Von der höchsten Grenze nach unten prüfen: ab 5000, sonst ab 1000, sonst ab 500, sonst 0 %. Danach je nach Gruppe etwas dazurechnen.",
-       "Von der höchsten Grenze nach unten prüfen: zuerst ab 5000, sonst ab 1000, sonst ab 500, sonst 0 %. Danach je nach Gruppe etwas dazurechnen."
+       "Die Stufen von unten nach oben prüfen. Die erste wahre zählt. Die Versandart danach getrennt behandeln.",
+       "Die Stufen von der kleinsten Grenze an prüfen – die erste wahre zählt – und die Versandart danach getrennt behandeln."
       ],
       "k": [
-       "Das ist die Idee der Stunde: eine **Mehrfachverzweigung** mit `if … else if … else` in der richtigen Reihenfolge. Für die Gruppen N, S, G passt `switch-case`.",
-       "Das ist die Idee der Stunde: eine **Mehrfachverzweigung** mit `if … else if … else` – in der richtigen Reihenfolge. Für die Gruppen N, S und G passt `switch-case`."
+       "Genau. Erst das Gewicht, dann die Versandart.",
+       "Genau: erst die Staffel, dann der Zuschlag für die Versandart."
       ]
      },
      {
-      "x": "Die Rabattstaffel ausdrucken und neben den Bildschirm legen.",
+      "x": "Für jede Kombination aus Gewicht und Versandart eine eigene Methode.",
       "k": [
-       "So ist es heute schon. Genau damit sind die Fehler passiert.",
-       "Das ist der heutige Stand – und genau damit sind die Fehler passiert."
+       "Das wären 12 Methoden. Zu viel.",
+       "Das wären zwölf Methoden – unübersichtlich und fehleranfällig."
       ]
      },
      {
-      "x": "Von der niedrigsten Grenze nach oben prüfen: zuerst ab 500, sonst ab 1000 …",
+      "x": "Herr Nowak rechnet den Express-Zuschlag selbst dazu.",
       "k": [
-       "Klingt logisch, ist aber falsch: Bei 1200 € passt schon „ab 500“. Der Rest wird nicht mehr geprüft. Ergebnis: 2 % statt 3 %.",
-       "Klingt logisch, ist aber falsch: Bei 1200 € passt schon „ab 500“, der Rest wird nicht mehr geprüft – Ergebnis 2 % statt 3 %."
+       "Genau das hat er schon einmal vergessen.",
+       "Genau das wurde schon einmal vergessen."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Von oben nach unten prüfen, der erste Treffer gilt“ heißt in Java **Mehrfachverzweigung**: `if (netto >= 5000) … else if (netto >= 1000) … else if (netto >= 500) … else …`. Für die Kundengruppen N, S und G gibt es `switch (gruppe)` mit einem `case` für jede Gruppe.",
-     "Ihre Idee „von oben nach unten prüfen, der erste Treffer gilt“ heißt in Java **Mehrfachverzweigung**: `if (netto >= 5000) … else if (netto >= 1000) … else if (netto >= 500) … else …`. Für die Kundengruppen N, S und G gibt es `switch (gruppe)` mit einem `case` je Gruppe."
+     "Stufen prüft man mit **else if**: Die erste wahre Bedingung entscheidet. Für feste Werte wie S, E, A gibt es **switch-case**.",
+     "Für Stufen nutzt man `else if` – die erste wahre Bedingung entscheidet. Für einen Wert mit festen Möglichkeiten (S, E, A) ist `switch-case` übersichtlicher."
     ]
    },
    "cdt": {
-    "code": "if (netto >= 1000)\n{\n    return 3;\n}\nelse\n{\n    return 0;\n}",
-    "q": "Was liefert der Code für 1000 und für 999.99?",
-    "a": "Für 1000 die 3 (>= schließt die Grenze ein), für 999.99 die 0."
+    "code": "if (gewicht <= 2)\n{\n    return 4.5;\n}\nelse\n{\n    return 7.5;\n}",
+    "q": "Was liefert der Code bei 2.0 kg und bei 2.1 kg?",
+    "a": "4.5 bei 2.0 kg (2.0 <= 2 ist wahr), 7.5 bei 2.1 kg."
    }
   },
   "12.1-E12": {
    "tls": [
-    "Frau Seidel arbeitet jetzt mit dem Rechner. Aber für jedes Angebot startet sie das Programm neu. Und einmal hat sie aus Versehen −50 eingetippt. Sie wünscht sich ein Menü. Es soll immer wiederkommen. Und falsche Beträge soll es nicht annehmen.",
-    "Frau Seidel nutzt den Angebotsrechner inzwischen täglich. Doch für jedes Angebot muss sie das Programm neu starten – bei zwanzig Angeboten am Tag lästig. Außerdem hat sie neulich versehentlich −50 eingetippt, und das Programm hat ein unsinniges Angebot berechnet. Sie wünscht sich ein **Menü**, das immer wiederkommt, und eine Eingabe, die falsche Beträge gar nicht erst annimmt.",
-    "Der Angebotsrechner muss bislang für jedes Angebot neu gestartet werden und akzeptiert ungültige Beträge. Gefordert sind ein wiederholbares Menü und eine Eingabevalidierung."
+    "Herr Nowak muss das Programm für jede Sendung neu starten. Das nervt. Und als er aus Versehen 0 kg eintippt, rechnet das Programm trotzdem. Heute soll das Programm sich **wiederholen**: Das Menü kommt wieder, bis er „Ende“ wählt. Falsche Gewichte fragt es neu ab.",
+    "Herr Nowak muss das Programm für jede Sendung neu starten – an einem Tag mit 40 Sendungen ist das mühsam. Außerdem hat er versehentlich 0 kg eingetippt, und das Programm hat trotzdem gerechnet. Heute lernt das Programm, sich zu **wiederholen**: Das Menü erscheint, bis „Ende“ gewählt wird, und ungültige Gewichte werden erneut abgefragt."
    ],
    "frage": [
-    "Frau Seidel will nicht für jedes Angebot neu starten. Und −50 soll nicht durchkommen. Wie wiederholt das Programm etwas, solange es nötig ist?",
-    "Frau Seidel will nicht für jedes Angebot neu starten, und −50 soll gar nicht erst durchkommen. Wie bringen wir das Programm dazu, Dinge so lange zu wiederholen, wie es nötig ist?"
+    "Wie wiederholt ein Programm etwas, bis eine Bedingung erfüllt ist?",
+    "Wie lässt man ein Programm Anweisungen wiederholen, bis eine Bedingung erfüllt ist – mindestens einmal oder nur bei Bedarf?"
    ],
    "ideen": [
-    "so lange, bis 0 kommt",
-    "noch mal fragen, solange falsch",
-    "zählen und addieren"
+    "das Menü immer wieder anzeigen",
+    "so lange fragen, bis die Eingabe stimmt",
+    "eine Zahl für „Ende“"
    ],
    "weg": [
-    "Wir benutzen do-while für das Menü und while für die Prüfung.",
-    "Wir bauen das Menü mit `do-while` (läuft mindestens einmal) und prüfen die Eingabe mit `while` (läuft nur bei Fehlern)."
+    "Wir bauen ein Menü mit do-while und eine Prüfung mit while.",
+    "Wir programmieren das Menü mit do-while (fußgesteuert) und die Eingabeprüfung mit while (kopfgesteuert)."
    ],
    "fehler": {
-    "x": "Dieses Programm hängt nach der Eingabe −50 fest:",
-    "code": "double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte über 0 eingeben:\");\n}",
-    "q": "Warum? Wie lautet die Korrektur?",
-    "a": "netto ändert sich in der Schleife nie – Endlosschleife. In den Rumpf gehört `netto = sc.nextDouble();`."
+    "x": "Diese Eingabeprüfung hängt sich auf:",
+    "code": "double gewicht = sc.nextDouble();\nwhile (gewicht <= 0);\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}",
+    "q": "Warum hängt das Programm bei einer Eingabe von 0?",
+    "a": "Das Semikolon nach `while (gewicht <= 0)` beendet die Schleife sofort – ihr Rumpf ist leer. Die Bedingung bleibt wahr, die Schleife läuft endlos. Ohne Semikolon gehört der Block zur Schleife."
    },
    "kern": [
-    "do-while läuft mindestens einmal, while vielleicht gar nicht.",
-    "do-while ist fußgesteuert und läuft mindestens einmal (Menü). while ist kopfgesteuert und läuft nur, solange die Bedingung gilt (Eingabeprüfung). Im Rumpf muss sich die Bedingung ändern.",
-    "Fußgesteuerte Schleifen garantieren eine Ausführung, kopfgesteuerte prüfen vorab; Terminierung erfordert eine Änderung der Bedingungsvariablen im Rumpf."
+    "while prüft vorher und läuft vielleicht gar nicht. do-while prüft nachher und läuft mindestens einmal.",
+    "while ist kopfgesteuert (Prüfung vor dem Durchlauf), do-while fußgesteuert (mindestens ein Durchlauf). Im Rumpf muss sich die Bedingung ändern können, sonst entsteht eine Endlosschleife."
    ],
-   "praes": "A6",
-   "material": [
-    {
-     "typ": "notiz",
-     "von": "Frau Seidel",
-     "text": [
-      "**Wunschliste:**\n– nicht jedes Mal neu starten\n– Menü: 1 = Angebot, 0 = Ende\n– bei −50 oder 0 bitte noch mal fragen\n– am Abend: wie viele Angebote, welche Summe?",
-      "**Wunschliste für den Angebotsrechner:**\n– nicht für jedes Angebot neu starten müssen\n– Menü: 1 = Angebot berechnen, 0 = Ende\n– Beträge von 0 oder weniger sofort neu abfragen\n– am Ende des Tages: Anzahl der Angebote und Summe"
-     ]
-    }
-   ],
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "erkunden": [
-    "Welche Wünsche brauchen eine Wiederholung? Welcher Wunsch braucht eine Prüfung?",
-    "Welche Wünsche erfordern, dass sich etwas wiederholt? Wie oft jeweils?",
-    "Welche Wiederholungsstrukturen erfordern die Wünsche, und ist die Anzahl der Wiederholungen jeweils bekannt?"
+    "Was soll immer wieder passieren? Wann soll es aufhören?",
+    "Welche Teile des Programms sollen sich wiederholen, und woran erkennt das Programm, wann es aufhören soll?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Frau Seidel tippt −50 ein. Das Programm rechnet ein Angebot über −50 € aus. Was müsste stattdessen passieren?",
-      "Frau Seidel tippt −50 ein, und das Programm berechnet ein Angebot über −50 €. Was müsste stattdessen passieren?"
+      "Herr Nowak tippt aus Versehen 0 kg. Das Programm rechnet 4,50 €. Was ist das Problem?",
+      "Herr Nowak gibt versehentlich 0 kg ein, das Programm berechnet 4,50 €. Worin liegt das Problem?"
      ],
      "opts": [
-      "Das Programm beendet sich.",
+      "Der Preis ist falsch, es müssten 7,50 € sein.",
       [
-       "Das Programm sagt Bescheid und fragt noch einmal. So lange, bis der Betrag stimmt.",
-       "Das Programm meldet den Fehler und fragt erneut – so lange, bis der Betrag stimmt."
+       "Das Programm prüft die Eingabe nicht und fragt nicht nach.",
+       "Das Programm prüft die Eingabe nicht und fragt nicht erneut nach."
       ],
-      "Das Programm rechnet mit 50 € weiter.",
-      "Das Programm fragt genau einmal nach."
+      "0 kg gibt es nicht, also ist alles in Ordnung.",
+      "Das Menü fehlt."
      ],
      "ok": 1,
      "fb": [
-      "Einmal nachfragen reicht nicht. Wer zweimal falsch tippt, kommt sonst wieder durch. Das Programm muss fragen, **solange** die Eingabe falsch ist.",
-      "Einmal nachfragen reicht nicht: Wer zweimal falsch tippt, käme wieder durch. Das Programm muss fragen, **solange** die Eingabe falsch ist."
+      "0 kg ist ein Tippfehler. Das Programm sollte so lange fragen, bis das Gewicht stimmt.",
+      "0 kg ist offensichtlich ein Eingabefehler. Das Programm sollte so lange nachfragen, bis ein gültiges Gewicht eingegeben wurde."
      ]
     },
     "start": [
-     "Das Programm soll …, solange …",
-     "Ich würde …, damit …"
+     "Das Programm soll so lange …, bis …",
+     "Solange …, soll das Programm …"
     ],
     "anstoss": [
      [
-      "Wie läuft eine PIN-Abfrage am Handy? Wann hört sie auf zu fragen?",
-      "Wie läuft eine PIN-Abfrage am Handy ab – und wann hört sie auf zu fragen?"
+      "Wie oft muss das Programm nachfragen? Wissen Sie das vorher?",
+      "Wie oft muss das Programm nachfragen – und steht das vorher fest?"
      ],
      [
-      "Das Menü soll mindestens einmal kommen. Die Nachfrage nach dem Betrag nur, wenn er falsch ist. Was ist der Unterschied?",
-      "Das Menü soll mindestens einmal erscheinen, die Nachfrage nach dem Betrag nur, wenn er falsch ist. Worin liegt der Unterschied?"
+      "Soll das Menü auch dann einmal erscheinen, wenn Herr Nowak gleich aufhören will?",
+      "Muss das Menü mindestens einmal erscheinen?"
      ]
     ],
     "ideen": [
      {
-      "x": "Den Code für ein Angebot zwanzigmal untereinander kopieren.",
+      "x": "Einmal nachfragen mit if.",
       "k": [
-       "Beim 21. Angebot ist Schluss. Und man weiß vorher nicht, wie viele Angebote es werden.",
-       "Und beim 21. Angebot ist Schluss. Außerdem weiß man vorher nicht, wie viele Angebote es werden."
+       "Wer zweimal falsch tippt, kommt trotzdem durch.",
+       "Bei zwei Fehleingaben hintereinander kommt der Fehler trotzdem durch."
       ]
      },
      {
       "x": [
-       "Das Programm wiederholt das Menü, bis 0 kommt. Und es fragt den Betrag neu ab, solange er falsch ist.",
-       "Das Programm wiederholt das Menü, bis 0 kommt, und fragt den Betrag neu ab, solange er falsch ist."
+       "Wiederholen, solange die Eingabe falsch ist. Das Menü wiederholen, bis „Ende“ gewählt wird.",
+       "Nachfragen wiederholen, solange die Eingabe ungültig ist – und das Menü wiederholen, bis „Ende“ gewählt wird."
       ],
       "k": [
-       "Das ist die Idee der Stunde: **Schleifen**. Das Menü mit `do … while (wahl != 0)`. Die Prüfung der Eingabe mit `while (netto <= 0)`.",
-       "Das ist die Idee der Stunde: **Schleifen** – das Menü mit `do … while (wahl != 0)` (läuft mindestens einmal), die Eingabeprüfung mit `while (netto <= 0)` (läuft nur bei Fehlern)."
+       "Genau. Beides ist eine Wiederholung mit Bedingung.",
+       "Genau: In beiden Fällen wird wiederholt, solange eine Bedingung gilt."
       ]
      },
      {
-      "x": "Bei falscher Eingabe beendet sich das Programm.",
+      "x": "Den Code für 40 Sendungen 40-mal untereinander schreiben.",
       "k": [
-       "Dann muss Frau Seidel wieder neu starten. Genau das wollte sie nicht mehr.",
-       "Dann muss Frau Seidel wieder neu starten – genau das wollte sie loswerden."
+       "Und bei 41 Sendungen? Das passt nie.",
+       "Und bei 41 Sendungen? Die Anzahl ist vorher nicht bekannt."
       ]
      },
      {
-      "x": "Mit `if` prüfen und einmal neu fragen.",
+      "x": "Herr Nowak soll vorsichtiger tippen.",
       "k": [
-       "Hilft beim ersten Fehler. Tippt sie zweimal falsch, kommt der falsche Wert trotzdem durch.",
-       "Hilft beim ersten Fehler. Tippt sie zweimal falsch, kommt der falsche Wert trotzdem durch."
+       "Tippfehler passieren immer. Das Programm muss sie abfangen.",
+       "Tippfehler lassen sich nie ganz vermeiden – das Programm muss sie abfangen."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Wiederholen, solange es nötig ist“ heißt **Schleife**. `while (Bedingung)` prüft zuerst und wiederholt, solange die Bedingung wahr ist. Das passt für die Nachfrage bei falscher Eingabe. `do … while` läuft mindestens einmal und prüft danach. Das passt für das Menü.",
-     "Ihre Idee „wiederholen, solange es nötig ist“ heißt **Schleife**. `while (Bedingung)` prüft zuerst und wiederholt, solange die Bedingung wahr ist – passend für die Nachfrage bei falscher Eingabe. `do … while` läuft mindestens einmal und prüft danach – passend für das Menü."
+     "„So lange wiederholen, wie …“ heißt in Java **while**. Soll es mindestens einmal laufen, nimmt man **do-while**.",
+     "„Wiederholen, solange eine Bedingung gilt“ heißt in Java `while`. Soll der Rumpf mindestens einmal laufen – wie beim Menü –, nimmt man `do-while`."
     ]
    },
    "cdt": {
-    "code": "switch (gruppe)\n{\n    case \"S\":\n        prozent = prozent + 1;\n        break;\n    case \"G\":\n        prozent = prozent + 2;\n        break;\n    default:\n        break;\n}",
-    "q": "Was passiert bei gruppe = \"S\", wenn das erste break fehlt?",
-    "a": "Die Ausführung läuft in den Fall G weiter: Es kommen 1 + 2 = 3 Prozentpunkte dazu statt 1."
+    "code": "switch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n        break;\n    default:\n        break;\n}",
+    "q": "Was passiert bei art = \"S\"? Wozu dient break?",
+    "a": "Bei \"S\" greift default, die Kosten bleiben gleich. break beendet den switch, damit Java nicht in den nächsten Fall weiterläuft."
    }
   },
   "12.1-E12b": {
    "tls": [
-    "Die Bäckerei Schmitz ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
-    "Die Bäckerei Schmitz möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
-    "Für Ratenzahlungen soll der Angebotsrechner einen Ratenplan für eine vorgegebene Zahl von Monaten ausgeben. Die Anzahl der Wiederholungen ist vorab bekannt."
+    "Das Autohaus Ruhrblick bestellt vier Kassensysteme. Jedes kommt in ein eigenes Paket. Letztes Mal hatte ein Paket kein Etikett. Herr Nowak möchte: Das Programm druckt genau so viele Etiketten, wie Pakete da sind.",
+    "Das Autohaus Ruhrblick hat vier Kassensysteme bestellt, jedes kommt in ein eigenes Paket. Beim letzten Mal war ein Paket nicht beschriftet. Herr Nowak wünscht sich, dass das Programm für jede Sendung genau so viele Etiketten druckt, wie Pakete verschickt werden."
    ],
    "frage": [
-    "Frau Seidel braucht Ratenpläne für 6, 12 oder 24 Monate. Wie macht der Angebotsrechner den Plan für jede Zahl von Monaten?",
-    "Frau Seidel braucht Ratenpläne für 6, 12 oder 24 Monate. Wie erstellt der Angebotsrechner den Plan für jede beliebige Zahl von Monaten?"
+    "Wie druckt ein Programm genau n Etiketten?",
+    "Wie wiederholt man eine Anweisung genau so oft, wie es Pakete gibt?"
    ],
    "ideen": [
-    "von 1 bis 6 zählen",
-    "die Rate einmal ausrechnen",
-    "die Zahl der Monate mitgeben"
+    "mitzählen",
+    "von 1 bis zur Anzahl",
+    "die Anzahl als Parameter"
    ],
    "weg": [
-    "Wir benutzen die Zählschleife for.",
-    "Wir schreiben die Methode `zeigeRatenplan(int monate)` mit einer `for`-Schleife und bauen das Menü auf `switch` um."
+    "Wir nutzen eine for-Schleife, die bis zur Anzahl zählt.",
+    "Wir programmieren eine Zählschleife mit for, die von 1 bis zur Paketanzahl zählt."
    ],
    "fehler": {
-    "x": "Dieser Ratenplan zeigt nur fünf Monate:",
-    "code": "for (int monat = 1; monat < 6; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate);\n}",
-    "q": "Warum? Wie lautet die Korrektur?",
-    "a": "Die Bedingung `monat < 6` ist bei 6 falsch – Monat 6 fehlt. Richtig: `monat <= 6` (bzw. `monat <= monate`)."
+    "x": "Mit dieser Methode fehlt immer ein Etikett:",
+    "code": "for (int i = 1; i < anzahl; i++)\n{\n    System.out.println(\"Paket \" + i + \" von \" + anzahl);\n}",
+    "q": "Warum werden bei 4 Paketen nur 3 Etiketten gedruckt?",
+    "a": "Bei i = 4 ist `i < 4` falsch, die Schleife endet vorher. Richtig: `i <= anzahl`."
    },
    "kern": [
-    "for zählt: Start, Bedingung, Schritt.",
-    "Die Zählschleife for verbindet Start, Bedingung und Schritt in einem Kopf; sie passt, wenn die Zahl der Durchläufe vorher feststeht.",
-    "Die for-Schleife kapselt Initialisierung, Abbruchbedingung und Inkrement; sie ist die Wahl bei vorab bekannter Iterationszahl."
+    "Steht die Anzahl vorher fest, nimmt man for: Start, Bedingung, Schritt.",
+    "Die Zählschleife for eignet sich, wenn die Anzahl der Durchläufe vorher feststeht; ihr Kopf enthält Start, Bedingung und Schritt."
    ],
-   "praes": "A6",
-   "material": [
-    {
-     "typ": "notiz",
-     "von": "Frau Seidel",
-     "text": [
-      "**Ratenplan Bäckerei Schmitz**\nEndbetrag: 1.152,00 €\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\n(von Hand – dauert!)",
-      "**Ratenplan Bäckerei Schmitz (von Hand)**\nEndbetrag: 1.152,00 €, 6 Monate\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\nBei 12 oder 24 Monaten wird das mühsam."
-     ]
-    }
-   ],
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "erkunden": [
-    "Was ist in jeder Zeile gleich? Was ändert sich von Zeile zu Zeile?",
-    "Was bleibt in jeder Zeile gleich, was zählt hoch? Wie oft wiederholt sich die Zeile?",
-    "Identifizieren Sie Laufvariable, Startwert, Endwert und Schrittweite."
+    "Wie oft soll das Etikett gedruckt werden? Wissen Sie das vorher?",
+    "Wie oft muss gedruckt werden, und steht diese Zahl schon vor dem Drucken fest?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Der Endbetrag ist 1.152 €. Die Bäckerei zahlt in 6 Monaten. Wie hoch ist eine Rate? Was ändert sich von Zeile zu Zeile?",
-      "Der Endbetrag ist 1.152 €, die Bäckerei zahlt in 6 Monaten. Wie hoch ist eine Rate – und was ändert sich von Zeile zu Zeile im Plan?"
+      "Vier Pakete, Herr Nowak schreibt die Etiketten von Hand. Was kann passieren?",
+      "Herr Nowak beschriftet vier Pakete von Hand. Was kann dabei passieren?"
      ],
      "opts": [
+      "Nichts, vier Etiketten sind wenig.",
       [
-       "192 € – nur die Monatsnummer zählt hoch.",
-       "192 € – nur die Monatsnummer zählt hoch."
+       "Er verzählt sich oder vergisst ein Etikett.",
+       "Er verzählt sich, vergisst ein Etikett oder schreibt eine Nummer doppelt."
       ],
-      "192 € – die Rate wird jeden Monat kleiner.",
-      "1.152 € in jedem Monat.",
-      "115,20 € – die Monatsnummer bleibt gleich."
+      "Die Pakete werden zu schwer.",
+      "Das Programm stürzt ab."
      ],
-     "ok": 0,
+     "ok": 1,
      "fb": [
-      "1.152 € : 6 = 192 €. In jeder Zeile steht dieselbe Rate. Nur der Monat zählt hoch: 1, 2, 3 … 6. Und vorher steht fest, wie viele Zeilen es werden.",
-      "1.152 € : 6 = 192 €. In jeder Zeile steht dieselbe Rate, nur der Monat zählt hoch: 1, 2, 3 … 6 – und vorher steht fest, wie viele Zeilen es werden."
+      "Genau das ist beim Autohaus Ruhrblick passiert. Ein Programm verzählt sich nicht.",
+      "Genau das ist beim Autohaus Ruhrblick passiert. Ein Programm, das mitzählt, macht diesen Fehler nicht."
      ]
     },
     "start": [
-     "Ich würde …, bis …",
-     "Zuerst …, dann …"
+     "Das Programm zählt von … bis … und …",
+     "Für jede Zahl von 1 bis … soll …"
     ],
     "anstoss": [
      [
-      "Wie zählen Sie die Monate von Hand ab? Wo fangen Sie an? Wo hören Sie auf? Wie kommen Sie zum nächsten?",
-      "Wie zählen Sie die Monate von Hand ab: Wo fangen Sie an, wo hören Sie auf, und wie kommen Sie zum nächsten?"
+      "Wissen Sie vorher, wie oft gedruckt wird?",
+      "Steht vor dem Drucken fest, wie viele Etiketten gebraucht werden?"
      ],
      [
-      "Woher weiß das Programm, wie viele Monate es diesmal sind?",
-      "Woher weiß das Programm, wie viele Monate es diesmal sind?"
+      "Was ändert sich von Etikett zu Etikett?",
+      "Welcher Teil des Etiketts ändert sich von Paket zu Paket?"
      ]
     ],
     "ideen": [
      {
-      "x": "Sechs Zeilen `System.out.println(…)` untereinander schreiben.",
+      "x": "Vier println-Zeilen untereinander schreiben.",
       "k": [
-       "Klappt nur für 6 Monate. Für 12 oder 24 müsste man den Code ändern.",
-       "Klappt nur für 6 Monate – für 12 oder 24 müsste man den Code ändern."
+       "Klappt nur bei genau vier Paketen.",
+       "Funktioniert nur bei genau vier Paketen."
       ]
      },
      {
       "x": [
-       "Die Rate einmal ausrechnen. Dann von Monat 1 bis zur gewünschten Zahl hochzählen und jede Zeile ausgeben.",
-       "Die Rate einmal ausrechnen, dann von Monat 1 bis zur gewünschten Monatszahl hochzählen und jede Zeile ausgeben."
+       "Von 1 bis zur Anzahl zählen und bei jeder Zahl ein Etikett drucken.",
+       "Von 1 bis zur Paketanzahl zählen und bei jedem Schritt ein Etikett drucken."
       ],
       "k": [
-       "Das ist die Idee der Stunde: eine **Zählschleife** `for (int monat = 1; monat <= monate; monat++)` in der Methode `zeigeRatenplan(int monate)`.",
-       "Das ist die Idee der Stunde: eine **Zählschleife** `for (int monat = 1; monat <= monate; monat++)` in der Methode `zeigeRatenplan(int monate)`."
+       "Genau. Die Anzahl steht vorher fest.",
+       "Genau: Die Anzahl steht vorher fest, ein Zähler läuft mit."
       ]
      },
      {
-      "x": "Eine `while`-Schleife, die läuft, bis Frau Seidel stopp sagt.",
+      "x": "Ein Menü: Herr Nowak drückt für jedes Etikett eine Taste.",
       "k": [
-       "Hier weiß man vorher genau, wie oft. Dafür gibt es eine passendere Schleife mit eingebautem Zähler.",
-       "Hier weiß man vorher genau, wie oft – dafür gibt es eine passendere Schleife mit eingebautem Zähler."
+       "Dann muss er wieder selbst zählen.",
+       "Dann zählt wieder Herr Nowak – und kann sich verzählen."
       ]
      },
      {
-      "x": "Den Ratenplan in der Tabellenkalkulation machen.",
+      "x": "Nur ein Etikett drucken und „4 Pakete“ draufschreiben.",
       "k": [
-       "Geht. Aber dann ist er nicht im Angebotsrechner. Frau Seidel müsste zwischen Programmen wechseln.",
-       "Geht, aber dann ist er nicht im Angebotsrechner – Frau Seidel müsste zwischen Programmen wechseln."
+       "Dann fehlen auf drei Paketen die Etiketten.",
+       "Dann sind drei Pakete unbeschriftet."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Von 1 bis zur Monatszahl hochzählen“ heißt **for-Schleife**: `for (int monat = 1; monat <= monate; monat++) { … }`. Start, Bedingung und Schritt stehen in einer Zeile. Das passt, wenn vorher feststeht, wie oft. Die Monatszahl bekommt die Methode als Parameter.",
-     "Ihre Idee „von 1 bis zur Monatszahl hochzählen“ heißt **for-Schleife**: `for (int monat = 1; monat <= monate; monat++) { … }`. Start, Bedingung und Schritt stehen in einer Zeile – ideal, wenn vorher feststeht, wie oft wiederholt wird. Die Monatszahl bekommt die Methode als Parameter."
+     "Wenn man vorher weiß, wie oft, nimmt man die Zählschleife **for**: `for (int i = 1; i <= anzahl; i++)`.",
+     "Steht die Anzahl der Wiederholungen vorher fest, nutzt man die Zählschleife `for`: `for (int i = 1; i <= anzahl; i++)` – Start, Bedingung, Schritt."
     ]
    },
    "cdt": {
     "code": "int wahl;\ndo\n{\n    wahl = sc.nextInt();\n}\nwhile (wahl != 0);",
     "q": "Wie oft läuft die Schleife mindestens? Wann endet sie?",
-    "a": "Mindestens einmal (fußgesteuert). Sie endet, sobald 0 eingegeben wird."
+    "a": "Mindestens einmal, weil do-while erst am Ende prüft. Sie endet, wenn 0 eingegeben wird."
    }
   },
   "12.1-A3": {
    "tls": [
-    "Heute nimmt Herr Wolff den Angebotsrechner ab. Er testet genau an den Grenzen der Staffel. Er tippt absichtlich falsche Zahlen. Und er will einen Ratenplan sehen.",
-    "Heute ist Abnahme: Herr Wolff testet den Angebotsrechner gezielt an den Grenzen der Staffel, gibt absichtlich ungültige Werte ein und lässt sich einen Ratenplan zeigen. Danach hat er Rückfragen – und einen Änderungswunsch.",
-    "Abnahme des Angebotsrechners durch den Vertrieb: Grenzwerttests, Robustheit gegenüber Fehleingaben, Erläuterung der Kontrollstrukturen, Änderungswunsch."
+    "Heute ist Abnahme. Herr Nowak testet den Versandkostenrechner: Stimmen die Preise an jeder Grenze? Kommt das Menü immer wieder? Werden falsche Gewichte abgelehnt? Dann stellt er Fragen.",
+    "Heute ist Abnahmetermin. Herr Nowak prüft mit seiner Checkliste, ob der Versandkostenrechner alles kann, was vereinbart war: richtige Preise an jeder Grenze, Express und Abholung, ein Menü bis „Ende“, die Prüfung ungültiger Gewichte und den Etikettendruck. Danach stellt er Rückfragen – und hat einen Änderungswunsch."
    ],
    "frage": [
-    "Rechnet der Angebotsrechner an allen Grenzen richtig?",
-    "Erfüllt der Angebotsrechner alle Regeln – auch an den Grenzen und bei falschen Eingaben?",
-    "Erfüllt das Produkt die Anforderungen, insbesondere an Grenzwerten und bei Fehleingaben?"
+    "Kann der Versandkostenrechner alles, was Herr Nowak will?",
+    "Erfüllt der Versandkostenrechner alle Anforderungen von Herrn Nowak?"
    ],
    "ideen": [
     "jede Grenze testen",
-    "absichtlich falsch eingeben"
+    "vorher aufschreiben, was herauskommen muss",
+    "Fachwörter benutzen"
    ],
    "weg": [
-    "Wir testen mit Grenzwerten und erklären den Code.",
-    "Wir stellen Soll-Werte auf, testen das Programm, erklären die Kontrollstrukturen und setzen einen Änderungswunsch um."
+    "Wir testen mit Grenzwerten, sagen die Ausgabe voraus und erklären den Code.",
+    "Wir testen gezielt mit Grenzwerten, sagen die Ausgabe von VersandTest voraus und übergeben das Produkt mit Erklärung."
    ],
    "fehler": {
-    "x": "Ein Team testet die Staffel nur mit diesen Werten:",
-    "code": "300 €, 800 €, 2000 €, 8000 €",
-    "q": "Warum reichen diese Tests nicht?",
-    "a": "Keiner der Werte liegt an einer Grenze. Ein Fehler wie > statt >= bei 1000 bliebe unentdeckt. Nötig sind Werte direkt an und knapp unter jeder Grenze."
+    "x": "Bei der Abnahme kostet 10 kg Express plötzlich 19.5 Euro:",
+    "code": "if (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht < 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}",
+    "q": "Wo steckt der Fehler?",
+    "a": "`gewicht < 10` ist bei genau 10 kg falsch, darum greift die nächste Stufe (12.0 + 7.5 = 19.5). Richtig: `gewicht <= 10`."
    },
    "kern": [
-    "Gut getestet heißt: an jeder Grenze testen.",
-    "Ein Produkt mit Verzweigungen ist erst abgenommen, wenn es an allen Grenzen und bei ungültigen Eingaben richtig reagiert.",
-    "Abnahmetests für regelbasierte Software umfassen systematische Grenzwert- und Robustheitstests."
+    "Ein Programm ist fertig, wenn es alle Anforderungen erfüllt – auch an den Grenzen – und man den Code erklären kann.",
+    "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft, besonders an den Grenzwerten; Verzweigungen und Schleifen werden fachgerecht erklärt."
    ],
-   "praes": "A3",
+   "praes": "A4",
    "material": [
     {
      "typ": "mail",
-     "von": "Jan Wolff, Vertrieb",
+     "von": "Piotr Nowak, Versand",
      "an": "Sie",
-     "betreff": "Abnahme Angebotsrechner",
+     "betreff": "Abnahme Versandkostenrechner",
      "text": [
-      "Hallo,\n\nich teste heute:\n1. 499,99 € und 500 € (Gruppe N)\n2. 4.999,99 € (N) und 5.000 € (G)\n3. Betrag −50: muss neu gefragt werden\n4. Ratenplan: 1.200 € S in 6 Monaten\n\nJan Wolff",
-      "Hallo,\n\nfür die Abnahme teste ich:\n1. die Grenze 500 € mit 499,99 € und 500 € (Gruppe N),\n2. die Grenze 5.000 € mit 4.999,99 € (N) und 5.000 € (G),\n3. die Eingabe −50 – sie muss erneut abgefragt werden,\n4. den Ratenplan für 1.200 € (S) in 6 Monaten.\n\nViele Grüße\nJan Wolff"
+      "Hallo,\n\nich teste heute:\n1. 2 kg Standard, 10 kg Express, 31,5 kg Standard, 40 kg Abholung.\n2. Ich tippe 0 kg ein. Das Programm muss neu fragen.\n3. Das Menü muss wiederkommen, bis ich 0 wähle.\n4. Für 2 Pakete will ich 2 Etiketten.\n\nViele Grüße\nPiotr Nowak",
+      "Hallo,\n\nfür die Abnahme prüfe ich:\n1. die Grenzen: 2 kg Standard, 10 kg Express, 31,5 kg Standard, 40 kg Abholung,\n2. die Eingabe 0 kg – das Programm muss erneut fragen,\n3. das Menü – es muss wiederkommen, bis ich 0 wähle,\n4. den Etikettendruck für eine Sendung mit 2 Paketen.\n\nViele Grüße\nPiotr Nowak"
      ]
     }
    ],
    "erkunden": [
-    "Welche Ergebnisse erwartet Herr Wolff bei seinen Tests? Rechnen Sie vorher.",
-    "Welche Sollwerte ergeben sich für seine Testfälle?",
-    "Bestimmen Sie die Sollwerte aller Testfälle."
+    "Welcher Testfall prüft welche Anforderung?",
+    "Ordnen Sie jedem Testfall von Herrn Nowak die Anforderung zu, die er überprüft."
    ],
    "cdt": {
-    "code": "for (int monat = 1; monat <= monate; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n}",
-    "q": "Wie viele Zeilen erscheinen bei monate = 4?",
-    "a": "Vier: Monat 1 bis Monat 4."
+    "code": "for (int i = 1; i <= 3; i++)\n{\n    System.out.println(\"Paket \" + i);\n}",
+    "q": "Was gibt die Schleife aus?",
+    "a": "Paket 1, Paket 2, Paket 3 – je in einer Zeile."
    }
   },
   "12.1-E13": {

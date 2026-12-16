@@ -1,16 +1,15 @@
 /* 12.1-E12 (erzeugt mit tools/reihen/r3.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E12"] = {
- "situation": "Das Menü soll immer wiederkommen.",
+ "situation": "Herr Nowak will viele Sendungen hintereinander berechnen.",
  "ziel": {
-  "e": "Am Ende der Stunde hat Ihr Angebotsrechner ein Menü. Es kommt immer wieder, bis man 0 tippt.",
-  "s": "Am Ende der Stunde können Sie mit do-while ein Menü wiederholen und mit while falsche Eingaben abfangen.",
-  "f": "Am Ende der Stunde können Sie fuß- und kopfgesteuerte Schleifen implementieren, unterscheiden und gegen Endlosschleifen absichern."
+  "e": "Am Ende der Lerneinheit können Sie mit do-while ein Menü wiederholen. Sie können mit while eine falsche Eingabe neu abfragen.",
+  "s": "Am Ende der Lerneinheit können Sie Wiederholungen mit while und do-while programmieren und begründen, welche Schleife zu welcher Aufgabe passt."
  },
  "ichkann": [
   "Ich kann ein Menü mit [[do-while]] wiederholen.",
-  "Ich kann mit einer while-Schleife eine Eingabe so lange abfragen, bis sie stimmt.",
-  "Ich kann kopf- und fußgesteuerte Schleifen unterscheiden."
+  "Ich kann eine Eingabe mit while so lange abfragen, bis sie gültig ist.",
+  "Ich kann erklären, wann eine Schleife endet."
  ],
  "begriffe": [
   "do-while",
@@ -21,24 +20,40 @@ window.CONTENT["12.1-E12"] = {
  "einstieg": [
   {
    "id": "a",
-   "type": "field",
+   "type": "mc",
    "lbl": "a",
-   "q": "Welchen Endbetrag liefert ein Angebot über 1200 € für Stammkunden (S)?",
-   "num": 1152
+   "q": {
+    "e": "Was kostet eine Express-Sendung mit 8 kg?",
+    "s": "Welche Kosten berechnet die Klasse Sendung für 8 kg Express?",
+    "f": "Welche Kosten berechnet die Klasse Sendung für 8 kg Express?"
+   },
+   "opts": [
+    "15.0 Euro",
+    "7.5 Euro",
+    "12.0 Euro",
+    "0 Euro"
+   ],
+   "a": [
+    0
+   ]
   },
   {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Frau Seidel aus dem Vertrieb startet den Angebotsrechner für jedes Angebot neu. Was stört daran?"
+   "q": {
+    "e": "Herr Nowak muss das Programm für jede Sendung neu starten. Und bei 0 kg rechnet es trotzdem. Was soll das Programm besser machen?",
+    "s": "Herr Nowak startet das Programm für jede Sendung neu, und bei einer Eingabe von 0 kg rechnet es einfach weiter. Was sollte das Programm stattdessen tun?",
+    "f": "Herr Nowak startet das Programm für jede Sendung neu, und bei einer Eingabe von 0 kg rechnet es einfach weiter. Was sollte das Programm stattdessen tun?"
+   }
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) 1152.0",
-    "b) Bei 20 Angeboten am Tag muss sie das Programm 20-mal starten. Besser wäre ein Menü, das immer wiederkommt."
+    "a) 15.0 Euro (7.5 + 7.5 Express)",
+    "b) Das Menü sollte wiederkommen, bis er „Ende“ wählt, und bei 0 kg noch einmal fragen."
    ]
   }
  ],
@@ -47,33 +62,17 @@ window.CONTENT["12.1-E12"] = {
    "title": "Das Menü mit do-while",
    "blocks": [
     {
-     "t": "code",
-     "code": "int wahl;\ndo\n{\n    System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    // … bei 1 ein Angebot berechnen …\n}\nwhile (wahl != 0);"
+     "t": "p",
+     "x": {
+      "e": "Ein Menü soll **mindestens einmal** erscheinen. Dann wiederholt es sich, bis man 0 tippt. Dafür gibt es **do-while**.",
+      "s": "Ein Menü soll **mindestens einmal** erscheinen und sich dann so lange wiederholen, bis Herr Nowak „0 = Ende“ wählt. Dafür gibt es die fußgesteuerte Schleife `do-while`: Die Bedingung wird erst **nach** dem Durchlauf geprüft.",
+      "f": "Ein Menü soll **mindestens einmal** erscheinen und sich dann so lange wiederholen, bis Herr Nowak „0 = Ende“ wählt. Dafür gibt es die fußgesteuerte Schleife `do-while`: Die Bedingung wird erst **nach** dem Durchlauf geprüft."
+     }
     },
     {
-     "t": "ul",
-     "items": [
-      {
-       "e": "Der Block nach `do` läuft **mindestens einmal**.",
-       "s": "Der Block nach `do` wird **mindestens einmal** ausgeführt.",
-       "f": "Die do-while-Schleife ist **fußgesteuert**: Der Rumpf wird mindestens einmal ausgeführt."
-      },
-      {
-       "e": "Am Ende prüft Java: Ist `wahl != 0`? Dann geht es wieder nach oben.",
-       "s": "Am Ende prüft `while (wahl != 0)`: Solange die Bedingung wahr ist, beginnt der Block von vorn.",
-       "f": "Die Bedingung wird nach jedem Durchlauf geprüft."
-      },
-      {
-       "e": "Hinter `while (…)` steht hier ein **Semikolon**.",
-       "s": "Hinter `while (wahl != 0)` steht bei do-while ein **Semikolon**.",
-       "f": "Bei do-while endet die Anweisung mit `;`."
-      },
-      {
-       "e": "`wahl` steht **vor** dem do. Sonst kennt die Bedingung sie nicht.",
-       "s": "`int wahl;` steht **vor** `do` – sonst ist die Variable in der Bedingung unbekannt.",
-       "f": "Die Schleifenvariable muss außerhalb des Rumpfs deklariert sein (Gültigkeitsbereich)."
-      }
-     ]
+     "t": "code",
+     "code": "int wahl;\ndo\n{\n    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    // …\n}\nwhile (wahl != 0);",
+     "title": "Menü"
     },
     {
      "t": "nsd",
@@ -86,16 +85,25 @@ window.CONTENT["12.1-E12"] = {
         {
          "if": "wahl == 1",
          "then": [
-          "Angebot berechnen und anzeigen"
+          "Sendung einlesen, berechnen und anzeigen"
          ],
          "else": []
         }
        ],
        "until": "wahl != 0"
       },
-      "Auf Wiedersehen ausgeben"
+      "„Auf Wiedersehen.“ ausgeben"
      ],
      "title": "Menü mit do-while"
+    },
+    {
+     "t": "box",
+     "kind": "achtung",
+     "x": {
+      "e": "Nach `while (wahl != 0)` steht bei do-while ein Semikolon.",
+      "s": "Bei `do-while` steht nach der Bedingung ein Semikolon: `while (wahl != 0);`",
+      "f": "Bei `do-while` steht nach der Bedingung ein Semikolon: `while (wahl != 0);`"
+     }
     }
    ]
   },
@@ -103,26 +111,26 @@ window.CONTENT["12.1-E12"] = {
    "title": "Eingaben prüfen mit while",
    "blocks": [
     {
-     "t": "code",
-     "code": "double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n}"
-    },
-    {
      "t": "p",
      "x": {
-      "e": "`while` prüft **zuerst**. Stimmt der Betrag schon, läuft die Schleife gar nicht.",
-      "s": "`while` prüft die Bedingung **vorher**. Ist der Betrag schon gültig, wird der Rumpf kein einziges Mal ausgeführt.",
-      "f": "Die while-Schleife ist **kopfgesteuert**; ihr Rumpf kann null-mal ausgeführt werden."
+      "e": "Tippt Herr Nowak 0 oder −3 kg, soll das Programm noch einmal fragen. So lange, bis die Eingabe stimmt. Dafür gibt es **while**.",
+      "s": "Tippt Herr Nowak 0 oder ein negatives Gewicht ein, soll das Programm erneut fragen – so lange, bis die Eingabe gültig ist. Dafür gibt es die kopfgesteuerte Schleife `while`: Die Bedingung wird **vor** jedem Durchlauf geprüft. Ist die erste Eingabe gleich richtig, läuft die Schleife gar nicht.",
+      "f": "Tippt Herr Nowak 0 oder ein negatives Gewicht ein, soll das Programm erneut fragen – so lange, bis die Eingabe gültig ist. Dafür gibt es die kopfgesteuerte Schleife `while`: Die Bedingung wird **vor** jedem Durchlauf geprüft. Ist die erste Eingabe gleich richtig, läuft die Schleife gar nicht."
      }
+    },
+    {
+     "t": "code",
+     "code": "double gewicht = sc.nextDouble();\nwhile (gewicht <= 0)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}"
     },
     {
      "t": "nsd",
      "body": [
-      "netto einlesen",
+      "gewicht einlesen",
       {
-       "while": "netto <= 0",
+       "while": "gewicht <= 0",
        "body": [
         "Hinweis ausgeben",
-        "netto erneut einlesen"
+        "gewicht erneut einlesen"
        ]
       }
      ],
@@ -137,17 +145,17 @@ window.CONTENT["12.1-E12"] = {
      ],
      "rows": [
       [
-       "prüft …",
-       "vor dem Durchlauf (kopfgesteuert)",
-       "nach dem Durchlauf (fußgesteuert)"
+       "Prüfung",
+       "vor dem Durchlauf (Kopf)",
+       "nach dem Durchlauf (Fuß)"
       ],
       [
-       "läuft mindestens …",
-       "0-mal",
-       "1-mal"
+       "läuft …",
+       "eventuell gar nicht",
+       "mindestens einmal"
       ],
       [
-       "typisch für …",
+       "typisch für",
        "Eingabe prüfen",
        "Menü"
       ]
@@ -155,11 +163,20 @@ window.CONTENT["12.1-E12"] = {
     },
     {
      "t": "box",
-     "kind": "achtung",
+     "kind": "merke",
      "x": {
       "e": "In der Schleife muss sich etwas ändern. Sonst läuft sie endlos.",
-      "s": "Im Schleifenrumpf muss sich die Bedingung irgendwann ändern – sonst entsteht eine **Endlosschleife**. In BlueJ stoppen Sie sie mit Rechtsklick auf den Balken unten rechts → „Zurücksetzen“.",
-      "f": "Fehlt im Rumpf eine Änderung der Bedingungsvariablen, terminiert die Schleife nicht (Endlosschleife)."
+      "s": "Im Schleifenrumpf muss sich die Bedingung ändern können (hier: neue Eingabe). Sonst entsteht eine **Endlosschleife**.",
+      "f": "Im Schleifenrumpf muss sich die Bedingung ändern können (hier: neue Eingabe). Sonst entsteht eine **Endlosschleife**."
+     }
+    },
+    {
+     "t": "box",
+     "kind": "tipp",
+     "x": {
+      "e": "Kommazahlen tippen Sie im Terminal mit Komma ein: 2,5. Ganze Zahlen gehen immer.",
+      "s": "Kommazahlen tippen Sie im BlueJ-Terminal auf deutschen Rechnern mit Komma ein (2,5). Ganze Zahlen wie 3 funktionieren immer.",
+      "f": "Kommazahlen tippen Sie im BlueJ-Terminal auf deutschen Rechnern mit Komma ein (2,5). Ganze Zahlen wie 3 funktionieren immer."
      }
     }
    ]
@@ -168,19 +185,21 @@ window.CONTENT["12.1-E12"] = {
    "title": "Das Menüprogramm",
    "blocks": [
     {
-     "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Kunde:\");\n                String kunde = sc.next();\n                System.out.println(\"Nettobetrag:\");\n                double netto = sc.nextDouble();\n                while (netto <= 0)\n                {\n                    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                    netto = sc.nextDouble();\n                }\n                System.out.println(\"Gruppe (N, S oder G):\");\n                String gruppe = sc.next();\n                Angebot a = new Angebot(kunde, netto, gruppe);\n                System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen!\");\n    }\n}",
-     "title": "AngebotsMenue.java",
-     "out": "1 = Angebot berechnen, 0 = Ende\n> 1\nKunde:\n> Morgenrot\nNettobetrag:\n> -50\nBitte einen Betrag über 0 eingeben:\n> 1200\nGruppe (N, S oder G):\n> S\nRabatt: 4.0 % = 48.0 Euro\nEndbetrag: 1152.0 Euro\n1 = Angebot berechnen, 0 = Ende\n> 0\nAuf Wiedersehen!"
+     "t": "p",
+     "x": {
+      "e": "Das ganze Programm: Es liest Empfänger und Gewicht ein und benutzt die Klasse Sendung.",
+      "s": "Das vollständige Programm liest Empfänger und Gewicht ein, prüft das Gewicht und nutzt die Klasse Sendung aus den letzten Lerneinheiten.",
+      "f": "Das vollständige Programm liest Empfänger und Gewicht ein, prüft das Gewicht und nutzt die Klasse Sendung aus den letzten Lerneinheiten."
+     }
     },
     {
-     "t": "box",
-     "kind": "tipp",
-     "x": {
-      "e": "`sc.next()` liest ein Wort. Das reicht für den Kundennamen ohne Leerzeichen und für die Gruppe.",
-      "s": "`sc.next()` liest ein einzelnes Wort ein – für die Gruppe und einen Kurznamen des Kunden reicht das, und die nextLine-Falle tritt nicht auf.",
-      "f": "`next()` liest das nächste Token; damit entfällt die nextLine-Problematik."
-     }
+     "t": "code",
+     "code": "import java.util.Scanner;\n\npublic class VersandMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Empfänger:\");\n                String empfaenger = sc.next();\n                System.out.println(\"Gewicht in kg:\");\n                double gewicht = sc.nextDouble();\n                while (gewicht <= 0)\n                {\n                    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n                    gewicht = sc.nextDouble();\n                }\n                Sendung s = new Sendung(empfaenger, gewicht, \"S\");\n                s.anzeigen();\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen.\");\n    }\n}",
+     "title": "VersandMenue.java"
+    },
+    {
+     "t": "out",
+     "x": "1 = Sendung berechnen, 0 = Ende\n> 1\nEmpfänger:\n> Thelen\nGewicht in kg:\n> 0\nBitte ein Gewicht über 0 eingeben:\n> 3\nThelen: 3.0 kg, 7.5 Euro\n1 = Sendung berechnen, 0 = Ende\n> 0\nAuf Wiedersehen."
     }
    ]
   }
@@ -190,78 +209,90 @@ window.CONTENT["12.1-E12"] = {
    "id": "A1",
    "nr": "1",
    "tier": "basis",
-   "title": "Kopf oder Fuß?",
+   "title": "while oder do-while?",
    "min": 4,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "Welche Schleife passt?",
-    "s": "Ordnen Sie zu.",
-    "f": "Ordnen Sie die Eigenschaften zu."
+    "e": "Ziehen Sie jede Eigenschaft zur passenden Schleife.",
+    "s": "Ordnen Sie die Eigenschaften der passenden Schleife zu.",
+    "f": "Ordnen Sie die Eigenschaften der passenden Schleife zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "prüft die Bedingung, bevor der Block läuft",
-     "opts": [
-      "while",
-      "do-while"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "while (prüft vorher)",
+       "want": [
+        "läuft eventuell gar nicht",
+        "typisch: Eingabe prüfen",
+        "Bedingung steht im Kopf"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "do-while (prüft nachher)",
+       "want": [
+        "läuft mindestens einmal",
+        "typisch: Menü",
+        "Bedingung steht im Fuß, danach ein Semikolon"
+       ]
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "läuft mindestens einmal",
-     "opts": [
-      "while",
-      "do-while"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "passt gut für ein Menü",
-     "opts": [
-      "while",
-      "do-while"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "d",
-     "type": "mc",
-     "lbl": "d",
-     "q": "kann 0-mal laufen",
-     "opts": [
-      "while",
-      "do-while"
-     ],
-     "a": [
-      0
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "läuft eventuell gar nicht",
+       "why": "Ist die Bedingung gleich am Anfang falsch, überspringt Java den Rumpf von while."
+      },
+      {
+       "id": "c0_1",
+       "x": "typisch: Eingabe prüfen",
+       "why": "Ist die erste Eingabe richtig, muss nicht nachgefragt werden."
+      },
+      {
+       "id": "c0_2",
+       "x": "Bedingung steht im Kopf",
+       "why": "Bei while steht die Bedingung oben, vor dem Rumpf."
+      },
+      {
+       "id": "c1_0",
+       "x": "läuft mindestens einmal",
+       "why": "do-while prüft erst am Ende. Darum läuft der Rumpf immer mindestens einmal."
+      },
+      {
+       "id": "c1_1",
+       "x": "typisch: Menü",
+       "why": "Ein Menü soll immer mindestens einmal erscheinen."
+      },
+      {
+       "id": "c1_2",
+       "x": "Bedingung steht im Fuß, danach ein Semikolon",
+       "why": "Bei do-while steht while (…); unten."
+      }
      ]
     }
    ],
-   "hints": [
-    "do-while: erst tun, dann prüfen."
+   "tips": [
+    "Stellen Sie sich vor, die Bedingung ist schon beim ersten Mal falsch. Welche Schleife läuft trotzdem einmal?",
+    "do-while läuft mindestens einmal, darum passt es zum Menü. Was gilt dann für while?",
+    "Vier Karten sind klar. Wo steht bei welcher Schleife die Bedingung – oben oder unten?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) while b) do-while c) do-while d) while"
+     "t": "ul",
+     "items": [
+      "while: läuft eventuell gar nicht, Eingabe prüfen, Bedingung im Kopf",
+      "do-while: mindestens einmal, Menü, Bedingung im Fuß mit Semikolon"
+     ]
     }
    ]
   },
@@ -269,46 +300,110 @@ window.CONTENT["12.1-E12"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Die Eingabeprüfung verfolgen",
+   "title": "Die Eingabeprüfung zusammensetzen",
    "min": 5,
    "afb": "I",
    "vh": [
-    1
+    3
    ],
    "x": {
-    "e": "Frau Seidel tippt nacheinander -50, 0 und 1200. Wie oft erscheint der Hinweis?",
-    "s": "Frau Seidel tippt nacheinander −50, 0 und 1200 ein. Verfolgen Sie die while-Schleife.",
-    "f": "Verfolgen Sie die Schleife für die Eingabefolge −50, 0, 1200."
+    "e": "Bauen Sie die Prüfung: Das Programm fragt so lange, bis das Gewicht über 0 ist. Drei Bausteine passen nicht.",
+    "s": "Setzen Sie die Eingabeprüfung zusammen: Das Programm fragt so lange nach, bis das Gewicht größer als 0 ist. Drei Bausteine sind Ablenker.",
+    "f": "Setzen Sie die Eingabeprüfung zusammen: Das Programm fragt so lange nach, bis das Gewicht größer als 0 ist. Drei Bausteine sind Ablenker."
    },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "double netto = sc.nextDouble();\nwhile (netto <= 0)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n}"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "Wie oft erscheint der Hinweis?",
-     "num": 2
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Welchen Wert hat netto danach?",
-     "num": 1200
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Ausschnitt aus main",
+       "want": [
+        "double gewicht = sc.nextDouble();",
+        "while (gewicht <= 0)",
+        "{",
+        "    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");",
+        "    gewicht = sc.nextDouble();",
+        "}"
+       ],
+       "ord": true,
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "double gewicht = sc.nextDouble();"
+      },
+      {
+       "id": "p1",
+       "x": "while (gewicht <= 0)"
+      },
+      {
+       "id": "p2",
+       "x": "{"
+      },
+      {
+       "id": "p3",
+       "x": "    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");"
+      },
+      {
+       "id": "p4",
+       "x": "    gewicht = sc.nextDouble();"
+      },
+      {
+       "id": "p5",
+       "x": "}"
+      },
+      {
+       "id": "d0",
+       "x": "while (gewicht > 0)",
+       "why": "Die Schleife soll laufen, solange die Eingabe ungültig ist – also bei gewicht <= 0."
+      },
+      {
+       "id": "d1",
+       "x": "if (gewicht <= 0)",
+       "why": "if fragt nur einmal nach. Wer zweimal falsch tippt, kommt trotzdem durch."
+      },
+      {
+       "id": "d2",
+       "x": "while (gewicht <= 0);",
+       "why": "Mit Semikolon nach while gehört der Rumpf nicht mehr zur Schleife: Endlosschleife."
+      }
+     ]
     }
    ],
-   "hints": [
-    "−50 ≤ 0: Hinweis. 0 ≤ 0: noch ein Hinweis. 1200: Schleife endet."
+   "tips": [
+    "Erst einlesen, dann prüfen: Solange die Eingabe ungültig ist, Hinweis ausgeben und neu einlesen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "double gewicht = sc.nextDouble();\nwhile (___)\n{\n    System.out.println(___);\n    ___\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Bedingung beschreibt eine ungültige Eingabe?"
+     },
+     {
+      "t": "code",
+      "code": "double gewicht = sc.nextDouble();\nwhile (___)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) zweimal b) 1200.0"
+     "t": "code",
+     "code": "double gewicht = sc.nextDouble();\nwhile (gewicht <= 0)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n}"
     }
    ]
   },
@@ -325,53 +420,102 @@ window.CONTENT["12.1-E12"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `AngebotsMenue` aus der Information. Testen Sie: erst 1 mit einem Angebot, dann 0.",
-    "s": "Legen Sie die Klasse `AngebotsMenue` aus der Information an. Testen Sie: erst Auswahl 1 mit einem Angebot, dann 0.",
-    "f": "Implementieren Sie `AngebotsMenue` und testen Sie den Ablauf 1 → Angebot → 0."
+    "e": "Schreiben Sie `VersandMenue` aus der Information. Starten Sie es und probieren Sie: 1, Thelen, 0, 3, dann 0.",
+    "s": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende.",
+    "f": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse AngebotsMenue:",
+     "q": "Ihre Klasse VersandMenue:",
      "starter": "",
      "checks": [
       {
-       "re": "do\\s*\\{",
-       "ok": "do-Block",
+       "re": "import\\s+java\\.util\\.Scanner\\s*;",
+       "ok": "Scanner importiert",
+       "bad": "import java.util.Scanner;"
+      },
+      {
+       "re": "\\bdo\\s*\\{",
+       "ok": "do-Schleife",
        "bad": "do { … }"
       },
       {
        "re": "while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*;",
-       "ok": "Bedingung am Ende mit Semikolon",
+       "ok": "Fußbedingung mit Semikolon",
        "bad": "while (wahl != 0);"
       },
       {
-       "re": "int\\s+wahl\\s*;[\\s\\S]*do",
-       "ok": "wahl vor do deklariert",
-       "bad": "int wahl; vor do"
+       "re": "while\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)\\s*\\{",
+       "ok": "Eingabeprüfung mit while",
+       "bad": "while (gewicht <= 0) { … }"
+      },
+      {
+       "re": "new\\s+Sendung\\s*\\(",
+       "ok": "Sendung wird erzeugt",
+       "bad": "Sendung s = new Sendung(empfaenger, gewicht, \"S\");"
       }
+     ],
+     "fb": [
+      [
+       "while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*\\n",
+       "Nach while (wahl != 0) fehlt bei do-while das Semikolon."
+      ],
+      [
+       "while\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)\\s*;",
+       "Kein Semikolon nach while (gewicht <= 0) – sonst Endlosschleife."
+      ],
+      [
+       "if\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)",
+       "if fragt nur einmal nach. Für eine echte Prüfung brauchen Sie while."
+      ]
      ]
     },
     {
      "id": "d",
      "type": "check",
-     "q": "Getestet:",
+     "q": "Testlauf in BlueJ:",
      "list": [
-      "Menü erscheint nach jedem Angebot wieder",
-      "Eingabe 0 beendet das Programm mit „Auf Wiedersehen!“"
+      "0 kg wird abgelehnt und neu abgefragt",
+      "3 kg ergibt 7.5 Euro",
+      "0 im Menü beendet das Programm"
      ]
     }
    ],
-   "hints": [
-    "Übernehmen Sie das Programm aus der Information.",
-    "Starten: Rechtsklick auf AngebotsMenue → void main."
+   "tips": [
+    "Das Programm steht in der Information. Achten Sie auf import, die zwei Schleifen und das Semikolon nach do-while.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst von main:"
+     },
+     {
+      "t": "code",
+      "code": "Scanner sc = new Scanner(System.in);\nint wahl;\ndo\n{\n    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n    wahl = sc.nextInt();\n    if (wahl == 1)\n    {\n        // Empfänger und Gewicht einlesen, Gewicht prüfen\n        // Sendung erzeugen und anzeigen\n    }\n}\nwhile (___);"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Menü und Einlesen stehen. Es fehlt die Eingabeprüfung:"
+     },
+     {
+      "t": "code",
+      "code": "double gewicht = sc.nextDouble();\nwhile (___)\n{\n    …\n}"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Menü, Einlesen und Ausgabe stehen. Ergänzen Sie die Bedingung der do-while-Schleife: Wann soll das Menü wiederkommen?"
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Kunde:\");\n                String kunde = sc.next();\n                System.out.println(\"Nettobetrag:\");\n                double netto = sc.nextDouble();\n                while (netto <= 0)\n                {\n                    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                    netto = sc.nextDouble();\n                }\n                System.out.println(\"Gruppe (N, S oder G):\");\n                String gruppe = sc.next();\n                Angebot a = new Angebot(kunde, netto, gruppe);\n                System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen!\");\n    }\n}",
-     "title": "AngebotsMenue.java"
+     "code": "import java.util.Scanner;\n\npublic class VersandMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Sendung berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Empfänger:\");\n                String empfaenger = sc.next();\n                System.out.println(\"Gewicht in kg:\");\n                double gewicht = sc.nextDouble();\n                while (gewicht <= 0)\n                {\n                    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n                    gewicht = sc.nextDouble();\n                }\n                Sendung s = new Sendung(empfaenger, gewicht, \"S\");\n                s.anzeigen();\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen.\");\n    }\n}"
     }
    ]
   },
@@ -379,52 +523,97 @@ window.CONTENT["12.1-E12"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Schleifen verfolgen",
+   "title": "Die Eingabeprüfung verfolgen",
    "min": 6,
    "afb": "II",
    "vh": [
     1
    ],
    "x": {
-    "e": "Wie oft läuft jede Schleife? Was wird ausgegeben?",
-    "s": "Bestimmen Sie für jede Schleife die Anzahl der Durchläufe und die Ausgabe.",
-    "f": "Bestimmen Sie Iterationsanzahl und Ausgabe."
+    "e": "Herr Nowak tippt nacheinander −2, 0 und 3. Füllen Sie die Tabelle aus.",
+    "s": "Herr Nowak gibt nacheinander −2, 0 und 3 ein. Verfolgen Sie die while-Schleife.",
+    "f": "Herr Nowak gibt nacheinander −2, 0 und 3 ein. Verfolgen Sie die while-Schleife."
    },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "int z = 3;\nwhile (z > 3)\n{\n    System.out.println(\"while: \" + z);\n    z = z - 1;\n}\ndo\n{\n    System.out.println(\"do: \" + z);\n    z = z - 1;\n}\nwhile (z > 3);"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "predict",
-     "q": "Ausgabe:",
-     "lines": [
-      "do: 3"
+     "type": "trace",
+     "head": [
+      "Eingabe",
+      "gewicht <= 0",
+      "Schleife läuft weiter? (ja/nein)"
+     ],
+     "rows": [
+      [
+       "-2",
+       "true",
+       "ja"
+      ],
+      [
+       "0",
+       "true",
+       "ja"
+      ],
+      [
+       "3",
+       "false",
+       "nein"
+      ]
      ]
     },
     {
      "id": "b",
      "type": "field",
      "lbl": "b",
-     "q": "Wie oft läuft die while-Schleife?",
-     "num": 0
+     "q": "Wie oft erscheint „Bitte ein Gewicht über 0 eingeben:“?",
+     "accept": [
+      "2",
+      "zwei",
+      "2-mal",
+      "2 mal"
+     ],
+     "fb": [
+      [
+       "^\\s*3",
+       "Nach der Eingabe 3 ist die Bedingung falsch. Der Hinweis erscheint nur nach −2 und 0."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "3 > 3 ist falsch.",
-    "do-while läuft trotzdem einmal."
+   "tips": [
+    "Setzen Sie jede Eingabe in `gewicht <= 0` ein. Ist sie true, läuft die Schleife noch einmal.",
+    "−2 → true → ja. 0 → true → ja. Und 3?",
+    "Die Tabelle ist klar. Für b): Der Hinweis erscheint bei jedem Durchlauf des Rumpfs – wie oft lief er?"
    ],
    "solution": [
     {
-     "t": "out",
-     "x": "do: 3"
+     "t": "table",
+     "head": [
+      "Eingabe",
+      "gewicht <= 0",
+      "weiter?"
+     ],
+     "rows": [
+      [
+       "−2",
+       "true",
+       "ja"
+      ],
+      [
+       "0",
+       "true",
+       "ja"
+      ],
+      [
+       "3",
+       "false",
+       "nein"
+      ]
+     ]
     },
     {
      "t": "p",
-     "x": "while läuft 0-mal, do-while 1-mal – genau der Unterschied zwischen kopf- und fußgesteuert."
+     "x": "b) zweimal"
     }
    ]
   },
@@ -432,39 +621,39 @@ window.CONTENT["12.1-E12"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Fehlersuche",
+   "title": "Fehlersuche: das Menü hängt",
    "min": 6,
    "afb": "II",
    "vh": [
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Das Menü hört nicht mehr auf. Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Das Menü reagiert nicht richtig. Finden Sie die drei Fehler.",
+    "f": "Das Menü reagiert nicht richtig. Finden Sie die drei Fehler."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
+      "int wahl = sc.nextInt();",
       "do",
       "{",
-      "    int wahl = sc.nextInt();",
-      "    System.out.println(\"Gewählt: \" + wahl);",
+      "    System.out.println(\"1 = Sendung berechnen, 0 = Ende\");",
+      "    // … Sendung berechnen …",
       "}",
       "while (wahl != 0)",
-      "double netto = sc.nextDouble();",
-      "while (netto <= 0);",
+      "double gewicht = sc.nextDouble();",
+      "while (gewicht <= 0);",
       "{",
-      "    System.out.println(\"Bitte über 0:\");",
+      "    gewicht = sc.nextDouble();",
       "}"
      ],
      "errors": {
-      "3": "wahl vor do deklarieren, sonst unbekannt in der Bedingung",
-      "6": "Semikolon fehlt nach while (…)",
-      "8": "kein Semikolon nach while (…) bei while-Schleife",
-      "10": "netto wird nicht neu eingelesen – Endlosschleife"
+      "7": "Nach while (wahl != 0) fehlt bei do-while das Semikolon.",
+      "9": "Kein Semikolon nach while (gewicht <= 0) – sonst läuft eine leere Schleife endlos.",
+      "1|5": "wahl wird nur einmal vor der Schleife eingelesen. In der Schleife fehlt wahl = sc.nextInt(); – sonst ändert sich wahl nie."
      }
     },
     {
@@ -475,18 +664,18 @@ window.CONTENT["12.1-E12"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Wo muss wahl deklariert sein?",
-    "Ändert sich netto in der Schleife?"
+   "tips": [
+    "Eine Schleife endet nur, wenn sich in ihr die Bedingung ändern kann. Und achten Sie auf Semikolons.",
+    "Ein Fehler steckt in Zeile 7, einer in Zeile 9. Wo wird wahl eingelesen?",
+    "Zwei Fehler haben Sie mit Tipp 2. Wird wahl innerhalb der do-Schleife neu eingelesen?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 3: `int wahl;` vor `do`, hier nur `wahl = sc.nextInt();`",
-      "Zeile 6: `while (wahl != 0);`",
-      "Zeile 8: ohne Semikolon",
-      "Zeile 10: danach `netto = sc.nextDouble();`"
+      "Zeile 1/5: `wahl = sc.nextInt();` gehört in die Schleife",
+      "Zeile 7: `while (wahl != 0);`",
+      "Zeile 9: `while (gewicht <= 0)` ohne Semikolon"
      ]
     }
    ]
@@ -495,7 +684,7 @@ window.CONTENT["12.1-E12"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Tagesbilanz für den Vertrieb",
+   "title": "Tagesbilanz für Herrn Nowak",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -504,53 +693,85 @@ window.CONTENT["12.1-E12"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Frau Seidel will am Ende wissen: Wie viele Angebote? Welche Summe? Zählen und addieren Sie im Menü mit. Zeigen Sie beides vor „Auf Wiedersehen!“.",
-    "s": "Frau Seidel möchte am Ende des Tages wissen, wie viele Angebote sie berechnet hat und wie hoch die Summe der Endbeträge ist. Erweitern Sie das Menü um einen Zähler und eine Summe und geben Sie beides vor „Auf Wiedersehen!“ aus.",
-    "f": "Erweitern Sie das Menü um Zähler und Summe der Endbeträge (Akkumulator) und eine Abschlussausgabe."
+    "e": "Herr Nowak will am Ende sehen: Wie viele Sendungen? Wie viel Euro? Erweitern Sie das Menü. Ausgabe am Ende zum Beispiel: `Heute: 2 Sendungen, 12.0 Euro`",
+    "s": "Erweitern Sie VersandMenue um eine Tagesbilanz: Zählen Sie die berechneten Sendungen und addieren Sie die Kosten. Nach „Ende“ erscheint zum Beispiel `Heute: 2 Sendungen, 12.0 Euro`.",
+    "f": "Erweitern Sie VersandMenue um eine Tagesbilanz: Zählen Sie die berechneten Sendungen und addieren Sie die Kosten. Nach „Ende“ erscheint zum Beispiel `Heute: 2 Sendungen, 12.0 Euro`."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihr erweitertes Menü:",
-     "starter": "import java.util.Scanner;\n\npublic class AngebotsMenue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Angebot berechnen, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Kunde:\");\n                String kunde = sc.next();\n                System.out.println(\"Nettobetrag:\");\n                double netto = sc.nextDouble();\n                while (netto <= 0)\n                {\n                    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n                    netto = sc.nextDouble();\n                }\n                System.out.println(\"Gruppe (N, S oder G):\");\n                String gruppe = sc.next();\n                Angebot a = new Angebot(kunde, netto, gruppe);\n                System.out.println(\"Rabatt: \" + a.berechneRabattProzent() + \" % = \" + a.berechneRabatt() + \" Euro\");\n                System.out.println(\"Endbetrag: \" + a.berechneEndbetrag() + \" Euro\");\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Auf Wiedersehen!\");\n    }\n}",
+     "q": "Ihre Klasse VersandMenue:",
+     "starter": "",
      "checks": [
       {
-       "re": "int\\s+anzahl\\s*=\\s*0",
-       "ok": "Zähler mit 0 begonnen",
-       "bad": "int anzahl = 0; vor do"
+       "re": "int\\s+anzahl\\s*=\\s*0\\s*;",
+       "ok": "Zähler anzahl startet bei 0",
+       "bad": "int anzahl = 0; vor der Schleife"
       },
       {
-       "re": "double\\s+summe\\s*=\\s*0",
-       "ok": "Summe mit 0 begonnen",
-       "bad": "double summe = 0; vor do"
+       "re": "double\\s+summe\\s*=\\s*0(\\.0)?\\s*;",
+       "ok": "summe startet bei 0",
+       "bad": "double summe = 0; vor der Schleife"
       },
       {
-       "re": "anzahl\\s*(=\\s*anzahl\\s*\\+\\s*1|\\+\\+|\\+=\\s*1)",
-       "ok": "Zähler erhöht",
-       "bad": "anzahl = anzahl + 1;"
+       "re": "anzahl\\s*(\\+\\+|=\\s*anzahl\\s*\\+\\s*1|\\+=\\s*1)",
+       "ok": "Zähler wird erhöht",
+       "bad": "anzahl++;"
       },
       {
-       "re": "summe\\s*(=\\s*summe\\s*\\+|\\+=)",
-       "ok": "Summe erhöht",
-       "bad": "summe = summe + a.berechneEndbetrag();"
+       "re": "summe\\s*(=\\s*summe\\s*\\+|\\+=)\\s*\\w+\\.berechneKosten\\s*\\(\\s*\\)",
+       "ok": "Kosten werden addiert",
+       "bad": "summe = summe + s.berechneKosten();"
+      },
+      {
+       "re": "Heute:",
+       "ok": "Bilanz wird ausgegeben",
+       "bad": "System.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");"
       }
      ],
-     "out": "…\n> 0\nAngebote heute: 2, Summe: 1887.0 Euro\nAuf Wiedersehen!"
+     "fb": [
+      [
+       "do\\s*\\{\\s*\\n?\\s*int\\s+anzahl\\s*=\\s*0",
+       "Steht int anzahl = 0; in der Schleife, beginnt der Zähler jedes Mal neu. Er gehört vor die Schleife."
+      ]
+     ],
+     "out": "…\nAuf Wiedersehen.\nHeute: 2 Sendungen, 12.0 Euro"
     }
    ],
-   "hints": [
-    "Zähler und Summe beginnen vor der Schleife bei 0.",
-    "Im Fall 1: anzahl = anzahl + 1; summe = summe + a.berechneEndbetrag();"
+   "tips": [
+    "Zwei Variablen vor der Schleife anlegen (Zähler und Summe). In der Schleife nach jeder Sendung erhöhen. Nach der Schleife ausgeben.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "int anzahl = 0;\ndouble summe = 0;\ndo\n{\n    …\n    Sendung s = new Sendung(empfaenger, gewicht, \"S\");\n    s.anzeigen();\n    anzahl = ___;\n    summe = ___;\n    …\n}\nwhile (wahl != 0);\nSystem.out.println(\"Heute: \" + ___ + \" Sendungen, \" + ___ + \" Euro\");"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Wie kommen die Kosten der Sendung in die Summe?"
+     },
+     {
+      "t": "code",
+      "code": "anzahl = anzahl + 1;\nsumme = summe + ___;"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Zähler und Summe sind angelegt und werden ausgegeben. Erhöhen Sie in der Schleife den Zähler um 1 und addieren Sie die Kosten der aktuellen Sendung."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "int anzahl = 0;\ndouble summe = 0;\n// … in der Schleife, nach dem Berechnen:\nanzahl = anzahl + 1;\nsumme = summe + a.berechneEndbetrag();\n// … nach der Schleife:\nSystem.out.println(\"Angebote heute: \" + anzahl + \", Summe: \" + summe + \" Euro\");"
-    },
-    {
-     "t": "p",
-     "x": "Beispiel: 1200 € S (1152.0) und 750 € N (735.0) ergeben 2 Angebote mit 1887.0 Euro."
+     "code": "int anzahl = 0;\ndouble summe = 0;\n// … im if-Zweig nach s.anzeigen();\nanzahl = anzahl + 1;\nsumme = summe + s.berechneKosten();\n// … nach der Schleife:\nSystem.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");"
     }
    ]
   },
@@ -562,29 +783,74 @@ window.CONTENT["12.1-E12"] = {
    "min": 7,
    "afb": "III",
    "vh": [
-    3,
-    5
+    2,
+    3
    ],
+   "pc": true,
    "x": {
-    "e": "Nach drei falschen Beträgen soll das Programm aufhören zu fragen. Ändern Sie die while-Schleife.",
-    "s": "Nach drei ungültigen Beträgen soll das Programm aufgeben und das Angebot abbrechen. Ändern Sie die Eingabeprüfung.",
-    "f": "Begrenzen Sie die Eingabeprüfung auf drei Versuche (zusammengesetzte Bedingung)."
+    "e": "Nach drei falschen Eingaben soll das Programm abbrechen: „Zu viele Fehlversuche.“ Erweitern Sie die Eingabeprüfung.",
+    "s": "Nach drei ungültigen Eingaben soll die Prüfung abbrechen und „Zu viele Fehlversuche.“ melden. Erweitern Sie die while-Schleife um einen Zähler.",
+    "f": "Nach drei ungültigen Eingaben soll die Prüfung abbrechen und „Zu viele Fehlversuche.“ melden. Erweitern Sie die while-Schleife um einen Zähler."
    },
    "items": [
     {
-     "id": "a",
-     "type": "open",
-     "lbl": null,
-     "q": "Ihre Lösung:"
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Eingabeprüfung:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "int\\s+versuche\\s*=\\s*[01]\\s*;",
+       "ok": "Zähler versuche",
+       "bad": "int versuche = 1;"
+      },
+      {
+       "re": "while\\s*\\([^)]*gewicht\\s*<=\\s*0[^)]*&&[^)]*versuche|while\\s*\\([^)]*versuche[^)]*&&[^)]*gewicht\\s*<=\\s*0",
+       "ok": "zwei Bedingungen mit &&",
+       "bad": "while (gewicht <= 0 && versuche < 3)"
+      },
+      {
+       "re": "versuche\\s*(\\+\\+|=\\s*versuche\\s*\\+\\s*1|\\+=\\s*1)",
+       "ok": "Zähler wird erhöht",
+       "bad": "versuche++;"
+      },
+      {
+       "re": "Zu viele Fehlversuche",
+       "ok": "Meldung",
+       "bad": "System.out.println(\"Zu viele Fehlversuche.\");"
+      }
+     ],
+     "fb": [
+      [
+       "\\|\\|",
+       "Mit || läuft die Schleife weiter, solange eine Bedingung stimmt – also auch nach drei Versuchen. Nutzen Sie &&."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "Zählen Sie die Versuche mit. Bedingung: netto <= 0 && versuche < 3"
+   "tips": [
+    "Die Schleife soll laufen, solange die Eingabe ungültig ist UND noch Versuche übrig sind.",
+    [
+     {
+      "t": "code",
+      "code": "int versuche = 1;\ndouble gewicht = sc.nextDouble();\nwhile (gewicht <= 0 && ___)\n{\n    …\n    versuche = ___;\n}\nif (gewicht <= 0)\n{\n    System.out.println(\"Zu viele Fehlversuche.\");\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Nur die Bedingung fehlt noch:"
+     },
+     {
+      "t": "code",
+      "code": "while (gewicht <= 0 && versuche ___ 3)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "int versuche = 1;\ndouble netto = sc.nextDouble();\nwhile (netto <= 0 && versuche < 3)\n{\n    System.out.println(\"Bitte einen Betrag über 0 eingeben:\");\n    netto = sc.nextDouble();\n    versuche = versuche + 1;\n}\nif (netto <= 0)\n{\n    System.out.println(\"Abbruch nach drei ungültigen Eingaben.\");\n}"
+     "code": "int versuche = 1;\ndouble gewicht = sc.nextDouble();\nwhile (gewicht <= 0 && versuche < 3)\n{\n    System.out.println(\"Bitte ein Gewicht über 0 eingeben:\");\n    gewicht = sc.nextDouble();\n    versuche = versuche + 1;\n}\nif (gewicht <= 0)\n{\n    System.out.println(\"Zu viele Fehlversuche.\");\n}"
     }
    ]
   },
@@ -596,34 +862,62 @@ window.CONTENT["12.1-E12"] = {
    "min": 5,
    "afb": "III",
    "vh": [
-    5
+    1,
+    2
    ],
    "x": {
-    "e": "Läuft die Schleife endlos? Begründen Sie.",
-    "s": "Entscheiden und begründen Sie, ob eine Endlosschleife entsteht.",
-    "f": "Beurteilen Sie das Terminierungsverhalten."
+    "e": "Welche Schleife endet? Begründen Sie.",
+    "s": "Entscheiden Sie für jede Schleife, ob sie endet, und begründen Sie.",
+    "f": "Entscheiden Sie für jede Schleife, ob sie endet, und begründen Sie."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "int i = 10;\nwhile (i != 0)\n{\n    i = i - 3;\n}"
+     "code": "// (1)\nint i = 0;\nwhile (i < 3)\n{\n    System.out.println(i);\n}\n\n// (2)\nint k = 5;\ndo\n{\n    k = k - 2;\n}\nwhile (k > 0);"
     }
    ],
    "items": [
     {
      "id": "a",
+     "type": "mc",
+     "lbl": "a",
+     "q": "Welche Aussage stimmt?",
+     "opts": [
+      "(1) läuft endlos, (2) endet.",
+      "Beide enden.",
+      "(1) endet, (2) läuft endlos.",
+      "Beide laufen endlos."
+     ],
+     "a": [
+      0
+     ],
+     "why": [
+      null,
+      "In (1) ändert sich i nie. i < 3 bleibt immer wahr.",
+      "In (1) ändert sich i nie, in (2) wird k kleiner: 3, 1, −1.",
+      "In (2) wird k bei jedem Durchlauf kleiner und ist irgendwann nicht mehr > 0."
+     ]
+    },
+    {
+     "id": "b",
      "type": "open",
-     "lbl": null,
-     "q": "Ihre Begründung:"
+     "lbl": "b",
+     "q": "Wie reparieren Sie Schleife (1)?"
     }
    ],
-   "hints": [
-    "Schreiben Sie die Werte von i auf: 10, 7, 4, …"
+   "tips": [
+    "Fragen Sie bei jeder Schleife: Ändert sich im Rumpf etwas, das in der Bedingung vorkommt?",
+    "In (2) wird k bei jedem Durchlauf um 2 kleiner: 5 → 3 → 1 → … Was passiert mit i in (1)?",
+    "(1) läuft endlos, weil i immer 0 bleibt. Welche Anweisung fehlt im Rumpf?"
    ],
    "solution": [
     {
      "t": "p",
-     "x": "Ja: i nimmt die Werte 10, 7, 4, 1, −2, … an und wird nie genau 0. Sicherer wäre `while (i > 0)`."
+     "x": "a) (1) läuft endlos, (2) endet (k: 3, 1, −1)."
+    },
+    {
+     "t": "p",
+     "x": "b) Im Rumpf `i = i + 1;` ergänzen."
     }
    ]
   }
@@ -641,54 +935,54 @@ window.CONTENT["12.1-E12"] = {
    "a": [
     0
    ],
-   "expl": "Fußgesteuert."
+   "expl": "do-while prüft erst am Ende."
   },
   {
    "type": "mc",
-   "q": "Was fehlt bei `do { … } while (wahl != 0)`?",
+   "q": "Was steht hinter der Bedingung von do-while?",
    "opts": [
-    "das Semikolon am Ende",
-    "eine Klammer vor do",
-    "break",
-    "nichts"
+    "ein Semikolon",
+    "eine geschweifte Klammer",
+    "nichts",
+    "ein Doppelpunkt"
    ],
    "a": [
     0
    ],
-   "expl": "do-while endet mit ;"
+   "expl": "while (wahl != 0);"
   },
   {
    "type": "mc",
-   "q": "Wozu dient `while (netto <= 0)` nach der Eingabe?",
+   "q": "Wann endet `while (gewicht <= 0)`?",
    "opts": [
-    "Es fragt so lange erneut, bis der Betrag gültig ist.",
-    "Es berechnet den Rabatt.",
-    "Es beendet das Programm.",
-    "Es zählt die Angebote."
+    "wenn gewicht größer als 0 ist",
+    "wenn gewicht 0 ist",
+    "nie",
+    "nach einem Durchlauf"
    ],
    "a": [
     0
    ],
-   "expl": "Eingabeprüfung."
+   "expl": "Die Schleife läuft, solange die Bedingung wahr ist."
   },
   {
    "type": "mc",
-   "q": "Wann entsteht eine Endlosschleife?",
+   "q": "Warum entsteht eine Endlosschleife?",
    "opts": [
-    "wenn sich die Bedingung im Rumpf nie ändert",
-    "wenn die Schleife do-while ist",
-    "wenn break fehlt",
-    "wenn die Variable int ist"
+    "Im Rumpf ändert sich nichts an der Bedingung.",
+    "Die Bedingung ist falsch.",
+    "Es fehlt ein import.",
+    "Die Schleife hat zu wenig Zeilen."
    ],
    "a": [
     0
    ],
-   "expl": "Die Bedingung muss irgendwann falsch werden."
+   "expl": "Die Bedingung bleibt immer wahr."
   }
  ],
  "reflexion": {
-  "q": "Warum ist für das Menü do-while besser geeignet als while?",
-  "a": "Das Menü soll mindestens einmal erscheinen. Erst danach weiß man, ob die Nutzerin aufhören will."
+  "q": "Warum passt do-while zum Menü und while zur Eingabeprüfung?",
+  "a": "Das Menü soll mindestens einmal erscheinen, darum prüft man am Ende. Die Eingabeprüfung soll nur nachfragen, wenn die erste Eingabe falsch war, darum prüft man vorher."
  },
  "eigen": true,
  "bild": {
