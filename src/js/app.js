@@ -4782,81 +4782,87 @@
   function jlBalanced(code) { var c = code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ""); return (c.match(/\{/g) || []).length === (c.match(/\}/g) || []).length; }
   function jlIsFull(code) { return /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(code) && /\}\s*$/.test(code.trim()) && jlBalanced(code) && !/⟦|___|…/.test(code); }
   function jlIsMethods(code) { return /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(code) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(code) && jlBalanced(code) && !/⟦|___|…/.test(code); }
-  // Alle Java-Klassen einer Lerneinheit: Antworten der Lernenden, Material, Musterlösungen
-  function jlProject(id) {
-    var sh = D[id] || {}, out = [], b = SB(id);
-    function walk(o, ord, sol) {
-      if (!o || typeof o !== "object") return;
-      if (Array.isArray(o)) { o.forEach(function (x) { walk(x, ord, sol); }); return; }
-      if (o.t === "code" && typeof o.code === "string" && jlIsFull(o.code)) jlClassNames(o.code).slice(0, 1).forEach(function (n) { out.push({ name: n, code: o.code, src: sol ? "loesung" : "material", ord: ord }); });
-      Object.keys(o).forEach(function (k) { if (k !== "code") walk(o[k], ord, sol || /^(solution|lsg|loesung|einstiegLsg|tips|tip3s)$/.test(k)); });
-    }
-    walk(sh.info, -1, false); walk(sh.material, -1, false); walk(sh.einstieg, -1, false);
-    (sh.aufgaben || []).forEach(function (t, ti) {
-      walk(t.blocks, ti, false); walk(t.material, ti, false);
-      walk(t.solution, ti, true); walk(t.tips, ti, true);
-      (t.items || []).forEach(function (it) {
-        if (it.type !== "code") return;
-        var a = b.a[aKey(t, it)];
-        if (typeof a === "string" && jlIsFull(a)) jlClassNames(a).slice(0, 1).forEach(function (n) { out.push({ name: n, code: a, src: "antwort", ord: ti, key: aKey(t, it), task: t }); });
-        if (typeof it.solution === "string" && jlIsFull(it.solution)) jlClassNames(it.solution).slice(0, 1).forEach(function (n) { out.push({ name: n, code: it.solution, src: "loesung", ord: ti, key: aKey(t, it) }); });
-      });
-    });
+  // ---- Projektstand für das Java-Labor ----
+  // Wie in BlueJ wächst ein Projekt Aufgabe für Aufgabe. Der Stand vor Aufgabe ti entsteht aus:
+  // Stand zu Beginn der Lerneinheit (data/jlbasis.js) → Material → je Aufgabe die eigene Antwort
+  // (oder, falls keine übersetzbare Antwort da ist, unsichtbar die Musterlösung). Jeder Schritt wird übersetzt.
+  function jlCodesOf(o, out) {
+    if (!o || typeof o !== "object") return out;
+    if (Array.isArray(o)) { o.forEach(function (x) { jlCodesOf(x, out); }); return out; }
+    if (o.t === "code" && typeof o.code === "string") out.push(o.code);
+    Object.keys(o).forEach(function (k) { if (k !== "code" && !/^(tips|tip3s|hints|solution|lsg|loesung|einstiegLsg)$/.test(k)) jlCodesOf(o[k], out); });
     return out;
   }
-  // beste Fassung einer Klasse für Aufgabe ti wählen
-  function jlPick(list, name, ti, exceptKey) {
-    var c = list.filter(function (x) { return x.name === name && x.key !== exceptKey; });
-    if (!c.length) return null;
-    var score = function (x) {
-      var s = x.src === "antwort" ? 3000 : x.src === "material" ? 2000 : 1000;
-      if (x.ord <= ti) s += 500 + x.ord; else s -= x.ord;
-      return s;
-    };
-    c.sort(function (p, q) { return score(q) - score(p); });
-    return c[0];
+  function jlApply(st, code, src, hidden) {
+    if (!code || !(jlIsFull(code) || jlIsMethods(code.trim()))) return false;
+    var sp = JLAB.splitClasses(code), next = {}, changed = [], n;
+    for (n in st) next[n] = st[n];
+    var imp = sp.imports.length ? sp.imports.join("\n") + "\n" : "";
+    var restBlank = !sp.rest.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "").trim();
+    if (sp.classes.length && (restBlank || jlIsMethods(sp.rest.trim()))) sp.classes.forEach(function (c) { next[c.name] = { code: imp + c.code.trim() + "\n", src: src, hidden: hidden }; changed.push(c.name); });
+    var rest = sp.classes.length ? sp.rest.trim() : code.trim();
+    if (rest && jlIsMethods(rest) && JLAB.methodNames(rest).length) {
+      var codes = {}; for (n in next) codes[n] = next[n].code;
+      var host = JLAB.hostFor(rest, codes);
+      if (host) { next[host] = { code: JLAB.mergeInto(next[host].code, rest), src: next[host].src === "antwort" || src === "antwort" ? "antwort" : src, hidden: next[host].hidden || hidden }; changed.push(host); }
+    }
+    if (!changed.length) return false;
+    var r = JLAB.compileFiles(Object.keys(next).map(function (x) { return { name: x + ".java", code: next[x].code }; }));
+    if (!r.ok && (r.errors || []).some(function (e) { return changed.indexOf(String(e.file).replace(/\.java$/, "")) >= 0; })) return false;
+    for (n in next) st[n] = next[n];
+    return true;
   }
-  function jlHost(list, code, ti) {
-    // Zu welcher Klasse gehören diese Methoden? Die Klasse, deren Attribute am häufigsten vorkommen.
-    var names = {}, best = null, bestN = -1;
-    list.forEach(function (x) { names[x.name] = 1; });
-    Object.keys(names).forEach(function (n) {
-      var p = jlPick(list, n, ti); if (!p) return;
-      var fields = [], re = /(?:private|protected|public)\s+(?:static\s+)?(?:final\s+)?[\w<>\[\],]+\s+(\w+)\s*[;=]/g, m;
-      while ((m = re.exec(p.code))) fields.push(m[1]);
-      var cnt = fields.reduce(function (s, f) { return s + ((code.match(new RegExp("\\b" + f + "\\b", "g")) || []).length); }, 0);
-      if (/static\s+void\s+main/.test(p.code)) cnt -= 5;
-      if (cnt > bestN) { bestN = cnt; best = p; }
+  function jlSolutionCodes(sol) { var out = []; (function walk(o) { if (!o || typeof o !== "object") return; if (Array.isArray(o)) { o.forEach(walk); return; } if (o.t === "code" && typeof o.code === "string") out.push(o.code); Object.keys(o).forEach(function (k) { if (k !== "code") walk(o[k]); }); })(sol); return out; }
+  var jlStateCache = {};
+  function jlState(id, ti, exceptKey) {
+    var sh = D[id] || {}, b = SB(id);
+    var sig = id + "|" + ti + "|" + exceptKey + "|" + Object.keys(b.a).map(function (k) { return typeof b.a[k] === "string" && /[{;]/.test(b.a[k]) ? k + ":" + b.a[k].length + ":" + b.a[k].slice(-40) : ""; }).join(",");
+    if (jlStateCache[sig]) return jlStateCache[sig];
+    var st = {};
+    ((window.JLBASIS || {})[id] || []).forEach(function (c) { st[c.name] = { code: c.code, src: "vorher", hidden: false }; });
+    jlCodesOf([sh.info, sh.material, sh.einstieg], []).forEach(function (c) { jlApply(st, c, "material", false); });
+    (sh.aufgaben || []).forEach(function (t, j) {
+      if (j > ti) return;
+      jlCodesOf([t.blocks, t.material], []).forEach(function (c) { jlApply(st, c, "material", false); });
+      var own = false;
+      (t.items || []).forEach(function (it) {
+        if (it.type !== "code") return;
+        var k = aKey(t, it), a = b.a[k];
+        if (k !== exceptKey && typeof a === "string" && a.trim() && jlApply(st, a, "antwort", false)) own = true;
+        else if (j < ti && typeof it.solution === "string" && jlApply(st, it.solution, "loesung", true)) own = true;
+      });
+      if (j < ti && !own) jlSolutionCodes(t.solution).forEach(function (c) { jlApply(st, c, "loesung", true); });
     });
-    return bestN > 0 ? best : null;
+    jlStateCache = {}; jlStateCache[sig] = st;
+    return st;
   }
-  // Dateien für das Java-Labor: eigener Code + benötigte Klassen aus dem Projekt
+  // Dateien für das Java-Labor: eigener Code + benötigte Klassen aus dem Projektstand
   // ctx: weiterer Text (Aufgabenstellung), dessen Klassennamen ebenfalls ins Labor kommen
-  // own: Klassen, die in dieser Aufgabe selbst zu schreiben sind (nie aus der Lösung nachladen)
+  // own: Klassen, die in dieser Aufgabe selbst zu schreiben sind (nie unsichtbar aus der Lösung nachladen)
   function jlFiles(id, code, ti, exceptKey, run, ctx, own) {
-    var list = jlProject(id), files = [], have = {}, main = run && run.main, kind;
-    own = own || [];
-    run = run || {};
-    if (jlIsFull(code)) { kind = "class"; jlClassNames(code).forEach(function (n) { have[n] = 1; }); files.push({ name: (jlClassNames(code)[0] || "Programm") + ".java", code: code }); }
+    var st = jlState(id, ti, exceptKey), files = [], have = {}, main = run && run.main, kind, codes = {}, n;
+    run = run || {}; own = own || [];
+    for (n in st) codes[n] = st[n].code;
+    var sp = JLAB.splitClasses(code || ""), restBlank = !sp.rest.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "").trim();
+    if (sp.classes.length && restBlank) { kind = "class"; sp.classes.forEach(function (c) { have[c.name] = 1; }); files.push({ name: sp.classes[0].name + ".java", code: code }); }
     else if (jlIsMethods(code)) {
       kind = "into";
-      var host = run.into ? jlPick(list, run.into, ti, exceptKey) : jlHost(list, code, ti);
-      if (host) { have[host.name] = 1; files.push({ name: "Ihr Code", code: code, wrap: { kind: "into", file: host.name + ".java" } }); files.push({ name: host.name + ".java", code: host.code, ro: true, hidden: host.src === "loesung", note: host.src }); }
+      var host = run.into && st[run.into] ? run.into : JLAB.hostFor(code, codes);
+      if (host) { have[host] = 1; files.push({ name: "Ihr Code", code: code, wrap: { kind: "into", file: host + ".java" } }); files.push({ name: host + ".java", code: st[host].code, ro: true, hidden: st[host].hidden, note: st[host].src }); }
       else { kind = "class"; files.push({ name: "Test.java", code: "public class Test\n{\n" + code + "\n}\n", wrapNote: true }); have.Test = 1; }
     } else {
-      kind = "main";
-      var cls = list.some(function (x) { return x.name === "Test"; }) ? "Programm" : "Test";
+      kind = sp.classes.length ? "mixed" : "main";
+      var cls = st.Test ? "Programm" : "Test";
       files.push({ name: "Ihr Code", code: code, wrap: { kind: "main", cls: cls } }); have[cls] = 1; main = main || cls;
     }
     // benötigte Klassen ergänzen (auch indirekt)
     for (var round = 0; round < 6; round++) {
       var added = false, all = files.map(function (f) { return f.code; }).join("\n") + (round === 0 && ctx ? "\n" + ctx : "");
-      var names = {}; list.forEach(function (x) { names[x.name] = 1; });
-      Object.keys(names).forEach(function (n) {
-        if (have[n] || !new RegExp("\\b" + n + "\\b").test(all)) return;
-        var p = jlPick(list, n, ti, exceptKey); if (!p || (p.src === "loesung" && own.indexOf(n) >= 0)) return;
-        have[n] = 1; added = true;
-        files.push({ name: n + ".java", code: p.code, ro: true, hidden: p.src === "loesung", note: p.src });
+      Object.keys(st).forEach(function (x) {
+        if (have[x] || !new RegExp("\\b" + x + "\\b").test(all)) return;
+        if (st[x].hidden && own.indexOf(x) >= 0) return;
+        have[x] = 1; added = true;
+        files.push({ name: x + ".java", code: st[x].code, ro: true, hidden: st[x].hidden, note: st[x].src });
       });
       if (!added) break;
     }
@@ -4873,7 +4879,6 @@
       bar.innerHTML = '<button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="run">▶ Ausführen</button><button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="debug">👣 Schritt für Schritt</button><button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="bench">🧪 Objekt-Werkbank</button><span class="tier-note">Java läuft hier im Browser – wie in BlueJ.</span>';
       ta.parentNode.insertBefore(bar, ta.nextSibling);
     });
-    var list = null;
     document.querySelectorAll(".sheet .code:not([data-jl]), main .code:not([data-jl])").forEach(function (box) {
       box.setAttribute("data-jl", "1");
       if (box.classList.contains("sql") || box.closest(".dd-zone, .gapcode, .dd-pool, .bugs, .item")) return;
@@ -4882,7 +4887,6 @@
       var cl = pre.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".ln"), function (n) { n.remove(); });
       var code = cl.textContent;
       if (!/[;{}]/.test(code) || /⟦|___|…|\?\?\?/.test(code) || code.length > 6000) return;
-      list = list || jlProject(id);
       var sec = box.closest("[id]"), tid = null; if (sec) { var mt = /-(A\d+)/.exec(sec.id); if (mt) tid = mt[1]; }
       var ti = tid ? jlTaskIndex(id, findTask(id, tid)) : -1;
       var fs = jlFiles(id, code, ti < 0 ? 99 : ti, null, null), res;
@@ -4937,6 +4941,13 @@
 
   // ---- Code prüfen: zusätzlich wirklich übersetzen (und mit run.expect ausführen) ----
   var codeCheckJ = codeCheck;
+  // Ausgaben vergleichen; eine Zeile „…“ im Beispiel steht für beliebig viele Zeilen
+  function jlOutMatch(expect, out) {
+    if (expect === out) return true;
+    var lines = expect.split("\n"); if (!lines.some(function (l) { return /^\s*(…|\.\.\.)\s*$/.test(l); })) return false;
+    var re = lines.map(function (l) { return /^\s*(…|\.\.\.)\s*$/.test(l) ? "[\\s\\S]*?" : l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("\n").replace(/\n\[\\s\\S\]\*\?\n/g, "\n(?:[\\s\\S]*\n)?");
+    return new RegExp("^" + re + "$").test(out);
+  }
   function jlCheckItem(id, t, it) {
     var k = aKey(t, it), code = SB(id).a[k] || "";
     if (!code.trim() || !JL_OK || !jlIsJavaSheet(id)) return null;
@@ -4944,6 +4955,9 @@
     var L = JLAB.mount(tmp, { files: fs.files, main: fs.main, bench: false }), r = L.compile();
     if (!r.ok) {
       var e = r.errors[0], p = L.mapLine(e.file, e.line);
+      // Nur vollständige Klassen werden verlässlich übersetzt. Code-Stücke (einzelne Methoden, Anweisungen)
+      // hängen vom übrigen Projekt ab – dort lieber schweigen als falsch melden.
+      if (fs.kind !== "class" || fs.files[0].wrapNote || p.file !== fs.files[0].name) return null;
       // fehlt nur eine Klasse, die es im Projekt nicht gibt, sagt der Übersetzer nichts Verlässliches
       if (/symbol:\s+class/.test(e.msg) && !/import/.test(e.de)) return null;
       return { ok: false, block: fs.kind === "class", line: '<span class="bad">✗</span> ' + esc("Übersetzen: " + (p.file === "Ihr Code" ? "" : p.file + ", ") + "Zeile " + p.line + ": " + e.msg.split("\n")[0]) + '\n<span class="fbk">  → ' + esc(e.de) + "</span>" };
@@ -4959,7 +4973,7 @@
       var norm = function (s) { return String(s).replace(/\r/g, "").replace(/[ \t]+$/gm, "").replace(/\s+$/, ""); };
       if (th.state === "error") res = { ok: false, block: true, line: '<span class="bad">✗</span> ' + esc("Beim Ausführen: " + (th.text || "").split("\n")[0].replace('Exception in thread "main" ', "")) + (th.hint ? '\n<span class="fbk">  → ' + esc(th.hint) + "</span>" : "") };
       else if (th.state !== "done") res.line += '\n<span class="warn">!</span> Das Programm wurde nicht fertig (Endlosschleife oder wartet auf eine Eingabe?).';
-      else if (norm(out) === norm(expect)) res.line += '\n<span class="ok">✓</span> Das Programm läuft und gibt das Richtige aus.';
+      else if (jlOutMatch(norm(expect), norm(out))) res.line += '\n<span class="ok">✓</span> Das Programm läuft und gibt das Richtige aus.';
       else {
         var diff = '\n<span class="dim">  erwartet:</span>\n' + esc(expect) + '\n<span class="dim">  erhalten:</span>\n' + esc(out || "(keine Ausgabe)");
         if (strict) res = { ok: false, block: true, line: res.line + '\n<span class="bad">✗</span> Die Ausgabe stimmt noch nicht.' + diff };

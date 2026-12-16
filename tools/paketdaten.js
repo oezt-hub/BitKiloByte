@@ -1,7 +1,7 @@
 /* Kürzung B (16.12.2026): Ein Lernpaket bekommt nur die Daten seiner eigenen Lerneinheit.
    Aufruf: node tools/paketdaten.js <Lerneinheit> <src/data> <Zielordner data/>
    Schreibt didaktik.js (Rolle, Lernsituation der eigenen Reihe, Kurzangaben der anderen Reihen, eigene Teil-Lernsituation),
-   sprache/vx.js und sprache/sprache.js (nur eigene Lerneinheit), figs.js (nur eigene Lerneinheit). */
+   sprache/vx.js und sprache/sprache.js (nur eigene Lerneinheit), figs.js und jlbasis.js (nur eigene Lerneinheit). */
 const fs = require("fs"), path = require("path");
 const [sid, src, dst] = process.argv.slice(2);
 const w = {};
@@ -25,5 +25,9 @@ const vx = {}; if (w.VX && w.VX[sid]) vx[sid] = w.VX[sid];
 fs.writeFileSync(path.join(dst, "sprache", "vx.js"), "window.VX = " + JSON.stringify(vx) + ";\n");
 const sp = {}; if (w.SPRACHE[sid]) sp[sid] = w.SPRACHE[sid];
 fs.writeFileSync(path.join(dst, "sprache", "sprache.js"), "window.SPRACHE = " + JSON.stringify(sp) + ";\n");
+// Projektstand für das Java-Labor: nur die eigene Lerneinheit
+load(path.join(src, "jlbasis.js"));
+const jb = {}; if (w.JLBASIS && w.JLBASIS[sid]) jb[sid] = w.JLBASIS[sid];
+fs.writeFileSync(path.join(dst, "jlbasis.js"), "window.JLBASIS = " + JSON.stringify(jb) + ";\n");
 const figs = {}; if (w.FIGS && w.FIGS[sid]) figs[sid] = w.FIGS[sid];
 fs.writeFileSync(path.join(dst, "figs.js"), "window.FIGS = " + JSON.stringify(figs) + ";\n" + (w.FIGS_COMMON ? "window.FIGS_COMMON = " + JSON.stringify(w.FIGS_COMMON) + ";\n" : ""));

@@ -1,0 +1,9 @@
+Tests für das Java-Labor (Stufe 2, 16.12.2026)
+
+node pruefung/java/jtest.js      45 Tests des Übersetzers und der Ausführung (Zahlenformat, Scanner, Fehlermeldungen, Vererbung, Ausnahmen …)
+node pruefung/java/jcorpus.js    übersetzt alle vollständigen Klassen aus den Daten von 12.1
+node pruefung/java/jrun.js       führt Programme mit hinterlegter Ausgabe aus und vergleicht
+
+Browser (Pakete vorher bauen und nach /tmp/pk entpacken, siehe pruefung/aufgaben/run_solve.py):
+python3 pruefung/java/jlui.py /tmp/pk   Ausführen, Debugger, Werkbank, Code prüfen, Fehleranzeige, Ausprobieren (12.1-E10)
+python3 pruefung/java/jlio.py /tmp/pk   Tastatureingabe, Dialogfenster, Endlosschleife

@@ -35,7 +35,7 @@ def data_file(sid, suffix):
     return None
 
 
-COMMON_DATA = ["course.js", "plan.js", "didaktik.js", "sql_start.js", "figs.js", "klausurpool.js", "ueben.js", "ergaenzung.js", "klausur_vorlage.js"]
+COMMON_DATA = ["course.js", "plan.js", "didaktik.js", "sql_start.js", "figs.js", "klausurpool.js", "ueben.js", "ergaenzung.js", "klausur_vorlage.js", "jlbasis.js"]
 
 
 def sheet_title(sid):

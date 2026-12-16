@@ -548,6 +548,81 @@
     while (i < code.length && d > 0) { if (code[i] === "{") d++; else if (code[i] === "}") d--; i++; }
     return code.slice(0, m.index) + "\n" + code.slice(i);
   }
+  // ---- Quelltext zerlegen und zusammenführen (für Projektstände aus mehreren Code-Stücken) ----
+  // Strings, Zeichen und Kommentare durch Leerzeichen ersetzen (gleiche Länge), damit Klammern sicher zählen
+  function mask(code) {
+    return code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, function (m) { return m.replace(/[^\n]/g, " "); });
+  }
+  function closeOf(mk, open) { var d = 0; for (var i = open; i < mk.length; i++) { if (mk[i] === "{") d++; else if (mk[i] === "}") { d--; if (!d) return i; } } return -1; }
+  // oberste Ebene: import-Zeilen, Klassen und der Rest (z. B. einzelne Methoden oder Anweisungen)
+  function splitClasses(code) {
+    var mk = mask(code), out = { imports: [], classes: [], rest: "" }, i = 0, depth = 0, rest = [];
+    var decl = /^(?:(?:public|private|protected|abstract|final|static)\s+)*(?:class|interface)\s+([A-Z]\w*)[^{]*\{/;
+    while (i < code.length) {
+      if (depth === 0 && (i === 0 || /[\s;}]/.test(mk[i - 1])) && /\S/.test(mk[i])) {
+        var tail = mk.slice(i), m = decl.exec(tail), im = /^import\s+[\w.*]+\s*;/.exec(tail);
+        if (im) { out.imports.push(code.substr(i, im[0].length)); i += im[0].length; continue; }
+        if (m) {
+          var end = closeOf(mk, i + m[0].length - 1); if (end < 0) end = code.length - 1;
+          var ls = code.lastIndexOf("\n", i) + 1;
+          out.classes.push({ name: m[1], code: code.slice(ls, end + 1) });
+          i = end + 1; continue;
+        }
+      }
+      if (mk[i] === "{") depth++; else if (mk[i] === "}") depth--;
+      rest.push(code[i]); i++;
+    }
+    out.rest = rest.join("");
+    return out;
+  }
+  // Namen der Methoden und Konstruktoren, die ein Code-Stück definiert
+  function methodNames(code) {
+    var mk = mask(code), names = [], re = /(?:^|[;}\s])(?:(?:public|private|protected|static|final|abstract)\s+)*(?:([\w<>\[\],]+)\s+)?(\w+)\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/g, m, d = 0, last = 0;
+    while ((m = re.exec(mk))) {
+      // nur auf oberster Ebene des Stücks
+      for (; last < m.index; last++) { if (mk[last] === "{") d++; else if (mk[last] === "}") d--; }
+      if (d === 0 && !/^(if|for|while|switch|catch|synchronized|else|return|new)$/.test(m[2]) && (!m[1] || !/^(new|return|else)$/.test(m[1]))) names.push(m[2]);
+    }
+    return names;
+  }
+  // Methoden-Stück in eine Klasse einsetzen; gleichnamige Methoden werden ersetzt
+  // Einrückung nach Klammertiefe neu setzen (4 Leerzeichen je Ebene, wie in BlueJ)
+  function reindent(code, base) {
+    var mk = mask(code).split("\n"), src = code.split("\n"), d = base || 0;
+    return src.map(function (line, i) {
+      var t = line.trim(), mt = mk[i].trim(); if (!t) return "";
+      var lead = /^\}/.test(mt) ? 1 : 0, ind = Math.max(0, d - lead);
+      d += (mt.match(/\{/g) || []).length - (mt.match(/\}/g) || []).length;
+      return new Array(ind * 4 + 1).join(" ") + t;
+    }).join("\n");
+  }
+  function mergeInto(classCode, snip) {
+    var hc = classCode; methodNames(snip).forEach(function (n) { hc = removeMethod(hc, n); });
+    var cut = hc.lastIndexOf("}");
+    var out = hc.slice(0, cut).replace(/\s+$/, "") + "\n\n" + reindent(snip.replace(/^\n+|\s+$/g, ""), 1) + "\n}\n";
+    return out.replace(/\n[ \t]*\n([ \t]*\n)+/g, "\n\n");
+  }
+  // Zu welcher Klasse gehört ein Methoden-Stück? Konstruktorname, sonst die meisten benutzten Attribute und Methoden
+  function hostFor(snip, classes) {
+    var names = Object.keys(classes), best = null, bestN = 0, mk = mask(snip);
+    methodNames(snip).forEach(function (n) { if (!best && names.indexOf(n) >= 0) best = n; });
+    if (best) return best;
+    // Parameter und lokale Variablen verdecken Attribute gleichen Namens
+    var own = {}, dm, dre = /\b[\w<>\[\]]+\s+(\w+)\s*(?=[=;,)]|:)/g;
+    while ((dm = dre.exec(mk))) if (!/^(return|new|else|throw|case|instanceof)$/.test(mk.slice(dm.index).split(/\s/)[0])) own[dm[1]] = 1;
+    var defined = methodNames(snip);
+    names.forEach(function (n) {
+      var code = mask(classes[n]), fields = [], meths = [], re = /(?:private|protected|public)\s+(?:static\s+)?(?:final\s+)?[\w<>\[\],]+\s+(\w+)\s*[;=]/g, m;
+      while ((m = re.exec(code))) fields.push(m[1]);
+      methodNames(classes[n].replace(/^[\s\S]*?\{/, "").replace(/\}\s*$/, "")).forEach(function (x) { if (defined.indexOf(x) < 0) meths.push(x); });
+      var cnt = 0;
+      fields.forEach(function (f) { if (new RegExp("this\\s*\\.\\s*" + f + "\\b").test(mk) || (!own[f] && new RegExp("(^|[^.\\w])" + f + "\\b").test(mk))) cnt += 2; });
+      meths.forEach(function (x) { if (new RegExp("(^|[^.\\w])" + x + "\\s*\\(").test(mk)) cnt += 1; });
+      if (/static\s+void\s+main/.test(code)) cnt -= 5;
+      if (cnt > bestN) { bestN = cnt; best = n; }
+    });
+    return best;
+  }
   function alertIn(w, t) { var p = w.querySelector(".jl-form .jl-dim"); if (p) { p.textContent = "⚠️ " + t; p.style.color = "#b42318"; } }
   // Eingaben bei wartender Direkteingabe weiterreichen
   var origPump = Lab.prototype.pump;
@@ -558,7 +633,7 @@
 
   window.JLAB = {
     mount: function (el, opts) { var lab = new Lab(el, opts || {}); el.__jlab = lab; return lab; },
-    hl: hl, removeMethod: removeMethod,
+    hl: hl, removeMethod: removeMethod, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
     // ohne Oberfläche übersetzen (z. B. um zu prüfen, ob ein Beispiel lauffähig ist)
     compileFiles: function (files) {
       var o = { files: files.map(function (f) { return { name: f.name, code: f.code || "", wrap: f.wrap || null }; }) };
