@@ -1,8 +1,8 @@
 # ByteBach – Projektgedächtnis
 
-Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBach in einem neuen Chat oder Projekt ohne Verlust weiterzuführen: Rahmen, verbindliche Wünsche der Lehrkraft, Aufbau, Technik, Auslieferung, Stand der Moodle-Kurse, Prüfwerkzeuge, Entscheidungen und offene Punkte.
+Stand: 16.12.2026 (abends, Umbau Stufe 1). Dieses Dokument hält alles fest, was man braucht, um ByteBach in einem neuen Chat oder Projekt ohne Verlust weiterzuführen: Rahmen, verbindliche Wünsche der Lehrkraft, Aufbau, Technik, Auslieferung, Stand der Moodle-Kurse, Prüfwerkzeuge, Entscheidungen und offene Punkte.
 
-**In einem neuen Chat weitermachen:** Beide Zip-Dateien an die erste Nachricht hängen – `ByteBach-Quellcode-<Datum>.zip` (alles außer den Word-Blättern) und `ByteBach-Quellcode-Wordblaetter-<Datum>.zip` (die 41 Word-Blätter aus `src/downloads/`; getrennt, damit jede Datei unter 30 MB bleibt) – und sagen: „Entpacke beides nach /home/claude (ergibt /home/claude/plattform), lies PROJEKTGEDAECHTNIS.md und mach dort weiter, wo wir aufgehört haben (Abschnitt 10).“ Danach `python3 build.py --moodle --ohne-zentrale` ausführen; damit ist `dist/` wieder da. Zip-Dateien sind kein Projektwissen (dort wird nur Text gelesen); ins Projektwissen gehören `PROJEKTGEDAECHTNIS.md` und `PROJEKTANWEISUNGEN.txt` (Letzteres als Text in das Feld „Projektanweisungen“).
+**Wo die Quelle liegt und wie man weitermacht:** Seit 16.12. liegt die Quelle im GitHub-Repo `oezt-hub/bitkilobyte` (Arbeitszweig `claude/project-thread-51hqas`, Änderungen als Pull Request) und nach jedem fertigen Stand zusätzlich als `ByteBach-Quellcode-<Datum>.zip` mit den gebauten Paketen in den Projektdateien (Unterordner `stand-<Datum>/`). Word-Blätter gibt es nicht mehr, also nur noch eine Zip. Weitermachen: Zip nach /home/claude entpacken (ergibt /home/claude/plattform) oder das Repo nehmen, dieses Dokument lesen, dann `python3 build.py --moodle --ohne-zentrale`. Ins Projektwissen gehören `PROJEKTGEDAECHTNIS.md` und `PROJEKTANWEISUNGEN.txt`.
 
 ---
 
@@ -24,30 +24,41 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - Material **nicht** als Vorbereitung auf eine mündliche Prüfung rahmen.
 - **Nicht für Smartphones optimieren, Tablets ignorieren.** Zielgeräte sind Laptops und PCs.
 - **Einklappen statt löschen:** weniger sichtbarer Text ohne Informationsverlust.
-- **Schülerversion:** Lösungen dürfen drin bleiben (wie in der Lehrerversion). Freischaltung per Code und KI-Funktionen sind kein Thema. Word-Download bleibt, Drucken und QR sind entfernt.
+- **Schülerversion:** Lösungen dürfen drin bleiben (wie in der Lehrerversion). Freischaltung per Code und KI-Funktionen sind kein Thema. Drucken und QR sind entfernt. **Word-Blätter sind seit 16.12. ganz entfallen** (zu viel Aufwand, Lernende laden sie nicht herunter).
 - **Moodle ohne Admin:** Alles muss mit Lehrkraft-Rechten im Kurs gehen (Kurssicherung einspielen, Sichtbarkeit steuern, Paketdatei austauschen).
 - **Regler-Regel:** Bei allen Reglern gilt links einfacher oder weniger, rechts anspruchsvoller oder mehr.
+- **Szenarien (16.12.):** Jede Reihe hat ein eigenes, in sich abgeschlossenes Szenario innerhalb der wheresoft GmbH, das die Fachinhalte gut zeigt. Keine Reihe setzt Inhalte oder Dateien der Vorreihe voraus (kein „öffnen Sie Ihre Rechnung aus Reihe 1“). Kleine, schlanke Java-Anwendungen statt einer immer größeren Rechnung. Reihe 1 bleibt bei der Rechnung. Plausible Firmennamen (keine Wortspiele wie „Zweirad Kettenrad“). Thema bleibt Wirtschaft und Verwaltung. Lernsituation und Teillernsituationen werden mit dem Szenario angepasst. Die Bilder bleiben, weil sie die übergeordneten Konzepte zeigen.
+- **Begriffe (16.12.):** „Lerneinheit“ statt „Blatt“ (45 oder 90 Minuten). Kürzel **E** statt M, auch in IDs und Paketkennungen (`12.1-E05`).
+- **Niveau und Zeit (16.12.):** Basis = absolutes Minimum laut Bildungsplan (`Bildungsplan-WI-GK-Teil3.pdf` in den Projektdateien), Standard eine Schippe mehr, Experte darüber. 45 Minuten enthalten nur das Minimum. Die Präsentationsaufgabe darf Basis nicht überfordern. Jede Aufgabe ist mit der Lerneinheit allein lösbar.
+- **Tipps (16.12.):** Drei Tipps je Aufgabe (1 Richtung ≈ 0 %, 2 Gerüst ≈ 50 %, 3 Fast-Lösung ≈ 85–90 %). Offen bleibt immer der Kern der Lerneinheit, nie eine Kleinigkeit. Basis bekommt alle drei, Standard einen dritten Tipp bei ≈ 75 % (`tip3s`), Experte nur Tipp 1 und 2. Danach die volle Lösung als letzter Knopf (geringer Punktwert). Grund: Wer den letzten Schritt selbst macht, kann ihn im Plenum erklären.
+- **Punkte und Belohnung (16.12.):** siehe Abschnitt 4. Keine Noten, nur Punkte.
+- **Auslieferung (16.12.):** Nach jedem fertigen Stand ein neues Quellcode-Zip und die gebauten Pakete in die Projektdateien legen, damit die Lehrkraft alles herunterladen kann. Dateien für Moodle möglichst unter 50 MB halten (52 MB gingen am 16.12. gerade noch durch).
 - **Zwei Klassen:** In Moodle bekommt jede Klasse einen eigenen Kurs (WG12a, WG12b) mit derselben Schülerversion. Der Klassen-Umschalter der Lehrerversion trennt nur die Planung.
 
 ## 3. Kursaufbau (aus `src/data/course.js`)
 
-| Halbjahr | Reihe | Blätter |
+| Halbjahr | Reihe | Lerneinheiten |
 |---|---|---|
-| 12.1 | Reihe 1 – Rechnungen als Objekte (12.1-R1) | M01 Vom UML-Klassendiagramm zur Klasse in BlueJ · M02 Attribute und Datentypen · M03 Die main-Methode und die Ausgabe im Terminal · M04 Eingabe über die Tastatur · M05 Objekte und Konstruktoren · A1 Abnahme: Die Klasse Rechnung |
-| 12.1 | Reihe 2 – Positionen, die selbst rechnen (12.1-R2) | M07 Methoden programmieren · M08 Parameter und Rückgabewerte · M09 Getter, Setter und Datenkapselung · A2 Abnahme: Die Rechnung rechnet |
-| 12.1 | Reihe 3 – Rabatte und Menüs (12.1-R3) | M10 if und else · M11 else if und switch-case · M12 while und do-while · M12b Die Zählschleife for · A3 Abnahme: Rabattrechner mit Menü |
-| 12.1 | Reihe 4 – Listen von Rechnungen (12.1-R4) | M13 Die Rechnung kennt ihren Kunden · M21 Arrays · M15 ArrayList und for-each · M16 Listen durchsuchen und aktualisieren · A4 Abnahme: Die Rechnungsliste · M14 Sequenzdiagramm (Reserve) |
-| 12.1 | Wenn Zeit bleibt: Vererbung (12.1-Z1) | M17 Generalisierung und Spezialisierung · M18 Methoden überschreiben und abstrakte Klassen |
-| 12.1 | Wenn Zeit bleibt: Eingabefehler und Fenster (12.1-Z2) | M19 try und catch · M20 Dialogfenster und Auswahlliste |
-| 12.2 | Reihe 5 – Von der Liste zur Datenbank (12.2-R5) | M01 Redundanz und Konsistenz · M02 Das ER-Modell · M03 Kardinalitäten · M04 Vom ER-Modell zum Relationenmodell · M05 Normalisierung bis zur 3. NF · A5 Abnahme: Die Schulungsdatenbank entwerfen |
-| 12.2 | Reihe 6 – Datenbank bauen und pflegen (12.2-R6) | M07 Datenbank und Tabellen anlegen · M08 Daten einfügen, ändern und löschen · M09 SELECT: Projektion und Selektion · M10 Sortieren und gezielt suchen · A6 Abnahme: Testfälle für die Datenbank |
-| 12.2 | Reihe 7 – Kennzahlen für die Geschäftsführung (12.2-R7) | M11 Aggregatfunktionen · M12 GROUP BY · M13 INNER JOIN · M14 LEFT JOIN · A7 Abnahme: Der Monatsbericht |
+| 12.1 | Reihe 1 – Rechnungen als Objekte (12.1-R1) | E01 Vom UML-Klassendiagramm zur Klasse in BlueJ · E02 Attribute und Datentypen · E03 Die main-Methode und die Ausgabe im Terminal · E04 Eingabe über die Tastatur · E05 Objekte und Konstruktoren · A1 Abnahme: Die Klasse Rechnung |
+| 12.1 | Reihe 2 – Das Bonusprogramm (12.1-R2) | E07 Methoden programmieren · E08 Parameter und Rückgabewerte · E09 Getter, Setter und Datenkapselung · A2 Abnahme: Das Bonuskonto |
+| 12.1 | Reihe 3 – Der Versandkostenrechner (12.1-R3) | E10 Die Auswahlstruktur if und else · E11 Mehrere Fälle: else if und switch-case · E12 Wiederholen mit while und do-while · E12b Die Zählschleife for · A3 Abnahme: Der Versandkostenrechner |
+| 12.1 | Reihe 4 – Listen von Rechnungen (12.1-R4) | E13 Die Rechnung kennt ihren Kunden · E21 Arrays · E15 ArrayList und for-each · E16 Listen durchsuchen und aktualisieren · A4 Abnahme: Die Rechnungsliste · E14 Sequenzdiagramm (Reserve) |
+| 12.1 | Wenn Zeit bleibt: Vererbung (12.1-Z1) | E17 Generalisierung und Spezialisierung · E18 Methoden überschreiben und abstrakte Klassen |
+| 12.1 | Wenn Zeit bleibt: Eingabefehler und Fenster (12.1-Z2) | E19 try und catch · E20 Dialogfenster und Auswahlliste |
+| 12.2 | Reihe 5 – Von der Liste zur Datenbank (12.2-R5) | E01 Redundanz und Konsistenz · E02 Das ER-Modell · E03 Kardinalitäten · E04 Vom ER-Modell zum Relationenmodell · E05 Normalisierung bis zur 3. NF · A5 Abnahme: Die Schulungsdatenbank entwerfen |
+| 12.2 | Reihe 6 – Datenbank bauen und pflegen (12.2-R6) | E07 Datenbank und Tabellen anlegen · E08 Daten einfügen, ändern und löschen · E09 SELECT: Projektion und Selektion · E10 Sortieren und gezielt suchen · A6 Abnahme: Testfälle für die Datenbank |
+| 12.2 | Reihe 7 – Kennzahlen für die Geschäftsführung (12.2-R7) | E11 Aggregatfunktionen · E12 GROUP BY · E13 INNER JOIN · E14 LEFT JOIN · A7 Abnahme: Der Monatsbericht |
 
-41 Blätter in **9 Abschnitten**: 7 Reihen plus 2 „Wenn Zeit bleibt“-Reihen (Z1, Z2). M14 ist Reserve in Reihe 4. Die Reihen-Nummern in 12.2 sind 5–7 (nicht 7–9 wie in `UMBAU_PLAN.md`).
+41 Lerneinheiten in **9 Abschnitten**: 7 Reihen plus 2 „Wenn Zeit bleibt“-Reihen (Z1, Z2). E14 ist Reserve in Reihe 4. Die Reihen-Nummern in 12.2 sind 5–7.
+
+**Szenarien der neu gebauten Reihen (16.12.):**
+- **Reihe 2 – Das Bonusprogramm:** Frau Roth (Marketing) führt Bonuspunkte der Firmenkunden in einer Liste von Hand; es gab doppelte Buchungen und einen negativen Kontostand. Die Lernenden bauen die kleine Klasse `Bonuskonto` (kunde, punkte; gutschreiben, einloesen mit Prüfung, berechneWert mit 10 Punkte = 1 Euro, Getter/Setter) mit Testprogramm. BlueJ-Projekt `wheresoft-bonus`. Ausbilderin Frau Petersen. Kunden: Zweirad Brenner, Café Morgenrot, Blumenhaus Thelen.
+- **Reihe 3 – Der Versandkostenrechner:** Herr Nowak (Versand) rechnet Versandkosten von Hand und macht Fehler an den Grenzen (2 kg), beim Express-Zuschlag und bei Etiketten. Die Lernenden bauen die Klasse `Sendung` (empfaenger, gewicht, art S/E/A; Preisstaffel ≤ 2 kg 4,50 · ≤ 10 kg 7,50 · ≤ 31,5 kg 12,00 · darüber 45,00; Express + 7,50; Abholung 0), ein Menü `VersandMenue` mit Scanner und do-while sowie `druckeEtiketten(int anzahl)` mit for. Zusätzlicher Kunde: Autohaus Ruhrblick GmbH, Bäckerei Schmitz.
+- **Reihe 4 und die Z-Reihen** haben noch das alte Rechnungs-Szenario (Umbau in Stufe 2).
 
 ## 4. Aufbau eines Blatts und die Regler
 
-**Abschnitte eines Blatts** (IDs `<Blatt>-S/E/I/A/V/K/R`): Einstieg mit Problem und **Problem-Werkstatt** (Lernende sammeln Lösungsideen, Satzanfänge, Anstöße) · Anknüpfen (Code des Tages, Vorwissen, Selbsteinschätzung) · Information (Kästen Merke, Achtung, Tipp, BlueJ bzw. SQL-Labor, Profi, Schritt für Schritt; in zugeklappten Abschnitten zeigen farbige Marken, welche Kästen drin sind) · Erarbeitung (Pflichtaufgaben nach Zeitbudget, Partnerarbeit, Tipps, Prüfen, bei Umfang „ausführlich“ zusätzlich „Mehr üben“) · Präsentation und Auswertung (Fehler der Stunde) · Sicherung · Reflexion mit Exit-Ticket.
+**Abschnitte einer Lerneinheit** (IDs `<Blatt>-S/E/I/A/V/K/R`): Einstieg mit Problem und **Problem-Werkstatt** (Lernende sammeln Lösungsideen, Satzanfänge, Anstöße) · Anknüpfen (Code des Tages, Vorwissen, Selbsteinschätzung; seit 16.12. anfangs eingeklappt) · Information (Kästen Merke, Achtung, Tipp, BlueJ bzw. SQL-Labor, Profi, Schritt für Schritt; in zugeklappten Abschnitten zeigen farbige Marken, welche Kästen drin sind) · Erarbeitung (Pflichtaufgaben nach Zeitbudget, Partnerarbeit, Tipps, Prüfen, bei Umfang „ausführlich“ zusätzlich „Mehr üben“) · Präsentation und Auswertung (Fehler der Stunde) · Sicherung · Reflexion mit Exit-Ticket.
 
 **Regler** (gespeichert in `S.p`):
 - **Niveau** `n`: 1 Basis · 2 Standard · 3 Experte.
@@ -56,27 +67,36 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
   - *kompakt:* Pflichtpfad füllt 75 % statt 85 % der Aufgabenzeit (Ø 3,5 statt 4,3 Aufgaben, 25 statt 30 Min.; auf 31 von 41 Blättern weniger Pflicht). 24 Aufgaben rutschen in „Zum Aufwärmen“/„Bonus“, 17 Aufgaben auf 12 Blättern (`core: false`) entfallen ganz, bei 27 Aufgaben fallen Teilaufgaben weg. In der Information bleiben Merke-, Achtung-Kästen, Abbildungen und Bilder sichtbar; der Rest (gut ein Viertel des Textes) liegt in „Ganzen Abschnitt lesen“. Weil vieles ohnehin eingeklappt ist, wirkt die Änderung beim Klicken klein.
   - *ausführlich:* nur zusätzlich der Block „Mehr üben“ (2–3 selbstprüfende Übungen, oft „Code erklären“, 🔀 neue Zahlen). Information und Pflicht wie „normal“.
 - **Dauer** `d`: 45 | 90 Minuten (Reihenfolge im Kopf: 45 | 90).
+- **Pflichtpfad (`taskPlan`, letzte Fassung in app.js):** Budget = (45 Min.: 17 Minuten, 90 Min.: Aufgabenzeit der Lerneinheit) × (kompakt 0,75, sonst 0,85). Die Präsentationsaufgabe ist immer Pflicht; in den neuen Lerneinheiten ist sie je Niveau eigens festgelegt (`praes: {1: "A4", 2: "A6", 3: "A6"}`), damit Basis nicht überfordert wird. Basis-Aufgaben erscheinen auf Standard/Experte als „Zum Aufwärmen“, darüber als Bonus.
+
+**Aufgaben in den neu gebauten Lerneinheiten (ab Reihe 2, Stand 16.12.):**
+- **Aufgabentypen:** Zuordnen, Puzzle mit Ablenkern (Code-Zeilen in die richtige Reihenfolge ziehen), Schachteln (Bausteine in Rahmen wie Klasse, Methode, wenn/sonst, Schleife ziehen), Lücken per Ziehen, Sortieren in Gruppen, Markieren im Code, Ablaufverfolgung (Tabelle), Ausgabe vorhersagen, Fehler finden, Multiple Choice mit Begründung, Code schreiben mit Prüfmustern, Freitext. Gestuft: Puzzle → Lücken → freier Code. Ziehen funktioniert mit der Maus, der Stand bleibt nach dem Neuladen erhalten.
+- **Fehlerspezifisches Feedback:** Für typische Fehler gibt es eigene Rückmeldungen (z. B. festen Wert statt Eingabevariable, `=` statt `==`, Grenze 2 kg mit `<` statt `<=`). Prüfmeldung bei Fehlern: „BUILD FAILED – noch nicht ganz.“
+- **Punkte (`PT` in app.js):** voll 10, Mindest 5 je automatisch geprüfter Aufgabe, Lösung angesehen 3, Freitext 3 (nur fürs Bearbeiten), Blitzcheck 10, Bonus höchstens 5. Jede Aufgabe zählt einmal (Zurücksetzen bringt nichts), Tipps kosten nichts. Angezeigt werden die Prozent der möglichen Punkte im gewählten Niveau; Punkte über dem Pflichtumfang erscheinen als „+ x extra“. Alles mit Lösung ≈ 40 %, ohne Lösung ≈ 95–100 %. Je Lerneinheit Neustart bei 0. Die Anzeige („Ihr Stand“) lässt sich ausblenden.
+- **Belohnung:** `COURSE.belohnung` in `course.js` (Schwelle 90 %, Marken 50/75 %, Namen „Auftrag erledigt / Gute Arbeit / Belohnung“). Ab der Schwelle zeigt die Lerneinheit „Belohnung erreicht“ mit einem **Prüfcode** (an Lerneinheit, Name, Prozent und Niveau gebunden); auf Experte zusätzlich ein Experten-Abzeichen. Die Lehrkraft rechnet den Code in der Lehrerversion unter Einstellungen → „Prüfcode einer Belohnung nachrechnen“ nach und gibt ein selbst erstelltes Rubbellos. Keine Notenwirkung. Punkte und Prüfcode stehen auch im Exit-Ticket.
 
 ## 5. Technik
 
 **Ordner** `/home/claude/plattform`:
-- `src/` – Website-Quelle: `index.html`, `js/app.js` (eine IIFE, ca. 4.200 Zeilen), `js/klausur.js`, `js/sql.js`, `js/scorm.js`, `css/app.css`, `data/` (Inhalte), `img/`, `downloads/` (Word-Blätter u. a.).
+- `src/` – Website-Quelle: `index.html`, `js/app.js` (eine IIFE, ca. 4.800 Zeilen), `js/klausur.js`, `js/sql.js`, `js/scorm.js`, `css/app.css`, `data/` (Inhalte), `img/`, `downloads/` (nur noch Bildaufträge; Word-Blätter entfallen).
 - `build.py` – baut `dist/github` (Lehrerversion, auch als `dist/ByteBach-GitHub.zip`) und mit `--moodle` die SCORM-Pakete `dist/moodle/WI-<Blatt>.zip`. `--ohne-zentrale` lässt das Lehrkraft-Zentralpaket weg. `--blaetter` baut nur bestimmte Blätter. `--ohne-loesungen` nimmt „Lösung zeigen“ aus den Schülerpaketen (Standard: Lösungen nach dem letzten Tipp sichtbar, wie gewünscht). Achtung: `build.py` löscht `dist/` vollständig.
-- `tools/` – Generatoren und Hilfen (siehe unten), `tools/werkstatt/`, `tools/vereinfacht/`, `tools/reihen/`.
+- `tools/` – Generatoren und Hilfen (siehe unten), `tools/werkstatt/`, `tools/vereinfacht/`, `tools/reihen/`. `tools/paketdaten.js` kürzt beim Bauen die Daten je Schülerpaket auf die eigene Lerneinheit (Pakete ≈ 0,4–0,6 MB, alle 41 zusammen ≈ 22 MB). `tools/lib_sheet.js` enthält die Bausteine für Lerneinheiten, seit 16.12. auch `dd`, `puzzle`, `dgaps`, `zuordnen`, `gruppen`, `schachteln` (Rahmen klasse/methode/datei/wenn/sonst/schleife), `markieren` (⟪…⟫) und `codeFb` (Code-Aufgabe mit Prüfmustern und Fehler-Rückmeldungen).
 - `kursstand.json` – was gerade in den Moodle-Kursen liegt (je Paket Prüfsummen, Paketkennung, Aufgaben-IDs; Vergleichsbasis für Updates). `kursstand-offen.json` – geliefertes, aber noch nicht als hochgeladen bestätigtes Update.
 - `pruefung/` – Prüfwerkzeuge (siehe Abschnitt 8), `tests/` – ältere Tests.
 - `quellen/` – Original-Word-Materialien, Klausurvorlage, Schullogo.
 
 **Daten (window-Globale):** `COURSE` (course.js), `PLAN` (plan.js), `DIDAKTIK` (didaktik.js: Lernsituationen, Code des Tages, Fehler der Stunde, Kernsätze, Problem-Werkstatt `pw`, `tls`), `CONTENT[<Blatt>]` (Blatt-Inhalte), `LEHRKRAFT[<Blatt>]` (.lk.js), `ERGAENZUNG`, `VX` (vereinfachte Sprache, `data/sprache/vx.js`), `FIGS`, `KUEBEN` (Mehr üben, ueben.js), Klausurpool.
-- **VX-Pfade** überschreiben Texte der Sprachfassung „vereinfacht“; Präfix `erg.` bezieht sich auf `ERGAENZUNG[id]` (nicht bei den `eigen`-Blättern 12.1-E11/M12).
+- **VX-Pfade** überschreiben Texte der Sprachfassung „vereinfacht“; Präfix `erg.` bezieht sich auf `ERGAENZUNG[id]` (nicht bei `eigen`-Lerneinheiten, also allen ab Reihe 2 neu gebauten; `SPRACHE` gilt für sie ebenfalls nicht).
 
-**Erzeugungskette** (am 15.12. geprüft: erzeugt `src/data` exakt neu, also sind die Generatorquellen aktuell):
+**Erzeugungskette** (am 16.12. geprüft: erzeugt `src/data` exakt neu):
 1. `node tools/make_r1.js` – Reihe 1
-2. `node tools/make_reihen.js` – Reihen aus `tools/reihen/*.js`, sammelt `tools/didaktik_gen.js`
-3. `node tools/make_abnahme.js` – Abnahme-Blätter A1–A7
-4. `node tools/merge_didaktik.js` – `src/data/didaktik.js` aus didaktik_neu + didaktik_r1 + didaktik_gen
+2. `node tools/make_reihen.js [r2 r3 …]` – Reihen aus `tools/reihen/*.js`, sammelt `tools/didaktik_gen.js`
+3. `node tools/make_abnahme.js` – Abnahmen A1, A5–A7 (A2–A4 kommen aus `tools/reihen/*.js`, Liste `SKIP`)
+4. `node tools/merge_didaktik.js` – `src/data/didaktik.js` aus didaktik_neu + didaktik_r1 + didaktik_gen + `tools/werkstatt/`
 5. `node tools/make_vx.js` – `src/data/sprache/vx.js` aus `tools/vereinfacht/*.js` (prüft Pfade)
-6. `node tools/make_word.js [IDs]` – Word-Blätter nach `src/downloads/` (braucht `dist/github` für Diagramme)
+6. `python3 build.py --moodle --ohne-zentrale`
+- `make_word.js` wird nicht mehr gebraucht (Word-Blätter entfallen).
+- **Neu gebaute Lerneinheiten (ab Reihe 2):** Die Reihen-Datei `tools/reihen/rN.js` enthält beide Sprachfassungen selbst (`L(vereinfacht, standard)`), deshalb gibt es für sie keine Datei in `tools/vereinfacht/` und keine Einträge in `src/data/sprache/` mehr (diese gelten nur für Lerneinheiten ohne `eigen`). In der Didaktik markiert `neu: true` eine frische Lerneinheit: `merge_didaktik.js` nimmt dann nur die Angaben aus der Reihen-Datei und die Problem-Werkstatt (`pw`) aus `tools/werkstatt/rN.js`, keine alten Felder aus didaktik_neu. Die Werkstatt-Dateien für R2 und R3 enthalten deshalb nur `pw`.
 - **Regel:** Texte immer in der Generatorquelle ändern (und in `src/data`, oder Generator neu laufen lassen). Sonst überschreibt ein späterer Lauf die Korrektur. Übernommene Blätter in `src/data/auto/` sind selbst Quelle.
 
 **Code-Konventionen in app.js:** Spätere Versionen überschreiben frühere Funktionen (bei Funktionsdeklarationen gilt die letzte, sonst `name = function…`). Aktive Regler-Leiste: `controls()` ab „v7“. Schülerversion erkennbar an `soloMode()` (`CFG.mode === "scorm" && CFG.sheet`). Aufgaben-IDs im DOM über `taskDomId()` (E/R bekommen „-auf“). Speicher-Schlüssel: `wi-plattform-v1` (Lehrerversion), `bytebach-moodle:<Blatt>:<Schüler-ID>` (lokale Kopie in Moodle), `bytebach-tour-gesehen`.
@@ -87,13 +107,13 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 
 **b) Lehrerversion offline:** `ByteBach-GitHub.zip` entpacken, `index.html` öffnen. Läuft ohne Sondereinstellungen in Edge/Chrome, auch das SQL-Labor. Neue Fassung = neue Zip entpacken. Einträge und Plan liegen im Browser (bei Chromium für alle lokalen Dateien gemeinsam), bleiben also erhalten; vorher „Lernstand sichern“ (Einstellungen) als Rückversicherung.
 
-**c) Word-Blätter:** 41 Dateien ohne Lösungen, alle Niveaus gekennzeichnet, Problem-Werkstatt auf Papier (Anhang). Ausgeliefert als `ByteBach-Word-Arbeitsblaetter.zip` (Stand 08.12., am 09.12. unverändert).
+**c) Word-Blätter:** seit 16.12. entfallen (Wunsch der Lehrkraft). Ältere Word-Zips in den Projektdateien sind veraltet.
 
 **d) Schülerversion in Moodle:**
-- Ein **SCORM-1.2-Lernpaket je Blatt** (`WI-<Blatt>.zip`, je ≤ 1,8 MB). Paketkennung fest `ITEM-WI-<Blatt>` – nur deshalb bleiben beim Austausch der Paketdatei alle Schülerdaten erhalten.
+- Ein **SCORM-1.2-Lernpaket je Lerneinheit** (`WI-<Lerneinheit>.zip`, je ≈ 0,4–0,6 MB). Paketkennung fest `ITEM-WI-<Lerneinheit>` – nur deshalb bleiben beim Austausch der Paketdatei alle Schülerdaten erhalten. **Achtung 16.12.:** Mit dem Wechsel von M zu E haben sich alle Paketkennungen geändert (`ITEM-WI-12.1-M07` → `ITEM-WI-12.1-E07`). Ein Update per Paketaustausch übernimmt deshalb keine alten Schülerdaten; die Kurse werden mit der neuen Kurssicherung neu aufgebaut (die Lehrkraft hat das am 16.12. freigegeben: Die Schüler starten mit Reihe 2 frisch). `kursstand.json` passt danach nicht mehr und wird nach dem Einspielen mit `--stand-setzen` neu gesetzt.
 - Moodle-Einstellungen (in `tools/make_mbz.py`): neues Fenster (popup=1) mit „Betreten“-Knopf (skipview=0), hidebrowse=1, hidetoc=3, nav=0, Abschluss bei „completed“ (completionstatusrequired=4, completion=2), Bewertung verborgen, es wird keine Punktzahl gesendet. Alle Aktivitäten werden verborgen angelegt; die Lehrkraft schaltet sichtbar.
 - **Speichern:** `scorm.js` komprimiert den Lernstand (eigenes LZW, „Z1:“) in `cmi.suspend_data` (Grenze 4096 Zeichen); Überlauf in 250-Zeichen-Stücken in `cmi.objectives.N.id` (bis 60). Zusätzlich lokale Kopie; die neuere gewinnt. Exit-Ticket → Interaktionen (Problem_Antwort, Mitnehmen, Unklar, Reflexion, Blitzcheck) + Status „completed“; danach Ansichtsmodus, Speichern geht weiter.
-- **Nur in der Schülerversion:** Reihenleiste mit allen Blättern der Reihe (Klick sagt, in welchem Moodle-Abschnitt ein Blatt liegt), 🗺️ Überblick über alle Reihen, Anleitung (10 Schritte, startet einmal pro Rechner, danach über ❓ Anleitung), Fenster „wheresoft GmbH“. Links auf andere Blätter zeigen einen Hinweis statt ins Leere zu führen. Kein Klassen-Umschalter, kein Drucken/QR, Exit-Ticket ohne „Kurs“.
+- **Nur in der Schülerversion:** Reihenleiste mit allen Blättern der Reihe (Klick sagt, in welchem Moodle-Abschnitt ein Blatt liegt), 🗺️ Überblick über alle Reihen, Anleitung (11 Schritte inkl. „Ihre Punkte“, startet einmal pro Rechner, danach über ❓ Anleitung), Punkteanzeige „Ihr Stand“ mit Belohnung und Prüfcode, Fenster „wheresoft GmbH“. Links auf andere Blätter zeigen einen Hinweis statt ins Leere zu führen. Kein Klassen-Umschalter, kein Drucken/QR, Exit-Ticket ohne „Kurs“.
 - **Kurssicherungen:** `python3 tools/make_schuelerkurs.py` → `dist/ByteBach-Schuelerversion-komplett.mbz` (41 Pakete, 9 Abschnitte „12.1 · Reihe 1: …“ bis „12.2 · Reihe 7: …“ plus „Wenn Zeit bleibt“) und `-Teil-12.1.mbz` / `-Teil-12.2.mbz` mit gleicher Abschnittsnummerierung. Format nach Moodle-Testdatei (3.2-Format), in Moodle 4.5 erprobt.
 - **Einspielen (LOGINEO):** Kurs → Mehr → Kurs wiederverwenden → Wiederherstellen → Datei hochladen. Leerer Kurs: „Gesicherten Kurs zu diesem Kurs hinzufügen“. Kurs mit Altlasten: „Inhalte dieses Kurses löschen und dann wiederherstellen“ und im Schritt „Schema“ **„Aktuelle Rollen und Einschreibungen beibehalten“ und „Aktuelle Gruppen und Gruppierungen beibehalten“ auf Ja** – sonst werden alle Schüler ausgetragen (nicht umkehrbar). Wiederherstellung läuft im Hintergrund („ausstehend“).
 - **Update, wenn schon Schüler gearbeitet haben:** `build.py --moodle --ohne-zentrale` → `python3 tools/make_update.py` → `dist/ByteBach-Update-<Datum>.zip` mit nur den geänderten Paketen und `Checkliste.txt` (Aktivität → Einstellungen → Paketdatei: neue Datei draufziehen → „Überschreiben“ → „Speichern und zum Kurs zurück“; Ausweg bei geändertem Dateinamen: alte Datei löschen, neue hineinziehen). Erprobt: Antworten, Status, Exit-Tickets und Einstellungen bleiben, neue Fassung sofort sichtbar. **Nie** per „Wiederherstellen“ aktualisieren (Doppelungen bzw. Datenverlust). Nach dem Hochladen: `python3 tools/make_update.py --uebernehmen` (übernimmt `kursstand-offen.json` in `kursstand.json`). Wurde stattdessen komplett neu eingespielt: `python3 tools/make_update.py --stand-setzen` (nach dem Bauen genau der eingespielten Fassung). Programmänderungen (app.js, CSS) betreffen immer alle 41 Pakete und gehören in beide Kurse.
@@ -117,6 +137,7 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - `stud_all.py` – alle 41 Schülerpakete mit nachgebildeter SCORM-Schnittstelle: Anleitung, Links, Speichern auf anderem PC, Exit-Ticket, alle Knöpfe.
 - `domtext.py` – gerenderter Text aller Blätter für alle Niveaus/Sprachen (für Sprachprüfungen).
 - `rechtschreibung/` – `extract.py` (alle Zeichenketten), `words.py` (Wortliste zum Durchsehen), `patterns.py` (du-Form, doppelte Wörter, Zeichensetzung, alte Rechtschreibung u. a.).
+- `aufgaben/run_solve.py <Ordner mit entpackten Paketen> <IDs> right|wrong|solution` (16.12.) – löst alle Aufgaben einer Lerneinheit automatisch (`solve.js`): `right` muss überall grün sein, `wrong` zeigt die fehlerspezifischen Rückmeldungen, `solution` zeigt den niedrigen Punktestand bei „Lösung zeigen“. Bekannter Fehlalarm in `stud_all.py`: Klicks auf „Überblick“ und auf die Einstellungs-Schalter melden „nicht klickbar“, funktionieren aber.
 - `umfang_all.py`, `kurstest.py` (Klassen-Umschalter), `resettest.py`, `etask.py`, `ghlocal.py` (Offline-Zip ohne Sonderrechte), `tourtest.py`, `wcheck.sh` (Word → PDF → Kontaktbögen).
 - `moodle/` – lokales Test-Moodle 4.5: `minstall.sh 45` (PHP 8.3, PostgreSQL 16, Datenbank moodle45, Benutzer moodle/moodle; Moodle-Quelle Branch MOODLE_405_STABLE nach `/tmp/moodlesrc/m405`), Start: `pg_ctlcluster 16 main start` und `PHP_CLI_SERVER_WORKERS=6 php -S localhost:8045` im Moodle-Ordner, `config.php` mit `cookiesecure=0`. Konten admin/Admin123!, schueler1 und lehrer1 (Test123!). `mrestore.php <mbz> new|adding|deleting [kurs]`, `msetup.php <kurs> <cmids>` (einschreiben, sichtbar schalten), `mflow.py <cmid> schueler1 1` (Ablauf im Popup: Anleitung, Speichern, Überlauf, anderer PC, Exit-Ticket, Ansichtsmodus), `mupdate.py`/`mupdate2.py` (Paketdatei austauschen über die Oberfläche, auch mit anderem Dateinamen), `muirestore.py`, `parse_manifest.php`.
 
@@ -128,23 +149,28 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - **08.12.:** Schülerversion für Moodle als Lernpakete in einer Kurssicherung; Moodle-Probe mit Reihe 1 lief bei der Lehrkraft. Überblick über alle Reihen und Anleitung nur für Schüler; Lehrerversion ohne Anleitung.
 - **09.12.:** Update-Weg für laufende Kurse (Paketdatei austauschen) erprobt und `make_update.py` gebaut. Zwei Moodle-Kurse für zwei Klassen. Drucken/QR aus der Schülerversion, Word-Download bleibt. Regler einheitlich (links weniger). Gesamttest beider Fassungen; behoben: Reflexion-Abschnitt verschwand nach „Lösung zeigen“ (doppelte IDs), „Zurücksetzen“ löschte auch den Reihenplan und erzeugte einen Fehler, tote Links in der Schülerversion, wheresoft-Knopf ohne Ziel, Exit-Ticket mit festem „Kurs: WG12a“, Hinweistext zu „ausführlich“, „Fall-Durchfall“, Java-Wörter am Satzanfang als Code, ein Satz der vereinfachten Fassung.
 - **15.12.:** Korrekturen auch in die Generatorquellen übertragen; Projektgedächtnis, Prüfwerkzeuge und Quellcode-Paket für den Umzug in ein Projekt.
+- **16.12.:** Umzug in das Claude-Projekt „ByteBach“ mit GitHub-Repo. Umbau-Wünsche gesammelt (`UMBAU-WUENSCHE-2026-12-16.md`), Bericht mit Stufenplan. Entscheidungen: neue Szenarien je Reihe (ab Reihe 2), Reihe 1 bleibt Rechnung; „Lerneinheit“ und Kürzel E auch intern; Word-Blätter raus; Punkte und Belohnung einbauen; Go für Stufe 1 am Abend.
+- **16.12. abends – Stufe 1 umgesetzt:** E statt M überall, Word raus, Pakete gekürzt (`paketdaten.js`); Reihe 2 „Das Bonusprogramm“ und Reihe 3 „Der Versandkostenrechner“ komplett neu (Lernsituation, Lerneinheiten, Abnahmen, Problem-Werkstatt, Mehr üben, Plan-Texte); neue Aufgabentypen mit Ziehen, Markieren und fehlerspezifischem Feedback; drei Tipps je Aufgabe nach Niveau; Punkte, Belohnungsschwelle, Prüfcode, Experten-Abzeichen; Anknüpfen eingeklappt, „Ihr Stand“ ausblendbar, breiteres Layout; Anleitung um „Ihre Punkte“ ergänzt.
 
 ## 10. Offene Punkte – hier geht es weiter
 
-**Didaktischer Umbau nach der Erfahrung mit Reihe 1 (Gespräch vom 14./15.12.2026):**
-- **Befund:** Kein einziger Schüler hat in Reihe 1 („Objekte und Konstruktoren“, vermutlich 12.1-E05, Aufgabe A6 „Das Testprogramm für Herrn Brandt“ – bestätigen lassen) die Endlösung geschafft, auch nicht mit Basis, vereinfachter Sprache, kompaktem Umfang und 45 Minuten. Die Infoteile verstehen sie einzeln („ah, okay“), scheitern aber am Zusammensetzen eines Programms: Wo kommt was hin? Sie vergaßen die `import`-Anweisung, wussten nicht, wo der Scanner hingehört, und sahen nicht, dass die eingegebene Variable beim Erzeugen des Objekts als Argument in den Konstruktor gehört (statt des festen Werts „Bäckerei …“ aus dem Infoblock). Erst nach direktem Zeigen nannte ein Schüler „das von der Eingabe“.
-- **Analyse-Hinweis:** A6 ist auf Niveau „standard“ angelegt, aber als Präsentationsaufgabe (`praes: "A6"` in didaktik.js) für alle Niveaus Pflicht, also auch für Basis mit kompakt und 45 Minuten. Grundsätzlich gilt: Die Präsentationsaufgabe eines Blatts landet immer im Pflichtpfad. Das ist beim Umbau mitzudenken.
-- **Neuer Maßstab:** Das absolute Minimum laut Bildungsplan wird das Minimum (Basis); eine kleine Schippe mehr ist Standard. Ziel: Pro Stunde mindestens das Minimum erreichen.
-- **Zeit:** Die 45-Minuten-Fassung enthält nur noch das absolute Minimum. Die 90-Minuten-Fassung enthält etwa so viel wie bisher in 60 Minuten passte; die Schüler brauchen mehr Zeit und mehr Möglichkeiten, mit dem Code auszuprobieren.
-- **Anknüpfen** soll anfangs eingeklappt sein.
-- **Ablauf aus Sicht der Lehrkraft:** Problematisierung → (eingeklappte) Anknüpfung → Vorwissen der letzten Stunde holen → Infoblock → Erarbeitung, in der jede Aufgabe mit den Informationen des Materialblatts lösbar ist.
-- **Idee der Lehrkraft (noch nicht fertig erzählt):** In der Erarbeitung können die Lernenden die Lösung zumindest minimal per Drag and Drop zusammensetzen, z. B. Bausteine wie „main-Methode“ und „Klassendefinition“ in ein Feld in die richtige Reihenfolge ziehen. Drag and Drop ist technisch möglich (auch in den Moodle-Paketen). Tablets sind egal. **Die Lehrkraft will den Rest der Idee noch erklären** – erst zuhören, dann Vorschlag machen, dann auf Go warten.
-- Noch zu klären: Bildungsplan als Dokument (für das „Minimum“) von der Lehrkraft erbitten bzw. ins Projekt legen.
+**Umbau nach Stufenplan (Bericht vom 16.12., Go am 16.12.):**
+- **Stufe 1 (erledigt am 16.12., Pull Request offen):** siehe Abschnitt 9. Rückmeldung der Lehrkraft zu Reihe 2 und 3 und zur Wirkung der Punkte steht aus.
+- **Stufe 2:** Java im Browser ausführen (Interpreter im Umfang von 12.1), Schritt-für-Schritt-Ablauf (Debugger mit Variablen und Objekten), Objekt-Werkbank wie BlueJ, visuelle Java-Blöcke (eigenes Design, Umschalter Blöcke ↔ Code, über die Reihe ausblenden). Neue Szenarien für Reihe 4, Z1 und Z2 (Reihe 4 heißt noch „Listen von Rechnungen“ und baut auf der Rechnung auf).
+- **Stufe 3:** SQL-Puzzle, ER-Modell mit Kardinalitäten verbinden, Tabellen in die 3. NF aufteilen, neue Szenarien für Reihen 5–7, Karteikarten mit Wiederholung.
+- **Reihe 1** behält Szenario und alten Aufgabenstil (Tipps als `hints`, kein Ziehen). Die Schüler sind damit fertig; bei Bedarf später nachziehen.
+- **Klausurpool** und Klausurgenerator (nur Lehrerversion) nutzen für 12.1 noch Aufgaben mit dem alten Rechnungs-Szenario; vor der nächsten Klausur prüfen.
+- **Moodle-Kurse neu aufbauen:** Wegen der neuen Paketkennungen (E statt M) die neue Kurssicherung in beide Kurse einspielen (WG12a: „Inhalte löschen und wiederherstellen“, Rollen/Einschreibungen und Gruppen beibehalten = Ja; WG12b: neu). Danach `python3 tools/make_update.py --stand-setzen`.
+
+**Erfahrung mit Reihe 1 (Gespräch vom 14./15.12.2026), Grundlage des Umbaus:**
+- Kein Schüler schaffte in 12.1-E05 die Endlösung (A6, Testprogramm mit Eingabe), auch nicht auf Basis mit vereinfachter Sprache. Die Infoteile verstanden sie einzeln, scheiterten aber am Zusammensetzen: `import` vergessen, Scanner an falscher Stelle, Eingabevariable nicht als Argument im Konstruktor. Daraus folgen Schachteln, Puzzle mit Ablenkern, gestufter Code und die Tipp-Leiter.
+- Die Präsentationsaufgabe landet immer im Pflichtpfad; in den neuen Lerneinheiten ist sie deshalb je Niveau eigens festgelegt.
 
 **Sonstiges:**
 - Kursstand nach Rückmeldung der Lehrkraft aktualisieren (Abschnitt 7).
+- Test-Moodle: Im Projekt ist es vermutlich wieder aufbaubar (PHP 8.3, PostgreSQL 16, GitHub erreichbar); bisher nicht versucht.
 - `LIESMICH.md` ist die Kurzbeschreibung für die GitHub-Fassung; `UMBAU_PLAN.md` ist historisch.
-- Im Ausgabeordner liegen ältere Dateien (z. B. `WI-Plattform-*.zip` vom 29.11., `ByteBach-Arbeitsblaetter-Word.zip` vom 06.12.); maßgeblich sind die neuesten Dateien.
+- In den Projektdateien liegen ältere Dateien (z. B. `ByteBach-Quellcode-Wordblaetter-2026-12-15.zip`); maßgeblich ist der neueste Unterordner `stand-<Datum>/`.
 
 ## 11. Nachtrag (15.12.): Details aus dem Chat
 
@@ -157,6 +183,6 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - **Große Bildschirme:** Ab 1650 px Breite vergrößert `html { zoom }` die Seite (`--zf` 1,1 bis 1,55). `getBoundingClientRect` liefert dann Gerätepixel; feste Positionen (z. B. Anleitung) müssen durch den Zoom geteilt werden.
 - **Änderungswünsche:** Im Lehrkraft-Modus trägt jede Stelle eine ID (z. B. `12.1-E05-A6`, `12.1-E05-I1`). Die Lehrkraft kann Änderungen so genau benennen.
 - **Bilder:** Alle Bildaufträge aus `Bildprompts_neue_Blaetter.md` sind eingebaut (`src/img/IMG-…webp`); es gibt keine offenen Bildplatzhalter.
-- **Drag and Drop:** Im Sprachchat (14./15.12.) habe ich zugesagt, dass Drag and Drop geht, auch in den Moodle-Paketen. Eine Klick-Variante für Tablets ist nicht nötig. Die Lehrkraft wollte die Idee weiter ausführen; bisher genannt: Bausteine wie „main-Methode“ und „Klassendefinition“ in ein Feld in die richtige Reihenfolge ziehen, um die Lösung zumindest minimal zusammenzusetzen.
+- **Drag and Drop:** Seit 16.12. in den neuen Lerneinheiten eingebaut (Zuordnen, Puzzle, Schachteln, Lücken, Gruppen), auch in den Moodle-Paketen. Eine Klick-Variante für Tablets ist nicht nötig.
 - **Ton und Rolle:** Die Lehrkraft schätzt ehrliche, sachliche Rückmeldung (auch Kritik am eigenen Anspruch) in freundlichem, respektvollem Ton.
 
