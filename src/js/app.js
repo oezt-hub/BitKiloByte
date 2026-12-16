@@ -4008,6 +4008,7 @@
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
     if (st.offen) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
     else h += '<div class="pw-weg wait">💡 Weg und 🎯 Ziel der Stunde erscheinen hier, sobald Sie Schritt 3 erledigt haben.</div>';
+    if (T) h += '<div class="pw-reset no-print"><button class="btn ghost small" data-act="pwreset" title="Löscht Hinschauen, Idee, Vergleich, Partnerwahl und die Plenums-Stimmen dieser Lerneinheit">↺ Problematisierung zurücksetzen</button><span class="tier-note">nur in der Lehrkraft-Ansicht</span></div>';
     return h + "</div>";
   }
   function pwSig(st) { return [st.s1, st.s2, st.s3, st.s4, st.offen].map(function (x) { return x ? 1 : 0; }).join(""); }
@@ -4030,6 +4031,18 @@
   ACT.pwhaken = function (el) { pwSet(el, "W.haken", +el.dataset.v); };
   ACT.pwpartner = function (el) { pwSet(el, "W.partner", +el.dataset.v); };
   ACT.pwanstoss = function (el) { var id = currentSheet(); pwSet(el, "W.ans", +(SB(id).a["W.ans"] || 0) + 1); };
+  /* Lehrkraft: Problematisierung dieser Lerneinheit zurücksetzen (zweiter Klick bestätigt) */
+  ACT.pwreset = function (el) {
+    var id = currentSheet(); if (!id || !teacher()) return;
+    if (el.dataset.sure !== "1") {
+      el.dataset.sure = "1"; el.classList.add("warn"); el.textContent = "Wirklich zurücksetzen? Zum Bestätigen noch einmal klicken";
+      setTimeout(function () { if (el.isConnected && el.dataset.sure === "1") { el.dataset.sure = ""; el.classList.remove("warn"); el.textContent = "↺ Problematisierung zurücksetzen"; } }, 5000);
+      return;
+    }
+    var a = SB(id).a; Object.keys(a).forEach(function (k) { if (/^W\./.test(k)) delete a[k]; });
+    if (S.pl) delete S.pl[(S.k || "") + "|" + id];
+    save(); pwRefresh(id); refreshToc(id); toast("Problematisierung zurückgesetzt");
+  };
   ACT.pwstart = function (el) {
     var id = currentSheet(), pw = dk(id).pw, ta = el.closest(".pw-b").querySelector(".pw-idee"), x = plainTxt2(tri(pw.start[+el.dataset.v])).replace(/…/g, " ").replace(/\s+/g, " ").trim();
     var first = x.split(",")[0].trim() + " ";

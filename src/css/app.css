@@ -1533,3 +1533,5 @@ details.karten[open] > summary::before { content: "▾"; }
 .kk-card.umg .kk-back { font-size: 21px; font-weight: 700; }
 .btn.kk-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
 .btn.kk-no { background: #fff; color: var(--bad); border-color: var(--bad); }
+.pw-reset { margin-top: 10px; display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.pw-reset .btn.warn { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
