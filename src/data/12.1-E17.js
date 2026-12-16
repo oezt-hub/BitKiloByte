@@ -245,14 +245,16 @@ window.CONTENT["12.1-E17"] = {
      ]
     }
    ],
-   "hints": [
-    "Gemeinsames oben, Besonderes unten."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) Oberklasse b) Unterklasse c) Oberklasse d) Firmenkunde"
     }
+   ],
+   "tips": [
+    "Was alle Kunden haben, steht in der Oberklasse. Was nur eine Kundenart hat, steht in der Unterklasse.",
+    "Lesen Sie `Firmenkunde extends Kunde` als „Firmenkunde erweitert Kunde“. Welche Klasse ist die allgemeine, welche die besondere?",
+    "a) kundennr, name und ort haben alle Kunden: Oberklasse. b) ustId hat nur der Firmenkunde: Unterklasse. c) Hinter extends steht die Oberklasse. Bleibt d): Welche Klasse „ist ein Kunde“?"
    ]
   },
   {
@@ -287,14 +289,34 @@ window.CONTENT["12.1-E17"] = {
      ]
     }
    ],
-   "hints": [
-    "anzeigen() ist geerbt."
-   ],
    "solution": [
     {
      "t": "out",
      "x": "601 Café Morgenrot, Bonn\nDE123456789"
     }
+   ],
+   "tips": [
+    "Firmenkunde hat selbst kein `anzeigen()`. Wo steht die Methode dann?",
+    [
+     {
+      "t": "p",
+      "x": "`anzeigen()` ist von Kunde geerbt. Sie gibt eine Zeile in diesem Aufbau aus:"
+     },
+     {
+      "t": "code",
+      "code": "kundennr + \" \" + name + \", \" + ort"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Die erste Zeile steht schon da. Was gibt `getUstId()` zurück?"
+     },
+     {
+      "t": "out",
+      "x": "601 Café Morgenrot, Bonn\n___"
+     }
+    ]
    ]
   },
   {
@@ -348,15 +370,35 @@ window.CONTENT["12.1-E17"] = {
      ]
     }
    ],
-   "hints": [
-    "Privatkunde ist wie Firmenkunde aufgebaut – nur mit boolean ersteBestellung."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        super(kundennr, name, ort);\n        this.ersteBestellung = ersteBestellung;\n    }\n}",
      "title": "Privatkunde.java"
     }
+   ],
+   "tips": [
+    "Privatkunde ist genauso aufgebaut wie Firmenkunde. Nur das eigene Attribut ist anders: `boolean ersteBestellung`.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class Privatkunde ___ Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        ___(kundennr, name, ort);\n        this.ersteBestellung = ___;\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur noch die erste Anweisung im Konstruktor:"
+     },
+     {
+      "t": "code",
+      "code": "public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        ___   // die drei gemeinsamen Werte an Kunde weitergeben\n        this.ersteBestellung = ersteBestellung;\n    }\n}"
+     }
+    ]
    ]
   },
   {
@@ -434,15 +476,16 @@ window.CONTENT["12.1-E17"] = {
      ]
     }
    ],
-   "hints": [
-    "Die Oberklasse kennt die Methoden der Unterklasse nicht.",
-    "Ein Firmenkunde ist ein Kunde."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) geht (geerbt) b) Fehler (Kunde hat keine ustId) c) geht d) geht – ein Firmenkunde ist ein Kunde."
     }
+   ],
+   "tips": [
+    "Fragen Sie bei jedem Aufruf: Hat die Klasse der Variablen diese Methode – selbst oder geerbt?",
+    "Kunde kennt nur kundennr, name, ort und `anzeigen()`. Firmenkunde hat alles von Kunde und dazu ustId und `getUstId()`.",
+    "a) geht, weil `anzeigen()` geerbt ist. b) Fehler: Kunde hat kein `getUstId()`. c) geht. Und d): Darf ein Firmenkunde in einer Variablen vom Typ Kunde stehen? Denken Sie an „ist ein“."
    ]
   },
   {
@@ -490,10 +533,6 @@ window.CONTENT["12.1-E17"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Schlüsselwort genau prüfen.",
-    "Reihenfolge im Konstruktor."
-   ],
    "solution": [
     {
      "t": "ul",
@@ -503,6 +542,11 @@ window.CONTENT["12.1-E17"] = {
       "Zeile 10: `protected String name;`"
      ]
     }
+   ],
+   "tips": [
+    "Prüfen Sie drei Dinge: die Schreibweise der Schlüsselwörter, die Reihenfolge im Konstruktor und den Zugriff auf die Attribute der Oberklasse.",
+    "Ein Fehler steckt in der ersten Zeile, einer im Konstruktor und einer in der Kommentarzeile ganz unten.",
+    "Zeile 1: Das Schlüsselwort heißt `extends`. Zeile 10: Mit private kommt die Unterklasse nicht an name heran. Im Konstruktor: Welche Anweisung muss ganz oben stehen?"
    ]
   },
   {
@@ -543,15 +587,35 @@ window.CONTENT["12.1-E17"] = {
      "out": "601 Café Morgenrot, Bonn\n602 Lena Hoffmann, Köln\n603 Tim Weber, Bonn"
     }
    ],
-   "hints": [
-    "new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true)"
-   ],
    "solution": [
     {
      "t": "code",
      "code": "Firmenkunde f = new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\");\nPrivatkunde p1 = new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true);\nPrivatkunde p2 = new Privatkunde(603, \"Tim Weber\", \"Bonn\", false);\nf.anzeigen();\np1.anzeigen();\np2.anzeigen();",
      "title": "in main"
     }
+   ],
+   "tips": [
+    "Sie brauchen drei Objekte und dreimal `anzeigen()`. Die Daten stehen in der Aufgabe und im Material.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Firmenkunde f = new Firmenkunde(601, ___, ___, ___);\nPrivatkunde p1 = new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", ___);\nPrivatkunde p2 = ___;\nf.anzeigen();\n___"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur der zweite Privatkunde:"
+     },
+     {
+      "t": "code",
+      "code": "Firmenkunde f = new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\");\nPrivatkunde p1 = new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true);\nPrivatkunde p2 = ___;   // 603 Tim Weber, Bonn, keine erste Bestellung\nf.anzeigen();\np1.anzeigen();\np2.anzeigen();"
+     }
+    ]
    ]
   },
   {
@@ -581,7 +645,7 @@ window.CONTENT["12.1-E17"] = {
      "id": "b",
      "type": "open",
      "lbl": "b",
-     "q": "Rechnung – Kunde"
+     "q": "Artikel – Lieferant"
     },
     {
      "id": "c",
@@ -590,14 +654,16 @@ window.CONTENT["12.1-E17"] = {
      "q": "Schulung – Trainer"
     }
    ],
-   "hints": [
-    "Prüfsatz: „Ein … ist ein …“ oder „Ein … hat einen …“"
-   ],
    "solution": [
     {
      "t": "p",
-     "x": "a) Vererbung: Ein Firmenkunde ist ein Kunde. b) Assoziation: Eine Rechnung hat einen Kunden. c) Assoziation: Eine Schulung hat einen Trainer."
+     "x": "a) Vererbung: Ein Firmenkunde ist ein Kunde. b) Assoziation: Ein Artikel hat einen Lieferanten. c) Assoziation: Eine Schulung hat einen Trainer."
     }
+   ],
+   "tips": [
+    "Bilden Sie für jedes Paar zwei Sätze: „Ein … ist ein …“ und „Ein … hat einen …“. Welcher Satz stimmt?",
+    "„Ist ein“ bedeutet Vererbung (extends). „Hat ein“ bedeutet Assoziation (ein Attribut). Beispiel: Ein Firmenkunde ist ein Kunde.",
+    "a) Vererbung: Ein Firmenkunde ist ein Kunde. b) Ein Artikel ist kein Lieferant, er hat einen: Assoziation. Entscheiden und begründen Sie c) genauso."
    ]
   },
   {
@@ -624,14 +690,34 @@ window.CONTENT["12.1-E17"] = {
      "q": "Ihr Klassendiagramm und Ihr Code:"
     }
    ],
-   "hints": [
-    "Wie Firmenkunde – nur mit schulnummer."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "public class Schulkunde extends Kunde\n{\n    private String schulnummer;\n\n    public Schulkunde(int kundennr, String name, String ort, String schulnummer)\n    {\n        super(kundennr, name, ort);\n        this.schulnummer = schulnummer;\n    }\n}"
     }
+   ],
+   "tips": [
+    "Eine Schule ist ein Kunde. Gehen Sie vor wie beim Firmenkunden – nur das eigene Attribut ändert sich.",
+    [
+     {
+      "t": "p",
+      "x": "Im Diagramm: neue Klasse Schulkunde mit `- schulnummer : String` und einem Vererbungspfeil zu Kunde. Im Code:"
+     },
+     {
+      "t": "code",
+      "code": "public class Schulkunde ___ Kunde\n{\n    private String schulnummer;\n\n    public Schulkunde(___)\n    {\n        ___\n        this.schulnummer = schulnummer;\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die erste Anweisung im Konstruktor:"
+     },
+     {
+      "t": "code",
+      "code": "public class Schulkunde extends Kunde\n{\n    private String schulnummer;\n\n    public Schulkunde(int kundennr, String name, String ort, String schulnummer)\n    {\n        ___\n        this.schulnummer = schulnummer;\n    }\n}"
+     }
+    ]
    ]
   }
  ],

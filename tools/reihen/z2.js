@@ -47,7 +47,7 @@ module.exports = function (H) {
         hints: ["try und catch brauchen Blöcke.", "Welche Ausnahme wirft parseInt?"], solution: [ul(["Zeile 1/2: `try { … }`", "Zeile 3: `catch (NumberFormatException e)`", "Zeile 7: unnötig – parseInt wirft NumberFormatException"])] }),
       T("A6", 6, "standard", "Auch der Preis muss stimmen", 10, { vh: [3], pc: true, produkt: true, x: L("Frau Demir will auch den Preis pro Person eintippen. Lesen Sie ihn mit `Double.parseDouble` ein. Fangen Sie Fehler ab.", "Frau Demir möchte auch den Preis pro Person eingeben. Lesen Sie ihn mit `Double.parseDouble(eingabe)` ein und sichern Sie die Eingabe genauso mit try/catch und Wiederholung ab.", "Erweitern Sie das Programm um eine robuste Preiseingabe mit `Double.parseDouble`."), items: [
         codeIt("Ihre Erweiterung:", M19_PROG, [ck("Double\\.parseDouble\\s*\\(", "Double.parseDouble", "preis = Double.parseDouble(eingabe);"), ck("(catch\\s*\\(\\s*NumberFormatException[\\s\\S]*){2}", "zwei catch-Blöcke", "auch die Preiseingabe absichern")], { out: "Wie viele Teilnehmende?\n> 3\nPreis pro Person?\n> 340.0\nGesamtpreis: 1020.0 Euro" })],
-        hints: ["Zweite do-while-Schleife mit eigenem ok.", "Double.parseDouble erwartet einen Punkt: 340.0"], solution: [code("double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = Double.parseDouble(eingabe);\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);")] }),
+        hints: ["Zweite do-while-Schleife mit eigenem ok.", "Double.parseDouble erwartet einen Punkt: 340.0"], solution: [p("Der neue Teil ersetzt die feste Zeile `double preis = 340.0;`:"), code("double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = Double.parseDouble(eingabe);\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);"), code(M19_PROG.replace("        double preis = 340.0;\n", "double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = Double.parseDouble(eingabe);\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);".replace(/^/gm, "        ") + "\n"), "Buchung.java (vollständig)")] }),
       T("A7", 7, "experte", "Gültige Zahl, aber unsinnig", 7, { vh: [3, 5], x: L("−3 ist eine Zahl. Trotzdem ist es falsch. Ändern Sie das Programm, damit es auch 0 und negative Zahlen ablehnt.", "„−3“ löst keine Ausnahme aus, ist aber als Teilnehmerzahl unsinnig. Erweitern Sie die Prüfung, sodass nur 1 bis 20 Teilnehmende angenommen werden.", "Ergänzen Sie eine Plausibilitätsprüfung (1 ≤ teilnehmer ≤ 20) zusätzlich zur Formatprüfung."), items: [opn("a", null, "Ihre Lösung:")],
         hints: ["ok = true nur, wenn teilnehmer >= 1 && teilnehmer <= 20."], solution: [code("try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    if (teilnehmer >= 1 && teilnehmer <= 20)\n    {\n        ok = true;\n    }\n    else\n    {\n        System.out.println(\"Bitte 1 bis 20 Teilnehmende.\");\n    }\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl eingeben.\");\n}")] }),
       T("A8", 8, "experte", "Abfangen oder vermeiden?", 5, { vh: [5], x: L("Muss man jede Ausnahme abfangen? Begründen Sie.", "Sollte man auch eine NullPointerException mit try/catch abfangen? Beurteilen Sie.", "Beurteilen Sie, welche Ausnahmen abgefangen und welche durch Prüfungen vermieden werden sollten."), items: [opn("a", null, "Ihre Beurteilung:")],
@@ -149,5 +149,58 @@ module.exports = function (H) {
     praes: "A3",
     cdt: { code: "try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    ok = true;\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl.\");\n}", q: "Was passiert bei „3“, was bei „drei“?", a: "Bei „3“: teilnehmer = 3, ok = true. Bei „drei“: Ausnahme, Hinweis wird ausgegeben, ok bleibt false." }
   };
+  /* Drei Tipps je Aufgabe (Richtung, Gerüst, Fast-Lösung). Ersetzt die alten hints. */
+  const TIPS = {
+    "12.1-E19": {
+      A1: ["Fragen Sie bei jeder Zeile: Was geht schief – ein Text, der keine Zahl ist, eine Division durch 0 oder ein Objekt, das es nicht gibt?",
+        "NumberFormatException: Ein Text lässt sich nicht in eine Zahl umwandeln. ArithmeticException: ein Rechenfehler. NullPointerException: Die Variable zeigt auf kein Objekt.",
+        "a) „zwölf“ besteht nicht aus Ziffern: NumberFormatException. b) Division durch 0: ArithmeticException. Und c)? Worauf zeigt `a`?"],
+      A2: ["Gehen Sie Zeile für Zeile vor. Wo tritt die Ausnahme auf, und welche Zeilen laufen danach noch?",
+        "`parseInt(\"drei\")` wirft eine Ausnahme. Der Rest des try-Blocks wird übersprungen, der catch-Block läuft, danach geht es normal weiter.",
+        [p("Die erste Zeile steht schon da. Welchen Wert hat teilnehmer noch?"), out("Bitte eine Zahl\nTeilnehmende: ___")]],
+      A3: ["Übernehmen Sie das Programm aus der Information. Testen Sie danach zweimal: einmal mit Text, einmal mit einer Zahl.",
+        [p("Der Kern des Programms:"), code("do\n{\n    System.out.println(\"Wie viele Teilnehmende?\");\n    String eingabe = sc.nextLine();\n    ___\n    {\n        teilnehmer = Integer.parseInt(eingabe);\n        ok = true;\n    }\n    ___ (___ e)\n    {\n        System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n    }\n}\nwhile (___);")],
+        [p("Fast fertig. Es fehlt nur der Kopf des catch-Blocks:"), code("do\n{\n    System.out.println(\"Wie viele Teilnehmende?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        teilnehmer = Integer.parseInt(eingabe);\n        ok = true;\n    }\n    ___\n    {\n        System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n    }\n}\nwhile (!ok);")]],
+      A4: ["Gehen Sie die drei Eingaben nacheinander durch. Welche lösen eine Ausnahme aus?",
+        "„zwei“ ist Text. „2,5“ ist keine ganze Zahl. Nur „2“ kann parseInt umwandeln. Danach endet die Schleife.",
+        "Der Hinweis erscheint bei „zwei“ und bei „2,5“. Der Gesamtpreis ist teilnehmer · 340.0. Wie viel ist das bei 2 Personen?"],
+      A5: ["Prüfen Sie die Form von try und catch und die Art der Ausnahme.",
+        "try braucht geschweifte Klammern. catch braucht einen Typ und einen Variablennamen. parseInt wirft bei Text eine ganz bestimmte Ausnahme.",
+        "Zeile 1: Nach try fehlt `{ … }`. Zeile 3: Der Name fehlt: `catch (NumberFormatException e)`. Prüfen Sie Zeile 7 selbst: Welche Ausnahme löst ein Text aus?"],
+      A6: ["Sie bauen dieselbe Absicherung ein zweites Mal ein – diesmal für den Preis.",
+        [p("Das Gerüst:"), code("double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = ___;\n        ok = true;\n    }\n    catch (___)\n    {\n        System.out.println(___);\n    }\n}\nwhile (___);")],
+        [p("Fast fertig. Es fehlt nur die Umwandlung des Textes:"), code("double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = ___;\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);")]],
+      A7: ["parseInt gelingt auch bei −3. Sie brauchen also eine zusätzliche Prüfung nach der Umwandlung.",
+        [p("Das Gerüst im try-Block:"), code("teilnehmer = Integer.parseInt(eingabe);\nif (___)\n{\n    ok = true;\n}\nelse\n{\n    System.out.println(___);\n}")],
+        [p("Fast fertig. Es fehlt nur die Bedingung:"), code("teilnehmer = Integer.parseInt(eingabe);\nif (___)   // 1 bis 20\n{\n    ok = true;\n}\nelse\n{\n    System.out.println(\"Bitte 1 bis 20 Teilnehmende.\");\n}")]],
+      A8: ["Woher kommt eine NumberFormatException, woher eine NullPointerException? Von außen oder aus dem eigenen Code?",
+        "Eine falsche Eingabe kann jeder Nutzer machen. Eine NullPointerException entsteht meist, weil im Programm ein Objekt fehlt – also durch einen Programmierfehler.",
+        "Fehleingaben von außen fängt man ab. Eine NullPointerException vermeidet man besser vorher mit `if (a != null)`. Begründen Sie: Was würde ein catch hier verstecken?"]
+    },
+    "12.1-E20": {
+      A1: ["Soll jemand etwas eintippen oder nur etwas lesen?",
+        "showInputDialog: Fenster mit Eingabefeld, liefert Text. showMessageDialog: Fenster mit Meldung und OK-Knopf.",
+        "a) Eintippen: showInputDialog. b) Anzeigen: showMessageDialog. Und c)? Bei „Abbrechen“ gibt es keinen Text."],
+      A2: ["Zwei Fenster: erst eins mit Eingabefeld, dann eins mit Meldung. Denken Sie an den Import.",
+        [p("Das Gerüst:"), code("import ___;\n\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.___(\"Ihr Name?\");\n        JOptionPane.___(null, \"Willkommen bei wheresoft, \" + name + \"!\");\n    }\n}")],
+        [p("Fast fertig. Es fehlt nur das Meldungsfenster:"), code("import javax.swing.JOptionPane;\n\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.showInputDialog(\"Ihr Name?\");\n        ___   // Meldung: Willkommen bei wheresoft, …!\n    }\n}")]],
+      A3: ["Übernehmen Sie das Programm aus der Information. Testen Sie erst mit einer Zahl, dann mit „zwei“.",
+        "Das Programm sucht die Stelle des gewählten Kurses in `kurse` und nimmt den Preis an derselben Stelle aus `preise`. Kassensystem Start steht an Stelle 1.",
+        "Der Preis für Kassensystem Start ist 680.0. Rechnen Sie teilnehmer · preise[nr] für 2 Teilnehmende."],
+      A4: ["Was liefert showInputDialog bei „Abbrechen“? Und was macht parseInt damit?",
+        "Bei „Abbrechen“ kommt null zurück. `parseInt(null)` wirft eine NumberFormatException – die Meldung „Bitte eine ganze Zahl“ passt dann aber nicht. Prüfen Sie deshalb vorher.",
+        [p("Fast fertig. Es fehlt nur die Bedingung:"), code("if (___)\n{\n    JOptionPane.showMessageDialog(null, \"Buchung abgebrochen.\");\n    return;\n}\nint teilnehmer = Integer.parseInt(eingabe);")]],
+      A5: ["Prüfen Sie den Import, den Rückgabetyp von showInputDialog, die Werte in den Klammern von showMessageDialog und den Textvergleich.",
+        "Achten Sie auf den Paketnamen, auf den Datentyp der Eingabe, auf das erste Argument und auf das ==.",
+        "Zeile 1: `javax.swing`. Zeile 2: showInputDialog liefert einen String – erst speichern, dann parseInt. Zeile 3: Das erste Argument ist null. Und Zeile 4: Wie vergleicht man Texte?"],
+      A6: ["Vor der Erfolgsmeldung fragt ein Fenster „Ja oder Nein?“. Nur bei „Ja“ folgt die Bestätigung.",
+        [p("Das Gerüst:"), code("int antwort = JOptionPane.showConfirmDialog(null, ___);\nif (___)\n{\n    JOptionPane.showMessageDialog(null, \"Gebucht: \" + kurs + \", \" + teilnehmer + \" Personen.\");\n}\nelse\n{\n    ___\n}")],
+        [p("Fast fertig. Es fehlt nur die Bedingung:"), code("int antwort = JOptionPane.showConfirmDialog(null, \"Jetzt verbindlich buchen?\");\nif (___)   // „Ja“ gedrückt\n{\n    JOptionPane.showMessageDialog(null, \"Gebucht: \" + kurs + \", \" + teilnehmer + \" Personen.\");\n}\nelse\n{\n    JOptionPane.showMessageDialog(null, \"Nicht gebucht.\");\n}")]],
+      A7: ["Denken Sie an Tippfehler, Übersicht und Geschwindigkeit – für Frau Demirs Team und für die Entwicklung.",
+        "Fenster: vertraut, Auswahllisten verhindern Tippfehler. Terminal: schnell für Geübte, leicht zu testen. Finden Sie für jede Seite ein weiteres Argument.",
+        "Fenster: vertraut, Auswahlliste gegen Tippfehler, Abbrechen möglich. Terminal: schneller für Geübte, einfacher zu programmieren. Bewerten Sie jetzt: Was passt besser zu Frau Demirs Team?"]
+    }
+  };
+  Object.keys(TIPS).forEach((id) => sheets[id][0].aufgaben.forEach((t) => { if (TIPS[id][t.id]) { t.tips = TIPS[id][t.id]; delete t.hints; } }));
   return { rid: "12.1-Z2", haupt: haupt, sheets: sheets, blatt: blatt };
 };

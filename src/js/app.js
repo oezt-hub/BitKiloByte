@@ -689,7 +689,7 @@
         return { ok: tr === ti.length, msg: tr + " von " + ti.length + " Feldern richtig" };
       case "predict":
         var ta = el.querySelector("textarea"), got = ta.value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-        var exp = it.lines, okp = got.length === exp.length && got.every(function (g, i) { return g.replace(/\s+/g, " ") === exp[i].replace(/\s+/g, " "); });
+        var exp = it.lines, okp = got.length === exp.length && got.every(function (g, i) { return g.replace(/\s+/g, " ") === String(exp[i]).trim().replace(/\s+/g, " "); });
         mark(ta, okp);
         var msg = okp ? "Ausgabe stimmt Zeichen für Zeichen" : (got.length !== exp.length ? "Erwartet werden " + exp.length + " Zeilen, Sie haben " + got.length : "Achten Sie auf jedes Zeichen: Leerzeichen, Komma, Ausrufezeichen");
         return { ok: okp, msg: msg };

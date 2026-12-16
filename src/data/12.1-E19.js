@@ -211,7 +211,7 @@ window.CONTENT["12.1-E19"] = {
      "id": "c",
      "type": "mc",
      "lbl": "c",
-     "q": "`Rechnung r = null; r.bezahlen();`",
+     "q": "`Artikel a = null; a.anzeigen();`",
      "opts": [
       "NumberFormatException",
       "ArithmeticException",
@@ -222,14 +222,16 @@ window.CONTENT["12.1-E19"] = {
      ]
     }
    ],
-   "hints": [
-    "Schauen Sie in die Tabelle."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) NumberFormatException b) ArithmeticException c) NullPointerException"
     }
+   ],
+   "tips": [
+    "Fragen Sie bei jeder Zeile: Was geht schief – ein Text, der keine Zahl ist, eine Division durch 0 oder ein Objekt, das es nicht gibt?",
+    "NumberFormatException: Ein Text lässt sich nicht in eine Zahl umwandeln. ArithmeticException: ein Rechenfehler. NullPointerException: Die Variable zeigt auf kein Objekt.",
+    "a) „zwölf“ besteht nicht aus Ziffern: NumberFormatException. b) Division durch 0: ArithmeticException. Und c)? Worauf zeigt `a`?"
    ]
   },
   {
@@ -264,15 +266,25 @@ window.CONTENT["12.1-E19"] = {
      ]
     }
    ],
-   "hints": [
-    "Nach der Ausnahme wird der Rest des try-Blocks übersprungen.",
-    "Nach catch läuft das Programm weiter."
-   ],
    "solution": [
     {
      "t": "out",
      "x": "Bitte eine Zahl\nTeilnehmende: 0"
     }
+   ],
+   "tips": [
+    "Gehen Sie Zeile für Zeile vor. Wo tritt die Ausnahme auf, und welche Zeilen laufen danach noch?",
+    "`parseInt(\"drei\")` wirft eine Ausnahme. Der Rest des try-Blocks wird übersprungen, der catch-Block läuft, danach geht es normal weiter.",
+    [
+     {
+      "t": "p",
+      "x": "Die erste Zeile steht schon da. Welchen Wert hat teilnehmer noch?"
+     },
+     {
+      "t": "out",
+      "x": "Bitte eine Zahl\nTeilnehmende: ___"
+     }
+    ]
    ]
   },
   {
@@ -323,15 +335,35 @@ window.CONTENT["12.1-E19"] = {
      "out": "Wie viele Teilnehmende?\n> drei\nBitte eine ganze Zahl eingeben, zum Beispiel 3.\nWie viele Teilnehmende?\n> 3\nGesamtpreis: 1020.0 Euro"
     }
    ],
-   "hints": [
-    "Übernehmen Sie das Programm aus der Information."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "import java.util.Scanner;\n\npublic class Buchung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int teilnehmer = 0;\n        boolean ok = false;\n        do\n        {\n            System.out.println(\"Wie viele Teilnehmende?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                teilnehmer = Integer.parseInt(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n            }\n        }\n        while (!ok);\n        double preis = 340.0;\n        System.out.println(\"Gesamtpreis: \" + teilnehmer * preis + \" Euro\");\n    }\n}",
      "title": "Buchung.java"
     }
+   ],
+   "tips": [
+    "Übernehmen Sie das Programm aus der Information. Testen Sie danach zweimal: einmal mit Text, einmal mit einer Zahl.",
+    [
+     {
+      "t": "p",
+      "x": "Der Kern des Programms:"
+     },
+     {
+      "t": "code",
+      "code": "do\n{\n    System.out.println(\"Wie viele Teilnehmende?\");\n    String eingabe = sc.nextLine();\n    ___\n    {\n        teilnehmer = Integer.parseInt(eingabe);\n        ok = true;\n    }\n    ___ (___ e)\n    {\n        System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n    }\n}\nwhile (___);"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur der Kopf des catch-Blocks:"
+     },
+     {
+      "t": "code",
+      "code": "do\n{\n    System.out.println(\"Wie viele Teilnehmende?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        teilnehmer = Integer.parseInt(eingabe);\n        ok = true;\n    }\n    ___\n    {\n        System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n    }\n}\nwhile (!ok);"
+     }
+    ]
    ]
   },
   {
@@ -365,15 +397,16 @@ window.CONTENT["12.1-E19"] = {
      "num": 680
     }
    ],
-   "hints": [
-    "„2,5“ ist keine ganze Zahl – auch eine Ausnahme.",
-    "2 · 340 = 680."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) zweimal b) 680.0 Euro"
     }
+   ],
+   "tips": [
+    "Gehen Sie die drei Eingaben nacheinander durch. Welche lösen eine Ausnahme aus?",
+    "„zwei“ ist Text. „2,5“ ist keine ganze Zahl. Nur „2“ kann parseInt umwandeln. Danach endet die Schleife.",
+    "Der Hinweis erscheint bei „zwei“ und bei „2,5“. Der Gesamtpreis ist teilnehmer · 340.0. Wie viel ist das bei 2 Personen?"
    ]
   },
   {
@@ -418,10 +451,6 @@ window.CONTENT["12.1-E19"] = {
      "core": false
     }
    ],
-   "hints": [
-    "try und catch brauchen Blöcke.",
-    "Welche Ausnahme wirft parseInt?"
-   ],
    "solution": [
     {
      "t": "ul",
@@ -431,6 +460,11 @@ window.CONTENT["12.1-E19"] = {
       "Zeile 7: unnötig – parseInt wirft NumberFormatException"
      ]
     }
+   ],
+   "tips": [
+    "Prüfen Sie die Form von try und catch und die Art der Ausnahme.",
+    "try braucht geschweifte Klammern. catch braucht einen Typ und einen Variablennamen. parseInt wirft bei Text eine ganz bestimmte Ausnahme.",
+    "Zeile 1: Nach try fehlt `{ … }`. Zeile 3: Der Name fehlt: `catch (NumberFormatException e)`. Prüfen Sie Zeile 7 selbst: Welche Ausnahme löst ein Text aus?"
    ]
   },
   {
@@ -471,15 +505,43 @@ window.CONTENT["12.1-E19"] = {
      "out": "Wie viele Teilnehmende?\n> 3\nPreis pro Person?\n> 340.0\nGesamtpreis: 1020.0 Euro"
     }
    ],
-   "hints": [
-    "Zweite do-while-Schleife mit eigenem ok.",
-    "Double.parseDouble erwartet einen Punkt: 340.0"
-   ],
    "solution": [
+    {
+     "t": "p",
+     "x": "Der neue Teil ersetzt die feste Zeile `double preis = 340.0;`:"
+    },
     {
      "t": "code",
      "code": "double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = Double.parseDouble(eingabe);\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);"
+    },
+    {
+     "t": "code",
+     "code": "import java.util.Scanner;\n\npublic class Buchung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int teilnehmer = 0;\n        boolean ok = false;\n        do\n        {\n            System.out.println(\"Wie viele Teilnehmende?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                teilnehmer = Integer.parseInt(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n            }\n        }\n        while (!ok);\n        double preis = 0;\n        ok = false;\n        do\n        {\n            System.out.println(\"Preis pro Person?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                preis = Double.parseDouble(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n            }\n        }\n        while (!ok);\n        System.out.println(\"Gesamtpreis: \" + teilnehmer * preis + \" Euro\");\n    }\n}",
+     "title": "Buchung.java (vollständig)"
     }
+   ],
+   "tips": [
+    "Sie bauen dieselbe Absicherung ein zweites Mal ein – diesmal für den Preis.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = ___;\n        ok = true;\n    }\n    catch (___)\n    {\n        System.out.println(___);\n    }\n}\nwhile (___);"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die Umwandlung des Textes:"
+     },
+     {
+      "t": "code",
+      "code": "double preis = 0;\nok = false;\ndo\n{\n    System.out.println(\"Preis pro Person?\");\n    String eingabe = sc.nextLine();\n    try\n    {\n        preis = ___;\n        ok = true;\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n    }\n}\nwhile (!ok);"
+     }
+    ]
    ]
   },
   {
@@ -506,14 +568,34 @@ window.CONTENT["12.1-E19"] = {
      "q": "Ihre Lösung:"
     }
    ],
-   "hints": [
-    "ok = true nur, wenn teilnehmer >= 1 && teilnehmer <= 20."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    if (teilnehmer >= 1 && teilnehmer <= 20)\n    {\n        ok = true;\n    }\n    else\n    {\n        System.out.println(\"Bitte 1 bis 20 Teilnehmende.\");\n    }\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl eingeben.\");\n}"
     }
+   ],
+   "tips": [
+    "parseInt gelingt auch bei −3. Sie brauchen also eine zusätzliche Prüfung nach der Umwandlung.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst im try-Block:"
+     },
+     {
+      "t": "code",
+      "code": "teilnehmer = Integer.parseInt(eingabe);\nif (___)\n{\n    ok = true;\n}\nelse\n{\n    System.out.println(___);\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die Bedingung:"
+     },
+     {
+      "t": "code",
+      "code": "teilnehmer = Integer.parseInt(eingabe);\nif (___)   // 1 bis 20\n{\n    ok = true;\n}\nelse\n{\n    System.out.println(\"Bitte 1 bis 20 Teilnehmende.\");\n}"
+     }
+    ]
    ]
   },
   {
@@ -539,14 +621,16 @@ window.CONTENT["12.1-E19"] = {
      "q": "Ihre Beurteilung:"
     }
    ],
-   "hints": [
-    "Woher kommt eine NullPointerException meistens?"
-   ],
    "solution": [
     {
      "t": "p",
      "x": "Fehleingaben von außen (Text statt Zahl) fängt man ab. Programmierfehler wie eine NullPointerException vermeidet man besser durch Prüfungen (if (r != null)) – sie mit catch zu verstecken, würde den eigentlichen Fehler verschleiern."
     }
+   ],
+   "tips": [
+    "Woher kommt eine NumberFormatException, woher eine NullPointerException? Von außen oder aus dem eigenen Code?",
+    "Eine falsche Eingabe kann jeder Nutzer machen. Eine NullPointerException entsteht meist, weil im Programm ein Objekt fehlt – also durch einen Programmierfehler.",
+    "Fehleingaben von außen fängt man ab. Eine NullPointerException vermeidet man besser vorher mit `if (a != null)`. Begründen Sie: Was würde ein catch hier verstecken?"
    ]
   }
  ],

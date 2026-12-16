@@ -193,14 +193,16 @@ window.CONTENT["12.1-E20"] = {
      ]
     }
    ],
-   "hints": [
-    "Eingabe oder Meldung?"
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) showInputDialog b) showMessageDialog c) null"
     }
+   ],
+   "tips": [
+    "Soll jemand etwas eintippen oder nur etwas lesen?",
+    "showInputDialog: Fenster mit Eingabefeld, liefert Text. showMessageDialog: Fenster mit Meldung und OK-Knopf.",
+    "a) Eintippen: showInputDialog. b) Anzeigen: showMessageDialog. Und c)? Bei „Abbrechen“ gibt es keinen Text."
    ]
   },
   {
@@ -245,14 +247,34 @@ window.CONTENT["12.1-E20"] = {
      ]
     }
    ],
-   "hints": [
-    "String name = JOptionPane.showInputDialog(\"Ihr Name?\");"
-   ],
    "solution": [
     {
      "t": "code",
      "code": "import javax.swing.JOptionPane;\n\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.showInputDialog(\"Ihr Name?\");\n        JOptionPane.showMessageDialog(null, \"Willkommen bei wheresoft, \" + name + \"!\");\n    }\n}"
     }
+   ],
+   "tips": [
+    "Zwei Fenster: erst eins mit Eingabefeld, dann eins mit Meldung. Denken Sie an den Import.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "import ___;\n\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.___(\"Ihr Name?\");\n        JOptionPane.___(null, \"Willkommen bei wheresoft, \" + name + \"!\");\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur das Meldungsfenster:"
+     },
+     {
+      "t": "code",
+      "code": "import javax.swing.JOptionPane;\n\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.showInputDialog(\"Ihr Name?\");\n        ___   // Meldung: Willkommen bei wheresoft, …!\n    }\n}"
+     }
+    ]
    ]
   },
   {
@@ -304,15 +326,17 @@ window.CONTENT["12.1-E20"] = {
      "num": 1360
     }
    ],
-   "hints": [
-    "2 · 680 = 1360."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "import javax.swing.JOptionPane;\n\npublic class BuchungsFenster\n{\n    public static void main(String[] args)\n    {\n        String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n        double[] preise = {340.0, 680.0, 190.0};\n        String kurs = (String) JOptionPane.showInputDialog(null, \"Welche Schulung?\", \"Schulungsbuchung\",\n                JOptionPane.QUESTION_MESSAGE, null, kurse, kurse[0]);\n        if (kurs == null)\n        {\n            return;   // Abbrechen gedrückt\n        }\n        int nr = 0;\n        for (int i = 0; i < kurse.length; i++)\n        {\n            if (kurse[i].equals(kurs))\n            {\n                nr = i;\n            }\n        }\n        String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\n        try\n        {\n            int teilnehmer = Integer.parseInt(eingabe);\n            JOptionPane.showMessageDialog(null, kurs + \": \" + teilnehmer + \" Personen, \" + teilnehmer * preise[nr] + \" Euro\");\n        }\n        catch (NumberFormatException e)\n        {\n            JOptionPane.showMessageDialog(null, \"Bitte eine ganze Zahl eingeben.\");\n        }\n    }\n}",
      "title": "BuchungsFenster.java"
     }
+   ],
+   "tips": [
+    "Übernehmen Sie das Programm aus der Information. Testen Sie erst mit einer Zahl, dann mit „zwei“.",
+    "Das Programm sucht die Stelle des gewählten Kurses in `kurse` und nimmt den Preis an derselben Stelle aus `preise`. Kassensystem Start steht an Stelle 1.",
+    "Der Preis für Kassensystem Start ist 680.0. Rechnen Sie teilnehmer · preise[nr] für 2 Teilnehmende."
    ]
   },
   {
@@ -353,9 +377,6 @@ window.CONTENT["12.1-E20"] = {
      "q": "Wie sollte das Programm reagieren? Schreiben Sie die Ergänzung."
     }
    ],
-   "hints": [
-    "Prüfen Sie eingabe == null vor parseInt."
-   ],
    "solution": [
     {
      "t": "p",
@@ -365,6 +386,20 @@ window.CONTENT["12.1-E20"] = {
      "t": "code",
      "code": "if (eingabe == null)\n{\n    JOptionPane.showMessageDialog(null, \"Buchung abgebrochen.\");\n    return;\n}"
     }
+   ],
+   "tips": [
+    "Was liefert showInputDialog bei „Abbrechen“? Und was macht parseInt damit?",
+    "Bei „Abbrechen“ kommt null zurück. `parseInt(null)` wirft eine NumberFormatException – die Meldung „Bitte eine ganze Zahl“ passt dann aber nicht. Prüfen Sie deshalb vorher.",
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die Bedingung:"
+     },
+     {
+      "t": "code",
+      "code": "if (___)\n{\n    JOptionPane.showMessageDialog(null, \"Buchung abgebrochen.\");\n    return;\n}\nint teilnehmer = Integer.parseInt(eingabe);"
+     }
+    ]
    ]
   },
   {
@@ -407,10 +442,6 @@ window.CONTENT["12.1-E20"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Paketname genau prüfen.",
-    "Rückgabetyp von showInputDialog?"
-   ],
    "solution": [
     {
      "t": "ul",
@@ -421,6 +452,11 @@ window.CONTENT["12.1-E20"] = {
       "Zeile 4: `kurs.equals(\"Excel Grundlagen\")`"
      ]
     }
+   ],
+   "tips": [
+    "Prüfen Sie den Import, den Rückgabetyp von showInputDialog, die Werte in den Klammern von showMessageDialog und den Textvergleich.",
+    "Achten Sie auf den Paketnamen, auf den Datentyp der Eingabe, auf das erste Argument und auf das ==.",
+    "Zeile 1: `javax.swing`. Zeile 2: showInputDialog liefert einen String – erst speichern, dann parseInt. Zeile 3: Das erste Argument ist null. Und Zeile 4: Wie vergleicht man Texte?"
    ]
   },
   {
@@ -460,14 +496,34 @@ window.CONTENT["12.1-E20"] = {
      ]
     }
    ],
-   "hints": [
-    "showConfirmDialog liefert eine Zahl; JOptionPane.YES_OPTION steht für „Ja“."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "int antwort = JOptionPane.showConfirmDialog(null, \"Jetzt verbindlich buchen?\");\nif (antwort == JOptionPane.YES_OPTION)\n{\n    JOptionPane.showMessageDialog(null, \"Gebucht: \" + kurs + \", \" + teilnehmer + \" Personen.\");\n}\nelse\n{\n    JOptionPane.showMessageDialog(null, \"Nicht gebucht.\");\n}"
     }
+   ],
+   "tips": [
+    "Vor der Erfolgsmeldung fragt ein Fenster „Ja oder Nein?“. Nur bei „Ja“ folgt die Bestätigung.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "int antwort = JOptionPane.showConfirmDialog(null, ___);\nif (___)\n{\n    JOptionPane.showMessageDialog(null, \"Gebucht: \" + kurs + \", \" + teilnehmer + \" Personen.\");\n}\nelse\n{\n    ___\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die Bedingung:"
+     },
+     {
+      "t": "code",
+      "code": "int antwort = JOptionPane.showConfirmDialog(null, \"Jetzt verbindlich buchen?\");\nif (___)   // „Ja“ gedrückt\n{\n    JOptionPane.showMessageDialog(null, \"Gebucht: \" + kurs + \", \" + teilnehmer + \" Personen.\");\n}\nelse\n{\n    JOptionPane.showMessageDialog(null, \"Nicht gebucht.\");\n}"
+     }
+    ]
    ]
   },
   {
@@ -493,14 +549,16 @@ window.CONTENT["12.1-E20"] = {
      "q": "Ihre Bewertung:"
     }
    ],
-   "hints": [
-    "Denken Sie an Tippfehler, Übersicht und Geschwindigkeit."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "Fenster: vertraut, Auswahlliste verhindert Tippfehler, Abbrechen möglich. Terminal: schneller für Geübte, einfacher zu programmieren und zu testen. Für das Team ist das Fenster besser."
     }
+   ],
+   "tips": [
+    "Denken Sie an Tippfehler, Übersicht und Geschwindigkeit – für Frau Demirs Team und für die Entwicklung.",
+    "Fenster: vertraut, Auswahllisten verhindern Tippfehler. Terminal: schnell für Geübte, leicht zu testen. Finden Sie für jede Seite ein weiteres Argument.",
+    "Fenster: vertraut, Auswahlliste gegen Tippfehler, Abbrechen möglich. Terminal: schneller für Geübte, einfacher zu programmieren. Bewerten Sie jetzt: Was passt besser zu Frau Demirs Team?"
    ]
   }
  ],

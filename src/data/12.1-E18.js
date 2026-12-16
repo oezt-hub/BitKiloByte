@@ -226,14 +226,16 @@ window.CONTENT["12.1-E18"] = {
      "num": 0
     }
    ],
-   "hints": [
-    "Schauen Sie in die überschriebenen Methoden."
-   ],
    "solution": [
     {
      "t": "p",
      "x": "a) 3 b) 5 c) 0"
     }
+   ],
+   "tips": [
+    "Suchen Sie in jeder Unterklasse die Methode `berechneRabattProzent()`. Welche Zahl gibt sie zurück?",
+    "Firmenkunde gibt immer dieselbe Zahl zurück. Privatkunde entscheidet mit if nach `ersteBestellung`.",
+    "a) 3. b) ersteBestellung ist true, also gilt der if-Zweig: 5. Und c)? Dann wird der if-Zweig übersprungen."
    ]
   },
   {
@@ -267,15 +269,25 @@ window.CONTENT["12.1-E18"] = {
      ]
     }
    ],
-   "hints": [
-    "680 · 0,97 = 659,60; 680 · 0,95 = 646,00.",
-    "Nur der Firmenkunde zeigt die USt-IdNr."
-   ],
    "solution": [
     {
      "t": "out",
      "x": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"
     }
+   ],
+   "tips": [
+    "Die Schleife läuft dreimal. Jeder Kunde zeigt erst seine Daten, dann den Preis. Fragen Sie bei jedem: Welche Version von `anzeigen()` läuft, welcher Rabatt gilt?",
+    "Nur Firmenkunde hat ein eigenes `anzeigen()` mit USt-IdNr. Die Rabatte sind 3 %, 5 % und 0 % auf 680 €.",
+    [
+     {
+      "t": "p",
+      "x": "So beginnt die Ausgabe. Ergänzen Sie die Preise der Privatkunden:"
+     },
+     {
+      "t": "out",
+      "x": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: ___ Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: ___ Euro"
+     }
+    ]
    ]
   },
   {
@@ -329,15 +341,35 @@ window.CONTENT["12.1-E18"] = {
      ]
     }
    ],
-   "hints": [
-    "Kunde: public abstract class Kunde und public abstract double berechneRabattProzent();"
-   ],
    "solution": [
     {
      "t": "code",
      "code": "public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        super(kundennr, name, ort);\n        this.ersteBestellung = ersteBestellung;\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        if (ersteBestellung)\n        {\n            return 5;\n        }\n        return 0;\n    }\n}",
      "title": "Privatkunde.java"
     }
+   ],
+   "tips": [
+    "Drei Stellen: Kunde wird abstrakt, Kunde bekommt die abstrakte Methode und `berechnePreis`, jede Unterklasse überschreibt die Methode.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst für Privatkunde:"
+     },
+     {
+      "t": "code",
+      "code": "@Override\npublic ___ berechneRabattProzent()\n{\n    if (___)\n    {\n        return ___;\n    }\n    return ___;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur der Methodenkopf:"
+     },
+     {
+      "t": "code",
+      "code": "@Override\n___   // genau derselbe Kopf wie in Kunde, aber ohne abstract\n{\n    if (ersteBestellung)\n    {\n        return 5;\n    }\n    return 0;\n}"
+     }
+    ]
    ]
   },
   {
@@ -383,14 +415,16 @@ window.CONTENT["12.1-E18"] = {
      ]
     }
    ],
-   "hints": [
-    "340 · 97 / 100 = 329,8"
-   ],
    "solution": [
     {
      "t": "p",
      "x": "329.8 · 323.0 · 340.0"
     }
+   ],
+   "tips": [
+    "Bestimmen Sie erst den Rabatt der Kundenart, dann den Preis: Listenpreis · (100 − Rabatt) / 100.",
+    "Rabatte: Firmenkunde 3, Privatkunde mit erster Bestellung 5, sonst 0. Beispiel: 340 · 97 / 100 = 329,8.",
+    "Firmenkunde: 3.0 und 329.8. Privatkunde 603: 0.0 und 340.0. Rechnen Sie den Privatkunden 602 selbst: 340 · 95 / 100."
    ]
   },
   {
@@ -438,10 +472,6 @@ window.CONTENT["12.1-E18"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Abstrakte Methoden enden mit Semikolon.",
-    "Überschreiben heißt: gleicher Kopf."
-   ],
    "solution": [
     {
      "t": "ul",
@@ -451,6 +481,11 @@ window.CONTENT["12.1-E18"] = {
       "Zeile 10: `new Firmenkunde(…)` oder `new Privatkunde(…)`"
      ]
     }
+   ],
+   "tips": [
+    "Prüfen Sie die abstrakte Methode, den Kopf der überschreibenden Methode und die letzte Zeile.",
+    "Abstrakte Methoden haben keinen Rumpf. Überschreiben heißt: genau gleicher Kopf. Von abstrakten Klassen gibt es keine Objekte.",
+    "Zeile 3: Die abstrakte Methode endet mit `;` statt mit einem Rumpf. Zeile 10: `new Kunde(…)` geht nicht. Vergleichen Sie für den dritten Fehler den Rückgabetyp in Zeile 3 und Zeile 8."
    ]
   },
   {
@@ -496,15 +531,35 @@ window.CONTENT["12.1-E18"] = {
      "out": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"
     }
    ],
-   "hints": [
-    "In eine ArrayList<Kunde> passen Firmen- und Privatkunden."
-   ],
    "solution": [
     {
      "t": "code",
      "code": "import java.util.ArrayList;\n\npublic class KundenTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\n        kunden.add(new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true));\n        kunden.add(new Privatkunde(603, \"Tim Weber\", \"Bonn\", false));\n        for (Kunde k : kunden)\n        {\n            k.anzeigen();\n            System.out.println(\"   Schulung Kassensystem: \" + k.berechnePreis(680.0) + \" Euro\");\n        }\n    }\n}",
      "title": "KundenTest.java"
     }
+   ],
+   "tips": [
+    "Eine Liste vom Typ Kunde nimmt Firmen- und Privatkunden auf. Eine for-each-Schleife fragt jeden Kunden nach Daten und Preis.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "ArrayList<___> kunden = new ArrayList<___>();\nkunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\nkunden.add(___);\nkunden.add(___);\nfor (___ k : kunden)\n{\n    k.anzeigen();\n    System.out.println(\"   Schulung Kassensystem: \" + ___ + \" Euro\");\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur der Preis in der Schleife:"
+     },
+     {
+      "t": "code",
+      "code": "ArrayList<Kunde> kunden = new ArrayList<Kunde>();\nkunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\nkunden.add(new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true));\nkunden.add(new Privatkunde(603, \"Tim Weber\", \"Bonn\", false));\nfor (Kunde k : kunden)\n{\n    k.anzeigen();\n    System.out.println(\"   Schulung Kassensystem: \" + ___ + \" Euro\");\n}"
+     }
+    ]
    ]
   },
   {
@@ -530,14 +585,16 @@ window.CONTENT["12.1-E18"] = {
      "q": "Ihre Beurteilung:"
     }
    ],
-   "hints": [
-    "Was passiert, wenn jemand eine neue Kundenart anlegt und die Methode vergisst?"
-   ],
    "solution": [
     {
      "t": "p",
      "x": "Dann könnte man „allgemeine“ Kunden ohne Kundenart anlegen, und eine neue Unterklasse, die das Überschreiben vergisst, bekäme stillschweigend 0 % Rabatt. Die abstrakte Methode zwingt jede Unterklasse, eine Regel festzulegen."
     }
+   ],
+   "tips": [
+    "Stellen Sie sich vor, Kunde ist nicht abstrakt und gibt 0 zurück. Was könnte man dann erzeugen? Und was passiert bei einer neuen Kundenart?",
+    "Zwei Gedanken: Man könnte Objekte von Kunde erzeugen – ohne Kundenart. Und eine neue Unterklasse könnte das Überschreiben vergessen.",
+    "Erstens wären „allgemeine“ Kunden ohne Kundenart möglich. Zweitens bekäme eine Unterklasse ohne eigene Methode stillschweigend 0 % Rabatt. Beurteilen Sie jetzt: Was leistet abstract dagegen?"
    ]
   },
   {
@@ -564,9 +621,6 @@ window.CONTENT["12.1-E18"] = {
      "q": "Ihr Code und Ihre Beobachtung (welche Klassen mussten Sie ändern?):"
     }
    ],
-   "hints": [
-    "Nur eine neue Klasse und eine Zeile im Test."
-   ],
    "solution": [
     {
      "t": "code",
@@ -576,6 +630,29 @@ window.CONTENT["12.1-E18"] = {
      "t": "p",
      "x": "Kunde und KundenTest-Schleife bleiben unverändert – die Schleife kann die neue Kundenart sofort verarbeiten (680 € → 612.0 €)."
     }
+   ],
+   "tips": [
+    "Sie brauchen eine neue Unterklasse und eine Zeile im Test. Kunde und die Schleife bleiben gleich.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class Schulkunde extends Kunde\n{\n    public Schulkunde(int kundennr, String name, String ort)\n    {\n        ___\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        ___\n    }\n}\n\n// im Test:\nkunden.add(new Schulkunde(___));"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlt nur die Rabattregel. Notieren Sie danach, welche Klassen Sie ändern mussten."
+     },
+     {
+      "t": "code",
+      "code": "public class Schulkunde extends Kunde\n{\n    public Schulkunde(int kundennr, String name, String ort)\n    {\n        super(kundennr, name, ort);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        ___\n    }\n}\n\n// im Test:\nkunden.add(new Schulkunde(604, \"Gesamtschule Rheinblick\", \"Köln\"));"
+     }
+    ]
    ]
   }
  ],

@@ -30,6 +30,6 @@ window.LEHRKRAFT["12.1-E17"] = {
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
  "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-kunden“.",
- "stolpersteine": "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Rechnung extends Kunde).",
+ "stolpersteine": "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).",
  "qa": []
 };

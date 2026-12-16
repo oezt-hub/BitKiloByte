@@ -159,5 +159,61 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "public class Firmenkunde extends Kunde\n{\n    public Firmenkunde(int kundennr, String name, String ort, String ustId)\n    {\n        super(kundennr, name, ort);\n        this.ustId = ustId;\n    }\n}", q: "Was macht super(…)?", a: "Es ruft den Konstruktor der Oberklasse Kunde auf, der kundennr, name und ort setzt." }
   };
+  /* Drei Tipps je Aufgabe (Richtung, Gerüst, Fast-Lösung). Ersetzt die alten hints. */
+  const TIPS = {
+    "12.1-E17": {
+      A1: ["Was alle Kunden haben, steht in der Oberklasse. Was nur eine Kundenart hat, steht in der Unterklasse.",
+        "Lesen Sie `Firmenkunde extends Kunde` als „Firmenkunde erweitert Kunde“. Welche Klasse ist die allgemeine, welche die besondere?",
+        "a) kundennr, name und ort haben alle Kunden: Oberklasse. b) ustId hat nur der Firmenkunde: Unterklasse. c) Hinter extends steht die Oberklasse. Bleibt d): Welche Klasse „ist ein Kunde“?"],
+      A2: ["Firmenkunde hat selbst kein `anzeigen()`. Wo steht die Methode dann?",
+        [p("`anzeigen()` ist von Kunde geerbt. Sie gibt eine Zeile in diesem Aufbau aus:"), code("kundennr + \" \" + name + \", \" + ort")],
+        [p("Die erste Zeile steht schon da. Was gibt `getUstId()` zurück?"), out("601 Café Morgenrot, Bonn\n___")]],
+      A3: ["Privatkunde ist genauso aufgebaut wie Firmenkunde. Nur das eigene Attribut ist anders: `boolean ersteBestellung`.",
+        [p("Das Gerüst:"), code("public class Privatkunde ___ Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        ___(kundennr, name, ort);\n        this.ersteBestellung = ___;\n    }\n}")],
+        [p("Fast fertig. Es fehlt nur noch die erste Anweisung im Konstruktor:"), code("public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        ___   // die drei gemeinsamen Werte an Kunde weitergeben\n        this.ersteBestellung = ersteBestellung;\n    }\n}")]],
+      A4: ["Fragen Sie bei jedem Aufruf: Hat die Klasse der Variablen diese Methode – selbst oder geerbt?",
+        "Kunde kennt nur kundennr, name, ort und `anzeigen()`. Firmenkunde hat alles von Kunde und dazu ustId und `getUstId()`.",
+        "a) geht, weil `anzeigen()` geerbt ist. b) Fehler: Kunde hat kein `getUstId()`. c) geht. Und d): Darf ein Firmenkunde in einer Variablen vom Typ Kunde stehen? Denken Sie an „ist ein“."],
+      A5: ["Prüfen Sie drei Dinge: die Schreibweise der Schlüsselwörter, die Reihenfolge im Konstruktor und den Zugriff auf die Attribute der Oberklasse.",
+        "Ein Fehler steckt in der ersten Zeile, einer im Konstruktor und einer in der Kommentarzeile ganz unten.",
+        "Zeile 1: Das Schlüsselwort heißt `extends`. Zeile 10: Mit private kommt die Unterklasse nicht an name heran. Im Konstruktor: Welche Anweisung muss ganz oben stehen?"],
+      A6: ["Sie brauchen drei Objekte und dreimal `anzeigen()`. Die Daten stehen in der Aufgabe und im Material.",
+        [p("Das Gerüst:"), code("Firmenkunde f = new Firmenkunde(601, ___, ___, ___);\nPrivatkunde p1 = new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", ___);\nPrivatkunde p2 = ___;\nf.anzeigen();\n___")],
+        [p("Fast fertig. Es fehlt nur der zweite Privatkunde:"), code("Firmenkunde f = new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\");\nPrivatkunde p1 = new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true);\nPrivatkunde p2 = ___;   // 603 Tim Weber, Bonn, keine erste Bestellung\nf.anzeigen();\np1.anzeigen();\np2.anzeigen();")]],
+      A7: ["Bilden Sie für jedes Paar zwei Sätze: „Ein … ist ein …“ und „Ein … hat einen …“. Welcher Satz stimmt?",
+        "„Ist ein“ bedeutet Vererbung (extends). „Hat ein“ bedeutet Assoziation (ein Attribut). Beispiel: Ein Firmenkunde ist ein Kunde.",
+        "a) Vererbung: Ein Firmenkunde ist ein Kunde. b) Ein Artikel ist kein Lieferant, er hat einen: Assoziation. Entscheiden und begründen Sie c) genauso."],
+      A8: ["Eine Schule ist ein Kunde. Gehen Sie vor wie beim Firmenkunden – nur das eigene Attribut ändert sich.",
+        [p("Im Diagramm: neue Klasse Schulkunde mit `- schulnummer : String` und einem Vererbungspfeil zu Kunde. Im Code:"), code("public class Schulkunde ___ Kunde\n{\n    private String schulnummer;\n\n    public Schulkunde(___)\n    {\n        ___\n        this.schulnummer = schulnummer;\n    }\n}")],
+        [p("Fast fertig. Es fehlt nur die erste Anweisung im Konstruktor:"), code("public class Schulkunde extends Kunde\n{\n    private String schulnummer;\n\n    public Schulkunde(int kundennr, String name, String ort, String schulnummer)\n    {\n        ___\n        this.schulnummer = schulnummer;\n    }\n}")]]
+    },
+    "12.1-E18": {
+      A1: ["Suchen Sie in jeder Unterklasse die Methode `berechneRabattProzent()`. Welche Zahl gibt sie zurück?",
+        "Firmenkunde gibt immer dieselbe Zahl zurück. Privatkunde entscheidet mit if nach `ersteBestellung`.",
+        "a) 3. b) ersteBestellung ist true, also gilt der if-Zweig: 5. Und c)? Dann wird der if-Zweig übersprungen."],
+      A2: ["Die Schleife läuft dreimal. Jeder Kunde zeigt erst seine Daten, dann den Preis. Fragen Sie bei jedem: Welche Version von `anzeigen()` läuft, welcher Rabatt gilt?",
+        "Nur Firmenkunde hat ein eigenes `anzeigen()` mit USt-IdNr. Die Rabatte sind 3 %, 5 % und 0 % auf 680 €.",
+        [p("So beginnt die Ausgabe. Ergänzen Sie die Preise der Privatkunden:"), out("601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: ___ Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: ___ Euro")]],
+      A3: ["Drei Stellen: Kunde wird abstrakt, Kunde bekommt die abstrakte Methode und `berechnePreis`, jede Unterklasse überschreibt die Methode.",
+        [p("Das Gerüst für Privatkunde:"), code("@Override\npublic ___ berechneRabattProzent()\n{\n    if (___)\n    {\n        return ___;\n    }\n    return ___;\n}")],
+        [p("Fast fertig. Es fehlt nur der Methodenkopf:"), code("@Override\n___   // genau derselbe Kopf wie in Kunde, aber ohne abstract\n{\n    if (ersteBestellung)\n    {\n        return 5;\n    }\n    return 0;\n}")]],
+      A4: ["Bestimmen Sie erst den Rabatt der Kundenart, dann den Preis: Listenpreis · (100 − Rabatt) / 100.",
+        "Rabatte: Firmenkunde 3, Privatkunde mit erster Bestellung 5, sonst 0. Beispiel: 340 · 97 / 100 = 329,8.",
+        "Firmenkunde: 3.0 und 329.8. Privatkunde 603: 0.0 und 340.0. Rechnen Sie den Privatkunden 602 selbst: 340 · 95 / 100."],
+      A5: ["Prüfen Sie die abstrakte Methode, den Kopf der überschreibenden Methode und die letzte Zeile.",
+        "Abstrakte Methoden haben keinen Rumpf. Überschreiben heißt: genau gleicher Kopf. Von abstrakten Klassen gibt es keine Objekte.",
+        "Zeile 3: Die abstrakte Methode endet mit `;` statt mit einem Rumpf. Zeile 10: `new Kunde(…)` geht nicht. Vergleichen Sie für den dritten Fehler den Rückgabetyp in Zeile 3 und Zeile 8."],
+      A6: ["Eine Liste vom Typ Kunde nimmt Firmen- und Privatkunden auf. Eine for-each-Schleife fragt jeden Kunden nach Daten und Preis.",
+        [p("Das Gerüst:"), code("ArrayList<___> kunden = new ArrayList<___>();\nkunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\nkunden.add(___);\nkunden.add(___);\nfor (___ k : kunden)\n{\n    k.anzeigen();\n    System.out.println(\"   Schulung Kassensystem: \" + ___ + \" Euro\");\n}")],
+        [p("Fast fertig. Es fehlt nur der Preis in der Schleife:"), code("ArrayList<Kunde> kunden = new ArrayList<Kunde>();\nkunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\nkunden.add(new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true));\nkunden.add(new Privatkunde(603, \"Tim Weber\", \"Bonn\", false));\nfor (Kunde k : kunden)\n{\n    k.anzeigen();\n    System.out.println(\"   Schulung Kassensystem: \" + ___ + \" Euro\");\n}")]],
+      A7: ["Stellen Sie sich vor, Kunde ist nicht abstrakt und gibt 0 zurück. Was könnte man dann erzeugen? Und was passiert bei einer neuen Kundenart?",
+        "Zwei Gedanken: Man könnte Objekte von Kunde erzeugen – ohne Kundenart. Und eine neue Unterklasse könnte das Überschreiben vergessen.",
+        "Erstens wären „allgemeine“ Kunden ohne Kundenart möglich. Zweitens bekäme eine Unterklasse ohne eigene Methode stillschweigend 0 % Rabatt. Beurteilen Sie jetzt: Was leistet abstract dagegen?"],
+      A8: ["Sie brauchen eine neue Unterklasse und eine Zeile im Test. Kunde und die Schleife bleiben gleich.",
+        [p("Das Gerüst:"), code("public class Schulkunde extends Kunde\n{\n    public Schulkunde(int kundennr, String name, String ort)\n    {\n        ___\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        ___\n    }\n}\n\n// im Test:\nkunden.add(new Schulkunde(___));")],
+        [p("Fast fertig. Es fehlt nur die Rabattregel. Notieren Sie danach, welche Klassen Sie ändern mussten."), code("public class Schulkunde extends Kunde\n{\n    public Schulkunde(int kundennr, String name, String ort)\n    {\n        super(kundennr, name, ort);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        ___\n    }\n}\n\n// im Test:\nkunden.add(new Schulkunde(604, \"Gesamtschule Rheinblick\", \"Köln\"));")]]
+    }
+  };
+  Object.keys(TIPS).forEach((id) => sheets[id][0].aufgaben.forEach((t) => { if (TIPS[id][t.id]) { t.tips = TIPS[id][t.id]; delete t.hints; } }));
   return { rid: "12.1-Z1", haupt: haupt, sheets: sheets, blatt: blatt };
 };
