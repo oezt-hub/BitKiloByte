@@ -1,0 +1,41 @@
+/* 12.2-A6 – Hinweise für die Lehrkraft */
+window.LEHRKRAFT = window.LEHRKRAFT || {};
+window.LEHRKRAFT["12.2-A6"] = {
+ "ziel": "Die Lernenden formulieren SQL-Anweisungen zu Testfällen (DDL, DML, Abfragen), prüfen sie automatisch gegen den Datenbestand und erklären sie im Rahmen der Abnahme durch den Auftraggeber.",
+ "ablauf": [
+  {
+   "l": "Code des Tages",
+   "m": 5,
+   "so": "Partnerarbeit",
+   "x": "Ein früheres Thema wiederholen und erklären."
+  },
+  {
+   "l": "Ablauf der Abnahme",
+   "m": 10,
+   "so": "Plenum",
+   "x": "Checkliste „Fertig ist es, wenn …“ zeigen. Ablauf an die Tafel: testen – Mängel notieren – übergeben – Rückfragen beantworten – nachbessern. Klarstellen: Die Abnahme ist keine Klassenarbeit und gibt keine Note."
+  },
+  {
+   "l": "Abnahme im Rollenspiel",
+   "m": 55,
+   "so": "Partnerarbeit: Entwickler/in und Auftraggeber/in",
+   "x": "Aufgaben 1 bis 5. Nach jedem Abschnitt Rollen tauschen. Die Lehrkraft spielt bei zwei oder drei Paaren kurz den Auftraggeber und stellt eine Rückfrage aus Aufgabe 5."
+  },
+  {
+   "l": "Übergabe im Plenum",
+   "m": 12,
+   "so": "Plenum",
+   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+  },
+  {
+   "l": "Mängelliste und Reflexion",
+   "m": 8,
+   "so": "Einzelarbeit",
+   "x": "Jede und jeder notiert, was bis zur nächsten Reihe nachgearbeitet wird. Exit-Ticket."
+  }
+ ],
+ "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
+ "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+ "stolpersteine": "WHERE bei UPDATE/DELETE vergessen. Löschreihenfolge bei Fremdschlüsseln. Texte ohne Anführungszeichen. ORDER BY vor WHERE.",
+ "qa": []
+};

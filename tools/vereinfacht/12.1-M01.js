@@ -1,0 +1,22 @@
+module.exports = {
+  "info.1.blocks.1.cap": "Klassendiagramm der Klasse Rechnung (noch ohne Datentypen)",
+  "info.3.blocks.0.items.2": "Doppelklicken Sie auf die Klasse. Der Editor geht auf. Löschen Sie die Vorlage. Nur das Grundgerüst bleibt stehen.",
+  "aufgaben.0.items.0.q": "Rechnung als Bauplan für alle Rechnungen",
+  "aufgaben.0.hints.0": "Der Bauplan gilt für alle Rechnungen. Ein Objekt ist genau eine Rechnung.",
+  "aufgaben.0.hints.1": "Ein Attribut ist der Name einer Eigenschaft, zum Beispiel `kunde`. Ein Attributwert gehört zu einer bestimmten Rechnung, zum Beispiel „Blumenhaus Tulpe“.",
+  "aufgaben.1.items.2.opts.0": "Man kann ihn immer aus dem Netto ausrechnen. Zwei gespeicherte Beträge könnten sich widersprechen.",
+  "aufgaben.1.hints.0": "Punkt 1 der E-Mail nennt die Angaben.",
+  "aufgaben.1.hints.1": "Denken Sie an die falsche Rechnung 1007: Das Netto war richtig, das Brutto war falsch.",
+  "aufgaben.2.hints.1": "Schreiben Sie die Namen ohne Umlaute und ohne Leerzeichen: nummer, kunde, netto, bezahlt.",
+  "aufgaben.3.items.0.q": "Fügen Sie Ihr Grundgerüst hier ein. Dann können Sie es prüfen:",
+  "aufgaben.3.hints.0": "Menü **Projekt → Neues Projekt**. Dann „Neue Klasse“.",
+  "aufgaben.3.hints.1": "Es bleiben nur drei Zeilen übrig: `public class Rechnung`, `{` und `}`.",
+  "aufgaben.4.items.1.q": "Die Datei heißt `Rechnungen.java`. Die Klasse heißt `Rechnung`. Was passiert?",
+  "aufgaben.4.items.1.opts.0": "BlueJ meldet einen Fehler. Klasse und Datei müssen gleich heißen.",
+  "aufgaben.4.hints.0": "Vergleichen Sie jedes Zeichen mit dem Grundgerüst in der Information.",
+  "aufgaben.4.hints.1": "Achten Sie auf große und kleine Buchstaben. Und auf die Form der Klammer: `{ }` oder `( )`.",
+  "aufgaben.5.hints.0": "Fragen Sie sich: Steht die Angabe auf jeder Rechnung? Kann man sie aus anderen Angaben ausrechnen?",
+  "quiz.1.q": "Was bedeutet das Minus vor einem Attribut im Klassendiagramm?",
+  "quiz.1.opts.0": "privat: Nur die Klasse selbst darf den Wert direkt lesen und ändern.",
+  "reflexion.q": "Ein Auftrag beschreibt eine Sache. Woran erkennen Sie: Das wird ein Attribut? Und woran: Das wird eine Methode?"
+};

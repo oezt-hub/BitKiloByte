@@ -1,0 +1,20 @@
+module.exports = Object.assign(require("./_abnahme.js")("", "sql"), {
+  "ziel": "Sie schreiben die Abfragen für den Monatsbericht. Sie prüfen die Ergebnisse. Und Sie erklären der Geschäftsführerin jede Abfrage.",
+  "ichkann.0": "Ich kann Kennzahlen mit COUNT, SUM und GROUP BY berechnen.",
+  "ichkann.1": "Ich kann zwei Tabellen mit INNER JOIN verbinden.",
+  "ichkann.2": "Ich kann mit LEFT JOIN Datensätze finden, die keinen Partner haben.",
+  "info.1.blocks.1.x": "Frau Lindner will vier Kennzahlen. Jede Kennzahl ist eine Abfrage. ▶ Prüfen zeigt, ob Ihr Ergebnis stimmt.",
+  "aufgaben.0.items.0.list.1": "Man sieht, wie viele Rechnungen jeder Kunde hat.",
+  "aufgaben.0.items.0.list.2": "Offene Rechnungen stehen da – mit dem Namen der Firma.",
+  "aufgaben.0.items.0.list.4": "Jede Abfrage kann ich in ganzen Sätzen erklären.",
+  "aufgaben.1.items.1.q": "Kennzahl 2: Wie viele Rechnungen hat jeder Kunde? Zeigen Sie kundennr und Anzahl.",
+  "aufgaben.2.items.1.q": "Kennzahl 4: Welche Firmen haben noch nie eine Rechnung bekommen?",
+  "aufgaben.2.hints.1": "Kunden ohne Partner findet man mit LEFT JOIN und IS NULL.",
+  "aufgaben.3.items.0.q": "Erklären Sie Kennzahl 2 Zeile für Zeile. Stellen Sie sich vor, Frau Lindner sitzt vor Ihnen.",
+  "aufgaben.3.items.1.q": "Kennzahl 3: Erklären Sie die Bedingung nach ON.",
+  "aufgaben.3.hints.0": "Beginnen Sie mit einfachen Worten. Nennen Sie danach die Fachbegriffe: Gruppe, Aggregatfunktion, Verbund (JOIN).",
+  "aufgaben.4.items.0.q": "Kennzahl 4: Warum findet man diese Kunden nicht mit INNER JOIN?",
+  "aufgaben.4.items.1.q": "Frau Lindner fragt: „Warum steht der Firmenname nicht einfach in der Tabelle rechnung?“ Antworten Sie ihr.",
+  "aufgaben.4.hints.0": "Was macht INNER JOIN mit Kunden, die keine Rechnung haben?",
+  "quiz.2.q": "INNER JOIN von kunde und rechnung: Welche Kunden zeigt er?"
+});

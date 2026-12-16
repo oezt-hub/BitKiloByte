@@ -1,0 +1,124 @@
+/* Reihenplan, Phasen der vollständigen Handlung und Kompetenzen.
+   - folge: Reihenfolge der Doppelstunden (Vorschlag). Einträge sind Blatt-IDs oder Puffer/Wiederholungen
+     { key, typ: "puffer" | "wdh", r: Reihe, t: Text, ids: wiederholte Blätter, min: 45 für Einzelstunden }.
+     Ohne Datum: Jede Doppelstunde hat ein freies Textfeld, das die Lehrkraft beschreiben oder leer lassen kann.
+   - klassen: je Kurs eigene Reihenfolge, Stelle „Hier sind wir“ und Texte (Änderungen der Lehrkraft bleiben auf dem Gerät)
+   - schritte: je Blatt das Teilproblem (a), der Beitrag zum Handlungsprodukt (b), die Phasen der vollständigen Handlung (vh)
+     und die Kompetenzen (k) laut Bildungsplan */
+window.PLAN = {
+  schuljahr: "2026/27",
+  folge: [
+    "12.1-M01", "12.1-M02", "12.1-M03", "12.1-M04", "12.1-M05", "12.1-A1",
+    "12.1-M07", "12.1-M08", "12.1-M09", "12.1-A2",
+    "12.1-M10", "12.1-M11", "12.1-M12", "12.1-M12b", "12.1-A3",
+    "12.1-M13", "12.1-M21", "12.1-M15", "12.1-M16", "12.1-A4",
+    "12.1-M17", "12.1-M18", "12.1-M19", "12.1-M20",
+    "12.2-M01", "12.2-M02", "12.2-M03", "12.2-M04", "12.2-M05", "12.2-A5",
+    "12.2-M07", "12.2-M08", "12.2-M09", "12.2-M10", "12.2-A6",
+    "12.2-M11", "12.2-M12", "12.2-M13", "12.2-M14", "12.2-A7"
+  ],
+  klassen: {
+    WG12a: {
+      here: "12.1-M05",
+      folge: [
+        "12.1-M01", "12.1-M02", "12.1-M03", "12.1-M04", "12.1-M05", "12.1-A1",
+        "12.1-M07", { key: "W1", typ: "wdh", r: "12.1-R2", t: "Wiederholung Methoden (Einzelstunde)", ids: ["12.1-M07"], min: 45 }, "12.1-M08", "12.1-M09", "12.1-A2",
+        "12.1-M10", "12.1-M11", "12.1-M12", "12.1-M12b", "12.1-A3",
+        "12.1-M13", "12.1-M21", "12.1-M15", "12.1-M16", "12.1-A4",
+        "12.1-M17", "12.1-M18", "12.1-M19", "12.1-M20",
+        "12.2-M01", "12.2-M02", "12.2-M03", "12.2-M04", "12.2-M05", "12.2-A5",
+        "12.2-M07", "12.2-M08", "12.2-M09", "12.2-M10", "12.2-A6",
+        "12.2-M11", "12.2-M12", "12.2-M13", "12.2-M14", "12.2-A7"
+      ]
+    },
+    WG12b: { here: "12.1-M05" }
+  },
+
+  phasen: [
+    { nr: 1, kurz: "Informieren", name: "Informieren / Planen" },
+    { nr: 2, kurz: "Entscheiden", name: "Entscheiden" },
+    { nr: 3, kurz: "Ausführen", name: "Ausführen" },
+    { nr: 4, kurz: "Kontrollieren", name: "Kontrollieren" },
+    { nr: 5, kurz: "Bewerten", name: "Bewerten / Reflektieren" }
+  ],
+  /* So verteilen sich die Phasen auch innerhalb jeder Doppelstunde */
+  phasenImBlatt: { S: [1], E: [1], I: [1], A: [2, 3], V: [4], K: [4], R: [5] },
+
+  lernsituationen: {},
+
+  /* a = Teilproblem, b = Beitrag zum Handlungsprodukt, vh = Schwerpunkt-Phasen, k = Kompetenzen.
+     Über die Reihe: erste Doppelstunde Informieren/Planen, Mitte Entscheiden/Ausführen, Abnahme Kontrollieren/Bewerten. */
+  schritte: {
+    "12.1-M01": { a: "Was ist eine Rechnung im Programm?", b: "Bauplan: Klassendiagramm und Klasse Rechnung", vh: [1], k: ["G1", "G2"] },
+    "12.1-M02": { a: "Was muss eine Rechnung speichern?", b: "Attribute mit Datentypen", vh: [1, 2], k: ["G1", "G2"] },
+    "12.1-M03": { a: "Die Buchhaltung will etwas sehen", b: "Anzeige der Rechnung mit Bruttobetrag", vh: [3], k: ["G2", "G7"] },
+    "12.1-M04": { a: "Beträge selbst eintippen", b: "Eingabe über die Tastatur", vh: [3], k: ["G7"] },
+    "12.1-M05": { a: "Echte Rechnungen erzeugen", b: "Konstruktor, Rechnungs-Objekte und Testprogramm", vh: [2, 3], k: ["G3"] },
+    "12.1-A1": { a: "Die Buchhaltung nimmt die Klasse ab", b: "Getestete Klasse Rechnung, Code erklärt", vh: [4, 5], k: ["G1", "G2", "G3", "G7"] },
+    "12.1-M07": { a: "Jede Position soll gleich aussehen", b: "Methode anzeigen() ohne Parameter", vh: [1], k: ["G4"] },
+    "12.1-M08": { a: "Die Position rechnet selbst", b: "Methoden mit Rückgabewert und Parameter", vh: [2, 3], k: ["G4"] },
+    "12.1-M09": { a: "Nie wieder Menge −2", b: "Getter und Setter mit Prüfung", vh: [3], k: ["G5", "G4"] },
+    "12.1-A2": { a: "Herr Brandt nimmt die Klasse Position ab", b: "Getestete Klasse Position, Code erklärt", vh: [4, 5], k: ["G4", "G5"] },
+    "12.1-M10": { a: "3 % ab 1000 Euro – auch genau bei 1000", b: "Rabattregel mit if und else", vh: [1, 2], k: ["G6"] },
+    "12.1-M11": { a: "Staffel und Kundengruppen", b: "else if und switch-case", vh: [2, 3], k: ["G6"] },
+    "12.1-M12": { a: "Das Menü soll wiederkommen", b: "Menü mit do-while, Eingabeprüfung mit while", vh: [3], k: ["V5", "G6"] },
+    "12.1-M12b": { a: "Ratenplan für die Bäckerei", b: "Zählschleife for", vh: [3], k: ["V5", "G6"] },
+    "12.1-A3": { a: "Herr Wolff nimmt den Angebotsrechner ab", b: "Getesteter Angebotsrechner, Code erklärt", vh: [4, 5], k: ["G6", "V5"] },
+    "12.1-M13": { a: "Die Rechnung braucht ihren Kunden", b: "Rechnung kennt ein Kunden-Objekt", vh: [1], k: ["V1"] },
+    "12.1-M21": { a: "Offene Beträge eines Kunden auswerten", b: "Arrays mit for und length", vh: [2, 3], k: ["V4", "V5"] },
+    "12.1-M15": { a: "Beliebig viele Rechnungen", b: "ArrayList und for-each", vh: [3], k: ["V3", "V4", "V5"] },
+    "12.1-M16": { a: "Zahlung eintragen, Mahnliste erstellen", b: "Suchen, Aktualisieren und Filtern", vh: [3, 4], k: ["V5", "V4"] },
+    "12.1-A4": { a: "Frau Krüger nimmt das Rechnungsbuch ab", b: "Getestetes Rechnungsbuch, Code erklärt", vh: [4, 5], k: ["V4", "V5"] },
+    "12.1-M14": { a: "Was passiert bei rb.bezahlen(1032)?", b: "Ablauf im Sequenzdiagramm (Reserve)", vh: [1, 4], k: ["V2", "V1"] },
+    "12.1-M17": { a: "Doppelter Code bei zwei Kundenarten", b: "Oberklasse Kunde, extends", vh: [1, 2, 3], k: ["V6"] },
+    "12.1-M18": { a: "Jede Kundenart hat ihren eigenen Rabatt", b: "Methoden überschreiben", vh: [3, 4, 5], k: ["V7", "V6"] },
+    "12.1-M19": { a: "„drei“ statt 3 – Absturz", b: "Eingabefehler mit try und catch", vh: [1, 2, 3], k: ["V9"] },
+    "12.1-M20": { a: "Fenster statt Terminal", b: "Dialogfenster", vh: [3, 4, 5], k: ["V8", "V9"] },
+    "12.2-M01": { a: "Die Bäckerei ist umgezogen – zweimal?", b: "Redundanz und Konsistenz, Liste in Tabellen zerlegt", vh: [1], k: ["D1", "D2"] },
+    "12.2-M02": { a: "Erst der Plan, dann die Tabellen", b: "ER-Diagramm Kunde – Rechnung", vh: [1, 2], k: ["D3"] },
+    "12.2-M03": { a: "Viele Artikel auf vielen Rechnungen", b: "ER-Modell mit n:m", vh: [2], k: ["D3"] },
+    "12.2-M04": { a: "Die Datenbank kennt nur Tabellen", b: "Relationenmodell nach drei Regeln", vh: [3], k: ["D4", "D2"] },
+    "12.2-M05": { a: "Die Riesentabelle des Praktikanten", b: "Tabellen in der 3. Normalform", vh: [3, 4], k: ["D5", "D1"] },
+    "12.2-A5": { a: "Die Schulungsabteilung nimmt den Entwurf ab", b: "ER-Modell und Relationenmodell aus einer Situation", vh: [4, 5], k: ["D3", "D4", "D5"] },
+    "12.2-M07": { a: "Die Datenbank wirklich bauen", b: "CREATE DATABASE und CREATE TABLE", vh: [1, 3], k: ["D6"] },
+    "12.2-M08": { a: "Neuer Kunde, Umzug, Storno", b: "INSERT, UPDATE, DELETE", vh: [3], k: ["D7"] },
+    "12.2-M09": { a: "Welche Kunden sitzen in Köln?", b: "SELECT mit Projektion und Selektion", vh: [2, 3], k: ["D8"] },
+    "12.2-M10": { a: "Sortiert und nach Muster", b: "ORDER BY, LIKE, BETWEEN", vh: [3], k: ["D8"] },
+    "12.2-A6": { a: "Die Datenbank wird mit Testfällen abgenommen", b: "Testfälle in SQL formuliert", vh: [4, 5], k: ["D6", "D7", "D8"] },
+    "12.2-M11": { a: "Kennzahlen für den Monatsbericht", b: "COUNT, SUM, AVG, MIN, MAX", vh: [1, 3], k: ["D9"] },
+    "12.2-M12": { a: "Zahlen je Kunde", b: "GROUP BY", vh: [3], k: ["D9"] },
+    "12.2-M13": { a: "Offene Rechnungen mit Firmennamen", b: "INNER JOIN", vh: [3], k: ["D10"] },
+    "12.2-M14": { a: "Kunden ohne Rechnung", b: "LEFT JOIN und IS NULL", vh: [3, 4], k: ["D10"] },
+    "12.2-A7": { a: "Die Geschäftsführung nimmt den Monatsbericht ab", b: "Geprüfte Abfragen für den Bericht", vh: [4, 5], k: ["D8", "D9", "D10"] }
+  },
+
+  kompetenzen: {
+    G1: { hj: "11.2", bereich: "Grundelemente der Objektorientierung", text: "Klasse und Objekt unterscheiden, Attribute mit passenden Datentypen festlegen (Bezug zur Betriebswirtschaft, z. B. Rechnung, Kunde)" },
+    G2: { hj: "11.2", bereich: "Grundelemente der Objektorientierung", text: "Klassendiagramme mit der UML lesen und erstellen und in einer objektorientierten Programmiersprache implementieren" },
+    G3: { hj: "11.2", bereich: "Grundelemente / Erweiterung der Objektorientierung", text: "Konstruktoren (auch mit Parametern) schreiben und Objekte erzeugen" },
+    G4: { hj: "11.2", bereich: "Grundelemente der Objektorientierung", text: "Methoden (Operationen) mit Parametern und Rückgabewerten implementieren und aufrufen" },
+    G5: { hj: "11.2", bereich: "Erweiterung der Objektorientierung", text: "Sichtbarkeit und Kapselung umsetzen (private Attribute, Getter und Setter)" },
+    G6: { hj: "11.2", bereich: "Kontrollstrukturen in Methoden", text: "Sequenz und Auswahlstruktur einsetzen und Abläufe, z. B. mit Struktogrammen, modellieren" },
+    G7: { hj: "11.2", bereich: "Implementierung", text: "Werte einlesen und ausgeben, notwendige Typkonvertierungen beachten, Programme testen und Fehler beheben (Debugging)" },
+    V1: { hj: "12.1", bereich: "Botschaften zwischen Objekten verschiedener Klassen", text: "Interaktionen zwischen Objekten unterschiedlicher Klassen modellieren und implementieren" },
+    V2: { hj: "12.1", bereich: "Botschaften zwischen Objekten verschiedener Klassen", text: "Dynamisches Verhalten mit Sequenzdiagrammen darstellen" },
+    V3: { hj: "12.1", bereich: "Objektsammlungen", text: "1..*-Assoziationen im Klassendiagramm modellieren und implementieren" },
+    V4: { hj: "12.1", bereich: "Objektsammlungen", text: "Die Objektsammlung ArrayList als dynamische Struktur nutzen" },
+    V5: { hj: "12.1", bereich: "Objektsammlungen", text: "Kopfgesteuerte Schleifen (while, for-each) in Verbindung mit ArrayLists einsetzen, z. B. zur Suche oder Aktualisierung einer Liste" },
+    V6: { hj: "12.1", bereich: "Generalisierung / Spezialisierung", text: "Vererbung in UML darstellen und Attribute und Methoden vererben, um Redundanzen zu verringern und Wiederverwendbarkeit zu gewährleisten" },
+    V7: { hj: "12.1", bereich: "Generalisierung / Spezialisierung", text: "Methoden überschreiben und abstrakte Klassen einsetzen" },
+    V8: { hj: "12.1", bereich: "Erweiterte grafische Benutzerschnittstellen", text: "Weitere GUI-Elemente (Dialogfenster, Combobox) nutzen und Ereignisse steuern" },
+    V9: { hj: "12.1", bereich: "Erweiterte grafische Benutzerschnittstellen", text: "Eingabefehler mit Ausnahmebehandlung (try und catch) abfangen" },
+    D1: { hj: "12.2", bereich: "Datenbankentwurf", text: "Redundanzen und Anomalien der konventionellen Datenspeicherung erkennen und durch redundanzfreie Speicherung vermeiden" },
+    D2: { hj: "12.2", bereich: "Datenbankentwurf", text: "Grundelemente einer relationalen Datenbank benennen (Tabelle, Datensatz, Attribut, Primär- und Fremdschlüssel)" },
+    D3: { hj: "12.2", bereich: "Datenbankentwurf", text: "Entity-Relationship-Modelle für betriebswirtschaftliche Aufgabenstellungen erstellen (Entitätstypen, Attribute, Beziehungen, Kardinalitäten)" },
+    D4: { hj: "12.2", bereich: "Datenbankentwurf", text: "Aus ER-Modellen nach festen Regeln Relationenmodelle ableiten" },
+    D5: { hj: "12.2", bereich: "Datenbankentwurf", text: "Relationenmodelle bis zur dritten Normalform normalisieren und unnötige Redundanzen ausschließen" },
+    D6: { hj: "12.2", bereich: "Relationenmodell und Realisierung", text: "Relationenmodelle mit einem Datenbankmanagementsystem in physikalische Datenbanken umsetzen (CREATE TABLE)" },
+    D7: { hj: "12.2", bereich: "Abfragen mit SQL", text: "Änderungsabfragen (DML) entwickeln: Einfügen (INSERT), Ändern (UPDATE), Löschen (DELETE)" },
+    D8: { hj: "12.2", bereich: "Abfragen mit SQL", text: "Auswahlabfragen mit SELECT entwickeln: Projektion und Selektion" },
+    D9: { hj: "12.2", bereich: "Abfragen mit SQL", text: "Kennzahlen mit Aggregatfunktionen und Gruppierung ermitteln" },
+    D10: { hj: "12.2", bereich: "Abfragen mit SQL", text: "Abfragen über mehrere Tabellen mit INNER JOIN und LEFT JOIN formulieren" },
+    U1: { hj: "12", bereich: "übergreifend", text: "Den Softwareentwicklungsprozess (Modellierung und Implementierung) an betriebswirtschaftlichen Aufgabenstellungen anwenden und Ergebnisse präsentieren" }
+  }
+};
