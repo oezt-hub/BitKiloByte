@@ -4773,5 +4773,213 @@
     fetch("downloads/" + L[k].datei, { method: "HEAD" }).then(function (r) { var ct = (r.headers && r.headers.get("content-type")) || ""; if (!r.ok || /text\/html/i.test(ct)) { window.DOWNLOADS = {}; route(); } }).catch(function () { window.DOWNLOADS = {}; route(); });
   })();
 
+  /* ==========================================================
+     Stufe 2 (16.12.2026): Java im Browser – Ausführen, Schritt für Schritt, Objekt-Werkbank
+     ========================================================== */
+  var JL_OK = !!(window.JAVA && window.JLAB);
+  function jlIsJavaSheet(id) { return !!id && id.indexOf("12.1") === 0; }
+  function jlClassNames(code) { var out = [], re = /\b(?:class|interface)\s+([A-Z]\w*)/g, m; while ((m = re.exec(code))) out.push(m[1]); return out; }
+  function jlBalanced(code) { var c = code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ""); return (c.match(/\{/g) || []).length === (c.match(/\}/g) || []).length; }
+  function jlIsFull(code) { return /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(code) && /\}\s*$/.test(code.trim()) && jlBalanced(code) && !/⟦|___|…/.test(code); }
+  function jlIsMethods(code) { return /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(code) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(code) && jlBalanced(code) && !/⟦|___|…/.test(code); }
+  // Alle Java-Klassen einer Lerneinheit: Antworten der Lernenden, Material, Musterlösungen
+  function jlProject(id) {
+    var sh = D[id] || {}, out = [], b = SB(id);
+    function walk(o, ord, sol) {
+      if (!o || typeof o !== "object") return;
+      if (Array.isArray(o)) { o.forEach(function (x) { walk(x, ord, sol); }); return; }
+      if (o.t === "code" && typeof o.code === "string" && jlIsFull(o.code)) jlClassNames(o.code).slice(0, 1).forEach(function (n) { out.push({ name: n, code: o.code, src: sol ? "loesung" : "material", ord: ord }); });
+      Object.keys(o).forEach(function (k) { if (k !== "code") walk(o[k], ord, sol || /^(solution|lsg|loesung|einstiegLsg|tips|tip3s)$/.test(k)); });
+    }
+    walk(sh.info, -1, false); walk(sh.material, -1, false); walk(sh.einstieg, -1, false);
+    (sh.aufgaben || []).forEach(function (t, ti) {
+      walk(t.blocks, ti, false); walk(t.material, ti, false);
+      walk(t.solution, ti, true); walk(t.tips, ti, true);
+      (t.items || []).forEach(function (it) {
+        if (it.type !== "code") return;
+        var a = b.a[aKey(t, it)];
+        if (typeof a === "string" && jlIsFull(a)) jlClassNames(a).slice(0, 1).forEach(function (n) { out.push({ name: n, code: a, src: "antwort", ord: ti, key: aKey(t, it), task: t }); });
+        if (typeof it.solution === "string" && jlIsFull(it.solution)) jlClassNames(it.solution).slice(0, 1).forEach(function (n) { out.push({ name: n, code: it.solution, src: "loesung", ord: ti, key: aKey(t, it) }); });
+      });
+    });
+    return out;
+  }
+  // beste Fassung einer Klasse für Aufgabe ti wählen
+  function jlPick(list, name, ti, exceptKey) {
+    var c = list.filter(function (x) { return x.name === name && x.key !== exceptKey; });
+    if (!c.length) return null;
+    var score = function (x) {
+      var s = x.src === "antwort" ? 3000 : x.src === "material" ? 2000 : 1000;
+      if (x.ord <= ti) s += 500 + x.ord; else s -= x.ord;
+      return s;
+    };
+    c.sort(function (p, q) { return score(q) - score(p); });
+    return c[0];
+  }
+  function jlHost(list, code, ti) {
+    // Zu welcher Klasse gehören diese Methoden? Die Klasse, deren Attribute am häufigsten vorkommen.
+    var names = {}, best = null, bestN = -1;
+    list.forEach(function (x) { names[x.name] = 1; });
+    Object.keys(names).forEach(function (n) {
+      var p = jlPick(list, n, ti); if (!p) return;
+      var fields = [], re = /(?:private|protected|public)\s+(?:static\s+)?(?:final\s+)?[\w<>\[\],]+\s+(\w+)\s*[;=]/g, m;
+      while ((m = re.exec(p.code))) fields.push(m[1]);
+      var cnt = fields.reduce(function (s, f) { return s + ((code.match(new RegExp("\\b" + f + "\\b", "g")) || []).length); }, 0);
+      if (/static\s+void\s+main/.test(p.code)) cnt -= 5;
+      if (cnt > bestN) { bestN = cnt; best = p; }
+    });
+    return bestN > 0 ? best : null;
+  }
+  // Dateien für das Java-Labor: eigener Code + benötigte Klassen aus dem Projekt
+  // ctx: weiterer Text (Aufgabenstellung), dessen Klassennamen ebenfalls ins Labor kommen
+  // own: Klassen, die in dieser Aufgabe selbst zu schreiben sind (nie aus der Lösung nachladen)
+  function jlFiles(id, code, ti, exceptKey, run, ctx, own) {
+    var list = jlProject(id), files = [], have = {}, main = run && run.main, kind;
+    own = own || [];
+    run = run || {};
+    if (jlIsFull(code)) { kind = "class"; jlClassNames(code).forEach(function (n) { have[n] = 1; }); files.push({ name: (jlClassNames(code)[0] || "Programm") + ".java", code: code }); }
+    else if (jlIsMethods(code)) {
+      kind = "into";
+      var host = run.into ? jlPick(list, run.into, ti, exceptKey) : jlHost(list, code, ti);
+      if (host) { have[host.name] = 1; files.push({ name: "Ihr Code", code: code, wrap: { kind: "into", file: host.name + ".java" } }); files.push({ name: host.name + ".java", code: host.code, ro: true, hidden: host.src === "loesung", note: host.src }); }
+      else { kind = "class"; files.push({ name: "Test.java", code: "public class Test\n{\n" + code + "\n}\n", wrapNote: true }); have.Test = 1; }
+    } else {
+      kind = "main";
+      var cls = list.some(function (x) { return x.name === "Test"; }) ? "Programm" : "Test";
+      files.push({ name: "Ihr Code", code: code, wrap: { kind: "main", cls: cls } }); have[cls] = 1; main = main || cls;
+    }
+    // benötigte Klassen ergänzen (auch indirekt)
+    for (var round = 0; round < 6; round++) {
+      var added = false, all = files.map(function (f) { return f.code; }).join("\n") + (round === 0 && ctx ? "\n" + ctx : "");
+      var names = {}; list.forEach(function (x) { names[x.name] = 1; });
+      Object.keys(names).forEach(function (n) {
+        if (have[n] || !new RegExp("\\b" + n + "\\b").test(all)) return;
+        var p = jlPick(list, n, ti, exceptKey); if (!p || (p.src === "loesung" && own.indexOf(n) >= 0)) return;
+        have[n] = 1; added = true;
+        files.push({ name: n + ".java", code: p.code, ro: true, hidden: p.src === "loesung", note: p.src });
+      });
+      if (!added) break;
+    }
+    return { files: files, kind: kind, main: main };
+  }
+  function jlTaskIndex(id, t) { return ((D[id] || {}).aufgaben || []).indexOf(t); }
+
+  // ---- Werkzeugleiste unter Code-Aufgaben und „Ausprobieren“ an Code-Beispielen ----
+  function jlEnhance() {
+    var id = currentSheet(); if (!JL_OK || !jlIsJavaSheet(id)) return;
+    document.querySelectorAll("textarea.code-in[data-k]:not(.sql-in):not([data-jl])").forEach(function (ta) {
+      ta.setAttribute("data-jl", "1");
+      var bar = document.createElement("div"); bar.className = "jl-tools no-print";
+      bar.innerHTML = '<button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="run">▶ Ausführen</button><button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="debug">👣 Schritt für Schritt</button><button class="btn small" data-act="jlopen" data-k="' + esc(ta.dataset.k) + '" data-m="bench">🧪 Objekt-Werkbank</button><span class="tier-note">Java läuft hier im Browser – wie in BlueJ.</span>';
+      ta.parentNode.insertBefore(bar, ta.nextSibling);
+    });
+    var list = null;
+    document.querySelectorAll(".sheet .code:not([data-jl]), main .code:not([data-jl])").forEach(function (box) {
+      box.setAttribute("data-jl", "1");
+      if (box.classList.contains("sql") || box.closest(".dd-zone, .gapcode, .dd-pool, .bugs, .item")) return;
+      var pre = box.querySelector("pre"); if (!pre || !box.querySelector(".copy")) return;
+      // textContent statt innerText: in eingeklappten Abschnitten liefert innerText leere Texte
+      var cl = pre.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".ln"), function (n) { n.remove(); });
+      var code = cl.textContent;
+      if (!/[;{}]/.test(code) || /⟦|___|…|\?\?\?/.test(code) || code.length > 6000) return;
+      list = list || jlProject(id);
+      var sec = box.closest("[id]"), tid = null; if (sec) { var mt = /-(A\d+)/.exec(sec.id); if (mt) tid = mt[1]; }
+      var ti = tid ? jlTaskIndex(id, findTask(id, tid)) : -1;
+      var fs = jlFiles(id, code, ti < 0 ? 99 : ti, null, null), res;
+      res = JLAB.compileFiles(fs.files);
+      if (!res || !res.ok) return;
+      var btn = document.createElement("button"); btn.className = "copy jrun no-print"; btn.textContent = "▶ Ausprobieren"; btn.title = "Diesen Code im Java-Labor ausführen und verändern";
+      btn.addEventListener("click", function () { jlModal(id, fs, box.querySelector(".ttl") ? box.querySelector(".ttl").textContent : "Code ausprobieren"); });
+      box.insertBefore(btn, box.querySelector(".copy"));
+    });
+  }
+  function jlModal(id, fs, title) {
+    var m = modal('<div class="jl-modal"><div class="jl-mh"><h3>☕ Java-Labor: ' + esc(title) + '</h3><button class="btn small" data-act="closemodal">✕ Schließen</button></div><p class="tier-note">Ändern Sie den Code und probieren Sie aus. Ihre Lösungen in den Aufgaben bleiben davon unberührt.</p><div class="jl-host"></div></div>');
+    m.classList.add("jl-back");
+    var files = fs.files.map(function (f) { return Object.assign({}, f); });
+    var lab = JLAB.mount(m.querySelector(".jl-host"), { files: files, main: fs.main, active: 0 });
+    return lab;
+  }
+  ACT.jlopen = function (el) {
+    var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid); if (!t) return;
+    var it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0];
+    var item = el.closest(".item"), ta = item && item.querySelector('textarea.code-in[data-k="' + k + '"]');
+    if (!ta) return;
+    var host = item.querySelector(".jl-host");
+    if (host && host.__jlab) { // schon offen: nur Modus wechseln
+      var L = host.__jlab; if (el.dataset.m === "run") L.a_run(); else if (el.dataset.m === "debug") L.a_debug(); else L.openBench(true);
+      return;
+    }
+    var code = ta.value || it.starter || "";
+    var ctx = JSON.stringify([t.title, t.x, t.text, t.blocks, t.material, (t.items || []).map(function (x) { return [x.q, x.out]; })]);
+    var own = jlClassNames(typeof it.solution === "string" ? it.solution : "");
+    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own);
+    host = document.createElement("div"); host.className = "jl-host";
+    var close = document.createElement("div"); close.className = "jl-tools no-print"; close.innerHTML = '<button class="btn small" data-act="jlclose" data-k="' + esc(k) + '">✕ Java-Labor schließen</button><span class="tier-note">Der Code im Labor ist Ihre Antwort. Änderungen werden gespeichert.</span>';
+    ta.style.display = "none"; var bar = ta.nextSibling; if (bar && bar.classList && bar.classList.contains("jl-tools")) bar.style.display = "none";
+    ta.parentNode.insertBefore(host, bar ? bar.nextSibling : ta.nextSibling); host.parentNode.insertBefore(close, host);
+    var lab = JLAB.mount(host, {
+      files: fs.files, main: fs.main, active: 0,
+      onChange: function (name, c, f) { if (f === lab.files[0] || name === fs.files[0].name) { ta.value = c; ta.dispatchEvent(new Event("input", { bubbles: true })); } }
+    });
+    if (el.dataset.m === "run") lab.a_run(); else if (el.dataset.m === "debug") lab.a_debug(); else lab.openBench(true);
+  };
+  ACT.jlclose = function (el) {
+    var item = el.closest(".item"); if (!item) return;
+    var host = item.querySelector(".jl-host"); if (host && host.__jlab) { host.__jlab.sync(); host.__jlab.a_stop(true); }
+    if (host) host.remove(); el.parentNode.remove();
+    var ta = item.querySelector("textarea.code-in"); if (ta) { ta.style.display = ""; var bar = ta.nextSibling; if (bar && bar.style) bar.style.display = ""; }
+  };
+  if (JL_OK && typeof MutationObserver !== "undefined") {
+    var jlT = null;
+    new MutationObserver(function () { clearTimeout(jlT); jlT = setTimeout(jlEnhance, 60); }).observe(app, { childList: true, subtree: true });
+  }
+
+  // ---- Code prüfen: zusätzlich wirklich übersetzen (und mit run.expect ausführen) ----
+  var codeCheckJ = codeCheck;
+  function jlCheckItem(id, t, it) {
+    var k = aKey(t, it), code = SB(id).a[k] || "";
+    if (!code.trim() || !JL_OK || !jlIsJavaSheet(id)) return null;
+    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run), tmp = document.createElement("div");
+    var L = JLAB.mount(tmp, { files: fs.files, main: fs.main, bench: false }), r = L.compile();
+    if (!r.ok) {
+      var e = r.errors[0], p = L.mapLine(e.file, e.line);
+      // fehlt nur eine Klasse, die es im Projekt nicht gibt, sagt der Übersetzer nichts Verlässliches
+      if (/symbol:\s+class/.test(e.msg) && !/import/.test(e.de)) return null;
+      return { ok: false, block: fs.kind === "class", line: '<span class="bad">✗</span> ' + esc("Übersetzen: " + (p.file === "Ihr Code" ? "" : p.file + ", ") + "Zeile " + p.line + ": " + e.msg.split("\n")[0]) + '\n<span class="fbk">  → ' + esc(e.de) + "</span>" };
+    }
+    var res = { ok: true, line: '<span class="ok">✓</span> Lässt sich übersetzen (javac im Browser)' };
+    // Erwartete Ausgabe: verbindlich aus run.expect, sonst als Hinweis aus „So soll die Ausgabe aussehen“ (nur ohne Eingaben)
+    var run = it.run || {}, strict = run.expect !== undefined, expect = strict ? run.expect : null;
+    if (!strict && typeof it.out === "string" && it.out.trim() && !/\b(Scanner|JOptionPane)\b/.test(fs.files.map(function (f) { return f.code; }).join("\n"))) expect = it.out;
+    var main = expect !== null && r.prog.mains.length ? L.pickMain(r.prog) : null;
+    if (main) {
+      var out = "", m = JAVA.machine(r.prog, { out: function (s, kd) { if (kd !== "in") out += s; }, headless: true, answers: (run.answers || []).slice() });
+      var th = JAVA.runMain(m, main, {}); th.runAll((run.input || []).slice(), 2e6);
+      var norm = function (s) { return String(s).replace(/\r/g, "").replace(/[ \t]+$/gm, "").replace(/\s+$/, ""); };
+      if (th.state === "error") res = { ok: false, block: true, line: '<span class="bad">✗</span> ' + esc("Beim Ausführen: " + (th.text || "").split("\n")[0].replace('Exception in thread "main" ', "")) + (th.hint ? '\n<span class="fbk">  → ' + esc(th.hint) + "</span>" : "") };
+      else if (th.state !== "done") res.line += '\n<span class="warn">!</span> Das Programm wurde nicht fertig (Endlosschleife oder wartet auf eine Eingabe?).';
+      else if (norm(out) === norm(expect)) res.line += '\n<span class="ok">✓</span> Das Programm läuft und gibt das Richtige aus.';
+      else {
+        var diff = '\n<span class="dim">  erwartet:</span>\n' + esc(expect) + '\n<span class="dim">  erhalten:</span>\n' + esc(out || "(keine Ausgabe)");
+        if (strict) res = { ok: false, block: true, line: res.line + '\n<span class="bad">✗</span> Die Ausgabe stimmt noch nicht.' + diff };
+        else res.line += '\n<span class="warn">!</span> Die Ausgabe weicht vom Beispiel ab. Vergleichen Sie:' + diff;
+      }
+    }
+    return res;
+  }
+  codeCheck = function (id, t, taskEl) {
+    var done = codeCheckJ(id, t, taskEl);
+    if (!done || !JL_OK || !jlIsJavaSheet(id)) return done;
+    var items = visibleItems(t).filter(function (it) { return it.type === "code" && it.checks; }), extra = [], block = false;
+    items.forEach(function (it) { var r = jlCheckItem(id, t, it); if (r) { extra.push(r.line); if (!r.ok && r.block) block = true; } });
+    var con = taskEl.querySelector(".console-slot .console"); if (!con) return done;
+    con.innerHTML = con.innerHTML.replace("$ code-check (ohne Ausführung – testen Sie zusätzlich in BlueJ)", "$ javac + code-check");
+    if (extra.length) con.innerHTML = con.innerHTML.replace(/(\n)(<span class="(?:ok|warn)">(?:Sieht gut aus|Noch nicht vollständig)[\s\S]*)$/, "\n" + extra.join("\n") + "\n$2");
+    if (block && /Sieht gut aus/.test(con.innerHTML)) { con.innerHTML = con.innerHTML.replace(/<span class="ok">Sieht gut aus\.<\/span>[^<]*$/, '<span class="warn">Noch nicht vollständig.</span>'); ptFailed(id, t); }
+    else if (/Sieht gut aus/.test(con.innerHTML)) con.innerHTML = con.innerHTML.replace("Jetzt in BlueJ übersetzen und ausprobieren.", "Probieren Sie es mit ▶ Ausführen aus – und danach in BlueJ.");
+    return done;
+  };
+
   route();
 })();
