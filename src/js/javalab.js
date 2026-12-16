@@ -640,7 +640,7 @@
 
   window.JLAB = {
     mount: function (el, opts) { var lab = new Lab(el, opts || {}); el.__jlab = lab; return lab; },
-    hl: hl, removeMethod: removeMethod, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
+    hl: hl, mask: mask, removeMethod: removeMethod, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
     // ohne Oberfläche übersetzen (z. B. um zu prüfen, ob ein Beispiel lauffähig ist)
     compileFiles: function (files) {
       var o = { files: files.map(function (f) { return { name: f.name, code: f.code || "", wrap: f.wrap || null }; }) };

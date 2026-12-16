@@ -77,7 +77,7 @@ def write_index(dst, data_files, title, solo=None):
         for f in NUR_LEHRKRAFT_JS:
             html = html.replace(f'<script src="js/{f}"></script>\n', "")
         if str(solo).startswith("12.2"):  # Java-Labor nur in den Java-Lerneinheiten
-            for f in ("java.js", "javalab.js"):
+            for f in ("java.js", "javalab.js", "javablocks.js"):
                 html = html.replace(f'<script src="js/{f}"></script>\n', "")
     block = "\n".join(f'<script src="data/{f}"></script>' for f in data_files)
     html = re.sub(r"<!-- DATA -->.*?<!-- /DATA -->", "<!-- DATA -->\n" + block + "\n<!-- /DATA -->", html, flags=re.S)
@@ -217,7 +217,7 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
         for f in NUR_LEHRKRAFT_JS:
             (folder / "js" / f).unlink(missing_ok=True)
         if s.startswith("12.2"):  # Java-Labor nur in den Java-Lerneinheiten
-            for f in ("java.js", "javalab.js"):
+            for f in ("java.js", "javalab.js", "javablocks.js"):
                 (folder / "js" / f).unlink(missing_ok=True)
         # Kürzung B: nur die Daten der eigenen Lerneinheit (Didaktik, Sprachfassungen, Abbildungen)
         subprocess.run(["node", str(ROOT / "tools" / "paketdaten.js"), s, str(SRC / "data"), str(folder / "data")], check=True)

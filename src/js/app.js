@@ -4700,8 +4700,11 @@
       if (open !== close) { all = false; lines.push('<span class="bad">✗</span> ' + esc("Klammern: " + open + " öffnende und " + close + " schließende geschweifte Klammern.")); }
       (it.fb || []).forEach(function (f) { try { if (new RegExp(f[0], "m").test(src)) { lines.push('<span class="fbk">  → ' + fmt(f[1]) + "</span>"); all = false; } } catch (e) { /* Muster ungültig */ } });
     });
-    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">$ code-check (ohne Ausführung – testen Sie zusätzlich in BlueJ)</span>\n' + lines.join("\n") + "\n" +
-      (all ? '<span class="ok">Sieht gut aus.</span> Jetzt in BlueJ übersetzen und ausprobieren.' : '<span class="warn">Noch nicht vollständig.</span>') + "</div>";
+    // Java-Labor und Java-Blöcke: wirklich übersetzen, Ausgabe vergleichen, Rückmeldung der Blöcke (vor der Punktvergabe)
+    var ex = codeCheckExtra(id, t, items);
+    if (ex.block) all = false;
+    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "$ javac + code-check" : "$ code-check (ohne Ausführung – testen Sie zusätzlich in BlueJ)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
+      (all ? '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus – und danach in BlueJ." : "Jetzt in BlueJ übersetzen und ausprobieren.") : '<span class="warn">Noch nicht vollständig.</span>') + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
   }
@@ -4939,8 +4942,70 @@
     new MutationObserver(function () { clearTimeout(jlT); jlT = setTimeout(jlEnhance, 60); }).observe(app, { childList: true, subtree: true });
   }
 
+  // ---- Java-Blöcke an Code-Aufgaben (Umschalter Blöcke ↔ Code) ----
+  // Die Bausteine kommen aus der Musterlösung. Anfangs in einer Reihe stehen die Blöcke vorn,
+  // später der Code; die Blöcke bleiben als Hilfe. Gespeichert wird nur der Code.
+  var JB_OK = !!(window.JBLK && JL_OK), jbModels = {}, jbView = {};
+  function jbSolution(t, it) {
+    if (typeof it.solution === "string") return it.solution;
+    var codeItems = (t.items || []).filter(function (x) { return x.type === "code"; });
+    return codeItems.length === 1 ? jlSolutionCodes(t.solution).join("\n\n") : "";
+  }
+  function jbModel(id, t, it) {
+    var k = id + "|" + aKey(t, it);
+    if (!(k in jbModels)) { try { jbModels[k] = JBLK.derive(jbSolution(t, it), { seed: k }); } catch (e) { jbModels[k] = null; } }
+    return jbModels[k];
+  }
+  // Blöcke zuerst: in den ersten beiden Lerneinheiten einer Reihe (auf Niveau Basis in den ersten drei)
+  function jbBlocksFirst(id) {
+    if (!/-E\d/.test(id) || !window.COURSE) return false;
+    var pos = -1;
+    COURSE.halbjahre.forEach(function (h) { h.reihen.forEach(function (r) { var es = r.blaetter.filter(function (x) { return /-E\d/.test(x); }); if (es.indexOf(id) >= 0) pos = es.indexOf(id); }); });
+    return pos >= 0 && pos < (S.p.n === 1 ? 3 : 2);
+  }
+  function jbEnhance() {
+    var id = currentSheet(); if (!JB_OK || !jlIsJavaSheet(id)) return;
+    document.querySelectorAll("textarea.code-in[data-k]:not(.sql-in):not([data-jb])").forEach(function (ta) {
+      ta.setAttribute("data-jb", "1");
+      var k = ta.dataset.k, t = findTask(id, k.split(".")[0]); if (!t) return;
+      var it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0]; if (!it || it.type !== "code") return;
+      var model = jbModel(id, t, it); if (!model) return;
+      var bar = document.createElement("div"); bar.className = "jb-toggle no-print"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Ansicht");
+      bar.innerHTML = '<button class="jb-tg" data-act="jbview" data-k="' + esc(k) + '" data-v="b">🧩 Blöcke</button><button class="jb-tg" data-act="jbview" data-k="' + esc(k) + '" data-v="c">⌨️ Code</button><span class="tier-note">Beide zeigen dasselbe Programm. Bauen Sie es aus Blöcken oder schreiben Sie den Code.</span>';
+      var host = document.createElement("div"); host.className = "jb-host";
+      ta.parentNode.insertBefore(bar, ta); ta.parentNode.insertBefore(host, ta);
+      ta.addEventListener("input", function () { if (host.__jblk && !host.__jbBusy) host.__jblk.setCode(ta.value); });
+      jbShow(id, k, jbView[id + "|" + k] || (jbBlocksFirst(id) ? "b" : "c"));
+    });
+  }
+  function jbShow(id, k, v) {
+    var ta = document.querySelector('textarea.code-in[data-k="' + k + '"]'); if (!ta) return;
+    var item = ta.closest(".item") || ta.parentNode, bar = item.querySelector(".jb-toggle"), host = item.querySelector(".jb-host"); if (!bar || !host) return;
+    var t = findTask(id, k.split(".")[0]), it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0], model = jbModel(id, t, it);
+    jbView[id + "|" + k] = v;
+    bar.querySelectorAll(".jb-tg").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"); });
+    var labOpen = item.querySelector(".jl-host");
+    if (v === "b") {
+      ta.classList.add("jb-hidden"); host.hidden = false;
+      if (!host.__jblk) JBLK.mount(host, model, { code: ta.value, onChange: function (code) { host.__jbBusy = true; ta.value = code; ta.dispatchEvent(new Event("input", { bubbles: true })); host.__jbBusy = false; var lab = item.querySelector(".jl-host"); if (lab && lab.__jlab) { lab.__jlab.files[0].code = code; if (lab.__jlab.cur === 0) lab.__jlab.render(); } } });
+      else host.__jblk.setCode(ta.value);
+    } else {
+      host.hidden = true; if (!labOpen) ta.classList.remove("jb-hidden");
+    }
+  }
+  ACT.jbview = function (el) { jbShow(currentSheet(), el.dataset.k, el.dataset.v); };
+  // Rückmeldung der Blöcke beim Prüfen: offene Lücken, Ablenker, fehlende Blöcke
+  function jbFeedback(id, t, it) {
+    var ta = document.querySelector('textarea.code-in[data-k="' + aKey(t, it) + '"]'), host = ta && (ta.closest(".item") || ta.parentNode).querySelector(".jb-host");
+    if (!host || !host.__jblk || host.hidden) return [];
+    return host.__jblk.feedback();
+  }
+  if (JB_OK && typeof MutationObserver !== "undefined") {
+    var jbT = null;
+    new MutationObserver(function () { clearTimeout(jbT); jbT = setTimeout(jbEnhance, 70); }).observe(app, { childList: true, subtree: true });
+  }
+
   // ---- Code prüfen: zusätzlich wirklich übersetzen (und mit run.expect ausführen) ----
-  var codeCheckJ = codeCheck;
   // Ausgaben vergleichen; eine Zeile „…“ im Beispiel steht für beliebig viele Zeilen
   function jlOutMatch(expect, out) {
     if (expect === out) return true;
@@ -4982,18 +5047,16 @@
     }
     return res;
   }
-  codeCheck = function (id, t, taskEl) {
-    var done = codeCheckJ(id, t, taskEl);
-    if (!done || !JL_OK || !jlIsJavaSheet(id)) return done;
-    var items = visibleItems(t).filter(function (it) { return it.type === "code" && it.checks; }), extra = [], block = false;
-    items.forEach(function (it) { var r = jlCheckItem(id, t, it); if (r) { extra.push(r.line); if (!r.ok && r.block) block = true; } });
-    var con = taskEl.querySelector(".console-slot .console"); if (!con) return done;
-    con.innerHTML = con.innerHTML.replace("$ code-check (ohne Ausführung – testen Sie zusätzlich in BlueJ)", "$ javac + code-check");
-    if (extra.length) con.innerHTML = con.innerHTML.replace(/(\n)(<span class="(?:ok|warn)">(?:Sieht gut aus|Noch nicht vollständig)[\s\S]*)$/, "\n" + extra.join("\n") + "\n$2");
-    if (block && /Sieht gut aus/.test(con.innerHTML)) { con.innerHTML = con.innerHTML.replace(/<span class="ok">Sieht gut aus\.<\/span>[^<]*$/, '<span class="warn">Noch nicht vollständig.</span>'); ptFailed(id, t); }
-    else if (/Sieht gut aus/.test(con.innerHTML)) con.innerHTML = con.innerHTML.replace("Jetzt in BlueJ übersetzen und ausprobieren.", "Probieren Sie es mit ▶ Ausführen aus – und danach in BlueJ.");
-    return done;
-  };
+  function codeCheckExtra(id, t, items) {
+    var out = { lines: [], block: false, javac: false };
+    if (!JL_OK || !jlIsJavaSheet(id)) return out;
+    out.javac = true;
+    items.forEach(function (it) {
+      jbFeedback(id, t, it).forEach(function (m) { out.lines.push('<span class="bad">✗</span> ' + esc(m)); out.block = true; });
+      var r = jlCheckItem(id, t, it); if (r) { out.lines.push(r.line); if (!r.ok && r.block) out.block = true; }
+    });
+    return out;
+  }
 
   route();
 })();
