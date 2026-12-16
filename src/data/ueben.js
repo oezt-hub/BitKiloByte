@@ -64,60 +64,62 @@
   def(["12.1-E05"], "Konstruktor ergänzen", function () {
     return { items: [{ id: "g", type: "gaps", code: "public ⟦⟧(int nummer, double betrag)\n{\n    ⟦⟧.nummer = nummer;\n    this.betrag = ⟦⟧;\n}\n\n// in main:\nRechnung r = ⟦⟧ Rechnung(1001, 99.0);", gaps: [["Rechnung"], ["this"], ["betrag"], ["new"]] }] };
   });
+  /* Reihe 2 (Bonusprogramm) und Reihe 3 (Versandkostenrechner) – neue Szenarien seit 16.12.2026 */
+  var KONTO = 'public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n    // Konstruktor, anzeigen(): kunde + ": " + punkte + " Punkte"\n';
   def(["12.1-E07", "12.1-A2"], "Methodenaufrufe verfolgen", function (R) {
-    var seq = shuffle(R, ["kopf();", "linie();", 'System.out.println("Rechnung 1001");']).concat([pick(R, ["linie();", "kopf();"])]);
-    var out = []; seq.forEach(function (s) { if (s === "kopf();") out.push("wheresoft GmbH", "----------"); else if (s === "linie();") out.push("----------"); else out.push("Rechnung 1001"); });
-    return { blocks: [code('public static void linie()\n{\n    System.out.println("----------");\n}\n\npublic static void kopf()\n{\n    System.out.println("wheresoft GmbH");\n    linie();\n}\n\npublic static void main(String[] args)\n{\n    ' + seq.join("\n    ") + "\n}")], items: [pred("p", out)] };
+    var f = pick(R, FIRMEN), p = pick(R, [0, 20, 120, 340]), seq = shuffle(R, ["k.anzeigen();", "k.willkommensbonusGeben();", pick(R, ["k.anzeigen();", "k.willkommensbonusGeben();"])]).concat(["k.anzeigen();"]);
+    var out = [], pt = p; seq.forEach(function (s) { if (s === "k.anzeigen();") out.push(f + ": " + pt + " Punkte"); else pt += 50; });
+    return { blocks: [code(KONTO + "\n    public void willkommensbonusGeben()\n    {\n        punkte = punkte + 50;\n    }\n}", "Bonuskonto.java"), code('Bonuskonto k = new Bonuskonto("' + f + '", ' + p + ");\n" + seq.join("\n"), "in main")], items: [pred("p", out)] };
   });
   def(["12.1-E08", "12.1-A2"], "Rückgabewert berechnen", function (R) {
-    var p = pick(R, [2, 3, 5, 10]), b = cleanPick(R, [200, 500, 1000, 1200, 800, 250, 400], function (x) { return x * p / 100; }), r = b * p / 100;
-    return { blocks: [code("public static double berechneRabatt(double betrag, double prozent)\n{\n    return betrag * prozent / 100;\n}\n\n// in main:\ndouble rabatt = berechneRabatt(" + jv(b) + ", " + jv(p) + ");\nSystem.out.println(\"Rabatt: \" + rabatt);")],
-      items: [numf("n", "a", "Welchen Wert hat `rabatt`?", r), mc("m", "b", "Was ist `" + jv(b) + "` beim Aufruf?", ["ein Parameter", "ein Argument", "der Rückgabetyp", "ein Attribut"], 1), pred("p", ["Rabatt: " + jv(r)], "c) Was wird ausgegeben?")] };
+    var f = pick(R, FIRMEN), p = pick(R, [120, 200, 340, 75]), g = pick(R, [25, 50, 200, 105]), w = (p + g) / 10;
+    return { blocks: [code("public void gutschreiben(int anzahl)\n{\n    punkte = punkte + anzahl;\n}\n\npublic double berechneWert()\n{\n    return punkte / 10.0;\n}", "in Bonuskonto"), code('Bonuskonto k = new Bonuskonto("' + f + '", ' + p + ");\nk.gutschreiben(" + g + ");\ndouble wert = k.berechneWert();\nSystem.out.println(\"Wert: \" + wert + \" Euro\");", "in main")],
+      items: [numf("n", "a", "Welchen Wert hat `wert`?", w), mc("m", "b", "Was ist `" + g + "` beim Aufruf `k.gutschreiben(" + g + ")`?", ["ein Parameter", "ein Argument", "der Rückgabetyp", "ein Attribut"], 1), pred("p", ["Wert: " + jv(w) + " Euro"], "c) Was wird ausgegeben?")] };
   });
   def(["12.1-E08"], "Passenden Methodenkopf wählen", function (R) {
     var v = pick(R, [
-      ["double b = berechneBrutto(200.0);", ["public static double berechneBrutto(double netto)", "public static void berechneBrutto(double netto)", "public static double berechneBrutto()", "public static int berechneBrutto(String netto)"]],
-      ['zeigeZeile("Maus", 19.9);', ["public static void zeigeZeile(String artikel, double preis)", "public static void zeigeZeile(double preis, String artikel)", "public static String zeigeZeile(String artikel)", "public static void zeigeZeile()"]],
-      ["int n = zaehle(3, 4);", ["public static int zaehle(int a, int b)", "public static void zaehle(int a, int b)", "public static int zaehle(double a)", "public static double zaehle()"]]]);
+      ["double w = k.berechneWert();", ["public double berechneWert()", "public void berechneWert()", "public double berechneWert(double w)", "public int berechneWert(String w)"]],
+      ["k.gutschreiben(200);", ["public void gutschreiben(int anzahl)", "public int gutschreiben()", "public void gutschreiben()", "public void gutschreiben(String anzahl)"]],
+      ["boolean ok = k.reichtFuer(250);", ["public boolean reichtFuer(int anzahl)", "public void reichtFuer(int anzahl)", "public boolean reichtFuer()", "public int reichtFuer(boolean anzahl)"]]]);
     var o = shuffle(R, v[1]);
     return { blocks: [code(v[0])], items: [mc("m", "", "Welcher Methodenkopf passt zu diesem Aufruf?", o.map(function (x) { return "`" + x + "`"; }), o.indexOf(v[1][0]))] };
   });
-  def(["12.1-E09", "12.1-A2"], "Setter mit Prüfung", function (R) {
-    var a = pick(R, [200.0, 150.0, 99.0]), b = pick(R, [-50.0, 0.0, 120.0]), c = pick(R, [-10.0, 75.0, 310.0]), cur = a;
-    [b, c].forEach(function (x) { if (x > 0) cur = x; });
-    return { blocks: [code("public void setBetrag(double betrag)\n{\n    if (betrag > 0)\n    {\n        this.betrag = betrag;\n    }\n}", "in der Klasse Rechnung"), code("Rechnung r = new Rechnung(1001, " + jv(a) + ");\nr.setBetrag(" + jv(b) + ");\nr.setBetrag(" + jv(c) + ");\nSystem.out.println(r.getBetrag());", "in main")],
-      items: [pred("p", [jv(cur)])] };
+  def(["12.1-E09", "12.1-A2"], "Einlösen mit Prüfung", function (R) {
+    var a = pick(R, [120, 200, 340]), b = pick(R, [300, 50, 100]), c = pick(R, [500, 20, 150]), cur = a;
+    [b, c].forEach(function (x) { if (x <= cur) cur -= x; });
+    return { blocks: [code("public void einloesen(int anzahl)\n{\n    if (anzahl <= punkte)\n    {\n        punkte = punkte - anzahl;\n    }\n    else\n    {\n        System.out.println(\"Abgelehnt\");\n    }\n}", "in Bonuskonto"), code('Bonuskonto k = new Bonuskonto("' + pick(R, FIRMEN) + '", ' + a + ");\nk.einloesen(" + b + ");\nk.einloesen(" + c + ");\nSystem.out.println(k.getPunkte());", "in main")],
+      items: [pred("p", (b > a ? ["Abgelehnt"] : []).concat(c > (b > a ? a : a - b) ? ["Abgelehnt"] : [], [String(cur)]))] };
   });
   def(["12.1-E09"], "Datenkapselung", function (R) {
-    var o = shuffle(R, ["Damit der Betrag nur über Methoden mit Prüfung geändert werden kann.", "Damit das Programm schneller läuft.", "Weil Java sonst keine Kommazahlen speichern kann.", "Damit der Betrag nicht mehr gelesen werden kann, auch nicht über einen Getter."]);
-    return { blocks: [code("private double betrag;")], items: [mc("m", "", "Warum ist das Attribut `private`?", o, o.indexOf("Damit der Betrag nur über Methoden mit Prüfung geändert werden kann."))] };
+    var o = shuffle(R, ["Damit sich die Punkte nur über Methoden mit Prüfung ändern lassen.", "Damit das Programm schneller läuft.", "Weil Java sonst keine ganzen Zahlen speichern kann.", "Damit man die Punkte gar nicht mehr lesen kann, auch nicht über einen Getter."]);
+    return { blocks: [code("private int punkte;", "in Bonuskonto")], items: [mc("m", "", "Warum ist das Attribut `private`?", o, o.indexOf("Damit sich die Punkte nur über Methoden mit Prüfung ändern lassen."))] };
   });
   def(["12.1-E10", "12.1-A3"], "if-else verfolgen", function (R) {
-    var b = cleanPick(R, [800, 999, 1000, 1500, 2500, 400], function (x) { return x * 3 / 100; });
-    var L = b >= 1000 ? ["Rabatt: " + jv(b * 3 / 100) + " Euro"] : ["Kein Rabatt"];
-    return { blocks: [code("double betrag = " + jv(b) + ";\nif (betrag >= 1000)\n{\n    double rabatt = betrag * 3 / 100;\n    System.out.println(\"Rabatt: \" + rabatt + \" Euro\");\n}\nelse\n{\n    System.out.println(\"Kein Rabatt\");\n}\nSystem.out.println(\"Ende\");")], items: [pred("p", L.concat(["Ende"]))] };
+    var g = pick(R, [0.5, 1.8, 2.0, 2.1, 3.5, 9.0]);
+    var L = g <= 2 ? ["Päckchen: 4.5 Euro"] : ["Paket: 7.5 Euro"];
+    return { blocks: [code("double gewicht = " + jv(g) + ";\nif (gewicht <= 2)\n{\n    System.out.println(\"Päckchen: 4.5 Euro\");\n}\nelse\n{\n    System.out.println(\"Paket: 7.5 Euro\");\n}\nSystem.out.println(\"Ende\");")], items: [pred("p", L.concat(["Ende"]))] };
   });
-  def(["12.1-E11", "12.1-A3"], "Rabattstaffel", function (R) {
-    var v = shuffle(R, [400, 999, 1000, 2500, 4999, 5000, 8000]).slice(0, 3);
-    function r(x) { return x >= 5000 ? 5 : x >= 1000 ? 3 : 0; }
-    return { blocks: [code("if (betrag >= 5000)\n{\n    prozent = 5;\n}\nelse if (betrag >= 1000)\n{\n    prozent = 3;\n}\nelse\n{\n    prozent = 0;\n}")], x: "Welchen Wert hat `prozent`?", items: v.map(function (x, i) { return numf("n" + i, "abc"[i], "bei `betrag = " + jv(x) + "`", r(x)); }) };
+  def(["12.1-E11", "12.1-A3"], "Preisstaffel", function (R) {
+    var v = shuffle(R, [1.0, 2.0, 2.5, 10.0, 12.0, 31.5, 40.0]).slice(0, 3);
+    function k(x) { return x <= 2 ? 4.5 : x <= 10 ? 7.5 : x <= 31.5 ? 12.0 : 45.0; }
+    return { blocks: [code("if (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht <= 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}\nelse\n{\n    kosten = 45.0;\n}")], x: "Welchen Wert hat `kosten`?", items: v.map(function (x, i) { return numf("n" + i, "abc"[i], "bei `gewicht = " + jv(x) + "`", k(x)); }) };
   });
   def(["12.1-E11", "12.1-A3"], "switch-case verfolgen", function (R) {
-    var a = pick(R, [1, 2, 3, 7]), txt = { 1: "Neue Rechnung", 2: "Rechnungen anzeigen", 3: "Beenden" };
-    return { blocks: [code("int auswahl = " + a + ";\nswitch (auswahl)\n{\n    case 1: System.out.println(\"Neue Rechnung\"); break;\n    case 2: System.out.println(\"Rechnungen anzeigen\"); break;\n    case 3: System.out.println(\"Beenden\"); break;\n    default: System.out.println(\"Ungültige Auswahl\");\n}")], items: [pred("p", [txt[a] || "Ungültige Auswahl"])] };
+    var a = pick(R, ["S", "E", "A", "X"]), k0 = pick(R, [4.5, 7.5, 12.0]), k = a === "E" ? k0 + 7.5 : a === "A" ? 0 : k0;
+    return { blocks: [code("String art = \"" + a + "\";\ndouble kosten = " + jv(k0) + ";\nswitch (art)\n{\n    case \"E\":\n        kosten = kosten + 7.5;\n        break;\n    case \"A\":\n        kosten = 0;\n        break;\n    default:\n        break;\n}\nSystem.out.println(\"Kosten: \" + kosten);")], items: [pred("p", ["Kosten: " + jv(k)])] };
   });
   def(["12.1-E12", "12.1-A3"], "Wie oft läuft die Schleife?", function (R) {
     var s = ri(R, 0, 2), e = ri(R, 4, 7), st = pick(R, [1, 1, 2]), n = 0; for (var i = s; i < e; i += st) n++;
-    return { blocks: [code("int i = " + s + ";\nwhile (i < " + e + ")\n{\n    System.out.println(\"Mahnung\");\n    i = i + " + st + ";\n}")], items: [numf("n", "", "Wie oft wird „Mahnung“ ausgegeben?", n)] };
+    return { blocks: [code("int i = " + s + ";\nwhile (i < " + e + ")\n{\n    System.out.println(\"Etikett\");\n    i = i + " + st + ";\n}")], items: [numf("n", "", "Wie oft wird „Etikett“ ausgegeben?", n)] };
   });
   def(["12.1-E12", "12.1-A3"], "do-while", function (R) {
     var x = ri(R, 1, 6), y = ri(R, 2, 5), n = 0, a = x; do { n++; a++; } while (a < y);
-    return { blocks: [code("int auswahl = " + x + ";\ndo\n{\n    System.out.println(\"Menü\");\n    auswahl = auswahl + 1;\n}\nwhile (auswahl < " + y + ");")], items: [numf("n", "a", "Wie oft erscheint „Menü“?", n), mc("m", "b", "Wie oft läuft eine do-while-Schleife mindestens?", ["gar nicht", "einmal", "zweimal", "das hängt nur von der Bedingung ab"], 1)] };
+    return { blocks: [code("int wahl = " + x + ";\ndo\n{\n    System.out.println(\"Menü\");\n    wahl = wahl + 1;\n}\nwhile (wahl < " + y + ");")], items: [numf("n", "a", "Wie oft erscheint „Menü“?", n), mc("m", "b", "Wie oft läuft eine do-while-Schleife mindestens?", ["gar nicht", "einmal", "zweimal", "das hängt nur von der Bedingung ab"], 1)] };
   });
-  def(["12.1-E12b", "12.1-A3"], "Ratenplan mit for", function (R) {
-    var n = ri(R, 2, 4), rate = pick(R, [50, 100, 120, 250]), b = n * rate, L = [];
-    for (var i = 1; i <= n; i++) L.push("Rate " + i + " von " + n + ": " + jv(rate) + " Euro");
-    return { blocks: [code("double betrag = " + jv(b) + ";\nint anzahl = " + n + ";\nfor (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Rate \" + i + \" von \" + anzahl + \": \" + (betrag / anzahl) + \" Euro\");\n}")], items: [pred("p", L)] };
+  def(["12.1-E12b", "12.1-A3"], "Etiketten mit for", function (R) {
+    var n = ri(R, 2, 4), f = pick(R, FIRMEN), L = [];
+    for (var i = 1; i <= n; i++) L.push("Paket " + i + " von " + n + " – " + f);
+    return { blocks: [code("String empfaenger = \"" + f + "\";\nint anzahl = " + n + ";\nfor (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);\n}")], items: [pred("p", L)] };
   });
   def(["12.1-E12b"], "Summe mit for", function (R) {
     var n = ri(R, 3, 5), k = pick(R, [2, 5, 10]), s = 0; for (var i = 1; i <= n; i++) s += i * k;
@@ -180,12 +182,12 @@
     return { items: [{ id: "g", type: "gaps", code: "public class Start\n{\n    public ⟦⟧ void ⟦⟧(String[] args)\n    {\n        System.out.⟦⟧(\"Hallo wheresoft\");\n    }\n}", gaps: [["static"], ["main"], ["println"]] }] };
   });
   def(["12.1-E07"], "Methode ohne Parameter", function (R) {
-    var n = pick(R, ["zeigeMenue", "zeigeKopf", "zeigeLinie"]);
-    return { x: "Schreiben Sie den Methodenkopf einer Methode `" + n + "`, die nichts zurückgibt und keine Werte braucht (wie in den Beispielen mit main).", items: [{ id: "f", type: "field", q: "Methodenkopf:", kw: [["public"], ["static"], ["void"], [n.toLowerCase() + "()"]], ph: "public …", wrong: "Prüfen Sie: public static void, Name, leere Klammern." }, mc("m", "b", "Wie rufen Sie die Methode in main auf?", ["`" + n + "();`", "`void " + n + "();`", "`" + n + ";`", "`call " + n + "();`"], 0)] };
+    var n = pick(R, ["anzeigenKurz", "willkommensbonusGeben", "zuruecksetzen"]);
+    return { x: "Schreiben Sie den Methodenkopf einer Methode `" + n + "` in der Klasse Bonuskonto. Sie gibt nichts zurück und braucht keine Werte von außen.", items: [{ id: "f", type: "field", q: "Methodenkopf:", kw: [["public"], ["void"], [n.toLowerCase() + "()"]], ph: "public …", wrong: "Prüfen Sie: public void, Name, leere Klammern." }, mc("m", "b", "Wie rufen Sie die Methode in main am Konto k1 auf?", ["`k1." + n + "();`", "`" + n + "();`", "`k1." + n + ";`", "`Bonuskonto." + n + "();`"], 0)] };
   });
   def(["12.1-E10"], "Vergleichen in Bedingungen", function (R) {
-    var L = shuffle(R, [["betrag mindestens 1000", ">= 1000"], ["betrag kleiner als 100", "< 100"], ["menge genau 0", "== 0"], ["betrag größer als 500", "> 500"]]).slice(0, 2), o = ["== 0", ">= 1000", "< 100", "> 500"];
-    return { x: "Welcher Vergleich passt in `if (betrag …)` bzw. `if (menge …)`?", items: L.map(function (p, i) { return mc("m" + i, "ab"[i], p[0], o.map(function (x) { return "`" + x + "`"; }), o.indexOf(p[1])); }) };
+    var L = shuffle(R, [["gewicht höchstens 2 kg", "<= 2"], ["gewicht über 31.5 kg", "> 31.5"], ["anzahl genau 0", "== 0"], ["gewicht mindestens 10 kg", ">= 10"]]).slice(0, 2), o = ["== 0", "<= 2", "> 31.5", ">= 10"];
+    return { x: "Welcher Vergleich passt in `if (gewicht …)` bzw. `if (anzahl …)`?", items: L.map(function (p, i) { return mc("m" + i, "ab"[i], p[0], o.map(function (x) { return "`" + x + "`"; }), o.indexOf(p[1])); }) };
   });
   def(["12.1-E13"], "Wohin gehört das Attribut?", function (R) {
     var L = shuffle(R, [["der Ort des Kunden", "Kunde"], ["der Rechnungsbetrag", "Rechnung"], ["der Firmenname", "Kunde"], ["das Rechnungsdatum", "Rechnung"]]).slice(0, 3), o = ["Kunde", "Rechnung"];
@@ -306,8 +308,8 @@
   });
 
   /* ---------- Code erklären ---------- */
-  var ERK = { "12.1-E01": "12.1-E02", "12.1-E02": "12.1-E03", "12.1-E03": "12.1-E04", "12.1-E04": "12.1-E05", "12.1-E05": "12.1-E07", "12.1-A1": "12.1-A1",
-    "12.1-E07": "12.1-E08", "12.1-E08": "12.1-E09", "12.1-E09": "12.1-A2", "12.1-A2": "12.1-E10", "12.1-E10": "12.1-E11", "12.1-E11": "12.1-E12", "12.1-E12": "12.1-E12b", "12.1-E12b": "12.1-A3", "12.1-A3": "12.1-E13",
+  var ERK = { "12.1-E01": "12.1-E02", "12.1-E02": "12.1-E03", "12.1-E03": "12.1-E04", "12.1-E04": "12.1-E05", "12.1-E05": "12.1-A1", "12.1-A1": "12.1-A1",
+    "12.1-E07": "12.1-E08", "12.1-E08": "12.1-E09", "12.1-E09": "12.1-A2", "12.1-A2": "12.1-A2", "12.1-E10": "12.1-E11", "12.1-E11": "12.1-E12", "12.1-E12": "12.1-E12b", "12.1-E12b": "12.1-A3", "12.1-A3": "12.1-A3",
     "12.1-E13": "12.1-E14", "12.1-E21": "12.1-E15", "12.1-E15": "12.1-E16", "12.1-E16": "12.1-A4", "12.1-A4": "12.1-E17", "12.1-E14": "12.1-E14", "12.1-E17": "12.1-E18", "12.1-E18": "12.1-E18", "12.1-E19": "12.1-E19", "12.1-E20": "12.1-E20",
     "12.2-E01": "12.2-E02", "12.2-E02": "12.2-E03", "12.2-E03": "12.2-E04", "12.2-E04": "12.2-E05", "12.2-E05": "12.2-A5", "12.2-A5": "12.2-E07", "12.2-E07": "12.2-E08", "12.2-E08": "12.2-E11", "12.2-E09": "12.2-E10", "12.2-E10": "12.2-A6", "12.2-A6": "12.2-E09",
     "12.2-E11": "12.2-E12", "12.2-E12": "12.2-E13", "12.2-E13": "12.2-E14", "12.2-E14": "12.2-A7", "12.2-A7": "12.2-A7" };
