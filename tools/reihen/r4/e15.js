@@ -1,0 +1,90 @@
+/* Reihe 4, Lerneinheit E15: ArrayList und for-each – das Lager wächst mit */
+module.exports = function (H, C) {
+  const { L, T, mc, opn, chk, ck, p, ul, box, table, code, out, umlN, sec, mq, LK, ablaufK, gruppen, puzzle, codeFb } = H;
+  const ZAEHLE = "public int zaehleKnappe()\n{\n    int anzahl = 0;\n    for (Artikel a : artikelListe)\n    {\n        if (a.istKnapp())\n        {\n            anzahl = anzahl + 1;\n        }\n    }\n    return anzahl;\n}";
+  const GROESSTER = "public Artikel groessterBestand()\n{\n    Artikel bester = artikelListe.get(0);\n    for (Artikel a : artikelListe)\n    {\n        if (a.getBestand() > bester.getBestand())\n        {\n            bester = a;\n        }\n    }\n    return bester;\n}";
+  const sheet = {
+    situation: "Jede Woche kommen neue Artikel dazu – die Liste muss mitwachsen.",
+    ziel: { e: "Am Ende der Lerneinheit sammelt Ihr Lager beliebig viele Artikel und rechnet den Gesamtbestand aus.", s: "Am Ende der Lerneinheit können Sie Artikel in einer ArrayList sammeln, sie mit for-each durchlaufen und den Gesamtbestand berechnen." },
+    ichkann: ["Ich kann eine [[ArrayList]] anlegen und mit `add` füllen.", "Ich kann alle Objekte einer Liste mit [[for-each]] durchlaufen.", "Ich kann mit einer Liste rechnen und zählen, zum Beispiel den Gesamtbestand."],
+    begriffe: ["ArrayList", "for-each", "Array", "Assoziation"],
+    einstieg: [
+      mc("a", "a", "Ein Array `new Artikel[3]` ist voll. Ein vierter Artikel kommt ins Sortiment. Was nun?", ["Es ist kein Platz mehr – man bräuchte ein neues, größeres Array.", "Das Array wächst automatisch.", "Der erste Artikel wird überschrieben."], 0),
+      { id: "b", type: "predict", lbl: "b", q: "`Artikel a = new Artikel(2002, \"Etikettendrucker\", 3, l2); a.auslagern(1); System.out.println(a.istKnapp());` – Ausgabe?", lines: ["true"] }],
+    einstiegLsg: [ul(["a) Kein Platz – ein Array hat eine feste Länge.", "b) true (2 Stück sind weniger als 5)"])],
+    info: [
+      sec("Die ArrayList: eine Liste, die mitwächst", [
+        code("import java.util.ArrayList;\n…\nArrayList<Artikel> liste = new ArrayList<Artikel>();\nliste.add(a1);\nliste.add(a2);\nSystem.out.println(liste.size());\nliste.get(0).anzeigen();", null, "2\n2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"),
+        table(["**Methode**", "**macht**"], [["`add(a)`", "hängt a hinten an"], ["`size()`", "liefert die Anzahl der Einträge"], ["`get(i)`", "liefert den Eintrag mit Index i (ab 0)"], ["`remove(a)`", "entfernt den Eintrag a"]]),
+        ul([L("In spitzen Klammern steht, was in die Liste kommt: `<Artikel>`.", "In den spitzen Klammern steht der Typ der Einträge: `ArrayList<Artikel>`."), L("Ganz oben braucht man `import java.util.ArrayList;`.", "Wie beim Scanner braucht man ganz oben `import java.util.ArrayList;`.")]),
+        box("merke", L("Ein Array hat eine feste Länge. Eine ArrayList wächst mit jedem `add`.", "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`."))]),
+      sec("Alle Artikel durchlaufen: for-each", [
+        code("for (Artikel a : liste)\n{\n    a.anzeigen();\n}"),
+        p(L("Lesen Sie: „Für jeden Artikel a in der Liste: zeig ihn an.“ Einen Index braucht man nicht.", "Lesen Sie: „Für jeden Artikel a in der Liste …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index."))]),
+      sec("Die Klasse Lager", [
+        code(C.LAGER15, "Lager.java"),
+        ul([L("Das Lager hat die Liste als Attribut. Der Konstruktor legt sie leer an.", "Das Lager hat die Liste als **Attribut**; der Konstruktor legt sie leer an."), L("`gesamtBestand()` geht alle Artikel durch und addiert ihre Bestände.", "`gesamtBestand()` durchläuft alle Artikel und addiert ihre Bestände – das Summenmuster aus der letzten Lerneinheit, jetzt mit for-each.")]),
+        C.UML15,
+        code(C.TEST15, "LagerTest.java", C.TEST15_OUT)])],
+    aufgaben: [
+      T("A1", 1, "basis", "Array oder ArrayList?", 4, { vh: [1], x: L("Was gehört zum Array, was zur ArrayList? Ziehen Sie jede Karte in die richtige Gruppe.", "Ordnen Sie jede Eigenschaft dem Array oder der ArrayList zu."), items: [
+        gruppen("a", null, null, [["Array", ["feste Länge", "`ausgaenge.length`", "`ausgaenge[2]`"]], ["ArrayList", ["wächst mit jedem `add`", "`liste.size()`", "`liste.get(2)`"]]],
+          { "feste Länge": "Die Länge eines Arrays steht beim Anlegen fest.", "`ausgaenge.length`": "length ohne Klammern gibt es beim Array.", "`ausgaenge[2]`": "Eckige Klammern für den Index gibt es beim Array.", "wächst mit jedem `add`": "Nur die ArrayList kann wachsen.", "`liste.size()`": "size() ist eine Methode der ArrayList.", "`liste.get(2)`": "Die ArrayList liest Einträge mit der Methode get." })],
+        tips: ["Ein Array benutzt eckige Klammern und `length`. Eine ArrayList benutzt Methoden mit runden Klammern.", "„feste Länge“ und `ausgaenge[2]` gehören zum Array. Wohin gehören `size()` und `get(2)`?", "Zum Array gehören noch `ausgaenge.length`, zur ArrayList noch „wächst mit jedem add“."],
+        solution: [ul(["Array: feste Länge, `ausgaenge.length`, `ausgaenge[2]`", "ArrayList: wächst mit jedem `add`, `liste.size()`, `liste.get(2)`"])] }),
+      T("A2", 2, "basis", "Ausgabe vorhersagen", 5, { vh: [1], x: L("Was steht im Terminal?", "Bestimmen Sie die Ausgabe Zeile für Zeile."), blocks: [code("ArrayList<Artikel> liste = new ArrayList<Artikel>();\nliste.add(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nliste.add(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nSystem.out.println(liste.size());\nliste.add(new Artikel(2003, \"Thermorollen\", 40, l2));\nSystem.out.println(liste.size());\nSystem.out.println(liste.get(1).getBezeichnung());", "in main")], items: [
+        { id: "a", type: "predict", q: "Ausgabe:", lines: ["2", "3", "Etikettendrucker"], fb: [["\\n\\s*Barcode-Scanner\\s*$", "get(1) liefert den zweiten Eintrag. Der Index beginnt auch bei der ArrayList bei 0."], ["^\\s*3\\s*\\n", "Beim ersten size() sind erst zwei Artikel in der Liste."]] }],
+        tips: ["size() zählt die Einträge, die gerade in der Liste sind. get(i) zählt wie beim Array ab 0.", "Beim ersten size() sind zwei Artikel drin, beim zweiten drei. Welcher Artikel hat den Index 1?", "Ausgabe bis hier: 2 und 3. Index 0 ist der Barcode-Scanner – und Index 1?"],
+        solution: [out("2\n3\nEtikettendrucker")] }),
+      T("A3", 3, "basis", "Das Lager in BlueJ", 12, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie die Klasse `Lager` aus der Information. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt drei Artikel hinzu und zeigt alles an.", "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."), items: [
+        codeFb("Ihre Klasse Lager:", "", [ck("import\\s+java\\.util\\.ArrayList\\s*;", "ArrayList importiert", "import java.util.ArrayList;"), ck("private\\s+ArrayList\\s*<\\s*Artikel\\s*>\\s+\\w+\\s*;", "Liste als Attribut", "private ArrayList<Artikel> artikelListe;"), ck("\\w+\\s*=\\s*new\\s+ArrayList\\s*<\\s*(Artikel)?\\s*>\\s*\\(\\s*\\)", "Liste im Konstruktor angelegt", "artikelListe = new ArrayList<Artikel>();"), ck("for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)", "for-each über die Artikel", "for (Artikel a : artikelListe)"), ck("public\\s+int\\s+gesamtBestand\\s*\\(\\s*\\)", "gesamtBestand()", "public int gesamtBestand()")],
+          [["new\\s+ArrayList\\s*<\\s*Artikel\\s*>\\s*;", "Hinter `new ArrayList<Artikel>` fehlen die runden Klammern: `new ArrayList<Artikel>()`."], ["for\\s*\\(\\s*Artikel\\s+\\w+\\s*;", "In der for-each-Schleife steht ein Doppelpunkt: for (Artikel a : artikelListe)."], ["\\.bestand\\b", "bestand ist im Artikel privat. Fragen Sie mit dem Getter: a.getBestand()."]]),
+        chk("d", "In BlueJ erledigt:", ["LagerTest zeigt alle drei Artikel an", "Anzahl: 3", "Bestand: 51 Stück"])],
+        tips: ["Die Klasse Lager steht in der Information. Achten Sie auf den import und darauf, dass der Konstruktor die Liste anlegt.",
+          [p("Das Gerüst:"), code("import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = ___;\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.___(a);\n    }\n    // getAnzahl(), alleAnzeigen(), gesamtBestand()\n}")],
+          [p("Fast fertig. So addiert gesamtBestand() die Bestände:"), code("int summe = 0;\nfor (Artikel a : artikelListe)\n{\n    summe = summe + ___;\n}\nreturn summe;")]],
+        tip3s: [p("Liste anlegen, add, size und die for-each-Schleifen stehen in der Information. In gesamtBestand() fragen Sie jeden Artikel nach seinem Bestand.")],
+        solution: [code(C.LAGER15, "Lager.java"), code(C.TEST15, "LagerTest.java", C.TEST15_OUT)] }),
+      T("A4", 4, "standard", "Wertetabelle für gesamtBestand()", 6, { vh: [1], x: L("Im Lager sind die Artikel 2001 (8 Stück), 2002 (3 Stück) und 2003 (40 Stück). Füllen Sie die Tabelle aus.", "Im Lager stehen die Artikel 2001 (8 Stück), 2002 (3 Stück) und 2003 (40 Stück). Verfolgen Sie `gesamtBestand()` in einer Wertetabelle."), items: [
+        { id: "a", type: "trace", head: ["Durchlauf", "a ist Artikel …", "a.getBestand()", "summe danach"], rows: [["1", "2001", "8", "8"], ["2", "2002", "3", "11"], ["3", "2003", "40", "51"]] }],
+        tips: ["for-each nimmt die Artikel in der Reihenfolge, in der sie hinzugefügt wurden. summe beginnt bei 0.", "Durchlauf 1: a ist 2001, Bestand 8, summe 8. Wie geht es im zweiten Durchlauf weiter?", "Durchlauf 2: 2002 mit 3 Stück, summe 11. Im dritten kommen 40 dazu."],
+        solution: [p("8 → 11 → 51. gesamtBestand() liefert 51.")] }),
+      T("A5", 5, "standard", "Fehlersuche", 7, { vh: [4], x: L("Klicken Sie die Zeilen mit Fehlern an.", "Finden Sie die vier Fehler in der Klasse Lager."), items: [
+        { id: "a", type: "bugs", lines: ["import java.util.ArrayList;", "public Lager()", "{", "    artikelListe = new ArrayList<Artikel>;", "}", "public int gesamtBestand()", "{", "    int summe;", "    for (Artikel a ; artikelListe)", "    {", "        summe = summe + a.bestand;", "    }", "    return summe;", "}"],
+          errors: { "4": "Hinter new ArrayList<Artikel> fehlen die runden Klammern: new ArrayList<Artikel>()", "8": "Die Summe muss einen Startwert haben: int summe = 0;", "9": "In der for-each-Schleife steht ein Doppelpunkt: for (Artikel a : artikelListe)", "11": "bestand ist im Artikel privat. Richtig: a.getBestand()" } },
+        opn("b", null, "Notieren Sie die Korrekturen.", { core: false })],
+        tips: ["Prüfen Sie: Wird die Liste richtig angelegt? Hat die Summe einen Startwert? Stimmt der Schleifenkopf? Darf das Lager auf `bestand` zugreifen?", "Zwei Fehler stecken im Konstruktor und in der Zeile `int summe;`. Suchen Sie in der Schleife weiter.", "Fehler in den Zeilen 4 und 8. Im Schleifenkopf fehlt der Doppelpunkt, und `a.bestand` ist privat."],
+        solution: [ul(["Zeile 4: `new ArrayList<Artikel>()`", "Zeile 8: `int summe = 0;`", "Zeile 9: `for (Artikel a : artikelListe)`", "Zeile 11: `summe = summe + a.getBestand();`"])] }),
+      T("A6", 6, "standard", "Wie viele Artikel sind knapp?", 10, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie in Lager die Methode `zaehleKnappe()`. Sie zählt die Artikel, die knapp sind. Testen Sie: Es muss 1 herauskommen.", "Herr Lindner möchte wissen, wie viele Artikel nachbestellt werden müssen. Schreiben Sie in der Klasse Lager die Methode `zaehleKnappe()`, die die knappen Artikel zählt (`istKnapp()`). Mit den drei Artikeln aus LagerTest muss 1 herauskommen."), items: [
+        codeFb("Ihre Methode:", "", [ck("public\\s+int\\s+zaehleKnappe\\s*\\(\\s*\\)", "Methodenkopf richtig", "public int zaehleKnappe()"), ck("int\\s+\\w+\\s*=\\s*0\\s*;", "Zähler beginnt bei 0", "int anzahl = 0;"), ck("for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)", "for-each über die Artikel", "for (Artikel a : artikelListe)"), ck("\\.istKnapp\\s*\\(\\s*\\)", "istKnapp() gefragt", "if (a.istKnapp())"), ck("return\\s+\\w+\\s*;", "Anzahl zurückgegeben", "return anzahl;")],
+          [["getBestand\\s*\\(\\s*\\)\\s*<\\s*5", "Das geht, aber der Artikel weiß selbst, ob er knapp ist: a.istKnapp()."]])],
+        tips: ["Das ist das Zählmuster: Zähler bei 0 beginnen, jeden Artikel prüfen, bei Treffer um 1 erhöhen, am Ende zurückgeben.",
+          [p("Das Gerüst:"), code("public int zaehleKnappe()\n{\n    int anzahl = 0;\n    for (Artikel a : artikelListe)\n    {\n        if (___)\n        {\n            ___;\n        }\n    }\n    return anzahl;\n}")],
+          [p("Fast fertig. Welche Bedingung prüft den Artikel?"), code("if (a.___())\n{\n    anzahl = anzahl + 1;\n}")]],
+        tip3s: [p("Zähler anlegen, mit for-each jeden Artikel prüfen, bei einem knappen Artikel den Zähler erhöhen und ihn nach der Schleife zurückgeben.")],
+        solution: [code(ZAEHLE)] }),
+      T("A7", 7, "experte", "Der Artikel mit dem größten Bestand", 8, { vh: [3], x: L("Bauen Sie die Methode `groessterBestand()`. Sie gibt den Artikel mit dem größten Bestand zurück. Zwei Bausteine passen nicht.", "Setzen Sie die Methode `groessterBestand()` zusammen. Sie liefert den Artikel mit dem größten Bestand. Zwei Bausteine sind Ablenker."), items: [
+        puzzle("a", null, null, ["    Artikel bester = artikelListe.get(0);", "    for (Artikel a : artikelListe)", "    {", "        if (a.getBestand() > bester.getBestand())", "        {", "            bester = a;", "        }", "    }", "    return bester;"],
+          [{ x: "    Artikel bester = 0;", why: "bester ist ein Artikel, keine Zahl. Beginnen Sie mit dem ersten Artikel der Liste." }, { x: "            return a;", why: "Dann endet die Methode beim ersten Artikel, der größer ist als der erste – nicht beim größten." }],
+          { label: "Methode in der Klasse Lager", head: "public Artikel groessterBestand()\n{", foot: "}" }),
+        opn("b", "b", "Was passiert, wenn das Lager leer ist? Wie könnte man das abfangen?", { core: false })],
+        tips: ["Das ist das Maximum-Muster aus der letzten Lerneinheit – nur merkt man sich den ganzen Artikel statt einer Zahl.", [p("Das Gerüst:"), code("Artikel bester = ___;\nfor (Artikel a : artikelListe)\n{\n    if (___)\n    {\n        bester = a;\n    }\n}\nreturn ___;")], [p("Fast fertig. Womit vergleicht man?"), code("if (a.getBestand() > ___)")]],
+        solution: [code(GROESSTER), p("b) Bei einer leeren Liste gibt es `get(0)` nicht – das Programm bricht ab. Abhilfe: vorher prüfen, zum Beispiel `if (artikelListe.size() == 0) { return null; }`.")] }),
+      T("A8", 8, "experte", "for-each oder Zählschleife?", 5, { vh: [5], x: L("Wann reicht for-each nicht? Wählen Sie aus und begründen Sie.", "Entscheiden Sie, bei welcher Aufgabe for-each nicht ausreicht, und begründen Sie."), items: [
+        Object.assign(mc("a", "a", "Bei welcher Aufgabe braucht man den Index?", ["Nur jeden zweiten Artikel anzeigen.", "Alle Artikel anzeigen.", "Den Gesamtbestand berechnen.", "Die knappen Artikel zählen."], 0), { why: [null, "Dafür reicht for-each: Jeder Artikel wird einmal angezeigt.", "Dafür reicht for-each: Jeder Bestand wird einmal addiert.", "Dafür reicht for-each: Jeder Artikel wird einmal geprüft."] }),
+        opn("b", "b", "Begründen Sie Ihre Wahl.", { core: false })],
+        tips: ["for-each gibt Ihnen jeden Artikel, aber nicht seine Position in der Liste.", "Bei drei Aufgaben wird jeder Artikel genau einmal gebraucht. Bei welcher kommt es auf die Position an?", "„Jeder zweite“ heißt: Index 0, 2, 4 … – dafür braucht man eine Zählschleife mit get(i)."],
+        solution: [p("a) Nur jeden zweiten Artikel anzeigen. b) Dafür braucht man die Position (den Index): `for (int i = 0; i < artikelListe.size(); i = i + 2)` mit `artikelListe.get(i)`. for-each liefert nur die Artikel, nicht ihre Position.")] })],
+    quiz: [
+      mq("Wie fügt man einen Artikel a zur Liste hinzu?", ["liste.add(a);", "liste[0] = a;", "liste.length = a;", "add(liste, a);"], 0, "add hängt hinten an."),
+      mq("Wie viele Einträge hat die Liste?", ["liste.size()", "liste.length", "liste.count", "size(liste)"], 0, "size() bei der ArrayList."),
+      mq("Was fehlt, wenn `artikelListe.add(a)` mit einer NullPointerException abbricht?", ["Der Konstruktor legt die Liste nicht mit new an.", "Der import fehlt.", "Der Artikel hat keinen Lieferanten.", "for-each fehlt."], 0, "Ohne new ist die Liste null."),
+      mq("Was macht `for (Artikel a : artikelListe)`?", ["Sie nimmt nacheinander jeden Artikel der Liste.", "Sie zählt von 0 bis 10.", "Sie legt eine neue Liste an.", "Sie löscht alle Artikel."], 0, "for-each.")],
+    reflexion: { q: "Warum passt eine ArrayList besser zum Lager als ein Array?", a: "Das Sortiment ändert sich: Neue Artikel kommen dazu, andere fallen weg. Eine ArrayList wächst mit, ein Array hat eine feste Länge." }
+  };
+  const lk = LK("Die Lernenden verwalten Artikel in einer ArrayList, durchlaufen sie mit for-each und berechnen Gesamtbestand und Anzahl knapper Artikel.",
+    ablaufK(false, "Herr Lindner nimmt neue Artikel ins Sortiment – das Array aus der letzten Stunde ist voll.", "ArrayList anlegen (import, new, add, size, get), for-each, Klasse Lager mit gesamtBestand().", "Basis: Aufgaben 1–3 (Sortieren, Vorhersage, BlueJ). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Liste im Konstruktor nicht angelegt), Kernsatz, Blitzcheck, Exit-Ticket."),
+    "import vergessen. Liste im Konstruktor nicht mit new angelegt (NullPointerException). Klammern hinter new ArrayList<Artikel> vergessen. Strichpunkt statt Doppelpunkt in for-each. a.bestand statt a.getBestand(). return in der Schleife.",
+    { vorbereitung: "BlueJ, Beamer. Projekt „wheresoft-lager“ aus E13 weiterverwenden; wer es nicht hat, übernimmt Lieferant und Artikel aus der Information von E13." });
+  return { id: "12.1-E15", sheet: sheet, lk: lk };
+};

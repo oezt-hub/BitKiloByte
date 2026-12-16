@@ -1,15 +1,14 @@
 /* 12.1-E14 (erzeugt mit tools/reihen/r4.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E14"] = {
- "situation": "Eine neue Kollegin will verstehen, was bei bezahlen(1032) passiert.",
+ "situation": "Eine neue Kollegin will verstehen, was bei auslagern(2001, 5) passiert.",
  "ziel": {
-  "e": "Am Ende der Stunde können Sie ein Sequenzdiagramm lesen und einen einfachen Ablauf selbst aufzeichnen.",
-  "s": "Am Ende der Stunde können Sie Abläufe zwischen Objekten als UML-Sequenzdiagramm lesen, zeichnen und mit dem Code vergleichen.",
-  "f": "Am Ende der Stunde können Sie Interaktionen zwischen Objekten als Sequenzdiagramm modellieren und Code und Diagramm wechselseitig überführen."
+  "e": "Am Ende der Lerneinheit können Sie ein Sequenzdiagramm lesen und einen einfachen Ablauf selbst aufzeichnen.",
+  "s": "Am Ende der Lerneinheit können Sie Abläufe zwischen Objekten als UML-Sequenzdiagramm lesen, zeichnen und mit dem Code vergleichen."
  },
  "ichkann": [
   "Ich kann Lebenslinie, Aufruf und Rückgabe in einem [[Sequenzdiagramm]] erkennen.",
-  "Ich kann zu einem Methodenaufruf das Sequenzdiagramm zeichnen.",
+  "Ich kann zu einem Methodenaufruf die Pfeile in der richtigen Reihenfolge angeben.",
   "Ich kann aus einem Sequenzdiagramm den Ablauf im Code finden."
  ],
  "begriffe": [
@@ -23,10 +22,10 @@ window.CONTENT["12.1-E14"] = {
    "id": "a",
    "type": "mc",
    "lbl": "a",
-   "q": "Welche Methode ruft `bezahlen(int nummer)` im Rechnungsbuch zuerst auf?",
+   "q": "Welche Methode ruft `auslagern(int artikelnr, int menge)` im Lager zuerst auf?",
    "opts": [
-    "suche(nummer)",
-    "summeOffen()",
+    "suche(artikelnr)",
+    "gesamtBestand()",
     "anzeigen()"
    ],
    "a": [
@@ -37,14 +36,14 @@ window.CONTENT["12.1-E14"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Frau Neumann ist neu im Team. Sie fragt: „Wer redet hier eigentlich mit wem?“ Wie könnte man ihr das ohne Code zeigen?"
+   "q": "Frau Yıldız ist neu im Team. Sie fragt: „Wer redet hier eigentlich mit wem?“ Wie könnte man ihr das ohne Code zeigen?"
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) suche(nummer)",
+    "a) suche(artikelnr)",
     "b) Mit einer Zeichnung: Objekte nebeneinander, Pfeile für die Aufrufe in der zeitlichen Reihenfolge – ein Sequenzdiagramm."
    ]
   }
@@ -57,43 +56,43 @@ window.CONTENT["12.1-E14"] = {
      "t": "p",
      "x": {
       "e": "Das **Klassendiagramm** zeigt, welche Klassen es gibt. Das **Sequenzdiagramm** zeigt, wer wann wen aufruft.",
-      "s": "Das **Klassendiagramm** zeigt den statischen Bauplan. Das **Sequenzdiagramm** zeigt den Ablauf: Welches Objekt ruft wann welche Methode bei welchem anderen Objekt auf?",
-      "f": "Klassendiagramme modellieren die Struktur, Sequenzdiagramme die zeitliche Interaktion zwischen Objekten."
+      "s": "Das **Klassendiagramm** zeigt den Bauplan: Welche Klassen gibt es, und wie hängen sie zusammen? Das **Sequenzdiagramm** zeigt den Ablauf: Welches Objekt ruft wann welche Methode bei welchem anderen Objekt auf?",
+      "f": "Das **Klassendiagramm** zeigt den Bauplan: Welche Klassen gibt es, und wie hängen sie zusammen? Das **Sequenzdiagramm** zeigt den Ablauf: Welches Objekt ruft wann welche Methode bei welchem anderen Objekt auf?"
      }
     },
     {
      "t": "seq",
      "objs": [
       "main",
-      "rb : Rechnungsbuch",
-      "r : Rechnung"
+      "lager : Lager",
+      "a : Artikel"
      ],
      "msgs": [
       {
        "a": 0,
        "b": 1,
-       "m": "bezahlen(1032)"
+       "m": "auslagern(2001, 5)"
       },
       {
        "a": 1,
        "b": 1,
-       "m": "suche(1032)"
+       "m": "suche(2001)"
       },
       {
        "a": 1,
        "b": 2,
-       "m": "getNummer()"
+       "m": "getArtikelnr()"
       },
       {
        "a": 2,
        "b": 1,
-       "m": "1032",
+       "m": "2001",
        "ret": true
       },
       {
        "a": 1,
        "b": 2,
-       "m": "bezahlen()"
+       "m": "auslagern(5)"
       },
       {
        "a": 2,
@@ -108,7 +107,7 @@ window.CONTENT["12.1-E14"] = {
        "ret": true
       }
      ],
-     "cap": "Was passiert bei rb.bezahlen(1032)? (vereinfacht: nur die gefundene Rechnung)"
+     "cap": "Was passiert bei lager.auslagern(2001, 5)? (vereinfacht: nur der gefundene Artikel)"
     },
     {
      "t": "table",
@@ -123,7 +122,7 @@ window.CONTENT["12.1-E14"] = {
       ],
       [
        "gestrichelte senkrechte Linie",
-       "Lebenslinie: die Zeit läuft nach unten"
+       "Lebenslinie: Die Zeit läuft nach unten."
       ],
       [
        "Pfeil mit gefüllter Spitze",
@@ -145,22 +144,27 @@ window.CONTENT["12.1-E14"] = {
    "title": "Vom Code zum Diagramm",
    "blocks": [
     {
+     "t": "code",
+     "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n    …\n}",
+     "title": "in Lager"
+    },
+    {
      "t": "ol",
      "items": [
       {
        "e": "Objekte oben nebeneinander aufschreiben.",
-       "s": "Beteiligte Objekte oben nebeneinander notieren (zuerst der Aufrufer).",
-       "f": "Beteiligte Objekte in Aufrufreihenfolge anordnen."
+       "s": "Beteiligte Objekte oben nebeneinander notieren – zuerst der Aufrufer.",
+       "f": "Beteiligte Objekte oben nebeneinander notieren – zuerst der Aufrufer."
       },
       {
        "e": "Jeden Aufruf als Pfeil eintragen, von oben nach unten.",
        "s": "Jeden Methodenaufruf als Pfeil vom Aufrufer zum Empfänger eintragen – in der Reihenfolge der Ausführung.",
-       "f": "Aufrufe chronologisch als synchrone Nachrichten eintragen."
+       "f": "Jeden Methodenaufruf als Pfeil vom Aufrufer zum Empfänger eintragen – in der Reihenfolge der Ausführung."
       },
       {
        "e": "Rückgaben gestrichelt zurück.",
        "s": "Rückgaben als gestrichelte Pfeile zurück, mit dem Wert.",
-       "f": "Rückgaben als gestrichelte Antwortnachrichten."
+       "f": "Rückgaben als gestrichelte Pfeile zurück, mit dem Wert."
       }
      ]
     },
@@ -170,7 +174,7 @@ window.CONTENT["12.1-E14"] = {
      "x": {
       "e": "Klassendiagramm = Bauplan. Sequenzdiagramm = Ablauf.",
       "s": "Klassendiagramm = **wer** es gibt (Struktur). Sequenzdiagramm = **wer wann mit wem** redet (Ablauf).",
-      "f": "Struktur- und Verhaltenssicht ergänzen sich."
+      "f": "Klassendiagramm = **wer** es gibt (Struktur). Sequenzdiagramm = **wer wann mit wem** redet (Ablauf)."
      }
     }
    ]
@@ -188,44 +192,44 @@ window.CONTENT["12.1-E14"] = {
     1
    ],
    "x": {
-    "e": "Schauen Sie auf das Sequenzdiagramm zu bezahlen(1032).",
-    "s": "Lesen Sie das Sequenzdiagramm zu `rb.bezahlen(1032)`.",
-    "f": "Analysieren Sie das Sequenzdiagramm."
+    "e": "Schauen Sie auf das Sequenzdiagramm zu auslagern(2001, 5).",
+    "s": "Lesen Sie das Sequenzdiagramm zu `lager.auslagern(2001, 5)`.",
+    "f": "Lesen Sie das Sequenzdiagramm zu `lager.auslagern(2001, 5)`."
    },
    "blocks": [
     {
      "t": "seq",
      "objs": [
       "main",
-      "rb : Rechnungsbuch",
-      "r : Rechnung"
+      "lager : Lager",
+      "a : Artikel"
      ],
      "msgs": [
       {
        "a": 0,
        "b": 1,
-       "m": "bezahlen(1032)"
+       "m": "auslagern(2001, 5)"
       },
       {
        "a": 1,
        "b": 1,
-       "m": "suche(1032)"
+       "m": "suche(2001)"
       },
       {
        "a": 1,
        "b": 2,
-       "m": "getNummer()"
+       "m": "getArtikelnr()"
       },
       {
        "a": 2,
        "b": 1,
-       "m": "1032",
+       "m": "2001",
        "ret": true
       },
       {
        "a": 1,
        "b": 2,
-       "m": "bezahlen()"
+       "m": "auslagern(5)"
       },
       {
        "a": 2,
@@ -240,7 +244,7 @@ window.CONTENT["12.1-E14"] = {
        "ret": true
       }
      ],
-     "cap": "Was passiert bei rb.bezahlen(1032)? (vereinfacht: nur die gefundene Rechnung)"
+     "cap": "Was passiert bei lager.auslagern(2001, 5)? (vereinfacht: nur der gefundene Artikel)"
     }
    ],
    "items": [
@@ -257,9 +261,9 @@ window.CONTENT["12.1-E14"] = {
      "lbl": "b",
      "q": "Welcher Pfeil kommt zuerst?",
      "opts": [
-      "bezahlen(1032) von main an rb",
-      "getNummer() von rb an r",
-      "bezahlen() von rb an r"
+      "auslagern(2001, 5) von main an lager",
+      "getArtikelnr() von lager an a",
+      "auslagern(5) von lager an a"
      ],
      "a": [
       0
@@ -269,10 +273,10 @@ window.CONTENT["12.1-E14"] = {
      "id": "c",
      "type": "mc",
      "lbl": "c",
-     "q": "Was gibt getNummer() zurück?",
+     "q": "Was gibt getArtikelnr() zurück?",
      "opts": [
-      "1032",
-      "true",
+      "2001",
+      "5",
       "nichts"
      ],
      "a": [
@@ -280,107 +284,117 @@ window.CONTENT["12.1-E14"] = {
      ]
     }
    ],
-   "hints": [
-    "Die Zeit läuft von oben nach unten."
+   "tips": [
+    "Die Zeit läuft von oben nach unten. Die Objekte stehen oben in den Kästen.",
+    "Oben stehen main, lager und a. Der oberste Pfeil kommt von main.",
+    "getArtikelnr() liefert die Nummer des Artikels. Sie steht am gestrichelten Pfeil zurück."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "a) drei (main, rb, r) b) bezahlen(1032) c) 1032"
+     "x": "a) drei (main, lager, a) b) auslagern(2001, 5) von main an lager c) 2001"
     }
    ]
   },
   {
    "id": "A2",
    "nr": "2",
-   "tier": "standard",
-   "title": "Ein Diagramm zu summeOffen() zeichnen",
-   "min": 10,
-   "afb": "II",
+   "tier": "basis",
+   "title": "Die Zeichen im Diagramm",
+   "min": 4,
+   "afb": "I",
    "vh": [
-    3
+    1
    ],
    "x": {
-    "e": "Zeichnen Sie das Sequenzdiagramm zu `rb.summeOffen()` mit zwei Rechnungen r1 und r2 (beide offen).",
-    "s": "Zeichnen Sie das Sequenzdiagramm für `rb.summeOffen()` bei zwei offenen Rechnungen r1 und r2.",
-    "f": "Modellieren Sie `rb.summeOffen()` (zwei offene Rechnungen) als Sequenzdiagramm."
+    "e": "Ziehen Sie jede Bedeutung zum passenden Zeichen.",
+    "s": "Ordnen Sie jedem Element des Sequenzdiagramms seine Bedeutung zu.",
+    "f": "Ordnen Sie jedem Element des Sequenzdiagramms seine Bedeutung zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
+     "type": "dd",
      "lbl": null,
-     "q": "Ihre Zeichnung (auf Papier) – beschreiben Sie die Pfeile in der Reihenfolge:"
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "Kasten oben, unterstrichen",
+       "want": [
+        "ein Objekt (Name : Klasse)"
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "gestrichelte senkrechte Linie",
+       "want": [
+        "Lebenslinie: Die Zeit läuft nach unten."
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "Pfeil mit gefüllter Spitze",
+       "want": [
+        "ein Methodenaufruf"
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "gestrichelter Pfeil zurück",
+       "want": [
+        "eine Rückgabe"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "ein Objekt (Name : Klasse)",
+       "code": false
+      },
+      {
+       "id": "c1",
+       "x": "Lebenslinie: Die Zeit läuft nach unten.",
+       "code": false
+      },
+      {
+       "id": "c2",
+       "x": "ein Methodenaufruf",
+       "code": false
+      },
+      {
+       "id": "c3",
+       "x": "eine Rückgabe",
+       "code": false
+      },
+      {
+       "id": "d0",
+       "x": "eine Vererbung",
+       "code": false,
+       "why": "Vererbung zeigt das Klassendiagramm. Das Sequenzdiagramm zeigt Aufrufe und Rückgaben."
+      }
+     ]
     }
    ],
-   "hints": [
-    "Für jede Rechnung zuerst isBezahlt(), dann getBetrag()."
+   "tips": [
+    "Schauen Sie in die Tabelle in der Information.",
+    "Oben stehen die Objekte. Nach unten laufen die Lebenslinien. Welche Pfeile gibt es?",
+    "Durchgezogener Pfeil = Aufruf. Gestrichelter Pfeil zurück = Rückgabe."
    ],
    "solution": [
     {
-     "t": "seq",
-     "objs": [
-      "main",
-      "rb : Rechnungsbuch",
-      "r1 : Rechnung",
-      "r2 : Rechnung"
-     ],
-     "msgs": [
-      {
-       "a": 0,
-       "b": 1,
-       "m": "summeOffen()"
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "isBezahlt()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "false",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "getBetrag()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "238.0",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 3,
-       "m": "isBezahlt()"
-      },
-      {
-       "a": 3,
-       "b": 1,
-       "m": "false",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 3,
-       "m": "getBetrag()"
-      },
-      {
-       "a": 3,
-       "b": 1,
-       "m": "308.21",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 0,
-       "m": "546.21",
-       "ret": true
-      }
+     "t": "ul",
+     "items": [
+      "Kasten oben: ein Objekt",
+      "gestrichelte senkrechte Linie: Lebenslinie",
+      "Pfeil mit gefüllter Spitze: Methodenaufruf",
+      "gestrichelter Pfeil zurück: Rückgabe"
      ]
     }
    ]
@@ -389,51 +403,181 @@ window.CONTENT["12.1-E14"] = {
    "id": "A3",
    "nr": "3",
    "tier": "standard",
-   "title": "Vom Diagramm zum Code",
+   "title": "Die Pfeile zu gesamtBestand() ordnen",
    "min": 8,
    "afb": "II",
    "vh": [
     3
    ],
    "x": {
-    "e": "Welcher Code passt zum Diagramm?",
-    "s": "Schreiben Sie den Code der Methode, die zum Diagramm passt.",
-    "f": "Überführen Sie das Diagramm in Code."
+    "e": "Im Lager sind zwei Artikel: a1 (8 Stück) und a2 (3 Stück). Bringen Sie die Pfeile in die richtige Reihenfolge. Zwei Pfeile passen nicht.",
+    "s": "Das Lager enthält zwei Artikel, a1 (8 Stück) und a2 (3 Stück). Ordnen Sie die Pfeile zu `lager.gesamtBestand()` von oben nach unten. Zwei Pfeile sind Ablenker.",
+    "f": "Das Lager enthält zwei Artikel, a1 (8 Stück) und a2 (3 Stück). Ordnen Sie die Pfeile zu `lager.gesamtBestand()` von oben nach unten. Zwei Pfeile sind Ablenker."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Pfeile von oben nach unten",
+       "want": [
+        "main → lager: gesamtBestand()",
+        "lager → a1: getBestand()",
+        "a1 → lager: Rückgabe 8",
+        "lager → a2: getBestand()",
+        "a2 → lager: Rückgabe 3",
+        "lager → main: Rückgabe 11"
+       ],
+       "ord": true,
+       "ordWhy": "Die Zeit läuft nach unten: erst der Aufruf, dann die Antwort, dann der nächste Artikel, zum Schluss die Summe an main.",
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "main → lager: gesamtBestand()"
+      },
+      {
+       "id": "p1",
+       "x": "lager → a1: getBestand()"
+      },
+      {
+       "id": "p2",
+       "x": "a1 → lager: Rückgabe 8"
+      },
+      {
+       "id": "p3",
+       "x": "lager → a2: getBestand()"
+      },
+      {
+       "id": "p4",
+       "x": "a2 → lager: Rückgabe 3"
+      },
+      {
+       "id": "p5",
+       "x": "lager → main: Rückgabe 11"
+      },
+      {
+       "id": "d0",
+       "x": "main → a1: getBestand()",
+       "why": "main fragt nur das Lager. Die Artikel fragt das Lager selbst."
+      },
+      {
+       "id": "d1",
+       "x": "a1 → a2: getBestand()",
+       "why": "Die Artikel reden nicht miteinander. Das Lager fragt jeden Artikel einzeln."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Zuerst ruft main das Lager auf. Ganz am Ende gibt das Lager die Summe an main zurück.",
+    "Dazwischen fragt das Lager nacheinander jeden Artikel nach seinem Bestand. Auf jeden Aufruf folgt die Antwort.",
+    "Reihenfolge: main → lager: gesamtBestand(), lager → a1: getBestand(), a1 → lager: Rückgabe 8, … Wie geht es mit a2 weiter?"
+   ],
+   "solution": [
+    {
+     "t": "seq",
+     "objs": [
+      "main",
+      "lager : Lager",
+      "a1 : Artikel",
+      "a2 : Artikel"
+     ],
+     "msgs": [
+      {
+       "a": 0,
+       "b": 1,
+       "m": "gesamtBestand()"
+      },
+      {
+       "a": 1,
+       "b": 2,
+       "m": "getBestand()"
+      },
+      {
+       "a": 2,
+       "b": 1,
+       "m": "8",
+       "ret": true
+      },
+      {
+       "a": 1,
+       "b": 3,
+       "m": "getBestand()"
+      },
+      {
+       "a": 3,
+       "b": 1,
+       "m": "3",
+       "ret": true
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "m": "11",
+       "ret": true
+      }
+     ],
+     "cap": "lager.gesamtBestand() mit zwei Artikeln"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "nr": "4",
+   "tier": "standard",
+   "title": "Vom Diagramm zum Code",
+   "min": 6,
+   "afb": "II",
+   "vh": [
+    3
+   ],
+   "x": {
+    "e": "Ergänzen Sie den Code, der zum Diagramm passt. Zwei Bausteine passen nicht.",
+    "s": "Ergänzen Sie den Code der Methode `entfernen`, sodass er zum Diagramm passt. Zwei Bausteine sind Ablenker.",
+    "f": "Ergänzen Sie den Code der Methode `entfernen`, sodass er zum Diagramm passt. Zwei Bausteine sind Ablenker."
    },
    "blocks": [
     {
      "t": "seq",
      "objs": [
       "main",
-      "rb : Rechnungsbuch",
-      "r : Rechnung"
+      "lager : Lager",
+      "a : Artikel"
      ],
      "msgs": [
       {
        "a": 0,
        "b": 1,
-       "m": "stornieren(1034)"
+       "m": "entfernen(2003)"
       },
       {
        "a": 1,
        "b": 1,
-       "m": "suche(1034)"
+       "m": "suche(2003)"
       },
       {
        "a": 1,
        "b": 2,
-       "m": "getNummer()"
+       "m": "getArtikelnr()"
       },
       {
        "a": 2,
        "b": 1,
-       "m": "1034",
+       "m": "2003",
        "ret": true
       },
       {
        "a": 1,
        "b": 1,
-       "m": "remove(r)"
+       "m": "remove(a)"
       },
       {
        "a": 1,
@@ -441,30 +585,71 @@ window.CONTENT["12.1-E14"] = {
        "m": "",
        "ret": true
       }
-     ]
+     ],
+     "cap": "lager.entfernen(2003) (vereinfacht: nur der gefundene Artikel)"
     }
    ],
    "items": [
     {
      "id": "a",
-     "type": "open",
+     "type": "dd",
      "lbl": null,
-     "q": "Ihre Methode stornieren:"
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "suche"
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "remove"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "suche"
+      },
+      {
+       "id": "c1",
+       "x": "remove"
+      },
+      {
+       "id": "d0",
+       "x": "add",
+       "why": "add hängt einen Artikel an. Im Diagramm wird er entfernt: remove(a)."
+      },
+      {
+       "id": "d1",
+       "x": "getArtikelnr",
+       "why": "getArtikelnr() ruft das Lager in der Suche am Artikel auf. Hier steht der Aufruf, den das Lager an sich selbst schickt."
+      }
+     ],
+     "code": "public void entfernen(int artikelnr)\n{\n    Artikel a = ⟦g0⟧(artikelnr);\n    if (a != null)\n    {\n        artikelListe.⟦g1⟧(a);\n    }\n}"
     }
    ],
-   "hints": [
-    "Erst suchen, dann aus der Liste entfernen."
+   "tips": [
+    "Lesen Sie die Pfeile, die vom Lager zu sich selbst zurückführen.",
+    "Der erste Pfeil zurück auf das Lager heißt suche(2003). Wie heißt der zweite?",
+    "Erste Lücke: suche. Zweite Lücke: Die Methode der Liste, die einen Eintrag entfernt."
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void stornieren(int nummer)\n{\n    Rechnung r = suche(nummer);\n    if (r != null)\n    {\n        rechnungen.remove(r);\n    }\n}"
+     "code": "public void entfernen(int artikelnr)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        artikelListe.remove(a);\n    }\n}"
     }
    ]
   },
   {
-   "id": "A4",
-   "nr": "4",
+   "id": "A5",
+   "nr": "5",
    "tier": "experte",
    "title": "Klassendiagramm oder Sequenzdiagramm?",
    "min": 5,
@@ -473,31 +658,91 @@ window.CONTENT["12.1-E14"] = {
     5
    ],
    "x": {
-    "e": "Welches Diagramm hilft? Begründen Sie.",
-    "s": "Welches Diagramm beantwortet die Frage besser? Begründen Sie.",
-    "f": "Wählen Sie die geeignete Diagrammart und begründen Sie."
+    "e": "Welches Diagramm beantwortet die Frage? Ziehen Sie jede Frage in die richtige Gruppe.",
+    "s": "Welches Diagramm beantwortet die Frage besser? Sortieren Sie die Fragen.",
+    "f": "Welches Diagramm beantwortet die Frage besser? Sortieren Sie die Fragen."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
-     "lbl": "a",
-     "q": "„Welche Attribute hat eine Rechnung?“"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "Klassendiagramm",
+       "want": [
+        "Welche Attribute hat ein Artikel?",
+        "Wie viele Lieferanten hat ein Artikel?",
+        "Welche Methoden hat das Lager?"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "Sequenzdiagramm",
+       "want": [
+        "In welcher Reihenfolge laufen die Aufrufe bei auslagern?",
+        "Wen fragt das Lager bei gesamtBestand()?",
+        "Was gibt suche an auslagern zurück?"
+       ]
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "Welche Attribute hat ein Artikel?",
+       "why": "Attribute stehen im Klassendiagramm (Bauplan)."
+      },
+      {
+       "id": "c0_1",
+       "x": "Wie viele Lieferanten hat ein Artikel?",
+       "why": "Multiplizitäten stehen am Klassendiagramm."
+      },
+      {
+       "id": "c0_2",
+       "x": "Welche Methoden hat das Lager?",
+       "why": "Methoden stehen im unteren Teil der Klasse im Klassendiagramm."
+      },
+      {
+       "id": "c1_0",
+       "x": "In welcher Reihenfolge laufen die Aufrufe bei auslagern?",
+       "why": "Reihenfolge = Ablauf = Sequenzdiagramm."
+      },
+      {
+       "id": "c1_1",
+       "x": "Wen fragt das Lager bei gesamtBestand()?",
+       "why": "Wer wen aufruft, zeigen die Pfeile im Sequenzdiagramm."
+      },
+      {
+       "id": "c1_2",
+       "x": "Was gibt suche an auslagern zurück?",
+       "why": "Rückgaben sind gestrichelte Pfeile im Sequenzdiagramm."
+      }
+     ]
     },
     {
      "id": "b",
      "type": "open",
      "lbl": "b",
-     "q": "„In welcher Reihenfolge werden Methoden bei bezahlen aufgerufen?“"
+     "q": "Formulieren Sie eine Regel: Wann nehmen Sie welches Diagramm?",
+     "core": false
     }
    ],
-   "hints": [
-    "Struktur oder Ablauf?"
+   "tips": [
+    "Fragen Sie: Geht es um den Bauplan (was gibt es?) oder um den Ablauf (wer ruft wann wen auf?)",
+    "Attribute, Methoden und Multiplizitäten gehören zum Bauplan. Reihenfolge und Rückgaben gehören zum Ablauf.",
+    "Klassendiagramm: Attribute, Anzahl der Lieferanten, Methoden. Der Rest gehört zum Sequenzdiagramm."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "a) Klassendiagramm (Struktur). b) Sequenzdiagramm (zeitlicher Ablauf)."
+     "x": "Klassendiagramm: Attribute, Multiplizität, Methoden. Sequenzdiagramm: Reihenfolge der Aufrufe, wer wen fragt, Rückgaben."
+    },
+    {
+     "t": "p",
+     "x": "b) Klassendiagramm für die Struktur („Was gibt es?“), Sequenzdiagramm für den zeitlichen Ablauf („Wer ruft wann wen auf?“)."
     }
    ]
   }

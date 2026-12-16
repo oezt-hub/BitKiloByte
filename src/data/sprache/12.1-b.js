@@ -1,30 +1,6 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-E15": {
-    S: ["Eine echte Rechnung hat mehrere Positionen. Zum Beispiel: zwei Schulungstage, ein Kassensystem, zwölf Monate Wartung. Wie viele Positionen es sind, weiß vorher niemand. Mit Attributen wie position1, position2 und position3 kommt man nicht weit. Die Rechnung braucht eine Liste, die mitwächst.",
-        "Eine Rechnung besteht aus beliebig vielen Positionen, etwa zwei Schulungstagen, einem Kassensystem und zwölf Monaten Wartung. Einzelattribute wie position1, position2 und position3 begrenzen die Anzahl starr. Benötigt wird eine dynamische Objektsammlung."],
-    Z: ["Am Ende der Stunde können Sie Objekte in einer ArrayList sammeln, mit der for-each-Schleife jedes Objekt der Liste ansehen und eine 1..*-Verbindung im Klassendiagramm zeichnen.",
-        "Am Ende der Stunde können Sie Objekte in einer ArrayList verwalten, die Liste mit einer for-each-Schleife traversieren und eine 1..*-Assoziation im Klassendiagramm modellieren."],
-    "M0.3": ["Die Liste zählt ab 0. Das erste Element hat den Index 0. Das letzte Element hat den Index size() minus 1. Fragen Sie nach einem Index, den es nicht gibt, bricht das Programm ab: IndexOutOfBoundsException.",
-             "Die Indizierung beginnt bei 0; gültige Indizes reichen von 0 bis size() minus 1. Ein Zugriff außerhalb dieses Bereichs löst eine IndexOutOfBoundsException aus."],
-    "M2.6": ["Eine 1..*-Verbindung schreiben Sie in Java mit einem Attribut vom Typ ArrayList. Die Liste erzeugen Sie im Konstruktor mit new. Mit der for-each-Schleife sehen Sie jedes Objekt der Liste einmal an.",
-             "Eine 1..*-Assoziation wird in Java durch ein Attribut vom Typ ArrayList implementiert, das im Konstruktor mit new instanziiert wird. Die for-each-Schleife traversiert die Liste und besucht jedes Element genau einmal."],
-    A2: ["Die Liste orte ist so gefüllt wie in Aufgabe 1. Was gibt die Schleife aus?",
-         "Die Liste orte enthält die Elemente aus Aufgabe 1. Ermitteln Sie die Ausgabe der Schleife."],
-    A3: ["Ergänzen Sie die fünf Lücken.",
-         "Vervollständigen Sie die fünf Lücken."],
-    A4: ["Die Rechnung r1 aus dem Informationsteil hat drei Positionen. Gehen Sie die Methode berechneNettobetrag() Schritt für Schritt durch.",
-         "Die Rechnung r1 aus dem Informationsteil enthält drei Positionen. Führen Sie einen Schreibtischtest der Methode berechneNettobetrag() durch."],
-    A5: ["Legen Sie das Projekt wheresoft3 an. Tippen Sie die drei Klassen aus dem Informationsteil ab. Starten Sie das Programm. Ergänzen Sie dann in der main-Methode eine vierte Position: 3 Stück „Barcode-Scanner“, ein Stück kostet 129.5 Euro.",
-         "Legen Sie das Projekt wheresoft3 an, implementieren Sie die drei Klassen aus dem Informationsteil und führen Sie das Programm aus. Ergänzen Sie anschließend in der main-Methode eine vierte Position: 3 Stück „Barcode-Scanner“ zu je 129.5 Euro."],
-    A6: ["Ergänzen Sie in der Klasse Rechnung:",
-         "Erweitern Sie die Klasse Rechnung um:"],
-    A7: ["Ergänzen Sie in der Klasse Rechnung die Methode ermittleTeuerstePosition(). Sie gibt die Bezeichnung der Position zurück, die insgesamt am meisten kostet. Tipp: Nehmen Sie zwei Variablen. In der einen merken Sie sich den bisher höchsten Gesamtpreis. In der anderen die Bezeichnung dazu. Vergleichen Sie in der Schleife mit if.",
-         "Implementieren Sie in der Klasse Rechnung die Methode ermittleTeuerstePosition(), die die Bezeichnung der Position mit dem höchsten Gesamtpreis zurückgibt. Hinweis: Führen Sie das bisherige Maximum und die zugehörige Bezeichnung in zwei Hilfsvariablen und aktualisieren Sie beide in der Schleife per if."],
-    A8: ["Ein Mitschüler sagt: Wir nehmen statt der ArrayList drei Attribute position1, position2 und position3. Nennen Sie zwei Nachteile.",
-         "Ein Mitschüler schlägt vor, die ArrayList durch die drei Attribute position1, position2 und position3 zu ersetzen. Nennen Sie zwei Nachteile dieses Entwurfs."]
-  },
   "12.1-E01": {
     S: ["Die wheresoft GmbH ist eine kleine Software-Firma. Die Buchhaltung schreibt jede Rechnung einzeln in einem Textprogramm. Die Geschäftsführung will ein eigenes Java-Programm für die Rechnungen. Sie arbeiten im Team mit. Heute bauen Sie den ersten Teil: den Bauplan für eine Rechnung.",
         "Die wheresoft GmbH, ein kleines Softwarehaus, erstellt Rechnungen bislang manuell in einer Textverarbeitung. Die Geschäftsführung beauftragt das Entwicklungsteam mit einer Java-Anwendung zur Rechnungsverwaltung. Erster Baustein ist die Modellierung der Klasse Rechnung."],

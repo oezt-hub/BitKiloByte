@@ -1,13 +1,13 @@
 /* 12.1-E16 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E16"] = {
- "ziel": "Die Lernenden implementieren lineare Suche, Aktualisierung und gefilterte Ausgabe im Rechnungsbuch und behandeln den Fall null.",
+ "ziel": "Die Lernenden implementieren lineare Suche, Aktualisierung und gefilterte Ausgabe im Lager und behandeln den Fall null.",
  "ablauf": [
   {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Kontoauszug „RE 1032“: Wie finden wir die Rechnung im Programm?"
+   "x": "Lieferschein: 5 × Artikel 2001 und 1 × Artikel 2099. Wie findet das Programm den Artikel – und was, wenn es ihn nicht gibt?"
   },
   {
    "l": "Code des Tages, Anknüpfen",
@@ -19,23 +19,23 @@ window.LEHRKRAFT["12.1-E16"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "Lineare Suche mit vorzeitigem return, null prüfen, bezahlen(nummer), Sequenzdiagramm des Ablaufs, Filter mit &&."
+   "x": "Lineare Suche mit vorzeitigem return, null prüfen, auslagern(nummer, menge), Filter mit && und equals (Nachbestellliste)."
   },
   {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Aufgaben 1–6; 3 und 6 am Rechner."
+   "x": "Basis: Aufgaben 1–3 (Suche verfolgen, Puzzle, BlueJ). Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen (Mahnliste), Fehler der Stunde (return null in der Schleife), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (return null in der Schleife), Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
- "stolpersteine": "return null in der Schleife. = statt ==. Ergebnis von suche ohne null-Prüfung benutzt. Strings mit == verglichen. Rechnung aus der Liste entfernt statt als bezahlt markiert.",
+ "vorbereitung": "BlueJ, Beamer. Projekt „wheresoft-lager“ aus E15 weiterverwenden; wer es nicht hat, übernimmt die Klassen aus der Information von E15.",
+ "stolpersteine": "return null in der Schleife. = statt ==. Ergebnis von suche ohne null-Prüfung benutzt. Strings mit == verglichen. remove(artikelnr) statt remove(a).",
  "qa": []
 };

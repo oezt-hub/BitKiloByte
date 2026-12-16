@@ -1,16 +1,15 @@
 /* 12.1-E21 (erzeugt mit tools/reihen/r4.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E21"] = {
- "situation": "Frau Krüger will die offenen Beträge eines Kunden auf einen Blick.",
+ "situation": "Herr Lindner will wissen: Wie viele Thermorollen gehen pro Tag raus?",
  "ziel": {
-  "e": "Am Ende der Stunde speichern Sie viele Beträge in einem Array und rechnen ihre Summe aus.",
-  "s": "Am Ende der Stunde können Sie viele Beträge in einem Array speichern, über den Index darauf zugreifen und mit einer for-Schleife Summe, Höchstwert und Anzahl berechnen.",
-  "f": "Am Ende der Stunde können Sie eindimensionale Arrays deklarieren, initialisieren und mit Zählschleifen traversieren, um Aggregate zu berechnen."
+  "e": "Am Ende der Lerneinheit speichern Sie viele Werte in einem Array und rechnen ihre Summe aus.",
+  "s": "Am Ende der Lerneinheit können Sie viele Werte in einem Array speichern, über den Index darauf zugreifen und mit einer for-Schleife Summe, Durchschnitt, Höchstwert und Anzahl berechnen."
  },
  "ichkann": [
   "Ich kann ein [[Array]] mit Startwerten anlegen.",
   "Ich kann über den [[Index]] einen Wert lesen und ändern.",
-  "Ich kann mit for und length alle Werte durchlaufen und addieren."
+  "Ich kann mit for und length alle Werte durchlaufen und auswerten."
  ],
  "begriffe": [
   "Array",
@@ -23,8 +22,12 @@ window.CONTENT["12.1-E21"] = {
    "id": "a",
    "type": "field",
    "lbl": "a",
-   "q": "Zweirad Brenner hat vier offene Rechnungen. Wie viele Variablen bräuchten Sie für die Beträge mit Ihrem bisherigen Wissen?",
-   "num": 4
+   "q": {
+    "e": "Von Montag bis Freitag hat Herr Lindner die Warenausgänge notiert. Wie viele Variablen bräuchten Sie dafür mit Ihrem bisherigen Wissen?",
+    "s": "Herr Lindner hat die Warenausgänge von Montag bis Freitag notiert. Wie viele Variablen bräuchten Sie mit Ihrem bisherigen Wissen, um sie zu speichern?",
+    "f": "Herr Lindner hat die Warenausgänge von Montag bis Freitag notiert. Wie viele Variablen bräuchten Sie mit Ihrem bisherigen Wissen, um sie zu speichern?"
+   },
+   "num": 5
   },
   {
    "id": "a2",
@@ -42,7 +45,7 @@ window.CONTENT["12.1-E21"] = {
   {
    "t": "ul",
    "items": [
-    "a) vier – bei 100 Rechnungen wären es 100 Variablen.",
+    "a) fünf – für ein ganzes Jahr wären es über 250 Variablen.",
     "b) 0, 1, 2"
    ]
   }
@@ -53,7 +56,7 @@ window.CONTENT["12.1-E21"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "double[] offen = {462.32, 308.21, 129.5, 899.0};"
+     "code": "int[] ausgaenge = {12, 7, 15, 4, 9};   // Montag bis Freitag"
     },
     {
      "t": "table",
@@ -62,15 +65,25 @@ window.CONTENT["12.1-E21"] = {
       "0",
       "1",
       "2",
-      "3"
+      "3",
+      "4"
      ],
      "rows": [
       [
        "**Wert**",
-       "462.32",
-       "308.21",
-       "129.5",
-       "899.0"
+       "12",
+       "7",
+       "15",
+       "4",
+       "9"
+      ],
+      [
+       "**Tag**",
+       "Mo",
+       "Di",
+       "Mi",
+       "Do",
+       "Fr"
       ]
      ]
     },
@@ -80,32 +93,32 @@ window.CONTENT["12.1-E21"] = {
       {
        "e": "Ein **Array** speichert viele Werte vom **gleichen Datentyp**.",
        "s": "Ein **Array** speichert mehrere Werte **desselben Datentyps** unter einem Namen.",
-       "f": "Ein Array ist eine Datenstruktur fester Länge für Elemente desselben Typs."
+       "f": "Ein **Array** speichert mehrere Werte **desselben Datentyps** unter einem Namen."
       },
       {
        "e": "Jeder Platz hat eine Nummer, den **Index**. Er beginnt bei **0**.",
-       "s": "Jeder Platz hat eine Nummer, den **Index**. Die Zählung beginnt bei **0**.",
-       "f": "Die Indizierung beginnt bei 0 und endet bei length − 1."
+       "s": "Jeder Platz hat eine Nummer, den **Index**. Gezählt wird ab **0**: Der erste Wert steht in `ausgaenge[0]`, der letzte in `ausgaenge[4]`.",
+       "f": "Jeder Platz hat eine Nummer, den **Index**. Gezählt wird ab **0**: Der erste Wert steht in `ausgaenge[0]`, der letzte in `ausgaenge[4]`."
       },
       {
-       "e": "`offen.length` sagt, wie viele Plätze es gibt: 4.",
-       "s": "`offen.length` liefert die Anzahl der Plätze: 4. Der letzte Index ist also 3.",
-       "f": "`length` liefert die (feste) Länge."
+       "e": "`ausgaenge.length` sagt, wie viele Plätze es gibt: 5.",
+       "s": "`ausgaenge.length` liefert die Anzahl der Plätze, hier 5. Der letzte Index ist immer `length − 1`.",
+       "f": "`ausgaenge.length` liefert die Anzahl der Plätze, hier 5. Der letzte Index ist immer `length − 1`."
       }
      ]
     },
     {
      "t": "code",
-     "code": "System.out.println(offen[0]);\noffen[2] = 0.0;   // Rechnung bezahlt",
-     "out": "462.32"
+     "code": "System.out.println(ausgaenge[0]);\nausgaenge[3] = 6;   // Korrektur: Am Donnerstag waren es 6",
+     "out": "12"
     },
     {
      "t": "box",
      "kind": "achtung",
      "x": {
-      "e": "`offen[4]` gibt es nicht. Das Programm bricht ab.",
-      "s": "Einen Index außerhalb von 0 bis length − 1 gibt es nicht: `offen[4]` bricht mit einer **ArrayIndexOutOfBoundsException** ab.",
-      "f": "Zugriffe außerhalb von [0, length−1] lösen eine ArrayIndexOutOfBoundsException aus."
+      "e": "`ausgaenge[5]` gibt es nicht. Das Programm bricht ab.",
+      "s": "Einen Index außerhalb von 0 bis length − 1 gibt es nicht: `ausgaenge[5]` bricht mit einer **ArrayIndexOutOfBoundsException** ab.",
+      "f": "Einen Index außerhalb von 0 bis length − 1 gibt es nicht: `ausgaenge[5]` bricht mit einer **ArrayIndexOutOfBoundsException** ab."
      }
     }
    ]
@@ -115,33 +128,42 @@ window.CONTENT["12.1-E21"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "double summe = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    summe = summe + offen[i];\n}\nSystem.out.println(\"Summe: \" + summe + \" Euro\");",
-     "out": "Summe: 1799.03 Euro"
+     "code": "int summe = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    summe = summe + ausgaenge[i];\n}\nSystem.out.println(\"Summe: \" + summe + \" Stück\");",
+     "out": "Summe: 47 Stück"
     },
     {
      "t": "p",
      "x": {
-      "e": "Die Schleife zählt den Index von 0 bis 3 hoch. In jedem Durchlauf kommt ein Betrag dazu.",
-      "s": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Betrag zur Summe addiert.",
-      "f": "Traversierung mit Laufindex 0 … length−1 und Akkumulation in `summe`."
+      "e": "Die Schleife zählt den Index von 0 bis 4 hoch. In jedem Durchlauf kommt ein Wert dazu.",
+      "s": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert.",
+      "f": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert."
      }
     }
    ]
   },
   {
-   "title": "Höchsten Wert finden und zählen",
+   "title": "Durchschnitt, höchster Wert und zählen",
    "blocks": [
     {
      "t": "code",
-     "code": "double max = offen[0];\nint anzahlHoch = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    if (offen[i] > max)\n    {\n        max = offen[i];\n    }\n    if (offen[i] > 500)\n    {\n        anzahlHoch = anzahlHoch + 1;\n    }\n}"
+     "code": "int max = ausgaenge[0];\nint tageUeber10 = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    if (ausgaenge[i] > max)\n    {\n        max = ausgaenge[i];\n    }\n    if (ausgaenge[i] > 10)\n    {\n        tageUeber10 = tageUeber10 + 1;\n    }\n}\ndouble schnitt = (double) summe / ausgaenge.length;"
+    },
+    {
+     "t": "box",
+     "kind": "achtung",
+     "x": {
+      "e": "Teilt Java zwei ganze Zahlen, fallen die Nachkommastellen weg: 47 / 5 ergibt 9. Mit `(double)` davor rechnet Java mit Komma: 9.4.",
+      "s": "Teilt Java zwei ganze Zahlen (int), schneidet es die Nachkommastellen ab: `47 / 5` ergibt 9. Schreibt man `(double)` vor die Summe, rechnet Java mit Kommazahlen und liefert 9.4.",
+      "f": "Teilt Java zwei ganze Zahlen (int), schneidet es die Nachkommastellen ab: `47 / 5` ergibt 9. Schreibt man `(double)` vor die Summe, rechnet Java mit Kommazahlen und liefert 9.4."
+     }
     },
     {
      "t": "box",
      "kind": "merke",
      "x": {
       "e": "Muster: Summe mit 0 beginnen und addieren. Höchstwert mit dem ersten Wert beginnen und vergleichen. Zähler mit 0 beginnen und erhöhen.",
-      "s": "Drei Grundmuster: **Summe** (bei 0 beginnen, addieren), **Maximum** (beim ersten Wert beginnen, vergleichen), **Zähler** (bei 0 beginnen, bei Treffer erhöhen).",
-      "f": "Standardalgorithmen auf Arrays: Akkumulation, Maximumsuche, bedingtes Zählen."
+      "s": "Drei Grundmuster: **Summe** (bei 0 beginnen, addieren), **Maximum** (beim ersten Wert beginnen, vergleichen und ersetzen), **Zählen** (bei 0 beginnen, bei Treffer um 1 erhöhen).",
+      "f": "Drei Grundmuster: **Summe** (bei 0 beginnen, addieren), **Maximum** (beim ersten Wert beginnen, vergleichen und ersetzen), **Zählen** (bei 0 beginnen, bei Treffer um 1 erhöhen)."
      }
     }
    ]
@@ -152,9 +174,9 @@ window.CONTENT["12.1-E21"] = {
     {
      "t": "p",
      "x": {
-      "e": "Ein Array hat eine **feste Länge**. Kommt eine fünfte Rechnung dazu, ist kein Platz mehr. Dafür gibt es in der nächsten Stunde die ArrayList.",
-      "s": "Ein Array hat eine **feste Länge**, die beim Anlegen feststeht. Kommt eine fünfte offene Rechnung hinzu, ist kein Platz mehr. Für wachsende Listen lernen Sie in der nächsten Stunde die **ArrayList** kennen.",
-      "f": "Arrays sind in der Länge statisch; dynamisch wachsende Sammlungen erfordern Klassen wie ArrayList."
+      "e": "Ein Array hat eine **feste Länge**. Für die fünf Werktage passt das. Für alle Artikel im Lager passt es nicht: Es kommen immer neue dazu. Dafür gibt es in der nächsten Lerneinheit die ArrayList.",
+      "s": "Ein Array hat eine **feste Länge**, die beim Anlegen feststeht. Für die fünf Werktage einer Woche passt das. Für alle Artikel im Lager passt es nicht, denn das Sortiment wächst. Dafür lernen Sie in der nächsten Lerneinheit die **ArrayList** kennen.",
+      "f": "Ein Array hat eine **feste Länge**, die beim Anlegen feststeht. Für die fünf Werktage einer Woche passt das. Für alle Artikel im Lager passt es nicht, denn das Sortiment wächst. Dafür lernen Sie in der nächsten Lerneinheit die **ArrayList** kennen."
      }
     }
    ]
@@ -166,62 +188,123 @@ window.CONTENT["12.1-E21"] = {
    "nr": "1",
    "tier": "basis",
    "title": "Index und Länge",
-   "min": 5,
+   "min": 4,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "`String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`",
-    "s": "Gegeben ist `String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`",
-    "f": "Gegeben: `String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`"
+    "e": "`String[] tage = {\"Mo\", \"Di\", \"Mi\", \"Do\", \"Fr\"};` Ziehen Sie jeden Wert zum passenden Ausdruck.",
+    "s": "Gegeben ist `String[] tage = {\"Mo\", \"Di\", \"Mi\", \"Do\", \"Fr\"};`. Ordnen Sie jedem Ausdruck seinen Wert zu.",
+    "f": "Gegeben ist `String[] tage = {\"Mo\", \"Di\", \"Mi\", \"Do\", \"Fr\"};`. Ordnen Sie jedem Ausdruck seinen Wert zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "Welchen Wert hat `kunden.length`?",
-     "num": 3
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Welcher Kunde steht in `kunden[1]`?",
-     "accept": [
-      "Zweirad Brenner"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "`tage[0]`",
+       "want": [
+        "\"Mo\""
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "`tage[1]`",
+       "want": [
+        "\"Di\""
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "`tage[4]`",
+       "want": [
+        "\"Fr\""
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "`tage.length`",
+       "want": [
+        "5"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "\"Mo\"",
+       "code": false,
+       "why": "Der Index beginnt bei 0: tage[0] ist der erste Wert."
+      },
+      {
+       "id": "c1",
+       "x": "\"Di\"",
+       "code": false,
+       "why": "tage[1] ist der zweite Wert."
+      },
+      {
+       "id": "c2",
+       "x": "\"Fr\"",
+       "code": false,
+       "why": "Der letzte Index ist length − 1, also 4."
+      },
+      {
+       "id": "c3",
+       "x": "5",
+       "code": false,
+       "why": "length zählt die Plätze: fünf Tage."
+      },
+      {
+       "id": "d0",
+       "x": "\"Sa\"",
+       "code": false,
+       "why": "Das Array hat nur fünf Einträge, Montag bis Freitag."
+      },
+      {
+       "id": "d1",
+       "x": "4",
+       "code": false,
+       "why": "4 ist der letzte Index. length zählt aber die Plätze – das sind 5."
+      }
      ]
     },
     {
-     "id": "c",
-     "type": "field",
-     "lbl": "c",
-     "q": "Welchen Index hat „Café Morgenrot“?",
-     "num": 2
-    },
-    {
-     "id": "d",
+     "id": "b",
      "type": "mc",
-     "lbl": "d",
-     "q": "Was passiert bei `kunden[3]`?",
+     "lbl": "b",
+     "q": "Was passiert bei `tage[5]`?",
      "opts": [
-      "Das Programm bricht ab: Index 3 gibt es nicht.",
-      "Es wird „Café Morgenrot“ ausgegeben.",
-      "Java legt einen vierten Platz an."
+      "Das Programm bricht ab: Den Index 5 gibt es nicht.",
+      "Es wird \"Fr\" ausgegeben.",
+      "Java legt einen sechsten Platz an."
      ],
      "a": [
       0
      ]
     }
    ],
-   "hints": [
-    "Der Index beginnt bei 0."
+   "tips": [
+    "Der Index beginnt bei 0. Zählen Sie: Mo hat den Index 0.",
+    "tage[0] ist \"Mo\", tage[1] ist \"Di\". Wo steht \"Fr\"? Und wie viele Plätze gibt es?",
+    "\"Fr\" steht bei Index 4, length ist 5. Einen Platz mit Index 5 gibt es nicht."
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) 3 b) Zweirad Brenner c) 2 d) Abbruch (ArrayIndexOutOfBoundsException)"
+     "t": "ul",
+     "items": [
+      "`tage[0]` → \"Mo\", `tage[1]` → \"Di\", `tage[4]` → \"Fr\", `tage.length` → 5",
+      "b) Abbruch mit ArrayIndexOutOfBoundsException"
+     ]
     }
    ]
   },
@@ -237,13 +320,13 @@ window.CONTENT["12.1-E21"] = {
    ],
    "x": {
     "e": "Was steht im Terminal?",
-    "s": "Bestimmen Sie die Ausgabe.",
-    "f": "Bestimmen Sie die Ausgabe."
+    "s": "Bestimmen Sie die Ausgabe Zeile für Zeile.",
+    "f": "Bestimmen Sie die Ausgabe Zeile für Zeile."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "double[] offen = {462.32, 308.21, 129.5, 899.0};\nSystem.out.println(offen.length);\nSystem.out.println(offen[3]);\noffen[2] = 0.0;\nSystem.out.println(offen[2]);"
+     "code": "int[] ausgaenge = {12, 7, 15, 4, 9};\nSystem.out.println(ausgaenge.length);\nSystem.out.println(ausgaenge[2]);\nausgaenge[4] = 0;\nSystem.out.println(ausgaenge[4]);"
     }
    ],
    "items": [
@@ -252,19 +335,35 @@ window.CONTENT["12.1-E21"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "4",
-      "899.0",
-      "0.0"
+      "5",
+      "15",
+      "0"
+     ],
+     "fb": [
+      [
+       "^\\s*4\\s*\\n",
+       "length zählt die Plätze: Es sind 5."
+      ],
+      [
+       "^\\s*5\\s*\\n\\s*7",
+       "Der Index beginnt bei 0: ausgaenge[2] ist der dritte Wert."
+      ],
+      [
+       "\\n\\s*9\\s*$",
+       "ausgaenge[4] wurde vorher auf 0 gesetzt."
+      ]
      ]
     }
    ],
-   "hints": [
-    "offen[3] ist der vierte Wert."
+   "tips": [
+    "Gehen Sie Zeile für Zeile vor. Der Index beginnt bei 0.",
+    "Die erste Ausgabe ist die Anzahl der Plätze. Welcher Wert steht bei Index 2 – der zweite oder der dritte?",
+    "Erste Zeile 5, zweite Zeile 15. Was steht in ausgaenge[4], nachdem die vierte Zeile gelaufen ist?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "4\n899.0\n0.0"
+     "x": "5\n15\n0"
     }
    ]
   },
@@ -280,36 +379,99 @@ window.CONTENT["12.1-E21"] = {
    ],
    "produkt": true,
    "x": {
-    "e": "Füllen Sie die Lücken.",
-    "s": "Ergänzen Sie die Lücken.",
-    "f": "Vervollständigen Sie die Summenbildung."
+    "e": "Ziehen Sie die passenden Bausteine in die Lücken. Drei Bausteine passen nicht.",
+    "s": "Ergänzen Sie die Summenschleife. Drei Bausteine sind Ablenker.",
+    "f": "Ergänzen Sie die Summenschleife. Drei Bausteine sind Ablenker."
    },
    "items": [
     {
      "id": "a",
-     "type": "gaps",
-     "code": "double[] offen = {462.32, 308.21, 129.5, 899.0};\ndouble summe = ⟦⟧;\nfor (int i = 0; i < offen.⟦⟧; i++)\n{\n    summe = summe + offen[⟦⟧];\n}",
-     "gaps": [
-      [
-       "0",
-       "0.0"
-      ],
-      [
-       "length"
-      ],
-      [
-       "i"
-      ]
-     ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "0"
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "length"
+       ],
+       "one": true
+      },
+      {
+       "id": "g2",
+       "want": [
+        "i"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "0"
+      },
+      {
+       "id": "c1",
+       "x": "length"
+      },
+      {
+       "id": "c2",
+       "x": "i"
+      },
+      {
+       "id": "d0",
+       "x": "1",
+       "why": "Die Summe beginnt bei 0. Mit 1 wäre sie am Ende um 1 zu groß."
+      },
+      {
+       "id": "d1",
+       "x": "size()",
+       "why": "size() gibt es bei der ArrayList. Ein Array hat length – ohne Klammern."
+      },
+      {
+       "id": "d2",
+       "x": "summe",
+       "why": "In den eckigen Klammern steht der Index, also die Zählvariable."
+      }
+     ],
+     "code": "int[] ausgaenge = {12, 7, 15, 4, 9};\nint summe = ⟦g0⟧;\nfor (int i = 0; i < ausgaenge.⟦g1⟧; i++)\n{\n    summe = summe + ausgaenge[⟦g2⟧];\n}"
     }
    ],
-   "hints": [
-    "Die Summe beginnt bei 0. Die Schleife läuft bis zur Länge."
+   "tips": [
+    "Eine Summe beginnt mit einem neutralen Startwert. Die Schleife läuft bis zur Anzahl der Plätze.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "int summe = ___;\nfor (int i = 0; i < ausgaenge.___; i++)\n{\n    summe = summe + ausgaenge[___];\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Die ersten beiden Lücken: 0 und length. Welcher Index wird in jedem Durchlauf gelesen?"
+     },
+     {
+      "t": "code",
+      "code": "summe = summe + ausgaenge[___];"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "double summe = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    summe = summe + offen[i];\n}"
+     "code": "int summe = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    summe = summe + ausgaenge[i];\n}"
     }
    ]
   },
@@ -324,9 +486,9 @@ window.CONTENT["12.1-E21"] = {
     1
    ],
    "x": {
-    "e": "Verfolgen Sie die Schleife.",
-    "s": "Verfolgen Sie die Summenschleife für das Array `offen`.",
-    "f": "Erstellen Sie die Wertetabelle."
+    "e": "Verfolgen Sie die Summenschleife. Füllen Sie die Tabelle aus.",
+    "s": "Verfolgen Sie die Summenschleife für das Array `ausgaenge` und füllen Sie die Wertetabelle aus.",
+    "f": "Verfolgen Sie die Summenschleife für das Array `ausgaenge` und füllen Sie die Wertetabelle aus."
    },
    "items": [
     {
@@ -335,44 +497,52 @@ window.CONTENT["12.1-E21"] = {
      "head": [
       "Durchlauf",
       "i",
-      "offen[i]",
+      "ausgaenge[i]",
       "summe danach"
      ],
      "rows": [
       [
        "1",
        "0",
-       "462.32",
-       "462.32"
+       "12",
+       "12"
       ],
       [
        "2",
        "1",
-       "308.21",
-       "770.53"
+       "7",
+       "19"
       ],
       [
        "3",
        "2",
-       "129.5",
-       "900.03"
+       "15",
+       "34"
       ],
       [
        "4",
        "3",
-       "899.0",
-       "1799.03"
+       "4",
+       "38"
+      ],
+      [
+       "5",
+       "4",
+       "9",
+       "47"
       ]
      ]
     }
    ],
-   "hints": [
-    "Im ersten Durchlauf ist i = 0."
+   "tips": [
+    "Im ersten Durchlauf ist i = 0. summe beginnt bei 0.",
+    "Durchlauf 1: i = 0, ausgaenge[0] = 12, summe danach 12. Durchlauf 2: i = 1, Wert 7, summe 19.",
+    "Es geht weiter mit 15, 4 und 9. Addieren Sie jeweils zur letzten Summe."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "462.32 → 770.53 → 900.03 → 1799.03"
+     "x": "12 → 19 → 34 → 38 → 47"
     }
    ]
   },
@@ -387,28 +557,28 @@ window.CONTENT["12.1-E21"] = {
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die drei Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die drei Fehler.",
+    "f": "Finden Sie die drei Fehler."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "double[] offen = {462.32, 308.21, 129.5};",
-      "double summe = 0;",
-      "for (int i = 1; i <= offen.length; i++)",
+      "int[] ausgaenge = {12, 7, 15, 4, 9};",
+      "int summe = 0;",
+      "for (int i = 1; i <= ausgaenge.length; i++)",
       "{",
-      "    summe = summe + offen[i];",
+      "    summe = summe + ausgaenge[i];",
       "}",
-      "double[] neu = new double(5);",
-      "String erster = offen[0];"
+      "int[] neu = new int(5);",
+      "String erster = ausgaenge[0];"
      ],
      "errors": {
-      "3": "Start bei 0 und < statt <=",
-      "7": "eckige Klammern: new double[5]",
-      "8": "offen[0] ist double, kein String"
+      "3": "Der Index beginnt bei 0 und endet bei length − 1: for (int i = 0; i < ausgaenge.length; i++)",
+      "7": "Ein neues Array legt man mit eckigen Klammern an: new int[5]",
+      "8": "Im Array stehen ganze Zahlen: int erster = ausgaenge[0];"
      }
     },
     {
@@ -419,17 +589,18 @@ window.CONTENT["12.1-E21"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Wo beginnt und endet der Index?",
-    "Passt der Datentyp links zum Wert rechts?"
+   "tips": [
+    "Prüfen Sie: Wo beginnt und endet der Index? Passen die Klammern? Passt der Datentyp links zum Wert rechts?",
+    "Ein Fehler steckt im Schleifenkopf – sogar zweimal. Suchen Sie in den letzten beiden Zeilen weiter.",
+    "Zeile 3 ist falsch. In Zeile 7 stimmen die Klammern nicht, in Zeile 8 der Datentyp."
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 3: `for (int i = 0; i < offen.length; i++)`",
-      "Zeile 7: `new double[5]`",
-      "Zeile 8: `double erster = offen[0];`"
+      "Zeile 3: `for (int i = 0; i < ausgaenge.length; i++)`",
+      "Zeile 7: `new int[5]`",
+      "Zeile 8: `int erster = ausgaenge[0];`"
      ]
     }
    ]
@@ -438,7 +609,7 @@ window.CONTENT["12.1-E21"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Auswertung für Frau Krüger",
+   "title": "Die Wochenauswertung für Herrn Lindner",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -447,49 +618,90 @@ window.CONTENT["12.1-E21"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie ein Programm `OffenAuswertung`. Es gibt für die vier Beträge aus: Summe, Durchschnitt, höchster Betrag und wie viele über 500 Euro sind.",
-    "s": "Schreiben Sie die Klasse `OffenAuswertung`: Für die vier offenen Beträge von Zweirad Brenner gibt sie Summe, Durchschnitt (auf Cent), höchsten Betrag und die Anzahl der Beträge über 500 Euro aus.",
-    "f": "Implementieren Sie die Auswertung (Summe, gerundeter Durchschnitt, Maximum, Anzahl > 500 €)."
+    "e": "Schreiben Sie das Programm `WochenAuswertung`. Es gibt für die fünf Tage aus: Summe, Durchschnitt, höchsten Wert und wie viele Tage über 10 Stück lagen.",
+    "s": "Schreiben Sie das Programm `WochenAuswertung`. Es gibt für die Warenausgänge der Woche die Summe, den Durchschnitt pro Tag, den höchsten Tageswert und die Anzahl der Tage mit mehr als 10 Stück aus.",
+    "f": "Schreiben Sie das Programm `WochenAuswertung`. Es gibt für die Warenausgänge der Woche die Summe, den Durchschnitt pro Tag, den höchsten Tageswert und die Anzahl der Tage mit mehr als 10 Stück aus."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
      "q": "Ihr Programm:",
-     "starter": "public class OffenAuswertung\n{\n    public static void main(String[] args)\n    {\n        double[] offen = {462.32, 308.21, 129.5, 899.0};\n\n    }\n}",
+     "starter": "public class WochenAuswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15, 4, 9};\n\n    }\n}",
      "checks": [
       {
-       "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*0\\s*;\\s*\\w+\\s*<\\s*\\w+\\.length",
-       "ok": "Schleife von 0 bis length",
-       "bad": "for (int i = 0; i < offen.length; i++)"
+       "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*0\\s*;\\s*\\w+\\s*<\\s*ausgaenge\\.length",
+       "ok": "Schleife über alle Tage",
+       "bad": "for (int i = 0; i < ausgaenge.length; i++)"
       },
       {
-       "re": "summe\\s*=\\s*summe\\s*\\+|summe\\s*\\+=",
-       "ok": "Summe wird aufaddiert",
-       "bad": "summe = summe + offen[i];"
+       "re": "\\w+\\s*=\\s*\\w+\\s*\\+\\s*ausgaenge\\s*\\[|\\+=\\s*ausgaenge\\s*\\[",
+       "ok": "Summe gebildet",
+       "bad": "summe = summe + ausgaenge[i];"
       },
       {
-       "re": "/\\s*offen\\.length",
-       "ok": "Durchschnitt mit length",
-       "bad": "summe / offen.length"
+       "re": "max\\s*=\\s*ausgaenge\\s*\\[\\s*0\\s*\\]",
+       "ok": "Maximum beginnt beim ersten Wert",
+       "bad": "int max = ausgaenge[0];"
       },
       {
-       "re": "if\\s*\\(\\s*offen\\s*\\[\\s*\\w+\\s*\\]\\s*>\\s*max",
-       "ok": "Vergleich für den Höchstwert",
-       "bad": "if (offen[i] > max)"
+       "re": ">\\s*10\\b",
+       "ok": "Tage über 10 gezählt",
+       "bad": "if (ausgaenge[i] > 10)"
       }
      ],
-     "out": "Summe: 1799.03 Euro\nDurchschnitt: 449.76 Euro\nHöchster Betrag: 899.0 Euro\nÜber 500 Euro: 1"
+     "fb": [
+      [
+       "<=\\s*ausgaenge\\.length",
+       "Mit <= greift die Schleife zuletzt auf ausgaenge[5] zu. Richtig: i < ausgaenge.length"
+      ],
+      [
+       "ausgaenge\\.length\\s*\\(\\s*\\)",
+       "length ist bei Arrays keine Methode: ausgaenge.length ohne Klammern."
+      ],
+      [
+       "int\\s+max\\s*=\\s*0",
+       "Beginnen Sie das Maximum mit dem ersten Wert: int max = ausgaenge[0];"
+      ]
+     ],
+     "out": "Summe: 47 Stück\nDurchschnitt: 9.4 Stück pro Tag\nHöchster Wert: 15 Stück\nTage über 10 Stück: 2"
     }
    ],
-   "hints": [
-    "Durchschnitt: Math.round(summe / offen.length * 100) / 100.0",
-    "max beginnt mit offen[0]."
+   "tips": [
+    "Sie brauchen eine Schleife und darin drei Dinge: addieren, mit dem Maximum vergleichen, zählen. Den Durchschnitt rechnen Sie nach der Schleife.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "int summe = 0;\nint max = ausgaenge[0];\nint tageUeber10 = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    summe = ___;\n    if (___)\n    {\n        max = ausgaenge[i];\n    }\n    if (___)\n    {\n        tageUeber10 = tageUeber10 + 1;\n    }\n}\ndouble schnitt = (double) summe / ___;"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Es fehlen nur die Ausgaben:"
+     },
+     {
+      "t": "code",
+      "code": "System.out.println(\"Summe: \" + summe + \" Stück\");\nSystem.out.println(\"Durchschnitt: \" + ___ + \" Stück pro Tag\");\nSystem.out.println(\"Höchster Wert: \" + ___ + \" Stück\");\nSystem.out.println(\"Tage über 10 Stück: \" + ___);"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Die Schleife addiert, vergleicht und zählt. Danach rechnen Sie den Durchschnitt mit (double) und geben die vier Werte aus."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "double summe = 0;\ndouble max = offen[0];\nint anzahlHoch = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    summe = summe + offen[i];\n    if (offen[i] > max)\n    {\n        max = offen[i];\n    }\n    if (offen[i] > 500)\n    {\n        anzahlHoch = anzahlHoch + 1;\n    }\n}\nSystem.out.println(\"Summe: \" + summe + \" Euro\");\nSystem.out.println(\"Durchschnitt: \" + Math.round(summe / offen.length * 100) / 100.0 + \" Euro\");\nSystem.out.println(\"Höchster Betrag: \" + max + \" Euro\");\nSystem.out.println(\"Über 500 Euro: \" + anzahlHoch);"
+     "code": "public class WochenAuswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15, 4, 9};\n        int summe = 0;\n        int max = ausgaenge[0];\n        int tageUeber10 = 0;\n        for (int i = 0; i < ausgaenge.length; i++)\n        {\n            summe = summe + ausgaenge[i];\n            if (ausgaenge[i] > max)\n            {\n                max = ausgaenge[i];\n            }\n            if (ausgaenge[i] > 10)\n            {\n                tageUeber10 = tageUeber10 + 1;\n            }\n        }\n        double schnitt = (double) summe / ausgaenge.length;\n        System.out.println(\"Summe: \" + summe + \" Stück\");\n        System.out.println(\"Durchschnitt: \" + schnitt + \" Stück pro Tag\");\n        System.out.println(\"Höchster Wert: \" + max + \" Stück\");\n        System.out.println(\"Tage über 10 Stück: \" + tageUeber10);\n    }\n}",
+     "title": "WochenAuswertung.java",
+     "out": "Summe: 47 Stück\nDurchschnitt: 9.4 Stück pro Tag\nHöchster Wert: 15 Stück\nTage über 10 Stück: 2"
     }
    ]
   },
@@ -497,7 +709,7 @@ window.CONTENT["12.1-E21"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Ein Array aus Rechnungen",
+   "title": "Ein Array aus Artikeln",
    "min": 10,
    "afb": "III",
    "vh": [
@@ -505,9 +717,9 @@ window.CONTENT["12.1-E21"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Speichern Sie drei Rechnung-Objekte in einem Array `Rechnung[]`. Zeigen Sie nur die offenen an.",
-    "s": "Ein Array kann auch Objekte speichern. Legen Sie `Rechnung[] liste = new Rechnung[3];` an, füllen Sie es mit den Rechnungen 1031, 1032 und 1034 und zeigen Sie in einer Schleife nur die offenen an.",
-    "f": "Speichern Sie Rechnung-Objekte in einem Array und filtern Sie in einer Schleife die offenen."
+    "e": "Speichern Sie drei Artikel in einem Array `Artikel[]`. Zeigen Sie nur die knappen Artikel an.",
+    "s": "Ein Array kann auch Objekte speichern. Legen Sie `Artikel[] liste = new Artikel[3];` an, speichern Sie die Artikel 2001, 2002 und 2003 aus der Bestandsliste darin und zeigen Sie mit einer for-Schleife nur die knappen Artikel an (`istKnapp()`).",
+    "f": "Ein Array kann auch Objekte speichern. Legen Sie `Artikel[] liste = new Artikel[3];` an, speichern Sie die Artikel 2001, 2002 und 2003 aus der Bestandsliste darin und zeigen Sie mit einer for-Schleife nur die knappen Artikel an (`istKnapp()`)."
    },
    "items": [
     {
@@ -517,26 +729,69 @@ window.CONTENT["12.1-E21"] = {
      "starter": "",
      "checks": [
       {
-       "re": "Rechnung\\s*\\[\\s*\\]\\s*\\w+\\s*=\\s*new\\s+Rechnung\\s*\\[\\s*3\\s*\\]",
-       "ok": "Array für drei Rechnungen",
-       "bad": "Rechnung[] liste = new Rechnung[3];"
+       "re": "Artikel\\s*\\[\\s*\\]\\s*\\w+\\s*=\\s*new\\s+Artikel\\s*\\[\\s*3\\s*\\]",
+       "ok": "Array für drei Artikel",
+       "bad": "Artikel[] liste = new Artikel[3];"
       },
       {
-       "re": "!\\s*\\w+\\s*\\[\\s*\\w+\\s*\\]\\.isBezahlt\\s*\\(\\s*\\)",
-       "ok": "nur offene",
-       "bad": "if (!liste[i].isBezahlt())"
+       "re": "\\w+\\s*\\[\\s*[0-2]\\s*\\]\\s*=\\s*new\\s+Artikel",
+       "ok": "Artikel eingetragen",
+       "bad": "liste[0] = new Artikel(…);"
+      },
+      {
+       "re": "\\w+\\s*\\[\\s*\\w+\\s*\\]\\.istKnapp\\s*\\(\\s*\\)",
+       "ok": "nur knappe Artikel",
+       "bad": "if (liste[i].istKnapp())"
       }
-     ]
+     ],
+     "fb": [
+      [
+       "new\\s+Artikel\\s*\\(\\s*3\\s*\\)",
+       "Ein Array legt man mit eckigen Klammern an: new Artikel[3]."
+      ],
+      [
+       "istKnapp\\s*\\(\\s*\\)\\s*==\\s*true",
+       "istKnapp() liefert schon true oder false. `== true` ist nicht nötig."
+      ]
+     ],
+     "out": "2002 | Etikettendrucker | 3 Stück | Printwerk AG"
     }
    ],
-   "hints": [
-    "liste[0] = new Rechnung(1031, 238.0, k1);",
-    "Das Ausrufezeichen ! verneint: „nicht bezahlt“."
+   "tips": [
+    "Ein Array aus Objekten legt man wie ein Zahlen-Array an. Jeder Platz bekommt mit `new` einen Artikel.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Artikel[] liste = new Artikel[3];\nliste[0] = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\nliste[1] = ___;\nliste[2] = ___;\nfor (int i = 0; i < liste.length; i++)\n{\n    if (___)\n    {\n        liste[i].anzeigen();\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Bedingung zeigt nur knappe Artikel?"
+     },
+     {
+      "t": "code",
+      "code": "if (liste[i].___())"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Legen Sie die Lieferanten an, füllen Sie die drei Plätze und prüfen Sie in der Schleife jeden Artikel mit istKnapp()."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "Rechnung[] liste = new Rechnung[3];\nliste[0] = new Rechnung(1031, 238.0, k1);\nliste[1] = new Rechnung(1032, 462.32, k2);\nliste[2] = new Rechnung(1034, 308.21, k2);\nliste[1].bezahlen();\nfor (int i = 0; i < liste.length; i++)\n{\n    if (!liste[i].isBezahlt())\n    {\n        liste[i].anzeigen();\n    }\n}"
+     "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nArtikel[] liste = new Artikel[3];\nliste[0] = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\nliste[1] = new Artikel(2002, \"Etikettendrucker\", 3, l2);\nliste[2] = new Artikel(2003, \"Thermorollen\", 40, l2);\nfor (int i = 0; i < liste.length; i++)\n{\n    if (liste[i].istKnapp())\n    {\n        liste[i].anzeigen();\n    }\n}",
+     "title": "in main",
+     "out": "2002 | Etikettendrucker | 3 Stück | Printwerk AG"
     }
    ]
   },
@@ -544,38 +799,98 @@ window.CONTENT["12.1-E21"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Wann reicht ein Array?",
+   "title": "Wann passt ein Array?",
    "min": 5,
    "afb": "III",
    "vh": [
     5
    ],
    "x": {
-    "e": "Passt ein Array? Begründen Sie.",
-    "s": "Entscheiden Sie jeweils, ob ein Array passt, und begründen Sie.",
-    "f": "Beurteilen Sie die Eignung eines Arrays."
+    "e": "Passt ein Array oder eine Liste, die mitwächst? Ziehen Sie jede Karte in die richtige Gruppe.",
+    "s": "Entscheiden Sie: Passt ein Array mit fester Länge, oder braucht man eine Liste, die mitwächst? Sortieren Sie die Karten.",
+    "f": "Entscheiden Sie: Passt ein Array mit fester Länge, oder braucht man eine Liste, die mitwächst? Sortieren Sie die Karten."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
-     "lbl": "a",
-     "q": "die Umsätze der zwölf Monate eines Jahres"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "Array (feste Länge)",
+       "want": [
+        "die Warenausgänge der fünf Werktage",
+        "die zwölf Monatsumsätze eines Jahres",
+        "die 24 Fächer eines Regals"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "Liste, die mitwächst",
+       "want": [
+        "alle Artikel im Lager – neue kommen dazu",
+        "alle Bestellungen eines Jahres",
+        "die Lieferanten, mit denen wheresoft arbeitet"
+       ]
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "die Warenausgänge der fünf Werktage",
+       "why": "Eine Woche hat immer fünf Werktage – die Anzahl steht fest."
+      },
+      {
+       "id": "c0_1",
+       "x": "die zwölf Monatsumsätze eines Jahres",
+       "why": "Ein Jahr hat immer zwölf Monate."
+      },
+      {
+       "id": "c0_2",
+       "x": "die 24 Fächer eines Regals",
+       "why": "Das Regal hat genau 24 Fächer – nicht mehr und nicht weniger."
+      },
+      {
+       "id": "c1_0",
+       "x": "alle Artikel im Lager – neue kommen dazu",
+       "why": "Das Sortiment wächst. Beim Anlegen weiß man nicht, wie viele Artikel es werden."
+      },
+      {
+       "id": "c1_1",
+       "x": "alle Bestellungen eines Jahres",
+       "why": "Wie viele Bestellungen kommen, weiß vorher niemand."
+      },
+      {
+       "id": "c1_2",
+       "x": "die Lieferanten, mit denen wheresoft arbeitet",
+       "why": "Es kommen neue Lieferanten dazu, andere fallen weg."
+      }
+     ]
     },
     {
      "id": "b",
      "type": "open",
      "lbl": "b",
-     "q": "alle Rechnungen, die im Lauf des Jahres geschrieben werden"
+     "q": "Nach welcher Regel haben Sie entschieden?",
+     "core": false
     }
    ],
-   "hints": [
-    "Steht die Anzahl beim Anlegen fest?"
+   "tips": [
+    "Fragen Sie bei jeder Karte: Steht die Anzahl beim Anlegen schon fest?",
+    "Wochentage, Monate und Regalfächer haben eine feste Anzahl. Wie ist es bei Artikeln und Bestellungen?",
+    "Array: Wochentage, Monate, Regalfächer. Für alles, was wachsen kann, braucht man eine Liste."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "a) Ja – genau zwölf Werte, feste Länge. b) Nein – die Anzahl wächst im Lauf des Jahres; besser eine ArrayList."
+     "x": "Array: Warenausgänge der fünf Werktage, zwölf Monatsumsätze, 24 Regalfächer. Liste, die mitwächst: Artikel im Lager, Bestellungen, Lieferanten."
+    },
+    {
+     "t": "p",
+     "x": "b) Ein Array passt, wenn die Anzahl beim Anlegen feststeht. Kann sie wachsen, braucht man eine ArrayList."
     }
    ]
   }
@@ -583,17 +898,17 @@ window.CONTENT["12.1-E21"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "`double[] b = {4.0, 7.5, 2.0};` – welchen Wert hat `b[1]`?",
+   "q": "`int[] b = {4, 7, 2};` – welchen Wert hat `b[1]`?",
    "opts": [
-    "7.5",
-    "4.0",
-    "2.0",
+    "7",
+    "4",
+    "2",
     "Fehler"
    ],
    "a": [
     0
    ],
-   "expl": "Index beginnt bei 0."
+   "expl": "Der Index beginnt bei 0."
   },
   {
    "type": "mc",
@@ -602,7 +917,7 @@ window.CONTENT["12.1-E21"] = {
     "3",
     "2",
     "4",
-    "7.5"
+    "7"
    ],
    "a": [
     0

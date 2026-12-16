@@ -307,7 +307,7 @@
     listHtml: function (list, path) {
       var self = this, h = '<button class="jb-slot" data-path="' + (path || "") + '" data-i="0" tabindex="-1" aria-label="hier einfügen"></button>';
       list.forEach(function (nd, i) { h += self.blockHtml(self.B[nd.b], nd, false) + '<button class="jb-slot" data-path="' + (path || "") + '" data-i="' + (i + 1) + '" tabindex="-1" aria-label="hier einfügen"></button>'; });
-      if (!list.length) h = '<button class="jb-slot jb-empty" data-path="' + (path || "") + '" data-i="0" tabindex="-1">' + (path ? "hier Blöcke hineinziehen" : (this.m.rootCtx === "file" ? "Ziehen Sie die Blöcke hierher – oben beginnen: import, dann die Klasse" : "Ziehen Sie die Blöcke hierher")) + "</button>";
+      if (!list.length) h = '<button class="jb-slot jb-empty" data-path="' + (path || "") + '" data-i="0" tabindex="-1">' + (path ? "hier Blöcke hineinziehen" : (this.m.rootCtx === "file" ? (this.m.blocks.some(function (b) { return b.k === "import"; }) ? "Ziehen Sie die Blöcke hierher – oben beginnen: import, dann die Klasse" : "Ziehen Sie die Blöcke hierher – oben beginnen: zuerst die Klasse") : "Ziehen Sie die Blöcke hierher")) + "</button>";
       return h;
     },
     render: function (snapU, snapG) {

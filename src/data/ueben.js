@@ -125,36 +125,38 @@
     var n = ri(R, 3, 5), k = pick(R, [2, 5, 10]), s = 0; for (var i = 1; i <= n; i++) s += i * k;
     return { blocks: [code("int summe = 0;\nfor (int i = 1; i <= " + n + "; i++)\n{\n    summe = summe + i * " + k + ";\n}\nSystem.out.println(summe);")], items: [numf("n", "", "Was wird ausgegeben?", s)] };
   });
-  def(["12.1-E13", "12.1-A4"], "Die Rechnung fragt ihren Kunden", function (R) {
-    var f = pick(R, FIRMEN), o = shuffle(R, ORTE), um = R() < 0.6;
-    return { blocks: [code("public void anzeigen()   // in Rechnung\n{\n    System.out.println(nummer + \" an \" + kunde.getName() + \" in \" + kunde.getOrt());\n}", "Rechnung.java"), code("Kunde k = new Kunde(\"" + f + "\", \"" + o[0] + "\");\nRechnung r = new Rechnung(1001, k, 120.0);\n" + (um ? "k.setOrt(\"" + o[1] + "\");\n" : "") + "r.anzeigen();", "in main")],
-      items: [pred("p", ["1001 an " + f + " in " + (um ? o[1] : o[0])])] };
+  var LIEFERANTEN = ["Scantec GmbH", "Printwerk AG", "Kassenbau Rhein KG", "Kabelhaus Weber", "Papierwerk Sauer"];
+  var ARTIKEL = ["Barcode-Scanner", "Etikettendrucker", "Thermorollen", "Handscanner", "Kassenschublade", "Bondrucker", "Kundendisplay"];
+  def(["12.1-E13", "12.1-A4"], "Der Artikel fragt seinen Lieferanten", function (R) {
+    var f = pick(R, LIEFERANTEN), o = shuffle(R, ORTE), b = pick(R, ARTIKEL), n = ri(R, 2, 30), nr = ri(R, 2001, 2009), um = R() < 0.6;
+    return { blocks: [code("public void anzeigen()   // in Artikel\n{\n    System.out.println(bezeichnung + \" von \" + lieferant.getFirma() + \" aus \" + lieferant.getOrt());\n}", "Artikel.java"), code("Lieferant l = new Lieferant(71, \"" + f + "\", \"" + o[0] + "\");\nArtikel a = new Artikel(" + nr + ", \"" + b + "\", " + n + ", l);\n" + (um ? "l.setOrt(\"" + o[1] + "\");\n" : "") + "a.anzeigen();", "in main")],
+      items: [pred("p", [b + " von " + f + " aus " + (um ? o[1] : o[0])])] };
   });
   def(["12.1-E21", "12.1-A4"], "Auf ein Array zugreifen", function (R) {
-    var v = shuffle(R, [120.0, 89.5, 1200.0, 45.0, 310.0, 560.0]).slice(0, ri(R, 4, 5)), k = ri(R, 0, v.length - 1);
-    return { blocks: [code("double[] betraege = {" + v.map(jv).join(", ") + "};")], items: [numf("a", "a", "Welchen Wert hat `betraege[" + k + "]`?", v[k]), numf("b", "b", "Welchen Wert hat `betraege.length`?", v.length), numf("c", "c", "Welchen Index hat das letzte Element?", v.length - 1)] };
+    var v = shuffle(R, [12, 7, 15, 4, 9, 21, 3, 18]).slice(0, ri(R, 4, 6)), k = ri(R, 0, v.length - 1);
+    return { blocks: [code("int[] ausgaenge = {" + v.join(", ") + "};")], items: [numf("a", "a", "Welchen Wert hat `ausgaenge[" + k + "]`?", v[k]), numf("b", "b", "Welchen Wert hat `ausgaenge.length`?", v.length), numf("c", "c", "Welchen Index hat das letzte Element?", v.length - 1)] };
   });
   def(["12.1-E21", "12.1-A4"], "Array mit for auswerten", function (R) {
-    var v = shuffle(R, [120.0, 80.0, 1200.0, 45.0, 300.0, 560.0, 1500.0]).slice(0, 4), g = pick(R, [100, 500, 1000]), c = v.filter(function (x) { return x > g; }).length;
-    return { blocks: [code("double[] betraege = {" + v.map(jv).join(", ") + "};\nint anzahl = 0;\nfor (int i = 0; i < betraege.length; i++)\n{\n    if (betraege[i] > " + g + ")\n    {\n        anzahl++;\n    }\n}\nSystem.out.println(anzahl);")], items: [numf("n", "", "Was wird ausgegeben?", c)] };
+    var v = shuffle(R, [12, 7, 15, 4, 9, 21, 3, 18, 11]).slice(0, 5), g = pick(R, [5, 10, 15]), c = v.filter(function (x) { return x > g; }).length;
+    return { blocks: [code("int[] ausgaenge = {" + v.join(", ") + "};\nint anzahl = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    if (ausgaenge[i] > " + g + ")\n    {\n        anzahl++;\n    }\n}\nSystem.out.println(anzahl);")], items: [numf("n", "", "Was wird ausgegeben?", c)] };
   });
   def(["12.1-E15", "12.1-A4"], "ArrayList verfolgen", function (R) {
-    var adds = ri(R, 3, 4), rem = R() < 0.6, L = [];
-    var c = "ArrayList<Rechnung> liste = new ArrayList<>();\n";
-    for (var i = 0; i < adds; i++) { c += "liste.add(new Rechnung(" + (1001 + i) + ", " + jv(pick(R, [120.0, 80.0, 45.0, 300.0])) + "));\n"; L.push(1001 + i); }
+    var adds = ri(R, 3, 4), rem = R() < 0.6, L = [], bz = shuffle(R, ARTIKEL);
+    var c = "ArrayList<Artikel> liste = new ArrayList<Artikel>();\n";
+    for (var i = 0; i < adds; i++) { c += "liste.add(new Artikel(" + (2001 + i) + ", \"" + bz[i] + "\", " + ri(R, 1, 40) + ", l1));\n"; L.push(2001 + i); }
     if (rem) { c += "liste.remove(0);\n"; L.shift(); }
-    c += "System.out.println(liste.size());\nfor (Rechnung r : liste)\n{\n    System.out.println(r.getNummer());\n}";
+    c += "System.out.println(liste.size());\nfor (Artikel a : liste)\n{\n    System.out.println(a.getArtikelnr());\n}";
     return { blocks: [code(c)], items: [pred("p", [String(L.length)].concat(L.map(String)))] };
   });
   def(["12.1-E16", "12.1-A4"], "Suchen in der Liste", function (R) {
-    var d = [[1001, 120.0], [1002, 80.0], [1003, 1200.0], [1004, 45.5]], s = pick(R, [1002, 1003, 1004, 1007]), hit = d.filter(function (x) { return x[0] === s; })[0];
-    return { x: "In `liste` stehen die Rechnungen " + d.map(function (x) { return x[0] + " (" + jv(x[1]) + " Euro)"; }).join(", ") + ".",
-      blocks: [code("int gesucht = " + s + ";\nboolean gefunden = false;\nfor (Rechnung r : liste)\n{\n    if (r.getNummer() == gesucht)\n    {\n        System.out.println(\"Betrag: \" + r.getBetrag());\n        gefunden = true;\n    }\n}\nif (!gefunden)\n{\n    System.out.println(\"Nicht gefunden\");\n}")],
-      items: [pred("p", [hit ? "Betrag: " + jv(hit[1]) : "Nicht gefunden"])] };
+    var d = [[2001, ri(R, 1, 30)], [2002, ri(R, 1, 30)], [2003, ri(R, 1, 30)], [2004, ri(R, 1, 30)]], s = pick(R, [2002, 2003, 2004, 2007]), hit = d.filter(function (x) { return x[0] === s; })[0];
+    return { x: "In `liste` stehen die Artikel " + d.map(function (x) { return x[0] + " (" + x[1] + " Stück)"; }).join(", ") + ".",
+      blocks: [code("int gesucht = " + s + ";\nboolean gefunden = false;\nfor (Artikel a : liste)\n{\n    if (a.getArtikelnr() == gesucht)\n    {\n        System.out.println(\"Bestand: \" + a.getBestand());\n        gefunden = true;\n    }\n}\nif (!gefunden)\n{\n    System.out.println(\"Nicht gefunden\");\n}")],
+      items: [pred("p", [hit ? "Bestand: " + hit[1] : "Nicht gefunden"])] };
   });
   def(["12.1-E14"], "Sequenzdiagramm lesen", function (R) {
-    var o = ["Die Rechnung schickt die Botschaft getName() an den Kunden.", "Der Kunde schickt die Botschaft getName() an die Rechnung.", "main schickt getName() direkt an den Kunden.", "Es wird keine Botschaft verschickt."];
-    return { blocks: [code("public void anzeigen()   // in Rechnung\n{\n    System.out.println(nummer + \" an \" + kunde.getName());\n}")], items: [mc("m", "", "Was zeigt ein Sequenzdiagramm zu `r.anzeigen()`?", shuffle(R, o), 0)].map(function (it) { it.a = [it.opts.indexOf(o[0])]; return it; }) };
+    var o = ["Der Artikel schickt die Botschaft getFirma() an den Lieferanten.", "Der Lieferant schickt die Botschaft getFirma() an den Artikel.", "main schickt getFirma() direkt an den Lieferanten.", "Es wird keine Botschaft verschickt."];
+    return { blocks: [code("public void anzeigen()   // in Artikel\n{\n    System.out.println(bezeichnung + \" von \" + lieferant.getFirma());\n}")], items: [mc("m", "", "Was zeigt ein Sequenzdiagramm zu `a.anzeigen()`?", shuffle(R, o), 0)].map(function (it) { it.a = [it.opts.indexOf(o[0])]; return it; }) };
   });
   def(["12.1-E17"], "Was erbt die Unterklasse?", function (R) {
     var o = shuffle(R, ["name, ort und zahlungsziel", "nur zahlungsziel", "nur name und ort", "name, ort, zahlungsziel und geburtsdatum"]);
@@ -190,15 +192,15 @@
     return { x: "Welcher Vergleich passt in `if (gewicht …)` bzw. `if (anzahl …)`?", items: L.map(function (p, i) { return mc("m" + i, "ab"[i], p[0], o.map(function (x) { return "`" + x + "`"; }), o.indexOf(p[1])); }) };
   });
   def(["12.1-E13"], "Wohin gehört das Attribut?", function (R) {
-    var L = shuffle(R, [["der Ort des Kunden", "Kunde"], ["der Rechnungsbetrag", "Rechnung"], ["der Firmenname", "Kunde"], ["das Rechnungsdatum", "Rechnung"]]).slice(0, 3), o = ["Kunde", "Rechnung"];
+    var L = shuffle(R, [["der Ort des Lieferanten", "Lieferant"], ["der Bestand", "Artikel"], ["der Firmenname des Lieferanten", "Lieferant"], ["die Bezeichnung", "Artikel"], ["die Artikelnummer", "Artikel"]]).slice(0, 3), o = ["Lieferant", "Artikel"];
     return { x: "In welche Klasse gehört das Attribut?", items: L.map(function (p, i) { return mc("m" + i, "abc"[i], p[0], o, o.indexOf(p[1])); }) };
   });
   def(["12.1-E15", "12.1-E21"], "Array oder ArrayList?", function (R) {
-    var L = shuffle(R, [["Die zwölf Monatsumsätze eines Jahres", "Array"], ["Alle Rechnungen; jeden Tag kommen neue dazu", "ArrayList"], ["Die sieben Wochentage", "Array"], ["Die Kunden einer Firma, die wächst", "ArrayList"]]).slice(0, 2), o = ["Array", "ArrayList"];
+    var L = shuffle(R, [["Die zwölf Monatsumsätze eines Jahres", "Array"], ["Alle Artikel im Lager; es kommen neue dazu", "ArrayList"], ["Die Warenausgänge der fünf Werktage", "Array"], ["Die Lieferanten einer Firma, die wächst", "ArrayList"]]).slice(0, 2), o = ["Array", "ArrayList"];
     return { x: "Was passt besser? Begründen Sie Ihre Wahl in Gedanken.", items: L.map(function (p, i) { return mc("m" + i, "ab"[i], p[0], o, o.indexOf(p[1])); }) };
   });
   def(["12.1-E16"], "Suche verstehen", function (R) {
-    var o = ["Ohne die Variable wüsste das Programm nach der Schleife nicht, ob etwas gefunden wurde.", "Die Variable zählt die Rechnungen.", "Die Variable speichert den Betrag.", "Ohne die Variable würde die Schleife nicht laufen."];
+    var o = ["Ohne die Variable wüsste das Programm nach der Schleife nicht, ob etwas gefunden wurde.", "Die Variable zählt die Artikel.", "Die Variable speichert den Bestand.", "Ohne die Variable würde die Schleife nicht laufen."];
     return { blocks: [code("boolean gefunden = false;")], items: [mc("m", "", "Wozu dient die Variable `gefunden` bei der Suche?", shuffle(R, o), 0)].map(function (it) { it.a = [it.opts.indexOf(o[0])]; return it; }) };
   });
 

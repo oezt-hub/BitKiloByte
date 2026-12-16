@@ -170,109 +170,105 @@ window.DIDAKTIK_G = {
    ]
   },
   "12.1-R4": {
-   "titel": "Listen von Rechnungen",
-   "auftraggeber": "Buchhaltung (Frau Krüger)",
-   "produkt": "Rechnungsbuch mit Kunden, Rechnungen und Mahnliste",
+   "titel": "Die Lagerverwaltung",
+   "auftraggeber": "Lager und Einkauf (Herr Lindner)",
+   "produkt": "Lagerverwaltung mit Artikeln, Lieferanten und Nachbestellliste",
    "kurz": [
-    "Die Buchhaltung verliert den Überblick über offene Rechnungen. Sie bauen ein Rechnungsbuch.",
-    "Ziel der Reihe: ein Rechnungsbuch, das beliebig viele Rechnungen mit ihren Kunden verwaltet, offene Beträge summiert, Zahlungen einträgt und Mahnlisten erstellt.",
-    "Ziel der Reihe ist ein Rechnungsbuch mit Assoziationen und dynamischer Liste, das offene Posten verwaltet und auswertet."
+    "Herr Lindner führt die Bestandsliste des Lagers von Hand. Dabei gehen Dinge schief. Sie bauen eine Lagerverwaltung.",
+    "Herr Lindner aus Lager und Einkauf führt die Bestandsliste bisher von Hand. Ziel der Reihe: eine Lagerverwaltung, die beliebig viele Artikel mit ihren Lieferanten verwaltet, Warenausgänge bucht und rechtzeitig zeigt, was nachbestellt werden muss."
    ],
    "lage": [
-    "Frau Krüger leitet die Buchhaltung. Sie führt eine Liste mit allen offenen Rechnungen. In jeder Zeile stehen die Nummer, der Kunde mit Ort und der Betrag. Wenn ein Kunde bezahlt, streicht sie die Zeile durch.\n\nLetzte Woche ist etwas Peinliches passiert. Zweirad Brenner hat eine Mahnung bekommen. Aber der Kunde hatte schon bezahlt. Die Zahlung war nicht eingetragen. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden.\n\nFrau Petersen sagt: „Wir bauen ein **Rechnungsbuch** in Java. Jede Rechnung kennt ihren Kunden. Das Buch kann beliebig viele Rechnungen speichern. Und es weiß immer, was noch offen ist.“",
-    "Frau Krüger leitet die Buchhaltung der wheresoft GmbH. Die offenen Rechnungen führt sie in einer **Offene-Posten-Liste**: In jeder Zeile stehen Rechnungsnummer, Kunde mit Ort und Betrag. Geht eine Zahlung ein, streicht sie die Zeile.\n\nLetzte Woche ist dabei etwas Peinliches passiert: Zweirad Brenner hat eine Mahnung erhalten, obwohl die Rechnung längst bezahlt war – die Zahlung war nicht eingetragen worden. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden, weil er beim Umzug nur in einer von drei Zeilen geändert wurde.\n\nFrau Petersen schlägt ein **Rechnungsbuch** in Java vor: Jede Rechnung kennt ihren Kunden, die Kundendaten gibt es nur einmal, das Buch nimmt beliebig viele Rechnungen auf, findet jede über ihre Nummer und weiß jederzeit, was noch offen ist.",
-    "Die Offene-Posten-Liste der Buchhaltung (Frau Krüger) wird manuell geführt und enthält redundante Kundendaten. Folge waren eine Mahnung trotz Zahlung und inkonsistente Adressdaten.\n\nGefordert ist ein Rechnungsbuch mit Assoziation Rechnung → Kunde, dynamischer Sammlung aller Rechnungen sowie Funktionen für Summierung, Suche, Zahlungserfassung und kundenbezogene Mahnliste."
+    "Die wheresoft GmbH verkauft Kassensysteme und das Zubehör dazu: Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet das Lager und den Einkauf. Er führt eine Bestandsliste. In jeder Zeile stehen die Artikelnummer, der Artikel, der Bestand und der Lieferant mit Ort.\n\nLetzte Woche ging einiges schief. Ein Kunde wartete drei Tage auf einen Etikettendrucker. Niemand hatte gemerkt, dass nur noch wenige da waren. Und eine Nachbestellung bei Scantec ging an die alte Adresse. Der Lieferant war umgezogen. Herr Lindner hatte den Ort aber nur in einer Zeile geändert.\n\nFrau Petersen aus der Entwicklung sagt: „Wir bauen eine **Lagerverwaltung** in Java. Jeder Artikel kennt seinen Lieferanten. Das Lager kann beliebig viele Artikel speichern. Und es sagt uns rechtzeitig, was knapp wird.“",
+    "Die wheresoft GmbH verkauft Kassensysteme und das passende Zubehör – Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet Lager und Einkauf. Den Bestand führt er in einer **Bestandsliste**: In jeder Zeile stehen Artikelnummer, Artikel, Bestand und Lieferant mit Ort.\n\nIn der letzten Woche ist einiges schiefgegangen: Ein Kunde wartete drei Tage auf einen Etikettendrucker, weil niemand bemerkt hatte, dass der Bestand fast aufgebraucht war. Außerdem ging eine Nachbestellung bei Scantec an die alte Adresse – der Lieferant war umgezogen, der Ort aber nur in einer von zwei Zeilen geändert worden.\n\nFrau Petersen aus der Entwicklung schlägt eine **Lagerverwaltung** in Java vor: Jeder Artikel kennt seinen Lieferanten, das Lager nimmt beliebig viele Artikel auf, bucht Warenausgänge und zeigt rechtzeitig, was nachbestellt werden muss."
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Offene-Posten-Liste Dezember 2026 (Auszug, von Hand geführt)",
+     "titel": "Bestandsliste Dezember 2026 (Auszug, von Hand geführt)",
      "head": [
-      "**Nr.**",
-      "**Kunde**",
-      "**Ort**",
-      "**Betrag**",
-      "**Status**"
+      "**Art.-Nr.**",
+      "**Artikel**",
+      "**Bestand**",
+      "**Lieferant**",
+      "**Ort**"
      ],
      "rows": [
       [
-       "1031",
-       "Bäckerei Schmitz",
-       "Köln",
-       "238,00 €",
-       "offen"
+       "2001",
+       "Barcode-Scanner",
+       "8",
+       "Scantec GmbH",
+       "Bielefeld"
       ],
       [
-       "1032",
-       "Zweirad Brenner",
-       "Dortmund",
-       "462,32 €",
-       "offen ✗ (war bezahlt!)"
+       "2002",
+       "Etikettendrucker",
+       "3",
+       "Printwerk AG",
+       "Essen"
       ],
       [
-       "1033",
-       "Café Morgenrot",
-       "Bonn",
-       "1.152,00 €",
-       "bezahlt"
+       "2003",
+       "Thermorollen",
+       "40",
+       "Printwerk AG",
+       "Essen"
       ],
       [
-       "1034",
-       "Zweirad Brenner",
-       "Bochum",
-       "308,21 €",
-       "offen"
+       "2004",
+       "Handscanner",
+       "12",
+       "Scantec GmbH",
+       "Gütersloh ✗ (nur hier geändert!)"
       ],
       [
-       "1035",
-       "Bäckerei Schmitz",
-       "Köln",
-       "595,00 €",
-       "bezahlt"
+       "2005",
+       "Kassenschublade",
+       "6",
+       "Kassenbau Rhein KG",
+       "Köln"
       ]
      ]
     },
     {
      "typ": "mail",
-     "von": "Petra Krüger, Buchhaltung",
+     "von": "Jonas Lindner, Lager und Einkauf",
      "an": "Sie",
-     "betreff": "Rechnungsbuch – was wir brauchen",
+     "betreff": "Lagerverwaltung – was wir brauchen",
      "text": [
-      "Hallo,\n\ndas brauchen wir:\n\n1. Jede Rechnung kennt ihren Kunden. Kundendaten gibt es nur einmal.\n2. Das Rechnungsbuch speichert beliebig viele Rechnungen.\n3. Es sagt mir, wie viel insgesamt noch offen ist.\n4. Ich gebe eine Nummer ein, und die Rechnung wird als bezahlt eingetragen.\n5. Es zeigt mir die offenen Rechnungen eines Kunden (für die Mahnung).\n\nViele Grüße\nPetra Krüger",
-      "Hallo,\n\nfür das Rechnungsbuch brauchen wir Folgendes:\n\n1. Jede Rechnung kennt ihren Kunden; Kundendaten werden nur einmal gespeichert.\n2. Das Rechnungsbuch nimmt beliebig viele Rechnungen auf.\n3. Es berechnet die Summe aller offenen Rechnungen.\n4. Nach Eingabe einer Rechnungsnummer wird die Rechnung als bezahlt eingetragen; eine falsche Nummer wird gemeldet.\n5. Es zeigt die offenen Rechnungen eines bestimmten Kunden an (Mahnliste).\n\nViele Grüße\nPetra Krüger"
+      "Hallo,\n\ndas brauchen wir:\n\n1. Jeder Artikel kennt seinen Lieferanten. Lieferantendaten gibt es nur einmal.\n2. Eine Wochenauswertung: Wie viele Thermorollen gehen pro Tag raus?\n3. Das Lager speichert beliebig viele Artikel und sagt mir den Gesamtbestand.\n4. Ich gebe Artikelnummer und Menge ein, und der Warenausgang wird gebucht. Eine falsche Nummer wird gemeldet.\n5. Es zeigt mir die knappen Artikel eines Lieferanten (weniger als 5 Stück). Dann kann ich nachbestellen.\n\nViele Grüße\nJonas Lindner",
+      "Hallo,\n\nfür die Lagerverwaltung brauchen wir Folgendes:\n\n1. Jeder Artikel kennt seinen Lieferanten; Lieferantendaten werden nur einmal gespeichert.\n2. Eine Wochenauswertung der Warenausgänge (Summe, Durchschnitt, stärkster Tag).\n3. Das Lager nimmt beliebig viele Artikel auf und nennt den Gesamtbestand.\n4. Nach Eingabe von Artikelnummer und Menge wird der Warenausgang gebucht; eine unbekannte Nummer wird gemeldet.\n5. Es zeigt die knappen Artikel eines Lieferanten (Meldebestand: weniger als 5 Stück) als Nachbestellliste.\n\nViele Grüße\nJonas Lindner"
      ]
     }
    ],
    "problem": [
-    "Wie verwaltet ein Programm viele Rechnungen mit ihren Kunden?",
-    "Wie kann ein Programm viele Rechnungen samt Kunden verwalten und jederzeit sagen, was noch offen ist?",
-    "Wie werden Objektbeziehungen und Objektsammlungen modelliert, implementiert und ausgewertet?"
+    "Wie verwaltet ein Programm viele Artikel mit ihren Lieferanten?",
+    "Wie kann ein Programm viele Artikel samt Lieferanten verwalten, Warenausgänge buchen und rechtzeitig zeigen, was nachbestellt werden muss?"
    ],
    "auftrag": [
-    "Sie bauen das Rechnungsbuch in vier Schritten: Kunde und Rechnung verbinden, viele Beträge speichern, Liste anlegen, suchen und filtern. Dann prüft Frau Krüger es.",
-    "Entwickeln Sie das Rechnungsbuch in vier Schritten: Assoziation Rechnung → Kunde, Arrays als Einstieg, ArrayList mit Summe, Suchen und Filtern. Zum Schluss nimmt Frau Krüger es ab.",
-    "Implementieren Sie Assoziation, Array-Auswertung, ArrayList-Verwaltung sowie Such- und Filterfunktionen und übergeben Sie das Rechnungsbuch zur Abnahme."
+    "Sie bauen die Lagerverwaltung in vier Schritten: Artikel und Lieferant verbinden, viele Werte speichern, Lager anlegen, suchen und filtern. Dann prüft Herr Lindner sie.",
+    "Entwickeln Sie die Lagerverwaltung in vier Schritten: Assoziation Artikel → Lieferant, Arrays für die Wochenauswertung, ArrayList für das Lager, Suchen und Filtern. Zum Schluss nimmt Herr Lindner sie ab."
    ],
    "fertig": [
     {
      "id": "12.1-E13",
-     "t": "Jede Rechnung kennt ihren Kunden."
+     "t": "Jeder Artikel kennt seinen Lieferanten."
     },
     {
      "id": "12.1-E21",
-     "t": "Offene Beträge eines Kunden lassen sich im Array auswerten."
+     "t": "Die Warenausgänge der Woche lassen sich im Array auswerten."
     },
     {
      "id": "12.1-E15",
-     "t": "Das Rechnungsbuch sammelt Rechnungen und summiert die offenen."
+     "t": "Das Lager sammelt Artikel und nennt den Gesamtbestand."
     },
     {
      "id": "12.1-E16",
-     "t": "Zahlungen werden über die Nummer eingetragen; die Mahnliste stimmt."
+     "t": "Warenausgänge werden über die Nummer gebucht; die Nachbestellliste stimmt."
     },
     {
      "id": "12.1-A4",
-     "t": "Frau Krüger hat das Rechnungsbuch abgenommen."
+     "t": "Herr Lindner hat die Lagerverwaltung abgenommen."
     },
     {
      "id": "12.1-E14",
@@ -1059,301 +1055,296 @@ window.DIDAKTIK_G = {
    }
   },
   "12.1-E13": {
+   "neu": true,
    "tls": [
-    "Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht dreimal da. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn jetzt?“ Heute bekommt jede Rechnung einen Verweis auf ihren Kunden. Die Kundendaten gibt es dann nur noch einmal.",
-    "Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Kundendaten nur noch **einmal** existieren und jede Rechnung auf ihren Kunden **verweist**.",
-    "Redundante Kundendaten in der Offene-Posten-Liste haben zu Inkonsistenzen geführt. Heute wird die Beziehung Rechnung → Kunde als Assoziation modelliert und implementiert."
+    "Herr Lindner zeigt auf seine Liste: „Scantec steht hier zweimal. Einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn jetzt?“ Heute bekommt jeder Artikel einen Verweis auf seinen Lieferanten. Die Lieferantendaten gibt es dann nur noch einmal.",
+    "Herr Lindner zeigt auf seine Bestandsliste: „Scantec steht hier zweimal – einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn nun?“ Der Lieferant ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Lieferantendaten nur noch **einmal** existieren und jeder Artikel auf seinen Lieferanten **verweist**."
    ],
    "erkunden": [
     "Suchen Sie in der Liste: Welche Angaben stehen mehrmals da? Wo widersprechen sie sich?",
-    "Welche Kundendaten stehen in der Liste mehrfach, und wo widersprechen sie sich?",
-    "Identifizieren Sie Redundanzen und Inkonsistenzen in der Liste."
+    "Welche Lieferantendaten stehen in der Liste mehrfach, und wo widersprechen sie sich?"
    ],
    "frage": [
-    "Wie kennt eine Rechnung ihren Kunden?",
-    "Wie kann eine Rechnung ihren Kunden kennen, ohne seine Daten zu kopieren?",
-    "Wie wird eine Beziehung zwischen Objekten modelliert und implementiert?"
+    "Wie kennt ein Artikel seinen Lieferanten?",
+    "Wie kann ein Artikel seinen Lieferanten kennen, ohne dessen Daten zu kopieren?"
    ],
    "weg": [
-    "Wir legen eine Klasse Kunde an und geben jeder Rechnung ein Attribut vom Typ Kunde.",
-    "Wir zeichnen die Assoziation im Klassendiagramm, legen die Klasse Kunde an und geben der Rechnung ein Attribut `private Kunde kunde;`."
+    "Wir legen eine Klasse Lieferant an und geben jedem Artikel ein Attribut vom Typ Lieferant.",
+    "Wir zeichnen die Assoziation im Klassendiagramm, legen die Klasse Lieferant an und geben dem Artikel ein Attribut `private Lieferant lieferant;`."
    ],
    "ideen": [
-    "den Kunden nur einmal speichern",
-    "in der Rechnung nur auf den Kunden zeigen",
-    "eine Kundennummer statt der Daten"
+    "den Lieferanten nur einmal speichern",
+    "im Artikel nur auf den Lieferanten zeigen",
+    "eine Lieferantennummer statt der Daten"
    ],
    "fehler": {
-    "x": "So hat ein Teammitglied die Rechnung erzeugt:",
-    "code": "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Schmitz\");",
-    "q": "BlueJ meldet „incompatible types: String cannot be converted to Kunde“. Warum?",
-    "a": "Der Konstruktor erwartet ein Kunde-Objekt, keinen Text. Erst den Kunden erzeugen: `Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");`, dann `new Rechnung(1031, 238.0, k1)`."
+    "x": "So hat ein Teammitglied den Artikel erzeugt:",
+    "code": "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");",
+    "q": "BlueJ meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
+    "a": "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`."
    },
    "kern": [
-    "Eine Rechnung kennt ihren Kunden über ein Attribut vom Typ Kunde.",
-    "Eine Assoziation ist eine Beziehung zwischen Klassen: im Code ein Attribut vom Typ der anderen Klasse, im Diagramm eine Linie mit Multiplizitäten.",
-    "Assoziationen werden als Referenzattribute umgesetzt; sie vermeiden Redundanz, weil mehrere Objekte dieselbe Instanz referenzieren."
+    "Ein Artikel kennt seinen Lieferanten über ein Attribut vom Typ Lieferant.",
+    "Eine Assoziation ist eine Beziehung zwischen Klassen: im Code ein Attribut vom Typ der anderen Klasse, im Diagramm eine Linie mit Multiplizitäten."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "for (int monat = 1; monat <= monate; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n}",
-    "q": "Wie oft läuft die Schleife bei monate = 3? Welche Werte nimmt monat an?",
-    "a": "Dreimal; monat ist 1, 2, 3 (danach 4, dann endet die Schleife)."
+    "code": "for (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Paket \" + i + \" von \" + anzahl);\n}",
+    "q": "Wie oft läuft die Schleife bei anzahl = 3? Welche Werte nimmt i an?",
+    "a": "Dreimal; i ist 1, 2, 3 (danach 4, dann endet die Schleife)."
    }
   },
   "12.1-E21": {
+   "neu": true,
    "tls": [
-    "Frau Krüger fragt: „Wie viel schuldet uns Zweirad Brenner insgesamt?“ Der Kunde hat vier offene Rechnungen. Für jeden Betrag eine eigene Variable? Bei 100 Rechnungen wären das 100 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
-    "Frau Krüger möchte wissen, wie viel Zweirad Brenner insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen, bei 100 Rechnungen hundert. Heute lernen Sie das **Array** kennen.",
-    "Für die Auswertung der vier offenen Beträge eines Kunden (Summe, Maximum, Anzahl über 500 €) ist eine Datenstruktur für mehrere gleichartige Werte erforderlich."
+    "Herr Lindner fragt: „Wie viele Thermorollen gehen eigentlich pro Tag raus?“ Er hat die Warenausgänge von Montag bis Freitag notiert. Für jeden Tag eine eigene Variable? Für ein ganzes Jahr wären das über 250 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
+    "Herr Lindner möchte wissen, wie viele Thermorollen pro Tag das Lager verlassen, an welchem Tag am meisten los war und an wie vielen Tagen es mehr als 10 Stück waren. Er hat die Warenausgänge von Montag bis Freitag notiert – mit Ihrem bisherigen Wissen bräuchten Sie fünf Variablen, für ein ganzes Jahr über 250. Heute lernen Sie das **Array** kennen."
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Offene Rechnungen von Zweirad Brenner",
+     "titel": "Warenausgänge Thermorollen, KW 50",
      "head": [
-      "**Nr.**",
-      "**Betrag**"
+      "**Tag**",
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr"
      ],
      "rows": [
       [
-       "1032",
-       "462,32 €"
-      ],
-      [
-       "1034",
-       "308,21 €"
-      ],
-      [
-       "1038",
-       "129,50 €"
-      ],
-      [
-       "1041",
-       "899,00 €"
+       "**Stück**",
+       "12",
+       "7",
+       "15",
+       "4",
+       "9"
       ]
      ]
     }
    ],
    "erkunden": [
     "Wie viele Werte sind es? Haben alle denselben Datentyp?",
-    "Wie viele Beträge sind es, und welchen Datentyp haben sie? Was ist für Frau Krügers Fragen zu tun?",
-    "Bestimmen Sie Anzahl, Datentyp und die benötigten Auswertungen."
+    "Wie viele Werte sind es, und welchen Datentyp haben sie? Was ist für Herrn Lindners Fragen zu tun?"
    ],
    "frage": [
-    "Wie speichert man viele Beträge auf einmal?",
-    "Wie speichert man viele gleichartige Werte in einer Variablen und rechnet mit allen?",
-    "Wie werden gleichartige Daten in Arrays gespeichert und ausgewertet?"
+    "Wie speichert man viele Werte auf einmal?",
+    "Wie speichert man viele gleichartige Werte in einer Variablen und rechnet mit allen?"
    ],
    "weg": [
     "Wir legen ein Array an und durchlaufen es mit for.",
-    "Wir legen ein Array `double[]` an, greifen über den Index zu und berechnen mit `for` und `length` Summe, Maximum und Anzahl."
+    "Wir legen ein Array `int[]` an, greifen über den Index zu und berechnen mit `for` und `length` Summe, Durchschnitt, Maximum und Anzahl."
    ],
    "ideen": [
-    "eine Liste mit Nummern",
-    "alle Beträge in einen Topf",
+    "eine Reihe von Fächern mit Nummern",
+    "alle Werte in einen Behälter",
     "eine Schleife über alle"
    ],
    "fehler": {
     "x": "Diese Schleife bricht mit einem Fehler ab:",
-    "code": "double[] offen = {462.32, 308.21, 129.5, 899.0};\nfor (int i = 0; i <= offen.length; i++)\n{\n    System.out.println(offen[i]);\n}",
+    "code": "int[] ausgaenge = {12, 7, 15, 4, 9};\nfor (int i = 0; i <= ausgaenge.length; i++)\n{\n    System.out.println(ausgaenge[i]);\n}",
     "q": "Welche Meldung erscheint, und warum?",
-    "a": "ArrayIndexOutOfBoundsException: Bei `i <= length` greift die Schleife zuletzt auf offen[4] zu. Den letzten Index 4 gibt es nicht. Richtig: `i < offen.length`."
+    "a": "ArrayIndexOutOfBoundsException: Bei `i <= length` greift die Schleife zuletzt auf ausgaenge[5] zu. Den Index 5 gibt es nicht. Richtig: `i < ausgaenge.length`."
    },
    "kern": [
     "Ein Array speichert viele Werte. Der Index beginnt bei 0.",
-    "Ein Array speichert mehrere Werte desselben Typs; Zugriff über den Index ab 0, Durchlauf mit for von 0 bis length − 1.",
-    "Arrays sind indizierte Datenstrukturen fester Länge; Standardalgorithmen sind Akkumulation, Maximumsuche und Zählen."
+    "Ein Array speichert mehrere Werte desselben Typs; Zugriff über den Index ab 0, Durchlauf mit for von 0 bis length − 1."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "System.out.println(r.getKunde().getFirma());",
+    "code": "System.out.println(a1.getLieferant().getFirma());",
     "q": "Was passiert hier Schritt für Schritt?",
-    "a": "r.getKunde() liefert das Kunde-Objekt der Rechnung, an dem getFirma() aufgerufen wird. Ausgegeben wird der Firmenname."
+    "a": "a1.getLieferant() liefert das Lieferant-Objekt des Artikels, an dem getFirma() aufgerufen wird. Ausgegeben wird der Firmenname."
    }
   },
   "12.1-E15": {
+   "neu": true,
    "tls": [
-    "Jeden Tag schreibt wheresoft neue Rechnungen. Ein Array hat aber eine feste Länge. Frau Krüger sagt: „Ich weiß doch nicht, wie viele Rechnungen es im Dezember werden!“ Heute bekommt das Rechnungsbuch eine Liste, die mitwächst.",
-    "Jeden Tag kommen neue Rechnungen hinzu – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. Heute bekommt das Rechnungsbuch eine **Liste, die mitwächst**, und kann die offene Summe ausrechnen.",
-    "Die Anzahl der Rechnungen ist dynamisch. Benötigt wird eine wachsende Sammlung von Rechnung-Objekten mit Auswertung der offenen Posten."
+    "Jede Woche nimmt wheresoft neue Artikel ins Sortiment. Ein Array hat aber eine feste Länge. Herr Lindner sagt: „Ich weiß doch nicht, wie viele Artikel es nächstes Jahr sind!“ Heute bekommt das Lager eine Liste, die mitwächst.",
+    "Jede Woche kommen neue Artikel ins Sortiment – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Artikel wir nächstes Jahr führen“, sagt Herr Lindner. Heute bekommt das Lager eine **Liste, die mitwächst**, und kann den Gesamtbestand ausrechnen."
    ],
    "erkunden": [
-    "Was muss das Rechnungsbuch alles können? Welche Rechnungen zählen zur offenen Summe?",
-    "Welche Funktionen braucht das Rechnungsbuch heute? Welche Rechnungen gehören zur offenen Summe?",
-    "Leiten Sie die heutigen Anforderungen aus Frau Krügers Mail ab."
+    "Was muss das Lager heute können? Wie rechnet man den Gesamtbestand aus?",
+    "Welche Funktionen braucht das Lager heute? Wie ergibt sich der Gesamtbestand aus den einzelnen Artikeln?"
    ],
    "frage": [
-    "Wie speichert man beliebig viele Rechnungen?",
-    "Wie speichert ein Programm beliebig viele Rechnungen und rechnet mit allen?",
-    "Wie werden Objekte in einer dynamischen Sammlung verwaltet und ausgewertet?"
+    "Wie speichert man beliebig viele Artikel?",
+    "Wie speichert ein Programm beliebig viele Artikel und rechnet mit allen?"
    ],
    "weg": [
     "Wir benutzen eine ArrayList und for-each.",
-    "Wir legen die Klasse Rechnungsbuch mit einer `ArrayList<Rechnung>` an und durchlaufen sie mit for-each."
+    "Wir legen die Klasse Lager mit einer `ArrayList<Artikel>` an und durchlaufen sie mit for-each."
    ],
    "ideen": [
     "eine Liste ohne feste Länge",
-    "jede neue Rechnung hinten anhängen",
-    "nur offene addieren"
+    "jeden neuen Artikel hinten anhängen",
+    "alle Bestände addieren"
    ],
    "fehler": {
     "x": "Beim ersten `hinzufuegen` stürzt das Programm ab (NullPointerException):",
-    "code": "private ArrayList<Rechnung> rechnungen;\n\npublic Rechnungsbuch()\n{\n}",
+    "code": "private ArrayList<Artikel> artikelListe;\n\npublic Lager()\n{\n}",
     "q": "Was fehlt?",
-    "a": "Die Liste wird nie erzeugt; `rechnungen` ist null. Im Konstruktor fehlt `rechnungen = new ArrayList<Rechnung>();`."
+    "a": "Die Liste wird nie erzeugt; `artikelListe` ist null. Im Konstruktor fehlt `artikelListe = new ArrayList<Artikel>();`."
    },
    "kern": [
-    "Eine `ArrayList` wächst mit. Die `for-each`-Schleife geht jede Rechnung durch.",
-    "Eine ArrayList speichert beliebig viele Objekte (add, size, get); for-each durchläuft alle Einträge ohne Index.",
-    "Dynamische Sammlungen (ArrayList<T>) und die erweiterte for-Schleife ermöglichen die Verwaltung und Auswertung variabel vieler Objekte."
+    "Eine `ArrayList` wächst mit. Die `for-each`-Schleife geht jeden Artikel durch.",
+    "Eine ArrayList speichert beliebig viele Objekte (add, size, get); for-each durchläuft alle Einträge ohne Index."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "double summe = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    summe = summe + offen[i];\n}",
+    "code": "int summe = 0;\nfor (int i = 0; i < ausgaenge.length; i++)\n{\n    summe = summe + ausgaenge[i];\n}",
     "q": "Warum beginnt summe bei 0, und warum steht < statt <=?",
-    "a": "0 ist der neutrale Startwert für eine Summe. Mit <= würde auf offen[length] zugegriffen, den es nicht gibt."
+    "a": "0 ist der neutrale Startwert für eine Summe. Mit <= würde auf ausgaenge[length] zugegriffen, den es nicht gibt."
    }
   },
   "12.1-E16": {
+   "neu": true,
    "tls": [
-    "Auf dem Kontoauszug steht: „RE 1032 Zweirad Brenner, 462,32 Euro“. Frau Krüger will die Zahlung eintragen. Das Rechnungsbuch muss die Rechnung also finden. Und es soll eine Mahnliste machen, damit nie wieder ein Kunde aus Versehen gemahnt wird.",
-    "Auf dem Kontoauszug steht „RE 1032 Zweirad Brenner, 462,32 Euro“. Frau Krüger will die Zahlung eintragen – dafür muss das Rechnungsbuch die Rechnung über ihre Nummer **finden** und als bezahlt **markieren**. Danach möchte sie eine Mahnliste je Kunde, damit nie wieder jemand gemahnt wird, der schon bezahlt hat.",
-    "Zahlungseingänge sollen über die Rechnungsnummer erfasst und kundenbezogene Mahnlisten erzeugt werden; erforderlich sind Suche, Aktualisierung und gefilterte Ausgabe."
+    "Ein Lieferschein kommt: „5 × Artikel 2001“. Herr Lindner will den Warenausgang buchen. Das Lager muss den Artikel also finden. Und es soll eine Nachbestellliste machen, damit nie wieder ein Kunde auf einen Etikettendrucker wartet.",
+    "Auf dem Lieferschein steht „5 × Artikel 2001“. Herr Lindner will den Warenausgang buchen – dafür muss das Lager den Artikel über seine Nummer **finden** und den Bestand **ändern**. Danach möchte er je Lieferant eine Nachbestellliste, damit nie wieder ein Kunde auf einen Etikettendrucker warten muss."
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Kontoauszug (Auszug) vom 07.12.2026",
+     "titel": "Lieferscheine vom 14.12.2026 (Auszug)",
      "head": [
-      "**Datum**",
-      "**Verwendungszweck**",
-      "**Betrag**"
+      "**Lieferschein**",
+      "**Art.-Nr.**",
+      "**Menge**"
      ],
      "rows": [
       [
-       "07.12.",
-       "RE 1032 Zweirad Brenner",
-       "+462,32 €"
+       "LS 4711",
+       "2001",
+       "5"
       ],
       [
-       "07.12.",
-       "RE 1099 Kiosk Ecke",
-       "+59,90 €"
+       "LS 4712",
+       "2099",
+       "1"
       ]
      ]
     }
    ],
    "erkunden": [
-    "Welche Rechnung gehört zur ersten Zahlung? Was ist mit der zweiten?",
-    "Welche Rechnung gehört zu welcher Zahlung? Was fällt bei RE 1099 auf?",
-    "Ordnen Sie die Zahlungen zu und bewerten Sie den Fall RE 1099."
+    "Welcher Artikel gehört zum ersten Lieferschein? Was ist mit dem zweiten?",
+    "Welcher Artikel gehört zu welchem Lieferschein? Was fällt bei Artikel 2099 auf?"
    ],
    "frage": [
-    "Wie findet das Programm eine Rechnung?",
-    "Wie findet das Programm eine Rechnung über ihre Nummer – und was passiert, wenn es sie nicht gibt?",
-    "Wie werden Suche, Aktualisierung und Fehlerfall in einer Objektsammlung umgesetzt?"
+    "Wie findet das Programm einen Artikel?",
+    "Wie findet das Programm einen Artikel über seine Nummer – und was passiert, wenn es ihn nicht gibt?"
    ],
    "weg": [
     "Wir schreiben eine Suche und prüfen auf null.",
-    "Wir schreiben `suche(int nummer)` mit for-each, `bezahlen(int nummer)` mit null-Prüfung und eine gefilterte Mahnliste."
+    "Wir schreiben `suche(int artikelnr)` mit for-each, `auslagern(int artikelnr, int menge)` mit null-Prüfung und eine gefilterte Nachbestellliste."
    ],
    "ideen": [
-    "jede Rechnung ansehen, bis die Nummer passt",
+    "jeden Artikel ansehen, bis die Nummer passt",
     "melden, wenn es die Nummer nicht gibt",
-    "nur offene eines Kunden zeigen"
+    "nur knappe Artikel eines Lieferanten zeigen"
    ],
    "fehler": {
-    "x": "Diese Suche findet nur die erste Rechnung:",
-    "code": "for (Rechnung r : rechnungen)\n{\n    if (r.getNummer() == nummer)\n    {\n        return r;\n    }\n    return null;\n}",
+    "x": "Diese Suche findet nur den ersten Artikel:",
+    "code": "for (Artikel a : artikelListe)\n{\n    if (a.getArtikelnr() == artikelnr)\n    {\n        return a;\n    }\n    return null;\n}",
     "q": "Warum?",
-    "a": "`return null;` steht in der Schleife: Passt die erste Rechnung nicht, endet die Methode sofort. Es gehört hinter die Schleife."
+    "a": "`return null;` steht in der Schleife: Passt der erste Artikel nicht, endet die Methode sofort. Es gehört hinter die Schleife."
    },
    "kern": [
-    "Suchen: jede Rechnung prüfen. Nichts gefunden: null.",
-    "Lineare Suche prüft jedes Element; bei Treffer wird es zurückgegeben, sonst null. Vor der Benutzung prüft man auf null.",
-    "Lineare Suche mit vorzeitigem Abbruch; null als Kennzeichen erfolgloser Suche erfordert eine Prüfung vor der Dereferenzierung."
+    "Suchen: jeden Artikel prüfen. Nichts gefunden: null.",
+    "Lineare Suche prüft jedes Element; bei Treffer wird es zurückgegeben, sonst null. Vor der Benutzung prüft man auf null."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "for (Rechnung r : rechnungen)\n{\n    if (!r.isBezahlt())\n    {\n        summe = summe + r.getBetrag();\n    }\n}",
-    "q": "Was bedeutet das Ausrufezeichen?",
-    "a": "Es verneint: Die Bedingung ist wahr, wenn die Rechnung nicht bezahlt ist."
+    "code": "for (Artikel a : artikelListe)\n{\n    if (a.istKnapp())\n    {\n        anzahl = anzahl + 1;\n    }\n}",
+    "q": "Was zählt diese Schleife?",
+    "a": "Die Artikel, die knapp sind (weniger als 5 Stück). Für jeden knappen Artikel wird anzahl um 1 erhöht."
    }
   },
   "12.1-A4": {
+   "neu": true,
    "tls": [
-    "Heute prüft Frau Krüger das Rechnungsbuch. Sie trägt Zahlungen ein, vertippt sich absichtlich und will eine Mahnliste sehen.",
-    "Heute ist Abnahme: Frau Krüger trägt Zahlungen ein, vertippt sich absichtlich bei einer Nummer, lässt sich die offene Summe und eine Mahnliste zeigen – und hat danach einen Änderungswunsch.",
-    "Abnahme des Rechnungsbuchs durch die Buchhaltung: Funktions- und Fehlerfalltests, Erläuterung, Änderungswunsch."
+    "Heute prüft Herr Lindner die Lagerverwaltung. Er bucht Warenausgänge, vertippt sich absichtlich und will eine Nachbestellliste sehen.",
+    "Heute ist Abnahme: Herr Lindner bucht Warenausgänge, vertippt sich absichtlich bei einer Nummer, lässt sich Gesamtbestand und Nachbestellliste zeigen – und hat danach einen Änderungswunsch."
    ],
    "material": [
     {
      "typ": "mail",
-     "von": "Petra Krüger, Buchhaltung",
+     "von": "Jonas Lindner, Lager und Einkauf",
      "an": "Sie",
-     "betreff": "Abnahme Rechnungsbuch",
+     "betreff": "Abnahme Lagerverwaltung",
      "text": [
-      "Hallo,\n\nich teste:\n1. Offene Summe der Rechnungen 1031, 1032, 1034: 1.008,53 €\n2. Zahlung 1032 eintragen: danach 546,21 €\n3. Zahlung 1099: muss gemeldet werden\n4. Mahnliste Zweirad Brenner\n\nPetra Krüger",
-      "Hallo,\n\nfür die Abnahme teste ich:\n1. die offene Summe der Rechnungen 1031, 1032 und 1034 (erwartet: 1.008,53 €),\n2. das Eintragen der Zahlung zu 1032 (danach erwartet: 546,21 €),\n3. eine Zahlung zur nicht existierenden Rechnung 1099 (muss gemeldet werden),\n4. die Mahnliste für Zweirad Brenner.\n\nViele Grüße\nPetra Krüger"
+      "Hallo,\n\nich teste:\n1. Gesamtbestand der Artikel 2001, 2002, 2003: 51 Stück\n2. Warenausgang 5 × 2001 buchen: danach 46 Stück\n3. Warenausgang zu Artikel 2099: muss gemeldet werden\n4. Nachbestellliste Printwerk AG\n\nJonas Lindner",
+      "Hallo,\n\nfür die Abnahme teste ich:\n1. den Gesamtbestand der Artikel 2001, 2002 und 2003 (erwartet: 51 Stück),\n2. das Buchen des Warenausgangs 5 × 2001 (danach erwartet: 46 Stück),\n3. einen Warenausgang zum nicht vorhandenen Artikel 2099 (muss gemeldet werden),\n4. die Nachbestellliste für Printwerk AG.\n\nViele Grüße\nJonas Lindner"
      ]
     }
    ],
    "erkunden": [
-    "Was erwartet Frau Krüger bei jedem Test? Rechnen Sie vorher.",
-    "Welche Ergebnisse erwartet Frau Krüger? Prüfen Sie ihre Zahlen nach.",
-    "Verifizieren Sie die erwarteten Ergebnisse."
+    "Was erwartet Herr Lindner bei jedem Test? Rechnen Sie vorher.",
+    "Welche Ergebnisse erwartet Herr Lindner? Prüfen Sie seine Zahlen nach."
    ],
    "frage": [
-    "Kann das Rechnungsbuch alles, was vereinbart war?",
-    "Erfüllt das Rechnungsbuch alle vereinbarten Anforderungen – auch bei Tippfehlern?",
-    "Erfüllt das Produkt die Anforderungen einschließlich der Fehlerfälle?"
+    "Kann die Lagerverwaltung alles, was vereinbart war?",
+    "Erfüllt die Lagerverwaltung alle vereinbarten Anforderungen – auch bei Tippfehlern?"
    ],
    "weg": [
     "Wir testen, rechnen nach und erklären den Code.",
-    "Wir testen mit Frau Krügers Fällen, rechnen nach, erklären den Code und setzen einen Änderungswunsch um."
+    "Wir testen mit Herrn Lindners Fällen, rechnen nach, erklären den Code und setzen einen Änderungswunsch um."
    ],
    "ideen": [
     "jeden Testfall ausprobieren",
-    "die Summen nachrechnen"
+    "die Bestände nachrechnen"
    ],
    "fehler": {
-    "x": "Ein Azubi erklärt: „In der Rechnung ist der Kunde gespeichert.“",
-    "code": "private Kunde kunde;",
+    "x": "Ein Azubi erklärt: „Im Artikel ist der Lieferant gespeichert.“",
+    "code": "private Lieferant lieferant;",
     "q": "Was ist an der Erklärung ungenau?",
-    "a": "Gespeichert ist ein Verweis auf das Kunde-Objekt, keine Kopie. Mehrere Rechnungen verweisen auf denselben Kunden – deshalb wirkt eine Änderung überall."
+    "a": "Gespeichert ist ein Verweis auf das Lieferant-Objekt, keine Kopie. Mehrere Artikel verweisen auf denselben Lieferanten – deshalb wirkt eine Änderung überall."
    },
    "kern": [
-    "Das Rechnungsbuch verwaltet Rechnungen mit ihren Kunden.",
-    "Das Rechnungsbuch verbindet Rechnungen über Assoziationen mit ihren Kunden und verwaltet sie in einer ArrayList mit Summe, Suche und Filter.",
-    "Assoziationen und dynamische Sammlungen bilden die Grundlage des Rechnungsbuchs mit Aggregations-, Such- und Filterfunktionen."
+    "Die Lagerverwaltung verwaltet Artikel mit ihren Lieferanten.",
+    "Die Lagerverwaltung verbindet Artikel über Assoziationen mit ihren Lieferanten und verwaltet sie in einer ArrayList mit Summe, Suche und Filter."
    ],
    "praes": "A2",
    "cdt": {
-    "code": "Rechnung r = suche(nummer);\nif (r != null)\n{\n    r.bezahlen();\n}",
+    "code": "Artikel a = suche(artikelnr);\nif (a != null)\n{\n    a.auslagern(menge);\n}",
     "q": "Warum ist die if-Abfrage nötig?",
-    "a": "suche liefert null, wenn es die Nummer nicht gibt. Ohne Prüfung käme es bei r.bezahlen() zu einer NullPointerException."
+    "a": "suche liefert null, wenn es die Nummer nicht gibt. Ohne Prüfung käme es bei a.auslagern(menge) zu einer NullPointerException."
    }
   },
   "12.1-E14": {
+   "neu": true,
    "tls": [
-    "Frau Neumann ist neu im Entwicklungsteam. Sie soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich bei bezahlen(1032)?“, fragt sie. Sie zeichnen es ihr auf.",
-    "Frau Neumann ist neu im Entwicklungsteam und soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei rb.bezahlen(1032)?“, fragt sie. Statt ihr den ganzen Code zu erklären, zeichnen Sie den Ablauf als **Sequenzdiagramm**.",
-    "Zur Einarbeitung einer neuen Entwicklerin soll die Interaktion der Objekte bei rb.bezahlen(1032) als UML-Sequenzdiagramm dokumentiert werden."
+    "Frau Yıldız ist neu im Entwicklungsteam. Sie soll die Lagerverwaltung weiterentwickeln. „Was passiert eigentlich bei auslagern(2001, 5)?“, fragt sie. Sie zeichnen es ihr auf.",
+    "Frau Yıldız ist neu im Entwicklungsteam und soll die Lagerverwaltung weiterentwickeln. „Was passiert eigentlich alles bei lager.auslagern(2001, 5)?“, fragt sie. Statt ihr den ganzen Code zu erklären, zeichnen Sie den Ablauf als **Sequenzdiagramm**."
    ],
    "erkunden": [
-    "Welche Objekte machen bei bezahlen(1032) mit?",
-    "Welche Objekte sind beteiligt, und welche Methoden rufen sie nacheinander auf?",
-    "Ermitteln Sie die beteiligten Objekte und die Aufruffolge."
+    "Welche Objekte machen bei auslagern(2001, 5) mit?",
+    "Welche Objekte sind beteiligt, und welche Methoden rufen sie nacheinander auf?"
    ],
    "frage": [
     "Wie zeigt man, wer wann wen aufruft?",
-    "Wie stellt man den Ablauf zwischen Objekten übersichtlich dar?",
-    "Wie werden Interaktionen zwischen Objekten modelliert?"
+    "Wie stellt man den Ablauf zwischen Objekten übersichtlich dar?"
    ],
    "weg": [
-    "Wir lesen und zeichnen Sequenzdiagramme.",
-    "Wir lesen das Sequenzdiagramm zu bezahlen(1032), zeichnen eines zu summeOffen() und übersetzen ein Diagramm in Code."
+    "Wir lesen und ordnen Sequenzdiagramme.",
+    "Wir lesen das Sequenzdiagramm zu auslagern(2001, 5), ordnen die Pfeile zu gesamtBestand() und übersetzen ein Diagramm in Code."
    ],
    "ideen": [
     "Pfeile zwischen Objekten",
@@ -1361,20 +1352,19 @@ window.DIDAKTIK_G = {
    ],
    "fehler": {
     "x": "So hat jemand das Diagramm begonnen:",
-    "code": "Kasten oben: „Rechnungsbuch“ (nicht unterstrichen, ohne Objektnamen)",
+    "code": "Kasten oben: „Lager“ (nicht unterstrichen, ohne Objektnamen)",
     "q": "Was ist falsch?",
-    "a": "Im Sequenzdiagramm stehen Objekte, keine Klassen: „rb : Rechnungsbuch“, unterstrichen."
+    "a": "Im Sequenzdiagramm stehen Objekte, keine Klassen: „lager : Lager“, unterstrichen."
    },
    "kern": [
     "Ein Sequenzdiagramm zeigt den Ablauf zwischen Objekten.",
-    "Ein Sequenzdiagramm zeigt Objekte mit Lebenslinien und ihre Methodenaufrufe und Rückgaben in zeitlicher Reihenfolge.",
-    "Sequenzdiagramme modellieren das dynamische Verhalten als zeitlich geordnete Nachrichten zwischen Objekten."
+    "Ein Sequenzdiagramm zeigt Objekte mit Lebenslinien und ihre Methodenaufrufe und Rückgaben in zeitlicher Reihenfolge."
    ],
-   "praes": "A2",
+   "praes": "A3",
    "cdt": {
-    "code": "public void bezahlen(int nummer)\n{\n    Rechnung r = suche(nummer);\n    if (r != null)\n    {\n        r.bezahlen();\n    }\n}",
+    "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n}",
     "q": "Welche Methoden werden nacheinander aufgerufen?",
-    "a": "Erst suche(nummer) beim Rechnungsbuch selbst (dabei getNummer() bei den Rechnungen), dann bezahlen() bei der gefundenen Rechnung."
+    "a": "Erst suche(artikelnr) beim Lager selbst (dabei getArtikelnr() bei den Artikeln), dann auslagern(menge) beim gefundenen Artikel."
    }
   },
   "12.1-E17": {

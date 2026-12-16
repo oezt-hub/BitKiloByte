@@ -1,16 +1,15 @@
 /* 12.1-E13 (erzeugt mit tools/reihen/r4.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E13"] = {
- "situation": "Jede Rechnung soll ihren Kunden kennen.",
+ "situation": "Herr Lindner will wissen: Wer liefert diesen Artikel?",
  "ziel": {
-  "e": "Am Ende der Stunde kennt jede Rechnung ihren Kunden. Sie können die Firma des Kunden über die Rechnung abfragen.",
-  "s": "Am Ende der Stunde können Sie eine Assoziation zwischen Rechnung und Kunde im Klassendiagramm darstellen, programmieren und über die Rechnung auf den Kunden zugreifen.",
-  "f": "Am Ende der Stunde können Sie gerichtete Assoziationen mit Multiplizitäten modellieren, als Referenzattribut implementieren und Objektbeziehungen navigieren."
+  "e": "Am Ende der Lerneinheit kennt jeder Artikel seinen Lieferanten. Sie können über den Artikel die Firma des Lieferanten abfragen.",
+  "s": "Am Ende der Lerneinheit können Sie eine Assoziation zwischen Artikel und Lieferant im Klassendiagramm darstellen, programmieren und über den Artikel auf seinen Lieferanten zugreifen."
  },
  "ichkann": [
   "Ich kann eine [[Assoziation]] im Klassendiagramm lesen und zeichnen, auch mit 1 und *.",
-  "Ich kann ein Attribut vom Typ einer anderen Klasse anlegen (`private Kunde kunde;`).",
-  "Ich kann über eine Rechnung auf ihren Kunden zugreifen: `r.getKunde().getFirma()`."
+  "Ich kann ein Attribut vom Typ einer anderen Klasse anlegen (`private Lieferant lieferant;`).",
+  "Ich kann über einen Artikel auf seinen Lieferanten zugreifen: `a.getLieferant().getFirma()`."
  ],
  "begriffe": [
   "Assoziation",
@@ -23,11 +22,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "a",
    "type": "mc",
    "lbl": "a",
-   "q": {
-    "e": "Was macht ein Getter?",
-    "s": "Was macht ein Getter?",
-    "f": "Welche Aufgabe hat ein Getter?"
-   },
+   "q": "Was macht ein Getter wie `getFirma()`?",
    "opts": [
     "Er liefert den Wert eines Attributs.",
     "Er ändert ein Attribut.",
@@ -41,7 +36,11 @@ window.CONTENT["12.1-E13"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "In der Offene-Posten-Liste steht bei jeder Rechnung „Zweirad Brenner, Dortmund“ immer wieder neu. Was passiert, wenn der Kunde umzieht?"
+   "q": {
+    "e": "In Herrn Lindners Liste steht bei vier Artikeln „Scantec GmbH, Bielefeld“. Scantec zieht nach Gütersloh. Was muss er ändern?",
+    "s": "In Herrn Lindners Bestandsliste steht bei vier Artikeln „Scantec GmbH, Bielefeld“. Scantec zieht nach Gütersloh um. Was muss Herr Lindner ändern – und was kann dabei schiefgehen?",
+    "f": "In Herrn Lindners Bestandsliste steht bei vier Artikeln „Scantec GmbH, Bielefeld“. Scantec zieht nach Gütersloh um. Was muss Herr Lindner ändern – und was kann dabei schiefgehen?"
+   }
   }
  ],
  "einstiegLsg": [
@@ -49,39 +48,39 @@ window.CONTENT["12.1-E13"] = {
    "t": "ul",
    "items": [
     "a) Er liefert den Wert eines Attributs.",
-    "b) Man muss den Ort in jeder Zeile ändern – vergisst man eine, ist die Liste widersprüchlich."
+    "b) Er muss den Ort in allen vier Zeilen ändern. Vergisst er eine, steht Scantec mit zwei verschiedenen Orten in der Liste."
    ]
   }
  ],
  "info": [
   {
-   "title": "Eine Rechnung kennt ihren Kunden",
+   "title": "Ein Artikel kennt seinen Lieferanten",
    "blocks": [
     {
      "t": "p",
      "x": {
-      "e": "Der Kunde wird nur **einmal** als Objekt angelegt. Jede Rechnung merkt sich, zu welchem Kunden sie gehört. Das nennt man **Assoziation**.",
-      "s": "Statt Firma und Ort in jede Rechnung zu schreiben, legt man den Kunden **einmal** als Objekt an. Jede Rechnung merkt sich nur, **welcher** Kunde dazugehört. Diese Beziehung heißt **Assoziation**.",
-      "f": "Statt redundanter Kundendaten referenziert jede Rechnung ein Kunde-Objekt (Assoziation). Änderungen am Kunden wirken so konsistent für alle Rechnungen."
+      "e": "Der Lieferant wird nur **einmal** als Objekt angelegt. Jeder Artikel merkt sich, von welchem Lieferanten er kommt. Das nennt man **Assoziation**.",
+      "s": "Statt Firma und Ort des Lieferanten in jeden Artikel zu schreiben, legt man den Lieferanten **einmal** als Objekt an. Jeder Artikel merkt sich nur, **welcher** Lieferant ihn liefert. Diese Beziehung zwischen zwei Klassen heißt **Assoziation**.",
+      "f": "Statt Firma und Ort des Lieferanten in jeden Artikel zu schreiben, legt man den Lieferanten **einmal** als Objekt an. Jeder Artikel merkt sich nur, **welcher** Lieferant ihn liefert. Diese Beziehung zwischen zwei Klassen heißt **Assoziation**."
      }
     },
     {
      "t": "code",
-     "code": "private Kunde kunde;",
-     "title": "neues Attribut in Rechnung"
+     "code": "private Lieferant lieferant;",
+     "title": "neues Attribut in Artikel"
     },
     {
      "t": "ul",
      "items": [
       {
-       "e": "Der Datentyp ist eine **Klasse**: `Kunde`.",
-       "s": "Der Datentyp des Attributs ist eine **eigene Klasse**: `Kunde`.",
-       "f": "Der Attributtyp ist ein Referenztyp (Klasse `Kunde`)."
+       "e": "Der Datentyp ist eine **Klasse**: `Lieferant`.",
+       "s": "Der Datentyp des Attributs ist eine **eigene Klasse**: `Lieferant`.",
+       "f": "Der Datentyp des Attributs ist eine **eigene Klasse**: `Lieferant`."
       },
       {
-       "e": "Gespeichert wird ein Verweis auf das Kunde-Objekt, keine Kopie.",
-       "s": "Gespeichert wird ein **Verweis** auf das Kunde-Objekt – keine Kopie. Mehrere Rechnungen können auf denselben Kunden zeigen.",
-       "f": "Gespeichert wird eine Referenz; mehrere Rechnungen können dasselbe Objekt referenzieren."
+       "e": "Gespeichert wird ein Verweis auf das Lieferant-Objekt, keine Kopie.",
+       "s": "Gespeichert wird ein **Verweis** (eine Referenz) auf das Lieferant-Objekt, keine Kopie seiner Daten.",
+       "f": "Gespeichert wird ein **Verweis** (eine Referenz) auf das Lieferant-Objekt, keine Kopie seiner Daten."
       }
      ]
     },
@@ -89,32 +88,35 @@ window.CONTENT["12.1-E13"] = {
      "t": "uml",
      "classes": [
       {
-       "name": "Rechnung",
+       "name": "Artikel",
        "attrs": [
-        "- nummer : int",
-        "- betrag : double",
-        "- bezahlt : boolean",
-        "- kunde : Kunde"
+        "- artikelnr : int",
+        "- bezeichnung : String",
+        "- bestand : int",
+        "- lieferant : Lieferant"
        ],
        "meths": [
-        "+ Rechnung(nummer : int, betrag : double, kunde : Kunde)",
-        "+ getBetrag() : double",
-        "+ isBezahlt() : boolean",
-        "+ getKunde() : Kunde",
-        "+ bezahlen() : void",
+        "+ Artikel(artikelnr : int, bezeichnung : String, bestand : int, lieferant : Lieferant)",
+        "+ getArtikelnr() : int",
+        "+ getBestand() : int",
+        "+ getLieferant() : Lieferant",
+        "+ istKnapp() : boolean",
+        "+ auslagern(menge : int) : void",
         "+ anzeigen() : void"
        ]
       },
       {
-       "name": "Kunde",
+       "name": "Lieferant",
        "attrs": [
-        "- kundennr : int",
+        "- nummer : int",
         "- firma : String",
         "- ort : String"
        ],
        "meths": [
-        "+ Kunde(kundennr : int, firma : String, ort : String)",
-        "+ getFirma() : String"
+        "+ Lieferant(nummer : int, firma : String, ort : String)",
+        "+ getFirma() : String",
+        "+ getOrt() : String",
+        "+ setOrt(ort : String) : void"
        ]
       }
      ],
@@ -126,10 +128,10 @@ window.CONTENT["12.1-E13"] = {
        "dir": true,
        "la": "*",
        "lb": "1",
-       "label": "gehört zu"
+       "label": "kommt von"
       }
      ],
-     "cap": "Assoziation: Jede Rechnung kennt genau einen Kunden; ein Kunde kann viele Rechnungen haben."
+     "cap": "Assoziation: Jeder Artikel kennt genau einen Lieferanten; ein Lieferant kann viele Artikel liefern."
     },
     {
      "t": "table",
@@ -140,82 +142,100 @@ window.CONTENT["12.1-E13"] = {
      "rows": [
       [
        "Linie mit Pfeil →",
-       "Die Rechnung kennt den Kunden (nicht umgekehrt)."
+       "Der Artikel kennt seinen Lieferanten (nicht umgekehrt)."
       ],
       [
-       "1 am Kunden",
-       "Jede Rechnung gehört zu genau einem Kunden."
+       "1 am Lieferanten",
+       "Jeder Artikel hat genau einen Lieferanten."
       ],
       [
-       "* an der Rechnung",
-       "Ein Kunde kann viele Rechnungen haben (0 bis beliebig viele)."
+       "* am Artikel",
+       "Ein Lieferant kann viele Artikel liefern (0 bis beliebig viele)."
       ]
      ]
     }
    ]
   },
   {
-   "title": "Der Kunde kommt über den Konstruktor",
+   "title": "Der Lieferant kommt über den Konstruktor",
    "blocks": [
     {
      "t": "code",
-     "code": "public class Rechnung\n{\n    private int nummer;\n    private double betrag;\n    private boolean bezahlt;\n    private Kunde kunde;\n\n    public Rechnung(int nummer, double betrag, Kunde kunde)\n    {\n        this.nummer = nummer;\n        this.betrag = betrag;\n        this.kunde = kunde;\n        this.bezahlt = false;\n    }\n\n    …\n}",
-     "title": "Rechnung.java (Auszug)"
+     "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        this.lieferant = lieferant;\n    }\n    …\n}",
+     "title": "Artikel.java (Auszug)"
     },
     {
      "t": "code",
-     "code": "Kunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);",
+     "code": "Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nArtikel a2 = new Artikel(2002, \"Etikettendrucker\", 3, l2);\nArtikel a3 = new Artikel(2003, \"Thermorollen\", 40, l2);",
      "title": "in main"
     },
     {
      "t": "p",
      "x": {
-      "e": "Zuerst macht man den Kunden. Dann gibt man ihn den Rechnungen mit. r1 und r2 zeigen auf **denselben** Kunden.",
-      "s": "Erst wird der Kunde erzeugt, dann wird er den Rechnungen im Konstruktor übergeben. r1 und r2 verweisen auf **dasselbe** Kunde-Objekt.",
-      "f": "Das Kunde-Objekt wird als Argument übergeben; r1 und r2 referenzieren dieselbe Instanz."
+      "e": "Zuerst macht man den Lieferanten. Dann gibt man ihn den Artikeln mit. a2 und a3 zeigen auf **denselben** Lieferanten.",
+      "s": "Erst wird der Lieferant erzeugt, dann wird er den Artikeln im Konstruktor übergeben. a2 und a3 verweisen auf **dasselbe** Lieferant-Objekt.",
+      "f": "Erst wird der Lieferant erzeugt, dann wird er den Artikeln im Konstruktor übergeben. a2 und a3 verweisen auf **dasselbe** Lieferant-Objekt."
      }
     }
    ]
   },
   {
-   "title": "Über die Rechnung zum Kunden",
+   "title": "Über den Artikel zum Lieferanten",
    "blocks": [
     {
      "t": "code",
-     "code": "System.out.println(r1.getKunde().getFirma());\nSystem.out.println(r2.getKunde().getOrt());",
-     "out": "Zweirad Brenner\nDortmund"
+     "code": "System.out.println(a2.getLieferant().getFirma());\nSystem.out.println(a3.getLieferant().getOrt());",
+     "out": "Printwerk AG\nEssen"
     },
     {
      "t": "p",
      "x": {
-      "e": "`r1.getKunde()` gibt den Kunden. Dann fragt `.getFirma()` den Kunden nach der Firma.",
-      "s": "`r1.getKunde()` liefert das Kunde-Objekt, an dem dann `.getFirma()` aufgerufen wird. So „navigiert“ man von der Rechnung zum Kunden.",
-      "f": "Navigation über die Assoziation durch verkettete Methodenaufrufe."
+      "e": "`a2.getLieferant()` gibt den Lieferanten. Dann fragt `.getFirma()` den Lieferanten nach der Firma.",
+      "s": "`a2.getLieferant()` liefert das Lieferant-Objekt, an dem dann `.getFirma()` aufgerufen wird. So „navigiert“ man vom Artikel zum Lieferanten.",
+      "f": "`a2.getLieferant()` liefert das Lieferant-Objekt, an dem dann `.getFirma()` aufgerufen wird. So „navigiert“ man vom Artikel zum Lieferanten."
      }
+    },
+    {
+     "t": "p",
+     "x": {
+      "e": "Auch `anzeigen()` fragt den Lieferanten nach seiner Firma:",
+      "s": "Auch die Methode `anzeigen()` im Artikel fragt den Lieferanten nach seiner Firma:",
+      "f": "Auch die Methode `anzeigen()` im Artikel fragt den Lieferanten nach seiner Firma:"
+     }
+    },
+    {
+     "t": "code",
+     "code": "public void anzeigen()\n    {\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + lieferant.getFirma());\n    }",
+     "title": "in Artikel"
     },
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ: Erst einen Kunden erzeugen. Beim Erzeugen der Rechnung tragen Sie als dritten Wert den **Namen des Kunde-Objekts** ein (zum Beispiel `kunde1`) – oder Sie klicken das rote Kunde-Objekt an."
+     "x": "In BlueJ: Erst einen Lieferanten erzeugen. Beim Erzeugen des Artikels tragen Sie als vierten Wert den **Namen des Lieferant-Objekts** ein (zum Beispiel `lieferant1`) – oder Sie klicken das rote Lieferant-Objekt an."
     },
     {
      "t": "box",
      "kind": "merke",
      "x": {
       "e": "Eine Assoziation ist ein Attribut vom Typ einer anderen Klasse. Im Diagramm ist sie eine Linie mit 1 und *.",
-      "s": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit Multiplizitäten (1, *).",
-      "f": "Assoziationen werden als Referenzattribute implementiert und in der UML als Linie mit Navigierbarkeit und Multiplizitäten modelliert."
+      "s": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *).",
+      "f": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *)."
      }
     }
    ]
   },
   {
-   "title": "Die Klasse Kunde",
+   "title": "Die Klassen Lieferant und Artikel",
    "blocks": [
     {
      "t": "code",
-     "code": "public class Kunde\n{\n    private int kundennr;\n    private String firma;\n    private String ort;\n\n    public Kunde(int kundennr, String firma, String ort)\n    {\n        this.kundennr = kundennr;\n        this.firma = firma;\n        this.ort = ort;\n    }\n\n    public int getKundennr()\n    {\n        return kundennr;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n\n    public String getOrt()\n    {\n        return ort;\n    }\n}",
-     "title": "Kunde.java"
+     "code": "public class Lieferant\n{\n    private int nummer;\n    private String firma;\n    private String ort;\n\n    public Lieferant(int nummer, String firma, String ort)\n    {\n        this.nummer = nummer;\n        this.firma = firma;\n        this.ort = ort;\n    }\n\n    public int getNummer()\n    {\n        return nummer;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n\n    public String getOrt()\n    {\n        return ort;\n    }\n\n    public void setOrt(String ort)\n    {\n        this.ort = ort;\n    }\n}",
+     "title": "Lieferant.java"
+    },
+    {
+     "t": "code",
+     "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        this.lieferant = lieferant;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public String getBezeichnung()\n    {\n        return bezeichnung;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public Lieferant getLieferant()\n    {\n        return lieferant;\n    }\n\n    public boolean istKnapp()\n    {\n        return bestand < 5;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + lieferant.getFirma());\n    }\n}",
+     "title": "Artikel.java"
     }
    ]
   }
@@ -226,47 +246,50 @@ window.CONTENT["12.1-E13"] = {
    "nr": "1",
    "tier": "basis",
    "title": "Das Klassendiagramm lesen",
-   "min": 5,
+   "min": 4,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "Schauen Sie auf das Diagramm Rechnung – Kunde.",
-    "s": "Lesen Sie das Klassendiagramm mit der Assoziation.",
-    "f": "Interpretieren Sie die Assoziation."
+    "e": "Schauen Sie auf das Diagramm. Ziehen Sie jede Bedeutung zum passenden Zeichen.",
+    "s": "Lesen Sie das Klassendiagramm Artikel – Lieferant. Ordnen Sie jedem Zeichen seine Bedeutung zu.",
+    "f": "Lesen Sie das Klassendiagramm Artikel – Lieferant. Ordnen Sie jedem Zeichen seine Bedeutung zu."
    },
    "blocks": [
     {
      "t": "uml",
      "classes": [
       {
-       "name": "Rechnung",
+       "name": "Artikel",
        "attrs": [
-        "- nummer : int",
-        "- betrag : double",
-        "- bezahlt : boolean",
-        "- kunde : Kunde"
+        "- artikelnr : int",
+        "- bezeichnung : String",
+        "- bestand : int",
+        "- lieferant : Lieferant"
        ],
        "meths": [
-        "+ Rechnung(nummer : int, betrag : double, kunde : Kunde)",
-        "+ getBetrag() : double",
-        "+ isBezahlt() : boolean",
-        "+ getKunde() : Kunde",
-        "+ bezahlen() : void",
+        "+ Artikel(artikelnr : int, bezeichnung : String, bestand : int, lieferant : Lieferant)",
+        "+ getArtikelnr() : int",
+        "+ getBestand() : int",
+        "+ getLieferant() : Lieferant",
+        "+ istKnapp() : boolean",
+        "+ auslagern(menge : int) : void",
         "+ anzeigen() : void"
        ]
       },
       {
-       "name": "Kunde",
+       "name": "Lieferant",
        "attrs": [
-        "- kundennr : int",
+        "- nummer : int",
         "- firma : String",
         "- ort : String"
        ],
        "meths": [
-        "+ Kunde(kundennr : int, firma : String, ort : String)",
-        "+ getFirma() : String"
+        "+ Lieferant(nummer : int, firma : String, ort : String)",
+        "+ getFirma() : String",
+        "+ getOrt() : String",
+        "+ setOrt(ort : String) : void"
        ]
       }
      ],
@@ -278,64 +301,101 @@ window.CONTENT["12.1-E13"] = {
        "dir": true,
        "la": "*",
        "lb": "1",
-       "label": "gehört zu"
+       "label": "kommt von"
       }
      ],
-     "cap": "Assoziation: Jede Rechnung kennt genau einen Kunden; ein Kunde kann viele Rechnungen haben."
+     "cap": "Assoziation: Jeder Artikel kennt genau einen Lieferanten; ein Lieferant kann viele Artikel liefern."
     }
    ],
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "Wie viele Kunden hat eine Rechnung?",
-     "opts": [
-      "genau einen",
-      "beliebig viele",
-      "keinen"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "die 1 am Lieferanten",
+       "want": [
+        "Jeder Artikel hat genau einen Lieferanten."
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "der * am Artikel",
+       "want": [
+        "Ein Lieferant kann viele Artikel liefern."
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "der Pfeil vom Artikel zum Lieferanten",
+       "want": [
+        "Der Artikel kennt seinen Lieferanten."
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "`- lieferant : Lieferant`",
+       "want": [
+        "das Attribut, mit dem die Assoziation programmiert wird"
+       ],
+       "one": true
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "Wie viele Rechnungen kann ein Kunde haben?",
-     "opts": [
-      "beliebig viele",
-      "genau eine",
-      "höchstens zwei"
-     ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "Wer kennt wen?",
-     "opts": [
-      "Die Rechnung kennt den Kunden.",
-      "Der Kunde kennt die Rechnung.",
-      "Keiner kennt den anderen."
-     ],
-     "a": [
-      0
+     "cards": [
+      {
+       "id": "c0",
+       "x": "Jeder Artikel hat genau einen Lieferanten.",
+       "code": false,
+       "why": "Die Zahl steht am anderen Ende der Linie: Sie sagt, wie viele Lieferanten ein Artikel hat."
+      },
+      {
+       "id": "c1",
+       "x": "Ein Lieferant kann viele Artikel liefern.",
+       "code": false,
+       "why": "* heißt „beliebig viele“. Es steht beim Artikel, also: viele Artikel je Lieferant."
+      },
+      {
+       "id": "c2",
+       "x": "Der Artikel kennt seinen Lieferanten.",
+       "code": false,
+       "why": "Der Pfeil zeigt, wer wen kennt."
+      },
+      {
+       "id": "c3",
+       "x": "das Attribut, mit dem die Assoziation programmiert wird",
+       "code": false,
+       "why": "Ein Attribut vom Typ einer anderen Klasse setzt die Assoziation im Code um."
+      },
+      {
+       "id": "d0",
+       "x": "Der Lieferant kennt alle seine Artikel.",
+       "code": false,
+       "why": "Der Pfeil zeigt vom Artikel zum Lieferanten. Nur der Artikel kennt den Lieferanten, nicht umgekehrt."
+      }
      ]
     }
    ],
-   "hints": [
-    "Lesen Sie die Zahl am anderen Ende der Linie.",
-    "Der Pfeil zeigt die Richtung."
+   "tips": [
+    "Lesen Sie die Zahl immer am **anderen** Ende der Linie: „Ein Artikel hat … Lieferanten.“",
+    "Die 1 am Lieferanten heißt: genau ein Lieferant je Artikel. Der * am Artikel heißt: viele Artikel je Lieferant. Was bedeutet dann der Pfeil?",
+    "Der Pfeil zeigt die Richtung „kennt“. Übrig bleibt das Attribut `lieferant` – es ist die Assoziation im Code."
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) genau einen b) beliebig viele c) Die Rechnung kennt den Kunden."
+     "t": "ul",
+     "items": [
+      "1 am Lieferanten: Jeder Artikel hat genau einen Lieferanten.",
+      "* am Artikel: Ein Lieferant kann viele Artikel liefern.",
+      "Pfeil: Der Artikel kennt seinen Lieferanten.",
+      "`- lieferant : Lieferant`: das Attribut, mit dem die Assoziation programmiert wird."
+     ]
     }
    ]
   },
@@ -343,43 +403,101 @@ window.CONTENT["12.1-E13"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Ausgabe vorhersagen",
+   "title": "Attribut und Konstruktor ergänzen",
    "min": 5,
    "afb": "I",
    "vh": [
-    1
+    3
    ],
    "x": {
-    "e": "Was steht im Terminal?",
-    "s": "Bestimmen Sie die Ausgabe.",
-    "f": "Bestimmen Sie die Ausgabe."
+    "e": "Ziehen Sie die passenden Bausteine in die Lücken. Zwei Bausteine passen nicht.",
+    "s": "Ergänzen Sie Attribut und Konstruktor der Klasse Artikel. Zwei Bausteine sind Ablenker.",
+    "f": "Ergänzen Sie Attribut und Konstruktor der Klasse Artikel. Zwei Bausteine sind Ablenker."
    },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");\nRechnung r = new Rechnung(1031, 238.0, k1);\nSystem.out.println(r.getKunde().getFirma());\nSystem.out.println(r.getKunde().getKundennr());\nr.anzeigen();"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "predict",
-     "q": "Ausgabe:",
-     "lines": [
-      "Bäckerei Schmitz",
-      "501",
-      "1031 | Bäckerei Schmitz | 238.0 Euro | offen"
-     ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "Lieferant"
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "Lieferant"
+       ],
+       "one": true
+      },
+      {
+       "id": "g2",
+       "want": [
+        "this.lieferant"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "Lieferant"
+      },
+      {
+       "id": "c1",
+       "x": "Lieferant"
+      },
+      {
+       "id": "c2",
+       "x": "this.lieferant"
+      },
+      {
+       "id": "d0",
+       "x": "String",
+       "why": "Ein Text wäre eine Kopie des Namens. Der Artikel soll auf das ganze Lieferant-Objekt verweisen."
+      },
+      {
+       "id": "d1",
+       "x": "lieferant.getFirma()",
+       "why": "Links vom = steht das Attribut, in das gespeichert wird: `this.lieferant`."
+      }
+     ],
+     "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private ⟦g0⟧ lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, ⟦g1⟧ lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        ⟦g2⟧ = lieferant;\n    }\n}"
     }
    ],
-   "hints": [
-    "r.getKunde() liefert k1.",
-    "Eine neue Rechnung ist offen."
+   "tips": [
+    "Der Datentyp des neuen Attributs ist eine Klasse. Welche?",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "private ___ lieferant;\n…\npublic Artikel(…, ___ lieferant)\n{\n    …\n    ___ = lieferant;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Typ von Attribut und Parameter ist `Lieferant`. Was steht links vom = ?"
+     },
+     {
+      "t": "code",
+      "code": "___ = lieferant;   // das Attribut des Objekts"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "out",
-     "x": "Bäckerei Schmitz\n501\n1031 | Bäckerei Schmitz | 238.0 Euro | offen"
+     "t": "code",
+     "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        this.lieferant = lieferant;\n    }\n}"
     }
    ]
   },
@@ -387,7 +505,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Kunde und Rechnung in BlueJ",
+   "title": "Lieferant und Artikel in BlueJ",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -396,37 +514,51 @@ window.CONTENT["12.1-E13"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie das Projekt `wheresoft-rechnungsbuch` an. Schreiben Sie die Klassen `Kunde` und `Rechnung` aus der Information. Machen Sie per Rechtsklick einen Kunden und eine Rechnung dazu.",
-    "s": "Legen Sie das Projekt `wheresoft-rechnungsbuch` an und schreiben Sie die Klassen `Kunde` und `Rechnung` aus der Information. Erzeugen Sie per Rechtsklick einen Kunden und eine Rechnung für diesen Kunden und rufen Sie `anzeigen()` auf.",
-    "f": "Implementieren Sie `Kunde` und `Rechnung` (mit Assoziation) im Projekt `wheresoft-rechnungsbuch` und testen Sie interaktiv."
+    "e": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick einen Lieferanten und einen Artikel. Rufen Sie `anzeigen()` auf.",
+    "s": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an und schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf.",
+    "f": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an und schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse Rechnung:",
+     "q": "Ihre Klasse Artikel:",
      "starter": "",
      "checks": [
       {
-       "re": "private\\s+Kunde\\s+kunde\\s*;",
-       "ok": "Attribut vom Typ Kunde",
-       "bad": "private Kunde kunde;"
+       "re": "private\\s+Lieferant\\s+lieferant\\s*;",
+       "ok": "Attribut vom Typ Lieferant",
+       "bad": "private Lieferant lieferant;"
       },
       {
-       "re": "public\\s+Rechnung\\s*\\(\\s*int\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*Kunde\\s+\\w+\\s*\\)",
-       "ok": "Konstruktor mit Kunde",
-       "bad": "public Rechnung(int nummer, double betrag, Kunde kunde)"
+       "re": "public\\s+Artikel\\s*\\(\\s*int\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*Lieferant\\s+\\w+\\s*\\)",
+       "ok": "Konstruktor mit Lieferant",
+       "bad": "public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)"
       },
       {
-       "re": "public\\s+Kunde\\s+getKunde\\s*\\(\\s*\\)",
-       "ok": "getKunde()",
-       "bad": "public Kunde getKunde()"
+       "re": "this\\.lieferant\\s*=\\s*lieferant\\s*;",
+       "ok": "Lieferant gespeichert",
+       "bad": "this.lieferant = lieferant;"
       },
       {
-       "re": "kunde\\.getFirma\\s*\\(\\s*\\)",
-       "ok": "anzeigen() nutzt die Firma des Kunden",
-       "bad": "kunde.getFirma() in anzeigen()"
+       "re": "lieferant\\.getFirma\\s*\\(\\s*\\)",
+       "ok": "anzeigen() fragt den Lieferanten",
+       "bad": "lieferant.getFirma() in anzeigen()"
       }
+     ],
+     "fb": [
+      [
+       "private\\s+String\\s+lieferant",
+       "Der Lieferant ist ein Objekt, kein Text: `private Lieferant lieferant;`"
+      ],
+      [
+       "lieferant\\.firma\\b",
+       "firma ist im Lieferanten privat. Fragen Sie mit dem Getter: `lieferant.getFirma()`."
+      ],
+      [
+       "getLieferant\\s*\\(\\s*\\)\\s*\\.\\s*getFirma",
+       "Innerhalb der Klasse Artikel reicht `lieferant.getFirma()`."
+      ]
      ]
     },
     {
@@ -434,26 +566,51 @@ window.CONTENT["12.1-E13"] = {
      "type": "check",
      "q": "In BlueJ erledigt:",
      "list": [
-      "Kunde 501 Bäckerei Schmitz erzeugt",
-      "Rechnung 1031 über 238.0 für diesen Kunden erzeugt",
-      "anzeigen() zeigt die Firma"
+      "Lieferant 71 Scantec GmbH, Bielefeld erzeugt",
+      "Artikel 2001 Barcode-Scanner, 8 Stück, mit diesem Lieferanten erzeugt",
+      "anzeigen() zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
      ]
     }
    ],
-   "hints": [
-    "Erst Kunde.java, dann Rechnung.java übersetzen.",
-    "Beim Erzeugen der Rechnung als Kunde den Namen des Kunde-Objekts eintragen."
+   "tips": [
+    "Erst `Lieferant.java` schreiben und übersetzen, dann `Artikel.java`. Beim Erzeugen des Artikels geben Sie als vierten Wert das Lieferant-Objekt an.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst der Klasse Artikel:"
+     },
+     {
+      "t": "code",
+      "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private ___ lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, ___ lieferant)\n    {\n        …\n        this.lieferant = lieferant;\n    }\n    // Getter, istKnapp(), auslagern(…)\n\n    public void anzeigen()\n    {\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + ___);\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Wie fragt der Artikel seinen Lieferanten nach der Firma?"
+     },
+     {
+      "t": "code",
+      "code": "System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + lieferant.___());"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Typ `Lieferant` bei Attribut und Parameter steht. In `anzeigen()` fragen Sie den Lieferanten mit seinem Getter nach der Firma."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class Kunde\n{\n    private int kundennr;\n    private String firma;\n    private String ort;\n\n    public Kunde(int kundennr, String firma, String ort)\n    {\n        this.kundennr = kundennr;\n        this.firma = firma;\n        this.ort = ort;\n    }\n\n    public int getKundennr()\n    {\n        return kundennr;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n\n    public String getOrt()\n    {\n        return ort;\n    }\n}",
-     "title": "Kunde.java"
+     "code": "public class Lieferant\n{\n    private int nummer;\n    private String firma;\n    private String ort;\n\n    public Lieferant(int nummer, String firma, String ort)\n    {\n        this.nummer = nummer;\n        this.firma = firma;\n        this.ort = ort;\n    }\n\n    public int getNummer()\n    {\n        return nummer;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n\n    public String getOrt()\n    {\n        return ort;\n    }\n\n    public void setOrt(String ort)\n    {\n        this.ort = ort;\n    }\n}",
+     "title": "Lieferant.java"
     },
     {
      "t": "code",
-     "code": "public class Rechnung\n{\n    private int nummer;\n    private double betrag;\n    private boolean bezahlt;\n    private Kunde kunde;\n\n    public Rechnung(int nummer, double betrag, Kunde kunde)\n    {\n        this.nummer = nummer;\n        this.betrag = betrag;\n        this.kunde = kunde;\n        this.bezahlt = false;\n    }\n\n    public int getNummer()\n    {\n        return nummer;\n    }\n\n    public double getBetrag()\n    {\n        return betrag;\n    }\n\n    public boolean isBezahlt()\n    {\n        return bezahlt;\n    }\n\n    public Kunde getKunde()\n    {\n        return kunde;\n    }\n\n    public void bezahlen()\n    {\n        bezahlt = true;\n    }\n\n    public void anzeigen()\n    {\n        String status = \"offen\";\n        if (bezahlt)\n        {\n            status = \"bezahlt\";\n        }\n        System.out.println(nummer + \" | \" + kunde.getFirma() + \" | \" + betrag + \" Euro | \" + status);\n    }\n}",
-     "title": "Rechnung.java"
+     "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        this.lieferant = lieferant;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public String getBezeichnung()\n    {\n        return bezeichnung;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public Lieferant getLieferant()\n    {\n        return lieferant;\n    }\n\n    public boolean istKnapp()\n    {\n        return bestand < 5;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + lieferant.getFirma());\n    }\n}",
+     "title": "Artikel.java"
     }
    ]
   },
@@ -461,7 +618,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Der Kunde zieht um",
+   "title": "Der Lieferant zieht um",
    "min": 6,
    "afb": "II",
    "vh": [
@@ -469,14 +626,15 @@ window.CONTENT["12.1-E13"] = {
     5
    ],
    "x": {
-    "e": "Zweirad Brenner zieht nach Bochum. Was ändert sich?",
-    "s": "Zweirad Brenner zieht nach Bochum. Untersuchen Sie, was das für die Rechnungen bedeutet.",
-    "f": "Analysieren Sie die Auswirkung einer Kundenänderung auf alle zugehörigen Rechnungen."
+    "e": "Scantec zieht nach Gütersloh. Was steht im Terminal?",
+    "s": "Scantec zieht nach Gütersloh. Bestimmen Sie die Ausgabe und erklären Sie sie.",
+    "f": "Scantec zieht nach Gütersloh. Bestimmen Sie die Ausgabe und erklären Sie sie."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "Kunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);\nk2.setOrt(\"Bochum\");   // angenommen, Kunde hat einen Setter\nSystem.out.println(r1.getKunde().getOrt());\nSystem.out.println(r2.getKunde().getOrt());"
+     "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nArtikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\nArtikel a4 = new Artikel(2004, \"Handscanner\", 12, l1);\nl1.setOrt(\"Gütersloh\");\nSystem.out.println(a1.getLieferant().getOrt());\nSystem.out.println(a4.getLieferant().getOrt());",
+     "title": "in main"
     }
    ],
    "items": [
@@ -485,29 +643,37 @@ window.CONTENT["12.1-E13"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "Bochum",
-      "Bochum"
+      "Gütersloh",
+      "Gütersloh"
+     ],
+     "fb": [
+      [
+       "Bielefeld",
+       "Der Ort wird geändert, bevor er ausgegeben wird. a1 und a4 fragen danach dasselbe Lieferant-Objekt."
+      ]
      ]
     },
     {
      "id": "b",
      "type": "open",
-     "lbl": null,
+     "lbl": "b",
      "q": "Warum muss man den Ort nur einmal ändern?",
      "core": false
     }
    ],
-   "hints": [
-    "r1 und r2 verweisen auf dasselbe Objekt."
+   "tips": [
+    "Wie viele Lieferant-Objekte gibt es in diesem Code? Zählen Sie die `new Lieferant`.",
+    "Es gibt nur ein Lieferant-Objekt l1. a1 und a4 verweisen beide darauf. Was steht nach `setOrt` in l1?",
+    "Nach `l1.setOrt(\"Gütersloh\")` hat das einzige Lieferant-Objekt den Ort Gütersloh. Beide Zeilen fragen dieses Objekt."
    ],
    "solution": [
     {
      "t": "out",
-     "x": "Bochum\nBochum"
+     "x": "Gütersloh\nGütersloh"
     },
     {
      "t": "p",
-     "x": "Beide Rechnungen verweisen auf dasselbe Kunde-Objekt. Die Änderung wirkt sofort für alle – es gibt keine widersprüchlichen Kopien."
+     "x": "b) Beide Artikel verweisen auf dasselbe Lieferant-Objekt. Die Änderung gilt sofort für alle Artikel – es gibt keine Kopien, die sich widersprechen können."
     }
    ]
   },
@@ -522,30 +688,28 @@ window.CONTENT["12.1-E13"] = {
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die drei Fehler.",
+    "f": "Finden Sie die drei Fehler."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "private String kunde;",
-      "public Rechnung(int nummer, double betrag, Kunde kunde)",
+      "private String lieferant;",
+      "public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)",
       "{",
-      "    this.kunde = kunde;",
+      "    this.lieferant = lieferant;",
       "}",
       "// in main:",
-      "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Schmitz\");",
-      "System.out.println(r.getKunde.getFirma());",
-      "System.out.println(r.getFirma());"
+      "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");",
+      "System.out.println(a1.getFirma());"
      ],
      "errors": {
-      "1": "Datentyp muss Kunde sein",
-      "7": "Kunde-Objekt übergeben, nicht Text",
-      "8": "Klammern fehlen: r.getKunde().getFirma()",
-      "9": "Rechnung hat kein getFirma – über getKunde()"
+      "1": "Das Attribut muss den Typ Lieferant haben: private Lieferant lieferant;",
+      "7": "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen und dann übergeben.",
+      "8": "Artikel hat keine Methode getFirma(). Richtig: a1.getLieferant().getFirma()"
      }
     },
     {
@@ -556,18 +720,18 @@ window.CONTENT["12.1-E13"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Welchen Typ hat der Parameter?",
-    "Erst zum Kunden, dann zur Firma."
+   "tips": [
+    "Prüfen Sie: den Typ des Attributs, den vierten Wert beim Erzeugen und den Weg zur Firma.",
+    "Zeile 1 passt nicht zum Parameter im Konstruktor. Suchen Sie die zwei Fehler in main.",
+    "Der vierte Wert in Zeile 7 ist ein Text. Und in Zeile 8: Wer kennt die Firma – der Artikel oder der Lieferant?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 1: `private Kunde kunde;`",
-      "Zeile 7: erst `Kunde k1 = new Kunde(…)`, dann `new Rechnung(1031, 238.0, k1)`",
-      "Zeile 8: `r.getKunde().getFirma()`",
-      "Zeile 9: `r.getKunde().getFirma()`"
+      "Zeile 1: `private Lieferant lieferant;`",
+      "Zeile 7: erst `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`",
+      "Zeile 8: `a1.getLieferant().getFirma()`"
      ]
     }
    ]
@@ -576,7 +740,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Ein Testprogramm mit zwei Kunden",
+   "title": "Das Testprogramm für Herrn Lindner",
    "min": 10,
    "afb": "II",
    "vh": [
@@ -585,44 +749,81 @@ window.CONTENT["12.1-E13"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `BuchTest`. Machen Sie die Kunden 501 und 502 und die Rechnungen 1031, 1032 und 1034 (siehe Liste). Zeigen Sie alle Rechnungen an.",
-    "s": "Schreiben Sie die Klasse `BuchTest`: Sie erzeugt die Kunden 501 und 502 und die Rechnungen 1031, 1032 und 1034 aus der Offene-Posten-Liste und zeigt alle drei an.",
-    "f": "Implementieren Sie eine Testklasse mit zwei Kunden und drei Rechnungen gemäß der Offene-Posten-Liste."
+    "e": "Schreiben Sie `LagerTest`. Erzeugen Sie die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste. Zeigen Sie alle drei Artikel an.",
+    "s": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an.",
+    "f": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse BuchTest:",
+     "q": "Ihre Klasse LagerTest:",
      "starter": "",
      "checks": [
       {
-       "re": "new\\s+Kunde\\s*\\([\\s\\S]*new\\s+Kunde\\s*\\(",
-       "ok": "zwei Kunden",
-       "bad": "Erzeugen Sie zwei Kunden."
+       "re": "new\\s+Lieferant\\s*\\([\\s\\S]*new\\s+Lieferant\\s*\\(",
+       "ok": "zwei Lieferanten",
+       "bad": "Erzeugen Sie zwei Lieferanten."
       },
       {
-       "re": "(new\\s+Rechnung\\s*\\([\\s\\S]*){3}",
-       "ok": "drei Rechnungen",
-       "bad": "Erzeugen Sie drei Rechnungen."
+       "re": "(new\\s+Artikel\\s*\\([\\s\\S]*){3}",
+       "ok": "drei Artikel",
+       "bad": "Erzeugen Sie drei Artikel."
       },
       {
-       "re": "\\.anzeigen\\s*\\(\\s*\\)",
-       "ok": "anzeigen() aufgerufen",
-       "bad": "r1.anzeigen();"
+       "re": "(\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*){3}",
+       "ok": "drei Artikel angezeigt",
+       "bad": "Jeder Artikel ruft anzeigen() auf."
       }
      ],
-     "out": "1031 | Bäckerei Schmitz | 238.0 Euro | offen\n1032 | Zweirad Brenner | 462.32 Euro | offen\n1034 | Zweirad Brenner | 308.21 Euro | offen"
+     "fb": [
+      [
+       "new\\s+Artikel\\s*\\([^)]*\"[^\"]*\"\\s*\\)",
+       "Der vierte Wert ist das Lieferant-Objekt, kein Text: new Artikel(2001, \"Barcode-Scanner\", 8, l1)."
+      ],
+      [
+       "(^|[;{}\\s])anzeigen\\s*\\(\\s*\\)\\s*;",
+       "anzeigen() braucht ein Objekt: a1.anzeigen();"
+      ]
+     ],
+     "out": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH\n2002 | Etikettendrucker | 3 Stück | Printwerk AG\n2003 | Thermorollen | 40 Stück | Printwerk AG"
     }
    ],
-   "hints": [
-    "1032 und 1034 bekommen beide k2."
+   "tips": [
+    "Zuerst die beiden Lieferanten erzeugen. Dann die Artikel – jeder bekommt seinen Lieferanten mit. Zum Schluss anzeigen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\n        Lieferant l2 = ___;\n        Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\n        Artikel a2 = ___;\n        Artikel a3 = ___;\n        a1.anzeigen();\n        ___\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Etikettendrucker und Thermorollen kommen beide von Printwerk:"
+     },
+     {
+      "t": "code",
+      "code": "Artikel a2 = new Artikel(2002, \"Etikettendrucker\", 3, ___);\nArtikel a3 = new Artikel(2003, \"Thermorollen\", 40, ___);"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Erzeugen Sie l2 wie l1 und die Artikel wie a1. Achten Sie darauf, welcher Lieferant zu welchem Artikel gehört."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");\nKunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1031, 238.0, k1);\nRechnung r2 = new Rechnung(1032, 462.32, k2);\nRechnung r3 = new Rechnung(1034, 308.21, k2);\nr1.anzeigen();\nr2.anzeigen();\nr3.anzeigen();",
-     "title": "in main von BuchTest"
+     "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\n        Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\n        Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\n        Artikel a2 = new Artikel(2002, \"Etikettendrucker\", 3, l2);\n        Artikel a3 = new Artikel(2003, \"Thermorollen\", 40, l2);\n        a1.anzeigen();\n        a2.anzeigen();\n        a3.anzeigen();\n    }\n}",
+     "title": "LagerTest.java",
+     "out": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH\n2002 | Etikettendrucker | 3 Stück | Printwerk AG\n2003 | Thermorollen | 40 Stück | Printwerk AG"
     }
    ]
   },
@@ -630,7 +831,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Modellieren: Ansprechpartner",
+   "title": "Modellieren: der Lagerplatz",
    "min": 7,
    "afb": "III",
    "vh": [
@@ -638,39 +839,57 @@ window.CONTENT["12.1-E13"] = {
     3
    ],
    "x": {
-    "e": "Jeder Kunde hat einen Ansprechpartner (Name, Telefon). Zeichnen Sie das Klassendiagramm mit Assoziation und Multiplizitäten.",
-    "s": "Jeder Kunde hat genau einen Ansprechpartner (Name, Telefon); ein Ansprechpartner betreut genau einen Kunden. Erweitern Sie das Klassendiagramm um die Klasse und die Assoziation.",
-    "f": "Modellieren Sie die 1:1-Assoziation Kunde – Ansprechpartner einschließlich Navigierbarkeit."
+    "e": "Jeder Artikel liegt an genau einem Lagerplatz (Regal, Fach). An einem Lagerplatz liegt höchstens ein Artikel. Zeichnen Sie das Klassendiagramm.",
+    "s": "Jeder Artikel liegt an genau einem Lagerplatz (Regal und Fach). An einem Lagerplatz liegt höchstens ein Artikel. Zeichnen Sie das Klassendiagramm mit Assoziation und Multiplizitäten und notieren Sie das neue Attribut im Code.",
+    "f": "Jeder Artikel liegt an genau einem Lagerplatz (Regal und Fach). An einem Lagerplatz liegt höchstens ein Artikel. Zeichnen Sie das Klassendiagramm mit Assoziation und Multiplizitäten und notieren Sie das neue Attribut im Code."
    },
    "items": [
     {
      "id": "a",
      "type": "open",
-     "lbl": null,
-     "q": "Ihr Klassendiagramm (Beschreibung oder Skizze):"
+     "lbl": "a",
+     "q": "Ihr Klassendiagramm (auf Papier) – beschreiben Sie Klassen, Linie, Pfeil und Multiplizitäten:"
+    },
+    {
+     "id": "b",
+     "type": "field",
+     "lbl": "b",
+     "q": "Neues Attribut in der Klasse Artikel:",
+     "accept": [
+      "private Lagerplatz lagerplatz;",
+      "private Lagerplatz platz;"
+     ],
+     "fb": [
+      [
+       "String",
+       "Der Lagerplatz ist eine eigene Klasse, kein Text."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "Welche Klasse soll die andere kennen? Die Buchhaltung fragt: „Wen rufe ich bei Kunde 502 an?“"
+   "tips": [
+    "Wer muss wen kennen? Herr Lindner fragt: „Wo liegt Artikel 2003?“",
+    "Neue Klasse `Lagerplatz` mit `regal` und `fach`. Der Pfeil zeigt vom Artikel zum Lagerplatz. Welche Zahlen stehen an den Enden?",
+    "Am Lagerplatz steht 1 (jeder Artikel hat genau einen). Am Artikel steht 0..1 (höchstens ein Artikel je Platz). Das Attribut: `private Lagerplatz lagerplatz;`"
    ],
    "solution": [
     {
      "t": "uml",
      "classes": [
       {
-       "name": "Kunde",
+       "name": "Artikel",
        "attrs": [
-        "- kundennr : int",
-        "- firma : String",
-        "- ansprechpartner : Ansprechpartner"
+        "- artikelnr : int",
+        "- bezeichnung : String",
+        "- lagerplatz : Lagerplatz"
        ],
        "meths": []
       },
       {
-       "name": "Ansprechpartner",
+       "name": "Lagerplatz",
        "attrs": [
-        "- name : String",
-        "- telefon : String"
+        "- regal : String",
+        "- fach : int"
        ],
        "meths": []
       }
@@ -681,11 +900,15 @@ window.CONTENT["12.1-E13"] = {
        "b": 1,
        "type": "assoc",
        "dir": true,
-       "la": "1",
+       "la": "0..1",
        "lb": "1",
-       "label": "hat"
+       "label": "liegt an"
       }
      ]
+    },
+    {
+     "t": "p",
+     "x": "b) `private Lagerplatz lagerplatz;`"
     }
    ]
   },
@@ -700,25 +923,49 @@ window.CONTENT["12.1-E13"] = {
     5
    ],
    "x": {
-    "e": "Eine Kollegin sagt: „Speichern wir die Firma doch als String in der Rechnung.“ Was antworten Sie?",
-    "s": "Eine Kollegin schlägt vor: „Wir speichern in der Rechnung einfach firma und ort als String.“ Beurteilen Sie den Vorschlag.",
-    "f": "Beurteilen Sie den Vorschlag, Kundendaten redundant als Strings in jeder Rechnung zu speichern."
+    "e": "Ein Kollege sagt: „Schreiben wir die Firma des Lieferanten doch als Text in den Artikel.“ Was antworten Sie?",
+    "s": "Ein Kollege schlägt vor: „Wir speichern im Artikel einfach `lieferantFirma` und `lieferantOrt` als Text – das ist doch einfacher.“ Beurteilen Sie den Vorschlag.",
+    "f": "Ein Kollege schlägt vor: „Wir speichern im Artikel einfach `lieferantFirma` und `lieferantOrt` als Text – das ist doch einfacher.“ Beurteilen Sie den Vorschlag."
    },
    "items": [
     {
      "id": "a",
+     "type": "mc",
+     "lbl": "a",
+     "q": "Was ist das Hauptproblem des Vorschlags?",
+     "opts": [
+      "Die Lieferantendaten stehen in vielen Artikeln doppelt. Bei einer Änderung können sie sich widersprechen.",
+      "Java kann keine zwei Texte in einer Klasse speichern.",
+      "Texte brauchen mehr Speicher als Objekte.",
+      "Dann kann man die Artikel nicht mehr anzeigen."
+     ],
+     "a": [
+      0
+     ],
+     "why": [
+      null,
+      "Eine Klasse kann beliebig viele Attribute vom Typ String haben.",
+      "Der Speicher ist hier nicht das Problem, sondern widersprüchliche Daten.",
+      "Anzeigen ginge weiterhin – nur mit möglicherweise veralteten Daten."
+     ]
+    },
+    {
+     "id": "b",
      "type": "open",
-     "lbl": null,
-     "q": "Ihre Bewertung:"
+     "lbl": "b",
+     "q": "Begründen Sie Ihre Antwort mit dem Umzug von Scantec.",
+     "core": false
     }
    ],
-   "hints": [
-    "Denken Sie an den Umzug aus Aufgabe 4."
+   "tips": [
+    "Denken Sie an Aufgabe 4: Was passiert beim Umzug, wenn der Ort in jedem Artikel einzeln steht?",
+    "Steht der Ort in vier Artikeln, muss man ihn viermal ändern. Was passiert, wenn man eine Stelle vergisst?",
+    "Doppelte Daten heißen **Redundanz**, widersprüchliche Daten heißen **Inkonsistenz**. Mit der Assoziation gibt es die Daten nur einmal."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "Dann stünden Firma und Ort in jeder Rechnung doppelt (Redundanz). Bei einem Umzug müsste man jede Rechnung ändern; vergisst man eine, ist die Liste widersprüchlich (Inkonsistenz). Mit der Assoziation gibt es die Daten nur einmal."
+     "x": "a) Die Lieferantendaten stünden in jedem Artikel doppelt (Redundanz). Beim Umzug von Scantec müsste man jeden Artikel ändern; vergisst man einen, widersprechen sich die Daten (Inkonsistenz). Mit der Assoziation gibt es die Lieferantendaten nur einmal, und alle Artikel verweisen darauf."
     }
    ]
   }
@@ -726,12 +973,12 @@ window.CONTENT["12.1-E13"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Wie programmiert man „Eine Rechnung kennt ihren Kunden“?",
+   "q": "Wie programmiert man „Ein Artikel kennt seinen Lieferanten“?",
    "opts": [
-    "private Kunde kunde;",
-    "private String kunde;",
-    "public class Kunde extends Rechnung",
-    "Kunde.rechnung = true;"
+    "private Lieferant lieferant;",
+    "private String lieferant;",
+    "public class Lieferant extends Artikel",
+    "Lieferant.artikel = true;"
    ],
    "a": [
     0
@@ -754,21 +1001,21 @@ window.CONTENT["12.1-E13"] = {
   },
   {
    "type": "mc",
-   "q": "Wie kommt man von Rechnung r zur Firma?",
+   "q": "Wie kommt man vom Artikel a zur Firma des Lieferanten?",
    "opts": [
-    "r.getKunde().getFirma()",
-    "r.getFirma()",
-    "r.kunde.firma",
-    "Kunde.getFirma(r)"
+    "a.getLieferant().getFirma()",
+    "a.getFirma()",
+    "a.lieferant.firma",
+    "Lieferant.getFirma(a)"
    ],
    "a": [
     0
    ],
-   "expl": "Erst zum Kunden, dann zur Firma."
+   "expl": "Erst zum Lieferanten, dann zur Firma."
   },
   {
    "type": "mc",
-   "q": "Zwei Rechnungen haben denselben Kunden. Wie oft gibt es das Kunde-Objekt?",
+   "q": "Zwei Artikel haben denselben Lieferanten. Wie oft gibt es das Lieferant-Objekt?",
    "opts": [
     "einmal",
     "zweimal",
@@ -782,8 +1029,8 @@ window.CONTENT["12.1-E13"] = {
   }
  ],
  "reflexion": {
-  "q": "Wie verhindert die Assoziation den Fehler „falsche Adresse in der Mahnung“?",
-  "a": "Die Kundendaten gibt es nur einmal. Ändert man sie dort, gilt die Änderung für alle Rechnungen."
+  "q": "Wie verhindert die Assoziation, dass eine Nachbestellung an die alte Adresse geht?",
+  "a": "Die Lieferantendaten gibt es nur einmal. Ändert man sie dort, gilt die Änderung sofort für alle Artikel dieses Lieferanten."
  },
  "eigen": true,
  "bild": {

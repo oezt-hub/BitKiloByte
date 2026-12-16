@@ -1,13 +1,13 @@
 /* 12.1-E21 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E21"] = {
- "ziel": "Die Lernenden speichern Beträge in einem Array und berechnen mit Zählschleifen Summe, Durchschnitt, Maximum und Anzahl.",
+ "ziel": "Die Lernenden speichern Tageswerte in einem Array und berechnen mit Zählschleifen Summe, Durchschnitt, Maximum und Anzahl.",
  "ablauf": [
   {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Frau Krügers Frage: Wie viel schuldet Zweirad Brenner insgesamt? Vier Variablen – und bei 100 Rechnungen?"
+   "x": "Herrn Lindners Frage: Wie viele Thermorollen gehen pro Tag raus? Fünf Variablen – und für ein ganzes Jahr?"
   },
   {
    "l": "Code des Tages, Anknüpfen",
@@ -19,23 +19,23 @@ window.LEHRKRAFT["12.1-E21"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "Array anlegen, Index ab 0, length, Summe/Maximum/Zähler als Muster."
+   "x": "Array anlegen, Index ab 0, length, Summe/Maximum/Zähler als Muster, Ganzzahldivision und (double)."
   },
   {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Aufgaben 1–6; Aufgabe 6 am Rechner."
+   "x": "Basis: Aufgaben 1–3. Standard: 4–6 (Aufgabe 6 am Rechner). Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen, Fehler der Stunde (i <= length), Blitzcheck, Exit-Ticket. Ausblick: Was, wenn eine fünfte Rechnung kommt?"
+   "x": "Aufgabe 6 vorstellen, Fehler der Stunde (i <= length), Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
- "stolpersteine": "Index ab 1 oder <= length (ArrayIndexOutOfBoundsException). new double(5) statt new double[5]. Maximum mit 0 begonnen (falsch bei nur negativen Werten). Ganzzahldivision beim Durchschnitt mit int-Summe.",
+ "vorbereitung": "BlueJ, Beamer. Die Klassen Lieferant und Artikel aus E13 werden nur in Aufgabe 7 gebraucht.",
+ "stolpersteine": "Index beginnt bei 1. i <= length führt zum Abbruch. length mit Klammern. max mit 0 begonnen. 47 / 5 ergibt 9 statt 9.4 (Ganzzahldivision).",
  "qa": []
 };

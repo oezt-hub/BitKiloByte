@@ -1,16 +1,15 @@
 /* 12.1-E15 (erzeugt mit tools/reihen/r4.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E15"] = {
- "situation": "Rechnungen kommen jeden Tag dazu – die Liste muss mitwachsen.",
+ "situation": "Jede Woche kommen neue Artikel dazu – die Liste muss mitwachsen.",
  "ziel": {
-  "e": "Am Ende der Stunde sammelt Ihr Rechnungsbuch beliebig viele Rechnungen und rechnet die offene Summe aus.",
-  "s": "Am Ende der Stunde können Sie Rechnungen in einer ArrayList sammeln, sie mit for-each durchlaufen und die Summe der offenen Rechnungen berechnen.",
-  "f": "Am Ende der Stunde können Sie Objekte in einer generischen ArrayList verwalten, mit der erweiterten for-Schleife traversieren und bedingt aggregieren."
+  "e": "Am Ende der Lerneinheit sammelt Ihr Lager beliebig viele Artikel und rechnet den Gesamtbestand aus.",
+  "s": "Am Ende der Lerneinheit können Sie Artikel in einer ArrayList sammeln, sie mit for-each durchlaufen und den Gesamtbestand berechnen."
  },
  "ichkann": [
   "Ich kann eine [[ArrayList]] anlegen und mit `add` füllen.",
   "Ich kann alle Objekte einer Liste mit [[for-each]] durchlaufen.",
-  "Ich kann die Summe nur der offenen Rechnungen berechnen."
+  "Ich kann mit einer Liste rechnen und zählen, zum Beispiel den Gesamtbestand."
  ],
  "begriffe": [
   "ArrayList",
@@ -23,11 +22,11 @@ window.CONTENT["12.1-E15"] = {
    "id": "a",
    "type": "mc",
    "lbl": "a",
-   "q": "Ein Array `new double[4]` ist voll. Eine fünfte Rechnung kommt. Was nun?",
+   "q": "Ein Array `new Artikel[3]` ist voll. Ein vierter Artikel kommt ins Sortiment. Was nun?",
    "opts": [
     "Es ist kein Platz mehr – man bräuchte ein neues, größeres Array.",
     "Das Array wächst automatisch.",
-    "Die erste Rechnung wird überschrieben."
+    "Der erste Artikel wird überschrieben."
    ],
    "a": [
     0
@@ -37,7 +36,7 @@ window.CONTENT["12.1-E15"] = {
    "id": "b",
    "type": "predict",
    "lbl": "b",
-   "q": "`Rechnung r = new Rechnung(1031, 238.0, k1); r.bezahlen(); System.out.println(r.isBezahlt());` – Ausgabe?",
+   "q": "`Artikel a = new Artikel(2002, \"Etikettendrucker\", 3, l2); a.auslagern(1); System.out.println(a.istKnapp());` – Ausgabe?",
    "lines": [
     "true"
    ]
@@ -48,7 +47,7 @@ window.CONTENT["12.1-E15"] = {
    "t": "ul",
    "items": [
     "a) Kein Platz – ein Array hat eine feste Länge.",
-    "b) true"
+    "b) true (2 Stück sind weniger als 5)"
    ]
   }
  ],
@@ -58,8 +57,8 @@ window.CONTENT["12.1-E15"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "import java.util.ArrayList;\n…\nArrayList<Rechnung> rechnungen = new ArrayList<Rechnung>();\nrechnungen.add(r1);\nrechnungen.add(r2);\nSystem.out.println(rechnungen.size());\nrechnungen.get(0).anzeigen();",
-     "out": "2\n1031 | Bäckerei Schmitz | 238.0 Euro | offen"
+     "code": "import java.util.ArrayList;\n…\nArrayList<Artikel> liste = new ArrayList<Artikel>();\nliste.add(a1);\nliste.add(a2);\nSystem.out.println(liste.size());\nliste.get(0).anzeigen();",
+     "out": "2\n2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
     },
     {
      "t": "table",
@@ -69,8 +68,8 @@ window.CONTENT["12.1-E15"] = {
      ],
      "rows": [
       [
-       "`add(r)`",
-       "hängt r hinten an"
+       "`add(a)`",
+       "hängt a hinten an"
       ],
       [
        "`size()`",
@@ -81,8 +80,8 @@ window.CONTENT["12.1-E15"] = {
        "liefert den Eintrag mit Index i (ab 0)"
       ],
       [
-       "`remove(i)`",
-       "entfernt den Eintrag mit Index i"
+       "`remove(a)`",
+       "entfernt den Eintrag a"
       ]
      ]
     },
@@ -90,14 +89,14 @@ window.CONTENT["12.1-E15"] = {
      "t": "ul",
      "items": [
       {
-       "e": "In spitzen Klammern steht, was in die Liste kommt: `<Rechnung>`.",
-       "s": "In den spitzen Klammern steht der Typ der Einträge: `ArrayList<Rechnung>`.",
-       "f": "Der Typparameter `<Rechnung>` legt den Elementtyp fest (Generics)."
+       "e": "In spitzen Klammern steht, was in die Liste kommt: `<Artikel>`.",
+       "s": "In den spitzen Klammern steht der Typ der Einträge: `ArrayList<Artikel>`.",
+       "f": "In den spitzen Klammern steht der Typ der Einträge: `ArrayList<Artikel>`."
       },
       {
        "e": "Ganz oben braucht man `import java.util.ArrayList;`.",
-       "s": "Wie beim Scanner braucht man `import java.util.ArrayList;`.",
-       "f": "Die Klasse muss importiert werden."
+       "s": "Wie beim Scanner braucht man ganz oben `import java.util.ArrayList;`.",
+       "f": "Wie beim Scanner braucht man ganz oben `import java.util.ArrayList;`."
       }
      ]
     },
@@ -107,53 +106,48 @@ window.CONTENT["12.1-E15"] = {
      "x": {
       "e": "Ein Array hat eine feste Länge. Eine ArrayList wächst mit jedem `add`.",
       "s": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`.",
-      "f": "Array: statische Länge, Indexoperator; ArrayList: dynamische Länge, Zugriff über Methoden."
+      "f": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`."
      }
     }
    ]
   },
   {
-   "title": "Alle Rechnungen durchlaufen: for-each",
+   "title": "Alle Artikel durchlaufen: for-each",
    "blocks": [
     {
      "t": "code",
-     "code": "for (Rechnung r : rechnungen)\n{\n    r.anzeigen();\n}"
+     "code": "for (Artikel a : liste)\n{\n    a.anzeigen();\n}"
     },
     {
      "t": "p",
      "x": {
-      "e": "Lies: „Für jede Rechnung r in rechnungen: zeig sie an.“ Einen Index braucht man nicht.",
-      "s": "Lies: „Für jede Rechnung r in der Liste rechnungen …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index.",
-      "f": "Die erweiterte for-Schleife iteriert über alle Elemente ohne expliziten Index."
+      "e": "Lesen Sie: „Für jeden Artikel a in der Liste: zeig ihn an.“ Einen Index braucht man nicht.",
+      "s": "Lesen Sie: „Für jeden Artikel a in der Liste …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index.",
+      "f": "Lesen Sie: „Für jeden Artikel a in der Liste …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index."
      }
     }
    ]
   },
   {
-   "title": "Die Klasse Rechnungsbuch",
+   "title": "Die Klasse Lager",
    "blocks": [
     {
      "t": "code",
-     "code": "import java.util.ArrayList;\n\npublic class Rechnungsbuch\n{\n    private ArrayList<Rechnung> rechnungen;\n\n    public Rechnungsbuch()\n    {\n        rechnungen = new ArrayList<Rechnung>();\n    }\n\n    public void hinzufuegen(Rechnung r)\n    {\n        rechnungen.add(r);\n    }\n\n    public int getAnzahl()\n    {\n        return rechnungen.size();\n    }\n\n    public void alleAnzeigen()\n    {\n        for (Rechnung r : rechnungen)\n        {\n            r.anzeigen();\n        }\n    }\n\n    public double summeOffen()\n    {\n        double summe = 0;\n        for (Rechnung r : rechnungen)\n        {\n            if (!r.isBezahlt())\n            {\n                summe = summe + r.getBetrag();\n            }\n        }\n        return Math.round(summe * 100) / 100.0;\n    }\n}",
-     "title": "Rechnungsbuch.java"
+     "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = new ArrayList<Artikel>();\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public int getAnzahl()\n    {\n        return artikelListe.size();\n    }\n\n    public void alleAnzeigen()\n    {\n        for (Artikel a : artikelListe)\n        {\n            a.anzeigen();\n        }\n    }\n\n    public int gesamtBestand()\n    {\n        int summe = 0;\n        for (Artikel a : artikelListe)\n        {\n            summe = summe + a.getBestand();\n        }\n        return summe;\n    }\n}",
+     "title": "Lager.java"
     },
     {
      "t": "ul",
      "items": [
       {
-       "e": "Das Rechnungsbuch hat eine Liste als Attribut. Der Konstruktor legt sie leer an.",
-       "s": "Das Rechnungsbuch hat die Liste als **Attribut**; der Konstruktor legt sie leer an.",
-       "f": "Die Liste ist gekapseltes Attribut; der Konstruktor initialisiert sie."
+       "e": "Das Lager hat die Liste als Attribut. Der Konstruktor legt sie leer an.",
+       "s": "Das Lager hat die Liste als **Attribut**; der Konstruktor legt sie leer an.",
+       "f": "Das Lager hat die Liste als **Attribut**; der Konstruktor legt sie leer an."
       },
       {
-       "e": "`!r.isBezahlt()` heißt: r ist **nicht** bezahlt.",
-       "s": "`!r.isBezahlt()` bedeutet „nicht bezahlt“ – das Ausrufezeichen verneint.",
-       "f": "`!` negiert den booleschen Wert."
-      },
-      {
-       "e": "Am Ende wird auf Cent gerundet.",
-       "s": "Die Summe wird am Ende auf Cent gerundet.",
-       "f": "Rundung des Akkumulators auf zwei Nachkommastellen."
+       "e": "`gesamtBestand()` geht alle Artikel durch und addiert ihre Bestände.",
+       "s": "`gesamtBestand()` durchläuft alle Artikel und addiert ihre Bestände – das Summenmuster aus der letzten Lerneinheit, jetzt mit for-each.",
+       "f": "`gesamtBestand()` durchläuft alle Artikel und addiert ihre Bestände – das Summenmuster aus der letzten Lerneinheit, jetzt mit for-each."
       }
      ]
     },
@@ -161,34 +155,33 @@ window.CONTENT["12.1-E15"] = {
      "t": "uml",
      "classes": [
       {
-       "name": "Rechnungsbuch",
+       "name": "Lager",
        "attrs": [
-        "- rechnungen : ArrayList<Rechnung>"
+        "- artikelListe : ArrayList<Artikel>"
        ],
        "meths": [
-        "+ hinzufuegen(r : Rechnung) : void",
+        "+ Lager()",
+        "+ hinzufuegen(a : Artikel) : void",
         "+ getAnzahl() : int",
         "+ alleAnzeigen() : void",
-        "+ summeOffen() : double",
-        "+ suche(nummer : int) : Rechnung",
-        "+ bezahlen(nummer : int) : void",
-        "+ offeneFuerKunde(firma : String) : void"
+        "+ gesamtBestand() : int"
        ]
       },
       {
-       "name": "Rechnung",
+       "name": "Artikel",
        "attrs": [
-        "- nummer : int",
-        "- betrag : double",
-        "- bezahlt : boolean",
-        "- kunde : Kunde"
+        "- artikelnr : int",
+        "- bezeichnung : String",
+        "- bestand : int",
+        "- lieferant : Lieferant"
        ],
        "meths": [
-        "+ Rechnung(nummer : int, betrag : double, kunde : Kunde)",
-        "+ getBetrag() : double",
-        "+ isBezahlt() : boolean",
-        "+ getKunde() : Kunde",
-        "+ bezahlen() : void",
+        "+ Artikel(artikelnr : int, bezeichnung : String, bestand : int, lieferant : Lieferant)",
+        "+ getArtikelnr() : int",
+        "+ getBestand() : int",
+        "+ getLieferant() : Lieferant",
+        "+ istKnapp() : boolean",
+        "+ auslagern(menge : int) : void",
         "+ anzeigen() : void"
        ]
       }
@@ -204,7 +197,13 @@ window.CONTENT["12.1-E15"] = {
        "label": "verwaltet"
       }
      ],
-     "cap": "Ein Rechnungsbuch verwaltet viele Rechnungen."
+     "cap": "Ein Lager verwaltet viele Artikel."
+    },
+    {
+     "t": "code",
+     "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\n        Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\n        lager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\n        lager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\n        lager.alleAnzeigen();\n        System.out.println(\"Artikel: \" + lager.getAnzahl());\n        System.out.println(\"Bestand: \" + lager.gesamtBestand() + \" Stück\");\n    }\n}",
+     "title": "LagerTest.java",
+     "out": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH\n2002 | Etikettendrucker | 3 Stück | Printwerk AG\n2003 | Thermorollen | 40 Stück | Printwerk AG\nArtikel: 3\nBestand: 51 Stück"
     }
    ]
   }
@@ -221,71 +220,83 @@ window.CONTENT["12.1-E15"] = {
     1
    ],
    "x": {
-    "e": "Was gehört wozu?",
-    "s": "Ordnen Sie zu.",
-    "f": "Ordnen Sie zu."
+    "e": "Was gehört zum Array, was zur ArrayList? Ziehen Sie jede Karte in die richtige Gruppe.",
+    "s": "Ordnen Sie jede Eigenschaft dem Array oder der ArrayList zu.",
+    "f": "Ordnen Sie jede Eigenschaft dem Array oder der ArrayList zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "`liste.size()`",
-     "opts": [
-      "Array",
-      "ArrayList"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "Array",
+       "want": [
+        "feste Länge",
+        "`ausgaenge.length`",
+        "`ausgaenge[2]`"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "ArrayList",
+       "want": [
+        "wächst mit jedem `add`",
+        "`liste.size()`",
+        "`liste.get(2)`"
+       ]
+      }
      ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "`liste.length`",
-     "opts": [
-      "Array",
-      "ArrayList"
-     ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "wächst mit add",
-     "opts": [
-      "Array",
-      "ArrayList"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "d",
-     "type": "mc",
-     "lbl": "d",
-     "q": "`liste[2]`",
-     "opts": [
-      "Array",
-      "ArrayList"
-     ],
-     "a": [
-      0
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "feste Länge",
+       "why": "Die Länge eines Arrays steht beim Anlegen fest."
+      },
+      {
+       "id": "c0_1",
+       "x": "`ausgaenge.length`",
+       "why": "length ohne Klammern gibt es beim Array."
+      },
+      {
+       "id": "c0_2",
+       "x": "`ausgaenge[2]`",
+       "why": "Eckige Klammern für den Index gibt es beim Array."
+      },
+      {
+       "id": "c1_0",
+       "x": "wächst mit jedem `add`",
+       "why": "Nur die ArrayList kann wachsen."
+      },
+      {
+       "id": "c1_1",
+       "x": "`liste.size()`",
+       "why": "size() ist eine Methode der ArrayList."
+      },
+      {
+       "id": "c1_2",
+       "x": "`liste.get(2)`",
+       "why": "Die ArrayList liest Einträge mit der Methode get."
+      }
      ]
     }
    ],
-   "hints": [
-    "ArrayList: Methoden mit Klammern."
+   "tips": [
+    "Ein Array benutzt eckige Klammern und `length`. Eine ArrayList benutzt Methoden mit runden Klammern.",
+    "„feste Länge“ und `ausgaenge[2]` gehören zum Array. Wohin gehören `size()` und `get(2)`?",
+    "Zum Array gehören noch `ausgaenge.length`, zur ArrayList noch „wächst mit jedem add“."
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) ArrayList b) Array c) ArrayList d) Array"
+     "t": "ul",
+     "items": [
+      "Array: feste Länge, `ausgaenge.length`, `ausgaenge[2]`",
+      "ArrayList: wächst mit jedem `add`, `liste.size()`, `liste.get(2)`"
+     ]
     }
    ]
   },
@@ -301,13 +312,14 @@ window.CONTENT["12.1-E15"] = {
    ],
    "x": {
     "e": "Was steht im Terminal?",
-    "s": "Bestimmen Sie die Ausgabe.",
-    "f": "Bestimmen Sie die Ausgabe."
+    "s": "Bestimmen Sie die Ausgabe Zeile für Zeile.",
+    "f": "Bestimmen Sie die Ausgabe Zeile für Zeile."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "ArrayList<Rechnung> liste = new ArrayList<Rechnung>();\nliste.add(new Rechnung(1031, 238.0, k1));\nliste.add(new Rechnung(1032, 462.32, k2));\nliste.add(new Rechnung(1034, 308.21, k2));\nSystem.out.println(liste.size());\nSystem.out.println(liste.get(1).getNummer());\nSystem.out.println(liste.get(2).getKunde().getFirma());"
+     "code": "ArrayList<Artikel> liste = new ArrayList<Artikel>();\nliste.add(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nliste.add(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nSystem.out.println(liste.size());\nliste.add(new Artikel(2003, \"Thermorollen\", 40, l2));\nSystem.out.println(liste.size());\nSystem.out.println(liste.get(1).getBezeichnung());",
+     "title": "in main"
     }
    ],
    "items": [
@@ -316,19 +328,31 @@ window.CONTENT["12.1-E15"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
+      "2",
       "3",
-      "1032",
-      "Zweirad Brenner"
+      "Etikettendrucker"
+     ],
+     "fb": [
+      [
+       "\\n\\s*Barcode-Scanner\\s*$",
+       "get(1) liefert den zweiten Eintrag. Der Index beginnt auch bei der ArrayList bei 0."
+      ],
+      [
+       "^\\s*3\\s*\\n",
+       "Beim ersten size() sind erst zwei Artikel in der Liste."
+      ]
      ]
     }
    ],
-   "hints": [
-    "get(1) ist der zweite Eintrag."
+   "tips": [
+    "size() zählt die Einträge, die gerade in der Liste sind. get(i) zählt wie beim Array ab 0.",
+    "Beim ersten size() sind zwei Artikel drin, beim zweiten drei. Welcher Artikel hat den Index 1?",
+    "Ausgabe bis hier: 2 und 3. Index 0 ist der Barcode-Scanner – und Index 1?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "3\n1032\nZweirad Brenner"
+     "x": "2\n3\nEtikettendrucker"
     }
    ]
   },
@@ -336,7 +360,7 @@ window.CONTENT["12.1-E15"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Das Rechnungsbuch in BlueJ",
+   "title": "Das Lager in BlueJ",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -345,50 +369,109 @@ window.CONTENT["12.1-E15"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `Rechnungsbuch` aus der Information. Ändern Sie BuchTest: Es legt ein Rechnungsbuch an, fügt die drei Rechnungen hinzu und zeigt alle an.",
-    "s": "Schreiben Sie die Klasse `Rechnungsbuch` aus der Information. Ändern Sie `BuchTest`: Es legt ein Rechnungsbuch an, fügt die Rechnungen 1031, 1032 und 1034 hinzu, zeigt alle an und gibt die offene Summe aus.",
-    "f": "Implementieren Sie `Rechnungsbuch` und passen Sie die Testklasse an (hinzufügen, anzeigen, offene Summe)."
+    "e": "Schreiben Sie die Klasse `Lager` aus der Information. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt drei Artikel hinzu und zeigt alles an.",
+    "s": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",
+    "f": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse Rechnungsbuch:",
+     "q": "Ihre Klasse Lager:",
      "starter": "",
      "checks": [
       {
        "re": "import\\s+java\\.util\\.ArrayList\\s*;",
-       "ok": "import",
+       "ok": "ArrayList importiert",
        "bad": "import java.util.ArrayList;"
       },
       {
-       "re": "private\\s+ArrayList\\s*<\\s*Rechnung\\s*>\\s+\\w+\\s*;",
+       "re": "private\\s+ArrayList\\s*<\\s*Artikel\\s*>\\s+\\w+\\s*;",
        "ok": "Liste als Attribut",
-       "bad": "private ArrayList<Rechnung> rechnungen;"
+       "bad": "private ArrayList<Artikel> artikelListe;"
       },
       {
-       "re": "new\\s+ArrayList\\s*<\\s*Rechnung\\s*>\\s*\\(\\s*\\)",
-       "ok": "Liste im Konstruktor erzeugt",
-       "bad": "rechnungen = new ArrayList<Rechnung>();"
+       "re": "\\w+\\s*=\\s*new\\s+ArrayList\\s*<\\s*(Artikel)?\\s*>\\s*\\(\\s*\\)",
+       "ok": "Liste im Konstruktor angelegt",
+       "bad": "artikelListe = new ArrayList<Artikel>();"
       },
       {
-       "re": "for\\s*\\(\\s*Rechnung\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
-       "ok": "for-each",
-       "bad": "for (Rechnung r : rechnungen)"
+       "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
+       "ok": "for-each über die Artikel",
+       "bad": "for (Artikel a : artikelListe)"
+      },
+      {
+       "re": "public\\s+int\\s+gesamtBestand\\s*\\(\\s*\\)",
+       "ok": "gesamtBestand()",
+       "bad": "public int gesamtBestand()"
       }
      ],
-     "out": "1031 | Bäckerei Schmitz | 238.0 Euro | offen\n1032 | Zweirad Brenner | 462.32 Euro | offen\n1034 | Zweirad Brenner | 308.21 Euro | offen\nOffen: 1008.53 Euro"
+     "fb": [
+      [
+       "new\\s+ArrayList\\s*<\\s*Artikel\\s*>\\s*;",
+       "Hinter `new ArrayList<Artikel>` fehlen die runden Klammern: `new ArrayList<Artikel>()`."
+      ],
+      [
+       "for\\s*\\(\\s*Artikel\\s+\\w+\\s*;",
+       "In der for-each-Schleife steht ein Doppelpunkt: for (Artikel a : artikelListe)."
+      ],
+      [
+       "\\.bestand\\b",
+       "bestand ist im Artikel privat. Fragen Sie mit dem Getter: a.getBestand()."
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ erledigt:",
+     "list": [
+      "LagerTest zeigt alle drei Artikel an",
+      "Anzahl: 3",
+      "Bestand: 51 Stück"
+     ]
     }
    ],
-   "hints": [
-    "rb.hinzufuegen(new Rechnung(1031, 238.0, k1));",
-    "System.out.println(\"Offen: \" + rb.summeOffen() + \" Euro\");"
+   "tips": [
+    "Die Klasse Lager steht in der Information. Achten Sie auf den import und darauf, dass der Konstruktor die Liste anlegt.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = ___;\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.___(a);\n    }\n    // getAnzahl(), alleAnzeigen(), gesamtBestand()\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. So addiert gesamtBestand() die Bestände:"
+     },
+     {
+      "t": "code",
+      "code": "int summe = 0;\nfor (Artikel a : artikelListe)\n{\n    summe = summe + ___;\n}\nreturn summe;"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Liste anlegen, add, size und die for-each-Schleifen stehen in der Information. In gesamtBestand() fragen Sie jeden Artikel nach seinem Bestand."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "import java.util.ArrayList;\n\npublic class Rechnungsbuch\n{\n    private ArrayList<Rechnung> rechnungen;\n\n    public Rechnungsbuch()\n    {\n        rechnungen = new ArrayList<Rechnung>();\n    }\n\n    public void hinzufuegen(Rechnung r)\n    {\n        rechnungen.add(r);\n    }\n\n    public int getAnzahl()\n    {\n        return rechnungen.size();\n    }\n\n    public void alleAnzeigen()\n    {\n        for (Rechnung r : rechnungen)\n        {\n            r.anzeigen();\n        }\n    }\n\n    public double summeOffen()\n    {\n        double summe = 0;\n        for (Rechnung r : rechnungen)\n        {\n            if (!r.isBezahlt())\n            {\n                summe = summe + r.getBetrag();\n            }\n        }\n        return Math.round(summe * 100) / 100.0;\n    }\n}",
-     "title": "Rechnungsbuch.java"
+     "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = new ArrayList<Artikel>();\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public int getAnzahl()\n    {\n        return artikelListe.size();\n    }\n\n    public void alleAnzeigen()\n    {\n        for (Artikel a : artikelListe)\n        {\n            a.anzeigen();\n        }\n    }\n\n    public int gesamtBestand()\n    {\n        int summe = 0;\n        for (Artikel a : artikelListe)\n        {\n            summe = summe + a.getBestand();\n        }\n        return summe;\n    }\n}",
+     "title": "Lager.java"
+    },
+    {
+     "t": "code",
+     "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\n        Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\n        lager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\n        lager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\n        lager.alleAnzeigen();\n        System.out.println(\"Artikel: \" + lager.getAnzahl());\n        System.out.println(\"Bestand: \" + lager.gesamtBestand() + \" Stück\");\n    }\n}",
+     "title": "LagerTest.java",
+     "out": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH\n2002 | Etikettendrucker | 3 Stück | Printwerk AG\n2003 | Thermorollen | 40 Stück | Printwerk AG\nArtikel: 3\nBestand: 51 Stück"
     }
    ]
   },
@@ -396,52 +479,58 @@ window.CONTENT["12.1-E15"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Wertetabelle für summeOffen()",
+   "title": "Wertetabelle für gesamtBestand()",
    "min": 6,
    "afb": "II",
    "vh": [
     1
    ],
    "x": {
-    "e": "1032 ist schon bezahlt. Verfolgen Sie die Schleife.",
-    "s": "Die Rechnung 1032 wurde bereits bezahlt. Verfolgen Sie `summeOffen()`.",
-    "f": "Verfolgen Sie summeOffen() bei bezahlter Rechnung 1032."
+    "e": "Im Lager sind die Artikel 2001 (8 Stück), 2002 (3 Stück) und 2003 (40 Stück). Füllen Sie die Tabelle aus.",
+    "s": "Im Lager stehen die Artikel 2001 (8 Stück), 2002 (3 Stück) und 2003 (40 Stück). Verfolgen Sie `gesamtBestand()` in einer Wertetabelle.",
+    "f": "Im Lager stehen die Artikel 2001 (8 Stück), 2002 (3 Stück) und 2003 (40 Stück). Verfolgen Sie `gesamtBestand()` in einer Wertetabelle."
    },
    "items": [
     {
      "id": "a",
      "type": "trace",
      "head": [
-      "r",
-      "isBezahlt()",
+      "Durchlauf",
+      "a ist Artikel …",
+      "a.getBestand()",
       "summe danach"
      ],
      "rows": [
       [
-       "1031",
-       "false",
-       "238.0"
+       "1",
+       "2001",
+       "8",
+       "8"
       ],
       [
-       "1032",
-       "true",
-       "238.0"
+       "2",
+       "2002",
+       "3",
+       "11"
       ],
       [
-       "1034",
-       "false",
-       "546.21"
+       "3",
+       "2003",
+       "40",
+       "51"
       ]
      ]
     }
    ],
-   "hints": [
-    "Bezahlte Rechnungen werden übersprungen."
+   "tips": [
+    "for-each nimmt die Artikel in der Reihenfolge, in der sie hinzugefügt wurden. summe beginnt bei 0.",
+    "Durchlauf 1: a ist 2001, Bestand 8, summe 8. Wie geht es im zweiten Durchlauf weiter?",
+    "Durchlauf 2: 2002 mit 3 Stück, summe 11. Im dritten kommen 40 dazu."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "238.0 → 238.0 → 546.21"
+     "x": "8 → 11 → 51. gesamtBestand() liefert 51."
     }
    ]
   },
@@ -450,40 +539,41 @@ window.CONTENT["12.1-E15"] = {
    "nr": "5",
    "tier": "standard",
    "title": "Fehlersuche",
-   "min": 6,
+   "min": 7,
    "afb": "II",
    "vh": [
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die vier Fehler in der Klasse Lager.",
+    "f": "Finden Sie die vier Fehler in der Klasse Lager."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "private ArrayList<Rechnung> rechnungen;",
-      "public Rechnungsbuch()",
+      "import java.util.ArrayList;",
+      "public Lager()",
       "{",
+      "    artikelListe = new ArrayList<Artikel>;",
       "}",
-      "public void hinzufuegen(Rechnung r)",
+      "public int gesamtBestand()",
       "{",
-      "    rechnungen.add[r];",
-      "}",
-      "public int getAnzahl()",
-      "{",
-      "    return rechnungen.length;",
-      "}",
-      "for (Rechnung r in rechnungen)"
+      "    int summe;",
+      "    for (Artikel a ; artikelListe)",
+      "    {",
+      "        summe = summe + a.bestand;",
+      "    }",
+      "    return summe;",
+      "}"
      ],
      "errors": {
-      "4": "Liste wird nie erzeugt: rechnungen = new ArrayList<Rechnung>(); fehlt",
-      "7": "runde Klammern: add(r)",
-      "11": "size() statt length",
-      "13": "Doppelpunkt statt in: for (Rechnung r : rechnungen)"
+      "4": "Hinter new ArrayList<Artikel> fehlen die runden Klammern: new ArrayList<Artikel>()",
+      "8": "Die Summe muss einen Startwert haben: int summe = 0;",
+      "9": "In der for-each-Schleife steht ein Doppelpunkt: for (Artikel a : artikelListe)",
+      "11": "bestand ist im Artikel privat. Richtig: a.getBestand()"
      }
     },
     {
@@ -494,17 +584,19 @@ window.CONTENT["12.1-E15"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Was passiert bei add, wenn die Liste nie erzeugt wurde?"
+   "tips": [
+    "Prüfen Sie: Wird die Liste richtig angelegt? Hat die Summe einen Startwert? Stimmt der Schleifenkopf? Darf das Lager auf `bestand` zugreifen?",
+    "Zwei Fehler stecken im Konstruktor und in der Zeile `int summe;`. Suchen Sie in der Schleife weiter.",
+    "Fehler in den Zeilen 4 und 8. Im Schleifenkopf fehlt der Doppelpunkt, und `a.bestand` ist privat."
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 3/4: im Konstruktor `rechnungen = new ArrayList<Rechnung>();`",
-      "Zeile 7: `rechnungen.add(r);`",
-      "Zeile 11: `rechnungen.size()`",
-      "Zeile 13: `for (Rechnung r : rechnungen)`"
+      "Zeile 4: `new ArrayList<Artikel>()`",
+      "Zeile 8: `int summe = 0;`",
+      "Zeile 9: `for (Artikel a : artikelListe)`",
+      "Zeile 11: `summe = summe + a.getBestand();`"
      ]
     }
    ]
@@ -513,7 +605,7 @@ window.CONTENT["12.1-E15"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Die Offene-Posten-Liste von Frau Krüger",
+   "title": "Wie viele Artikel sind knapp?",
    "min": 10,
    "afb": "II",
    "vh": [
@@ -522,39 +614,84 @@ window.CONTENT["12.1-E15"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `zaehleOffen()`. Sie zählt die offenen Rechnungen. Testen Sie mit allen fünf Rechnungen aus der Liste (1033 und 1035 sind bezahlt).",
-    "s": "Ergänzen Sie die Methode `zaehleOffen()`, die die Anzahl der offenen Rechnungen liefert. Testen Sie in `BuchTest` mit allen fünf Rechnungen aus Frau Krügers Liste (1033 und 1035 sind bezahlt).",
-    "f": "Implementieren Sie `zaehleOffen()` und testen Sie mit dem vollständigen Datenbestand."
+    "e": "Schreiben Sie in Lager die Methode `zaehleKnappe()`. Sie zählt die Artikel, die knapp sind. Testen Sie: Es muss 1 herauskommen.",
+    "s": "Herr Lindner möchte wissen, wie viele Artikel nachbestellt werden müssen. Schreiben Sie in der Klasse Lager die Methode `zaehleKnappe()`, die die knappen Artikel zählt (`istKnapp()`). Mit den drei Artikeln aus LagerTest muss 1 herauskommen.",
+    "f": "Herr Lindner möchte wissen, wie viele Artikel nachbestellt werden müssen. Schreiben Sie in der Klasse Lager die Methode `zaehleKnappe()`, die die knappen Artikel zählt (`istKnapp()`). Mit den drei Artikeln aus LagerTest muss 1 herauskommen."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Methode und Ihr Test:",
+     "q": "Ihre Methode:",
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+int\\s+zaehleOffen\\s*\\(\\s*\\)",
-       "ok": "Methodenkopf",
-       "bad": "public int zaehleOffen()"
+       "re": "public\\s+int\\s+zaehleKnappe\\s*\\(\\s*\\)",
+       "ok": "Methodenkopf richtig",
+       "bad": "public int zaehleKnappe()"
       },
       {
-       "re": "!\\s*\\w+\\.isBezahlt\\s*\\(\\s*\\)",
-       "ok": "nur offene gezählt",
-       "bad": "if (!r.isBezahlt())"
+       "re": "int\\s+\\w+\\s*=\\s*0\\s*;",
+       "ok": "Zähler beginnt bei 0",
+       "bad": "int anzahl = 0;"
+      },
+      {
+       "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
+       "ok": "for-each über die Artikel",
+       "bad": "for (Artikel a : artikelListe)"
+      },
+      {
+       "re": "\\.istKnapp\\s*\\(\\s*\\)",
+       "ok": "istKnapp() gefragt",
+       "bad": "if (a.istKnapp())"
+      },
+      {
+       "re": "return\\s+\\w+\\s*;",
+       "ok": "Anzahl zurückgegeben",
+       "bad": "return anzahl;"
       }
      ],
-     "out": "Offene Rechnungen: 3\nOffen: 1008.53 Euro"
+     "fb": [
+      [
+       "getBestand\\s*\\(\\s*\\)\\s*<\\s*5",
+       "Das geht, aber der Artikel weiß selbst, ob er knapp ist: a.istKnapp()."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "Zähler-Muster aus der letzten Stunde, aber mit for-each.",
-    "Für bezahlte Rechnungen nach dem Hinzufügen bezahlen() aufrufen."
+   "tips": [
+    "Das ist das Zählmuster: Zähler bei 0 beginnen, jeden Artikel prüfen, bei Treffer um 1 erhöhen, am Ende zurückgeben.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public int zaehleKnappe()\n{\n    int anzahl = 0;\n    for (Artikel a : artikelListe)\n    {\n        if (___)\n        {\n            ___;\n        }\n    }\n    return anzahl;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Bedingung prüft den Artikel?"
+     },
+     {
+      "t": "code",
+      "code": "if (a.___())\n{\n    anzahl = anzahl + 1;\n}"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Zähler anlegen, mit for-each jeden Artikel prüfen, bei einem knappen Artikel den Zähler erhöhen und ihn nach der Schleife zurückgeben."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public int zaehleOffen()\n{\n    int anzahl = 0;\n    for (Rechnung r : rechnungen)\n    {\n        if (!r.isBezahlt())\n        {\n            anzahl = anzahl + 1;\n        }\n    }\n    return anzahl;\n}"
+     "code": "public int zaehleKnappe()\n{\n    int anzahl = 0;\n    for (Artikel a : artikelListe)\n    {\n        if (a.istKnapp())\n        {\n            anzahl = anzahl + 1;\n        }\n    }\n    return anzahl;\n}"
     }
    ]
   },
@@ -562,33 +699,133 @@ window.CONTENT["12.1-E15"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Die größte offene Rechnung",
+   "title": "Der Artikel mit dem größten Bestand",
    "min": 8,
    "afb": "III",
    "vh": [
     3
    ],
-   "pc": true,
    "x": {
-    "e": "Schreiben Sie `groessteOffene()`. Sie gibt die offene Rechnung mit dem höchsten Betrag zurück.",
-    "s": "Schreiben Sie die Methode `groessteOffene()`, die die offene Rechnung mit dem höchsten Betrag zurückgibt (oder null, wenn alles bezahlt ist).",
-    "f": "Implementieren Sie `groessteOffene()` (Maximumsuche über Objekte, Rückgabe null bei leerer Treffermenge)."
+    "e": "Bauen Sie die Methode `groessterBestand()`. Sie gibt den Artikel mit dem größten Bestand zurück. Zwei Bausteine passen nicht.",
+    "s": "Setzen Sie die Methode `groessterBestand()` zusammen. Sie liefert den Artikel mit dem größten Bestand. Zwei Bausteine sind Ablenker.",
+    "f": "Setzen Sie die Methode `groessterBestand()` zusammen. Sie liefert den Artikel mit dem größten Bestand. Zwei Bausteine sind Ablenker."
    },
    "items": [
     {
      "id": "a",
-     "type": "open",
+     "type": "dd",
      "lbl": null,
-     "q": "Ihre Methode:"
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Methode in der Klasse Lager",
+       "head": "public Artikel groessterBestand()\n{",
+       "foot": "}",
+       "want": [
+        "    Artikel bester = artikelListe.get(0);",
+        "    for (Artikel a : artikelListe)",
+        "    {",
+        "        if (a.getBestand() > bester.getBestand())",
+        "        {",
+        "            bester = a;",
+        "        }",
+        "    }",
+        "    return bester;"
+       ],
+       "ord": true,
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "    Artikel bester = artikelListe.get(0);"
+      },
+      {
+       "id": "p1",
+       "x": "    for (Artikel a : artikelListe)"
+      },
+      {
+       "id": "p2",
+       "x": "    {"
+      },
+      {
+       "id": "p3",
+       "x": "        if (a.getBestand() > bester.getBestand())"
+      },
+      {
+       "id": "p4",
+       "x": "        {"
+      },
+      {
+       "id": "p5",
+       "x": "            bester = a;"
+      },
+      {
+       "id": "p6",
+       "x": "        }"
+      },
+      {
+       "id": "p7",
+       "x": "    }"
+      },
+      {
+       "id": "p8",
+       "x": "    return bester;"
+      },
+      {
+       "id": "d0",
+       "x": "    Artikel bester = 0;",
+       "why": "bester ist ein Artikel, keine Zahl. Beginnen Sie mit dem ersten Artikel der Liste."
+      },
+      {
+       "id": "d1",
+       "x": "            return a;",
+       "why": "Dann endet die Methode beim ersten Artikel, der größer ist als der erste – nicht beim größten."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "type": "open",
+     "lbl": "b",
+     "q": "Was passiert, wenn das Lager leer ist? Wie könnte man das abfangen?",
+     "core": false
     }
    ],
-   "hints": [
-    "Merken Sie sich die bisher größte Rechnung in einer Variablen `Rechnung max = null;`."
+   "tips": [
+    "Das ist das Maximum-Muster aus der letzten Lerneinheit – nur merkt man sich den ganzen Artikel statt einer Zahl.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Artikel bester = ___;\nfor (Artikel a : artikelListe)\n{\n    if (___)\n    {\n        bester = a;\n    }\n}\nreturn ___;"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Womit vergleicht man?"
+     },
+     {
+      "t": "code",
+      "code": "if (a.getBestand() > ___)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public Rechnung groessteOffene()\n{\n    Rechnung max = null;\n    for (Rechnung r : rechnungen)\n    {\n        if (!r.isBezahlt() && (max == null || r.getBetrag() > max.getBetrag()))\n        {\n            max = r;\n        }\n    }\n    return max;\n}"
+     "code": "public Artikel groessterBestand()\n{\n    Artikel bester = artikelListe.get(0);\n    for (Artikel a : artikelListe)\n    {\n        if (a.getBestand() > bester.getBestand())\n        {\n            bester = a;\n        }\n    }\n    return bester;\n}"
+    },
+    {
+     "t": "p",
+     "x": "b) Bei einer leeren Liste gibt es `get(0)` nicht – das Programm bricht ab. Abhilfe: vorher prüfen, zum Beispiel `if (artikelListe.size() == 0) { return null; }`."
     }
    ]
   },
@@ -603,25 +840,49 @@ window.CONTENT["12.1-E15"] = {
     5
    ],
    "x": {
-    "e": "Wann geht for-each nicht? Geben Sie ein Beispiel.",
-    "s": "Nennen Sie eine Aufgabe, bei der for-each nicht reicht, und begründen Sie.",
-    "f": "Beurteilen Sie Grenzen der for-each-Schleife."
+    "e": "Wann reicht for-each nicht? Wählen Sie aus und begründen Sie.",
+    "s": "Entscheiden Sie, bei welcher Aufgabe for-each nicht ausreicht, und begründen Sie.",
+    "f": "Entscheiden Sie, bei welcher Aufgabe for-each nicht ausreicht, und begründen Sie."
    },
    "items": [
     {
      "id": "a",
+     "type": "mc",
+     "lbl": "a",
+     "q": "Bei welcher Aufgabe braucht man den Index?",
+     "opts": [
+      "Nur jeden zweiten Artikel anzeigen.",
+      "Alle Artikel anzeigen.",
+      "Den Gesamtbestand berechnen.",
+      "Die knappen Artikel zählen."
+     ],
+     "a": [
+      0
+     ],
+     "why": [
+      null,
+      "Dafür reicht for-each: Jeder Artikel wird einmal angezeigt.",
+      "Dafür reicht for-each: Jeder Bestand wird einmal addiert.",
+      "Dafür reicht for-each: Jeder Artikel wird einmal geprüft."
+     ]
+    },
+    {
+     "id": "b",
      "type": "open",
-     "lbl": null,
-     "q": "Ihre Antwort:"
+     "lbl": "b",
+     "q": "Begründen Sie Ihre Wahl.",
+     "core": false
     }
    ],
-   "hints": [
-    "Braucht man manchmal den Index?"
+   "tips": [
+    "for-each gibt Ihnen jeden Artikel, aber nicht seine Position in der Liste.",
+    "Bei drei Aufgaben wird jeder Artikel genau einmal gebraucht. Bei welcher kommt es auf die Position an?",
+    "„Jeder zweite“ heißt: Index 0, 2, 4 … – dafür braucht man eine Zählschleife mit get(i)."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "Wenn man den Index braucht, etwa „Position 3 von 5“ ausgeben oder ein Element über `remove(i)` entfernen, ist die Zählschleife mit `get(i)` nötig. Zum reinen Durchlaufen ist for-each einfacher und sicherer."
+     "x": "a) Nur jeden zweiten Artikel anzeigen. b) Dafür braucht man die Position (den Index): `for (int i = 0; i < artikelListe.size(); i = i + 2)` mit `artikelListe.get(i)`. for-each liefert nur die Artikel, nicht ihre Position."
     }
    ]
   }
@@ -629,12 +890,12 @@ window.CONTENT["12.1-E15"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Wie fügt man eine Rechnung hinzu?",
+   "q": "Wie fügt man einen Artikel a zur Liste hinzu?",
    "opts": [
-    "rechnungen.add(r);",
-    "rechnungen[r];",
-    "rechnungen.length = r;",
-    "add(rechnungen, r);"
+    "liste.add(a);",
+    "liste[0] = a;",
+    "liste.length = a;",
+    "add(liste, a);"
    ],
    "a": [
     0
@@ -645,48 +906,48 @@ window.CONTENT["12.1-E15"] = {
    "type": "mc",
    "q": "Wie viele Einträge hat die Liste?",
    "opts": [
-    "rechnungen.size()",
-    "rechnungen.length",
-    "rechnungen.count",
-    "size(rechnungen)"
+    "liste.size()",
+    "liste.length",
+    "liste.count",
+    "size(liste)"
    ],
    "a": [
     0
    ],
-   "expl": "size()"
+   "expl": "size() bei der ArrayList."
   },
   {
    "type": "mc",
-   "q": "Was bedeutet `for (Rechnung r : rechnungen)`?",
+   "q": "Was fehlt, wenn `artikelListe.add(a)` mit einer NullPointerException abbricht?",
    "opts": [
-    "für jede Rechnung r in der Liste",
-    "für die Rechnung mit Index r",
-    "nur für die erste Rechnung",
-    "für alle bezahlten Rechnungen"
-   ],
-   "a": [
-    0
-   ],
-   "expl": "for-each."
-  },
-  {
-   "type": "mc",
-   "q": "Was fehlt, wenn `add` eine NullPointerException wirft?",
-   "opts": [
-    "Die Liste wurde nie mit new erzeugt.",
-    "import fehlt.",
-    "Die Rechnung ist bezahlt.",
+    "Der Konstruktor legt die Liste nicht mit new an.",
+    "Der import fehlt.",
+    "Der Artikel hat keinen Lieferanten.",
     "for-each fehlt."
    ],
    "a": [
     0
    ],
-   "expl": "Liste im Konstruktor erzeugen."
+   "expl": "Ohne new ist die Liste null."
+  },
+  {
+   "type": "mc",
+   "q": "Was macht `for (Artikel a : artikelListe)`?",
+   "opts": [
+    "Sie nimmt nacheinander jeden Artikel der Liste.",
+    "Sie zählt von 0 bis 10.",
+    "Sie legt eine neue Liste an.",
+    "Sie löscht alle Artikel."
+   ],
+   "a": [
+    0
+   ],
+   "expl": "for-each."
   }
  ],
  "reflexion": {
-  "q": "Warum ist die ArrayList für das Rechnungsbuch besser als ein Array?",
-  "a": "Jeden Tag kommen Rechnungen dazu; die Anzahl steht vorher nicht fest. Die ArrayList wächst mit, ein Array hätte eine feste Länge."
+  "q": "Warum passt eine ArrayList besser zum Lager als ein Array?",
+  "a": "Das Sortiment ändert sich: Neue Artikel kommen dazu, andere fallen weg. Eine ArrayList wächst mit, ein Array hat eine feste Länge."
  },
  "eigen": true,
  "bild": {

@@ -10,7 +10,7 @@
     { id: "J2", titel: "Java-Programme: Ausgabe und Eingabe", s: ["12.1-E03", "12.1-E04"] },
     { id: "J3", titel: "Methoden und Datenkapselung", s: ["12.1-E07", "12.1-E08", "12.1-E09"] },
     { id: "J4", titel: "Kontrollstrukturen", s: ["12.1-E10", "12.1-E11", "12.1-E12", "12.1-E12b"] },
-    { id: "J5", titel: "Listen von Rechnungen: Arrays und ArrayList", s: ["12.1-E13", "12.1-E21", "12.1-E15", "12.1-E16", "12.1-E14"] },
+    { id: "J5", titel: "Lagerverwaltung: Assoziation, Arrays und ArrayList", s: ["12.1-E13", "12.1-E21", "12.1-E15", "12.1-E16", "12.1-E14"] },
     { id: "J6", titel: "Vererbung", s: ["12.1-E17", "12.1-E18"] },
     { id: "J7", titel: "Robuste Programme und Oberflächen", s: ["12.1-E19", "12.1-E20"] },
     { id: "D1", titel: "Datenbankentwurf", s: ["12.2-E01", "12.2-E02", "12.2-E03", "12.2-E04", "12.2-E05"] },

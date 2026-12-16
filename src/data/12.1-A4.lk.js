@@ -1,7 +1,7 @@
 /* 12.1-A4 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-A4"] = {
- "ziel": "Die Lernenden weisen nach, dass das Rechnungsbuch die vereinbarten Anforderungen erfüllt, und erklären Assoziation, Liste, Suche und Filter im Rahmen der Abnahme.",
+ "ziel": "Die Lernenden weisen nach, dass die Lagerverwaltung die vereinbarten Anforderungen erfüllt, testen auch den Fehlerfall und erklären Assoziation, ArrayList und Suche im Rahmen der Abnahme.",
  "ablauf": [
   {
    "l": "Code des Tages",
@@ -36,6 +36,6 @@ window.LEHRKRAFT["12.1-A4"] = {
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
  "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
- "stolpersteine": "Summen nicht nachgerechnet. null-Fall nicht getestet (vertippte Nummer). Assoziation als „Kunde in der Rechnung gespeichert“ beschrieben statt als Verweis.",
+ "stolpersteine": "Bestand nach dem Auslagern falsch nachgerechnet (2099 doch abgezogen). Assoziation als „Kopie des Lieferanten“ erklärt – Verweis betonen. Negativer Bestand bei zu großer Menge wird nicht als Mangel erkannt.",
  "qa": []
 };

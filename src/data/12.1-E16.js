@@ -1,16 +1,15 @@
 /* 12.1-E16 (erzeugt mit tools/reihen/r4.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E16"] = {
- "situation": "Eine Zahlung geht ein – welche Rechnung war das?",
+ "situation": "Ein Lieferschein kommt: 5 Barcode-Scanner gehen raus.",
  "ziel": {
-  "e": "Am Ende der Stunde findet Ihr Rechnungsbuch eine Rechnung über ihre Nummer und markiert sie als bezahlt.",
-  "s": "Am Ende der Stunde können Sie in einer Liste nach einer Rechnung suchen, sie aktualisieren und mit null umgehen, wenn nichts gefunden wird.",
-  "f": "Am Ende der Stunde können Sie lineare Suche implementieren, gefundene Objekte verändern, den Fall „nicht gefunden“ (null) behandeln und gefiltert ausgeben."
+  "e": "Am Ende der Lerneinheit findet Ihr Lager einen Artikel über seine Nummer und bucht den Warenausgang.",
+  "s": "Am Ende der Lerneinheit können Sie in einer Liste nach einem Artikel suchen, ihn aktualisieren, mit null umgehen und eine gefilterte Nachbestellliste ausgeben."
  },
  "ichkann": [
-  "Ich kann eine Rechnung in einer Liste über ihre Nummer suchen.",
+  "Ich kann einen Artikel in einer Liste über seine Nummer suchen.",
   "Ich kann mit `null` prüfen, ob etwas gefunden wurde.",
-  "Ich kann alle offenen Rechnungen eines Kunden ausgeben."
+  "Ich kann alle knappen Artikel eines Lieferanten ausgeben."
  ],
  "begriffe": [
   "ArrayList",
@@ -20,48 +19,60 @@ window.CONTENT["12.1-E16"] = {
  "einstieg": [
   {
    "id": "a",
-   "type": "field",
+   "type": "mc",
    "lbl": "a",
-   "q": "Wie viele offene Rechnungen hat Frau Krügers Liste (1033 und 1035 bezahlt)?",
-   "num": 3
+   "q": "Was liefert `a.getLieferant().getFirma()`?",
+   "opts": [
+    "den Firmennamen des Lieferanten von Artikel a",
+    "die Artikelnummer",
+    "das Lieferant-Objekt",
+    "nichts, weil getFirma() void ist"
+   ],
+   "a": [
+    0
+   ]
   },
   {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Auf dem Kontoauszug steht „RE 1032 Zweirad Brenner“. Wie gehen Sie in einer Papierliste vor, um die Rechnung zu finden?"
+   "q": {
+    "e": "Herr Lindner sucht im Regal den Karton mit der Nummer 2002. Wie geht er vor? Was macht er, wenn es die Nummer gar nicht gibt?",
+    "s": "Herr Lindner sucht im Regal den Karton mit der Artikelnummer 2002. Beschreiben Sie sein Vorgehen – auch für den Fall, dass es die Nummer gar nicht gibt.",
+    "f": "Herr Lindner sucht im Regal den Karton mit der Artikelnummer 2002. Beschreiben Sie sein Vorgehen – auch für den Fall, dass es die Nummer gar nicht gibt."
+   }
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) 3",
-    "b) Von oben nach unten jede Zeile ansehen, bis die Nummer passt – dann abhaken."
+    "a) den Firmennamen des Lieferanten von Artikel a",
+    "b) Er schaut einen Karton nach dem anderen an, bis die Nummer passt. Ist er am Ende angekommen, ohne sie zu finden, gibt es den Artikel nicht."
    ]
   }
  ],
  "info": [
   {
-   "title": "Suchen: Schritt für Schritt durch die Liste",
+   "title": "Einen Artikel über seine Nummer finden",
    "blocks": [
     {
      "t": "code",
-     "code": "\n    public Rechnung suche(int nummer)\n    {\n        for (Rechnung r : rechnungen)\n        {\n            if (r.getNummer() == nummer)\n            {\n                return r;\n            }\n        }\n        return null;\n    }\n",
-     "title": "neue Methode in Rechnungsbuch"
+     "code": "public Artikel suche(int artikelnr)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (a.getArtikelnr() == artikelnr)\n        {\n            return a;\n        }\n    }\n    return null;\n}",
+     "title": "in Lager"
     },
     {
      "t": "ul",
      "items": [
       {
-       "e": "Die Schleife schaut jede Rechnung an. Passt die Nummer, gibt `return r;` sie sofort zurück.",
-       "s": "Die Schleife prüft jede Rechnung. Passt die Nummer, gibt `return r;` die Rechnung sofort zurück – die Suche ist beendet.",
-       "f": "Lineare Suche: sequenzieller Vergleich, vorzeitiger Abbruch mit return beim Treffer."
+       "e": "Die Schleife schaut jeden Artikel an. Passt die Nummer, gibt `return a;` ihn sofort zurück. Die Methode ist dann fertig.",
+       "s": "Die Schleife prüft jeden Artikel. Passt die Nummer, gibt `return a;` den Artikel sofort zurück – die Methode endet damit.",
+       "f": "Die Schleife prüft jeden Artikel. Passt die Nummer, gibt `return a;` den Artikel sofort zurück – die Methode endet damit."
       },
       {
-       "e": "Kommt keine passende Rechnung, gibt die Methode `null` zurück. `null` heißt: kein Objekt.",
-       "s": "Wird keine passende Rechnung gefunden, liefert die Methode `null` – das bedeutet „kein Objekt“.",
-       "f": "Bei erfolgloser Suche wird `null` zurückgegeben."
+       "e": "Hat kein Artikel gepasst, kommt `return null;` nach der Schleife. `null` heißt: **kein Objekt**.",
+       "s": "Erst wenn **alle** Artikel geprüft sind und keiner passt, folgt nach der Schleife `return null;`. `null` bedeutet: Hier ist **kein Objekt**.",
+       "f": "Erst wenn **alle** Artikel geprüft sind und keiner passt, folgt nach der Schleife `return null;`. `null` bedeutet: Hier ist **kein Objekt**."
       }
      ]
     },
@@ -69,141 +80,123 @@ window.CONTENT["12.1-E16"] = {
      "t": "box",
      "kind": "merke",
      "x": {
-      "e": "Erst prüfen, dann benutzen: `if (r != null)`.",
-      "s": "Ein Ergebnis, das `null` sein kann, prüft man vor der Benutzung: `if (r != null)`. Sonst bricht das Programm mit einer **NullPointerException** ab.",
-      "f": "Rückgabewerte, die null sein können, sind vor der Dereferenzierung zu prüfen (NullPointerException)."
+      "e": "Suchen: jeden Artikel prüfen. Nichts gefunden: null.",
+      "s": "**Lineare Suche:** jedes Element der Reihe nach prüfen. Bei einem Treffer wird es zurückgegeben, sonst nach der Schleife `null`.",
+      "f": "**Lineare Suche:** jedes Element der Reihe nach prüfen. Bei einem Treffer wird es zurückgegeben, sonst nach der Schleife `null`."
      }
     }
    ]
   },
   {
-   "title": "Aktualisieren: als bezahlt markieren",
+   "title": "Finden und ändern: den Warenausgang buchen",
    "blocks": [
     {
      "t": "code",
-     "code": "    public void bezahlen(int nummer)\n    {\n        Rechnung r = suche(nummer);\n        if (r != null)\n        {\n            r.bezahlen();\n        }\n        else\n        {\n            System.out.println(\"Rechnung \" + nummer + \" nicht gefunden.\");\n        }\n    }\n",
-     "title": "neue Methode in Rechnungsbuch"
+     "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n    else\n    {\n        System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");\n    }\n}",
+     "title": "in Lager"
     },
     {
      "t": "p",
      "x": {
-      "e": "`bezahlen(nummer)` benutzt `suche`. Die gefundene Rechnung wird direkt geändert. Sie steht ja in der Liste.",
-      "s": "`bezahlen(int nummer)` nutzt `suche`. Die gefundene Rechnung wird **direkt in der Liste** geändert, denn `r` verweist auf dasselbe Objekt.",
-      "f": "Die gefundene Referenz zeigt auf das Listenobjekt; die Zustandsänderung wirkt unmittelbar."
+      "e": "Erst wird gesucht. Nur wenn etwas gefunden wurde (`a != null`), wird ausgelagert. Sonst kommt eine Meldung.",
+      "s": "Erst wird der Artikel gesucht. Nur wenn die Suche etwas gefunden hat (`a != null`), wird der Bestand verringert – sonst meldet das Lager die unbekannte Nummer.",
+      "f": "Erst wird der Artikel gesucht. Nur wenn die Suche etwas gefunden hat (`a != null`), wird der Bestand verringert – sonst meldet das Lager die unbekannte Nummer."
      }
     },
     {
-     "t": "seq",
-     "objs": [
-      "main",
-      "rb : Rechnungsbuch",
-      "r : Rechnung"
-     ],
-     "msgs": [
+     "t": "box",
+     "kind": "achtung",
+     "x": {
+      "e": "Ohne die Prüfung stürzt das Programm bei einer falschen Nummer ab (**NullPointerException**).",
+      "s": "Ohne die Prüfung auf null würde bei einer unbekannten Nummer `null.auslagern(menge)` aufgerufen – das Programm bricht mit einer **NullPointerException** ab.",
+      "f": "Ohne die Prüfung auf null würde bei einer unbekannten Nummer `null.auslagern(menge)` aufgerufen – das Programm bricht mit einer **NullPointerException** ab."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Filtern: die Nachbestellliste",
+   "blocks": [
+    {
+     "t": "code",
+     "code": "public void knappeVonLieferant(String firma)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (a.istKnapp() && a.getLieferant().getFirma().equals(firma))\n        {\n            a.anzeigen();\n        }\n    }\n}",
+     "title": "in Lager"
+    },
+    {
+     "t": "ul",
+     "items": [
       {
-       "a": 0,
-       "b": 1,
-       "m": "bezahlen(1032)"
+       "e": "`&&` heißt „und“: Der Artikel muss knapp sein **und** vom richtigen Lieferanten kommen.",
+       "s": "`&&` verknüpft zwei Bedingungen: Der Artikel muss knapp sein **und** vom gesuchten Lieferanten kommen.",
+       "f": "`&&` verknüpft zwei Bedingungen: Der Artikel muss knapp sein **und** vom gesuchten Lieferanten kommen."
       },
       {
-       "a": 1,
-       "b": 1,
-       "m": "suche(1032)"
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "getNummer()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "1032",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "bezahlen()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 0,
-       "m": "",
-       "ret": true
+       "e": "Texte vergleicht man mit `equals`, nicht mit `==`.",
+       "s": "Texte (Strings) vergleicht man mit `equals`, nicht mit `==`. `==` prüft nur, ob es dasselbe Objekt ist.",
+       "f": "Texte (Strings) vergleicht man mit `equals`, nicht mit `==`. `==` prüft nur, ob es dasselbe Objekt ist."
       }
-     ],
-     "cap": "Ablauf von rb.bezahlen(1032) als Sequenzdiagramm (vereinfacht)"
+     ]
     }
    ]
   },
   {
-   "title": "Filtern: offene Rechnungen eines Kunden",
+   "title": "Testen",
    "blocks": [
     {
      "t": "code",
-     "code": "    public void offeneFuerKunde(String firma)\n    {\n        for (Rechnung r : rechnungen)\n        {\n            if (!r.isBezahlt() && r.getKunde().getFirma().equals(firma))\n            {\n                r.anzeigen();\n            }\n        }\n    }",
-     "title": "neue Methode in Rechnungsbuch"
-    },
-    {
-     "t": "p",
-     "x": {
-      "e": "`&&` heißt: beides muss stimmen. Texte vergleicht man mit `equals`.",
-      "s": "`&&` verbindet zwei Bedingungen: nicht bezahlt **und** passender Kunde. Den Namen vergleicht man mit `equals`.",
-      "f": "Konjunktion zweier Bedingungen; inhaltlicher String-Vergleich mit equals."
-     }
+     "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\n        Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\n        lager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\n        lager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\n        System.out.println(\"Bestand: \" + lager.gesamtBestand() + \" Stück\");\n        lager.auslagern(2001, 5);\n        lager.auslagern(2099, 1);\n        System.out.println(\"Bestand: \" + lager.gesamtBestand() + \" Stück\");\n        lager.knappeVonLieferant(\"Printwerk AG\");\n    }\n}",
+     "title": "LagerTest.java",
+     "out": "Bestand: 51 Stück\nArtikel 2099 nicht gefunden.\nBestand: 46 Stück\n2002 | Etikettendrucker | 3 Stück | Printwerk AG"
     },
     {
      "t": "uml",
      "classes": [
       {
-       "name": "Rechnungsbuch",
+       "name": "Lager",
        "attrs": [
-        "- rechnungen : ArrayList<Rechnung>"
+        "- artikelListe : ArrayList<Artikel>"
        ],
        "meths": [
-        "+ hinzufuegen(r : Rechnung) : void",
+        "+ Lager()",
+        "+ hinzufuegen(a : Artikel) : void",
         "+ getAnzahl() : int",
         "+ alleAnzeigen() : void",
-        "+ summeOffen() : double",
-        "+ suche(nummer : int) : Rechnung",
-        "+ bezahlen(nummer : int) : void",
-        "+ offeneFuerKunde(firma : String) : void"
+        "+ gesamtBestand() : int",
+        "+ suche(artikelnr : int) : Artikel",
+        "+ auslagern(artikelnr : int, menge : int) : void",
+        "+ knappeVonLieferant(firma : String) : void"
        ]
       },
       {
-       "name": "Rechnung",
+       "name": "Artikel",
        "attrs": [
-        "- nummer : int",
-        "- betrag : double",
-        "- bezahlt : boolean",
-        "- kunde : Kunde"
+        "- artikelnr : int",
+        "- bezeichnung : String",
+        "- bestand : int",
+        "- lieferant : Lieferant"
        ],
        "meths": [
-        "+ Rechnung(nummer : int, betrag : double, kunde : Kunde)",
-        "+ getBetrag() : double",
-        "+ isBezahlt() : boolean",
-        "+ getKunde() : Kunde",
-        "+ bezahlen() : void",
+        "+ Artikel(artikelnr : int, bezeichnung : String, bestand : int, lieferant : Lieferant)",
+        "+ getArtikelnr() : int",
+        "+ getBestand() : int",
+        "+ getLieferant() : Lieferant",
+        "+ istKnapp() : boolean",
+        "+ auslagern(menge : int) : void",
         "+ anzeigen() : void"
        ]
       },
       {
-       "name": "Kunde",
+       "name": "Lieferant",
        "attrs": [
-        "- kundennr : int",
+        "- nummer : int",
         "- firma : String",
         "- ort : String"
        ],
        "meths": [
-        "+ Kunde(kundennr : int, firma : String, ort : String)",
-        "+ getFirma() : String"
+        "+ Lieferant(nummer : int, firma : String, ort : String)",
+        "+ getFirma() : String",
+        "+ getOrt() : String",
+        "+ setOrt(ort : String) : void"
        ]
       }
      ],
@@ -224,10 +217,10 @@ window.CONTENT["12.1-E16"] = {
        "dir": true,
        "la": "*",
        "lb": "1",
-       "label": "gehört zu"
+       "label": "kommt von"
       }
      ],
-     "cap": "Das fertige Rechnungsbuch"
+     "cap": "Die fertige Lagerverwaltung"
     }
    ]
   }
@@ -244,40 +237,56 @@ window.CONTENT["12.1-E16"] = {
     1
    ],
    "x": {
-    "e": "In der Liste stehen 1031, 1032, 1034. Gesucht wird 1034.",
-    "s": "Das Rechnungsbuch enthält 1031, 1032 und 1034. Gesucht wird `suche(1034)`.",
-    "f": "Analysieren Sie `suche(1034)` bei den Einträgen 1031, 1032, 1034."
+    "e": "Im Lager stehen die Artikel 2001, 2002 und 2003 – in dieser Reihenfolge.",
+    "s": "Das Lager enthält die Artikel 2001, 2002 und 2003 in dieser Reihenfolge. Verfolgen Sie die Suche.",
+    "f": "Das Lager enthält die Artikel 2001, 2002 und 2003 in dieser Reihenfolge. Verfolgen Sie die Suche."
    },
    "items": [
     {
      "id": "a",
      "type": "field",
      "lbl": "a",
-     "q": "Wie viele Rechnungen werden angeschaut?",
-     "num": 3
+     "q": "Wie viele Artikel prüft `suche(2002)`?",
+     "num": 2
     },
     {
      "id": "b",
-     "type": "mc",
+     "type": "field",
      "lbl": "b",
-     "q": "Was liefert `suche(1099)`?",
+     "q": "Wie viele Artikel prüft `suche(2099)`?",
+     "num": 3
+    },
+    {
+     "id": "c",
+     "type": "mc",
+     "lbl": "c",
+     "q": "Was liefert `suche(2099)`?",
      "opts": [
       "null",
-      "die letzte Rechnung",
-      "0"
+      "0",
+      "den letzten Artikel, 2003",
+      "eine Fehlermeldung"
      ],
      "a": [
       0
+     ],
+     "why": [
+      null,
+      "Die Methode liefert einen Artikel oder null – keine Zahl.",
+      "Der letzte Artikel hat nicht die Nummer 2099. Wird nichts gefunden, kommt null.",
+      "suche gibt selbst nichts aus. Sie liefert null zurück."
      ]
     }
    ],
-   "hints": [
-    "Die Suche hört beim Treffer auf."
+   "tips": [
+    "Die Schleife beginnt beim ersten Artikel. Bei einem Treffer endet die Methode sofort.",
+    "suche(2002): 2001 passt nicht, 2002 passt – Schluss. suche(2099): Passt einer der drei?",
+    "Bei 2099 werden alle drei Artikel geprüft. Danach steht `return null;`."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "a) drei – der Treffer ist die letzte. b) null"
+     "x": "a) 2 (2001, dann 2002 – Treffer) b) 3 (alle) c) null"
     }
    ]
   },
@@ -285,46 +294,123 @@ window.CONTENT["12.1-E16"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Lückencode: suche",
+   "title": "Die Suche zusammensetzen",
    "min": 5,
    "afb": "I",
    "vh": [
     3
    ],
-   "produkt": true,
    "x": {
-    "e": "Füllen Sie die Lücken.",
-    "s": "Ergänzen Sie die Lücken.",
-    "f": "Vervollständigen Sie die Suche."
+    "e": "Bauen Sie die Methode `suche`. Drei Bausteine passen nicht.",
+    "s": "Setzen Sie die Methode `suche` aus den Bausteinen zusammen. Drei Bausteine sind Ablenker.",
+    "f": "Setzen Sie die Methode `suche` aus den Bausteinen zusammen. Drei Bausteine sind Ablenker."
    },
    "items": [
     {
      "id": "a",
-     "type": "gaps",
-     "code": "public Rechnung suche(int nummer)\n{\n    for (Rechnung r ⟦⟧ rechnungen)\n    {\n        if (r.getNummer() ⟦⟧ nummer)\n        {\n            return ⟦⟧;\n        }\n    }\n    return ⟦⟧;\n}",
-     "gaps": [
-      [
-       ":"
-      ],
-      [
-       "=="
-      ],
-      [
-       "r"
-      ],
-      [
-       "null"
-      ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Methode in der Klasse Lager",
+       "head": "public Artikel suche(int artikelnr)\n{",
+       "foot": "}",
+       "want": [
+        "    for (Artikel a : artikelListe)",
+        "    {",
+        "        if (a.getArtikelnr() == artikelnr)",
+        "        {",
+        "            return a;",
+        "        }",
+        "    }",
+        "    return null;"
+       ],
+       "ord": true,
+       "ordWhy": "`return null;` steht nach der Schleife – erst wenn alle Artikel geprüft sind.",
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "    for (Artikel a : artikelListe)"
+      },
+      {
+       "id": "p1",
+       "x": "    {"
+      },
+      {
+       "id": "p2",
+       "x": "        if (a.getArtikelnr() == artikelnr)"
+      },
+      {
+       "id": "p3",
+       "x": "        {"
+      },
+      {
+       "id": "p4",
+       "x": "            return a;"
+      },
+      {
+       "id": "p5",
+       "x": "        }"
+      },
+      {
+       "id": "p6",
+       "x": "    }"
+      },
+      {
+       "id": "p7",
+       "x": "    return null;"
+      },
+      {
+       "id": "d0",
+       "x": "        if (a.getArtikelnr() = artikelnr)",
+       "why": "`=` speichert einen Wert. Zum Vergleichen braucht man `==`."
+      },
+      {
+       "id": "d1",
+       "x": "    for (Artikel a ; artikelListe)",
+       "why": "In der for-each-Schleife steht ein Doppelpunkt: `for (Artikel a : artikelListe)`."
+      },
+      {
+       "id": "d2",
+       "x": "            return artikelnr;",
+       "why": "Die Methode liefert den Artikel, nicht seine Nummer. Der Rückgabetyp ist `Artikel`."
+      }
      ]
     }
    ],
-   "hints": [
-    "Zahlen vergleicht man mit ==."
+   "tips": [
+    "Außen die for-each-Schleife, darin die Prüfung. `return null;` kommt ganz am Ende.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "for (Artikel a : artikelListe)\n{\n    if (___)\n    {\n        return ___;\n    }\n}\nreturn ___;"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Bedingung prüft die Nummer?"
+     },
+     {
+      "t": "code",
+      "code": "if (a.getArtikelnr() ___ artikelnr)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public Rechnung suche(int nummer)\n    {\n        for (Rechnung r : rechnungen)\n        {\n            if (r.getNummer() == nummer)\n            {\n                return r;\n            }\n        }\n        return null;\n    }"
+     "code": "public Artikel suche(int artikelnr)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (a.getArtikelnr() == artikelnr)\n        {\n            return a;\n        }\n    }\n    return null;\n}"
     }
    ]
   },
@@ -332,7 +418,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Suchen und bezahlen in BlueJ",
+   "title": "Suchen und auslagern in BlueJ",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -341,9 +427,9 @@ window.CONTENT["12.1-E16"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `suche` und `bezahlen` in Ihr Rechnungsbuch. Testen Sie: bezahlen(1032), dann summeOffen().",
-    "s": "Ergänzen Sie `suche(int nummer)` und `bezahlen(int nummer)`. Testen Sie in `BuchTest`: offene Summe, dann `bezahlen(1032)`, `bezahlen(1099)` und wieder die offene Summe.",
-    "f": "Implementieren Sie `suche` und `bezahlen` und testen Sie mit vorhandener und nicht vorhandener Nummer."
+    "e": "Schreiben Sie `suche` und `auslagern` in Ihr Lager. Testen Sie: auslagern(2001, 5), dann gesamtBestand(). Probieren Sie auch die Nummer 2099.",
+    "s": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099.",
+    "f": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099."
    },
    "items": [
     {
@@ -353,31 +439,82 @@ window.CONTENT["12.1-E16"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+Rechnung\\s+suche\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "ok": "suche liefert eine Rechnung",
-       "bad": "public Rechnung suche(int nummer)"
+       "re": "public\\s+Artikel\\s+suche\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "ok": "suche liefert einen Artikel",
+       "bad": "public Artikel suche(int artikelnr)"
       },
       {
        "re": "return\\s+null\\s*;",
-       "ok": "return null bei keinem Treffer",
+       "ok": "return null, wenn nichts gefunden",
        "bad": "return null; nach der Schleife"
+      },
+      {
+       "re": "public\\s+void\\s+auslagern\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "ok": "auslagern mit Nummer und Menge",
+       "bad": "public void auslagern(int artikelnr, int menge)"
       },
       {
        "re": "!=\\s*null",
        "ok": "Prüfung auf null",
-       "bad": "if (r != null)"
+       "bad": "if (a != null)"
       }
      ],
-     "out": "Offen: 1008.53 Euro\nRechnung 1099 nicht gefunden.\nOffen: 546.21 Euro"
+     "fb": [
+      [
+       "getArtikelnr\\s*\\(\\s*\\)\\s*=\\s*[^=]",
+       "Zum Vergleichen braucht man `==`."
+      ],
+      [
+       "suche\\s*\\([^)]*\\)\\s*\\.\\s*auslagern",
+       "Prüfen Sie erst, ob suche etwas gefunden hat. Sonst stürzt das Programm bei einer falschen Nummer ab."
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ getestet:",
+     "list": [
+      "auslagern(2001, 5): Bestand von 2001 ist danach 3",
+      "gesamtBestand() liefert danach 46",
+      "auslagern(2099, 1) meldet: Artikel 2099 nicht gefunden."
+     ]
     }
    ],
-   "hints": [
-    "Übernehmen Sie die Methoden aus der Information."
+   "tips": [
+    "Beide Methoden stehen in der Information. suche kommt vor auslagern, weil auslagern suche benutzt.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst von auslagern:"
+     },
+     {
+      "t": "code",
+      "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = ___;\n    if (___)\n    {\n        a.auslagern(menge);\n    }\n    else\n    {\n        System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Erst suchen, dann prüfen:"
+     },
+     {
+      "t": "code",
+      "code": "Artikel a = suche(artikelnr);\nif (a ___ null)"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "suche durchläuft die Liste und liefert den Artikel oder null. auslagern sucht zuerst und lagert nur aus, wenn etwas gefunden wurde."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public Rechnung suche(int nummer)\n    {\n        for (Rechnung r : rechnungen)\n        {\n            if (r.getNummer() == nummer)\n            {\n                return r;\n            }\n        }\n        return null;\n    }\n\n    public void bezahlen(int nummer)\n    {\n        Rechnung r = suche(nummer);\n        if (r != null)\n        {\n            r.bezahlen();\n        }\n        else\n        {\n            System.out.println(\"Rechnung \" + nummer + \" nicht gefunden.\");\n        }\n    }"
+     "code": "public Artikel suche(int artikelnr)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (a.getArtikelnr() == artikelnr)\n        {\n            return a;\n        }\n    }\n    return null;\n}\n\npublic void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n    else\n    {\n        System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");\n    }\n}",
+     "title": "in Lager"
     }
    ]
   },
@@ -385,119 +522,126 @@ window.CONTENT["12.1-E16"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Den Ablauf im Sequenzdiagramm lesen",
-   "min": 6,
+   "title": "Was passiert wann?",
+   "min": 5,
    "afb": "II",
    "vh": [
-    1
+    3
    ],
    "x": {
-    "e": "Schauen Sie auf das Sequenzdiagramm. Beantworten Sie die Fragen.",
-    "s": "Lesen Sie das Sequenzdiagramm zu `rb.bezahlen(1032)`.",
-    "f": "Analysieren Sie das Sequenzdiagramm."
+    "e": "Ziehen Sie die Anweisungen an die richtige Stelle in `auslagern`. Zwei Bausteine passen nicht.",
+    "s": "Ordnen Sie die Anweisungen der richtigen Stelle in `auslagern` zu. Zwei Bausteine gehören nirgends hin.",
+    "f": "Ordnen Sie die Anweisungen der richtigen Stelle in `auslagern` zu. Zwei Bausteine gehören nirgends hin."
    },
-   "blocks": [
-    {
-     "t": "seq",
-     "objs": [
-      "main",
-      "rb : Rechnungsbuch",
-      "r : Rechnung"
-     ],
-     "msgs": [
-      {
-       "a": 0,
-       "b": 1,
-       "m": "bezahlen(1032)"
-      },
-      {
-       "a": 1,
-       "b": 1,
-       "m": "suche(1032)"
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "getNummer()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "1032",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 2,
-       "m": "bezahlen()"
-      },
-      {
-       "a": 2,
-       "b": 1,
-       "m": "",
-       "ret": true
-      },
-      {
-       "a": 1,
-       "b": 0,
-       "m": "",
-       "ret": true
-      }
-     ],
-     "cap": "Was passiert bei rb.bezahlen(1032)? (vereinfacht: nur die gefundene Rechnung)"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "Welche Methode ruft das Rechnungsbuch bei sich selbst auf?",
-     "opts": [
-      "suche(1032)",
-      "getNummer()",
-      "bezahlen()"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "nest",
+     "zones": [
+      {
+       "id": "vor",
+       "label": "zuerst",
+       "want": [
+        "Artikel a = suche(artikelnr);"
+       ],
+       "ph": "hierher ziehen"
+      },
+      {
+       "id": "dann",
+       "label": "wenn der Artikel gefunden wurde",
+       "want": [
+        "a.auslagern(menge);"
+       ],
+       "ph": "hierher ziehen"
+      },
+      {
+       "id": "sonst",
+       "label": "sonst",
+       "want": [
+        "System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");"
+       ],
+       "ph": "hierher ziehen"
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "Was bedeutet der gestrichelte Pfeil?",
-     "opts": [
-      "eine Rückgabe",
-      "ein neuer Aufruf",
-      "ein Fehler"
+     "cards": [
+      {
+       "id": "c1",
+       "x": "Artikel a = suche(artikelnr);",
+       "fb": {
+        "dann": "Erst muss gesucht werden. Sonst gibt es a im if noch gar nicht.",
+        "sonst": "Erst muss gesucht werden, bevor man prüfen kann."
+       }
+      },
+      {
+       "id": "c2",
+       "x": "a.auslagern(menge);",
+       "fb": {
+        "sonst": "Im else-Zweig ist a null. Dann kann man nicht auslagern.",
+        "vor": "Vorher muss geprüft werden, ob a gefunden wurde."
+       }
+      },
+      {
+       "id": "c3",
+       "x": "System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");",
+       "fb": {
+        "dann": "Wenn der Artikel gefunden wurde, ist die Meldung falsch."
+       }
+      },
+      {
+       "id": "d1",
+       "x": "a.auslagern(artikelnr);",
+       "why": "Ausgelagert wird die Menge, nicht die Artikelnummer."
+      },
+      {
+       "id": "d2",
+       "x": "suche(artikelnr).auslagern(menge);",
+       "why": "Gibt es den Artikel nicht, liefert suche null – dann bricht das Programm mit einer NullPointerException ab."
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "Wer ändert am Ende das Attribut bezahlt?",
-     "opts": [
-      "die Rechnung selbst",
-      "main",
-      "das Rechnungsbuch direkt"
-     ],
-     "a": [
-      0
-     ]
+     "frame": {
+      "cls": "methode",
+      "head": "public void auslagern(int artikelnr, int menge)\n{",
+      "foot": "}",
+      "kids": [
+       {
+        "zone": "vor"
+       },
+       {
+        "cls": "wenn",
+        "head": "if (a != null)\n{",
+        "foot": "}",
+        "kids": [
+         {
+          "zone": "dann"
+         }
+        ]
+       },
+       {
+        "cls": "wenn sonst",
+        "head": "else\n{",
+        "foot": "}",
+        "kids": [
+         {
+          "zone": "sonst"
+         }
+        ]
+       }
+      ]
+     }
     }
    ],
-   "hints": [
-    "Durchgezogene Pfeile sind Aufrufe, gestrichelte Rückgaben."
+   "tips": [
+    "Zuerst muss das Lager den Artikel finden. Dann entscheidet das if, ob ausgelagert werden kann.",
+    "Die erste Anweisung speichert das Ergebnis der Suche in a. Was passiert, wenn a nicht null ist?",
+    "Oben: `Artikel a = suche(artikelnr);` Im if-Zweig: `a.auslagern(menge);` Was bleibt für den else-Zweig?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) suche(1032) b) Rückgabe c) die Rechnung in ihrer Methode bezahlen() – Datenkapselung"
+     "t": "code",
+     "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n    else\n    {\n        System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");\n    }\n}"
     }
    ]
   },
@@ -506,39 +650,42 @@ window.CONTENT["12.1-E16"] = {
    "nr": "5",
    "tier": "standard",
    "title": "Fehlersuche",
-   "min": 6,
+   "min": 7,
    "afb": "II",
    "vh": [
     4
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die drei Fehler."
+    "e": "Klicken Sie die Zeilen mit Fehlern an.",
+    "s": "Finden Sie die vier Fehler.",
+    "f": "Finden Sie die vier Fehler."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "public Rechnung suche(int nummer)",
+      "public Artikel suche(int artikelnr)",
       "{",
-      "    for (Rechnung r : rechnungen)",
+      "    for (Artikel a : artikelListe)",
       "    {",
-      "        if (r.getNummer() = nummer)",
+      "        if (a.getArtikelnr() = artikelnr)",
       "        {",
-      "            return r;",
+      "            return a;",
       "        }",
       "        return null;",
       "    }",
       "}",
-      "// in bezahlen:",
-      "suche(nummer).bezahlen();"
+      "// in auslagern:",
+      "suche(artikelnr).auslagern(menge);",
+      "// in knappeVonLieferant:",
+      "if (a.istKnapp() && a.getLieferant().getFirma() == firma)"
      ],
      "errors": {
-      "5": "== statt =",
-      "9": "return null gehört hinter die Schleife – sonst wird nur die erste Rechnung geprüft",
-      "13": "Ergebnis kann null sein – erst prüfen"
+      "5": "Zum Vergleichen braucht man ==.",
+      "9": "return null; steht in der Schleife. Dann wird nur der erste Artikel geprüft. Es gehört nach die Schleife.",
+      "13": "Ohne Prüfung auf null stürzt das Programm bei einer unbekannten Nummer ab. Erst suchen, dann if (a != null).",
+      "15": "Texte vergleicht man mit equals: a.getLieferant().getFirma().equals(firma)"
      }
     },
     {
@@ -549,16 +696,19 @@ window.CONTENT["12.1-E16"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Wie viele Rechnungen prüft die Schleife, wenn return null in der Schleife steht?"
+   "tips": [
+    "Prüfen Sie: Vergleich, Stelle von `return null;`, Umgang mit null und den Vergleich von Texten.",
+    "Ein Fehler steckt in der if-Bedingung der Suche. Wie viele Artikel prüft die Schleife, wenn `return null;` in der Schleife steht?",
+    "Fehler in den Zeilen 5 und 9. In Zeile 13 fehlt die Prüfung auf null, in Zeile 15 werden Texte mit == verglichen."
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
       "Zeile 5: `==`",
-      "Zeile 9: nach der Schleife",
-      "Zeile 13: `Rechnung r = suche(nummer); if (r != null) { r.bezahlen(); }`"
+      "Zeile 9: `return null;` nach die Schleife",
+      "Zeile 13: `Artikel a = suche(artikelnr); if (a != null) { a.auslagern(menge); }`",
+      "Zeile 15: `a.getLieferant().getFirma().equals(firma)`"
      ]
     }
    ]
@@ -567,7 +717,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Mahnliste für einen Kunden",
+   "title": "Die Nachbestellliste",
    "min": 10,
    "afb": "II",
    "vh": [
@@ -576,9 +726,9 @@ window.CONTENT["12.1-E16"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `offeneFuerKunde(String firma)`. Testen Sie mit „Zweirad Brenner“ nach bezahlen(1032).",
-    "s": "Ergänzen Sie `offeneFuerKunde(String firma)`. Sie gibt alle offenen Rechnungen eines Kunden aus – das ist Frau Krügers Mahnliste. Testen Sie mit „Zweirad Brenner“ nach `bezahlen(1032)`.",
-    "f": "Implementieren Sie die gefilterte Ausgabe `offeneFuerKunde(String)` und testen Sie."
+    "e": "Schreiben Sie `knappeVonLieferant(String firma)`. Sie zeigt alle knappen Artikel eines Lieferanten. Testen Sie mit „Printwerk AG“.",
+    "s": "Herr Lindner bestellt bei jedem Lieferanten einmal pro Woche nach. Schreiben Sie die Methode `knappeVonLieferant(String firma)`, die alle knappen Artikel dieses Lieferanten anzeigt. Testen Sie mit „Printwerk AG“ und „Scantec GmbH“.",
+    "f": "Herr Lindner bestellt bei jedem Lieferanten einmal pro Woche nach. Schreiben Sie die Methode `knappeVonLieferant(String firma)`, die alle knappen Artikel dieses Lieferanten anzeigt. Testen Sie mit „Printwerk AG“ und „Scantec GmbH“."
    },
    "items": [
     {
@@ -588,31 +738,79 @@ window.CONTENT["12.1-E16"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+void\\s+offeneFuerKunde\\s*\\(\\s*String\\s+\\w+\\s*\\)",
-       "ok": "Methodenkopf",
-       "bad": "public void offeneFuerKunde(String firma)"
+       "re": "public\\s+void\\s+knappeVonLieferant\\s*\\(\\s*String\\s+\\w+\\s*\\)",
+       "ok": "Methodenkopf richtig",
+       "bad": "public void knappeVonLieferant(String firma)"
       },
       {
-       "re": "&&",
-       "ok": "zwei Bedingungen verbunden",
-       "bad": "!r.isBezahlt() && …"
+       "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
+       "ok": "for-each über die Artikel",
+       "bad": "for (Artikel a : artikelListe)"
       },
       {
-       "re": "getKunde\\s*\\(\\s*\\)\\.getFirma\\s*\\(\\s*\\)\\.equals\\s*\\(",
+       "re": "\\.istKnapp\\s*\\(\\s*\\)",
+       "ok": "nur knappe Artikel",
+       "bad": "a.istKnapp()"
+      },
+      {
+       "re": "getLieferant\\s*\\(\\s*\\)\\s*\\.\\s*getFirma\\s*\\(\\s*\\)\\s*\\.\\s*equals\\s*\\(",
        "ok": "Firma mit equals verglichen",
-       "bad": "r.getKunde().getFirma().equals(firma)"
+       "bad": "a.getLieferant().getFirma().equals(firma)"
       }
      ],
-     "out": "1034 | Zweirad Brenner | 308.21 Euro | offen"
+     "fb": [
+      [
+       "getFirma\\s*\\(\\s*\\)\\s*==",
+       "Texte vergleicht man mit equals: a.getLieferant().getFirma().equals(firma)"
+      ],
+      [
+       "a\\.getFirma\\s*\\(",
+       "Der Artikel kennt die Firma nicht selbst. Fragen Sie seinen Lieferanten: a.getLieferant().getFirma()"
+      ],
+      [
+       "\\|\\|",
+       "Mit || reicht eine Bedingung. Der Artikel muss aber knapp sein und vom Lieferanten kommen: &&."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "Über die Assoziation zur Firma: r.getKunde().getFirma()"
+   "tips": [
+    "Das ist ein Filter: jeden Artikel prüfen und nur die passenden anzeigen. Zwei Bedingungen müssen gleichzeitig stimmen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public void knappeVonLieferant(String firma)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (___ && ___)\n        {\n            a.anzeigen();\n        }\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Die zweite Bedingung fragt den Lieferanten:"
+     },
+     {
+      "t": "code",
+      "code": "if (a.istKnapp() && a.getLieferant().getFirma().___(firma))"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Prüfen Sie in der for-each-Schleife, ob der Artikel knapp ist und ob die Firma seines Lieferanten zum Parameter passt. Nur dann anzeigen."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void offeneFuerKunde(String firma)\n{\n    for (Rechnung r : rechnungen)\n    {\n        if (!r.isBezahlt() && r.getKunde().getFirma().equals(firma))\n        {\n            r.anzeigen();\n        }\n    }\n}"
+     "code": "public void knappeVonLieferant(String firma)\n{\n    for (Artikel a : artikelListe)\n    {\n        if (a.istKnapp() && a.getLieferant().getFirma().equals(firma))\n        {\n            a.anzeigen();\n        }\n    }\n}"
+    },
+    {
+     "t": "p",
+     "x": "Test mit LagerTest (nach auslagern(2001, 5)): „Printwerk AG“ zeigt 2002 Etikettendrucker, „Scantec GmbH“ zeigt 2001 Barcode-Scanner mit 3 Stück."
     }
    ]
   },
@@ -620,7 +818,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Stornieren",
+   "title": "Einen Artikel auslisten",
    "min": 8,
    "afb": "III",
    "vh": [
@@ -628,25 +826,73 @@ window.CONTENT["12.1-E16"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Eine Rechnung wird storniert. Schreiben Sie `stornieren(int nummer)`. Sie entfernt die Rechnung aus der Liste.",
-    "s": "Schreiben Sie `stornieren(int nummer)`: Die Rechnung wird aus der Liste entfernt. Nutzen Sie `suche` und `rechnungen.remove(r)`.",
-    "f": "Implementieren Sie `stornieren(int)` unter Wiederverwendung von `suche` und `remove(Object)`."
+    "e": "Ein Artikel wird nicht mehr verkauft. Schreiben Sie `entfernen(int artikelnr)`. Sie nimmt den Artikel aus der Liste.",
+    "s": "Ein Artikel wird aus dem Sortiment genommen. Schreiben Sie die Methode `entfernen(int artikelnr)`, die den Artikel aus der Liste entfernt und eine unbekannte Nummer meldet.",
+    "f": "Ein Artikel wird aus dem Sortiment genommen. Schreiben Sie die Methode `entfernen(int artikelnr)`, die den Artikel aus der Liste entfernt und eine unbekannte Nummer meldet."
    },
    "items": [
     {
-     "id": "a",
-     "type": "open",
-     "lbl": null,
-     "q": "Ihre Methode:"
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Methode:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+void\\s+entfernen\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "ok": "Methodenkopf richtig",
+       "bad": "public void entfernen(int artikelnr)"
+      },
+      {
+       "re": "suche\\s*\\(\\s*\\w+\\s*\\)",
+       "ok": "nutzt suche",
+       "bad": "Artikel a = suche(artikelnr);"
+      },
+      {
+       "re": "\\w+\\.remove\\s*\\(\\s*\\w+\\s*\\)",
+       "ok": "aus der Liste entfernt",
+       "bad": "artikelListe.remove(a);"
+      },
+      {
+       "re": "!=\\s*null|==\\s*null",
+       "ok": "Prüfung auf null",
+       "bad": "if (a != null)"
+      }
+     ],
+     "fb": [
+      [
+       "remove\\s*\\(\\s*artikelnr\\s*\\)",
+       "remove(artikelnr) würde die Position 2001 entfernen wollen, nicht den Artikel. Übergeben Sie das gefundene Objekt: artikelListe.remove(a)."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "remove gibt es auch mit Objekt als Argument: rechnungen.remove(r);"
+   "tips": [
+    "Nutzen Sie suche – wie bei auslagern. Statt auszulagern, entfernen Sie den Artikel aus der Liste.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public void entfernen(int artikelnr)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        ___;\n    }\n    else\n    {\n        ___;\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Methode der ArrayList entfernt das Objekt a?"
+     },
+     {
+      "t": "code",
+      "code": "artikelListe.___(a);"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void stornieren(int nummer)\n{\n    Rechnung r = suche(nummer);\n    if (r != null)\n    {\n        rechnungen.remove(r);\n    }\n    else\n    {\n        System.out.println(\"Rechnung \" + nummer + \" nicht gefunden.\");\n    }\n}"
+     "code": "public void entfernen(int artikelnr)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        artikelListe.remove(a);\n    }\n    else\n    {\n        System.out.println(\"Artikel \" + artikelnr + \" nicht gefunden.\");\n    }\n}"
     }
    ]
   },
@@ -654,32 +900,93 @@ window.CONTENT["12.1-E16"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Doppelte Nummern verhindern",
-   "min": 6,
+   "title": "Doppelte Artikelnummern verhindern",
+   "min": 8,
    "afb": "III",
    "vh": [
+    3,
     5
    ],
+   "pc": true,
    "x": {
-    "e": "Eine Nummer darf es nur einmal geben. Wie kann `hinzufuegen` das prüfen?",
-    "s": "Rechnungsnummern müssen einmalig sein (§ 14 UStG). Wie kann `hinzufuegen` verhindern, dass eine Nummer doppelt vorkommt? Beschreiben oder programmieren Sie.",
-    "f": "Entwerfen Sie eine Prüfung auf Eindeutigkeit der Rechnungsnummer in `hinzufuegen`."
+    "e": "Jede Artikelnummer darf es nur einmal geben. Ändern Sie `hinzufuegen`: Gibt es die Nummer schon, kommt eine Meldung.",
+    "s": "Jede Artikelnummer darf im Lager nur einmal vorkommen. Ändern Sie `hinzufuegen` so, dass ein Artikel mit einer vorhandenen Nummer nicht aufgenommen wird, und geben Sie eine Meldung aus.",
+    "f": "Jede Artikelnummer darf im Lager nur einmal vorkommen. Ändern Sie `hinzufuegen` so, dass ein Artikel mit einer vorhandenen Nummer nicht aufgenommen wird, und geben Sie eine Meldung aus."
    },
    "items": [
     {
-     "id": "a",
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Methode hinzufuegen:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+void\\s+hinzufuegen\\s*\\(\\s*Artikel\\s+\\w+\\s*\\)",
+       "ok": "Methodenkopf unverändert",
+       "bad": "public void hinzufuegen(Artikel a)"
+      },
+      {
+       "re": "suche\\s*\\(\\s*\\w+\\.getArtikelnr\\s*\\(\\s*\\)\\s*\\)",
+       "ok": "sucht die Nummer des neuen Artikels",
+       "bad": "suche(a.getArtikelnr())"
+      },
+      {
+       "re": "==\\s*null|!=\\s*null",
+       "ok": "Prüfung auf null",
+       "bad": "if (suche(a.getArtikelnr()) == null)"
+      },
+      {
+       "re": "\\.add\\s*\\(\\s*\\w+\\s*\\)",
+       "ok": "nur dann hinzufügen",
+       "bad": "artikelListe.add(a);"
+      }
+     ],
+     "fb": [
+      [
+       "suche\\s*\\(\\s*a\\s*\\)",
+       "suche erwartet eine Nummer, keinen Artikel: suche(a.getArtikelnr())."
+      ]
+     ]
+    },
+    {
+     "id": "b",
      "type": "open",
-     "lbl": null,
-     "q": "Ihre Lösung:"
+     "lbl": "b",
+     "q": "Warum ist es wichtig, dass eine Artikelnummer nur einmal vorkommt?",
+     "core": false
     }
    ],
-   "hints": [
-    "Nutzen Sie suche mit der Nummer der neuen Rechnung."
+   "tips": [
+    "Vor dem Hinzufügen fragen Sie: Findet suche schon einen Artikel mit dieser Nummer?",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public void hinzufuegen(Artikel a)\n{\n    if (suche(___) == null)\n    {\n        artikelListe.add(a);\n    }\n    else\n    {\n        System.out.println(___);\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Die Nummer des neuen Artikels:"
+     },
+     {
+      "t": "code",
+      "code": "if (suche(a.___()) == null)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void hinzufuegen(Rechnung r)\n{\n    if (suche(r.getNummer()) == null)\n    {\n        rechnungen.add(r);\n    }\n    else\n    {\n        System.out.println(\"Nummer \" + r.getNummer() + \" gibt es schon.\");\n    }\n}"
+     "code": "public void hinzufuegen(Artikel a)\n{\n    if (suche(a.getArtikelnr()) == null)\n    {\n        artikelListe.add(a);\n    }\n    else\n    {\n        System.out.println(\"Artikelnummer \" + a.getArtikelnr() + \" gibt es schon.\");\n    }\n}"
+    },
+    {
+     "t": "p",
+     "x": "b) suche liefert immer nur den ersten Treffer. Gäbe es eine Nummer zweimal, würde ein Warenausgang beim falschen Artikel gebucht – der Bestand des anderen stimmt dann nicht mehr."
     }
    ]
   }
@@ -687,31 +994,17 @@ window.CONTENT["12.1-E16"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Was liefert `suche`, wenn die Nummer nicht vorkommt?",
+   "q": "Was liefert `suche`, wenn es die Nummer nicht gibt?",
    "opts": [
     "null",
     "0",
-    "die erste Rechnung",
-    "einen Fehler"
+    "den ersten Artikel",
+    "eine leere Liste"
    ],
    "a": [
     0
    ],
    "expl": "null = kein Objekt."
-  },
-  {
-   "type": "mc",
-   "q": "Warum prüft man `if (r != null)`?",
-   "opts": [
-    "Sonst gibt es eine NullPointerException.",
-    "Damit die Schleife schneller ist.",
-    "Weil Java es immer verlangt.",
-    "Damit r bezahlt wird."
-   ],
-   "a": [
-    0
-   ],
-   "expl": "Erst prüfen, dann benutzen."
   },
   {
    "type": "mc",
@@ -729,22 +1022,36 @@ window.CONTENT["12.1-E16"] = {
   },
   {
    "type": "mc",
-   "q": "Was bedeutet `!r.isBezahlt() && …`?",
+   "q": "Wie vergleicht man zwei Texte?",
    "opts": [
-    "nicht bezahlt und …",
-    "bezahlt oder …",
-    "nicht bezahlt oder …",
-    "bezahlt und …"
+    "firma.equals(\"Printwerk AG\")",
+    "firma == \"Printwerk AG\"",
+    "firma = \"Printwerk AG\"",
+    "equals(firma, \"Printwerk AG\")"
    ],
    "a": [
     0
    ],
-   "expl": "! = nicht, && = und."
+   "expl": "Strings mit equals."
+  },
+  {
+   "type": "mc",
+   "q": "Was passiert bei `suche(2099).auslagern(1)`, wenn es 2099 nicht gibt?",
+   "opts": [
+    "NullPointerException",
+    "Es passiert nichts.",
+    "Der Bestand wird 0.",
+    "Java legt 2099 an."
+   ],
+   "a": [
+    0
+   ],
+   "expl": "Man ruft eine Methode an null auf."
   }
  ],
  "reflexion": {
-  "q": "Wie hätte das Rechnungsbuch die Mahnung an einen Kunden verhindert, der schon bezahlt hatte?",
-  "a": "Die Zahlung wird mit bezahlen(nummer) sofort eingetragen. Die Mahnliste zeigt nur Rechnungen, die noch nicht bezahlt sind."
+  "q": "Warum muss man nach einer Suche immer an den Fall „nicht gefunden“ denken?",
+  "a": "Weil suche dann null liefert. Ruft man an null eine Methode auf, stürzt das Programm ab. Außerdem soll der Benutzer erfahren, dass er sich vertippt hat."
  },
  "eigen": true,
  "bild": {
