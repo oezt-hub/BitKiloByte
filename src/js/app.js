@@ -310,7 +310,8 @@
     h += sectionEinstieg(id, sh);
     h += sectionInfo(id, sh);
     h += sectionTasks(id, sh);
-    h += sectionQuiz(id, sh);
+    var kkq = sectionQuiz(id, sh), kkb = /hidden><\/section>$/.test(kkq) ? "" : kkBlock(id);
+    h += kkb ? kkq.replace(/<\/section>$/, kkb + "</section>") : kkq;
     h += sectionReflexion(id, sh);
     h += pager(id);
     h += "</div></div></main>";
@@ -466,6 +467,8 @@
       case "uml": return umlFigure(id, b);
       case "nsd": return nsdFigure(id, b);
       case "seq": return seqFigure(id, b);
+      case "er": return erFigure(id, b);
+      case "rel": return relSchema(b);
       default: return "";
     }
   }
@@ -1339,12 +1342,12 @@
   function blitz(id, sh) {
     var meta = sheetMeta(id); if (meta.art === "–") return [];
     var out = [], r = rng(hash(id + "blitz"));
-    if (MS && window.SQL_START && /^12\.2-(E(0[89]|1\d)|S2)/.test(id)) {
+    if (MS && startScript(id) && /^12\.2-(E(0[89]|1\d)|S2)/.test(id)) {
       var sqls = [];
       (sh.aufgaben || []).forEach(function (t) { (t.items || []).forEach(function (it) { if (it.type === "sql" && it.solution) sqls.push(it.solution); }); });
       shuffle(sqls, r).some(function (sol) {
         try {
-          var res = MS.DB.fromScript(window.SQL_START).exec(sol), last = res[res.length - 1];
+          var res = MS.DB.fromScript(startScript(id)).exec(sol), last = res[res.length - 1];
           if (last && last.type === "select" && last.rows.length > 0 && last.rows.length <= 12)
             out.push({ type: "field", q: "Wie viele Zeilen liefert diese Abfrage auf der Startdatenbank?", code: sol, num: last.rows.length, ph: "Anzahl", expl: "Die Abfrage liefert " + last.rows.length + " Zeile" + (last.rows.length === 1 ? "" : "n") + ". Probieren Sie es im SQL-Labor aus." });
           else if (last && last.type === "change" && last.changes > 0 && res.length === 1)
@@ -1474,7 +1477,7 @@
     }
     return out + esc(code.slice(last));
   }
-  function baseScript(id) { return id === "12.2-E07" ? "" : (window.SQL_START || ""); }
+  function baseScript(id) { return id === "12.2-E07" ? "" : startScript(id); }
   function freshDb(script) { return script ? MS.DB.fromScript(script) : new MS.DB(); }
   function cellHtml(v) { return v === null ? '<span class="null">NULL</span>' : esc(MS.fmt(v)); }
   function resultHtml(r) {
@@ -1557,7 +1560,7 @@
   var LABKEY = "bytebach-sql-labor", LAB = null;
   function labHist() { try { return JSON.parse(localStorage.getItem(LABKEY)) || []; } catch (e) { return []; } }
   function labDb() {
-    if (!LAB) { LAB = MS.DB.fromScript(window.SQL_START || ""); labHist().forEach(function (s) { try { LAB.exec(s); } catch (e) { /* */ } }); }
+    if (!LAB) { LAB = MS.DB.fromScript(startScript(currentSheet()) || ""); labHist().forEach(function (s) { try { LAB.exec(s); } catch (e) { /* */ } }); }
     return LAB;
   }
   var LAB_BSP = [
@@ -2271,7 +2274,8 @@
     h += sectionInfo(id, sh);
     h += sectionTasks(id, sh);
     h += sectionPraes(id, sh);
-    h += sectionQuiz(id, sh);
+    var kkq = sectionQuiz(id, sh), kkb = /hidden><\/section>$/.test(kkq) ? "" : kkBlock(id);
+    h += kkb ? kkq.replace(/<\/section>$/, kkb + "</section>") : kkq;
     h += sectionReflexion(id, sh);
     h += pager(id);
     h += "</div></div></main>";
@@ -4447,7 +4451,7 @@
   function ddCardHtml(it, k, c, placed) {
     var code = c.code !== false && it.code !== false;
     return '<span class="dd-card' + (code ? " dd-code" : "") + (c.big ? " big" : "") + '" draggable="true" tabindex="0" role="button" data-dd="' + esc(k) + '" data-c="' + esc(c.id) + '"><span class="dd-t">' +
-      (code ? hlLine(c.x) : fmt(c.x)) + "</span>" + (placed ? '<button class="dd-x" data-act="ddback" data-dd="' + esc(k) + '" data-c="' + esc(c.id) + '" title="zurück in die Auswahl" aria-label="zurück">×</button>' : "") + "</span>";
+      (code ? (it.sql ? hlSql(String(c.x)) : hlLine(c.x)) : fmt(c.x)) + "</span>" + (placed ? '<button class="dd-x" data-act="ddback" data-dd="' + esc(k) + '" data-c="' + esc(c.id) + '" title="zurück in die Auswahl" aria-label="zurück">×</button>' : "") + "</span>";
   }
   function hlLine(x) { try { return hl(String(x)); } catch (e) { return esc(x); } }
   function ddZoneHtml(it, k, z, st, cards, extraCls) {
@@ -4482,7 +4486,9 @@
       target = '<div class="dd-nest">' + ddFrame(it, k, it.frame, st, cards, zones) + "</div>";
     } else {
       var z0 = it.zones[0];
-      target = '<div class="dd-orderwrap"><div class="dd-cap">' + fmt(z0.label || "Ihr Programm") + "</div>" + (z0.head ? '<div class="dd-fixed">' + hlLine(z0.head) + "</div>" : "") + ddZoneHtml(it, k, z0, st, cards, "code-zone") + (z0.foot ? '<div class="dd-fixed">' + hlLine(z0.foot) + "</div>" : "") + "</div>";
+      var HL = it.sql ? function (x) { return hlSql(String(x)); } : hlLine;
+      target = '<div class="dd-orderwrap"><div class="dd-cap">' + fmt(z0.label || (it.sql ? "Ihre Abfrage" : "Ihr Programm")) + "</div>" + (z0.head ? '<div class="dd-fixed">' + HL(z0.head) + "</div>" : "") + ddZoneHtml(it, k, z0, st, cards, "code-zone") + (z0.foot ? '<div class="dd-fixed">' + HL(z0.foot) + "</div>" : "") +
+        (it.sql && MS ? '<div class="sqlp-run"><button class="btn small" data-act="sqlprun" data-dd="' + esc(k) + '">▶ Abfrage ausführen</button><span class="tier-note"> zeigt, was die Datenbank mit Ihrer Reihenfolge macht</span><div class="sqlp-out"></div></div>' : "") + "</div>";
     }
     h += lay === "gaps" || lay === "pairs" ? target + poolHtml : '<div class="dd-cols">' + poolHtml + '<div class="dd-target">' + target + "</div></div>";
     h += '<div class="tier-note dd-help">Ziehen mit der Maus. Oder: Baustein anklicken, dann die Stelle anklicken. × legt einen Baustein zurück.</div>';
@@ -4520,6 +4526,10 @@
   };
 
   function renderItem(id, t, it) {
+    if (it.type === "er" || it.type === "nf") {
+      var k2 = aKey(t, it), q2h = it.q ? '<div class="q">' + (it.lbl ? '<span class="lbl">' + esc(it.lbl) + ")</span>" : "") + fmt(it.q) + "</div>" : (it.lbl ? '<div class="q"><span class="lbl">' + esc(it.lbl) + ")</span></div>" : "");
+      return '<div class="item" data-item="' + it.id + '">' + q2h + (it.type === "er" ? erHtml(id, t, it, k2) : nfHtml(id, t, it, k2)) + "</div>";
+    }
     if (it.type === "dd" || it.type === "mark") {
       var k = aKey(t, it), q = it.q ? '<div class="q">' + (it.lbl ? '<span class="lbl">' + esc(it.lbl) + ")</span>" : "") + fmt(it.q) + "</div>" : (it.lbl ? '<div class="q"><span class="lbl">' + esc(it.lbl) + ")</span></div>" : "");
       return '<div class="item" data-item="' + it.id + '">' + q + (it.type === "dd" ? ddHtml(id, t, it, k) : markHtml(id, t, it, k)) + "</div>";
@@ -4536,6 +4546,8 @@
   function checkItem(id, t, it, k, el) {
     var a = SB(id).a[k], r, fb = [];
     if (it.type === "dd") return ddCheck(id, t, it, k, el);
+    if (it.type === "er") return erCheck(id, t, it, k, el);
+    if (it.type === "nf") return nfCheck(id, t, it, k, el);
     if (it.type === "mark") return markCheck(id, t, it, k, el);
     r = checkItemAlt(id, t, it, k, el);
     if (r.ok) return r;
@@ -5057,6 +5069,326 @@
     });
     return out;
   }
+
+  /* ---------- Version 11 (17.12.2026): Datenbank-Aufgaben und Karteikarten ----------
+     er    : ER-Modell mit Kardinalitäten verbinden (Entitätstypen anklicken, Kardinalitäten wählen)
+     nf    : Tabellen aufteilen (Attribute auf Tabellen verteilen, Primär- und Fremdschlüssel markieren)
+     dd+sql: SQL-Puzzle (Klauseln ordnen, Ergebnis direkt ausführen)
+     Block er/rel: ER-Diagramm (Chen) und Relationenmodell als Abbildung */
+  AUTO.er = 1; AUTO.nf = 1;
+  function itemOf(id, k) { var t = findTask(id, k.split(".")[0]); if (!t) return null; var it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0]; return it ? { t: t, it: it } : null; }
+  function q2(x) { return "„" + x + "“"; }
+  function uniqMsgs(a) { var s = {}; return a.filter(function (x) { if (s[x]) return false; s[x] = 1; return true; }); }
+
+  /* ---- ER-Diagramm als Abbildung (Chen-Notation: Rechteck, Raute, Ellipse, 1/n/m) ---- */
+  function erGeom(b) {
+    var W = 1000, H = b.h || 360, E = {};
+    (b.ents || []).forEach(function (e) { var w = Math.max(130, e.name.length * 13 + 40); E[e.id] = { e: e, x: e.x * W / 100, y: e.y * H / 100, w: w, h: 46 }; });
+    return { W: W, H: H, E: E };
+  }
+  function boxHit(bx, tx, ty) { // Schnittpunkt der Linie Mitte→(tx,ty) mit dem Rechteck
+    var dx = tx - bx.x, dy = ty - bx.y; if (!dx && !dy) return [bx.x, bx.y];
+    var sx = dx ? (bx.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (bx.h / 2) / Math.abs(dy) : Infinity, s = Math.min(sx, sy);
+    return [bx.x + dx * s, bx.y + dy * s];
+  }
+  function svgT(x, y, s, cls, anchor) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (cls ? ' class="' + cls + '"' : "") + ' text-anchor="' + (anchor || "middle") + '" dominant-baseline="central">' + esc(s) + "</text>"; }
+  function erAttrs(cx, cy, list, below, avoid) {
+    var out = "", n = list.length; if (!n) return out;
+    var gap = n > 2 ? 128 : 150, y = below ? cy + 78 : cy - 78;
+    list.forEach(function (a, i) {
+      var pk = /\*$/.test(a), nm = a.replace(/\*$/, ""), rx = Math.max(42, nm.length * 5.6 + 18), x = cx + (i - (n - 1) / 2) * gap;
+      out += '<line x1="' + x.toFixed(1) + '" y1="' + (below ? y - 19 : y + 19) + '" x2="' + cx.toFixed(1) + '" y2="' + (below ? cy + 23 : cy - 23) + '"/>';
+      out += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y + '" rx="' + rx.toFixed(1) + '" ry="19"/>' + svgT(x, y, nm, pk ? "pk" : "");
+      if (pk) out += '<line class="ul" x1="' + (x - nm.length * 4.3).toFixed(1) + '" y1="' + (y + 10) + '" x2="' + (x + nm.length * 4.3).toFixed(1) + '" y2="' + (y + 10) + '"/>';
+    });
+    return out;
+  }
+  function erSvg(b) {
+    var g = erGeom(b), s = "", top = "";
+    (b.rels || []).forEach(function (r) {
+      var A = g.E[r.a], B = g.E[r.b]; if (!A || !B) return;
+      var mx = r.mx != null ? r.mx * g.W / 100 : (A.x + B.x) / 2, my = r.my != null ? r.my * g.H / 100 : (A.y + B.y) / 2, dw = Math.max(64, (r.verb || "").length * 6.4 + 34), dh = 30;
+      s += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + mx + '" y2="' + my + '"/><line x1="' + mx + '" y1="' + my + '" x2="' + B.x + '" y2="' + B.y + '"/>';
+      top += '<polygon class="dia" points="' + mx + "," + (my - dh) + " " + (mx + dw) + "," + my + " " + mx + "," + (my + dh) + " " + (mx - dw) + "," + my + '"/>' + svgT(mx, my, r.verb || "");
+      [[A, r.ca], [B, r.cb]].forEach(function (pc) {
+        if (!pc[1]) return;
+        var p = boxHit(pc[0], mx, my), dx = mx - p[0], dy = my - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+        var lx = p[0] + ux * 16 - uy * 14, ly = p[1] + uy * 16 + ux * 14;
+        if (Math.abs(uy) > 0.8) { lx = p[0] + 16; ly = p[1] + uy * 16; }
+        top += svgT(lx, ly, pc[1], "card");
+      });
+      (r.attrs || []).forEach(function (a, i) { var ay = my + 66 + i * 44, nm = a.replace(/\*$/, ""), rx = Math.max(42, nm.length * 5.6 + 18); s += '<line x1="' + mx + '" y1="' + (my + dh) + '" x2="' + mx + '" y2="' + (ay - 19) + '"/>'; top += '<ellipse cx="' + mx + '" cy="' + ay + '" rx="' + rx + '" ry="19"/>' + svgT(mx, ay, nm); });
+    });
+    Object.keys(g.E).forEach(function (k) {
+      var B = g.E[k], e = B.e, at = e.attrs || [], up = e.unten ? [] : at.slice(0, Math.ceil(at.length / 2)), dn = e.unten ? at : at.slice(Math.ceil(at.length / 2));
+      if (e.oben) { up = at; dn = []; }
+      top += erAttrs(B.x, B.y, up, false) + erAttrs(B.x, B.y, dn, true);
+      top += '<rect x="' + (B.x - B.w / 2) + '" y="' + (B.y - B.h / 2) + '" width="' + B.w + '" height="' + B.h + '"/>' + svgT(B.x, B.y, e.name, "ent");
+    });
+    return '<svg class="erfig" viewBox="0 0 ' + g.W + " " + g.H + '" role="img" aria-label="' + esc(b.alt || b.cap || "ER-Diagramm") + '">' + s + top + "</svg>";
+  }
+  function erFigure(id, b) {
+    return '<figure class="fig erblock">' + erSvg(b) + (b.cap ? "<figcaption>" + fmt(b.cap) + "</figcaption>" : "") + "</figure>";
+  }
+  /* Relationenmodell: tabs [{n, a: [...], pk: [...], fk: [...]}] → kunde(<u>kundennr</u>, firma, ↑ort) */
+  function relSchema(b) {
+    return '<div class="relmod">' + (b.title ? '<div class="ttl">' + esc(b.title) + "</div>" : "") + (b.tabs || []).map(function (t) {
+      return '<div class="relrow"><b>' + esc(t.n) + "</b>(" + t.a.map(function (a) {
+        var pk = (t.pk || []).indexOf(a) >= 0, fk = (t.fk || []).indexOf(a) >= 0, x = (fk ? "↑" : "") + esc(a);
+        return pk ? "<u>" + x + "</u>" : x;
+      }).join(", ") + ")</div>";
+    }).join("") + "</div>";
+  }
+
+  /* ---- Aufgabe: ER-Modell verbinden ---- */
+  function erPair(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+  function erState(id, k, it) {
+    var v = SB(id).a[k];
+    if (v && v.rels) return v;
+    if (it.fest) return { rels: it.want.map(function (w) { return { a: w.a, b: w.b, ca: "", cb: "", v: w.verb || "" }; }) };
+    return { rels: (it.vor || []).map(function (w) { return { a: w.a, b: w.b, ca: w.ca || "", cb: w.cb || "", v: w.verb || "", fix: 1 }; }) };
+  }
+  var erSel = null;
+  function erCardSel(k, i, f, v, x, y) {
+    return '<select class="er-sel er-card" data-erk="' + esc(k) + '" data-i="' + i + '" data-f="' + f + '" style="left:' + x.toFixed(2) + "%;top:" + y.toFixed(2) + '%" aria-label="Kardinalität">' +
+      ["", "1", "n", "m"].map(function (o) { return '<option value="' + o + '"' + (o === (v || "") ? " selected" : "") + ">" + (o || "?") + "</option>"; }).join("") + "</select>";
+  }
+  function erHtml(id, t, it, k) {
+    var st = erState(id, k, it), E = {}, h = it.h || 320, lines = "", over = "";
+    it.ents.forEach(function (e) { E[e.id] = e; });
+    st.rels.forEach(function (r, i) {
+      var A = E[r.a], B = E[r.b]; if (!A || !B) return;
+      var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ct = it.ct || 0.3;
+      lines += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '" vector-effect="non-scaling-stroke"/>';
+      var verb = it.fest || r.fix || !it.verbs ? '<span class="er-verb">' + esc(r.v || "") + "</span>" :
+        '<select class="er-sel er-v" data-erk="' + esc(k) + '" data-i="' + i + '" data-f="v" aria-label="Verb der Beziehung"><option value="">Verb?</option>' + it.verbs.map(function (o) { return '<option' + (o === r.v ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
+      over += '<div class="er-rel" data-i="' + i + '" style="left:' + mx + "%;top:" + my + '%"><svg class="er-dia" viewBox="0 0 160 64" preserveAspectRatio="none"><polygon points="80,2 158,32 80,62 2,32"/></svg>' + verb +
+        (it.fest || r.fix ? "" : '<button class="er-x" data-act="erdel" data-erk="' + esc(k) + '" data-i="' + i + '" title="Beziehung löschen" aria-label="Beziehung löschen">×</button>') + "</div>";
+      over += erCardSel(k, i, "ca", r.ca, A.x + (B.x - A.x) * ct, A.y + (B.y - A.y) * ct) + erCardSel(k, i, "cb", r.cb, B.x + (A.x - B.x) * ct, B.y + (A.y - B.y) * ct);
+    });
+    var ents = it.ents.map(function (e) {
+      var sel = erSel && erSel.k === k && erSel.e === e.id;
+      return '<div class="er-ent' + (sel ? " picked" : "") + (it.fest ? " fest" : "") + '" style="left:' + e.x + "%;top:" + e.y + '%"' + (it.fest ? "" : ' data-act="erent" data-erk="' + esc(k) + '" data-e="' + esc(e.id) + '" role="button" tabindex="0"') + "><b>" + esc(e.name) + "</b>" +
+        (e.attrs && e.attrs.length ? '<span class="er-attrs">' + e.attrs.map(function (a) { var pk = /\*$/.test(a); a = a.replace(/\*$/, ""); return pk ? "<u>" + esc(a) + "</u>" : esc(a); }).join(", ") + "</span>" : "") + "</div>";
+    }).join("");
+    return '<div class="er-task" data-erk="' + esc(k) + '"><div class="er-canvas" style="height:' + h + 'px"><svg class="er-lines" viewBox="0 0 100 100" preserveAspectRatio="none">' + lines + "</svg>" + ents + over + "</div>" +
+      '<div class="tier-note">' + esc(it.hilfe || (it.fest ? "Wählen Sie an jedem Ende der Beziehung die Kardinalität: 1, n oder m." : "Beziehung anlegen: erst einen Entitätstyp anklicken, dann den zweiten. Danach " + (it.verbs ? "das Verb und " : "") + "an beiden Enden die Kardinalität wählen. × löscht eine Beziehung.")) + "</div></div>";
+  }
+  ACT.erent = function (el) {
+    var id = currentSheet(), k = el.dataset.erk, e = el.dataset.e, ti = itemOf(id, k); if (!ti) return;
+    if (!erSel || erSel.k !== k) { erSel = { k: k, e: e }; document.querySelectorAll(".er-ent.picked").forEach(function (x) { x.classList.remove("picked"); }); el.classList.add("picked"); return; }
+    if (erSel.e === e) { erSel = null; el.classList.remove("picked"); return; }
+    var st = JSON.parse(JSON.stringify(erState(id, k, ti.it))), p = erPair(erSel.e, e);
+    if (!st.rels.some(function (r) { return erPair(r.a, r.b) === p; })) st.rels.push({ a: erSel.e, b: e, ca: "", cb: "", v: "" });
+    else toast("Diese Beziehung gibt es schon.");
+    erSel = null; SB(id).a[k] = st; save(); rerenderTask(id, ti.t);
+  };
+  ACT.erdel = function (el, ev) {
+    if (ev) ev.stopPropagation();
+    var id = currentSheet(), k = el.dataset.erk, ti = itemOf(id, k); if (!ti) return;
+    var st = JSON.parse(JSON.stringify(erState(id, k, ti.it))); st.rels.splice(+el.dataset.i, 1); SB(id).a[k] = st; save(); rerenderTask(id, ti.t);
+  };
+  function erNorm(c) { c = String(c || "").trim().toLowerCase(); return c === "1" ? "1" : c === "n" || c === "m" || c === "*" ? "n" : ""; }
+  function erCheck(id, t, it, k, el) {
+    var st = erState(id, k, it), E = {}, fb = [], right = 0, extra = 0, used = {}, mark = {};
+    it.ents.forEach(function (e) { E[e.id] = e; });
+    function nm(x) { return q2(E[x] ? E[x].name : x); }
+    it.want.forEach(function (w) {
+      var p = erPair(w.a, w.b), i = -1;
+      st.rels.forEach(function (r, j) { if (i < 0 && erPair(r.a, r.b) === p) i = j; });
+      if (i < 0) { fb.push(w.miss || "Es fehlt noch eine Beziehung. Welche Entitätstypen hängen noch direkt zusammen?"); return; }
+      used[i] = 1;
+      var r = st.rels[i], sw = r.a !== w.a, ca = erNorm(sw ? r.cb : r.ca), cb = erNorm(sw ? r.ca : r.cb), ok = true;
+      if (!ca || !cb) { ok = false; fb.push("Bei der Beziehung " + nm(w.a) + " – " + nm(w.b) + " fehlt noch eine Kardinalität."); }
+      else if (ca !== erNorm(w.ca) || cb !== erNorm(w.cb)) { ok = false; fb.push(w.why || "Die Kardinalitäten zwischen " + nm(w.a) + " und " + nm(w.b) + " stimmen noch nicht. Fragen Sie in beide Richtungen: Wie viele …?"); }
+      if (it.verbs && !it.fest && !r.fix && w.verb && r.v !== w.verb && (w.auch || []).indexOf(r.v) < 0) { ok = false; fb.push(r.v ? q2(r.v) + " beschreibt die Beziehung zwischen " + nm(w.a) + " und " + nm(w.b) + " nicht gut." : "Wählen Sie für die Beziehung zwischen " + nm(w.a) + " und " + nm(w.b) + " ein Verb."); }
+      if (ok) right++;
+      mark[i] = ok;
+    });
+    st.rels.forEach(function (r, i) {
+      if (used[i]) return; extra++; mark[i] = false;
+      fb.push((it.nein && it.nein[erPair(r.a, r.b)]) || "Zwischen " + nm(r.a) + " und " + nm(r.b) + " gibt es keine direkte Beziehung.");
+    });
+    if (el) el.querySelectorAll(".er-rel").forEach(function (d) { var i = +d.dataset.i; d.classList.remove("ok", "bad"); if (mark[i] != null) d.classList.add(mark[i] ? "ok" : "bad"); });
+    var ok = right === it.want.length && !extra;
+    return { ok: ok, msg: right + " von " + it.want.length + " Beziehungen richtig" + (extra ? ", " + extra + " zu viel" : ""), fb: uniqMsgs(fb).slice(0, 4) };
+  }
+
+  /* ---- Aufgabe: Tabellen aufteilen (Normalisierung) ---- */
+  function nfState(id, k, it) {
+    var v = SB(id).a[k]; if (v && v.t) return v;
+    var n = it.names ? it.names.length : (it.n || it.want.length), t = [];
+    for (var i = 0; i < n; i++) t.push({ n: it.names ? it.names[i] : "", a: [], pk: [], fk: [] });
+    return { t: t, act: 0 };
+  }
+  function nfHtml(id, t, it, k) {
+    var st = nfState(id, k, it), cnt = {}, keys = it.keys !== false;
+    st.t.forEach(function (tb) { tb.a.forEach(function (a) { cnt[a] = (cnt[a] || 0) + 1; }); });
+    var h = '<div class="nf" data-nfk="' + esc(k) + '"><div class="nf-pool"><div class="dd-cap">Attribute</div>' + it.attrs.map(function (a) {
+      return '<button class="nf-attr' + (cnt[a] ? " used" : "") + '" data-act="nfadd" data-nfk="' + esc(k) + '" data-a="' + esc(a) + '">' + esc(a) + (cnt[a] ? '<span class="nf-n">' + (cnt[a] > 1 ? "×" + cnt[a] : "✓") + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+    h += '<div class="nf-tabs">' + st.t.map(function (tb, i) {
+      var cur = st.act === i;
+      return '<div class="nf-tab' + (cur ? " act" : "") + '" data-act="nfpick" data-nfk="' + esc(k) + '" data-i="' + i + '" data-ti="' + i + '"><div class="nf-head">' +
+        (it.names ? "<b>" + esc(tb.n) + "</b>" : '<input class="nf-name" data-nfk="' + esc(k) + '" data-i="' + i + '" value="' + esc(tb.n) + '" placeholder="Tabellenname" aria-label="Tabellenname">') +
+        (!it.names && st.t.length > 1 ? '<button class="nf-del" data-act="nfdeltab" data-nfk="' + esc(k) + '" data-i="' + i + '" title="Tabelle löschen" aria-label="Tabelle löschen">×</button>' : "") + "</div>" +
+        (tb.a.length ? tb.a.map(function (a) {
+          var pk = tb.pk.indexOf(a) >= 0, fk = tb.fk.indexOf(a) >= 0, d = ' data-nfk="' + esc(k) + '" data-i="' + i + '" data-a="' + esc(a) + '"';
+          return '<div class="nf-row"><span class="nf-an' + (pk ? " pk" : "") + '">' + (fk ? "↑" : "") + esc(a) + "</span>" +
+            (keys ? '<button class="nf-k' + (pk ? " on" : "") + '" data-act="nfpk"' + d + ' title="Primärschlüssel an/aus" aria-label="Primärschlüssel">🔑</button><button class="nf-k fk' + (fk ? " on" : "") + '" data-act="nffk"' + d + ' title="Fremdschlüssel an/aus" aria-label="Fremdschlüssel">↑</button>' : "") +
+            '<button class="nf-x" data-act="nfdel"' + d + ' title="aus der Tabelle nehmen" aria-label="entfernen">×</button></div>';
+        }).join("") : '<div class="nf-empty">' + (cur ? "Klicken Sie links Attribute an." : "Hier klicken, dann Attribute wählen.") + "</div>") + "</div>";
+    }).join("") + (!it.names && st.t.length < (it.max || it.want.length + 1) ? '<button class="btn small nf-plus" data-act="nftab" data-nfk="' + esc(k) + '">+ Tabelle</button>' : "") + "</div>";
+    return h + '<div class="tier-note">' + esc(it.hilfe || "Tabelle anklicken, dann links die Attribute. Ein Attribut darf in mehreren Tabellen stehen (als Fremdschlüssel)." + (keys ? " 🔑 markiert den Primärschlüssel, ↑ einen Fremdschlüssel." : "")) + "</div></div>";
+  }
+  function nfDo(el, fn) {
+    var id = currentSheet(), k = el.dataset.nfk, ti = itemOf(id, k); if (!ti) return;
+    var st = JSON.parse(JSON.stringify(nfState(id, k, ti.it)));
+    if (fn(st, ti.it) === false) return;
+    SB(id).a[k] = st; save(); rerenderTask(id, ti.t);
+  }
+  function tog(list, a) { var p = list.indexOf(a); if (p >= 0) list.splice(p, 1); else list.push(a); }
+  ACT.nfpick = function (el, ev) {
+    if (ev && ev.target && ev.target.classList && ev.target.classList.contains("nf-name")) { // Name tippen: nur aktiv setzen, nicht neu zeichnen
+      var id = currentSheet(), k = el.dataset.nfk, ti = itemOf(id, k); if (!ti) return;
+      var st = JSON.parse(JSON.stringify(nfState(id, k, ti.it))); st.act = +el.dataset.i; SB(id).a[k] = st; save();
+      el.parentNode.querySelectorAll(".nf-tab").forEach(function (x) { x.classList.toggle("act", x === el); }); return;
+    }
+    nfDo(el, function (st) { if (st.act === +el.dataset.i) return false; st.act = +el.dataset.i; });
+  };
+  ACT.nfadd = function (el) { nfDo(el, function (st) { var tb = st.t[st.act || 0]; if (!tb) return false; if (tb.a.indexOf(el.dataset.a) >= 0) { toast(q2(el.dataset.a) + " steht schon in dieser Tabelle."); return false; } tb.a.push(el.dataset.a); }); };
+  ACT.nfdel = function (el, ev) { if (ev) ev.stopPropagation(); nfDo(el, function (st) { var tb = st.t[+el.dataset.i], a = el.dataset.a; [tb.a, tb.pk, tb.fk].forEach(function (l) { var p = l.indexOf(a); if (p >= 0) l.splice(p, 1); }); st.act = +el.dataset.i; }); };
+  ACT.nfpk = function (el, ev) { if (ev) ev.stopPropagation(); nfDo(el, function (st) { tog(st.t[+el.dataset.i].pk, el.dataset.a); st.act = +el.dataset.i; }); };
+  ACT.nffk = function (el, ev) { if (ev) ev.stopPropagation(); nfDo(el, function (st) { tog(st.t[+el.dataset.i].fk, el.dataset.a); st.act = +el.dataset.i; }); };
+  ACT.nftab = function (el) { nfDo(el, function (st) { st.t.push({ n: "", a: [], pk: [], fk: [] }); st.act = st.t.length - 1; }); };
+  ACT.nfdeltab = function (el, ev) { if (ev) ev.stopPropagation(); nfDo(el, function (st) { st.t.splice(+el.dataset.i, 1); st.act = 0; }); };
+  function sameSet(a, b) { a = (a || []).slice().sort(); b = (b || []).slice().sort(); return a.join("\n") === b.join("\n"); }
+  function nfCheck(id, t, it, k, el) {
+    var st = nfState(id, k, it), all = st.t.map(function (tb, i) { return { tb: tb, i: i }; }), tabs = all.filter(function (x) { return x.tb.a.length; }), want = it.want, fb = [], right = 0, wj = {}, ti = {}, keys = it.keys !== false, why = it.why || {};
+    var used = {}; tabs.forEach(function (x) { x.tb.a.forEach(function (a) { used[a] = 1; }); });
+    var miss = it.attrs.filter(function (a) { return !used[a]; });
+    if (miss.length) fb.push("Noch in keiner Tabelle: " + miss.map(q2).join(", ") + ".");
+    if (it.names) want.forEach(function (w, j) { tabs.forEach(function (x) { if (x.tb.n === w.name) { wj[j] = x; ti[x.i] = j; } }); });
+    else {
+      var pairs = [];
+      tabs.forEach(function (x) { want.forEach(function (w, j) { var ov = x.tb.a.filter(function (a) { return w.attrs.indexOf(a) >= 0; }).length; if (ov) pairs.push([ov * 10 - (x.tb.a.length + w.attrs.length - 2 * ov), x, j]); }); });
+      pairs.sort(function (p, q) { return q[0] - p[0]; });
+      pairs.forEach(function (p) { if (ti[p[1].i] == null && wj[p[2]] == null) { ti[p[1].i] = p[2]; wj[p[2]] = p[1]; } });
+    }
+    if (tabs.length !== want.length) fb.push(tabs.length < want.length ? "Der Entwurf braucht " + want.length + " Tabellen. Welche Angaben hängen noch von etwas anderem ab?" : "Das sind zu viele Tabellen. Der Entwurf braucht nur " + want.length + ".");
+    var okT = {};
+    want.forEach(function (w, j) {
+      var x = wj[j]; if (!x) return;
+      var tb = x.tb, ok = true, nm = q2(it.names ? w.name : (tb.n || w.name));
+      var extra = tb.a.filter(function (a) { return w.attrs.indexOf(a) < 0; }), lack = w.attrs.filter(function (a) { return tb.a.indexOf(a) < 0; });
+      extra.forEach(function (a) { ok = false; fb.push(why[a + "@" + w.name] || why[a] || q2(a) + " gehört nicht in die Tabelle " + nm + "."); });
+      lack.forEach(function (a) { ok = false; fb.push((w.fk || []).indexOf(a) >= 0 ? "In der Tabelle " + nm + " fehlt ein Fremdschlüssel: Woran erkennt man, zu welchem Datensatz der anderen Tabelle eine Zeile gehört?" : "In der Tabelle " + nm + " fehlt noch ein Attribut."); });
+      if (keys && !extra.length && !lack.length) {
+        if (!sameSet(tb.pk, w.pk)) { ok = false; fb.push(w.pkWhy || "Der Primärschlüssel von " + nm + " stimmt noch nicht. Welche Spalte – oder welche Kombination – ist in jeder Zeile eindeutig?"); }
+        if (!sameSet(tb.fk, w.fk || [])) { ok = false; fb.push(w.fkWhy || "Die Fremdschlüssel in " + nm + " stimmen noch nicht. Welche Spalte verweist auf eine andere Tabelle?"); }
+      }
+      if (ok) right++;
+      okT[x.i] = ok;
+    });
+    if (el) el.querySelectorAll(".nf-tab").forEach(function (d) { var i = +d.dataset.ti; d.classList.remove("ok", "bad"); if (st.t[i] && st.t[i].a.length) d.classList.add(okT[i] ? "ok" : "bad"); });
+    var ok = right === want.length && tabs.length === want.length && !miss.length;
+    return { ok: ok, msg: right + " von " + want.length + " Tabellen richtig", fb: uniqMsgs(fb).slice(0, 5) };
+  }
+  app.addEventListener("change", function (e) {
+    var s = e.target; if (!s.classList || !s.classList.contains("er-sel")) return;
+    var id = currentSheet(), k = s.dataset.erk, ti = itemOf(id, k); if (!ti) return;
+    var st = JSON.parse(JSON.stringify(erState(id, k, ti.it))), r = st.rels[+s.dataset.i]; if (!r) return;
+    r[s.dataset.f] = s.value; SB(id).a[k] = st; save();
+    var d = s.closest(".er-task"); if (d) d.querySelectorAll(".er-rel").forEach(function (x) { x.classList.remove("ok", "bad"); });
+  });
+  app.addEventListener("input", function (e) {
+    var s = e.target; if (!s.classList || !s.classList.contains("nf-name")) return;
+    var id = currentSheet(), k = s.dataset.nfk, ti = itemOf(id, k); if (!ti) return;
+    var st = JSON.parse(JSON.stringify(nfState(id, k, ti.it))); st.t[+s.dataset.i].n = s.value; SB(id).a[k] = st; save();
+  });
+
+  /* ---- SQL-Puzzle: dd mit sql: true – Klauseln ordnen und das Ergebnis direkt ausführen ---- */
+  function startScript(id) {
+    var dbs = window.SQL_DBS || {}, rid = null;
+    (C.halbjahre || []).forEach(function (ku) { (ku.reihen || []).forEach(function (r) { if ((r.blaetter || []).indexOf(id) >= 0) rid = r.id; }); });
+    return (rid && dbs[rid]) || window.SQL_START || "";
+  }
+  ACT.sqlprun = function (el) {
+    var id = currentSheet(), k = el.dataset.dd, ti = itemOf(id, k); if (!ti) return;
+    var it = ti.it, st = ddState(id, k), cards = ddCards(it), z0 = it.zones[0];
+    var sql = [z0.head].concat((st[z0.id] || []).map(function (c) { return cards[c] ? cards[c].x : ""; }), [z0.foot]).filter(function (x) { return x; }).join("\n");
+    var out = el.parentNode.querySelector(".sqlp-out");
+    if (!(st[z0.id] || []).length) { out.innerHTML = '<div class="sqlok">Ziehen Sie zuerst Bausteine in die Abfrage.</div>'; return; }
+    out.innerHTML = '<div class="code sql"><pre><code>' + hlSql(sql) + "</code></pre></div>" + runSqlHtml(freshDb((it.base === "" ? "" : startScript(id)) + "\n" + (it.pre || "")), sql);
+  };
+
+  /* ---- Karteikarten mit Wiederholung (Leitner-System, 5 Fächer) ----
+     Stapel: alle Fachbegriffe des Halbjahrs bis zu dieser Lerneinheit (src/data/karten.js, Erklärung aus dem Glossar).
+     Gewusst → ein Fach weiter (wieder fällig nach 1, 3, 7, 21 Tagen); nicht gewusst → zurück in Fach 1.
+     Ab Fach 3 wird die Karte umgedreht gefragt: Erklärung vorn, Begriff hinten.
+     Der Stand liegt im Browser (localStorage) und gilt für alle Lerneinheiten auf diesem Gerät. */
+  var KK_KEY = "bytebach.karten.v1", KK_TAGE = [0, 1, 3, 7, 21], KK_NEU = 8, KK_MAX = 12, KK = null, KK_MEM = null;
+  function kkLoad() { if (KK_MEM) return KK_MEM; try { KK_MEM = JSON.parse(localStorage.getItem(KK_KEY)) || {}; } catch (e) { KK_MEM = {}; } return KK_MEM; }
+  function kkSave() { try { localStorage.setItem(KK_KEY, JSON.stringify(KK_MEM || {})); } catch (e) { /* ohne Speicherung */ } }
+  function kkDeck(id) {
+    var K = window.KARTEN; if (!K || !C.glossar) return [];
+    var hj = id.slice(0, 4), out = [], seen = {};
+    for (var i = 0; i < K.order.length; i++) {
+      var s = K.order[i];
+      if (s.slice(0, 4) === hj) (K.b[s] || []).forEach(function (t) { if (!seen[t] && C.glossar[t]) { seen[t] = 1; out.push(t); } });
+      if (s === id) break;
+    }
+    return out;
+  }
+  function kkStand(id) {
+    var deck = kkDeck(id), m = kkLoad(), now = Date.now(), f = [0, 0, 0, 0, 0], due = 0, neu = 0;
+    deck.forEach(function (t) { var r = m[t]; if (!r) { neu++; return; } f[r.b - 1]++; if (r.d <= now) due++; });
+    return { deck: deck, f: f, due: due, neu: neu };
+  }
+  function kkBlock(id) {
+    var s = kkStand(id); if (!s.deck.length) return "";
+    var faell = s.due + Math.min(KK_NEU, s.neu);
+    return '<details class="karten no-print" data-mem="KK"' + (memOpen(id, "KK", false) ? " open" : "") + '><summary class="sub">🗂 Karteikarten ' + (faell ? '<span class="kk-badge">' + faell + " fällig</span>" : '<span class="kk-badge ok">alles wiederholt</span>') + '</summary><div class="kk-body" id="kk-' + id + '">' + kkHtml(id) + "</div></details>";
+  }
+  function kkFaecher(s) {
+    return '<div class="kk-faecher" aria-label="Leitner-Fächer">' + s.f.map(function (n, i) { return '<div class="kk-fach f' + (i + 1) + '" title="Fach ' + (i + 1) + (i ? ": wieder nach " + KK_TAGE[i] + (KK_TAGE[i] === 1 ? " Tag" : " Tagen") : ": jedes Mal") + '"><b>' + n + "</b><span>Fach " + (i + 1) + "</span></div>"; }).join("") + '<div class="kk-fach neu"><b>' + s.neu + "</b><span>neu</span></div></div>";
+  }
+  function kkHtml(id) {
+    var s = kkStand(id);
+    if (!KK || KK.id !== id || KK.i >= KK.q.length) {
+      var faell = s.due + Math.min(KK_NEU, s.neu), fertig = KK && KK.id === id && KK.q.length;
+      return '<p class="kk-lead">' + (fertig ? "<b>Runde geschafft: " + KK.ok + " von " + KK.n + " gewusst.</b> " : "") + "Alle " + s.deck.length + " Fachbegriffe des Halbjahrs bis zu dieser Lerneinheit. Was Sie wissen, wandert ein Fach weiter und kommt erst nach einigen Tagen wieder. Was Sie noch nicht wissen, kommt bald wieder dran.</p>" + kkFaecher(s) +
+        '<div class="actions">' + (faell ? '<button class="btn primary" data-act="kkstart">▶ ' + Math.min(KK_MAX, faell) + " Karten üben</button>" : '<span class="tier-note">Heute ist nichts mehr fällig. Schauen Sie morgen wieder vorbei.</span>') + (s.deck.length - s.neu ? '<button class="btn ghost small" data-act="kkreset" title="Alle Karten wieder auf Fach 1 und neu">↺ Stand löschen</button>' : "") + "</div>";
+    }
+    var t = KK.q[KK.i], r = kkLoad()[t], fach = r ? r.b : 1, umg = fach >= 3, vorn = umg ? C.glossar[t] : t, hinten = umg ? t : C.glossar[t];
+    return '<div class="kk-meta">Karte ' + (KK.i + 1) + " von " + KK.q.length + " · " + (r ? "Fach " + fach : "neue Karte") + (umg ? " · umgedreht: Welcher Begriff ist gemeint?" : " · Was bedeutet der Begriff?") + "</div>" +
+      '<div class="kk-card' + (KK.flip ? " flip" : "") + (umg ? " umg" : "") + '"><div class="kk-front">' + fmt(vorn) + "</div>" + (KK.flip ? '<div class="kk-back">' + fmt(hinten) + "</div>" : "") + "</div>" +
+      '<div class="actions">' + (KK.flip ? '<button class="btn kk-ok" data-act="kkok">✓ Gewusst</button><button class="btn kk-no" data-act="kkno">✗ Noch nicht</button>' : '<button class="btn primary" data-act="kkflip">↻ Umdrehen</button><span class="tier-note">Erst selbst überlegen, dann umdrehen.</span>') + "</div>";
+  }
+  function kkPaint(id) {
+    var el = document.getElementById("kk-" + id); if (el) el.innerHTML = kkHtml(id);
+    var sm = el && el.parentNode.querySelector("summary .kk-badge"), s = kkStand(id), faell = s.due + Math.min(KK_NEU, s.neu);
+    if (sm) { sm.textContent = faell ? faell + " fällig" : "alles wiederholt"; sm.classList.toggle("ok", !faell); }
+  }
+  ACT.kkstart = function () {
+    var id = currentSheet(), s = kkStand(id), m = kkLoad(), now = Date.now();
+    var due = s.deck.filter(function (t) { return m[t] && m[t].d <= now; }).sort(function (a, b) { return m[a].b - m[b].b || m[a].d - m[b].d; });
+    var neu = s.deck.filter(function (t) { return !m[t]; }).slice(0, KK_NEU);
+    var q = shuffle(due.slice(0, KK_MAX), rng(now % 100000)).concat(neu).slice(0, KK_MAX);
+    KK = { id: id, q: q, i: 0, flip: false, ok: 0, n: q.length, nochmal: {} }; kkPaint(id);
+  };
+  ACT.kkflip = function () { if (!KK) return; KK.flip = true; kkPaint(KK.id); };
+  function kkNext(gewusst) {
+    if (!KK) return; var t = KK.q[KK.i], m = kkLoad(), r = m[t] || { b: 1, d: 0 }, now = Date.now();
+    if (gewusst) { if (!KK.nochmal[t]) KK.ok++; r.b = Math.min(5, r.b + (m[t] ? 1 : 1)); r.d = now + KK_TAGE[r.b - 1] * 864e5; }
+    else { r.b = 1; r.d = now; if (!KK.nochmal[t]) { KK.nochmal[t] = 1; KK.q.push(t); } }
+    m[t] = r; kkSave(); KK.i++; KK.flip = false; kkPaint(KK.id);
+  }
+  ACT.kkok = function () { kkNext(true); };
+  ACT.kkno = function () { kkNext(false); };
+  ACT.kkreset = function () {
+    var id = currentSheet(), m = kkLoad(); kkDeck(id).forEach(function (t) { delete m[t]; }); kkSave(); KK = null; kkPaint(id); toast("Karteikarten zurückgesetzt");
+  };
 
   route();
 })();

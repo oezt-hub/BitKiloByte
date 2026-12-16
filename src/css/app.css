@@ -1446,3 +1446,90 @@ textarea.code-in.jb-hidden { display: none !important; }
 .jb-blk:focus-visible, .jb-val:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .jb-snap { animation: none; } .jb-slot { transition: none; } }
 @media print { .jb-toggle, .jb-host { display: none !important; } textarea.code-in.jb-hidden { display: block !important; } }
+
+/* ---------- Version 11: ER-Modell verbinden, Tabellen aufteilen, SQL-Puzzle, ER-Abbildung, Relationenmodell ---------- */
+.er-task { margin: 6px 0 4px; }
+.er-canvas { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; background-image: radial-gradient(#e6e9ef 1px, transparent 1px); background-size: 18px 18px; }
+.er-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.er-lines line { stroke: #2a3340; stroke-width: 2; }
+.er-ent { position: absolute; transform: translate(-50%, -50%); background: #fff; border: 2.5px solid #1f2a37; padding: 8px 16px; min-width: 120px; text-align: center; cursor: pointer; user-select: none; z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.er-ent b { display: block; font-size: 16px; }
+.er-ent .er-attrs { display: block; font-size: 12.5px; color: var(--ink-2); font-family: var(--mono); max-width: 190px; line-height: 1.35; margin-top: 2px; }
+.er-ent:hover { box-shadow: 0 3px 10px rgba(47,91,211,.25); }
+.er-ent.picked { outline: 4px solid #f2c94c; outline-offset: 2px; }
+.er-ent.fest { cursor: default; }
+.er-rel { position: absolute; transform: translate(-50%, -50%); width: 150px; height: 60px; display: flex; align-items: center; justify-content: center; z-index: 3; }
+.er-dia { position: absolute; inset: 0; width: 100%; height: 100%; }
+.er-dia polygon { fill: #fff; stroke: #1f2a37; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.er-rel.ok .er-dia polygon { fill: var(--ok-soft); stroke: var(--ok); }
+.er-rel.bad .er-dia polygon { fill: var(--bad-soft); stroke: var(--bad); }
+.er-verb { position: relative; font-size: 14px; font-weight: 600; }
+.er-sel { position: relative; font: inherit; font-size: 13.5px; border: 1.5px solid #aab3c0; border-radius: 6px; background: #fff; padding: 1px 2px; cursor: pointer; }
+.er-sel.er-v { max-width: 104px; }
+.er-sel.er-card { position: absolute; transform: translate(-50%, -50%); z-index: 4; font-weight: 700; color: #2f5bd3; font-family: var(--mono); font-size: 15px; width: 46px; text-align: center; }
+.er-x { position: absolute; right: -6px; top: -8px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #c6ccd6; background: #fff; color: var(--bad); font-weight: 700; line-height: 18px; cursor: pointer; padding: 0; z-index: 5; }
+.erblock { margin: 10px 0; }
+svg.erfig { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+svg.erfig line { stroke: #2a3340; stroke-width: 2; }
+svg.erfig line.ul { stroke-width: 1.4; }
+svg.erfig rect, svg.erfig polygon.dia, svg.erfig ellipse { fill: #fff; stroke: #1f2a37; stroke-width: 2.4; }
+svg.erfig ellipse { stroke-width: 1.8; }
+svg.erfig text { font-family: var(--mono); font-size: 15px; fill: #1f2a37; }
+svg.erfig text.ent { font-family: var(--sans); font-weight: 700; font-size: 18px; }
+svg.erfig text.card { font-family: var(--mono); font-weight: 700; font-size: 20px; fill: #2f5bd3; }
+.relmod { font-family: var(--mono); background: #f7f8fa; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; font-size: 15px; line-height: 1.8; }
+.relmod .ttl { font-family: var(--sans); font-weight: 700; font-size: 13px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.relmod u { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.nf { display: grid; grid-template-columns: minmax(170px, 230px) 1fr; gap: 14px; align-items: start; margin: 6px 0; }
+.nf .tier-note { grid-column: 1 / -1; }
+.nf-pool { background: #f4f6f9; border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.nf-pool .dd-cap { width: 100%; }
+.nf-attr { font-family: var(--mono); font-size: 14px; padding: 5px 9px; border-radius: 7px; border: 2px solid #c6ccd6; background: #fff; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.nf-attr:hover { border-color: var(--accent); }
+.nf-attr.used { background: #eef6f1; border-color: #9fd3b6; }
+.nf-n { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--ok); }
+.nf-tabs { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.nf-tab { min-width: 200px; flex: 1 1 200px; max-width: 290px; background: #fff; border: 2px solid #c6ccd6; border-radius: 10px; padding: 0 0 6px; cursor: pointer; }
+.nf-tab.act { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.nf-tab.ok { border-color: var(--ok); box-shadow: 0 0 0 3px #bfe9d3; }
+.nf-tab.bad { border-color: var(--bad); box-shadow: 0 0 0 3px #f6c7c0; }
+.nf-head { display: flex; align-items: center; gap: 6px; background: #eef1f6; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; padding: 6px 8px; }
+.nf-head b { font-size: 15px; }
+.nf-name { flex: 1; min-width: 0; font: inherit; font-weight: 700; border: 1px solid #c6ccd6; border-radius: 6px; padding: 3px 6px; }
+.nf-row { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-bottom: 1px dashed var(--line-2); }
+.nf-an { flex: 1; font-family: var(--mono); font-size: 14px; }
+.nf-an.pk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+.nf-k, .nf-x, .nf-del { border: 1px solid #d2d7df; background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; padding: 1px 6px; line-height: 1.4; color: var(--ink-3); }
+.nf-k { opacity: .45; }
+.nf-k.on { opacity: 1; background: #fff6d6; border-color: #e2b93b; color: var(--ink); }
+.nf-k.fk.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.nf-x, .nf-del { color: var(--bad); }
+.nf-empty { padding: 10px 8px; color: var(--ink-3); font-size: 13.5px; font-style: italic; }
+.nf-plus { align-self: center; }
+.sqlp-run { margin-top: 8px; }
+.sqlp-out:empty { display: none; }
+.sqlp-out { margin-top: 6px; }
+@media print { .er-sel { border: none; } .nf { display: block; } }
+/* Karteikarten */
+details.karten { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfe; padding: 4px 14px 10px; }
+details.karten > summary { cursor: pointer; padding: 8px 0; font-weight: 700; font-size: 17px; list-style: none; display: flex; align-items: center; gap: 10px; }
+details.karten > summary::-webkit-details-marker { display: none; }
+details.karten > summary::before { content: "▸"; color: var(--ink-3); }
+details.karten[open] > summary::before { content: "▾"; }
+.kk-badge { font-size: 12.5px; font-weight: 700; background: #fff1c2; color: #7a5a00; border-radius: 999px; padding: 2px 10px; }
+.kk-badge.ok { background: var(--ok-soft); color: var(--ok); }
+.kk-lead { margin: 4px 0 10px; color: var(--ink-2); }
+.kk-faecher { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+.kk-fach { min-width: 74px; text-align: center; border-radius: 10px; padding: 6px 8px; background: #eef1f6; border-bottom: 4px solid #c6ccd6; }
+.kk-fach b { display: block; font-size: 20px; }
+.kk-fach span { font-size: 12px; color: var(--ink-3); }
+.kk-fach.f1 { border-color: #e57373; } .kk-fach.f2 { border-color: #f2a65a; } .kk-fach.f3 { border-color: #e2c541; } .kk-fach.f4 { border-color: #8bc48a; } .kk-fach.f5 { border-color: #1f8a5b; }
+.kk-fach.neu { background: #fff; border: 1px dashed #c6ccd6; border-bottom-width: 4px; }
+.kk-meta { font-size: 13px; color: var(--ink-3); margin: 6px 0; }
+.kk-card { border-radius: 14px; background: #fff; border: 2px solid #c9d3ea; box-shadow: 0 4px 14px rgba(47,91,211,.10); padding: 22px 26px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 14px; max-width: 760px; }
+.kk-front { font-size: 22px; font-weight: 700; text-align: center; }
+.kk-card.umg .kk-front { font-size: 17px; font-weight: 500; }
+.kk-back { border-top: 2px dashed #d9dde3; padding-top: 12px; font-size: 16.5px; text-align: center; color: var(--ink); }
+.kk-card.umg .kk-back { font-size: 21px; font-weight: 700; }
+.btn.kk-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+.btn.kk-no { background: #fff; color: var(--bad); border-color: var(--bad); }
