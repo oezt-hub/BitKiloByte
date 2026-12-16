@@ -4178,7 +4178,8 @@
     { sel: ".toc", t: "Der Ablauf der Stunde", x: "Links steht der Ablauf der Doppelstunde. Ein Klick springt zum Abschnitt. Erledigte Schritte bekommen einen Haken." },
     { sel: ".pw, section[id$='-S']", t: "Zuerst das Problem", x: "Jede Stunde beginnt mit einem Problem. Denken Sie zuerst selbst nach und schreiben Sie Ihre Idee auf. Erst danach sehen Sie die Ideen der anderen." },
     { sel: "section[id$='-I']", t: "Information", x: "Hier lernen Sie das Neue. Ein Klick auf eine Überschrift öffnet den Abschnitt. Die farbigen Marken wie 💡 Merke oder ⚠️ Achtung öffnen wichtige Kästen." },
-    { sel: "section[id$='-A'] .task", t: "Aufgaben", x: "Schreiben Sie Ihre Antwort und klicken Sie auf ▶ Prüfen. Kommen Sie nicht weiter? 💡 Tipp hilft Schritt für Schritt. Mit ↺ beginnen Sie eine Aufgabe neu." },
+    { sel: "section[id$='-A'] .task", t: "Aufgaben", x: "Bausteine ziehen Sie mit der Maus an ihren Platz – oder Sie klicken erst den Baustein und dann die Stelle an. Mit ▶ Prüfen sehen Sie, was stimmt, und bekommen einen Hinweis zum Fehler. Kommen Sie nicht weiter? Es gibt drei 💡 Tipps, sie kosten nichts. Mit ↺ beginnen Sie eine Aufgabe neu." },
+    { sel: ".pt-panel, .pt-show", t: "Ihre Punkte", x: "Für jede Aufgabe, die ByteBach prüft, gibt es Punkte. Jede Aufgabe zählt einmal. Tipps kosten nichts, die Lösung ansehen bringt nur wenige Punkte. Ab " + ((((window.COURSE || {}).belohnung) || {}).schwelle || 90) + " % gibt es eine kleine Belohnung von Ihrer Lehrkraft. Die Punkte sind keine Note. Mit „ausblenden“ verstecken Sie die Anzeige." },
     { sel: "section[id$='-R'], section[id$='-K']", t: "Am Ende der Stunde", x: "Machen Sie den Blitzcheck und füllen Sie das Exit-Ticket aus. Klicken Sie dann auf 📨 in Moodle abgeben." },
     { sel: ".solo-hilfe", t: "Alles gespeichert", x: "Ihre Antworten speichert Moodle automatisch. Auch an einem anderen Computer sind sie wieder da. Diese Tour finden Sie jederzeit hier unter ❓ Anleitung." }];
   var tourI = -1, tourEls = null;
@@ -4609,7 +4610,7 @@
     if (!any) return;
     if (okAll) { b.c[t.id] = 1; taskEl.classList.add("done"); if (!t.plain) ptSolved(id, t); }
     else if (!t.plain) ptFailed(id, t);
-    var head = okAll ? '<span class="ok">BUILD SUCCESSFUL</span> – alles richtig. Stark!' : '<span class="warn">BUILD FAILED</span> – fast. Schauen Sie sich die markierten Stellen an' + (tipList(t).length ? " oder holen Sie sich einen Tipp." : ".");
+    var head = okAll ? '<span class="ok">BUILD SUCCESSFUL</span> – alles richtig. Stark!' : '<span class="warn">BUILD FAILED</span> – noch nicht ganz. Schauen Sie sich die markierten Stellen an' + (tipList(t).length ? " oder holen Sie sich einen Tipp." : ".");
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">$ pruefe Aufgabe ' + esc(t.nr || t.id) + "</span>\n" + lines.join("\n") + "\n" + head + "</div>";
     save(); refreshToc(id);
     if (okAll && !t.plain) { var hd = taskEl.querySelector(".task-head"); if (hd) { var tmpT = document.createElement("div"); tmpT.innerHTML = renderTask(id, t, taskEl.classList.contains("optional")); var nh = tmpT.querySelector(".task-head"); if (nh) hd.replaceWith(nh); } }

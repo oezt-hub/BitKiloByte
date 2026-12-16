@@ -1,10 +1,13 @@
-/* Kursstruktur: Halbjahre, Reihen, Blätter, Glossar, QA-Kriterien, Notenschlüssel.
+/* Kursstruktur: Halbjahre, Reihen, Lerneinheiten (blaetter), Glossar, QA-Kriterien, Notenschlüssel.
    Inhalte der einzelnen Blätter liegen in eigenen Dateien (data/12.1-E08.js usw.). */
 window.CONTENT = window.CONTENT || {};
 window.COURSE = {
   titel: "Wirtschaftsinformatik",
   untertitel: "Grundkurs · Berufliches Gymnasium Wirtschaft und Verwaltung · Jahrgang 12",
   kontext: "Durchgängiger Kontext: die wheresoft GmbH, ein kleines Softwarehaus.",
+  /* Punkte und Belohnung (Lernende): Schwelle in Prozent der möglichen Punkte im gewählten Niveau.
+     Zum Anheben einfach die Zahl ändern und neu bauen (python3 build.py --moodle). */
+  belohnung: { schwelle: 90, marken: [50, 75], namen: ["Auftrag erledigt", "Gute Arbeit", "Belohnung"] },
 
   halbjahre: [
     { id: "12.1", titel: "12.1 – Objektorientierte Programmierung", werkzeug: "Java mit BlueJ",
