@@ -100,7 +100,7 @@ window.CONTENT["12.1-E04"] = {
 },
 {
 "t": "out",
-"x": "Empfänger der Rechnung:\n> Bäckerei Sonnenschein\nNettobetrag in Euro:\n> 200,0\nRechnung an: Bäckerei Sonnenschein\nBruttobetrag: 238.0 Euro"
+"x": "Empfänger der Rechnung:\n> Bäckerei Schmitz\nNettobetrag in Euro:\n> 200,0\nRechnung an: Bäckerei Schmitz\nBruttobetrag: 238.0 Euro"
 },
 {
 "t": "box",
@@ -244,7 +244,7 @@ window.CONTENT["12.1-E04"] = {
 "id": "a",
 "type": "field",
 "lbl": "a",
-"q": "Empfänger: Zweirad Kettenblatt, Nettobetrag: 100,0 → Bruttobetrag:",
+"q": "Empfänger: Zweirad Brenner, Nettobetrag: 100,0 → Bruttobetrag:",
 "sol": "119.0 Euro",
 "accept": [
 "119.0 Euro"
@@ -254,7 +254,7 @@ window.CONTENT["12.1-E04"] = {
 "id": "b",
 "type": "field",
 "lbl": "b",
-"q": "Empfänger: Blumenhaus Tulpe, Nettobetrag: 50,0 → Bruttobetrag:",
+"q": "Empfänger: Blumenhaus Thelen, Nettobetrag: 50,0 → Bruttobetrag:",
 "sol": "59.5 Euro.",
 "accept": [
 "59.5 Euro"
@@ -268,11 +268,11 @@ window.CONTENT["12.1-E04"] = {
 },
 {
 "t": "out",
-"x": "Empfänger der Rechnung:\n> Zweirad Kettenblatt\nNettobetrag in Euro:\n> 100,0\nRechnung an: Zweirad Kettenblatt\nBruttobetrag: 119.0 Euro"
+"x": "Empfänger der Rechnung:\n> Zweirad Brenner\nNettobetrag in Euro:\n> 100,0\nRechnung an: Zweirad Brenner\nBruttobetrag: 119.0 Euro"
 },
 {
 "t": "out",
-"x": "Empfänger der Rechnung:\n> Blumenhaus Tulpe\nNettobetrag in Euro:\n> 50,0\nRechnung an: Blumenhaus Tulpe\nBruttobetrag: 59.5 Euro"
+"x": "Empfänger der Rechnung:\n> Blumenhaus Thelen\nNettobetrag in Euro:\n> 50,0\nRechnung an: Blumenhaus Thelen\nBruttobetrag: 59.5 Euro"
 }
 ]
 },

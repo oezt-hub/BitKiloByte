@@ -91,8 +91,8 @@ window.CONTENT["12.1-E05"] = {
       ],
       [
        "kunde",
-       "\"Bäckerei Sonnenschein\"",
-       "\"Zweirad Kettenblatt\""
+       "\"Bäckerei Schmitz\"",
+       "\"Zweirad Brenner\""
       ],
       [
        "netto",
@@ -201,9 +201,9 @@ window.CONTENT["12.1-E05"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Kettenblatt\", 637.5);\nSystem.out.println(r1.kunde + \": \" + r1.netto + \" Euro\");\nSystem.out.println(r2.kunde + \": \" + r2.netto + \" Euro\");",
+     "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\nSystem.out.println(r1.kunde + \": \" + r1.netto + \" Euro\");\nSystem.out.println(r2.kunde + \": \" + r2.netto + \" Euro\");",
      "title": "in main",
-     "out": "Bäckerei Sonnenschein: 1030.0 Euro\nZweirad Kettenblatt: 637.5 Euro"
+     "out": "Bäckerei Schmitz: 1030.0 Euro\nZweirad Brenner: 637.5 Euro"
     },
     {
      "t": "ul",
@@ -312,9 +312,9 @@ window.CONTENT["12.1-E05"] = {
     1
    ],
    "x": {
-    "e": "Im Programm steht: `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Tulpe\", 708.0);` Welche Werte hat r3?",
-    "s": "Im Programm steht: `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Tulpe\", 708.0);` Welche Werte hat das Objekt r3?",
-    "f": "Bestimmen Sie den Zustand des Objekts r3 nach `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Tulpe\", 708.0);`."
+    "e": "Im Programm steht: `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Thelen\", 708.0);` Welche Werte hat r3?",
+    "s": "Im Programm steht: `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Thelen\", 708.0);` Welche Werte hat das Objekt r3?",
+    "f": "Bestimmen Sie den Zustand des Objekts r3 nach `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Thelen\", 708.0);`."
    },
    "items": [
     {
@@ -330,8 +330,8 @@ window.CONTENT["12.1-E05"] = {
      "lbl": "b",
      "q": "`kunde` =",
      "accept": [
-      "Blumenhaus Tulpe",
-      "\"Blumenhaus Tulpe\""
+      "Blumenhaus Thelen",
+      "\"Blumenhaus Thelen\""
      ]
     },
     {
@@ -358,7 +358,7 @@ window.CONTENT["12.1-E05"] = {
    "solution": [
     {
      "t": "p",
-     "x": "nummer 1003, kunde \"Blumenhaus Tulpe\", netto 708.0, bezahlt false"
+     "x": "nummer 1003, kunde \"Blumenhaus Thelen\", netto 708.0, bezahlt false"
     }
    ]
   },
@@ -417,7 +417,7 @@ window.CONTENT["12.1-E05"] = {
    ],
    "hints": [
     "Der Konstruktor steht unter den Attributen und vor main.",
-    "Text beim Erzeugen in Anführungszeichen: \"Bäckerei Sonnenschein\"."
+    "Text beim Erzeugen in Anführungszeichen: \"Bäckerei Schmitz\"."
    ],
    "solution": [
     {
@@ -467,7 +467,7 @@ window.CONTENT["12.1-E05"] = {
       "    this.netto = netto;",
       "    this.bezahlt = \"nein\";",
       "}",
-      "Rechnung r1 = Rechnung(1001, \"Bäckerei Sonnenschein\", 1030.0);"
+      "Rechnung r1 = Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);"
      ],
      "errors": {
       "1": "kein void beim Konstruktor",
@@ -517,7 +517,7 @@ window.CONTENT["12.1-E05"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Kettenblatt\", 637.5);\nr2.netto = 700.0;\nSystem.out.println(r1.netto);\nSystem.out.println(r2.netto);\nSystem.out.println(r1.bezahlt);"
+     "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\nr2.netto = 700.0;\nSystem.out.println(r1.netto);\nSystem.out.println(r2.netto);\nSystem.out.println(r1.bezahlt);"
     }
    ],
    "items": [
@@ -559,9 +559,9 @@ window.CONTENT["12.1-E05"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die main-Methode so, wie Herr Brandt testen will: Sie liest einen Nettobetrag ein. Damit macht sie die Rechnung 1001 an die Bäckerei Sonnenschein. Dazu macht sie die Rechnung 1002 an Zweirad Kettenblatt über 200 Euro. Für beide zeigt sie Nummer, Kunde, Netto und Brutto (auf Cent gerundet).",
-    "s": "Schreiben Sie die main-Methode so, wie Herr Brandt testen will: Sie liest einen Nettobetrag ein und erzeugt damit die Rechnung 1001 an die Bäckerei Sonnenschein. Außerdem erzeugt sie die Rechnung 1002 an Zweirad Kettenblatt über 200 Euro. Für beide zeigt sie Nummer, Kunde, Netto und Brutto (auf Cent gerundet) an.",
-    "f": "Implementieren Sie das Testprogramm für die Abnahme: Eingabe eines Nettobetrags, Instanziierung der Rechnungen 1001 (Bäckerei Sonnenschein, eingegebener Betrag) und 1002 (Zweirad Kettenblatt, 200 €), Ausgabe aller Daten inklusive gerundetem Bruttobetrag."
+    "e": "Schreiben Sie die main-Methode so, wie Herr Brandt testen will: Sie liest einen Nettobetrag ein. Damit macht sie die Rechnung 1001 an die Bäckerei Schmitz. Dazu macht sie die Rechnung 1002 an Zweirad Brenner über 200 Euro. Für beide zeigt sie Nummer, Kunde, Netto und Brutto (auf Cent gerundet).",
+    "s": "Schreiben Sie die main-Methode so, wie Herr Brandt testen will: Sie liest einen Nettobetrag ein und erzeugt damit die Rechnung 1001 an die Bäckerei Schmitz. Außerdem erzeugt sie die Rechnung 1002 an Zweirad Brenner über 200 Euro. Für beide zeigt sie Nummer, Kunde, Netto und Brutto (auf Cent gerundet) an.",
+    "f": "Implementieren Sie das Testprogramm für die Abnahme: Eingabe eines Nettobetrags, Instanziierung der Rechnungen 1001 (Bäckerei Schmitz, eingegebener Betrag) und 1002 (Zweirad Brenner, 200 €), Ausgabe aller Daten inklusive gerundetem Bruttobetrag."
    },
    "items": [
     {
@@ -586,7 +586,7 @@ window.CONTENT["12.1-E05"] = {
        "bad": "Brutto: r1.netto * 1.19"
       }
      ],
-     "out": "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Sonnenschein\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Kettenblatt\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
+     "out": "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Schmitz\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Brenner\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
     }
    ],
    "hints": [
@@ -596,9 +596,9 @@ window.CONTENT["12.1-E05"] = {
    "solution": [
     {
      "t": "code",
-     "code": "import java.util.Scanner;\n\npublic class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String kunde, double netto)\n    {\n        this.nummer = nummer;\n        this.kunde = kunde;\n        this.netto = netto;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag:\");\n        double eingabe = sc.nextDouble();\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", eingabe);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Kettenblatt\", 200.0);\n        System.out.println(\"Rechnung \" + r1.nummer + \" an \" + r1.kunde);\n        System.out.println(\"Netto: \" + r1.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r1.netto * 1.19 * 100) / 100.0 + \" Euro\");\n        System.out.println(\"Rechnung \" + r2.nummer + \" an \" + r2.kunde);\n        System.out.println(\"Netto: \" + r2.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r2.netto * 1.19 * 100) / 100.0 + \" Euro\");\n    }\n}",
+     "code": "import java.util.Scanner;\n\npublic class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String kunde, double netto)\n    {\n        this.nummer = nummer;\n        this.kunde = kunde;\n        this.netto = netto;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag:\");\n        double eingabe = sc.nextDouble();\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", eingabe);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 200.0);\n        System.out.println(\"Rechnung \" + r1.nummer + \" an \" + r1.kunde);\n        System.out.println(\"Netto: \" + r1.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r1.netto * 1.19 * 100) / 100.0 + \" Euro\");\n        System.out.println(\"Rechnung \" + r2.nummer + \" an \" + r2.kunde);\n        System.out.println(\"Netto: \" + r2.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r2.netto * 1.19 * 100) / 100.0 + \" Euro\");\n    }\n}",
      "title": "Rechnung.java",
-     "out": "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Sonnenschein\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Kettenblatt\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
+     "out": "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Schmitz\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Brenner\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
     }
    ]
   },

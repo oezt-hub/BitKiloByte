@@ -23,7 +23,7 @@ window.CONTENT["12.1-E21"] = {
    "id": "a",
    "type": "field",
    "lbl": "a",
-   "q": "Zweirad Kettenblatt hat vier offene Rechnungen. Wie viele Variablen bräuchten Sie für die Beträge mit Ihrem bisherigen Wissen?",
+   "q": "Zweirad Brenner hat vier offene Rechnungen. Wie viele Variablen bräuchten Sie für die Beträge mit Ihrem bisherigen Wissen?",
    "num": 4
   },
   {
@@ -172,9 +172,9 @@ window.CONTENT["12.1-E21"] = {
     1
    ],
    "x": {
-    "e": "`String[] kunden = {\"Bäckerei Sonnenschein\", \"Zweirad Kettenblatt\", \"Café Morgenrot\"};`",
-    "s": "Gegeben ist `String[] kunden = {\"Bäckerei Sonnenschein\", \"Zweirad Kettenblatt\", \"Café Morgenrot\"};`",
-    "f": "Gegeben: `String[] kunden = {\"Bäckerei Sonnenschein\", \"Zweirad Kettenblatt\", \"Café Morgenrot\"};`"
+    "e": "`String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`",
+    "s": "Gegeben ist `String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`",
+    "f": "Gegeben: `String[] kunden = {\"Bäckerei Schmitz\", \"Zweirad Brenner\", \"Café Morgenrot\"};`"
    },
    "items": [
     {
@@ -190,7 +190,7 @@ window.CONTENT["12.1-E21"] = {
      "lbl": "b",
      "q": "Welcher Kunde steht in `kunden[1]`?",
      "accept": [
-      "Zweirad Kettenblatt"
+      "Zweirad Brenner"
      ]
     },
     {
@@ -221,7 +221,7 @@ window.CONTENT["12.1-E21"] = {
    "solution": [
     {
      "t": "p",
-     "x": "a) 3 b) Zweirad Kettenblatt c) 2 d) Abbruch (ArrayIndexOutOfBoundsException)"
+     "x": "a) 3 b) Zweirad Brenner c) 2 d) Abbruch (ArrayIndexOutOfBoundsException)"
     }
    ]
   },
@@ -448,7 +448,7 @@ window.CONTENT["12.1-E21"] = {
    "produkt": true,
    "x": {
     "e": "Schreiben Sie ein Programm `OffenAuswertung`. Es gibt für die vier Beträge aus: Summe, Durchschnitt, höchster Betrag und wie viele über 500 Euro sind.",
-    "s": "Schreiben Sie die Klasse `OffenAuswertung`: Für die vier offenen Beträge von Zweirad Kettenblatt gibt sie Summe, Durchschnitt (auf Cent), höchsten Betrag und die Anzahl der Beträge über 500 Euro aus.",
+    "s": "Schreiben Sie die Klasse `OffenAuswertung`: Für die vier offenen Beträge von Zweirad Brenner gibt sie Summe, Durchschnitt (auf Cent), höchsten Betrag und die Anzahl der Beträge über 500 Euro aus.",
     "f": "Implementieren Sie die Auswertung (Summe, gerundeter Durchschnitt, Maximum, Anzahl > 500 €)."
    },
    "items": [

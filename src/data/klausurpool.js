@@ -96,7 +96,7 @@
 
   /* Partner-Klassen für Beziehungen und Generalisierung */
   var PARTNER = [
-    { cls: "Kunde", attrs: [A("kundenNr", "int", "die Kundennummer", [101, 102]), A("name", "String", "der Name", ["Bäckerei Sonnenschein", "Zweirad Kettenblatt"]), A("rabattProzent", "double", "der vereinbarte Rabatt in Prozent", [5.0, 2.5])] },
+    { cls: "Kunde", attrs: [A("kundenNr", "int", "die Kundennummer", [101, 102]), A("name", "String", "der Name", ["Bäckerei Schmitz", "Zweirad Brenner"]), A("rabattProzent", "double", "der vereinbarte Rabatt in Prozent", [5.0, 2.5])] },
     { cls: "Mitarbeiter", attrs: [A("personalNr", "int", "die Personalnummer", [17, 23]), A("name", "String", "der Name", ["Svenja Koch", "Ali Demir"]), A("bonusProzent", "double", "der Bonus in Prozent", [3.0, 1.5])] }
   ];
   var VERERB = [

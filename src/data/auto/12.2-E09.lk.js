@@ -67,11 +67,11 @@ window.LEHRKRAFT["12.2-E09"] = {
 "p": 3,
 "type": "open",
 "q": "**Das Ergebnis vorhersagen**. Benutzen Sie das Datenblatt. Notieren Sie das Ergebnis jeder Abfrage.\na) `SELECT firma FROM kunde WHERE ort = 'Dortmund';`\nb) `SELECT bezeichnung FROM artikel WHERE kategorie = 'Dienstleistung';`\nc) `SELECT rechnungsnr FROM rechnung WHERE kundennr = 103;`",
-"loesung": "a) Zweirad Kettenblatt b) Schulung (1 Tag) und Wartungsvertrag (1 Monat) c) 1004 und 1009",
+"loesung": "a) Zweirad Brenner b) Schulung (1 Tag) und Wartungsvertrag (1 Monat) c) 1004 und 1009",
 "eh": [
 {
 "p": 1,
-"x": "a) Zweirad Kettenblatt"
+"x": "a) Zweirad Brenner"
 },
 {
 "p": 1,

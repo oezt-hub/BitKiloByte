@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-E06"] = {
 "p": 3,
 "type": "open",
 "q": "**Die Probleme der Liste**. \na) In welcher Spalte stehen mehrere Angaben in einem Feld?\nb) Welche Angaben stehen in der Liste mehrfach? Nennen Sie zwei Beispiele.\nc) Der Kurs „Kassensystem für Einsteiger“ kostet künftig 700.00 Euro pro Tag. In wie vielen Zeilen muss der Preis geändert werden?",
-"loesung": "a) In der Spalte buchungen. b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Sonnenschein (bei den Terminen 1 und 3). c) In 2 Zeilen.",
+"loesung": "a) In der Spalte buchungen. b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Schmitz (bei den Terminen 1 und 3). c) In 2 Zeilen.",
 "eh": [
 {
 "p": 1,
@@ -43,7 +43,7 @@ window.LEHRKRAFT["12.2-E06"] = {
 },
 {
 "p": 1,
-"x": "b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Sonnenschein (bei den Terminen 1 und 3)."
+"x": "b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Schmitz (bei den Terminen 1 und 3)."
 },
 {
 "p": 1,

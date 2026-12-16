@@ -35,11 +35,11 @@ window.LEHRKRAFT["12.2-S2"] = {
 "p": 3,
 "type": "open",
 "q": "**Abfragen lesen**. Benutzen Sie das Datenblatt. Notieren Sie das Ergebnis.\na) `SELECT firma FROM kunde WHERE ort = 'Bonn';`\nb) `SELECT COUNT(*) FROM artikel WHERE preis < 100;`\nc) `SELECT MAX(preis) FROM artikel WHERE kategorie = 'Software';`",
-"loesung": "a) Blumenhaus Tulpe b) 2 (Wartungsvertrag für 59 Euro und Kassenlade für 79.90 Euro) c) 790",
+"loesung": "a) Blumenhaus Thelen b) 2 (Wartungsvertrag für 59 Euro und Kassenlade für 79.90 Euro) c) 790",
 "eh": [
 {
 "p": 1,
-"x": "a) Blumenhaus Tulpe"
+"x": "a) Blumenhaus Thelen"
 },
 {
 "p": 1,

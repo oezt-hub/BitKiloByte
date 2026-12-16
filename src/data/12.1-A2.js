@@ -1,11 +1,11 @@
 /* 12.1-A2 (erzeugt mit tools/reihen/r2.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-A2"] = {
- "situation": "Abnahme: Herr Brandt testet die Klasse Position.",
+ "situation": "Abnahme: Frau Roth testet die Klasse Bonuskonto.",
  "ziel": {
-  "e": "Sie zeigen Herrn Brandt, dass die Klasse Position alles kann, was vereinbart war. Sie erklären den Code.",
-  "s": "Sie weisen nach, dass die Klasse Position alles kann, was vereinbart war, und übergeben sie mit Erklärungen an Herrn Brandt.",
-  "f": "Sie weisen die Erfüllung der Anforderungen an die Klasse Position nach und übergeben sie dokumentiert an den Auftraggeber."
+  "e": "Sie zeigen Frau Roth, dass die Klasse Bonuskonto alles kann, was vereinbart war. Sie erklären den Code.",
+  "s": "Sie weisen nach, dass die Klasse Bonuskonto alles kann, was vereinbart war, und übergeben sie mit Erklärungen an Frau Roth.",
+  "f": "Sie weisen nach, dass die Klasse Bonuskonto alles kann, was vereinbart war, und übergeben sie mit Erklärungen an Frau Roth."
  },
  "ablauf": [
   {
@@ -37,7 +37,7 @@ window.CONTENT["12.1-A2"] = {
  "ichkann": [
   "Ich kann Methoden mit und ohne Rückgabewert erklären.",
   "Ich kann Parameter und Argument an einem Aufruf zeigen.",
-  "Ich kann erklären, warum ein Setter den Wert prüft."
+  "Ich kann erklären, warum einloesen den Wert prüft."
  ],
  "begriffe": [
   "Methode",
@@ -46,6 +46,12 @@ window.CONTENT["12.1-A2"] = {
   "Rückgabewert",
   "Datenkapselung"
  ],
+ "bild": {
+  "id": "IMG-12.1-A2-01",
+  "alt": "Ein Auszubildender erklärt einem Buchhalter eine Rechnungskarte mit Zahnrad und Vorhängeschloss.",
+  "cap": "Abnahme: Rechnet das Konto richtig, und sind die Punkte geschützt?",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: Ein Auszubildender und ein Buchhalter stehen vor einem großen Bildschirm an der Wand. Darauf ist eine stilisierte Rechnungskarte zu sehen, an der ein kleines Zahnrad (sie rechnet selbst) und ein Vorhängeschloss (der Betrag ist geschützt) befestigt sind. Ein Pfeil führt in die Karte hinein und einer heraus. Der Buchhalter hält ein Klemmbrett mit Häkchen-Symbolen und hebt anerkennend den Daumen, der Auszubildende erklärt mit offener Handgeste. Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
+ },
  "info": [
   {
    "title": "So läuft die Abnahme",
@@ -63,7 +69,7 @@ window.CONTENT["12.1-A2"] = {
      "items": [
       "**Testen:** Gehen Sie die Checkliste „Fertig ist es, wenn …“ durch. Notieren Sie, was fehlt.",
       "**Testlauf:** Sagen Sie vorher, was das Programm ausgibt, und rechnen Sie nach, ob es stimmt.",
-      "**Übergeben:** Erklären Sie den Code so, dass eine Kollegin ihn später pflegen kann, und schreiben Sie eine kurze Anleitung für Herrn Brandt.",
+      "**Übergeben:** Erklären Sie den Code so, dass eine Kollegin ihn später pflegen kann, und schreiben Sie eine kurze Anleitung für Frau Roth.",
       "**Rückfragen beantworten:** Der Auftraggeber fragt nach, warum Sie etwas so gelöst haben.",
       "**Nachbessern:** Notieren Sie Mängel und beheben Sie sie oder setzen Sie einen Änderungswunsch um."
      ]
@@ -81,40 +87,37 @@ window.CONTENT["12.1-A2"] = {
    ]
   },
   {
-   "title": "Das Produkt: Klasse Position und Testprogramm",
+   "title": "Das Produkt: Klasse Bonuskonto und Testprogramm",
    "blocks": [
     {
      "t": "code",
-     "code": "public class Position\n{\n    private String artikel;\n    private int menge;\n    private double einzelpreis;\n\n    public Position(String artikel, int menge, double einzelpreis)\n    {\n        this.artikel = artikel;\n        this.menge = menge;\n        this.einzelpreis = einzelpreis;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n    }\n\n    public double berechneNetto()\n    {\n        return menge * einzelpreis;\n    }\n\n    public double berechneBrutto()\n    {\n        return Math.round(berechneNetto() * 1.19 * 100) / 100.0;\n    }\n\n    public double berechneRabatt(double prozent)\n    {\n        double rabatt = berechneNetto() * prozent / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public int getMenge()\n    {\n        return menge;\n    }\n\n    public void setMenge(int menge)\n    {\n        if (menge > 0)\n        {\n            this.menge = menge;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Die Menge muss größer als 0 sein.\");\n        }\n    }\n\n    public double getEinzelpreis()\n    {\n        return einzelpreis;\n    }\n\n    public void setEinzelpreis(double einzelpreis)\n    {\n        if (einzelpreis > 0)\n        {\n            this.einzelpreis = einzelpreis;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Der Einzelpreis muss größer als 0 sein.\");\n        }\n    }\n\n    public String getArtikel()\n    {\n        return artikel;\n    }\n}",
-     "title": "Position.java"
+     "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kunde + \": \" + punkte + \" Punkte\");\n    }\n\n    public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\n    public double berechneWert()\n    {\n        return punkte / 10.0;\n    }\n\n    public int getPunkte()\n    {\n        return punkte;\n    }\n\n    public String getKunde()\n    {\n        return kunde;\n    }\n\n    public void setKunde(String kunde)\n    {\n        if (kunde.length() > 0)\n        {\n            this.kunde = kunde;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Der Kundenname darf nicht leer sein.\");\n        }\n    }\n\n    public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n        }\n    }\n}",
+     "title": "Bonuskonto.java"
     },
     {
      "t": "code",
-     "code": "public class PositionTest\n{\n    public static void main(String[] args)\n    {\n        Position p1 = new Position(\"Barcode-Scanner\", 3, 129.5);\n        p1.anzeigen();\n        System.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");\n        System.out.println(\"Brutto: \" + p1.berechneBrutto() + \" Euro\");\n        System.out.println(\"Rabatt 3 %: \" + p1.berechneRabatt(3) + \" Euro\");\n        p1.setMenge(-2);\n        p1.setMenge(2);\n        System.out.println(\"Neue Menge: \" + p1.getMenge());\n        System.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");\n    }\n}",
-     "title": "PositionTest.java",
-     "out": "3 x Barcode-Scanner zu je 129.5 Euro\nNetto: 388.5 Euro\nBrutto: 462.32 Euro\nRabatt 3 %: 11.66 Euro\nFehler: Die Menge muss größer als 0 sein.\nNeue Menge: 2\nNetto: 259.0 Euro"
+     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\n        k1.anzeigen();\n        k1.einloesen(300);\n        k1.gutschreiben(200);\n        k1.einloesen(300);\n        k1.anzeigen();\n        System.out.println(\"Wert: \" + k1.berechneWert() + \" Euro\");\n    }\n}",
+     "title": "BonusTest.java",
+     "out": "Blumenhaus Thelen: 120 Punkte\nAbgelehnt: Nicht genug Punkte.\nBlumenhaus Thelen: 20 Punkte\nWert: 2.0 Euro"
     },
     {
      "t": "uml",
-     "name": "Position",
+     "name": "Bonuskonto",
      "attrs": [
-      "- artikel : String",
-      "- menge : int",
-      "- einzelpreis : double"
+      "- kunde : String",
+      "- punkte : int"
      ],
      "meths": [
-      "+ Position(artikel : String, menge : int, einzelpreis : double)",
+      "+ Bonuskonto(kunde : String, punkte : int)",
       "+ anzeigen() : void",
-      "+ berechneNetto() : double",
-      "+ berechneBrutto() : double",
-      "+ berechneRabatt(prozent : double) : double",
-      "+ getMenge() : int",
-      "+ setMenge(menge : int) : void",
-      "+ getEinzelpreis() : double",
-      "+ setEinzelpreis(einzelpreis : double) : void",
-      "+ getArtikel() : String"
+      "+ gutschreiben(anzahl : int) : void",
+      "+ berechneWert() : double",
+      "+ getPunkte() : int",
+      "+ getKunde() : String",
+      "+ setKunde(kunde : String) : void",
+      "+ einloesen(anzahl : int) : void"
      ],
-     "cap": "Die fertige Klasse Position"
+     "cap": "Die fertige Klasse Bonuskonto"
     },
     {
      "t": "p",
@@ -145,11 +148,11 @@ window.CONTENT["12.1-A2"] = {
      "type": "check",
      "q": "Fertig ist es, wenn …",
      "list": [
-      "Eine Position speichert Artikel, Menge und Einzelpreis – alle Attribute sind private.",
-      "anzeigen() zeigt die Position einheitlich an.",
-      "berechneNetto(), berechneBrutto() und berechneRabatt(prozent) rechnen richtig (auf Cent).",
-      "setMenge und setEinzelpreis lehnen Werte ≤ 0 mit Meldung ab.",
-      "Das Testprogramm prüft die Fälle −2 und 2."
+      "Ein Konto speichert Kunde und Punkte – beide Attribute sind private.",
+      "anzeigen() zeigt das Konto einheitlich an.",
+      "gutschreiben(anzahl) bucht Punkte, berechneWert() liefert den Wert in Euro.",
+      "einloesen lehnt zu hohe Anzahlen mit Meldung ab.",
+      "Das Testprogramm spielt den Fall Blumenhaus Thelen durch."
      ]
     },
     {
@@ -185,40 +188,104 @@ window.CONTENT["12.1-A2"] = {
    "pa": true,
    "x": {
     "e": "Erklären Sie den Code so, dass eine Kollegin ihn später versteht. Benutzen Sie Fachwörter.",
-    "s": "Herr Brandt möchte, dass auch eine Kollegin das Programm später pflegen kann. Erklären Sie den Code in ganzen Sätzen mit Fachbegriffen.",
-    "f": "Erläutern Sie den Code fachsprachlich für eine spätere Wartung."
+    "s": "Frau Roth möchte, dass auch eine Kollegin das Programm später pflegen kann. Erklären Sie den Code in ganzen Sätzen mit Fachbegriffen.",
+    "f": "Frau Roth möchte, dass auch eine Kollegin das Programm später pflegen kann. Erklären Sie den Code in ganzen Sätzen mit Fachbegriffen."
    },
    "items": [
     {
+     "id": "z",
+     "type": "dd",
+     "lbl": "a",
+     "q": "Ordnen Sie zu, bevor Sie erklären:",
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "`int anzahl` in `gutschreiben(int anzahl)`",
+       "want": [
+        "Parameter"
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "`200` in `k1.gutschreiben(200);`",
+       "want": [
+        "Argument"
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "`double` in `public double berechneWert()`",
+       "want": [
+        "Rückgabetyp"
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "`private int punkte;`",
+       "want": [
+        "Datenkapselung"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "Parameter",
+       "code": false
+      },
+      {
+       "id": "c1",
+       "x": "Argument",
+       "code": false
+      },
+      {
+       "id": "c2",
+       "x": "Rückgabetyp",
+       "code": false
+      },
+      {
+       "id": "c3",
+       "x": "Datenkapselung",
+       "code": false
+      },
+      {
+       "id": "d0",
+       "x": "Konstruktor",
+       "code": false,
+       "why": "Der Konstruktor heißt wie die Klasse und hat keinen Rückgabetyp."
+      }
+     ]
+    },
+    {
      "id": "a",
      "type": "open",
-     "lbl": "a",
-     "q": "Erklären Sie `berechneBrutto()`: Rückgabetyp, return, Aufruf von berechneNetto(), Runden."
+     "lbl": "b",
+     "q": "Erklären Sie `berechneWert()`: Rückgabetyp, return, Ergebnis für 340 Punkte."
     },
     {
      "id": "b",
      "type": "open",
-     "lbl": "b",
-     "q": "Erklären Sie `setMenge(int menge)`: Parameter, Prüfung, this."
-    },
-    {
-     "id": "c",
-     "type": "open",
      "lbl": "c",
-     "q": "Zeigen Sie an `p1.berechneRabatt(3)` Argument, Parameter und Rückgabewert."
+     "q": "Erklären Sie `einloesen(int anzahl)`: Parameter, Prüfung, was bei 300 von 120 Punkten passiert."
     }
    ],
-   "hints": [
+   "tips": [
     "Fachbegriffe: Methodenkopf, Rückgabetyp, return, Parameter, Argument, private, Datenkapselung.",
-    "Satzanfänge: „Die Methode liefert …“ – „Der Setter speichert nur, wenn …“"
+    "Satzanfänge: „Die Methode liefert …“ – „Die Methode zieht nur dann ab, wenn …“",
+    "Für berechneWert(): „Die Methode liefert eine Kommazahl (double). Sie teilt die Punkte durch 10.0 und gibt das Ergebnis mit return zurück. Bei 340 Punkten …“"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "a) Die Methode liefert eine Kommazahl (double). Sie ruft berechneNetto() auf, multipliziert mit 1.19, rundet mit Math.round auf Cent und gibt das Ergebnis mit return zurück.",
-      "b) Der Parameter menge bringt den neuen Wert. Nur wenn er größer als 0 ist, wird er mit this.menge = menge im Attribut gespeichert; sonst erscheint eine Fehlermeldung.",
-      "c) 3 ist das Argument, es wird in den Parameter prozent kopiert. Die Methode gibt den Rabatt in Euro zurück (bei 388,50 € netto: 11.66)."
+      "a) Parameter, Argument, Rückgabetyp, Datenkapselung.",
+      "b) Die Methode liefert eine Kommazahl (double). Sie teilt punkte durch 10.0 und gibt das Ergebnis mit return zurück. Bei 340 Punkten: 34.0.",
+      "c) Der Parameter anzahl bringt die gewünschte Anzahl. Nur wenn sie höchstens so groß ist wie punkte, wird abgezogen. Bei 300 von 120 erscheint „Abgelehnt: Nicht genug Punkte.“, der Stand bleibt 120."
      ]
     }
    ]
@@ -227,16 +294,16 @@ window.CONTENT["12.1-A2"] = {
    "id": "A3",
    "nr": "3",
    "tier": "standard",
-   "title": "Testlauf: Ausgabe vorhersagen und nachrechnen",
+   "title": "Testlauf: Ausgabe vorhersagen",
    "min": 8,
    "afb": "II",
    "vh": [
     4
    ],
    "x": {
-    "e": "Was gibt PositionTest aus? Schreiben Sie jede Zeile auf.",
-    "s": "Notieren Sie die Ausgabe von PositionTest und rechnen Sie die Beträge nach.",
-    "f": "Bestimmen Sie die Ausgabe und verifizieren Sie die Beträge."
+    "e": "Was gibt BonusTest aus? Schreiben Sie jede Zeile auf.",
+    "s": "Notieren Sie die Ausgabe von BonusTest und rechnen Sie nach.",
+    "f": "Notieren Sie die Ausgabe von BonusTest und rechnen Sie nach."
    },
    "items": [
     {
@@ -244,35 +311,43 @@ window.CONTENT["12.1-A2"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "3 x Barcode-Scanner zu je 129.5 Euro",
-      "Netto: 388.5 Euro",
-      "Brutto: 462.32 Euro",
-      "Rabatt 3 %: 11.66 Euro",
-      "Fehler: Die Menge muss größer als 0 sein.",
-      "Neue Menge: 2",
-      "Netto: 259.0 Euro"
+      "Blumenhaus Thelen: 120 Punkte",
+      "Abgelehnt: Nicht genug Punkte.",
+      "Blumenhaus Thelen: 20 Punkte",
+      "Wert: 2.0 Euro"
+     ],
+     "fb": [
+      [
+       "-180",
+       "einloesen(300) wird bei 120 Punkten abgelehnt. Der Stand bleibt 120."
+      ],
+      [
+       "320 Punkte",
+       "Nach gutschreiben(200) sind es 320 – aber danach werden noch 300 eingelöst."
+      ]
      ]
     },
     {
      "id": "b",
      "type": "open",
      "lbl": null,
-     "q": "Rechenweg für Brutto und Rabatt:",
+     "q": "Rechenweg:",
      "core": false
     }
    ],
-   "hints": [
-    "3 · 129,50 = 388,50; Brutto 388,50 · 1,19 = 462,315 → gerundet 462,32.",
-    "setMenge(-2) wird abgelehnt."
+   "tips": [
+    "Gehen Sie BonusTest Zeile für Zeile durch und notieren Sie den Kontostand.",
+    "120 → einloesen(300) wird abgelehnt → 120 → gutschreiben(200) → …",
+    "Stand am Ende: 20 Punkte. Wie viel Euro sind 20 Punkte?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "3 x Barcode-Scanner zu je 129.5 Euro\nNetto: 388.5 Euro\nBrutto: 462.32 Euro\nRabatt 3 %: 11.66 Euro\nFehler: Die Menge muss größer als 0 sein.\nNeue Menge: 2\nNetto: 259.0 Euro"
+     "x": "Blumenhaus Thelen: 120 Punkte\nAbgelehnt: Nicht genug Punkte.\nBlumenhaus Thelen: 20 Punkte\nWert: 2.0 Euro"
     },
     {
      "t": "p",
-     "x": "Brutto: 462,315 → 462,32. Rabatt: 388,50 · 3 / 100 = 11,655 → 11,66. Nach setMenge(2): 2 · 129,50 = 259,00."
+     "x": "120 → abgelehnt → 320 → 20 Punkte. Wert: 20 / 10.0 = 2.0 Euro."
     }
    ]
   },
@@ -280,32 +355,34 @@ window.CONTENT["12.1-A2"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Kurzanleitung für Herrn Brandt",
+   "title": "Kurzanleitung für Frau Roth",
    "min": 5,
    "afb": "II",
    "vh": [
     5
    ],
    "x": {
-    "e": "Schreiben Sie in zwei oder drei Sätzen: Wie nutzt Herr Brandt die Klasse?",
-    "s": "Schreiben Sie für Herrn Brandt in zwei bis drei Sätzen, wie er Positionen anlegt, ändert und berechnen lässt.",
-    "f": "Verfassen Sie eine kurze Bedienungsanleitung für den Auftraggeber."
+    "e": "Schreiben Sie in zwei oder drei Sätzen: Wie nutzt Frau Roth die Klasse?",
+    "s": "Schreiben Sie für Frau Roth in zwei bis drei Sätzen, wie sie Konten anlegt, Punkte bucht und den Wert abruft.",
+    "f": "Schreiben Sie für Frau Roth in zwei bis drei Sätzen, wie sie Konten anlegt, Punkte bucht und den Wert abruft."
    },
    "items": [
     {
      "id": "a",
      "type": "open",
      "lbl": null,
-     "q": "Ihre Kurzanleitung:"
+     "q": "Ihre Anleitung:"
     }
    ],
-   "hints": [
-    "Denken Sie an: Position anlegen, Menge ändern, Beträge abrufen."
+   "tips": [
+    "Denken Sie an: Konto anlegen, Punkte gutschreiben und einlösen, Wert abrufen.",
+    "Satzanfänge: „Legen Sie jedes Konto mit … an.“ – „Punkte buchen Sie mit …“",
+    "Zwei Sätze stehen schon im Tipp 2. Ergänzen Sie den Satz zum Wert in Euro."
    ],
    "solution": [
     {
      "t": "p",
-     "x": "Zum Beispiel: Legen Sie jede Position mit Artikel, Menge und Einzelpreis an. Mit berechneNetto(), berechneBrutto() und berechneRabatt(Prozent) bekommen Sie die Beträge. Mengen und Preise ändern Sie mit setMenge bzw. setEinzelpreis – falsche Werte werden abgelehnt."
+     "x": "Zum Beispiel: Legen Sie jedes Konto mit Kundennamen und aktuellem Punktestand an. Punkte buchen Sie mit gutschreiben(Anzahl) und einloesen(Anzahl); zu hohe Einlösungen lehnt das Programm ab. Den Wert in Euro liefert berechneWert()."
     }
    ]
   },
@@ -313,41 +390,42 @@ window.CONTENT["12.1-A2"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Rückfragen von Herrn Brandt",
+   "title": "Rückfragen von Frau Roth",
    "min": 8,
    "afb": "III",
    "vh": [
     5
    ],
    "x": {
-    "e": "Herr Brandt fragt nach. Antworten Sie.",
-    "s": "Beantworten Sie die Rückfragen von Herrn Brandt.",
-    "f": "Beantworten Sie die Rückfragen des Auftraggebers fachlich begründet."
+    "e": "Frau Roth fragt nach. Antworten Sie.",
+    "s": "Beantworten Sie die Rückfragen von Frau Roth.",
+    "f": "Beantworten Sie die Rückfragen von Frau Roth."
    },
    "items": [
     {
      "id": "a",
      "type": "open",
      "lbl": "a",
-     "q": "„Warum kann ich nicht einfach p1.menge = 2 schreiben?“"
+     "q": "„Warum kann ich nicht einfach k1.punkte = 500 schreiben?“"
     },
     {
      "id": "b",
      "type": "open",
      "lbl": "b",
-     "q": "„Warum gibt es keine Methode setArtikel?“"
+     "q": "„Warum gibt berechneWert() den Wert zurück, statt ihn gleich auszugeben?“"
     }
    ],
-   "hints": [
-    "Denken Sie an Datenkapselung und an Beleg 1019.",
-    "Ist es noch dieselbe Position, wenn der Artikel wechselt?"
+   "tips": [
+    "Denken Sie an Datenkapselung und an das Minus-Konto.",
+    "Zu b): Was kann ein Programm mit einer Zahl alles machen – außer sie anzuzeigen?",
+    "a) punkte ist private … b) Mit dem Rückgabewert kann man weiterrechnen, zum Beispiel …"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "a) menge ist private. Änderungen laufen über setMenge, das falsche Werte wie −2 ablehnt (Datenkapselung).",
-      "b) Ein anderer Artikel ist eine neue Position. Nur Werte, die sich ändern dürfen, bekommen einen Setter."
+      "a) punkte ist private. Änderungen laufen nur über gutschreiben und einloesen, die die Werte prüfen (Datenkapselung). So entsteht kein Minus-Konto.",
+      "b) Mit dem Rückgabewert kann man weiterarbeiten: vergleichen, addieren, in eine Liste schreiben oder ausgeben. Eine Ausgabe allein wäre nur zum Lesen."
      ]
     }
    ]
@@ -356,7 +434,7 @@ window.CONTENT["12.1-A2"] = {
    "id": "A6",
    "nr": "6",
    "tier": "experte",
-   "title": "Änderungswunsch: Rabatt als Attribut",
+   "title": "Änderungswunsch: Bonusstufe",
    "min": 10,
    "afb": "III",
    "vh": [
@@ -364,48 +442,69 @@ window.CONTENT["12.1-A2"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Herr Brandt will den Rabatt in der Position speichern. Ergänzen Sie das Attribut `rabattProzent`, einen Setter mit Prüfung (0 bis 50) und `berechneNettoNachRabatt()`.",
-    "s": "Herr Brandt möchte den Rabatt einer Position speichern. Ergänzen Sie das Attribut `rabattProzent` (Startwert 0), den Setter `setRabattProzent` mit Prüfung (0 bis 50) und die Methode `berechneNettoNachRabatt()`.",
-    "f": "Erweitern Sie die Klasse um `rabattProzent` (0 ≤ Wert ≤ 50, Setter mit Prüfung) und `berechneNettoNachRabatt()`."
+    "e": "Frau Roth will Stufen: ab 1000 Punkten „Gold“, sonst „Basis“. Schreiben Sie `getStufe()`.",
+    "s": "Frau Roth möchte Kundenstufen: Ab 1000 Punkten ist ein Konto „Gold“, sonst „Basis“. Schreiben Sie die Methode `getStufe()`, die die Stufe als String zurückgibt.",
+    "f": "Frau Roth möchte Kundenstufen: Ab 1000 Punkten ist ein Konto „Gold“, sonst „Basis“. Schreiben Sie die Methode `getStufe()`, die die Stufe als String zurückgibt."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Erweiterung:",
-     "starter": "public class Position\n{\n    private String artikel;\n    private int menge;\n    private double einzelpreis;\n\n    public Position(String artikel, int menge, double einzelpreis)\n    {\n        this.artikel = artikel;\n        this.menge = menge;\n        this.einzelpreis = einzelpreis;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n    }\n\n    public double berechneNetto()\n    {\n        return menge * einzelpreis;\n    }\n\n    public double berechneBrutto()\n    {\n        return Math.round(berechneNetto() * 1.19 * 100) / 100.0;\n    }\n\n    public double berechneRabatt(double prozent)\n    {\n        double rabatt = berechneNetto() * prozent / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n\n    public int getMenge()\n    {\n        return menge;\n    }\n\n    public void setMenge(int menge)\n    {\n        if (menge > 0)\n        {\n            this.menge = menge;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Die Menge muss größer als 0 sein.\");\n        }\n    }\n\n    public double getEinzelpreis()\n    {\n        return einzelpreis;\n    }\n\n    public void setEinzelpreis(double einzelpreis)\n    {\n        if (einzelpreis > 0)\n        {\n            this.einzelpreis = einzelpreis;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Der Einzelpreis muss größer als 0 sein.\");\n        }\n    }\n\n    public String getArtikel()\n    {\n        return artikel;\n    }\n}",
+     "q": "Ihre Methode:",
+     "starter": "",
      "checks": [
       {
-       "re": "private\\s+double\\s+rabattProzent",
-       "ok": "Attribut rabattProzent",
-       "bad": "private double rabattProzent;"
+       "re": "public\\s+String\\s+getStufe\\s*\\(\\s*\\)",
+       "ok": "Methodenkopf mit String",
+       "bad": "public String getStufe()"
       },
       {
-       "re": "public\\s+void\\s+setRabattProzent\\s*\\(\\s*double\\s+\\w+\\s*\\)",
-       "ok": "Setter",
-       "bad": "public void setRabattProzent(double rabattProzent)"
+       "re": "punkte\\s*>=\\s*1000",
+       "ok": "Grenze 1000 mit >=",
+       "bad": "if (punkte >= 1000)"
       },
       {
-       "re": ">=\\s*0[\\s\\S]*<=\\s*50|<=\\s*50[\\s\\S]*>=\\s*0",
-       "ok": "Prüfung 0 bis 50",
-       "bad": "if (rabattProzent >= 0 && rabattProzent <= 50)"
+       "re": "return\\s+\"Gold\"",
+       "ok": "liefert Gold",
+       "bad": "return \"Gold\";"
       },
       {
-       "re": "public\\s+double\\s+berechneNettoNachRabatt\\s*\\(\\s*\\)",
-       "ok": "berechneNettoNachRabatt()",
-       "bad": "public double berechneNettoNachRabatt()"
+       "re": "return\\s+\"Basis\"",
+       "ok": "liefert Basis",
+       "bad": "return \"Basis\";"
       }
+     ],
+     "fb": [
+      [
+       "punkte\\s*>\\s*1000",
+       "Ab 1000 heißt: bei genau 1000 schon Gold. Nutzen Sie >=."
+      ]
      ]
     }
    ],
-   "hints": [
-    "Zwei Bedingungen verbindet man mit && (und).",
-    "berechneNettoNachRabatt(): berechneNetto() - berechneRabatt(rabattProzent)"
+   "tips": [
+    "Die Methode liefert einen Text zurück. Mit if/else entscheiden Sie, welchen.",
+    [
+     {
+      "t": "code",
+      "code": "public String getStufe()\n{\n    if (___)\n    {\n        return \"Gold\";\n    }\n    else\n    {\n        return ___;\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Wie lautet die Bedingung für „ab 1000 Punkten“?"
+     },
+     {
+      "t": "code",
+      "code": "if (punkte ___ 1000)"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "private double rabattProzent;\n\npublic void setRabattProzent(double rabattProzent)\n{\n    if (rabattProzent >= 0 && rabattProzent <= 50)\n    {\n        this.rabattProzent = rabattProzent;\n    }\n    else\n    {\n        System.out.println(\"Fehler: Rabatt nur von 0 bis 50 %.\");\n    }\n}\n\npublic double berechneNettoNachRabatt()\n{\n    return berechneNetto() - berechneRabatt(rabattProzent);\n}"
+     "code": "public String getStufe()\n{\n    if (punkte >= 1000)\n    {\n        return \"Gold\";\n    }\n    else\n    {\n        return \"Basis\";\n    }\n}"
     }
    ]
   }
@@ -413,40 +512,40 @@ window.CONTENT["12.1-A2"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Was liefert `p1.berechneRabatt(3)` bei 388,50 € netto?",
+   "q": "Was liefert `k1.berechneWert()` bei 20 Punkten?",
    "opts": [
-    "11.66",
-    "11.655",
-    "3.0",
-    "388.5"
+    "2.0",
+    "20",
+    "0.2",
+    "200.0"
    ],
    "a": [
     0
    ],
-   "expl": "Gerundet auf Cent."
+   "expl": "20 / 10.0 = 2.0"
   },
   {
    "type": "mc",
-   "q": "Was passiert bei `p1.setMenge(-2)`?",
+   "q": "Was passiert bei `k1.einloesen(300)` mit 120 Punkten?",
    "opts": [
-    "Eine Meldung erscheint, die Menge bleibt unverändert.",
-    "Die Menge wird −2.",
+    "Eine Meldung erscheint, der Stand bleibt 120.",
+    "Der Stand wird −180.",
     "Das Programm stürzt ab.",
-    "Die Menge wird 0."
+    "Der Stand wird 0."
    ],
    "a": [
     0
    ],
-   "expl": "Der Setter lehnt ab."
+   "expl": "einloesen prüft und lehnt ab."
   },
   {
    "type": "mc",
    "q": "Welche Methode hat einen Parameter?",
    "opts": [
-    "berechneRabatt(double prozent)",
-    "berechneNetto()",
+    "gutschreiben(int anzahl)",
+    "berechneWert()",
     "anzeigen()",
-    "getMenge()"
+    "getPunkte()"
    ],
    "a": [
     0
@@ -458,11 +557,5 @@ window.CONTENT["12.1-A2"] = {
   "q": "Welche Rückfrage des Auftraggebers konnten Sie sicher beantworten, bei welcher haben Sie gezögert? Was arbeiten Sie bis zur nächsten Stunde nach?",
   "a": "Individuell. Erwartet wird eine konkrete Rückfrage oder ein Fachbegriff und ein konkreter Schritt zum Nacharbeiten."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-A2-01",
-  "alt": "Ein Auszubildender erklärt einem Buchhalter eine Rechnungskarte mit Zahnrad und Vorhängeschloss.",
-  "cap": "Abnahme: Rechnet die Rechnung richtig, und ist der Betrag geschützt?",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: Ein Auszubildender und ein Buchhalter stehen vor einem großen Bildschirm an der Wand. Darauf ist eine stilisierte Rechnungskarte zu sehen, an der ein kleines Zahnrad (sie rechnet selbst) und ein Vorhängeschloss (der Betrag ist geschützt) befestigt sind. Ein Pfeil führt in die Karte hinein und einer heraus. Der Buchhalter hält ein Klemmbrett mit Häkchen-Symbolen und hebt anerkennend den Daumen, der Auszubildende erklärt mit offener Handgeste. Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
- }
+ "eigen": true
 };

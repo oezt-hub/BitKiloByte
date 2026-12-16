@@ -68,8 +68,8 @@ window.CONTENT["12.1-E13"] = {
 },
 {
 "t": "code",
-"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\n        Rechnung r1 = new Rechnung(1001, k1, 150.0);      // das Kunden-Objekt wird übergeben\n        r1.anzeigen();\n    }\n}",
-"out": "Rechnung 1001\nan Bäckerei Sonnenschein in Köln\nBetrag: 150.0 Euro"
+"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\n        Rechnung r1 = new Rechnung(1001, k1, 150.0);      // das Kunden-Objekt wird übergeben\n        r1.anzeigen();\n    }\n}",
+"out": "Rechnung 1001\nan Bäckerei Schmitz in Köln\nBetrag: 150.0 Euro"
 },
 {
 "t": "ul",
@@ -195,7 +195,7 @@ window.CONTENT["12.1-E13"] = {
 "a) Die Botschaft geht an r1. Die Methode ist vom Typ void: r1 antwortet nicht mit einem Wert, sondern gibt drei Zeilen im Terminal aus.",
 "b) Die Botschaft geht an k1. Antwort: der Ort als Text, hier \"Köln\".",
 "c) Die Botschaft geht an r1. Antwort: das Kunden-Objekt der Rechnung, hier k1.",
-"d) Die erste Botschaft getKunde() geht an r1, die Antwort ist das Objekt k1. Die zweite Botschaft getFirma() geht an dieses Objekt k1, die Antwort ist \"Bäckerei Sonnenschein\"."
+"d) Die erste Botschaft getKunde() geht an r1, die Antwort ist das Objekt k1. Die zweite Botschaft getFirma() geht an dieses Objekt k1, die Antwort ist \"Bäckerei Schmitz\"."
 ]
 }
 ]
@@ -205,7 +205,7 @@ window.CONTENT["12.1-E13"] = {
 "nr": "3",
 "tier": "basis",
 "title": "Die Klassen in BlueJ",
-"x": "Legen Sie ein neues Projekt wheresoft2 an. Tippen Sie die Klassen Kunde und Rechnung ein und übersetzen Sie beide. Erzeugen Sie per Rechtsklick den Kunden 102 „Zweirad Kettenblatt“ aus Dortmund mit 0.0 Prozent Rabatt und danach die Rechnung 1002 für diesen Kunden über 89.5 Euro. Rufen Sie anzeigen() auf und notieren Sie die Ausgabe.",
+"x": "Legen Sie ein neues Projekt wheresoft2 an. Tippen Sie die Klassen Kunde und Rechnung ein und übersetzen Sie beide. Erzeugen Sie per Rechtsklick den Kunden 102 „Zweirad Brenner“ aus Dortmund mit 0.0 Prozent Rabatt und danach die Rechnung 1002 für diesen Kunden über 89.5 Euro. Rufen Sie anzeigen() auf und notieren Sie die Ausgabe.",
 "items": [
 {
 "id": "f1",
@@ -216,8 +216,8 @@ window.CONTENT["12.1-E13"] = {
 "solution": [
 {
 "t": "code",
-"code": "Kunde kunde1 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung rechnung1 = new Rechnung(1002, kunde1, 89.5);\nrechnung1.anzeigen();",
-"out": "Rechnung 1002\nan Zweirad Kettenblatt in Dortmund\nBetrag: 89.5 Euro"
+"code": "Kunde kunde1 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung rechnung1 = new Rechnung(1002, kunde1, 89.5);\nrechnung1.anzeigen();",
+"out": "Rechnung 1002\nan Zweirad Brenner in Dortmund\nBetrag: 89.5 Euro"
 },
 {
 "t": "p",
@@ -238,7 +238,7 @@ window.CONTENT["12.1-E13"] = {
 "blocks": [
 {
 "t": "code",
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());"
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());"
 }
 ]
 },
@@ -251,8 +251,8 @@ window.CONTENT["12.1-E13"] = {
 "solution": [
 {
 "t": "code",
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());",
-"out": "Dortmund\nBäckerei Sonnenschein\n3.0"
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());",
+"out": "Dortmund\nBäckerei Schmitz\n3.0"
 },
 {
 "t": "p",
@@ -291,7 +291,7 @@ window.CONTENT["12.1-E13"] = {
 "id": "b",
 "type": "field",
 "lbl": "b",
-"q": "Tippen Sie die Methode in BlueJ ein und testen Sie sie. Rabattbetrag der Rechnung 1001 (150.0 Euro, Bäckerei Sonnenschein mit 3.0 Prozent):",
+"q": "Tippen Sie die Methode in BlueJ ein und testen Sie sie. Rabattbetrag der Rechnung 1001 (150.0 Euro, Bäckerei Schmitz mit 3.0 Prozent):",
 "sol": "4.5 Euro (150.0 mal 3.0 geteilt durch 100).",
 "accept": [
 "4.5 Euro"
@@ -305,7 +305,7 @@ window.CONTENT["12.1-E13"] = {
 },
 {
 "t": "code",
-"code": "public double berechneRabattbetrag() {\n    double prozent = this.kunde.getRabattProzent();\n    return this.rechnungsbetrag * prozent / 100;\n}\nKunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nSystem.out.println(r1.berechneRabattbetrag());",
+"code": "public double berechneRabattbetrag() {\n    double prozent = this.kunde.getRabattProzent();\n    return this.rechnungsbetrag * prozent / 100;\n}\nKunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nSystem.out.println(r1.berechneRabattbetrag());",
 "out": "4.5"
 }
 ]
@@ -323,7 +323,7 @@ window.CONTENT["12.1-E13"] = {
 "blocks": [
 {
 "t": "out",
-"x": "Rechnung 1001\nan Bäckerei Sonnenschein in Köln\nBetrag: 150.0 Euro\nRabatt: 4.5 Euro\nZahlbetrag: 145.5 Euro"
+"x": "Rechnung 1001\nan Bäckerei Schmitz in Köln\nBetrag: 150.0 Euro\nRabatt: 4.5 Euro\nZahlbetrag: 145.5 Euro"
 }
 ]
 },
@@ -341,7 +341,7 @@ window.CONTENT["12.1-E13"] = {
 {
 "t": "code",
 "code": "public class Rechnung {\n    private int rechnungsnummer;\n    private Kunde kunde;\n    private double rechnungsbetrag;\n\n    public Rechnung(int nummer, Kunde empfaenger, double betrag) {\n        this.rechnungsnummer = nummer;\n        this.kunde = empfaenger;\n        this.rechnungsbetrag = betrag;\n    }\n\n    public Kunde getKunde() {\n        return this.kunde;\n    }\n\n    public double berechneRabattbetrag() {\n        double prozent = this.kunde.getRabattProzent();\n        return this.rechnungsbetrag * prozent / 100;\n    }\n\n    public void anzeigen() {\n        System.out.println(\"Rechnung \" + this.rechnungsnummer);\n        System.out.println(\"an \" + this.kunde.getFirma() + \" in \" + this.kunde.getOrt());\n        System.out.println(\"Betrag: \" + this.rechnungsbetrag + \" Euro\");\n        double rabatt = this.berechneRabattbetrag();\n        System.out.println(\"Rabatt: \" + rabatt + \" Euro\");\n        System.out.println(\"Zahlbetrag: \" + (this.rechnungsbetrag - rabatt) + \" Euro\");\n    }\n}",
-"out": "Rechnung 1001\nan Bäckerei Sonnenschein in Köln\nBetrag: 150.0 Euro\nRabatt: 4.5 Euro\nZahlbetrag: 145.5 Euro"
+"out": "Rechnung 1001\nan Bäckerei Schmitz in Köln\nBetrag: 150.0 Euro\nRabatt: 4.5 Euro\nZahlbetrag: 145.5 Euro"
 },
 {
 "t": "p",
@@ -354,7 +354,7 @@ window.CONTENT["12.1-E13"] = {
 "nr": "7",
 "tier": "experte",
 "title": "Zwei Rechnungen, ein Kunde",
-"x": "Die Bäckerei Sonnenschein zieht nach Bonn um.",
+"x": "Die Bäckerei Schmitz zieht nach Bonn um.",
 "items": [
 {
 "id": "s1",
@@ -362,7 +362,7 @@ window.CONTENT["12.1-E13"] = {
 "blocks": [
 {
 "t": "code",
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();"
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();"
 }
 ]
 },
@@ -392,8 +392,8 @@ window.CONTENT["12.1-E13"] = {
 },
 {
 "t": "code",
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();",
-"out": "Rechnung 1001\nan Bäckerei Sonnenschein in Bonn\nBetrag: 150.0 Euro\nRechnung 1003\nan Bäckerei Sonnenschein in Bonn\nBetrag: 420.0 Euro"
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();",
+"out": "Rechnung 1001\nan Bäckerei Schmitz in Bonn\nBetrag: 150.0 Euro\nRechnung 1003\nan Bäckerei Schmitz in Bonn\nBetrag: 420.0 Euro"
 },
 {
 "t": "p",
@@ -417,8 +417,8 @@ window.CONTENT["12.1-E13"] = {
 "solution": [
 {
 "t": "code",
-"code": "public class Mitarbeiter {\n    private int personalnummer;\n    private String name;\n\n    public Mitarbeiter(int nummer, String mitarbeitername) {\n        this.personalnummer = nummer;\n        this.name = mitarbeitername;\n    }\n\n    public String getName() {\n        return this.name;\n    }\n}\npublic class Rechnung {\n    private int rechnungsnummer;\n    private Kunde kunde;\n    private double rechnungsbetrag;\n    private Mitarbeiter bearbeiter;\n\n    public Rechnung(int nummer, Kunde empfaenger, double betrag,\n                    Mitarbeiter sachbearbeiter) {\n        this.rechnungsnummer = nummer;\n        this.kunde = empfaenger;\n        this.rechnungsbetrag = betrag;\n        this.bearbeiter = sachbearbeiter;\n    }\n\n    public void anzeigen() {\n        System.out.println(\"Rechnung \" + this.rechnungsnummer);\n        System.out.println(\"an \" + this.kunde.getFirma() + \" in \" + this.kunde.getOrt());\n        System.out.println(\"Betrag: \" + this.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Bearbeitet von: \" + this.bearbeiter.getName());\n    }\n}\npublic class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\n        Mitarbeiter m1 = new Mitarbeiter(7, \"Kim Schneider\");\n        Rechnung r1 = new Rechnung(1001, k1, 150.0, m1);\n        r1.anzeigen();\n    }\n}",
-"out": "Rechnung 1001\nan Bäckerei Sonnenschein in Köln\nBetrag: 150.0 Euro\nBearbeitet von: Kim Schneider"
+"code": "public class Mitarbeiter {\n    private int personalnummer;\n    private String name;\n\n    public Mitarbeiter(int nummer, String mitarbeitername) {\n        this.personalnummer = nummer;\n        this.name = mitarbeitername;\n    }\n\n    public String getName() {\n        return this.name;\n    }\n}\npublic class Rechnung {\n    private int rechnungsnummer;\n    private Kunde kunde;\n    private double rechnungsbetrag;\n    private Mitarbeiter bearbeiter;\n\n    public Rechnung(int nummer, Kunde empfaenger, double betrag,\n                    Mitarbeiter sachbearbeiter) {\n        this.rechnungsnummer = nummer;\n        this.kunde = empfaenger;\n        this.rechnungsbetrag = betrag;\n        this.bearbeiter = sachbearbeiter;\n    }\n\n    public void anzeigen() {\n        System.out.println(\"Rechnung \" + this.rechnungsnummer);\n        System.out.println(\"an \" + this.kunde.getFirma() + \" in \" + this.kunde.getOrt());\n        System.out.println(\"Betrag: \" + this.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Bearbeitet von: \" + this.bearbeiter.getName());\n    }\n}\npublic class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\n        Mitarbeiter m1 = new Mitarbeiter(7, \"Kim Schneider\");\n        Rechnung r1 = new Rechnung(1001, k1, 150.0, m1);\n        r1.anzeigen();\n    }\n}",
+"out": "Rechnung 1001\nan Bäckerei Schmitz in Köln\nBetrag: 150.0 Euro\nBearbeitet von: Kim Schneider"
 },
 {
 "t": "pic",

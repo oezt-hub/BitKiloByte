@@ -4,7 +4,7 @@ module.exports = {
   "ichkann.2": "Ich kann über eine Rechnung zu ihrem Kunden kommen: `r.getKunde().getFirma()`.",
   "info.0.blocks.3.cap": "Assoziation: Jede Rechnung kennt genau einen Kunden. Ein Kunde kann viele Rechnungen haben.",
   "info.2.blocks.2.x": "So geht es in BlueJ: Erzeugen Sie zuerst einen Kunden. Dann erzeugen Sie die Rechnung. Als dritten Wert tragen Sie den **Namen des Kunde-Objekts** ein, zum Beispiel `kunde1`. Oder Sie klicken das rote Kunde-Objekt an.",
-  "einstieg.1.q": "In der Liste steht bei jeder Rechnung wieder „Zweirad Kettenblatt, Dortmund“. Was passiert, wenn der Kunde umzieht?",
+  "einstieg.1.q": "In der Liste steht bei jeder Rechnung wieder „Zweirad Brenner, Dortmund“. Was passiert, wenn der Kunde umzieht?",
   "aufgaben.0.hints.0": "Lesen Sie die Zahl am anderen Ende der Linie.",
   "aufgaben.2.items.1.list.1": "Rechnung 1031 über 238.0 für diesen Kunden erzeugt",
   "aufgaben.2.hints.1": "Beim Erzeugen der Rechnung tragen Sie als Kunden den Namen des Kunde-Objekts ein.",

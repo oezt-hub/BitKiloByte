@@ -1,72 +1,61 @@
-/* Problem-Werkstatt, Reihe 2 (Positionen, die selbst rechnen). Texte als [vereinfacht, standard]. */
+/* Problem-Werkstatt, Reihe 2 (Das Bonusprogramm, Frau Roth). Texte als [vereinfacht, standard].
+   Neues Szenario seit 16.12.2026 – tls und frage kommen aus tools/reihen/r2.js, hier nur die Werkstatt (pw). */
 module.exports = {
   "12.1-E07": {
-    tls: ["Frau Petersen legt Beleg 1019 auf den Tisch. „Jede Zeile hat Herr Brandt von Hand geschrieben“, sagt sie. „Mal mit ‚Stück‘, mal mit ‚x‘. Und einmal mit der Menge −2.“ Im Testprogramm ist es nicht besser: Für jede Position steht dort eine eigene lange Ausgabe. Jede sieht etwas anders aus. Herr Brandt wünscht sich: Jede Position erscheint immer im gleichen Format. Egal, wer das Programm schreibt.",
-      "Frau Petersen legt Beleg 1019 auf den Tisch: „Jede Zeile hat Herr Brandt von Hand geschrieben – mal mit ‚Stück‘, mal mit ‚x‘, und einmal mit der Menge −2.“ Im Testprogramm sieht es nicht besser aus: Für jede Position steht dort eine eigene, lange Ausgabezeile, und jede ist etwas anders aufgebaut. Herr Brandt wünscht sich, dass jede Position immer im gleichen Format erscheint – ganz egal, wer das Programm gerade schreibt."],
-    frage: ["Herr Brandt will jede Position immer gleich angezeigt bekommen. Wie schaffen wir das, ohne die Anzeige jedes Mal neu zu schreiben?",
-      "Herr Brandt will jede Position immer im gleichen Format sehen. Wie sorgen wir dafür, ohne die Anzeige für jede Position neu zu schreiben?"],
     pw: {
-      stolper: { q: ["Im Testprogramm stehen zwei Ausgaben: `\"3 Stück Barcode-Scanner, je 129.5\"` und `\"Etikettendrucker 1x à 249.0 EUR\"`. Was fällt auf?", "Im Testprogramm stehen die Ausgaben `\"3 Stück Barcode-Scanner, je 129.5\"` und `\"Etikettendrucker 1x à 249.0 EUR\"`. Was fällt auf?"],
-        opts: ["Beide Zeilen sind gleich aufgebaut.", ["Jede Zeile sieht anders aus. Jede wurde einzeln getippt.", "Jede Zeile hat ein anderes Format – und jede wurde einzeln getippt."], "Die Preise sind falsch.", "Java gibt nur die erste Zeile aus."], ok: 1,
-        fb: ["Jede Zeile wurde von Hand getippt. Darum sieht jede anders aus. Bei 20 Positionen gibt es 20 Chancen für Fehler – wie die −2 auf Beleg 1019.",
-          "Jede Zeile wurde von Hand getippt und ist anders aufgebaut. Bei 20 Positionen gibt es 20 Gelegenheiten für Fehler – wie die −2 auf Beleg 1019."] },
+      stolper: { q: ["In Frau Roths Liste stehen zwei Zeilen: `Zweirad Brenner – 340 P.` und `Café Morgenrot: 120 Punkte`. Was fällt auf?", "In Frau Roths Kontenliste stehen die Zeilen `Zweirad Brenner – 340 P.` und `Café Morgenrot: 120 Punkte`. Was fällt auf?"],
+        opts: ["Beide Zeilen sind gleich aufgebaut.", ["Jede Zeile sieht anders aus. Jede wurde einzeln getippt.", "Jede Zeile hat ein anderes Format – und jede wurde einzeln getippt."], "Café Morgenrot hat zu wenig Punkte.", "Die Liste ist richtig, nur unschön."], ok: 1,
+        fb: ["Jede Zeile wurde von Hand getippt. Darum sieht jede anders aus. Bei 200 Kunden gibt es 200 Chancen für Fehler – wie 430 statt 340.",
+          "Jede Zeile wurde von Hand getippt und ist anders aufgebaut. Bei 200 Kunden gibt es 200 Gelegenheiten für Tippfehler – wie 430 statt 340."] },
       start: ["Ich würde …, damit …", "Man müsste … nur einmal …, sodass …"],
-      anstoss: [["Wer kennt Menge, Artikel und Preis einer Position am besten?", "Wer „weiß“ am besten, welche Menge, welcher Artikel und welcher Preis zu einer Position gehören?"],
-        ["Wie oft möchten Sie das Format „3 x Barcode-Scanner zu je 129.5 Euro“ aufschreiben: einmal oder für jede Position neu?", "Wie oft möchten Sie das Format „3 x Barcode-Scanner zu je 129.5 Euro“ aufschreiben – einmal oder für jede Position neu?"]],
+      anstoss: [["Wer kennt Kunde und Punkte eines Kontos am besten?", "Wer „weiß“ am besten, welcher Kunde und welcher Punktestand zu einem Konto gehören?"],
+        ["Wie oft möchten Sie das Format „Zweirad Brenner: 340 Punkte“ aufschreiben: einmal oder für jedes Konto neu?", "Wie oft möchten Sie das Format „Zweirad Brenner: 340 Punkte“ festlegen – einmal oder für jedes Konto neu?"]],
       ideen: [
-        { x: "Jede Ausgabe im Testprogramm weiter von Hand schreiben, nur sorgfältiger.", k: ["Bleibt fehleranfällig. Jede Zeile wird einzeln getippt. Das Format kann trotzdem anders sein.", "Bleibt fehleranfällig: Jede Zeile wird einzeln getippt, das Format kann trotzdem abweichen."] },
-        { x: ["Das Format einmal festlegen, in der Klasse Position. Dann kann jede Position sich selbst anzeigen.", "Das Anzeige-Format einmal festlegen – in der Klasse Position. Dann kann sich jede Position selbst anzeigen."], k: ["Das ist die Idee der Stunde: eine **Methode** `anzeigen()` in der Klasse. Jedes Objekt ruft sie auf: `p1.anzeigen();`", "Das ist die Idee der Stunde: eine **Methode** `anzeigen()` in der Klasse. Jedes Objekt ruft sie auf: `p1.anzeigen();`"] },
-        { x: "Eine Word-Vorlage für Positionen anlegen.", k: ["Hilft beim Drucken. Im Programm fehlt die Anzeige aber weiter.", "Hilft beim Drucken, aber nicht im Programm – dort fehlt die Anzeige weiterhin."] },
-        { x: "Ein Attribut `anzeige` anlegen, in dem der fertige Text steht.", k: ["Dann muss man den Text wieder von Hand schreiben. Und ändert sich die Menge, stimmt der Text nicht mehr.", "Dann muss man den Text beim Anlegen wieder von Hand schreiben – und ändert sich die Menge, stimmt er nicht mehr."] }],
+        { x: "Jede Zeile weiter von Hand tippen, nur sorgfältiger.", k: ["Bleibt fehleranfällig. Jede Zeile wird einzeln getippt.", "Bleibt fehleranfällig: Jede Zeile wird weiter einzeln getippt, das Format kann trotzdem abweichen."] },
+        { x: ["Das Format einmal in der Klasse Bonuskonto festlegen. Dann zeigt sich jedes Konto selbst an.", "Das Anzeige-Format einmal in der Klasse Bonuskonto festlegen – dann kann sich jedes Konto selbst anzeigen."], k: ["Genau. Einmal schreiben, für jedes Konto benutzen.", "Genau: einmal festlegen, an jedem Konto benutzen. Eine Änderung am Format macht man nur an einer Stelle."] },
+        { x: "Eine Tabellenvorlage mit fester Spaltenbreite anlegen.", k: ["Hilft beim Aussehen, aber die Zahlen tippt man weiter selbst ab.", "Verbessert das Aussehen, doch die Werte werden weiter von Hand übertragen – der Tippfehler bleibt möglich."] },
+        { x: "Ein Attribut `anzeige` anlegen, in dem der fertige Text steht.", k: ["Dann muss man den Text bei jeder Buchung neu schreiben. Er stimmt schnell nicht mehr.", "Der Text müsste bei jeder Buchung neu gesetzt werden und passt schnell nicht mehr zu den Punkten."] }],
       passt: 1,
-      bruecke: ["„Das Format einmal in der Klasse festlegen“ heißt in Java **Methode**. Eine Methode ist eine Fähigkeit, die jedes Objekt der Klasse hat. Man schreibt sie einmal: `public void anzeigen()`. Dann ruft man sie an jedem Objekt auf: `p1.anzeigen();`",
-        "Ihre Idee „das Format einmal in der Klasse festlegen“ heißt in Java **Methode**: eine Fähigkeit, die jedes Objekt der Klasse hat. Man schreibt sie einmal (`public void anzeigen()`) und ruft sie an jedem Objekt auf: `p1.anzeigen();`"]
+      bruecke: ["„Das Format einmal in der Klasse festlegen“ heißt in Java **Methode**. Eine Methode ist eine Fähigkeit, die jedes Objekt der Klasse hat. Man schreibt sie einmal: `public void anzeigen()`. Dann ruft man sie an jedem Objekt auf: `k1.anzeigen();`",
+        "Ihre Idee „das Format einmal in der Klasse festlegen“ heißt in Java **Methode**: eine Fähigkeit, die jedes Objekt der Klasse hat. Man schreibt sie einmal (`public void anzeigen()`) und ruft sie an jedem Objekt auf: `k1.anzeigen();`"]
     }
   },
   "12.1-E08": {
-    tls: ["Die Positionen zeigen sich jetzt alle gleich an. Aber Herr Brandt rechnet die Beträge noch mit dem Taschenrechner aus. Er schreibt: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnung. Mal will er Positionen vergleichen. Nur anzeigen reicht ihm nicht.",
-      "Die Positionen zeigen sich jetzt einheitlich an – doch Herr Brandt rechnet die Beträge weiterhin mit dem Taschenrechner aus. In seiner Nachricht bittet er: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnungssumme, mal für einen Vergleich – nur anzeigen reicht ihm nicht."],
-    frage: ["Herr Brandt will mit den Beträgen weiterrechnen. Und er will den Rabatt mal für 2 %, mal für 5 % wissen. Wie bekommt er die Zahlen aus der Position? Und wie sagt er ihr den Prozentsatz?",
-      "Herr Brandt will mit den Beträgen der Position weiterrechnen und den Rabatt mal für 2 %, mal für 5 % wissen. Wie bekommt er die Zahlen aus der Position heraus – und wie sagt er ihr, welcher Prozentsatz gilt?"],
     pw: {
-      stolper: { q: ["`anzeigen()` schreibt „Netto: 388.5“ ins Terminal. Herr Brandt will alle Positionen einer Rechnung zusammenzählen. Geht das mit `anzeigen()`?", "Die Methode `anzeigen()` druckt „Netto: 388.5“ ins Terminal. Herr Brandt will die Beträge aller Positionen einer Rechnung zusammenzählen. Klappt das mit `anzeigen()`?"],
-        opts: ["Ja, die Zahl steht ja im Terminal.", ["Nein. Mit einem Text im Terminal kann das Programm nicht weiterrechnen.", "Nein – mit einem gedruckten Text kann das Programm nicht weiterrechnen."], "Ja, wenn man `anzeigen()` zweimal aufruft.", "Nein, weil 388.5 falsch ist."], ok: 1,
-        fb: ["Was im Terminal steht, sieht nur der Mensch. Das Programm kann damit nicht rechnen. Die Position müsste die Zahl dem Programm geben.",
-          "Was im Terminal steht, sieht nur der Mensch – das Programm kann damit nicht weiterrechnen. Die Position müsste die Zahl an das Programm herausgeben."] },
-      start: ["Ich würde …, damit …", "Die Position müsste …, sodass …"],
-      anstoss: [["An der Kasse fragen Sie: „Was kostet das?“ Dann bekommen Sie eine Antwort zurück. Was ist hier die Frage? Was ist die Antwort?", "Wenn Sie an der Kasse fragen „Was kostet das?“, bekommen Sie eine Antwort zurück. Was wäre hier die Frage, was die Antwort?"],
-        ["Der Rabatt ist mal 2 %, mal 5 %. Woher weiß die Position, welcher Wert gerade gilt?", "Der Rabatt ist mal 2 %, mal 5 %. Woher soll die Position wissen, welcher Prozentsatz gerade gilt?"]],
+      stolper: { q: ["Die Methode `willkommensbonusGeben()` bucht immer 50 Punkte. Frau Roth will Zweirad Brenner 200 Punkte geben. Was tun?", "`willkommensbonusGeben()` bucht immer genau 50 Punkte. Frau Roth möchte Zweirad Brenner 200 Punkte gutschreiben. Was ist das Problem?"],
+        opts: ["Viermal willkommensbonusGeben() aufrufen.", "Eine neue Methode `zweihundertGeben()` schreiben.", ["Die Methode muss die Anzahl jedes Mal mitbekommen.", "Die Methode muss die Anzahl beim Aufruf mitbekommen – jedes Mal eine andere."], "Das Konto neu anlegen."], ok: 2,
+        fb: ["Für jede Anzahl eine eigene Methode? Bei 25, 30, 200 … geht das nicht. Die Anzahl muss beim Aufruf mitkommen.",
+          "Für jede Anzahl eine eigene Methode zu schreiben, ist unmöglich (25, 30, 200 …). Die Anzahl muss beim Aufruf übergeben werden."] },
+      start: ["Ich würde der Methode …, damit …", "Beim Aufruf müsste man … mitgeben, sodass …"],
+      anstoss: [["Wo sagen Sie Java beim Aufruf, wie viele Punkte es sein sollen?", "An welcher Stelle des Aufrufs `k1.gutschreiben(…)` könnte die Anzahl stehen?"],
+        ["Kunden fragen: Was sind meine Punkte wert? Wer soll die Antwort ausrechnen?", "Kunden fragen nach dem Wert ihrer Punkte. Wer sollte das ausrechnen – und wie kommt das Ergebnis zurück ins Testprogramm?"]],
       ideen: [
-        { x: "Für jeden Prozentsatz eine eigene Methode: rabatt2(), rabatt3(), rabatt5().", k: ["Geht. Aber für 4 % braucht man wieder eine neue Methode. Besser: den Prozentsatz beim Aufruf mitgeben – als **Parameter**.", "Funktioniert, aber für 4 % braucht man wieder eine neue Methode. Besser: den Prozentsatz beim Aufruf mitgeben – als **Parameter**."] },
-        { x: ["Die Position rechnet und gibt die Zahl an das Programm zurück. Den Prozentsatz bekommt sie beim Aufruf gesagt.", "Die Position rechnet und gibt die Zahl an das Programm zurück. Den Prozentsatz bekommt sie beim Aufruf mitgeteilt."], k: ["Das ist die Idee der Stunde: Methoden mit **Rückgabewert** (`return`) und mit **Parameter**: `p1.berechneRabatt(3)`.", "Das ist die Idee der Stunde: Methoden mit **Rückgabewert** (`return`) und mit **Parameter**: `p1.berechneRabatt(3)`."] },
-        { x: "Die Ergebnisse im Terminal ablesen und abtippen.", k: ["Dann tippt wieder ein Mensch ab. Genau da entstehen Fehler.", "Dann tippt wieder ein Mensch ab – genau dort entstehen die Fehler."] },
-        { x: "Netto, Brutto und Rabatt als Attribute speichern.", k: ["Ändert sich die Menge, stimmen die gespeicherten Beträge nicht mehr. Was man ausrechnen kann, rechnet man aus.", "Ändert sich die Menge, stimmen die gespeicherten Beträge nicht mehr. Berechnete Werte speichert man nicht – man berechnet sie bei Bedarf."] }],
+        { x: "Für jede Anzahl eine eigene Methode schreiben.", k: ["Viel zu viele Methoden. Bei 37 Punkten fehlt wieder eine.", "Unendlich viele Methoden – für jede neue Anzahl fehlt wieder eine."] },
+        { x: ["Beim Aufruf die Anzahl in die Klammern schreiben: `k1.gutschreiben(200);`", "Die Anzahl beim Aufruf in den Klammern mitgeben: `k1.gutschreiben(200);`"], k: ["Genau. Die Methode bekommt die Zahl mit und rechnet damit.", "Genau: Die Methode bekommt den Wert mit und arbeitet damit. Eine Methode für alle Anzahlen."] },
+        { x: "Das Attribut punkte von außen direkt erhöhen.", k: ["Geht, ist aber gefährlich. Niemand prüft, was dort hineingeschrieben wird.", "Funktioniert technisch, aber niemand kontrolliert die Werte – genau so entstand das Minus-Konto."] },
+        { x: "Den Wert in Euro im Testprogramm mit dem Taschenrechner ausrechnen.", k: ["Dann rechnet jeder anders. Das Konto kennt seine Punkte selbst am besten.", "Dann rechnet jede Stelle anders. Die Rechnung gehört in die Klasse, die die Punkte kennt."] }],
       passt: 1,
-      bruecke: ["Eine Methode mit **Rückgabetyp** gibt mit `return` ein Ergebnis zurück: `double netto = p1.berechneNetto();`. Werte, die man beim Aufruf mitgibt, heißen **Parameter**: `p1.berechneRabatt(3)`.",
-        "Ihre Idee „die Position gibt die Zahl zurück und bekommt den Prozentsatz mitgeteilt“: Eine Methode mit **Rückgabetyp** liefert mit `return` ein Ergebnis an den Aufrufer (`double netto = p1.berechneNetto();`). Werte, die man beim Aufruf mitgibt, heißen **Parameter**: `p1.berechneRabatt(3)`."]
+      bruecke: ["Den Wert in den Klammern nennt man **Argument** (200). In der Methode kommt er im **Parameter** an: `gutschreiben(int anzahl)`. Für das Ergebnis gibt es `return`: `berechneWert()` liefert den Wert in Euro zurück.",
+        "Der Wert in den Klammern heißt **Argument** (200); in der Methode kommt er im **Parameter** an: `gutschreiben(int anzahl)`. Für Ergebnisse gibt es den **Rückgabewert**: `berechneWert()` liefert den Wert in Euro mit `return` zurück."]
     }
   },
   "12.1-E09": {
-    tls: ["Herr Brandt testet die Klasse Position. Ein Kunde will nur noch 2 statt 3 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;`. BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen sagt: „Die Menge darf nicht für jeden offen sein. Sonst haben wir die nächste −2.“",
-      "Herr Brandt testet die Klasse Position. Ein Kunde reduziert seine Bestellung von 3 auf 2 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;` – und BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen ergänzt: „Und die Menge darf nicht wieder offen für jeden sein – sonst haben wir die nächste −2.“"],
-    frage: ["Die Menge muss man ändern können. Aber −2 darf nie wieder hineinkommen. Wie geht beides?",
-      "Die Menge muss sich ändern lassen – aber eine −2 darf nie wieder hineinkommen. Wie geht beides gleichzeitig?"],
     pw: {
-      stolper: { q: ["BlueJ meldet: „menge has private access in Position“. Was bedeutet das?", "BlueJ meldet: „menge has private access in Position“. Was bedeutet das?"],
-        opts: ["Die Klasse Position ist kaputt.", ["Von außen darf niemand direkt an `menge`. Das Attribut ist geschützt.", "Von außen darf niemand direkt an `menge` – das Attribut ist geschützt."], "Die Menge ist zu groß.", "Man muss BlueJ neu starten."], ok: 1,
-        fb: ["`private` heißt: Nur die Klasse selbst darf das Attribut direkt lesen und ändern. Das ist gut. Sonst könnte jeder `p1.menge = -2;` schreiben. Aber wie ändert man die Menge dann erlaubt?",
-          "`private` heißt: Nur die Klasse selbst darf das Attribut direkt lesen und ändern. Dieser Schutz ist gut – sonst könnte jeder `p1.menge = -2;` schreiben. Nur: Wie ändert man die Menge dann auf erlaubtem Weg?"] },
-      start: ["Ich würde …, damit …", "Die Menge bleibt …, aber …"],
-      anstoss: [["Wie kommt man in ein Gebäude mit Pförtner? Wer entscheidet, ob man hineindarf?", "Wie kommt man in ein Gebäude mit Pförtner hinein – und wer entscheidet, ob man hineindarf?"],
-        ["Was müsste man prüfen, bevor eine neue Menge gespeichert wird?", "Was müsste geprüft werden, bevor eine neue Menge gespeichert wird?"]],
+      stolper: { q: ["Im Testprogramm steht `k3.punkte = 0;`. Damit wurde das Minus „repariert“. Was ist das Problem?", "Frau Roth hat das Minus mit `k3.punkte = 0;` „repariert“. Was ist daran problematisch?"],
+        opts: ["Nichts, jetzt stimmt das Konto wieder.", ["Jeder kann so jede Zahl hineinschreiben. Niemand prüft das.", "Jeder kann den Punktestand so beliebig überschreiben – ohne Buchung und ohne Prüfung."], "0 ist zu wenig, es müssten 120 sein.", "BlueJ verbietet Zuweisungen in main."], ok: 1,
+        fb: ["Wer `k3.punkte = …` schreiben darf, kann jede Zahl setzen: −180, 0 oder 99999. Die Klasse merkt davon nichts.",
+          "Solange `punkte` von außen zugänglich ist, kann jede Zahl gesetzt werden – −180, 0 oder 99999. Die Klasse kann nichts prüfen."] },
+      start: ["Ich würde …, damit niemand …", "Die Klasse müsste … selbst prüfen, sodass …"],
+      anstoss: [["Wer soll entscheiden dürfen, ob eine Einlösung erlaubt ist?", "Wer sollte entscheiden, ob eine Einlösung erlaubt ist – das Testprogramm oder das Konto selbst?"],
+        ["Wie kann man eine Tür so bauen, dass nur ein Weg hineinführt?", "Wie lässt sich erzwingen, dass Änderungen nur über einen kontrollierten Weg laufen?"]],
       ideen: [
-        { x: "`private` einfach entfernen. Dann geht `p1.menge = 2;`.", k: ["Dann geht aber auch wieder `p1.menge = -2;`. Der Schutz wäre weg.", "Dann geht aber auch wieder `p1.menge = -2;` – der Schutz wäre weg."] },
-        { x: ["Die Menge bleibt geschützt. Eine Methode ändert sie. Vorher prüft sie, ob der neue Wert sinnvoll ist.", "Die Menge bleibt geschützt. Eine Methode ändert sie – und prüft vorher, ob der neue Wert sinnvoll ist."], k: ["Das ist die Idee der Stunde: ein **Setter** mit Prüfung (`setMenge`). Dazu ein **Getter** zum Lesen (`getMenge`). Das nennt man **Datenkapselung**.", "Das ist die Idee der Stunde: ein **Setter** mit Prüfung (`setMenge`), dazu ein **Getter** zum Lesen (`getMenge`). Das nennt man **Datenkapselung**."] },
-        { x: "Für jede Änderung eine neue Position anlegen.", k: ["Geht, ist aber umständlich. Und eine neue Position könnte man wieder mit −2 anlegen.", "Geht, ist aber umständlich – und eine neue Position könnte man wieder mit −2 anlegen."] },
-        { x: "Im Testprogramm vor jeder Änderung von Hand prüfen.", k: ["Dann muss jedes Programm selbst daran denken. Einer vergisst es bestimmt.", "Dann muss jedes Programm, das die Position benutzt, selbst daran denken – irgendwer vergisst es bestimmt."] }],
+        { x: "Im Testprogramm vor jedem Einlösen von Hand nachrechnen.", k: ["Das vergisst man leicht. Jedes Testprogramm müsste es neu machen.", "Leicht zu vergessen – und jedes Programm, das die Klasse nutzt, müsste es wiederholen."] },
+        { x: ["Die Punkte verstecken. Ändern geht nur über Methoden, die prüfen.", "Die Punkte von außen unzugänglich machen; ändern geht nur über Methoden, die jeden Wert prüfen."], k: ["Genau. Das Konto passt selbst auf seine Punkte auf.", "Genau: Das Konto schützt seine Daten selbst. Jede Änderung läuft über eine prüfende Methode."] },
+        { x: "Eine Warnung in die Kontenliste schreiben: „Bitte nicht ins Minus!“", k: ["Eine Warnung hält niemanden auf.", "Ein Hinweis verhindert nichts – das Programm muss es technisch ausschließen."] },
+        { x: "Nach jeder Buchung prüfen, ob das Konto im Minus ist, und dann auf 0 setzen.", k: ["Dann sind die Punkte erst falsch und werden dann falsch repariert.", "Dann wäre der Fehler schon passiert – und 0 ist auch nicht der richtige Stand."] }],
       passt: 1,
-      bruecke: ["„Geschützt lassen, aber eine Tür mit Kontrolle einbauen“ heißt **Datenkapselung**. Die Attribute bleiben `private`. Ein **Getter** (`getMenge()`) gibt den Wert heraus. Ein **Setter** (`setMenge(int menge)`) ändert ihn – aber nur, wenn eine `if`-Prüfung den Wert erlaubt.",
-        "Ihre Idee „geschützt lassen, aber eine Tür mit Kontrolle einbauen“ heißt **Datenkapselung**: Die Attribute bleiben `private`. Ein **Getter** (`getMenge()`) gibt den Wert heraus, ein **Setter** (`setMenge(int menge)`) ändert ihn – aber nur, wenn eine `if`-Prüfung den Wert erlaubt."]
+      bruecke: ["Verstecken heißt in Java **private**. Von außen geht es nur über Methoden: Ein **Getter** liest den Wert, `einloesen` prüft vorher mit **if**. Das nennt man **Datenkapselung**.",
+        "„Verstecken“ heißt in Java `private`. Zugriff von außen gibt es nur über Methoden: Ein **Getter** liefert den Wert, `einloesen` prüft vorher mit `if`, ob genug Punkte da sind. Dieses Prinzip heißt **Datenkapselung**."]
     }
   }
 };

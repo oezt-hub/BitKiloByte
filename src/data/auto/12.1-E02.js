@@ -36,7 +36,7 @@ window.CONTENT["12.1-E02"] = {
 },
 {
 "t": "code",
-"code": "public class Rechnung {\n    private int rechnungsnummer;       // ganze Zahl, zum Beispiel 1001\n    private String empfaenger;         // Text, zum Beispiel \"Bäckerei Sonnenschein\"\n    private double rechnungsbetrag;    // Kommazahl, zum Beispiel 150.5\n    private boolean bezahlt;           // true (ja) oder false (nein)\n}"
+"code": "public class Rechnung {\n    private int rechnungsnummer;       // ganze Zahl, zum Beispiel 1001\n    private String empfaenger;         // Text, zum Beispiel \"Bäckerei Schmitz\"\n    private double rechnungsbetrag;    // Kommazahl, zum Beispiel 150.5\n    private boolean bezahlt;           // true (ja) oder false (nein)\n}"
 },
 {
 "t": "p",
@@ -199,7 +199,7 @@ window.CONTENT["12.1-E02"] = {
 "id": "c",
 "type": "open",
 "lbl": "c",
-"q": "Firmenname „Zweirad Kettenblatt“:"
+"q": "Firmenname „Zweirad Brenner“:"
 },
 {
 "id": "d",

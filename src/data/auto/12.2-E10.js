@@ -130,10 +130,10 @@ window.CONTENT["12.2-E10"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ],
 [
 "Buchhandlung Lesezeichen"
@@ -194,11 +194,11 @@ window.CONTENT["12.2-E10"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln"
 ],
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn"
 ],
 [
@@ -232,14 +232,14 @@ window.CONTENT["12.2-E10"] = {
 "type": "open",
 "lbl": "a",
 "q": "`firma LIKE 'B%'`",
-"sol": "Bäckerei Sonnenschein, Blumenhaus Tulpe, Buchhandlung Lesezeichen"
+"sol": "Bäckerei Schmitz, Blumenhaus Thelen, Buchhandlung Lesezeichen"
 },
 {
 "id": "b",
 "type": "open",
 "lbl": "b",
 "q": "`firma LIKE '%e'`",
-"sol": "Blumenhaus Tulpe, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf"
+"sol": "Blumenhaus Thelen, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf"
 },
 {
 "id": "c",
@@ -251,7 +251,7 @@ window.CONTENT["12.2-E10"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) Bäckerei Sonnenschein, Blumenhaus Tulpe, Buchhandlung Lesezeichen b) Blumenhaus Tulpe, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf e) c) Zweirad Kettenblatt"
+"x": "a) Bäckerei Schmitz, Blumenhaus Thelen, Buchhandlung Lesezeichen b) Blumenhaus Thelen, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf e) c) Zweirad Brenner"
 }
 ]
 },
@@ -517,11 +517,11 @@ window.CONTENT["12.2-E10"] = {
 "Bochum"
 ],
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "Dortmund"
 ]
 ]
@@ -730,7 +730,7 @@ window.CONTENT["12.2-E10"] = {
 ],
 "rows": [
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "Dortmund"
 ],
 [

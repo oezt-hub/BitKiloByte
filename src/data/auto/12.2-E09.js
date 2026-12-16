@@ -43,7 +43,7 @@ window.CONTENT["12.2-E09"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln"
 ],
 [
@@ -237,11 +237,11 @@ window.CONTENT["12.2-E09"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln"
 ],
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn"
 ],
 [
@@ -331,9 +331,9 @@ window.CONTENT["12.2-E09"] = {
 "type": "field",
 "lbl": "a",
 "q": "`SELECT firma FROM kunde WHERE ort = 'Dortmund';`",
-"sol": "Zweirad Kettenblatt",
+"sol": "Zweirad Brenner",
 "accept": [
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ]
 },
 {
@@ -354,7 +354,7 @@ window.CONTENT["12.2-E09"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) Zweirad Kettenblatt b) Schulung (1 Tag) und Wartungsvertrag (1 Monat) c) 1004 und 1009"
+"x": "a) Zweirad Brenner b) Schulung (1 Tag) und Wartungsvertrag (1 Monat) c) 1004 und 1009"
 }
 ]
 },
@@ -510,7 +510,7 @@ window.CONTENT["12.2-E09"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "50667"
 ],
 [

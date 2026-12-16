@@ -66,9 +66,9 @@ window.CONTENT["12.2-S2"] = {
 "type": "field",
 "lbl": "a",
 "q": "`SELECT firma FROM kunde WHERE ort = 'Bonn';`",
-"sol": "Blumenhaus Tulpe",
+"sol": "Blumenhaus Thelen",
 "accept": [
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ]
 },
 {
@@ -92,7 +92,7 @@ window.CONTENT["12.2-S2"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) Blumenhaus Tulpe b) 2 (Wartungsvertrag für 59 Euro und Kassenlade für 79.90 Euro) c) 790"
+"x": "a) Blumenhaus Thelen b) 2 (Wartungsvertrag für 59 Euro und Kassenlade für 79.90 Euro) c) 790"
 }
 ]
 },
@@ -420,12 +420,12 @@ window.CONTENT["12.2-S2"] = {
 [
 "1002",
 "2027-01-15",
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ],
 [
 "1008",
 "2027-03-09",
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ]
 ]
 }
@@ -610,11 +610,11 @@ window.CONTENT["12.2-S2"] = {
 ],
 "rows": [
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "1348.5"
 ],
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "3385.0"
 ],
 [
@@ -626,7 +626,7 @@ window.CONTENT["12.2-S2"] = {
 "6152.0"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1324.5"
 ]
 ]

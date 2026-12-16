@@ -1,12 +1,12 @@
 /* Problem-Werkstatt, Reihe 5 (Von der Liste zur Datenbank). Texte als [vereinfacht, standard]. */
 module.exports = {
   "12.2-E01": {
-    tls: ["Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Sonnenschein“, sagt er. In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und wie verhindern wir, dass so etwas wieder passiert?",
-      "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Sonnenschein an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und vor allem: Wie verhindern wir, dass so etwas noch einmal passiert?"],
+    tls: ["Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Schmitz“, sagt er. In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und wie verhindern wir, dass so etwas wieder passiert?",
+      "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Schmitz an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und vor allem: Wie verhindern wir, dass so etwas noch einmal passiert?"],
     frage: ["In der Liste widersprechen sich die Daten der Bäckerei. Wie speichern wir die Daten so, dass jede Angabe nur einmal vorkommt?",
       "In der Rechnungsliste widersprechen sich die Daten der Bäckerei. Wie speichern wir die Daten so, dass jede Angabe nur einmal vorkommt und sich nichts mehr widersprechen kann?"],
     pw: {
-      stolper: { q: ["Die Bäckerei Sonnenschein steht dreimal in der Liste. Sie zieht nach Bonn. An wie vielen Stellen muss man den Ort ändern?", "Die Bäckerei Sonnenschein steht dreimal in der Liste und zieht nach Bonn. An wie vielen Stellen muss der Ort geändert werden?"],
+      stolper: { q: ["Die Bäckerei Schmitz steht dreimal in der Liste. Sie zieht nach Bonn. An wie vielen Stellen muss man den Ort ändern?", "Die Bäckerei Schmitz steht dreimal in der Liste und zieht nach Bonn. An wie vielen Stellen muss der Ort geändert werden?"],
         opts: ["an einer", "an drei", "an keiner", "an zehn"], ok: 1,
         fb: ["Dreimal gespeichert heißt: dreimal ändern. Vergisst man eine Zeile, widersprechen sich die Daten. Genau das ist passiert.",
           "Dreimal gespeichert heißt: dreimal ändern. Vergisst man eine Zeile, widersprechen sich die Daten – genau das ist passiert."] },

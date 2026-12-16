@@ -1,7 +1,7 @@
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.2-E08"] = {
 "auto": true,
-"situation": "Die Datenbank der wheresoft GmbH läuft. Im Alltag der Buchhaltung ändert sich ständig etwas: Ein neuer Kunde kommt dazu, die Bäckerei Sonnenschein zieht um, eine Rechnung wird storniert. Für diese drei Fälle gibt es drei SQL-Anweisungen.",
+"situation": "Die Datenbank der wheresoft GmbH läuft. Im Alltag der Buchhaltung ändert sich ständig etwas: Ein neuer Kunde kommt dazu, die Bäckerei Schmitz zieht um, eine Rechnung wird storniert. Für diese drei Fälle gibt es drei SQL-Anweisungen.",
 "ziel": "Am Ende der Stunde können Sie Datensätze mit INSERT einfügen, mit UPDATE ändern und mit DELETE löschen. Sie können erklären, warum die Bedingung hinter WHERE dabei so wichtig ist.",
 "einstieg": [
 {
@@ -84,19 +84,19 @@ window.CONTENT["12.2-E08"] = {
 "rows": [
 [
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "50667",
 "Köln"
 ],
 [
 "102",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "44135",
 "Dortmund"
 ],
 [
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "53111",
 "Bonn"
 ],
@@ -199,7 +199,7 @@ window.CONTENT["12.2-E08"] = {
 "rows": [
 [
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "53111",
 "Bonn"
 ]

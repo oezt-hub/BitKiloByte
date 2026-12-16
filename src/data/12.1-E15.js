@@ -59,7 +59,7 @@ window.CONTENT["12.1-E15"] = {
     {
      "t": "code",
      "code": "import java.util.ArrayList;\n…\nArrayList<Rechnung> rechnungen = new ArrayList<Rechnung>();\nrechnungen.add(r1);\nrechnungen.add(r2);\nSystem.out.println(rechnungen.size());\nrechnungen.get(0).anzeigen();",
-     "out": "2\n1031 | Bäckerei Sonnenschein | 238.0 Euro | offen"
+     "out": "2\n1031 | Bäckerei Schmitz | 238.0 Euro | offen"
     },
     {
      "t": "table",
@@ -318,7 +318,7 @@ window.CONTENT["12.1-E15"] = {
      "lines": [
       "3",
       "1032",
-      "Zweirad Kettenblatt"
+      "Zweirad Brenner"
      ]
     }
    ],
@@ -328,7 +328,7 @@ window.CONTENT["12.1-E15"] = {
    "solution": [
     {
      "t": "out",
-     "x": "3\n1032\nZweirad Kettenblatt"
+     "x": "3\n1032\nZweirad Brenner"
     }
    ]
   },
@@ -377,7 +377,7 @@ window.CONTENT["12.1-E15"] = {
        "bad": "for (Rechnung r : rechnungen)"
       }
      ],
-     "out": "1031 | Bäckerei Sonnenschein | 238.0 Euro | offen\n1032 | Zweirad Kettenblatt | 462.32 Euro | offen\n1034 | Zweirad Kettenblatt | 308.21 Euro | offen\nOffen: 1008.53 Euro"
+     "out": "1031 | Bäckerei Schmitz | 238.0 Euro | offen\n1032 | Zweirad Brenner | 462.32 Euro | offen\n1034 | Zweirad Brenner | 308.21 Euro | offen\nOffen: 1008.53 Euro"
     }
    ],
    "hints": [

@@ -234,7 +234,7 @@ window.CONTENT["12.1-E15"] = {
 {
 "id": "s1",
 "type": "gaps",
-"code": "import java.util.⟦⟧;\n\npublic class Kundenliste {\n    public static void main(String[] args) {\n        ArrayList<⟦⟧> kunden = ⟦⟧ ArrayList<String>();\n        kunden.⟦⟧(\"Blumenhaus Tulpe\");\n        kunden.add(\"Getränke Quelle\");\n        for (String kunde ⟦⟧ kunden) {\n            System.out.println(kunde);\n        }\n    }\n}",
+"code": "import java.util.⟦⟧;\n\npublic class Kundenliste {\n    public static void main(String[] args) {\n        ArrayList<⟦⟧> kunden = ⟦⟧ ArrayList<String>();\n        kunden.⟦⟧(\"Blumenhaus Thelen\");\n        kunden.add(\"Getränke Quelle\");\n        for (String kunde ⟦⟧ kunden) {\n            System.out.println(kunde);\n        }\n    }\n}",
 "gaps": [
 [
 "ArrayList"

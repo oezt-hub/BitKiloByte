@@ -40,8 +40,8 @@ window.CONTENT["12.1-E18"] = {
 },
 {
 "t": "code",
-"code": "Firmenkunde f1 = new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30);\nf1.anzeigen();",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nZahlungsziel: 30 Tage"
+"code": "Firmenkunde f1 = new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30);\nf1.anzeigen();",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nZahlungsziel: 30 Tage"
 },
 {
 "t": "ul",
@@ -97,8 +97,8 @@ window.CONTENT["12.1-E18"] = {
 "blocks": [
 {
 "t": "code",
-"code": "import java.util.ArrayList;\n\npublic class Kundenprogramm {\n    public static void main(String[] args) {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30));\n        kunden.add(new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true));\n\n        for (Kunde k : kunden) {\n            k.anzeigen();\n            System.out.println(\"Rabatt bei 1000 Euro: \" + k.berechneRabatt(1000.0) + \" Euro\");\n        }\n    }\n}",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nRabatt bei 1000 Euro: 50.0 Euro\nKunde 201: Kim Schneider aus Bonn\nRabatt bei 1000 Euro: 20.0 Euro"
+"code": "import java.util.ArrayList;\n\npublic class Kundenprogramm {\n    public static void main(String[] args) {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30));\n        kunden.add(new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true));\n\n        for (Kunde k : kunden) {\n            k.anzeigen();\n            System.out.println(\"Rabatt bei 1000 Euro: \" + k.berechneRabatt(1000.0) + \" Euro\");\n        }\n    }\n}",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nRabatt bei 1000 Euro: 50.0 Euro\nKunde 201: Kim Schneider aus Bonn\nRabatt bei 1000 Euro: 20.0 Euro"
 },
 {
 "t": "p",
@@ -369,8 +369,8 @@ window.CONTENT["12.1-E18"] = {
 },
 {
 "t": "code",
-"code": "public class Behoerde extends Kunde {\n\n    public Behoerde(int nummer, String kundenname, String wohnort) {\n        super(nummer, kundenname, wohnort);\n    }\n\n    @Override\n    public double berechneRabatt(double betrag) {\n        return betrag * 0.03;                        // Behörden: 3 Prozent\n    }\n}\nimport java.util.ArrayList;\n\npublic class Kundenprogramm {\n    public static void main(String[] args) {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30));\n        kunden.add(new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true));\n        kunden.add(new Behoerde(301, \"Stadtwerke Rheinaue\", \"Köln\"));\n\n        double summe = 0.0;                                          // Aufgabe 7\n        for (Kunde k : kunden) {\n            k.anzeigen();\n            System.out.println(\"Rabatt bei 1000 Euro: \" + k.berechneRabatt(1000.0) + \" Euro\");\n            summe = summe + k.berechneRabatt(1000.0);                // Aufgabe 7\n        }\n        System.out.println(\"Summe aller Rabatte: \" + summe + \" Euro\");   // Aufgabe 7\n    }\n}",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nRabatt bei 1000 Euro: 50.0 Euro\nKunde 201: Kim Schneider aus Bonn\nRabatt bei 1000 Euro: 20.0 Euro\nKunde 301: Stadtwerke Rheinaue aus Köln\nRabatt bei 1000 Euro: 30.0 Euro\nSumme aller Rabatte: 100.0 Euro"
+"code": "public class Behoerde extends Kunde {\n\n    public Behoerde(int nummer, String kundenname, String wohnort) {\n        super(nummer, kundenname, wohnort);\n    }\n\n    @Override\n    public double berechneRabatt(double betrag) {\n        return betrag * 0.03;                        // Behörden: 3 Prozent\n    }\n}\nimport java.util.ArrayList;\n\npublic class Kundenprogramm {\n    public static void main(String[] args) {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30));\n        kunden.add(new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true));\n        kunden.add(new Behoerde(301, \"Stadtwerke Rheinaue\", \"Köln\"));\n\n        double summe = 0.0;                                          // Aufgabe 7\n        for (Kunde k : kunden) {\n            k.anzeigen();\n            System.out.println(\"Rabatt bei 1000 Euro: \" + k.berechneRabatt(1000.0) + \" Euro\");\n            summe = summe + k.berechneRabatt(1000.0);                // Aufgabe 7\n        }\n        System.out.println(\"Summe aller Rabatte: \" + summe + \" Euro\");   // Aufgabe 7\n    }\n}",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nRabatt bei 1000 Euro: 50.0 Euro\nKunde 201: Kim Schneider aus Bonn\nRabatt bei 1000 Euro: 20.0 Euro\nKunde 301: Stadtwerke Rheinaue aus Köln\nRabatt bei 1000 Euro: 30.0 Euro\nSumme aller Rabatte: 100.0 Euro"
 },
 {
 "t": "p",

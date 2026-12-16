@@ -78,7 +78,7 @@ window.CONTENT["12.2-A5"] = {
        "Kassensystem für Einsteiger",
        "680.00",
        "Rhein",
-       "101 Bäckerei Sonnenschein (2 Personen), 103 Blumenhaus Tulpe (1 Person)"
+       "101 Bäckerei Schmitz (2 Personen), 103 Blumenhaus Thelen (1 Person)"
       ],
       [
        "2",
@@ -87,7 +87,7 @@ window.CONTENT["12.2-A5"] = {
        "Lagerverwaltung Grundlagen",
        "720.00",
        "Ruhr",
-       "102 Zweirad Kettenblatt (3 Personen)"
+       "102 Zweirad Brenner (3 Personen)"
       ],
       [
        "3",
@@ -96,7 +96,7 @@ window.CONTENT["12.2-A5"] = {
        "Kassensystem für Einsteiger",
        "680.00",
        "Rhein",
-       "104 Getränke Quelle (2 Personen), 101 Bäckerei Sonnenschein (1 Person)"
+       "104 Getränke Quelle (2 Personen), 101 Bäckerei Schmitz (1 Person)"
       ]
      ]
     }
@@ -196,7 +196,7 @@ window.CONTENT["12.2-A5"] = {
      "type": "field",
      "lbl": "b",
      "q": "Welche Angaben stehen in der Liste mehrfach? Nennen Sie zwei Beispiele.",
-     "sol": "Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Sonnenschein (bei den Terminen 1 und 3).",
+     "sol": "Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Schmitz (bei den Terminen 1 und 3).",
      "accept": [
       "Zum Beispiel"
      ]
@@ -215,7 +215,7 @@ window.CONTENT["12.2-A5"] = {
    "solution": [
     {
      "t": "p",
-     "x": "a) In der Spalte buchungen. b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Sonnenschein (bei den Terminen 1 und 3). c) In 2 Zeilen."
+     "x": "a) In der Spalte buchungen. b) Zum Beispiel: Kurs 10 mit Titel, Tagespreis und Raum (bei den Terminen 1 und 3) und der Kunde 101 Bäckerei Schmitz (bei den Terminen 1 und 3). c) In 2 Zeilen."
     }
    ],
    "vh": [

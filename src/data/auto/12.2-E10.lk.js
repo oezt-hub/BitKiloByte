@@ -35,15 +35,15 @@ window.LEHRKRAFT["12.2-E10"] = {
 "p": 3,
 "type": "open",
 "q": "**Muster lesen**. Benutzen Sie das Datenblatt. Welche Firmen aus der Tabelle kunde passen zum Muster?\na) `firma LIKE 'B%'`\nb) `firma LIKE '%e'`\nc) `firma LIKE '%rad%'`",
-"loesung": "a) Bäckerei Sonnenschein, Blumenhaus Tulpe, Buchhandlung Lesezeichen b) Blumenhaus Tulpe, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf e) c) Zweirad Kettenblatt",
+"loesung": "a) Bäckerei Schmitz, Blumenhaus Thelen, Buchhandlung Lesezeichen b) Blumenhaus Thelen, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf e) c) Zweirad Brenner",
 "eh": [
 {
 "p": 1,
-"x": "a) Bäckerei Sonnenschein, Blumenhaus Tulpe, Buchhandlung Lesezeichen"
+"x": "a) Bäckerei Schmitz, Blumenhaus Thelen, Buchhandlung Lesezeichen"
 },
 {
 "p": 1,
-"x": "b) Blumenhaus Tulpe, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf"
+"x": "b) Blumenhaus Thelen, Getränke Quelle, Stadtwerke Rheinaue (alle enden auf"
 },
 {
 "p": 1,

@@ -10,7 +10,7 @@
   function ok(x) { return /^-?\d+(\.\d{1,2})?$/.test(String(x)); }
   function jv(x) { return Number.isInteger(x) ? x.toFixed(1) : String(x); } // Ausgabe wie Java (double)
   function cleanPick(R, list, f) { var l = shuffle(R, list); for (var i = 0; i < l.length; i++) if (ok(f(l[i]))) return l[i]; return l[0]; }
-  var FIRMEN = ["Bäckerei Sonnenschein", "Zweirad Kettenblatt", "Blumenhaus Tulpe", "Getränke Quelle", "Kiosk Ecke", "Optik Weitblick", "Malerbetrieb Pinsel"];
+  var FIRMEN = ["Bäckerei Schmitz", "Zweirad Brenner", "Blumenhaus Thelen", "Getränke Quelle", "Kiosk Ecke", "Optik Weitblick", "Malerbetrieb Pinsel"];
   var ORTE = ["Köln", "Bonn", "Hamm", "Essen", "Dortmund"];
   var NETTO = [50, 100, 150, 200, 250, 300, 400, 500, 1000, 1200];
   function code(c, title) { return { t: "code", code: c, title: title || "" }; }
@@ -25,7 +25,7 @@
   function def(sheets, title, gen) { G.push({ sheets: sheets, title: title, gen: gen }); }
 
   def(["12.1-E01", "12.1-A1"], "Klasse, Objekt, Attribut", function (R) {
-    var L = shuffle(R, [["der Bauplan für alle Rechnungen", "Klasse"], ["die Rechnung 1001 an die Bäckerei Sonnenschein", "Objekt"], ["der Betrag einer Rechnung", "Attribut"], ["„anzeigen“: die Rechnung zeigt sich an", "Methode"], ["Kunde Kiosk Ecke aus Essen", "Objekt"], ["die Vorlage für alle Kunden", "Klasse"]]).slice(0, 3);
+    var L = shuffle(R, [["der Bauplan für alle Rechnungen", "Klasse"], ["die Rechnung 1001 an die Bäckerei Schmitz", "Objekt"], ["der Betrag einer Rechnung", "Attribut"], ["„anzeigen“: die Rechnung zeigt sich an", "Methode"], ["Kunde Kiosk Ecke aus Essen", "Objekt"], ["die Vorlage für alle Kunden", "Klasse"]]).slice(0, 3);
     var o = ["Klasse", "Objekt", "Attribut", "Methode"];
     return { x: "Ordnen Sie zu: Klasse, Objekt, Attribut oder Methode?", items: L.map(function (p, i) { return mc("m" + i, "abc"[i], p[0], o, o.indexOf(p[1])); }) };
   });
@@ -201,7 +201,7 @@
   });
 
   /* ---------- Datenbanken ---------- */
-  var KD = [[101, "Bäckerei Sonnenschein", "Köln"], [102, "Zweirad Kettenblatt", "Bonn"], [103, "Blumenhaus Tulpe", "Köln"], [104, "Getränke Quelle", "Hamm"], [105, "Kiosk Ecke", "Essen"], [106, "Optik Weitblick", "Köln"], [107, "Malerbetrieb Pinsel", "Bonn"]];
+  var KD = [[101, "Bäckerei Schmitz", "Köln"], [102, "Zweirad Brenner", "Bonn"], [103, "Blumenhaus Thelen", "Köln"], [104, "Getränke Quelle", "Hamm"], [105, "Kiosk Ecke", "Essen"], [106, "Optik Weitblick", "Köln"], [107, "Malerbetrieb Pinsel", "Bonn"]];
   function daten(R) {
     var k = shuffle(R, KD).slice(0, 5).sort(function (a, b) { return a[0] - b[0]; }), ohne = k[ri(R, 0, 4)], mit = k.filter(function (x) { return x !== ohne; }), re = [];
     var bet = shuffle(R, [120.0, 340.5, 89.9, 1200.0, 560.0, 45.0, 780.0]);

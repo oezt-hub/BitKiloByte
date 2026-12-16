@@ -46,8 +46,8 @@ Object.assign(window.SPRACHE, {
          "Führen Sie die CREATE-TABLE-Anweisung für kunde erneut aus. Dokumentieren und erklären Sie die Fehlermeldung des Systems."]
   },
   "12.2-E08": {
-    S: ["Die Datenbank der wheresoft GmbH läuft. In der Buchhaltung ändert sich ständig etwas: Ein neuer Kunde kommt dazu. Die Bäckerei Sonnenschein zieht um. Eine Rechnung wird storniert. Für diese drei Fälle gibt es drei SQL-Anweisungen.",
-        "Die Datenbank ist in Betrieb; der Datenbestand muss laufend gepflegt werden: Neukunden erfassen, Adressänderungen der Bäckerei Sonnenschein übernehmen, Rechnungen stornieren. Dafür stellt SQL drei Anweisungen der Datenmanipulation (DML) bereit."],
+    S: ["Die Datenbank der wheresoft GmbH läuft. In der Buchhaltung ändert sich ständig etwas: Ein neuer Kunde kommt dazu. Die Bäckerei Schmitz zieht um. Eine Rechnung wird storniert. Für diese drei Fälle gibt es drei SQL-Anweisungen.",
+        "Die Datenbank ist in Betrieb; der Datenbestand muss laufend gepflegt werden: Neukunden erfassen, Adressänderungen der Bäckerei Schmitz übernehmen, Rechnungen stornieren. Dafür stellt SQL drei Anweisungen der Datenmanipulation (DML) bereit."],
     Z: ["Am Ende der Stunde können Sie Datensätze mit INSERT einfügen, mit UPDATE ändern und mit DELETE löschen. Sie können erklären, warum die Bedingung hinter WHERE dabei so wichtig ist.",
         "Am Ende der Stunde können Sie Datensätze mit INSERT einfügen, mit UPDATE ändern und mit DELETE löschen. Sie können die Bedeutung der WHERE-Klausel für die Eingrenzung der betroffenen Datensätze erläutern."],
     "M4.2": ["Ohne WHERE gilt die Anweisung für alle Zeilen der Tabelle. `DELETE FROM kunde;` löscht alle Kunden. `UPDATE artikel SET preis = 0;` setzt alle Preise auf 0. Eine Taste zum Rückgängigmachen gibt es nicht.",

@@ -180,7 +180,7 @@ window.CONTENT["12.2-A6"] = {
      "id": "b",
      "type": "sql",
      "lbl": "b",
-     "q": "Die Bäckerei Sonnenschein (101) zieht nach 53113 Bonn.",
+     "q": "Die Bäckerei Schmitz (101) zieht nach 53113 Bonn.",
      "solution": "UPDATE kunde SET plz = '53113', ort = 'Bonn' WHERE kundennr = 101;"
     },
     {
@@ -285,7 +285,7 @@ window.CONTENT["12.2-A6"] = {
     {
      "t": "ul",
      "items": [
-      "a) UPDATE ändert Datensätze in der Tabelle kunde. SET legt die neuen Werte für plz und ort fest. WHERE kundennr = 101 sorgt dafür, dass nur die Bäckerei Sonnenschein geändert wird.",
+      "a) UPDATE ändert Datensätze in der Tabelle kunde. SET legt die neuen Werte für plz und ort fest. WHERE kundennr = 101 sorgt dafür, dass nur die Bäckerei Schmitz geändert wird.",
       "b) Die Positionen verweisen über den Fremdschlüssel auf die Rechnung. Würde man die Rechnung zuerst löschen, zeigten die Positionen ins Leere; die Datenbank verweigert das (referenzielle Integrität).",
       "c) Ohne WHERE werden alle Rechnungen gelöscht. Das ist fast nie gewollt; richtig wäre eine Bedingung, z. B. WHERE rechnungsnr = 1010."
      ]

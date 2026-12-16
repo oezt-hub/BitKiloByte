@@ -94,7 +94,7 @@ window.LEHRKRAFT["12.1-E06"] = {
 "afb": "I",
 "p": 4,
 "type": "open",
-"q": "**Das Programm reparieren**. Tippen Sie das Programm Falle aus dem Informationsteil in BlueJ ein. Probieren Sie zuerst den Fehler aus. Ergänzen Sie dann die fehlende Zeile. Testen Sie mit der Rechnungsnummer 1001 und dem Empfänger Bäckerei Sonnenschein. Die letzte Zeile muss lauten:\nIhr Code (testen Sie ihn danach in BlueJ):",
+"q": "**Das Programm reparieren**. Tippen Sie das Programm Falle aus dem Informationsteil in BlueJ ein. Probieren Sie zuerst den Fehler aus. Ergänzen Sie dann die fehlende Zeile. Testen Sie mit der Rechnungsnummer 1001 und dem Empfänger Bäckerei Schmitz. Die letzte Zeile muss lauten:\nIhr Code (testen Sie ihn danach in BlueJ):",
 "loesung": "Siehe Lösung im Blatt.",
 "eh": [
 {
@@ -174,7 +174,7 @@ window.LEHRKRAFT["12.1-E06"] = {
 "afb": "III",
 "p": 4,
 "type": "open",
-"q": "**Zwei Rechnungen erfassen**. Erweitern Sie Ihr Programm aus Aufgabe 5: Es erfasst nacheinander zwei Rechnungen und erzeugt zwei Objekte. Am Ende gibt es die Summe beider Rechnungsbeträge aus. Überlegen Sie genau, an welchen Stellen das zusätzliche nextLine() nötig ist. Testen Sie mit 1001, Bäckerei Sonnenschein, 150,5 und 1002, Zweirad Kettenblatt, 89,5. Die letzte Zeile lautet dann:\nIhr Code (testen Sie ihn danach in BlueJ):",
+"q": "**Zwei Rechnungen erfassen**. Erweitern Sie Ihr Programm aus Aufgabe 5: Es erfasst nacheinander zwei Rechnungen und erzeugt zwei Objekte. Am Ende gibt es die Summe beider Rechnungsbeträge aus. Überlegen Sie genau, an welchen Stellen das zusätzliche nextLine() nötig ist. Testen Sie mit 1001, Bäckerei Schmitz, 150,5 und 1002, Zweirad Brenner, 89,5. Die letzte Zeile lautet dann:\nIhr Code (testen Sie ihn danach in BlueJ):",
 "loesung": "Die main-Methode der Klasse Rechnung: Erklärung: Das zusätzliche nextLine() ist zweimal nötig, jeweils zwischen der Rechnungsnummer und dem Empfänger. Zwischen dem ersten Betrag und der zweiten Rechnungsnummer ist es nicht nötig, weil nextInt() ein liegen gebliebenes Zeilenende selbst überspringt.",
 "eh": [
 {

@@ -41,7 +41,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "In der Offene-Posten-Liste steht bei jeder Rechnung „Zweirad Kettenblatt, Dortmund“ immer wieder neu. Was passiert, wenn der Kunde umzieht?"
+   "q": "In der Offene-Posten-Liste steht bei jeder Rechnung „Zweirad Brenner, Dortmund“ immer wieder neu. Was passiert, wenn der Kunde umzieht?"
   }
  ],
  "einstiegLsg": [
@@ -164,7 +164,7 @@ window.CONTENT["12.1-E13"] = {
     },
     {
      "t": "code",
-     "code": "Kunde k2 = new Kunde(502, \"Zweirad Kettenblatt\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);",
+     "code": "Kunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);",
      "title": "in main"
     },
     {
@@ -183,7 +183,7 @@ window.CONTENT["12.1-E13"] = {
     {
      "t": "code",
      "code": "System.out.println(r1.getKunde().getFirma());\nSystem.out.println(r2.getKunde().getOrt());",
-     "out": "Zweirad Kettenblatt\nDortmund"
+     "out": "Zweirad Brenner\nDortmund"
     },
     {
      "t": "p",
@@ -357,7 +357,7 @@ window.CONTENT["12.1-E13"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Sonnenschein\", \"Köln\");\nRechnung r = new Rechnung(1031, 238.0, k1);\nSystem.out.println(r.getKunde().getFirma());\nSystem.out.println(r.getKunde().getKundennr());\nr.anzeigen();"
+     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");\nRechnung r = new Rechnung(1031, 238.0, k1);\nSystem.out.println(r.getKunde().getFirma());\nSystem.out.println(r.getKunde().getKundennr());\nr.anzeigen();"
     }
    ],
    "items": [
@@ -366,9 +366,9 @@ window.CONTENT["12.1-E13"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "Bäckerei Sonnenschein",
+      "Bäckerei Schmitz",
       "501",
-      "1031 | Bäckerei Sonnenschein | 238.0 Euro | offen"
+      "1031 | Bäckerei Schmitz | 238.0 Euro | offen"
      ]
     }
    ],
@@ -379,7 +379,7 @@ window.CONTENT["12.1-E13"] = {
    "solution": [
     {
      "t": "out",
-     "x": "Bäckerei Sonnenschein\n501\n1031 | Bäckerei Sonnenschein | 238.0 Euro | offen"
+     "x": "Bäckerei Schmitz\n501\n1031 | Bäckerei Schmitz | 238.0 Euro | offen"
     }
    ]
   },
@@ -434,7 +434,7 @@ window.CONTENT["12.1-E13"] = {
      "type": "check",
      "q": "In BlueJ erledigt:",
      "list": [
-      "Kunde 501 Bäckerei Sonnenschein erzeugt",
+      "Kunde 501 Bäckerei Schmitz erzeugt",
       "Rechnung 1031 über 238.0 für diesen Kunden erzeugt",
       "anzeigen() zeigt die Firma"
      ]
@@ -469,14 +469,14 @@ window.CONTENT["12.1-E13"] = {
     5
    ],
    "x": {
-    "e": "Zweirad Kettenblatt zieht nach Bochum. Was ändert sich?",
-    "s": "Zweirad Kettenblatt zieht nach Bochum. Untersuchen Sie, was das für die Rechnungen bedeutet.",
+    "e": "Zweirad Brenner zieht nach Bochum. Was ändert sich?",
+    "s": "Zweirad Brenner zieht nach Bochum. Untersuchen Sie, was das für die Rechnungen bedeutet.",
     "f": "Analysieren Sie die Auswirkung einer Kundenänderung auf alle zugehörigen Rechnungen."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "Kunde k2 = new Kunde(502, \"Zweirad Kettenblatt\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);\nk2.setOrt(\"Bochum\");   // angenommen, Kunde hat einen Setter\nSystem.out.println(r1.getKunde().getOrt());\nSystem.out.println(r2.getKunde().getOrt());"
+     "code": "Kunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1032, 462.32, k2);\nRechnung r2 = new Rechnung(1034, 308.21, k2);\nk2.setOrt(\"Bochum\");   // angenommen, Kunde hat einen Setter\nSystem.out.println(r1.getKunde().getOrt());\nSystem.out.println(r2.getKunde().getOrt());"
     }
    ],
    "items": [
@@ -537,7 +537,7 @@ window.CONTENT["12.1-E13"] = {
       "    this.kunde = kunde;",
       "}",
       "// in main:",
-      "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Sonnenschein\");",
+      "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Schmitz\");",
       "System.out.println(r.getKunde.getFirma());",
       "System.out.println(r.getFirma());"
      ],
@@ -612,7 +612,7 @@ window.CONTENT["12.1-E13"] = {
        "bad": "r1.anzeigen();"
       }
      ],
-     "out": "1031 | Bäckerei Sonnenschein | 238.0 Euro | offen\n1032 | Zweirad Kettenblatt | 462.32 Euro | offen\n1034 | Zweirad Kettenblatt | 308.21 Euro | offen"
+     "out": "1031 | Bäckerei Schmitz | 238.0 Euro | offen\n1032 | Zweirad Brenner | 462.32 Euro | offen\n1034 | Zweirad Brenner | 308.21 Euro | offen"
     }
    ],
    "hints": [
@@ -621,7 +621,7 @@ window.CONTENT["12.1-E13"] = {
    "solution": [
     {
      "t": "code",
-     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Sonnenschein\", \"Köln\");\nKunde k2 = new Kunde(502, \"Zweirad Kettenblatt\", \"Dortmund\");\nRechnung r1 = new Rechnung(1031, 238.0, k1);\nRechnung r2 = new Rechnung(1032, 462.32, k2);\nRechnung r3 = new Rechnung(1034, 308.21, k2);\nr1.anzeigen();\nr2.anzeigen();\nr3.anzeigen();",
+     "code": "Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");\nKunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\nRechnung r1 = new Rechnung(1031, 238.0, k1);\nRechnung r2 = new Rechnung(1032, 462.32, k2);\nRechnung r3 = new Rechnung(1034, 308.21, k2);\nr1.anzeigen();\nr2.anzeigen();\nr3.anzeigen();",
      "title": "in main von BuchTest"
     }
    ]

@@ -12,5 +12,5 @@ module.exports = {
   "aufgaben.5.hints.1": "Der `switch` steht nach der Staffel und vor `return prozent;`.",
   "quiz.1.opts.0": "Das Programm läuft einfach in den nächsten Fall weiter.",
   "quiz.3.opts.0": "Sonst wäre schon eine kleinere Grenze wahr.",
-  "reflexion.q": "Welcher Fehler im Angebot für Zweirad Kettenblatt passiert jetzt nicht mehr? Warum nicht?"
+  "reflexion.q": "Welcher Fehler im Angebot für Zweirad Brenner passiert jetzt nicht mehr? Warum nicht?"
 };

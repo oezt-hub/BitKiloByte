@@ -83,8 +83,8 @@ window.CONTENT["12.1-E03"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "System.out.println(\"Rechnung an Bäckerei Sonnenschein\");\nSystem.out.println(\"Netto: \" + 200.0 + \" Euro\");",
-     "out": "Rechnung an Bäckerei Sonnenschein\nNetto: 200.0 Euro"
+     "code": "System.out.println(\"Rechnung an Bäckerei Schmitz\");\nSystem.out.println(\"Netto: \" + 200.0 + \" Euro\");",
+     "out": "Rechnung an Bäckerei Schmitz\nNetto: 200.0 Euro"
     },
     {
      "t": "ul",
@@ -113,7 +113,7 @@ window.CONTENT["12.1-E03"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "int nummer = 1001;\nString kunde = \"Bäckerei Sonnenschein\";\ndouble netto = 200.0;\ndouble brutto = netto * 1.19;"
+     "code": "int nummer = 1001;\nString kunde = \"Bäckerei Schmitz\";\ndouble netto = 200.0;\ndouble brutto = netto * 1.19;"
     },
     {
      "t": "ul",
@@ -181,9 +181,9 @@ window.CONTENT["12.1-E03"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Sonnenschein\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}",
+     "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Schmitz\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}",
      "title": "Rechnung.java",
-     "out": "Rechnung 1001 an Bäckerei Sonnenschein\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
+     "out": "Rechnung 1001 an Bäckerei Schmitz\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
     },
     {
      "t": "box",
@@ -396,7 +396,7 @@ window.CONTENT["12.1-E03"] = {
        "bad": "Geben Sie das Brutto aus."
       }
      ],
-     "out": "Rechnung 1001 an Bäckerei Sonnenschein\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
+     "out": "Rechnung 1001 an Bäckerei Schmitz\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"
     }
    ],
    "hints": [
@@ -406,7 +406,7 @@ window.CONTENT["12.1-E03"] = {
    "solution": [
     {
      "t": "code",
-     "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Sonnenschein\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}"
+     "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Schmitz\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}"
     }
    ]
   },
@@ -560,9 +560,9 @@ window.CONTENT["12.1-E03"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Herr Brandt testet die Rechnung 1002 an Zweirad Kettenblatt. Sie hat 637,50 Euro netto. Ändern Sie Ihr Programm. Zeigen Sie auch die Umsatzsteuer. Runden Sie das Brutto auf Cent.",
-    "s": "Herr Brandt testet mit Rechnung 1002 an Zweirad Kettenblatt über 637,50 Euro netto. Ändern Sie Ihr Programm, ergänzen Sie eine Zeile mit der Umsatzsteuer und runden Sie den Bruttobetrag auf Cent.",
-    "f": "Passen Sie das Programm an Rechnung 1002 (Zweirad Kettenblatt, 637,50 € netto) an, geben Sie die Umsatzsteuer aus und runden Sie den Bruttobetrag kaufmännisch auf Cent."
+    "e": "Herr Brandt testet die Rechnung 1002 an Zweirad Brenner. Sie hat 637,50 Euro netto. Ändern Sie Ihr Programm. Zeigen Sie auch die Umsatzsteuer. Runden Sie das Brutto auf Cent.",
+    "s": "Herr Brandt testet mit Rechnung 1002 an Zweirad Brenner über 637,50 Euro netto. Ändern Sie Ihr Programm, ergänzen Sie eine Zeile mit der Umsatzsteuer und runden Sie den Bruttobetrag auf Cent.",
+    "f": "Passen Sie das Programm an Rechnung 1002 (Zweirad Brenner, 637,50 € netto) an, geben Sie die Umsatzsteuer aus und runden Sie den Bruttobetrag kaufmännisch auf Cent."
    },
    "items": [
     {
@@ -592,7 +592,7 @@ window.CONTENT["12.1-E03"] = {
        "bad": "Runden Sie: Math.round(… * 100) / 100.0"
       }
      ],
-     "out": "Rechnung 1002 an Zweirad Kettenblatt\nNetto: 637.5 Euro\nUmsatzsteuer: 121.125 Euro\nBrutto: 758.63 Euro"
+     "out": "Rechnung 1002 an Zweirad Brenner\nNetto: 637.5 Euro\nUmsatzsteuer: 121.125 Euro\nBrutto: 758.63 Euro"
     },
     {
      "id": "b",
@@ -609,7 +609,7 @@ window.CONTENT["12.1-E03"] = {
    "solution": [
     {
      "t": "code",
-     "code": "int nummer = 1002;\nString kunde = \"Zweirad Kettenblatt\";\ndouble netto = 637.5;\ndouble ust = netto * 0.19;\ndouble brutto = Math.round(netto * 1.19 * 100) / 100.0;\nSystem.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\nSystem.out.println(\"Netto: \" + netto + \" Euro\");\nSystem.out.println(\"Umsatzsteuer: \" + ust + \" Euro\");\nSystem.out.println(\"Brutto: \" + brutto + \" Euro\");"
+     "code": "int nummer = 1002;\nString kunde = \"Zweirad Brenner\";\ndouble netto = 637.5;\ndouble ust = netto * 0.19;\ndouble brutto = Math.round(netto * 1.19 * 100) / 100.0;\nSystem.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\nSystem.out.println(\"Netto: \" + netto + \" Euro\");\nSystem.out.println(\"Umsatzsteuer: \" + ust + \" Euro\");\nSystem.out.println(\"Brutto: \" + brutto + \" Euro\");"
     },
     {
      "t": "p",

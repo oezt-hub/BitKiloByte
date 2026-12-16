@@ -1,12 +1,12 @@
 /* Problem-Werkstatt, Reihe 4 (Kunden, Rechnungen, Rechnungsbuch). Texte als [vereinfacht, standard]. */
 module.exports = {
   "12.1-E13": {
-    tls: ["Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen. Geändert wurde aber nur eine Zeile. Frau Krüger sagt: „So etwas darf nicht mehr passieren.“",
-      "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. „So etwas darf uns nicht mehr passieren“, sagt Frau Krüger."],
-    frage: ["Zweirad Kettenblatt steht mit jeder Rechnung neu in der Liste. Mal mit Dortmund, mal mit Bochum. Wie weiß jede Rechnung, zu welchem Kunden sie gehört – ohne die Kundendaten mehrfach zu speichern?",
-      "Zweirad Kettenblatt steht mit jeder Rechnung neu in der Liste – einmal mit Dortmund, einmal mit Bochum. Wie kann jede Rechnung wissen, zu welchem Kunden sie gehört, ohne dass die Kundendaten mehrfach gespeichert werden?"],
+    tls: ["Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht hier zweimal. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen. Geändert wurde aber nur eine Zeile. Frau Krüger sagt: „So etwas darf nicht mehr passieren.“",
+      "Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. „So etwas darf uns nicht mehr passieren“, sagt Frau Krüger."],
+    frage: ["Zweirad Brenner steht mit jeder Rechnung neu in der Liste. Mal mit Dortmund, mal mit Bochum. Wie weiß jede Rechnung, zu welchem Kunden sie gehört – ohne die Kundendaten mehrfach zu speichern?",
+      "Zweirad Brenner steht mit jeder Rechnung neu in der Liste – einmal mit Dortmund, einmal mit Bochum. Wie kann jede Rechnung wissen, zu welchem Kunden sie gehört, ohne dass die Kundendaten mehrfach gespeichert werden?"],
     pw: {
-      stolper: { q: ["Zweirad Kettenblatt ist nach Bochum gezogen. In der Liste steht der Kunde bei 4 Rechnungen. Wie viele Stellen muss man ändern? Was passiert, wenn man eine vergisst?", "Zweirad Kettenblatt ist nach Bochum gezogen und steht in Frau Krügers Liste bei 4 Rechnungen. Wie viele Stellen muss man ändern – und was passiert, wenn man eine vergisst?"],
+      stolper: { q: ["Zweirad Brenner ist nach Bochum gezogen. In der Liste steht der Kunde bei 4 Rechnungen. Wie viele Stellen muss man ändern? Was passiert, wenn man eine vergisst?", "Zweirad Brenner ist nach Bochum gezogen und steht in Frau Krügers Liste bei 4 Rechnungen. Wie viele Stellen muss man ändern – und was passiert, wenn man eine vergisst?"],
         opts: ["Eine Stelle. Alles gut.", ["Vier Stellen. Vergisst man eine, steht der Kunde mit zwei Orten in der Liste.", "Vier Stellen – vergisst man eine, steht der Kunde mit zwei Orten in der Liste."], "Keine. Der Ort ist egal.", "Vier Stellen, aber Java korrigiert Fehler selbst."], ok: 1,
         fb: ["Wer dieselben Daten mehrmals speichert, muss jede Änderung mehrmals machen. Vergisst man eine Stelle, widersprechen sich die Daten. Genau das ist passiert.",
           "Wer dieselben Daten mehrfach speichert, muss jede Änderung mehrfach machen. Vergisst man eine Stelle, widersprechen sich die Daten – genau das ist passiert."] },
@@ -24,8 +24,8 @@ module.exports = {
     }
   },
   "12.1-E21": {
-    tls: ["Frau Krüger möchte drei Dinge wissen: Wie viel schuldet Zweirad Kettenblatt insgesamt? Welcher Betrag ist der höchste? Wie viele Rechnungen liegen über 500 Euro? Der Kunde hat vier offene Rechnungen. Mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“",
-      "Frau Krüger möchte wissen, wie viel Zweirad Kettenblatt insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“"],
+    tls: ["Frau Krüger möchte drei Dinge wissen: Wie viel schuldet Zweirad Brenner insgesamt? Welcher Betrag ist der höchste? Wie viele Rechnungen liegen über 500 Euro? Der Kunde hat vier offene Rechnungen. Mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“",
+      "Frau Krüger möchte wissen, wie viel Zweirad Brenner insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“"],
     frage: ["Frau Krüger will die Summe, den höchsten Betrag und die Anzahl über 500 Euro wissen. Wie speichern wir viele Beträge so, dass das Programm mit allen rechnen kann?",
       "Frau Krüger will Summe, höchsten Betrag und die Anzahl der Rechnungen über 500 Euro wissen. Wie speichern wir viele Beträge so, dass das Programm mit allen auf einmal rechnen kann?"],
     pw: {

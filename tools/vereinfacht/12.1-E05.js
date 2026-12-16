@@ -10,7 +10,7 @@ module.exports = {
   "aufgaben.2.items.1.list.0": "Rechnung 1001 und 1002 mit Rechtsklick erzeugt",
   "aufgaben.2.items.1.list.1": "im Objektinspektor geprüft: Jede hat ihre eigenen Werte. Beide sind nicht bezahlt.",
   "aufgaben.2.hints.0": "Der Konstruktor steht unter den Attributen. Er steht vor main.",
-  "aufgaben.2.hints.1": "Text steht beim Erzeugen in Anführungszeichen: \"Bäckerei Sonnenschein\".",
+  "aufgaben.2.hints.1": "Text steht beim Erzeugen in Anführungszeichen: \"Bäckerei Schmitz\".",
   "aufgaben.4.hints.0": "Zeile 3 ändert nur das Objekt `r2`.",
   "aufgaben.5.hints.0": "Nehmen Sie das Scanner-Programm aus Stunde 4. Verbinden Sie es mit dem Konstruktor.",
   "quiz.2.opts.0": "Es erzeugt ein neues Objekt mit diesen Werten.",

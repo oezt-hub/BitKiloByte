@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E12b"] = {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Anfrage der Bäckerei Sonnenschein: Ratenzahlung – Rate von Hand ausrechnen."
+   "x": "Anfrage der Bäckerei Schmitz: Ratenzahlung – Rate von Hand ausrechnen."
   },
   {
    "l": "Code des Tages, Anknüpfen",

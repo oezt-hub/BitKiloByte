@@ -13,7 +13,7 @@
 
   /* ---------------- Zustand ---------------- */
   var S = loadState();
-  /* In Moodle (Lernpaket): Lernstand in Moodle; zusätzlich eine Kopie im Browser, getrennt nach Blatt und Person */
+  /* In Moodle (Lernpaket): Lernstand in Moodle; zusätzlich eine Kopie im Browser, getrennt nach Lerneinheit und Person */
   function scormSolo() { return CFG.mode === "scorm" && !!CFG.sheet && window.SCORM && SCORM.active(); }
   function scormLocalKey() { return "bytebach-moodle:" + (CFG.sheet || "alle") + ":" + (SCORM.studentId() || "?"); }
   function loadState() {
@@ -117,7 +117,7 @@
   function dl(id) { var L = window.DOWNLOADS || {}; return L[id] ? "downloads/" + L[id].datei : ""; }
   function dlButton(id, label) {
     var u = dl(id); if (!u) return "";
-    return '<a class="iconbtn" href="' + u + '" download title="Arbeitsblatt als Word-Datei herunterladen">⬇ ' + (label || "Word") + "</a>";
+    return '<a class="iconbtn" href="' + u + '" download title="Lerneinheit als Word-Datei herunterladen">⬇ ' + (label || "Word") + "</a>";
   }
   function sheetMeta(id) { return C.blaetter[id] || { titel: id }; }
   function reiheOf(id) { var r = null; C.halbjahre.forEach(function (h) { h.reihen.forEach(function (x) { if (x.blaetter.indexOf(id) >= 0) r = { h: h, r: x }; }); }); return r; }
@@ -190,12 +190,12 @@
     var h = topbar([["Karte", "#karte"]]) + "<main>";
     var here = P ? hereSheets() : { ids: [] };
     h += '<div class="map-intro"><div><div class="page-head"><h1><span class="bb">' + esc(NAME) + "</span> Lernlandkarte</h1>" + pid("KARTE") + "</div>";
-    h += '<p class="lead">' + esc(C.untertitel) + ". " + esc(C.kontext) + " Jede Reihe ist eine Klasse, jede Doppelstunde eine Methode. Ein Klick auf eine Methode öffnet das Blatt.</p>";
+    h += '<p class="lead">' + esc(C.untertitel) + ". " + esc(C.kontext) + " Jede Reihe ist eine Klasse, jede Doppelstunde eine Methode. Ein Klick auf eine Methode öffnet die Lerneinheit.</p>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
     if (P) h += '<button class="herebtn" data-act="plan">📍 Hier sind wir (' + esc(S.k) + "): <b>" + esc(hereTitle()) + "</b> <span>Reihenplan öffnen →</span></button>";
     h += "</div>";
     h += '<div class="buildbar" aria-label="Fortschritt"><div><span class="dim">$</span> javac Lernpfad.java</div>';
-    h += '<div><span class="ok">✓</span> ' + built.length + " von " + all.length + " Blättern online · " + sitzt.length + " sitzen</div>";
+    h += '<div><span class="ok">✓</span> ' + built.length + " von " + all.length + " Lerneinheiten online · " + sitzt.length + " sitzen</div>";
     h += '<div class="meter"><i style="width:' + Math.round(sitzt.length / Math.max(1, built.length) * 100) + '%"></i></div></div></div>';
 
     h += '<div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg>';
@@ -226,7 +226,7 @@
     if (P) h += '<button class="tile" data-act="plan"><b>🧭 Reihenplan</b><span>Lernsituationen, Doppelstunden und Wochen als Sequenzdiagramm</span></button>';
     if (MS) h += '<a class="tile" href="#sql"><b>🗄️ SQL-Labor</b><span>Die Datenbank wheresoft mit Testdaten im Browser</span></a>';
     if (teacher() || CFG.mode === "github") h += '<a class="tile" href="#test"><b>📝 Überprüfung erstellen</b><span>Test per Klick mit Punkten, Erwartungshorizont und Notenschlüssel</span></a>';
-    if (Object.keys(window.DOWNLOADS || {}).length) h += '<a class="tile" href="#downloads"><b>⬇ Arbeitsblätter</b><span>Alle Blätter als Word-Datei zum Herunterladen</span></a>';
+    if (Object.keys(window.DOWNLOADS || {}).length) h += '<a class="tile" href="#downloads"><b>⬇ Lerneinheiten</b><span>Alle Lerneinheiten als Word-Datei zum Herunterladen</span></a>';
     h += '<a class="tile" href="#wiederholen"><b>🔁 Wiederholen</b><span>Kernsätze, Merkkästen und Code des Tages nach Themen – ohne Lernsituation</span></a>';
     h += '<a class="tile" href="#glossar"><b>📖 Glossar</b><span>Alle Fachbegriffe einfach erklärt</span></a>';
     if (teacher()) h += '<a class="tile" href="#bilder"><b>🖼️ Bildaufträge</b><span>Prompts für Illustrationen mit Bild-ID</span></a>';
@@ -278,7 +278,7 @@
   window.addEventListener("resize", function () { clearTimeout(drawWires.t); drawWires.t = setTimeout(drawWires, 120); });
 
   /* ==========================================================
-     Blatt (eine Doppelstunde)
+     Lerneinheit (eine Doppelstunde)
      ========================================================== */
   function crumbsFor(id) {
     var ro = reiheOf(id), c = [["Karte", "#karte"]];
@@ -304,7 +304,7 @@
       return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '">' + STATUS[s] + "</button>"; }).join("") + "</span>" + headActions(id) + "</div>";
 
     h += controls(id);
-    h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieses Blatts">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
+    h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieser Lerneinheit">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
     if (teacher() && lk) h += teacherPanel(id, sh, lk);
     h += sectionSituation(id, sh);
     h += sectionEinstieg(id, sh);
@@ -326,9 +326,9 @@
     var h = topbar(crumbsFor(id)) + "<main>";
     h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
     h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt" }[meta.art] || "Begleitblatt") + "</span><span class=\"chip\">geplant: DS " + esc(meta.ds) + (meta.kw ? " · " + esc(meta.kw) : "") + "</span></div>";
-    h += '<section class="block"><div class="block-head"><h2>Dieses Blatt wird gerade aufbereitet</h2></div>';
-    h += "<p>Die interaktive Fassung entsteht gerade. Das Arbeitsblatt können Sie schon jetzt als Word-Datei herunterladen.</p>";
-    if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Arbeitsblatt ' + esc(id) + " herunterladen (Word)</a></p>";
+    h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div>';
+    h += "<p>Die interaktive Fassung entsteht gerade. Die Lerneinheit können Sie schon jetzt als Word-Datei herunterladen.</p>";
+    if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Lerneinheit ' + esc(id) + " herunterladen (Word)</a></p>";
     if (ro) h += "<p>Es gehört zur <b>Reihe " + esc(ro.r.nr) + ": " + esc(ro.r.titel) + "</b> im Halbjahr " + esc(ro.h.id) + ".</p>";
     h += '<p><a class="btn" href="#karte">🗺️ Zur Karte</a></p></section>' + pager(id) + "</main>";
     app.innerHTML = h; afterRender(null); window.scrollTo(0, 0);
@@ -349,12 +349,12 @@
     return '<div class="controls no-print">' + planButton(id) + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + "</div>";
   }
   function headActions(id) {
-    var h = '<span class="head-actions no-print">' + dlButton(id, "Arbeitsblatt (Word)");
+    var h = '<span class="head-actions no-print">' + dlButton(id, "Lerneinheit (Word)");
     if (!soloMode()) { /* Schülerversion: nur der Word-Download */
       h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den Beamer)">▦ QR</button>';
       h += '<button class="iconbtn" data-act="print" title="Drucken oder als PDF speichern">🖨️ Drucken</button>';
     }
-    if (teacher() || CFG.mode === "github") h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu diesem Blatt erstellen">📝 Test</a>';
+    if (teacher() || CFG.mode === "github") h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
     return h + "</span>";
   }
 
@@ -577,7 +577,7 @@
   function aKey(t, it) { return t.id + "." + it.id; }
   function val(id, k) { var v = SB(id).a[k]; return v == null ? "" : v; }
 
-  function renderItem(id, t, it) {
+  function renderItemAlt(id, t, it) {
     var k = aKey(t, it), h = '<div class="item" data-item="' + it.id + '">';
     var q = it.q ? '<div class="q">' + (it.lbl ? '<span class="lbl">' + esc(it.lbl) + ")</span>" : "") + fmt(D[id] && D[id].auto ? linkTerms(it.q) : it.q) + "</div>" : (it.lbl ? '<div class="q"><span class="lbl">' + esc(it.lbl) + ")</span></div>" : "");
     if (it.code && it.type !== "gaps") q += codeBlock(it.code, null, null, false, false);
@@ -665,7 +665,7 @@
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">$ pruefe Aufgabe ' + esc(t.nr || t.id) + "</span>\n" + lines.join("\n") + "\n" + head + "</div>";
     save(); refreshToc(id);
   }
-  function checkItem(id, t, it, k, el) {
+  function checkItemAlt(id, t, it, k, el) {
     var a = SB(id).a[k];
     function mark(input, ok) { input.classList.remove("ok", "bad"); input.classList.add(ok ? "ok" : "bad"); }
     switch (it.type) {
@@ -849,8 +849,8 @@
   function pager(id) {
     if (CFG.mode === "scorm" && CFG.sheet) return "";
     var all = allSheets(), i = all.indexOf(id), p = all[i - 1], n = all[i + 1];
-    return '<div class="pager no-print">' + (p ? '<a href="#' + p + '"><small>← vorheriges Blatt</small>' + esc(p.split("-")[1] + " " + sheetMeta(p).titel) + "</a>" : "<span></span>") +
-      (n ? '<a class="next" href="#' + n + '"><small>nächstes Blatt →</small>' + esc(n.split("-")[1] + " " + sheetMeta(n).titel) + "</a>" : "<span></span>") + "</div>";
+    return '<div class="pager no-print">' + (p ? '<a href="#' + p + '"><small>← vorheriges Lerneinheit</small>' + esc(p.split("-")[1] + " " + sheetMeta(p).titel) + "</a>" : "<span></span>") +
+      (n ? '<a class="next" href="#' + n + '"><small>nächstes Lerneinheit →</small>' + esc(n.split("-")[1] + " " + sheetMeta(n).titel) + "</a>" : "<span></span>") + "</div>";
   }
 
   /* ---------- Lehrkraft-Bereich ---------- */
@@ -873,7 +873,7 @@
     (lk.ablauf || []).forEach(function (a) { var parts = a.so.split("/"); parts.forEach(function (p) { p = p.trim(); var key = /Einzel/.test(p) ? "EA" : /Partner|Gruppe/.test(p) ? "PA" : "PL"; so[key] += a.m / parts.length; }); });
     var tot = so.EA + so.PA + so.PL;
     if (tot) h += '<h3 class="sub">Sozialformen (Zeitanteil, geschätzt)</h3><p style="margin:0">Einzelarbeit ' + Math.round(so.EA / tot * 100) + " % · Partnerarbeit " + Math.round(so.PA / tot * 100) + " % · Plenum " + Math.round(so.PL / tot * 100) + " %</p>";
-    h += '<h3 class="sub">QA-Check: Unterrichtsbeobachtungsbogen NRW</h3><p style="margin-top:0;font-size:14.5px;color:var(--ink-2)">So greift das Blatt die Kriterien auf. Die IDs führen direkt zur Stelle.</p>';
+    h += '<h3 class="sub">QA-Check: Unterrichtsbeobachtungsbogen NRW</h3><p style="margin-top:0;font-size:14.5px;color:var(--ink-2)">So greift die Lerneinheit die Kriterien auf. Die IDs führen direkt zur Stelle.</p>';
     h += '<div class="tbl"><table class="qa-table"><thead><tr><th>Nr.</th><th>Kriterium</th><th>Umsetzung im Material</th><th>Wo</th></tr></thead><tbody>';
     (lk.qa || []).forEach(function (q) {
       h += "<tr><td>" + esc(q.k) + "</td><td>" + esc(C.qa[q.k] || "") + "</td><td>" + fmt(q.x) + "</td><td>" + (q.wo || []).map(function (w) { return '<a href="#' + id + "-" + w + '" data-act="jump" data-to="' + id + "-" + w + '">' + esc(w) + "</a>"; }).join(" ") + "</td></tr>";
@@ -973,7 +973,8 @@
         checkTask(id, t, te); break;
       case "hint":
         var t2 = findTask(id, el.dataset.t), b = SB(id);
-        b.h[t2.id] = hintLvl(id, t2) + 1; save(); rerenderTask(id, t2); break;
+        b.h[t2.id] = hintLvl(id, t2) + 1; if (!t2.plain && t2.solution && b.h[t2.id] > tipList(t2).length) ptSolution(id, t2);
+        save(); rerenderTask(id, t2); refreshToc(id); break;
       case "hintback":
         var tb = findTask(id, el.dataset.t); SB(id).h[tb.id] = +el.dataset.i; save(); rerenderTask(id, tb); break;
       case "taskreset":
@@ -987,7 +988,7 @@
         var b2 = SB(id); b2.sr[el.dataset.t] = el.dataset.v; if (el.dataset.v !== "noch falsch") b2.c[el.dataset.t] = 1; save(); rerenderTask(id, findTask(id, el.dataset.t)); refreshToc(id); break;
       case "selfdone":
         var t3 = findTask(id, el.dataset.t), te3 = el.closest(".task");
-        if (!codeCheck(id, t3, te3)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); }
+        if (!codeCheck(id, t3, te3)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); ptFrei(id, t3); }
         else if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); }
         save(); refreshToc(id); break;
       case "bug":
@@ -1004,14 +1005,14 @@
         var b4 = SB(id), w = el.dataset.w; b4[w] = b4[w] || []; b4[w][+el.dataset.i] = +el.dataset.v; save();
         el.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === el); });
         if (w === "post") renderSheetKeep(id); else { refreshToc(id); var ef = document.querySelector(".empf"); if (ef) { var tmpE = document.createElement("div"); tmpE.innerHTML = empfehlung(id, D[id]); ef.replaceWith(tmpE.firstChild); } } break;
-      case "quiz": evalQuiz(id); break;
+      case "quiz": evalQuiz(id); ptQuiz(id); renderSheetKeep(id, id + "-K"); break;
       case "quizreset":
         var b5 = SB(id); delete b5.q; (D[id].quiz || []).forEach(function (q, i) { delete b5.a["K" + (i + 1) + ".q"]; }); save(); renderSheetKeep(id, id + "-K"); break;
       case "exit":
         var b6 = SB(id); b6.x = 1; save();
         if (window.SCORM && SCORM.active()) {
           saveNow();
-          SCORM.exitTicket([["Problem_Antwort", b6.a["K.antwort"]], ["Mitnehmen", b6.a["X.mit"]], ["Unklar", b6.a["X.unklar"]], ["Reflexion", b6.a["R.f"]], ["Blitzcheck", b6.q ? b6.q.s + " von " + b6.q.m + " richtig" : "nicht bearbeitet"]]);
+          SCORM.exitTicket([["Problem_Antwort", b6.a["K.antwort"]], ["Mitnehmen", b6.a["X.mit"]], ["Unklar", b6.a["X.unklar"]], ["Reflexion", b6.a["R.f"]], ["Blitzcheck", b6.q ? b6.q.s + " von " + b6.q.m + " richtig" : "nicht bearbeitet"], ["Punkte", ptExitField(id)]]);
           toast("Exit-Ticket in Moodle abgegeben. Danke!");
         } else toast("Exit-Ticket gespeichert. Danke!");
         renderSheetKeep(id, id + "-R"); break;
@@ -1088,7 +1089,7 @@
   /* Drucken */
   function openPrint(id) {
     if (!id) { window.print(); return; }
-    var m = modal('<h3>Drucken oder als PDF speichern</h3><div class="row"><b>Fassung</b><label><input type="radio" name="pf" value="s" checked> Arbeitsblatt für Lernende</label>' + (CFG.loesungen || teacher() ? '<label><input type="radio" name="pf" value="l"> mit allen Lösungen' + (teacher() ? "" : " (Selbstkontrolle)") + "</label>" : "") + '</div>' +
+    var m = modal('<h3>Drucken oder als PDF speichern</h3><div class="row"><b>Fassung</b><label><input type="radio" name="pf" value="s" checked> Lerneinheit für Lernende</label>' + (CFG.loesungen || teacher() ? '<label><input type="radio" name="pf" value="l"> mit allen Lösungen' + (teacher() ? "" : " (Selbstkontrolle)") + "</label>" : "") + '</div>' +
       '<div class="row"><b>Inhalt</b><label><input type="checkbox" id="pqr" checked> QR-Codes zu den Online-Hilfen</label><label><input type="checkbox" id="pall"> alle Niveaus (Basis, Standard und Experte)</label></div>' +
       '<p class="tier-note">Gedruckt wird mit Sprache „' + SPR[S.p.s] + "“ und Umfang „" + UMF[S.p.u] + "“.</p>" +
       '<div class="actions"><button class="btn primary" id="pgo">🖨️ Drucken</button><button class="btn" data-act="closemodal">Abbrechen</button></div>');
@@ -1149,9 +1150,9 @@
     var st = S.gen || { min: 45, v: "A", seed: 1, titel: "Schriftliche Lernerfolgsüberprüfung" };
     var h = topbar([["Karte", "#karte"], ["Überprüfung erstellen", "#test"]]) + "<main>";
     h += '<div class="page-head"><h1>Überprüfung erstellen</h1>' + pid("TEST") + "</div>";
-    h += '<p class="lead no-print">Wählen Sie die Blätter und die Dauer. Die Aufgaben werden nach den Anforderungsbereichen I bis III gemischt (etwa 30 / 45 / 25 %), mit Punkten, Erwartungshorizont und Notenschlüssel wie im Abitur.</p>';
+    h += '<p class="lead no-print">Wählen Sie die Lerneinheiten und die Dauer. Die Aufgaben werden nach den Anforderungsbereichen I bis III gemischt (etwa 30 / 45 / 25 %), mit Punkten, Erwartungshorizont und Notenschlüssel wie im Abitur.</p>';
     if (!built.length) { app.innerHTML = h + "<p>Noch keine Aufgabenpools vorhanden.</p></main>"; return; }
-    h += '<section class="block no-print"><div class="gen-grid"><fieldset><legend>Blätter</legend>' + built.map(function (id) {
+    h += '<section class="block no-print"><div class="gen-grid"><fieldset><legend>Lerneinheiten</legend>' + built.map(function (id) {
       return '<label><input type="checkbox" class="gsheet" value="' + id + '"' + (pre.indexOf(id) >= 0 ? " checked" : "") + "> " + esc(id.split("-")[1] + " " + sheetMeta(id).titel) + "</label>"; }).join("") + "</fieldset>";
     h += '<fieldset><legend>Dauer</legend>' + [15, 20, 30, 45, 90].map(function (m) { return '<label><input type="radio" name="gmin" value="' + m + '"' + (st.min === m ? " checked" : "") + "> " + m + " Minuten (ca. " + m + " Punkte)</label>"; }).join("") + "</fieldset>";
     h += '<fieldset><legend>Variante</legend>' + ["A", "B"].map(function (v) { return '<label><input type="radio" name="gvar" value="' + v + '"' + (st.v === v ? " checked" : "") + "> Gruppe " + v + "</label>"; }).join("") +
@@ -1170,7 +1171,7 @@
     S.gen = Object.assign(S.gen || { seed: 1 }, { ids: ids, min: mi ? +mi.value : 45, v: va ? va.value : "A", titel: document.getElementById("gtitel").value });
   }
   function showTest() {
-    var g = S.gen, out = document.getElementById("testout"); if (!out || !g || !g.ids || !g.ids.length) { if (out) out.innerHTML = '<p>Bitte mindestens ein Blatt wählen.</p>'; return; }
+    var g = S.gen, out = document.getElementById("testout"); if (!out || !g || !g.ids || !g.ids.length) { if (out) out.innerHTML = '<p>Bitte mindestens eine Lerneinheit wählen.</p>'; return; }
     var items = buildTest(g.ids, g.min, g.seed * 7919 + g.ids.join().length).map(function (it) { return variantOf(it, g.v); });
     var total = items.reduce(function (s, x) { return s + x.p; }, 0);
     var afbSum = { I: 0, II: 0, III: 0 }; items.forEach(function (x) { afbSum[x.afb] += x.p; });
@@ -1236,7 +1237,7 @@
   };
 
   /* ==========================================================
-     Aufbereitung der übernommenen Blätter
+     Aufbereitung der übernommenen Lerneinheiten
      ========================================================== */
   var GLOSS_TERMS = Object.keys(C.glossar).sort(function (a, b) { return b.length - a.length; });
   var DB_TERMS = (function () { var k = Object.keys(C.glossar), i = k.indexOf("Redundanz"); return i < 0 ? [] : k.slice(i); })();
@@ -1270,7 +1271,7 @@
     hits.sort(function (a, b) { return a.i - b.i; });
     return hits.map(function (h) { return h.t; });
   }
-  /* Fachbegriffe im Fließtext anklickbar machen (je Begriff einmal pro Blatt) */
+  /* Fachbegriffe im Fließtext anklickbar machen (je Begriff einmal pro Lerneinheit) */
   var linked = {};
   function linkTerms(t) {
     if (typeof t !== "string" || !t) return t;
@@ -1393,7 +1394,7 @@
       A.forEach(function (t) { if (!t.min) t.min = Math.max(3, Math.round(aMin * weight(t) / tw / (t.tier === "experte" ? 1.5 : 1))); });
       ["basis", "standard", "experte"].forEach(function (tier) { var list = A.filter(function (t) { return t.tier === tier; }); if (list.length >= 3) list[list.length - 1].core = false; });
     }
-    if (!sh.auto && !sh.eigen && (window.SPRACHE || {})[id]) { // handgemachte Blätter: zusätzliche Fassungen für Aufgaben und Kästen
+    if (!sh.auto && !sh.eigen && (window.SPRACHE || {})[id]) { // handgemachte Lerneinheiten: zusätzliche Fassungen für Aufgaben und Kästen
       var SPh = window.SPRACHE[id], threeH = function (orig, k) { var x = SPh[k]; return x && typeof orig === "string" ? { e: x[0], s: orig, f: x[1] } : orig; };
       (sh.info || []).forEach(function (sec, i) { (sec.blocks || []).forEach(function (b, j) { if (b.t === "box") b.x = threeH(b.x, "M" + i + "." + j); }); });
       (sh.aufgaben || []).forEach(function (t) { t.x = threeH(t.x, t.id); });
@@ -1403,7 +1404,7 @@
       sh._figs = true; sh.fig = sh.fig || {};
       F.forEach(function (f) {
         sh.fig[f.key] = f.svg;
-        if (sh.eigen) return; // neu geschriebene Blätter setzen ihre Abbildungen selbst ({ t: "fig", key })
+        if (sh.eigen) return; // neu geschriebene Lerneinheiten setzen ihre Abbildungen selbst ({ t: "fig", key })
         var sec = (sh.info || [])[Math.min(f.after || 0, (sh.info || []).length - 1)];
         if (!sec) return;
         var blk = { t: "fig", key: f.key, cap: f.cap };
@@ -1701,7 +1702,7 @@
     return { planned: planned, reserve: reserve };
   }
   function posLabel(k, n) { return k <= 0 ? "noch nicht begonnen" : k === n ? "letzte Doppelstunde: Ziel erreichen" : k / n <= 0.34 ? "am Anfang der Reihe" : k / n <= 0.67 ? "in der Mitte der Reihe" : "kurz vor dem Ziel"; }
-  function stepOf(id) { // Position eines Blatts in seiner Reihe
+  function stepOf(id) { // Position einer Lerneinheit in seiner Reihe
     var ro = reiheOf(id); if (!ro) return null;
     var ds = reiheDS(ro.r), k = 0;
     ds.planned.forEach(function (x, i) { if (x.id === id) k = i + 1; });
@@ -1820,11 +1821,11 @@
       h += "<p><b>Vollständige Handlung:</b> " + vhChips(sc.vh) + "</p>";
       if (fw && P.wochenNotiz) w.forEach(function (x) { if (P.wochenNotiz[x]) h += '<p class="tier-note">SW ' + x + ": " + esc(P.wochenNotiz[x]) + "</p>"; });
       h += "</div><div><b>Kompetenzen laut Bildungsplan</b>" + kompHtml(sc.k) + "</div></div>";
-      h += '<div class="actions"><a class="btn primary" href="#' + id + '" data-act="planopen" data-id="' + id + '">Blatt öffnen</a>';
+      h += '<div class="actions"><a class="btn primary" href="#' + id + '" data-act="planopen" data-id="' + id + '">Lerneinheit öffnen</a>';
       if (teacher()) {
         if (fw) {
           h += '<button class="btn small" data-act="pmove" data-id="' + id + '" data-d="-1">◀ 1 Woche früher</button><button class="btn small" data-act="pmove" data-id="' + id + '" data-d="1">1 Woche später ▶</button>';
-          h += '<button class="btn small" data-act="pshift" data-id="' + id + '" title="Dieses und alle späteren Blätter eine Woche nach hinten">⏩ ab hier alles +1 Woche</button>';
+          h += '<button class="btn small" data-act="pshift" data-id="' + id + '" title="Dieses und alle späteren Lerneinheiten eine Woche nach hinten">⏩ ab hier alles +1 Woche</button>';
           h += '<button class="btn small" data-act="phere" data-sw="' + fw + '">📍 Hier sind wir</button><button class="btn small" data-act="punplan" data-id="' + id + '">aus dem Plan nehmen</button>';
         } else h += '<button class="btn small" data-act="pplan" data-id="' + id + '">einplanen …</button>';
       }
@@ -1844,7 +1845,7 @@
     return h + '</div><div class="year-leg"><span>SW 1</span><span>12.1 | 12.2</span><span>SW 40</span></div>';
   }
   function yearTable() {
-    var hsw = hereSW(), h = '<div class="tbl year-table"><table><thead><tr><th>SW</th><th>Woche</th><th>Blatt</th><th>Hinweis</th></tr></thead><tbody>';
+    var hsw = hereSW(), h = '<div class="tbl year-table"><table><thead><tr><th>SW</th><th>Woche</th><th>Lerneinheit</th><th>Hinweis</th></tr></thead><tbody>';
     P.wochen.forEach(function (w) {
       var ids = sheetsInWeek(w.sw);
       h += '<tr class="' + (w.sw === hsw ? "now" : w.sw < hsw ? "past" : "") + '"><td><b>' + w.sw + "</b>" + (w.sw === hsw ? " 📍" : "") + '</td><td class="mono">' + esc(weekLabel(w.sw, true)) + "</td><td>" +
@@ -1856,7 +1857,7 @@
   }
   function planFooter() {
     var h = '<div class="plan-foot">';
-    h += '<p class="tier-note" style="margin:0">Der Plan folgt dem Vorschlag „Stand November 2026“ aus den Lösungen. ' + (teacher() ? "Verschieben Sie Blätter in den Zeilen (Lehrkraft-Modus). Änderungen bleiben auf diesem Gerät; sichern Sie sie als Datei." : "Im Lehrkraft-Modus lässt sich der Plan anpassen.") + "</p>";
+    h += '<p class="tier-note" style="margin:0">Der Plan folgt dem Vorschlag „Stand November 2026“ aus den Lösungen. ' + (teacher() ? "Verschieben Sie Lerneinheiten in den Zeilen (Lehrkraft-Modus). Änderungen bleiben auf diesem Gerät; sichern Sie sie als Datei." : "Im Lehrkraft-Modus lässt sich der Plan anpassen.") + "</p>";
     if (teacher()) h += '<div class="actions"><button class="btn small" data-act="pauto">📍 automatisch nach Datum</button><button class="btn small" data-act="pexport">⬇ Plan sichern</button><label class="btn small">⬆ Plan laden<input type="file" id="pimport" accept=".json" hidden></label><button class="btn small" data-act="preset">Vorschlag wiederherstellen</button></div>';
     return h + "</div>";
   }
@@ -1910,7 +1911,7 @@
     h += '<div class="box tipp"><span class="bt">So kommen die Bilder in die Plattform</span><ol><li>Liste herunterladen und die Prompts in einem Bildwerkzeug Ihrer Wahl verwenden.</li><li>Jedes Bild unter seiner ID speichern, zum Beispiel <code>IMG-12.2-E09-01.png</code>.</li><li>Die Bilder mit ihren IDs zurückgeben (an Claude oder direkt in den Ordner <code>img/</code> hochladen). Die Plattform setzt sie automatisch an die richtige Stelle.</li></ol></div>';
     h += '<p class="tier-note">' + list.length + " Bildaufträge, davon " + list.filter(function (p) { return window.IMAGES && window.IMAGES[p.b.id]; }).length + " schon mit Bild.</p>";
     list.forEach(function (p) {
-      h += '<section class="block"><div class="block-head"><h2 class="mono" style="font-size:18px">' + esc(p.b.id) + '</h2><span class="tier-note">' + esc(p.sheet) + " · " + esc(p.where) + '</span><span class="spacer"></span><a class="btn small" href="#' + p.sheet + '">zum Blatt</a></div>';
+      h += '<section class="block"><div class="block-head"><h2 class="mono" style="font-size:18px">' + esc(p.b.id) + '</h2><span class="tier-note">' + esc(p.sheet) + " · " + esc(p.where) + '</span><span class="spacer"></span><a class="btn small" href="#' + p.sheet + '">zur Lerneinheit</a></div>';
       h += '<div class="code"><pre style="white-space:pre-wrap">' + esc(promptText(p)) + '</pre><button class="copy" data-act="copyprompt" data-id="' + esc(p.b.id) + '">kopieren</button></div>';
       h += '<p class="tier-note">Alternativtext: ' + esc(p.b.alt || "") + '</p><figure class="fig imgslot" data-img="' + esc(p.b.id) + '" data-alt="' + esc(p.b.alt || "") + '" data-cap="vorhanden"></figure></section>';
     });
@@ -1919,13 +1920,13 @@
   ACT.copyallprompts = function () { copy(allPrompts().map(function (p) { return "### " + p.b.id + "\n" + promptText(p); }).join("\n\n"), "Alle Prompts kopiert"); };
 
   function renderDownloads() {
-    document.title = "Arbeitsblätter";
+    document.title = "Lerneinheiten";
     var L = window.DOWNLOADS || {};
-    var h = topbar([["Karte", "#karte"], ["Arbeitsblätter", "#downloads"]]) + '<main><div class="page-head"><h1>Arbeitsblätter zum Herunterladen</h1>' + pid("DOWNLOADS") + "</div>";
-    h += '<p class="lead">Jedes Blatt als Word-Datei, genau wie in der gedruckten Mappe. Die interaktive Fassung auf dieser Seite weicht an manchen Stellen ab, zum Beispiel durch zusätzliche Tipps und den Kurztest.</p>';
+    var h = topbar([["Karte", "#karte"], ["Lerneinheiten", "#downloads"]]) + '<main><div class="page-head"><h1>Lerneinheiten zum Herunterladen</h1>' + pid("DOWNLOADS") + "</div>";
+    h += '<p class="lead">Jede Lerneinheit als Word-Datei, genau wie in der gedruckten Mappe. Die interaktive Fassung auf dieser Seite weicht an manchen Stellen ab, zum Beispiel durch zusätzliche Tipps und den Kurztest.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<section class="block"><div class="block-head"><h2>' + esc(hj.titel) + "</h2></div>";
-      if (L[hj.id + "-Uebersicht"]) h += '<p><a href="' + dl(hj.id + "-Uebersicht") + '" download>⬇ Übersicht: So sind die Blätter aufgebaut, Materialliste</a></p>';
+      if (L[hj.id + "-Uebersicht"]) h += '<p><a href="' + dl(hj.id + "-Uebersicht") + '" download>⬇ Übersicht: So sind die Lerneinheiten aufgebaut, Materialliste</a></p>';
       hj.reihen.forEach(function (r) {
         h += '<h3 class="sub">' + (rLong(r) + ": ") + esc(r.titel) + '</h3><div class="tbl"><table><tbody>';
         r.blaetter.forEach(function (id) {
@@ -1954,6 +1955,7 @@
     h += '<section class="block"><div class="block-head"><h2>Adresse für QR-Codes</h2></div><p>QR-Codes auf Ausdrucken führen zu dieser Adresse. ' + (CFG.mode === "github" ? "Auf GitHub wird sie automatisch erkannt." : "") + '</p><input class="ans" id="setBase" placeholder="https://ihr-name.github.io/wi-plattform/" value="' + esc(S.p.base || "") + '"><p class="tier-note">Aktuell verwendet: ' + esc(baseUrl() || "keine") + "</p></section>";
     h += '<section class="block"><div class="block-head"><h2>Lernstand</h2></div><p>Ihr Lernstand wird ' + (window.SCORM && SCORM.active() ? "in Moodle" : "nur in diesem Browser auf diesem Gerät") + " gespeichert. Sie können ihn sichern und auf einem anderen Gerät wieder laden.</p>";
     h += '<div class="actions"><button class="btn" data-act="exportstate">⬇ Lernstand sichern</button><label class="btn">⬆ Lernstand laden<input type="file" id="importstate" accept=".json" hidden></label><button class="btn" data-act="resetstate">Lernstand löschen</button></div></section>';
+    if (CFG.lehrkraft) h += pcheckHtml();
     h += '<section class="block"><div class="block-head"><h2>Notenschlüssel</h2></div><p>Wie im Abitur: Prozent der Gesamtpunktzahl.</p><div class="tbl"><table class="notentabelle"><tr><th>Notenpunkte</th>' + C.notenschluessel.map(function (g) { return "<td>" + g[0] + "</td>"; }).join("") +
       "</tr><tr><th>Note</th>" + C.notenschluessel.map(function (g) { return "<td>" + g[2] + "</td>"; }).join("") + "</tr><tr><th>ab %</th>" + C.notenschluessel.map(function (g) { return "<td>" + g[1] + "</td>"; }).join("") + "</tr></table></div></section>";
     h += '<p class="tier-note">' + esc(NAME) + " · Version " + esc(CFG.version || "Prototyp") + " · " + esc(CFG.mode === "scorm" ? "Moodle" : "GitHub") + "</p></main>";
@@ -1968,7 +1970,7 @@
   }
   ACT.exportstate = function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: "application/json" })); a.download = "lernstand-wirtschaftsinformatik.json"; a.click(); };
   /* Zurücksetzen löscht nur den Lernstand (Antworten, Einschätzungen, SQL-Labor). Einstellungen, Kurswahl und Reihenplan bleiben. */
-  ACT.resetstate = function () { if (confirm("Lernstand wirklich löschen? Antworten und Einschätzungen in allen Blättern werden gelöscht. Einstellungen und Reihenplan bleiben erhalten. Das kann nicht rückgängig gemacht werden.")) { S.b = {}; delete S.lab; save(); toast("Lernstand gelöscht"); renderSettings(); } };
+  ACT.resetstate = function () { if (confirm("Lernstand wirklich löschen? Antworten und Einschätzungen in allen Lerneinheiten werden gelöscht. Einstellungen und Reihenplan bleiben erhalten. Das kann nicht rückgängig gemacht werden.")) { S.b = {}; delete S.lab; save(); toast("Lernstand gelöscht"); renderSettings(); } };
 
   window.addEventListener("afterprint", function () { document.querySelectorAll(".print-head").forEach(function (x) { x.style.display = "none"; }); });
 
@@ -2176,7 +2178,7 @@
     if (sc.vh && sc.vh.length) h += '<div class="pop-l">' + vhChips(sc.vh) + "</div>";
     if (sc.k && sc.k.length) h += '<div class="pop-l pop-komp">' + sc.k.map(function (k) { var c = P.kompetenzen[k]; return c ? "<span><b>" + k + "</b> " + esc(c.text) + "</span>" : ""; }).join("") + "</div>";
     notizen(w[0]).forEach(function (n) { h += '<div class="pop-n">' + esc(n) + "</div>"; });
-    h += '<div class="pop-s ' + s + '">' + stl + " · Lernstand: " + STATUS[SB(id).st] + '</div><a class="btn small primary" href="#' + id + '">Blatt öffnen</a>';
+    h += '<div class="pop-s ' + s + '">' + stl + " · Lernstand: " + STATUS[SB(id).st] + '</div><a class="btn small primary" href="#' + id + '">Lerneinheit öffnen</a>';
     return h;
   }
   var hbPop = null, hbPin = false;
@@ -2247,7 +2249,7 @@
     document.querySelectorAll(".timeline a").forEach(function (a) { a.classList.toggle("now", !!(c && c.ph && a.dataset.ph === c.ph.k)); });
   }
 
-  /* ---------- Blatt ---------- */
+  /* ---------- Lerneinheit ---------- */
   function renderSheet(id, anchor) {
     var meta = sheetMeta(id), sh = prepare(id);
     document.title = id + " " + meta.titel + " – " + NAME;
@@ -2262,7 +2264,7 @@
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
     h += '<span class="seg status-seg no-print" role="group" aria-label="Lernstand">' + ["offen", "ueben", "sitzt"].map(function (s) {
       return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '">' + STATUS[s] + "</button>"; }).join("") + "</span>" + headActions(id) + "</div>";
-    h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieses Blatts">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
+    h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieser Lerneinheit">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
     if (teacher() && lk) h += '<details class="tpanel no-print" data-mem="L"' + (memOpen(id, "L", false) ? " open" : "") + '><summary>🧑‍🏫 Planung, Regiekarte und QA-Check <span class="tier-note">(nur Lehrkraft, Klick öffnet)</span></summary>' + teacherPanel(id, sh, lk) + "</details>";
     h += sectionStart(id, sh);
     h += sectionEinstieg(id, sh);
@@ -2284,8 +2286,8 @@
     var meta = sheetMeta(id), ro = reiheOf(id);
     var h = topbar(crumbsFor(id)) + "<main>";
     h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
-    h += '<section class="block"><div class="block-head"><h2>Dieses Blatt wird gerade aufbereitet</h2></div><p>Das Arbeitsblatt können Sie als Word-Datei herunterladen.</p>';
-    if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Arbeitsblatt ' + esc(id) + " herunterladen (Word)</a></p>";
+    h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div><p>Die Lerneinheit können Sie als Word-Datei herunterladen.</p>';
+    if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Lerneinheit ' + esc(id) + " herunterladen (Word)</a></p>";
     if (ro) h += "<p>Es gehört zur <b>Reihe " + esc(ro.r.nr) + ": " + esc(ro.r.titel) + "</b>.</p>";
     h += "</section>" + pager(id) + "</main>";
     app.innerHTML = h; afterRender(null); headerHeight(); window.scrollTo(0, 0);
@@ -2417,7 +2419,7 @@
   function sectionTasks(id, sh) {
     var plan = taskPlan(sh);
     var h = '<section class="block" id="' + id + '-A">' + sectionHead(id, "A", "Erarbeitung", "Aufgaben", mins(id, sh, "A"));
-    if (!(sh.aufgaben || []).length) return h + "<p>Auf diesem Blatt gibt es keine Aufgaben.</p></section>";
+    if (!(sh.aufgaben || []).length) return h + "<p>Auf dieser Lerneinheit gibt es keine Aufgaben.</p></section>";
     if (sh.ziel) h += '<div class="goal small"><b>🎯 Ziel:</b> ' + fmt(sh.ziel) + "</div>";
     h += '<p>Ihr Pfad auf Niveau <b>' + NIV[S.p.n] + "</b>, Umfang <b>" + UMF[S.p.u] + "</b>" + (D45() ? ", <b>45 Minuten</b>" : "") + ": " + plan.pflicht.length + " Aufgaben, ca. " + pathMinutes(id, sh) + " Minuten. Nutzen Sie die Tipps, wenn Sie nicht weiterkommen.</p>";
     h += empfehlung(id, sh) + arbeitsform(id);
@@ -2554,7 +2556,7 @@
   }
   ACT.crit = function (el) { var id = currentSheet(); if (!id) return; SB(id).a["R.k." + el.dataset.c] = +el.dataset.v; save(); el.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === el); }); };
 
-  function tocHtml(id) {
+  function tocHtmlV8(id) {
     var sh = D[id], b = SB(id), plan = taskPlan(sh), pr = progressOf(id), steps = ablauf(id, sh);
     var h = "<h4>" + (D45() ? "Diese Einzelstunde" : "Diese Doppelstunde") + "</h4>";
     h += '<div class="toc-progress"><i style="width:' + Math.round(pr.done / pr.total * 100) + '%"></i></div><div class="toc-progress-label">' + pr.done + " von " + pr.total + " Schritten erledigt</div>";
@@ -2631,7 +2633,7 @@
     if ((lk.ablauf || []).length) h += '<dt>Ablauf laut Lösung</dt><dd><details><summary>ursprünglicher Verlaufsplan</summary><ol style="margin:0;padding-left:18px">' + lk.ablauf.map(function (a) { return "<li><b>" + esc(a.l) + "</b> (" + a.m + " Min., " + esc(a.so) + ")" + (a.x ? ": " + fmt(a.x) : "") + "</li>"; }).join("") + "</ol></details></dd>";
     h += "</dl>";
     h += regiekarte(id, sh);
-    h += '<h3 class="sub">QA-Check: Unterrichtsbeobachtungsbogen NRW</h3><p style="margin-top:0;font-size:14.5px;color:var(--ink-2)">Wo das Blatt die Indikatoren unterstützt. Ob ein Indikator „in guter Qualität“ beobachtet wird, entscheidet sich im Unterricht. Die IDs führen zur Stelle.</p>';
+    h += '<h3 class="sub">QA-Check: Unterrichtsbeobachtungsbogen NRW</h3><p style="margin-top:0;font-size:14.5px;color:var(--ink-2)">Wo die Lerneinheit die Indikatoren unterstützt. Ob ein Indikator „in guter Qualität“ beobachtet wird, entscheidet sich im Unterricht. Die IDs führen zur Stelle.</p>';
     h += '<div class="tbl"><table class="qa-table"><thead><tr><th>Nr.</th><th>Kriterium</th><th>Umsetzung im Material</th><th>Wo</th></tr></thead><tbody>';
     qaFor(id, sh, lk).forEach(function (q) {
       h += "<tr><td>" + esc(q.k) + "</td><td>" + esc(C.qa[q.k] || "") + "</td><td>" + fmt(q.x) + "</td><td>" + (q.wo || []).map(function (w) { return '<a href="#' + id + "-" + w + '" data-act="jump" data-to="' + id + "-" + w + '">' + esc(w) + "</a>"; }).join(" ") + "</td></tr>";
@@ -2639,7 +2641,7 @@
     h += "</tbody></table></div>";
     h += '<h3 class="sub">Anforderungsbereiche der Aufgaben</h3><p style="margin:0">' + ["I", "II", "III"].map(function (a) {
       return "<b>AFB " + a + "</b> (" + C.afb[a] + "): " + (sh.aufgaben || []).filter(function (t) { return t.afb === a; }).map(function (t) { return t.nr; }).join(", "); }).join(" · ") + "</p>";
-    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit diesem Blatt</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button></div>';
+    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit dieser Lerneinheit</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button></div>';
     return h + "</section>";
   }
 
@@ -2690,7 +2692,7 @@
   }
   function sheetsInWeek(sw) { return allSheets().filter(function (id) { return weeksOf(id).indexOf(sw) >= 0; }); }
   function yearTable() {
-    var hsw = hereSW(), z = zusatzAll(), h = '<div class="tbl year-table"><table><thead><tr><th>SW</th><th>Woche</th><th>Blatt / Puffer</th><th>Hinweis</th></tr></thead><tbody>';
+    var hsw = hereSW(), z = zusatzAll(), h = '<div class="tbl year-table"><table><thead><tr><th>SW</th><th>Woche</th><th>Lerneinheit / Puffer</th><th>Hinweis</th></tr></thead><tbody>';
     P.wochen.forEach(function (w) {
       var ids = sheetsInWeek(w.sw), zs = z[w.sw] || [];
       h += '<tr class="' + (w.sw === hsw ? "now" : w.sw < hsw ? "past" : "") + '"><td><b>' + w.sw + "</b>" + (w.sw === hsw ? " 📍" : "") + '</td><td class="mono">' + esc(weekLabel(w.sw, true)) + "</td><td>" +
@@ -2851,7 +2853,7 @@
       h += '<div class="pop-s ' + s + '">' + stl + " · Lernstand: " + STATUS[SB(id).st] + "</div>";
     }
     if (it.typ !== "blatt") h += '<div class="pop-s ' + s + '">' + stl + "</div>";
-    h += '<div class="pop-a">' + (it.typ === "blatt" ? '<a class="btn small primary" href="#' + it.id + '">Blatt öffnen</a>' : "") + (teacher() && s !== "now" ? '<button class="btn small" data-act="phere" data-key="' + esc(it.key) + '">📍 Hier sind wir</button>' : "") + "</div>";
+    h += '<div class="pop-a">' + (it.typ === "blatt" ? '<a class="btn small primary" href="#' + it.id + '">Lerneinheit öffnen</a>' : "") + (teacher() && s !== "now" ? '<button class="btn small" data-act="phere" data-key="' + esc(it.key) + '">📍 Hier sind wir</button>' : "") + "</div>";
     return h;
   }
 
@@ -2947,13 +2949,13 @@
       var sh = prepare(id);
       h += '<div class="seq-detail"><div class="sd-grid"><div>';
       h += "<h4>" + esc(id) + " · " + esc(meta.titel) + "</h4>";
-      h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", A: "Abnahme" }[meta.art] || "Blatt") + "</span>" + (k ? '<span class="chip">Schritt ' + k + " von " + n + "</span>" : "") + '<span class="chip">Lernstand: ' + STATUS[st] + "</span></div>";
+      h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", A: "Abnahme" }[meta.art] || "Lerneinheit") + "</span>" + (k ? '<span class="chip">Schritt ' + k + " von " + n + "</span>" : "") + '<span class="chip">Lernstand: ' + STATUS[st] + "</span></div>";
       if (sh && sh.situation) h += '<p><b>Teil-Lernsituation:</b> ' + fmt(sh.situation) + "</p>";
       if (sh && sh.ziel) h += '<p><b>Ziel:</b> ' + fmt(sh.ziel) + "</p>";
       if (sc.b) h += "<p><b>Beitrag zum Handlungsprodukt:</b> " + esc(sc.b) + "</p>";
       h += "<p><b>Vollständige Handlung:</b> " + vhChips(sc.vh) + "</p>";
       h += "</div><div><b>Kompetenzen laut Bildungsplan</b>" + kompHtml(sc.k) + "</div></div>";
-      h += '<div class="actions"><a class="btn primary" href="#' + id + '" data-act="planopen" data-id="' + id + '">Blatt öffnen</a>';
+      h += '<div class="actions"><a class="btn primary" href="#' + id + '" data-act="planopen" data-id="' + id + '">Lerneinheit öffnen</a>';
       if (teacher()) {
         if (p >= 0) {
           h += ptextInput(id) + '<button class="btn small" data-act="pmove" data-key="' + id + '" data-d="-1" title="eine Stelle früher">▲ früher</button><button class="btn small" data-act="pmove" data-key="' + id + '" data-d="1" title="eine Stelle später">▼ später</button>';
@@ -3087,7 +3089,7 @@
     return (sh.aufgaben || []).filter(function (t) { return t.id === tid; })[0];
   }
 
-  /* ---------- Version 4: Ergänzungen zu übernommenen Blättern ---------- */
+  /* ---------- Version 4: Ergänzungen zu übernommenen Lerneinheiten ---------- */
   function applyErg(id, sh) {
     var e = (window.ERGAENZUNG || {})[id]; if (!e || sh._erg || sh.eigen) return; sh._erg = 1;
     (e.info || []).forEach(function (x) {
@@ -3492,7 +3494,7 @@
     var id = currentSheet(), items = [
       ["🧭", "Reihenplan und „Hier sind wir“", 'data-act="plan"'],
       ["📄", "Klausur erstellen", 'href="#klausur"'],
-      ["📝", "Überprüfung zu einem Blatt", 'href="#test' + (id ? "?b=" + id : "") + '"'],
+      ["📝", "Überprüfung zu einer Lerneinheit", 'href="#test' + (id ? "?b=" + id : "") + '"'],
       ["🖼️", "Bildaufträge", 'href="#bilder"'],
       ["❓", "Kurzanleitung", 'data-act="guide"'],
       ["⚙️", "Einstellungen (Lehrkraft-Modus aus)", 'href="#einstellungen"']];
@@ -3534,8 +3536,8 @@
     S.ui.guide = 1; save(); popOpen = null;
     var steps = [
       ["Klasse wählen", "Oben zwischen <b>WG12a</b> und <b>WG12b</b> umschalten. Plan, „Hier sind wir“ und Fortschritt gelten je Klasse."],
-      ["Stand setzen", "Im <b>🧭 Reihenplan</b> oder oben auf jedem Blatt „📍 Hier sind wir“ anklicken. Reihenfolge mit ▲▼ ändern, ins freie Feld eintragen, was Sie möchten (z. B. einen Termin)."],
-      ["Stunde zeigen", "Blatt am Beamer öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
+      ["Stand setzen", "Im <b>🧭 Reihenplan</b> oder oben auf jeder Lerneinheit „📍 Hier sind wir“ anklicken. Reihenfolge mit ▲▼ ändern, ins freie Feld eintragen, was Sie möchten (z. B. einen Termin)."],
+      ["Stunde zeigen", "Lerneinheit am Beamer öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
       ["Lernende stellen ihre Ansicht ein", "Unter <b>👁 Ansicht</b>: Niveau, Sprache, Umfang, Dauer. Haupt-Lernsituation und Informationsabschnitte öffnen und schließen sich per Klick."],
       ["Ergebnisse einsammeln", "Am Ende jeder Stunde speichern die Lernenden ihr <b>Exit-Ticket als Word-Datei</b> und laden es in Moodle hoch. Klausuren erstellen Sie im Lehrkraft-Menü unter „Klausur erstellen“."]];
     modal('<h3>So arbeiten Sie mit ByteBach</h3><ol class="guide">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><br>" + s[1] + "</li>"; }).join("") + '</ol><div class="actions"><button class="btn primary" data-act="closemodal">Los geht’s</button></div>');
@@ -3664,7 +3666,7 @@
     if (!out) return "";
     var stc = b.st ? '<span class="chip st-' + b.st + '">' + esc(STATUS[b.st]) + "</span>" : "";
     return '<details class="sec wdh-sheet"' + (open ? " open" : "") + '><summary><h3 class="sub"><span class="mono">' + esc(id.split("-")[1]) + "</span> " + esc(meta.titel) + "</h3>" + stc + "</summary>" + out +
-      '<div class="actions"><a class="btn small" href="#' + id + '">Zum Blatt</a><button class="btn small" data-act="wdhueben" data-id="' + id + '">🔀 Mehr üben</button></div></details>';
+      '<div class="actions"><a class="btn small" href="#' + id + '">Zur Lerneinheit</a><button class="btn small" data-act="wdhueben" data-id="' + id + '">🔀 Mehr üben</button></div></details>';
   }
   function renderWiederholen(q) {
     document.title = "Wiederholen";
@@ -4095,7 +4097,7 @@
   };
 
   /* ===== v9: Schülerversion in Moodle (ein Lernpaket je Doppelstunde) =====
-     – Reihenleiste und Überblick über alle Reihen, auch wenn das Paket nur das eigene Blatt enthält
+     – Reihenleiste und Überblick über alle Reihen, auch wenn das Paket nur das eigene Lerneinheit enthält
      – geführte Tour (nur in den Schülerpaketen, CFG.tour) */
   function soloMode() { return CFG.mode === "scorm" && !!CFG.sheet; }
   /* Name des Moodle-Abschnitts wie in tools/make_schuelerkurs.py */
@@ -4109,7 +4111,7 @@
       var cur = b === id;
       return '<button role="listitem" class="hb-seg' + (cur ? " now cur" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (cur ? " – hier sind Sie" : "") + '"><span>' + esc(b.split("-")[1]) + "</span></button>";
     }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
-    h += '<span class="hb-txt">' + (k ? "Blatt " + k + " von " + r.blaetter.length : "") + "</span>";
+    h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + r.blaetter.length : "") + "</span>";
     if (CFG.tour) h += '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button>';
     return h + "</div></div>";
   }
@@ -4135,11 +4137,11 @@
   ACT.soloseg = function (el) {
     var b = el.dataset.id, ro = reiheOf(b);
     if (b === CFG.sheet) { toast("Hier sind Sie gerade: " + b.split("-")[1] + " " + sheetMeta(b).titel); return; }
-    toast(b.split("-")[1] + " " + sheetMeta(b).titel + " – dieses Blatt öffnen Sie in Moodle im Abschnitt „" + moodleAbschnitt(ro) + "“, sobald Ihre Lehrkraft es freigibt.");
+    toast(b.split("-")[1] + " " + sheetMeta(b).titel + " – diese Lerneinheit öffnen Sie in Moodle im Abschnitt „" + moodleAbschnitt(ro) + "“, sobald Ihre Lehrkraft es freigibt.");
   };
   ACT.ueberblick = function () {
     var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
-    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Doppelstunde ist ein Arbeitsblatt. Die Blätter öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Doppelstunde ist eine Lerneinheit. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<h3 class="ueb-hj">' + esc(hj.titel) + "</h3><div class=\"ueb-grid\">";
       hj.reihen.forEach(function (r) {
@@ -4154,8 +4156,8 @@
     modal(h + "</div>").classList.add("ueb-back");
   };
   ACT.ueberzu = function () { closeOverlays(); };
-  /* Schülerversion: Ein Lernpaket enthält nur sein eigenes Blatt. Links auf andere Blätter führen deshalb nicht ins Leere,
-     sondern sagen, in welchem Moodle-Abschnitt das Blatt liegt. */
+  /* Schülerversion: Ein Lernpaket enthält nur sein eigene Lerneinheit. Links auf andere Lerneinheiten führen deshalb nicht ins Leere,
+     sondern sagen, in welchem Moodle-Abschnitt die Lerneinheit liegt. */
   if (soloMode()) document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a || a.hasAttribute("data-act")) return;
@@ -4169,8 +4171,8 @@
 
   /* ---------- Tour: die wichtigsten Bedienelemente in neun Schritten ---------- */
   var TOUR = [
-    { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Doppelstunde ist ein Arbeitsblatt. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
-    { sel: ".solo-reihe", t: "Ihre Reihe", x: "Hier sehen Sie alle Blätter Ihrer Reihe. Das dunkle Feld ist das Blatt von heute. Die anderen Blätter öffnen Sie in Moodle." },
+    { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Doppelstunde ist eine Lerneinheit. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
+    { sel: ".solo-reihe", t: "Ihre Reihe", x: "Hier sehen Sie alle Lerneinheiten Ihrer Reihe. Das dunkle Feld ist die Lerneinheit von heute. Die anderen Lerneinheiten öffnen Sie in Moodle." },
     { sel: ".hb-row2 [data-act='ueberblick']", t: "Der Überblick", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen." },
     { sel: ".hb-row2 .ctl, .hb-row2", t: "So arbeiten Sie heute", x: "<b>Niveau:</b> Basis, Standard oder Experte. <b>Sprache:</b> „vereinfacht“ erklärt alles in kurzen Sätzen. <b>Umfang:</b> kompakt heißt weniger, ausführlich heißt mehr Übungen. Bei allen Reglern gilt: links einfacher oder weniger, rechts mehr. Ihre Lehrkraft sagt Ihnen, was heute gilt." },
     { sel: ".toc", t: "Der Ablauf der Stunde", x: "Links steht der Ablauf der Doppelstunde. Ein Klick springt zum Abschnitt. Erledigte Schritte bekommen einen Haken." },
@@ -4247,6 +4249,520 @@
   if (CFG.tour && soloMode()) {
     var gesehen = false; try { gesehen = !!localStorage.getItem("bytebach-tour-gesehen"); } catch (e) { gesehen = true; }
     if (!gesehen) setTimeout(function () { if (document.querySelector("main")) tourShow(0); }, 900);
+  }
+
+
+  /* ==========================================================
+     Version 10 (16.12.2026): Lerneinheiten, Tipp-Leiter, Ziehen und Ablegen, Markieren im Code,
+     fehlerspezifische Rückmeldung, Punkte und Belohnung, Anknüpfen eingeklappt, Stand ein- und ausblendbar
+     ========================================================== */
+
+  /* Präsentationsaufgabe je Niveau: praes ist "A5" oder { 1: "A3", 2: "A5", 3: "A6" } */
+  function dk(id) {
+    var x = (DK.blatt && DK.blatt[id]) || {};
+    if (x.praes && typeof x.praes === "object") return Object.assign({}, x, { praes: x.praes[S.p.n] || x.praes[2] || null });
+    return x;
+  }
+  /* Teilaufgaben je Niveau (gestufter Code): it.nv = [1] nur Basis, [2, 3] Standard und Experte … */
+  function visibleItems(t) {
+    return (t.items || []).filter(function (it) { return visibleBlock(it) && !(S.p.u === 1 && it.core === false) && (!it.nv || it.nv.indexOf(S.p.n) >= 0); });
+  }
+
+  /* ---------- Tipp-Leiter: Richtung → Gerüst → Fast-Lösung, danach die Lösung als Notausgang ---------- */
+  var TIPNAME = ["Richtung", "Gerüst", "Fast-Lösung"];
+  function tipList(t) {
+    if (!t.tips) return t.hints || [];
+    if (S.p.n === 1) return t.tips.slice(0, 3);
+    if (S.p.n === 2) return t.tips.slice(0, 2).concat(t.tip3s ? [t.tip3s] : t.tips.slice(2, 3));
+    return t.tips.slice(0, 2);
+  }
+  function hintLvl(id, t) {
+    var v = SB(id).h[t.id]; if (v != null) return v;
+    return !t.tips && S.p.n === 1 && (t.hints || []).length && !t.plain ? 1 : 0;
+  }
+  function hintBack(t, i) { return '<button class="hint-x" data-act="hintback" data-t="' + t.id + '" data-i="' + i + '" title="Diese Hilfe' + (i < tipList(t).length ? " (und alle danach)" : "") + ' wieder ausblenden">↺ ausblenden</button>'; }
+
+  /* ---------- Punkte: je Lerneinheit ab 0, nur einmal je Aufgabe, Tipps kosten nichts ---------- */
+  var PT = { voll: 10, min: 5, lsg: 3, frei: 3, quiz: 10, bonus: 5 };
+  var BEL = Object.assign({ schwelle: 90, marken: [50, 75], namen: ["Auftrag erledigt", "Gute Arbeit", "Belohnung"] }, C.belohnung || {});
+  function ptOn() { return !teacher() && !(CFG.punkte === false); }
+  function ptStore(id) { var b = SB(id); b.pt = b.pt || {}; return b.pt; }
+  function ptKind(t) {
+    var its = visibleItems(t);
+    if (its.some(function (it) { return AUTO[it.type] || (it.type === "code" && it.checks); })) return "auto";
+    if (its.some(function (it) { return it.type === "open" || it.type === "code"; })) return "frei";
+    return null;
+  }
+  function ptGuess(t) { return visibleItems(t).every(function (it) { return !AUTO[it.type] || it.type === "mc" || (it.type === "dd" && it.lay === "pairs"); }); }
+  function ptMaxTask(t) { var k = ptKind(t); return k === "auto" ? PT.voll : k === "frei" ? PT.frei : 0; }
+  function ptStand(id) {
+    var sh = prepare(id); if (!sh || !sh.aufgaben) return { p: 0, m: 0, pct: 0 };
+    var plan = taskPlan(sh), st = ptStore(id), m = 0, p = 0, inPf = {};
+    plan.pflicht.forEach(function (t) { inPf[t.id] = 1; m += ptMaxTask(t); });
+    if ((sh.quiz || []).length) m += PT.quiz;
+    Object.keys(st).forEach(function (k) { p += st[k].p || 0; });
+    var pct = m ? Math.min(100, Math.round(p / m * 100)) : 0, x = Math.max(0, p - m);
+    return { p: p - x, x: x, m: m, pct: pct }; // x: Extrapunkte über dem Höchstwert (Bonus-Aufgaben)
+  }
+  function ptGive(id, key, rec, msg) {
+    var st = ptStore(id); if (st[key]) return false;
+    st[key] = rec; save();
+    if (ptOn() && rec.p) { toast("+" + rec.p + " Punkte" + (msg ? " · " + msg : "")); ptCheer(id); }
+    return true;
+  }
+  function ptBonus(id, t) { // Aufgaben außerhalb des Pflichtpfads bringen weniger
+    var plan = taskPlan(prepare(id)); return plan.pflicht.indexOf(t) < 0 && plan.pflicht.every(function (x) { return x.id !== t.id; });
+  }
+  function ptSolved(id, t) {
+    var st = ptStore(id), rec = st[t.id];
+    if (rec || !ptKind(t)) return;
+    var f = (SB(id).pf || {})[t.id] || 0, full = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
+    var minus = (ptGuess(t) ? 3 : 1) * f, p = ptKind(t) === "frei" ? full : Math.max(Math.min(full, PT.min), full - minus);
+    ptGive(id, t.id, { p: p, k: "ok", f: f });
+  }
+  function ptFailed(id, t) {
+    if (ptStore(id)[t.id]) return;
+    var b = SB(id); b.pf = b.pf || {}; b.pf[t.id] = (b.pf[t.id] || 0) + 1; save();
+  }
+  function ptSolution(id, t) {
+    if (!ptKind(t) || ptStore(id)[t.id]) return;
+    ptGive(id, t.id, { p: ptBonus(id, t) || ptKind(t) === "frei" ? 1 : PT.lsg, k: "lsg" }, "Lösung angesehen");
+  }
+  function ptQuiz(id) {
+    var q = SB(id).q; if (!q || !q.m || ptStore(id).K) return;
+    ptGive(id, "K", { p: Math.round(PT.quiz * q.s / q.m), k: "quiz" }, "Blitzcheck");
+  }
+  var ptLastPct = {};
+  function ptCheer(id) {
+    var s = ptStand(id), before = ptLastPct[id] || 0; ptLastPct[id] = s.pct;
+    if (before < BEL.schwelle && s.pct >= BEL.schwelle) setTimeout(function () { toast("🎟 Belohnungsschwelle erreicht! Zeigen Sie am Ende Ihren Prüfcode."); }, 1500);
+  }
+  function ptStars(pct) { return [BEL.marken[0], BEL.marken[1], BEL.schwelle].map(function (g) { return pct >= g ? "★" : "☆"; }).join(""); }
+  function studentName() { try { return (window.SCORM && SCORM.active() && SCORM.studentName()) || S.nm || ""; } catch (e) { return S.nm || ""; } }
+  function normName(n) { return String(n || "").toLowerCase().replace(/[^a-zäöüß]/g, ""); }
+  function pruefcode(sid, name, pct, n) {
+    var x = hash(["ByteBach", sid, normName(name), pct, n, "wheresoft-2026"].join("|")), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", c = "";
+    for (var i = 0; i < 6; i++) { c += abc.charAt(x % abc.length); x = Math.floor(x / abc.length) ^ (i * 2654435761 >>> 0); x = x >>> 0; }
+    return c.slice(0, 3) + "-" + c.slice(3);
+  }
+  /* Der Punktebalken mit drei Marken */
+  function ptBar(id, big) {
+    var s = ptStand(id), w = Math.max(3, s.pct);
+    var h = '<div class="pt-bar' + (big ? " big" : "") + '" role="img" aria-label="' + s.pct + ' Prozent der Punkte"><i style="width:' + w + '%"></i>';
+    [BEL.marken[0], BEL.marken[1], BEL.schwelle].forEach(function (g, i) { h += '<b class="pt-mark' + (s.pct >= g ? " on" : "") + '" style="left:' + g + '%" title="' + esc(BEL.namen[i]) + " ab " + g + ' %"></b>'; });
+    return h + "</div>";
+  }
+  function ptPanel(id) {
+    if (!ptOn() || !D[id] || !(D[id].aufgaben || []).length) return "";
+    if (S.ui && S.ui.pz) return '<button class="pt-show" data-act="ptshow" title="Punkte und Fortschritt wieder anzeigen">📊 Stand anzeigen</button>';
+    var s = ptStand(id);
+    var h = '<div class="pt-panel"><div class="pt-top"><b>Ihr Stand</b><button class="pt-hide" data-act="pthide" title="Punkte und Fortschritt ausblenden">ausblenden</button></div>';
+    h += ptBar(id) + '<div class="pt-txt"><span class="pt-stars" aria-hidden="true">' + ptStars(s.pct) + "</span> " + s.p + " von " + s.m + " Punkten" + (s.x ? " + " + s.x + " extra" : "") + "</div>";
+    var next = s.pct < BEL.marken[0] ? BEL.namen[0] + " ab " + BEL.marken[0] + " %" : s.pct < BEL.marken[1] ? BEL.namen[1] + " ab " + BEL.marken[1] + " %" : s.pct < BEL.schwelle ? "🎟 Belohnung ab " + BEL.schwelle + " %" : "🎟 Belohnung erreicht" + (S.p.n === 3 ? " · 🧪 Experte" : "");
+    return h + '<div class="pt-next">' + next + "</div></div>";
+  }
+  ACT.pthide = function () { S.ui = S.ui || {}; S.ui.pz = 1; save(); var id = currentSheet(); if (id) refreshToc(id); };
+  ACT.ptshow = function () { S.ui = S.ui || {}; S.ui.pz = 0; save(); var id = currentSheet(); if (id) refreshToc(id); };
+  ACT.ptinfo = function () {
+    modal('<h3>So funktionieren die Punkte</h3><ul class="pt-rules">' +
+      "<li>Punkte gibt es für Aufgaben, die ByteBach selbst prüft (▶ Prüfen), und für den Blitzcheck. Jede Aufgabe zählt nur einmal.</li>" +
+      "<li>Tipps kosten nichts. Nutzen Sie sie!</li>" +
+      "<li>Wer die Lösung ansieht, bekommt für diese Aufgabe nur noch " + PT.lsg + " von " + PT.voll + " Punkten.</li>" +
+      "<li>Raten lohnt sich nicht: Jeder falsche Versuch kostet einen Punkt, bei Auswahlaufgaben drei.</li>" +
+      "<li>Freie Antworten bringen " + PT.frei + " Punkte, wenn Sie sie bearbeitet haben.</li>" +
+      "<li>Bonus-Aufgaben bringen zusätzliche Punkte.</li>" +
+      "<li>Die Punkte sind keine Note und werden nicht verglichen. Ab " + BEL.schwelle + " % gibt es eine kleine Belohnung von Ihrer Lehrkraft.</li></ul>" +
+      '<div class="actions"><button class="btn primary" data-act="closemodal">Verstanden</button></div>');
+  };
+  function ptSummary(id) {
+    if (!ptOn() || !D[id] || !(D[id].aufgaben || []).length) return "";
+    var s = ptStand(id), nm = studentName(), code = pruefcode(id, nm, s.pct, S.p.n);
+    var h = '<div class="pt-sum"><div class="pt-sum-head"><b>⭐ Ihre Punkte in dieser Lerneinheit</b><button class="btn small ghost" data-act="ptinfo">So funktionieren die Punkte</button></div>';
+    h += ptBar(id, true) + '<p class="pt-big"><span class="pt-stars">' + ptStars(s.pct) + "</span> " + s.p + " von " + s.m + " Punkten (" + s.pct + " %)" + (s.x ? " + " + s.x + " Extrapunkte" : "") + " · Niveau " + NIV[S.p.n] + "</p>";
+    if (s.pct >= BEL.schwelle) h += '<p class="pt-win">🎟 <b>Belohnung erreicht!</b> Zeigen Sie diese Seite Ihrer Lehrkraft. Prüfcode: <code class="pt-code">' + code + "</code>" + (nm ? " · " + esc(nm) : "") + (S.p.n === 3 ? ' <span class="pt-badge">🧪 Experten-Abzeichen</span>' : "") + "</p>";
+    else h += '<p class="tier-note">Bis zur Belohnung fehlen noch ' + (BEL.schwelle - s.pct) + " Prozentpunkte. Bonus-Aufgaben und der Blitzcheck helfen. Prüfcode für Ihre Lehrkraft: <code>" + code + "</code></p>";
+    return h + "</div>";
+  }
+  function ptExitField(id) { var s = ptStand(id); return s.p + " von " + s.m + " (" + s.pct + " %)" + (s.x ? " + " + s.x + " extra" : "") + ", Niveau " + NIV[S.p.n] + ", Prüfcode " + pruefcode(id, studentName(), s.pct, S.p.n); }
+
+  /* ---------- Aufgabe darstellen: mit Tipp-Leiter und Punkten ---------- */
+  function renderTask(id, t, optional) {
+    var st = SB(id), full = taskDomId(id, t.id), done = st.c[t.id] === 1, items = visibleItems(t), rec = (st.pt || {})[t.id];
+    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + '" id="' + full + '" data-task="' + t.id + '">';
+    if (!t.plain) {
+      h += '<div class="task-head"><h4>' + esc(t.kind || "Aufgabe") + " " + esc(t.nr) + " – " + fmt(t.title) + "</h4>" + pid(full);
+      if (t.tier === "zusatz") h += '<span class="tier zusatz">Zusatz</span>';
+      h += vhBadge(id, t);
+      if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
+      if (t.min) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
+      if (t.pa) h += '<span class="meta">👥 Partnerarbeit</span>';
+      if (t.pc) h += '<span class="meta">💻 am Rechner</span>';
+      if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
+      if (ptOn() && ptKind(t)) {
+        var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
+        h += rec ? '<span class="meta pts got" title="' + (rec.k === "lsg" ? "Lösung angesehen" : "erhaltene Punkte") + '">⭐ ' + rec.p + " P.</span>" : '<span class="meta pts" title="So viele Punkte bringt diese Aufgabe höchstens">⭐ ' + mx + " P.</span>";
+      }
+      h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
+    }
+    if (t.x) h += "<p>" + fmt(D[id] && D[id].auto ? linkTerms(pick(t.x)) : t.x) + "</p>";
+    h += langAid(t, id);
+    if (t.blocks) h += renderBlocks(id, t.blocks);
+    h += items.map(function (it) { return renderItem(id, t, it); }).join("");
+    var hasAuto = items.some(function (it) { return AUTO[it.type]; });
+    var hasOpen = items.some(function (it) { return it.type === "open" || it.type === "code" || it.type === "show"; });
+    h += '<div class="actions">';
+    if (hasAuto) h += '<button class="btn primary" data-act="check" data-t="' + t.id + '">▶ Prüfen</button>';
+    var hints = tipList(t), lvl = hintLvl(id, t);
+    if (hints.length || t.solution) {
+      var next = "", tt = "";
+      if (lvl < hints.length) { next = "💡 Tipp " + (lvl + 1) + (t.tips ? ": " + TIPNAME[lvl] : ""); tt = "Tipps kosten keine Punkte."; }
+      else if (t.solution && lvl === hints.length && (CFG.loesungen || teacher())) { next = "✅ Lösung zeigen"; tt = ptOn() && ptKind(t) && !rec ? "Notausgang: Mit der Lösung gibt es für diese Aufgabe nur noch wenige Punkte." : ""; }
+      if (next) h += '<button class="btn' + (lvl === hints.length ? " sol-btn" : "") + '" data-act="hint" data-t="' + t.id + '"' + (tt ? ' title="' + esc(tt) + '"' : "") + ">" + next + "</button>";
+      if (t.tips && lvl < hints.length && lvl === 0) h += '<span class="tier-note">' + hints.length + " Tipps, kosten nichts</span>";
+    }
+    var hasCode = items.some(function (it) { return it.type === "code"; });
+    if (hasCode) h += '<button class="btn' + (hasAuto ? "" : " primary") + '" data-act="selfdone" data-t="' + t.id + '">🔍 Code prüfen</button>';
+    else if (hasOpen && !hasAuto) h += '<button class="btn" data-act="selfdone" data-t="' + t.id + '">✓ Erledigt</button>';
+    if (taskTouched(id, t)) h += '<button class="btn ghost small t-reset" data-act="taskreset" data-t="' + t.id + '" title="Eingaben, Prüfergebnis und Hilfen dieser Aufgabe löschen (die Punkte bleiben)">↺ Aufgabe neu beginnen</button>';
+    h += '</div><div class="console-slot"></div><div class="hints">';
+    for (var i = 0; i < Math.min(lvl, hints.length); i++) h += '<div class="hint' + (t.tips ? " tip" + (i + 1) : "") + '"><span class="ht">Tipp ' + (i + 1) + (t.tips ? ": " + TIPNAME[i] : "") + "</span>" + hintBack(t, i) + tipHtml(id, hints[i]) + "</div>";
+    if (t.solution && lvl > hints.length) h += solutionHtml(id, t).replace('<span class="ht">Lösung</span>', '<span class="ht">Lösung</span>' + hintBack(t, hints.length));
+    h += "</div>";
+    if (teacher() && t.solution && lvl <= hints.length) h += '<details class="teacher-sol"><summary class="tt">Lösung für die Lehrkraft</summary>' + renderBlocks(id, t.solution) + (t.tips ? '<p class="tier-note"><b>Tipp-Leiter:</b></p><ol class="tier-note">' + t.tips.map(function (x) { return "<li>" + tipHtml(id, x) + "</li>"; }).join("") + "</ol>" + (t.tip3s ? '<p class="tier-note">Tipp 3 auf Standard: ' + tipHtml(id, t.tip3s) + "</p>" : "") : "") + "</details>";
+    return h + "</div>";
+  }
+  /* Ein Tipp ist Text oder eine Liste von Bausteinen (z. B. Code-Gerüst mit ___ als Lücke) */
+  function tipHtml(id, x) { return Array.isArray(x) ? renderBlocks(id, x) : (x && typeof x === "object" && x.t ? renderBlocks(id, [x]) : fmt(x)); }
+
+  /* ---------- Neue Aufgabentypen: Ziehen und Ablegen (dd) und Markieren im Code (mark) ---------- */
+  AUTO.dd = 1; AUTO.mark = 1;
+  var JKW = /^(public|private|protected|class|static|void|int|double|boolean|String|char|long|new|return|if|else|while|do|for|switch|case|break|default|import|this|true|false|null|extends|abstract|try|catch|throw|SELECT|FROM|WHERE|ORDER|BY|GROUP|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|JOIN|ON|LEFT|INNER|AND|OR|NOT|COUNT|SUM|AVG|MIN|MAX|AS|PRIMARY|KEY|FOREIGN|REFERENCES|INTEGER|VARCHAR|DECIMAL|DATE|HAVING|LIKE|IS|ASC|DESC)$/;
+  function ddCards(it) { var o = {}; (it.cards || []).forEach(function (c) { o[c.id] = c; }); return o; }
+  function ddState(id, k) { var v = SB(id).a[k]; return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function ddPoolIds(it, k, st) {
+    var used = {}; Object.keys(st).forEach(function (z) { (st[z] || []).forEach(function (c) { used[c] = 1; }); });
+    return shuffle((it.cards || []).map(function (c) { return c.id; }), rng(hash(k + "|" + (it.cards || []).length))).filter(function (c) { return !used[c]; });
+  }
+  function ddCardHtml(it, k, c, placed) {
+    var code = c.code !== false && it.code !== false;
+    return '<span class="dd-card' + (code ? " dd-code" : "") + (c.big ? " big" : "") + '" draggable="true" tabindex="0" role="button" data-dd="' + esc(k) + '" data-c="' + esc(c.id) + '"><span class="dd-t">' +
+      (code ? hlLine(c.x) : fmt(c.x)) + "</span>" + (placed ? '<button class="dd-x" data-act="ddback" data-dd="' + esc(k) + '" data-c="' + esc(c.id) + '" title="zurück in die Auswahl" aria-label="zurück">×</button>' : "") + "</span>";
+  }
+  function hlLine(x) { try { return hl(String(x)); } catch (e) { return esc(x); } }
+  function ddZoneHtml(it, k, z, st, cards, extraCls) {
+    var list = (st[z.id] || []).filter(function (c) { return cards[c]; });
+    return '<div class="dd-zone' + (z.one ? " one" : "") + (z.ord ? " ord" : "") + (extraCls ? " " + extraCls : "") + (list.length ? "" : " empty") + '" data-dd="' + esc(k) + '" data-z="' + esc(z.id) + '"' + (z.ph ? ' data-ph="' + esc(z.ph) + '"' : "") + ">" +
+      list.map(function (c) { return ddCardHtml(it, k, cards[c], true); }).join("") + "</div>";
+  }
+  function ddFrame(it, k, node, st, cards, zones) {
+    if (node.zone) return ddZoneHtml(it, k, zones[node.zone], st, cards, "slot");
+    var h = '<div class="dd-frame' + (node.cls ? " " + node.cls : "") + '">';
+    if (node.label) h += '<div class="dd-flabel">' + fmt(node.label) + "</div>";
+    if (node.head) h += '<div class="dd-fhead">' + hlLine(node.head) + "</div>";
+    h += '<div class="dd-fbody">' + (node.kids || []).map(function (n) { return n.code ? '<div class="dd-fixed">' + hlLine(n.code) + "</div>" : ddFrame(it, k, n, st, cards, zones); }).join("") + "</div>";
+    if (node.foot) h += '<div class="dd-ffoot">' + hlLine(node.foot) + "</div>";
+    return h + "</div>";
+  }
+  function ddHtml(id, t, it, k) {
+    var st = ddState(id, k), cards = ddCards(it), zones = {}, lay = it.lay || "order";
+    (it.zones || []).forEach(function (z) { zones[z.id] = z; });
+    var pool = ddPoolIds(it, k, st);
+    var h = '<div class="dd lay-' + lay + '" data-dd="' + esc(k) + '">';
+    var poolHtml = '<div class="dd-poolwrap"><div class="dd-cap">' + (it.poolLabel || (lay === "gaps" || lay === "pairs" ? "Bausteine – ziehen Sie sie an die passende Stelle" : "Bausteine – ziehen Sie sie hinüber")) + '</div><div class="dd-zone dd-pool' + (pool.length ? "" : " empty") + '" data-dd="' + esc(k) + '" data-z="_pool">' + pool.map(function (c) { return ddCardHtml(it, k, cards[c], false); }).join("") + "</div></div>";
+    var target = "";
+    if (lay === "gaps") {
+      var parts = String(it.code).split(/⟦(\w+)⟧/);
+      target = '<div class="code dd-gapcode"><pre><code>' + parts.map(function (p, i) { return i % 2 ? ddZoneHtml(it, k, zones[p], st, cards, "gap") : hlLine(p); }).join("") + "</code></pre></div>";
+    } else if (lay === "pairs") {
+      target = '<div class="dd-pairs">' + it.zones.map(function (z) { return '<div class="dd-pair"><div class="dd-left">' + fmt(z.label) + '</div><div class="dd-arrow">→</div>' + ddZoneHtml(it, k, z, st, cards) + "</div>"; }).join("") + "</div>";
+    } else if (lay === "groups") {
+      target = '<div class="dd-groups" style="--n:' + it.zones.length + '">' + it.zones.map(function (z) { return '<div class="dd-group"><div class="dd-glabel">' + fmt(z.label) + "</div>" + ddZoneHtml(it, k, z, st, cards) + "</div>"; }).join("") + "</div>";
+    } else if (lay === "nest") {
+      target = '<div class="dd-nest">' + ddFrame(it, k, it.frame, st, cards, zones) + "</div>";
+    } else {
+      var z0 = it.zones[0];
+      target = '<div class="dd-orderwrap"><div class="dd-cap">' + fmt(z0.label || "Ihr Programm") + "</div>" + (z0.head ? '<div class="dd-fixed">' + hlLine(z0.head) + "</div>" : "") + ddZoneHtml(it, k, z0, st, cards, "code-zone") + (z0.foot ? '<div class="dd-fixed">' + hlLine(z0.foot) + "</div>" : "") + "</div>";
+    }
+    h += lay === "gaps" || lay === "pairs" ? target + poolHtml : '<div class="dd-cols">' + poolHtml + '<div class="dd-target">' + target + "</div></div>";
+    h += '<div class="tier-note dd-help">Ziehen mit der Maus. Oder: Baustein anklicken, dann die Stelle anklicken. × legt einen Baustein zurück.</div>';
+    return h + "</div>";
+  }
+  /* Markieren im Code: richtige Stellen stehen in der Quelle zwischen ⟪ und ⟫ */
+  function markTokens(it) {
+    if (it._tok) return it._tok;
+    var src = String(it.code), clean = "", ranges = [], i = 0, inM = false, start = 0;
+    while (i < src.length) {
+      if (src.charAt(i) === "⟪") { inM = true; start = clean.length; i++; continue; }
+      if (src.charAt(i) === "⟫") { inM = false; ranges.push([start, clean.length]); i++; continue; }
+      clean += src.charAt(i); i++;
+    }
+    var re = /("(?:[^"\\\n]|\\.)*"|'[^'\n]*'|[A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*|\d+(?:\.\d+)?|\s+|.)/g, m, toks = [], pos = 0;
+    while ((m = re.exec(clean))) {
+      var x = m[0], a = m.index, b = a + x.length, click = /^["'\wÄÖÜäöüß]/.test(x) && !/^\s+$/.test(x);
+      toks.push({ x: x, click: click, ok: click && ranges.some(function (r) { return a >= r[0] && b <= r[1]; }) });
+      pos = b;
+    }
+    it._tok = toks; return toks;
+  }
+  function markHtml(id, t, it, k) {
+    var sel = SB(id).a[k] || [], toks = markTokens(it);
+    return '<div class="code markcode"><pre><code>' + toks.map(function (tk, i) {
+      if (!tk.click) return esc(tk.x);
+      var cls = "mk" + (JKW.test(tk.x) ? " kw" : /^["']/.test(tk.x) ? " str" : /^\d/.test(tk.x) ? " num" : "") + (sel.indexOf(i) >= 0 ? " sel" : "");
+      return '<span class="' + cls + '" data-act="mark" data-k="' + esc(k) + '" data-i="' + i + '" role="button" tabindex="0">' + esc(tk.x) + "</span>";
+    }).join("") + '</code></pre></div><div class="tier-note">' + esc(it.hilfe || "Klicken Sie die gesuchten Stellen an. Ein zweiter Klick nimmt die Markierung zurück.") + "</div>";
+  }
+  ACT.mark = function (el) {
+    var id = currentSheet(), k = el.dataset.k, i = +el.dataset.i, b = SB(id), sel = (b.a[k] || []).slice();
+    var at = sel.indexOf(i); if (at >= 0) sel.splice(at, 1); else sel.push(i);
+    b.a[k] = sel; el.classList.toggle("sel"); el.classList.remove("ok", "bad", "miss"); save();
+  };
+
+  function renderItem(id, t, it) {
+    if (it.type === "dd" || it.type === "mark") {
+      var k = aKey(t, it), q = it.q ? '<div class="q">' + (it.lbl ? '<span class="lbl">' + esc(it.lbl) + ")</span>" : "") + fmt(it.q) + "</div>" : (it.lbl ? '<div class="q"><span class="lbl">' + esc(it.lbl) + ")</span></div>" : "");
+      return '<div class="item" data-item="' + it.id + '">' + q + (it.type === "dd" ? ddHtml(id, t, it, k) : markHtml(id, t, it, k)) + "</div>";
+    }
+    return renderItemAlt(id, t, it);
+  }
+
+  /* Prüfen mit fehlerspezifischer Rückmeldung */
+  function fbFrom(list, v) { // list: [[Muster, Meldung], …]
+    var s = String(v == null ? "" : v); if (!list) return null;
+    for (var i = 0; i < list.length; i++) { try { if (new RegExp(list[i][0], "i").test(s)) return list[i][1]; } catch (e) { /* ungültiges Muster */ } }
+    return null;
+  }
+  function checkItem(id, t, it, k, el) {
+    var a = SB(id).a[k], r, fb = [];
+    if (it.type === "dd") return ddCheck(id, t, it, k, el);
+    if (it.type === "mark") return markCheck(id, t, it, k, el);
+    r = checkItemAlt(id, t, it, k, el);
+    if (r.ok) return r;
+    if (it.type === "mc" && it.why) {
+      var ch = Array.isArray(a) ? a : (a === "" || a == null ? [] : [a]);
+      ch.forEach(function (i) { if (it.a.indexOf(i) < 0 && it.why[i]) fb.push(it.why[i]); });
+    } else if ((it.type === "field" || it.type === "predict") && it.fb) {
+      var m = fbFrom(it.fb, a); if (m) fb.push(m);
+    } else if (it.type === "gaps" && it.fb) {
+      (a || []).forEach(function (v, i) { var ok = it.gaps[i] && it.gaps[i].some(function (x) { return same(v, x); }); if (!ok && it.fb[i]) { var m2 = fbFrom(it.fb[i], v); if (m2) fb.push(m2); } });
+    } else if (it.type === "bugs") {
+      var sel = a || [];
+      Object.keys(it.errors).forEach(function (g) { var ns = g.split("|").map(Number); if (ns.some(function (n) { return sel.indexOf(n) >= 0; }) && it.zeigen !== false) fb.push("Zeile " + ns[0] + ": " + it.errors[g]); });
+      if (it.ok) sel.forEach(function (n) { if (it.ok[n]) fb.push("Zeile " + n + " ist richtig: " + it.ok[n]); });
+    }
+    r.fb = fb; return r;
+  }
+  function ddCheck(id, t, it, k, el) {
+    var st = ddState(id, k), cards = ddCards(it), right = 0, total = 0, fb = [], allOk = true;
+    function tx(c) { return cards[c] ? cards[c].x : ""; }
+    (it.zones || []).forEach(function (z) {
+      var got = (st[z.id] || []).filter(function (c) { return cards[c]; }), want = z.want || [], gotT = got.map(tx), zl = z.label ? String(z.label).replace(/[*`]/g, "") : "";
+      total += want.length;
+      var okCard = got.map(function () { return false; });
+      if (z.ord) {
+        var alts = [want].concat(z.alt || []), seqOk = alts.some(function (w) { return JSON.stringify(w) === JSON.stringify(gotT); });
+        if (seqOk) { okCard = got.map(function () { return true; }); right += want.length; }
+        else {
+          gotT.forEach(function (x, i) { if (want[i] === x) { okCard[i] = true; right++; } });
+          var setOk = want.length === gotT.length && want.slice().sort().join("\n") === gotT.slice().sort().join("\n");
+          if (setOk) fb.push("Die Bausteine " + (zl ? "in „" + zl + "“ " : "") + "stimmen, aber die Reihenfolge noch nicht." + (z.ordWhy ? " " + z.ordWhy : ""));
+          allOk = false;
+        }
+      } else {
+        var rem = want.slice();
+        gotT.forEach(function (x, i) { var p = rem.indexOf(x); if (p >= 0) { rem.splice(p, 1); okCard[i] = true; right++; } });
+        if (rem.length || okCard.indexOf(false) >= 0) allOk = false;
+        if (rem.length && !gotT.length) fb.push((zl ? "„" + zl + "“" : "Eine Stelle") + " ist noch leer.");
+      }
+      got.forEach(function (c, i) {
+        if (okCard[i]) return;
+        var cd = cards[c], m = (cd.fb && cd.fb[z.id]) || cd.why;
+        if (!z.ord || want.indexOf(cd.x) < 0) fb.push(m || "„" + String(cd.x).replace(/\s+/g, " ") + "“ passt nicht " + (zl ? "in „" + zl + "“." : "an diese Stelle."));
+      });
+      if (el) { var zEl = el.querySelector('.dd-zone[data-z="' + z.id + '"]'); if (zEl) zEl.querySelectorAll(".dd-card").forEach(function (ce, i) { ce.classList.remove("ok", "bad"); ce.classList.add(okCard[i] ? "ok" : "bad"); }); }
+    });
+    // Ablenker, die noch in der Auswahl liegen, sind richtig; fehlende Bausteine nennen
+    var ok = allOk && right === total;
+    var seen = {}; fb = fb.filter(function (x) { if (seen[x]) return false; seen[x] = 1; return true; });
+    return { ok: ok, msg: ok ? "alle Bausteine an der richtigen Stelle" : right + " von " + total + " Bausteinen richtig", fb: fb.slice(0, 4) };
+  }
+  function markCheck(id, t, it, k, el) {
+    var sel = SB(id).a[k] || [], toks = markTokens(it), want = [], fb = [], wrong = 0, hit = 0;
+    toks.forEach(function (tk, i) { if (tk.ok) want.push(i); });
+    sel.forEach(function (i) { if (toks[i] && toks[i].ok) hit++; else { wrong++; var m = it.fb && toks[i] && it.fb[toks[i].x]; fb.push(m || "„" + (toks[i] ? toks[i].x : "?") + "“ gehört nicht dazu."); } });
+    if (el) el.querySelectorAll(".mk").forEach(function (s) { var i = +s.dataset.i; s.classList.remove("ok", "bad", "miss"); if (sel.indexOf(i) >= 0) s.classList.add(toks[i].ok ? "ok" : "bad"); });
+    var ok = hit === want.length && wrong === 0;
+    if (!ok && hit < want.length) fb.push("Es fehlen noch " + (want.length - hit) + " Stelle" + (want.length - hit > 1 ? "n" : "") + ".");
+    return { ok: ok, msg: hit + " von " + want.length + " Stellen gefunden" + (wrong ? ", " + wrong + " zu viel markiert" : ""), fb: fb.slice(0, 4) };
+  }
+  function checkTask(id, t, taskEl) {
+    var items = visibleItems(t), lines = [], okAll = true, any = false, b = SB(id);
+    items.forEach(function (it) {
+      if (!AUTO[it.type]) return;
+      any = true;
+      var k = aKey(t, it), el = taskEl.querySelector('[data-item="' + it.id + '"]'), lbl = it.lbl ? it.lbl + ") " : "";
+      var r = checkItem(id, t, it, k, el);
+      if (!r.ok) okAll = false;
+      lines.push((r.ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(lbl + r.msg));
+      (r.fb || []).forEach(function (m) { lines.push('<span class="fbk">  → ' + fmt(m) + "</span>"); });
+    });
+    if (!any) return;
+    if (okAll) { b.c[t.id] = 1; taskEl.classList.add("done"); if (!t.plain) ptSolved(id, t); }
+    else if (!t.plain) ptFailed(id, t);
+    var head = okAll ? '<span class="ok">BUILD SUCCESSFUL</span> – alles richtig. Stark!' : '<span class="warn">BUILD FAILED</span> – fast. Schauen Sie sich die markierten Stellen an' + (tipList(t).length ? " oder holen Sie sich einen Tipp." : ".");
+    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">$ pruefe Aufgabe ' + esc(t.nr || t.id) + "</span>\n" + lines.join("\n") + "\n" + head + "</div>";
+    save(); refreshToc(id);
+    if (okAll && !t.plain) { var hd = taskEl.querySelector(".task-head"); if (hd) { var tmpT = document.createElement("div"); tmpT.innerHTML = renderTask(id, t, taskEl.classList.contains("optional")); var nh = tmpT.querySelector(".task-head"); if (nh) hd.replaceWith(nh); } }
+  }
+
+  /* Ziehen und Ablegen: mit der Maus oder per Klick (erst Baustein, dann Stelle) */
+  var ddSel = null;
+  function ddMove(id, k, cid, zid, before) {
+    var t = findTask(id, k.split(".")[0]); if (!t) return;
+    var it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0]; if (!it) return;
+    var st = JSON.parse(JSON.stringify(ddState(id, k))), from = null;
+    Object.keys(st).forEach(function (z) { var p = (st[z] || []).indexOf(cid); if (p >= 0) { from = z; st[z].splice(p, 1); } });
+    if (zid !== "_pool") {
+      var z = (it.zones || []).filter(function (x) { return x.id === zid; })[0]; if (!z) return;
+      var list = st[zid] = st[zid] || [];
+      if (z.one && list.length) { var old = list.splice(0, 1)[0]; if (from && from !== "_pool") { st[from] = st[from] || []; st[from].push(old); } }
+      var at = before != null ? list.indexOf(before) : -1;
+      if (at >= 0) list.splice(at, 0, cid); else list.push(cid);
+    }
+    Object.keys(st).forEach(function (z) { if (!st[z] || !st[z].length) delete st[z]; });
+    SB(id).a[k] = st; save();
+    var te = document.getElementById(taskDomId(id, t.id)), cs = te && te.querySelector(".console-slot"), keep = cs ? cs.innerHTML : "";
+    rerenderTask(id, t);
+    ddSel = null;
+  }
+  ACT.ddback = function (el, e) { if (e) e.stopPropagation(); ddMove(currentSheet(), el.dataset.dd, el.dataset.c, "_pool"); };
+  function ddInsertBefore(zone, y, x) {
+    var cards = Array.prototype.slice.call(zone.querySelectorAll(":scope > .dd-card")), horiz = zone.classList.contains("dd-pool") || zone.closest(".lay-groups");
+    for (var i = 0; i < cards.length; i++) {
+      var r = cards[i].getBoundingClientRect();
+      if (horiz ? (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) : y < r.top + r.height / 2) return cards[i].dataset.c;
+    }
+    return null;
+  }
+  app.addEventListener("dragstart", function (e) {
+    var c = e.target.closest && e.target.closest(".dd-card"); if (!c) return;
+    e.dataTransfer.setData("text/plain", c.dataset.dd + "\u0001" + c.dataset.c); e.dataTransfer.effectAllowed = "move";
+    c.classList.add("dragging"); ddSel = { k: c.dataset.dd, c: c.dataset.c };
+  });
+  app.addEventListener("dragend", function (e) { var c = e.target.closest && e.target.closest(".dd-card"); if (c) c.classList.remove("dragging"); document.querySelectorAll(".dd-zone.over").forEach(function (z) { z.classList.remove("over"); }); });
+  app.addEventListener("dragover", function (e) {
+    var z = e.target.closest && e.target.closest(".dd-zone"); if (!z || !ddSel || z.dataset.dd !== ddSel.k) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = "move";
+    document.querySelectorAll(".dd-zone.over").forEach(function (x) { if (x !== z) x.classList.remove("over"); }); z.classList.add("over");
+  });
+  app.addEventListener("drop", function (e) {
+    var z = e.target.closest && e.target.closest(".dd-zone"); if (!z) return;
+    e.preventDefault();
+    var raw = e.dataTransfer.getData("text/plain") || "", p = raw.split("\u0001"), k = p[0], c = p[1];
+    if (!k || k !== z.dataset.dd) return;
+    var zoneOne = z.classList.contains("one");
+    ddMove(currentSheet(), k, c, z.dataset.z, zoneOne ? null : ddInsertBefore(z, e.clientY, e.clientX));
+  });
+  app.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".dd-x")) return;
+    var card = e.target.closest && e.target.closest(".dd-card"), zone = e.target.closest && e.target.closest(".dd-zone");
+    if (!card && !zone) return;
+    var id = currentSheet();
+    if (card && (!ddSel || ddSel.k !== card.dataset.dd || ddSel.c === card.dataset.c)) {
+      var was = ddSel && ddSel.c === card.dataset.c && ddSel.k === card.dataset.dd;
+      document.querySelectorAll(".dd-card.picked").forEach(function (x) { x.classList.remove("picked"); });
+      ddSel = was ? null : { k: card.dataset.dd, c: card.dataset.c };
+      if (!was) card.classList.add("picked");
+      return;
+    }
+    if (ddSel && zone && zone.dataset.dd === ddSel.k) {
+      var before = card && card.parentNode === zone && !zone.classList.contains("one") ? card.dataset.c : null;
+      ddMove(id, ddSel.k, ddSel.c, zone.dataset.z, before);
+    }
+  });
+  app.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && (e.target.classList.contains("dd-card") || e.target.classList.contains("mk"))) { e.preventDefault(); e.target.click(); }
+  });
+
+  /* Code prüfen: wie bisher, dazu fehlerspezifische Hinweise (it.fb) und Punkte */
+  function codeCheck(id, t, taskEl) {
+    var items = visibleItems(t).filter(function (it) { return it.type === "code" && it.checks; });
+    if (!items.length) return false;
+    var lines = [], all = true;
+    items.forEach(function (it) {
+      var src = (SB(id).a[aKey(t, it)] || "").replace(/\/\/[^\n]*/g, "");
+      it.checks.forEach(function (c) {
+        var ok = new RegExp(c.re, "m").test(src); if (c.not) ok = !ok; if (!ok) all = false;
+        lines.push((ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(ok ? c.ok : c.bad));
+      });
+      var open = (src.match(/{/g) || []).length, close = (src.match(/}/g) || []).length;
+      if (open !== close) { all = false; lines.push('<span class="bad">✗</span> ' + esc("Klammern: " + open + " öffnende und " + close + " schließende geschweifte Klammern.")); }
+      (it.fb || []).forEach(function (f) { try { if (new RegExp(f[0], "m").test(src)) { lines.push('<span class="fbk">  → ' + fmt(f[1]) + "</span>"); all = false; } } catch (e) { /* Muster ungültig */ } });
+    });
+    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">$ code-check (ohne Ausführung – testen Sie zusätzlich in BlueJ)</span>\n' + lines.join("\n") + "\n" +
+      (all ? '<span class="ok">Sieht gut aus.</span> Jetzt in BlueJ übersetzen und ausprobieren.' : '<span class="warn">Noch nicht vollständig.</span>') + "</div>";
+    if (all) ptSolved(id, t); else ptFailed(id, t);
+    return true;
+  }
+  /* Freie Antworten: „✓ Erledigt“ bringt wenige Punkte, wenn wirklich etwas dasteht */
+  ACT.ptfrei = function () {};
+  function ptFrei(id, t) {
+    if (ptKind(t) !== "frei") return;
+    var b = SB(id), pre = t.id + ".", len = 0;
+    Object.keys(b.a).forEach(function (k) { if (k.indexOf(pre) === 0 && typeof b.a[k] === "string") len += b.a[k].trim().length; });
+    if (len >= 15) ptSolved(id, t); else toast("Schreiben Sie zuerst Ihre Antwort auf.");
+  }
+
+  /* ---------- Anknüpfen anfangs eingeklappt (Einklappen statt Löschen) ---------- */
+  function sectionEinstieg(id, sh) {
+    var ein = (sh.einstieg || []).slice(0, D45() ? 1 : 3), cdt = cdtBox(id);
+    if (!ein.length && !cdt && !(sh.ichkann || []).length) return '<section class="block" id="' + id + '-E" hidden></section>';
+    var h = '<section class="block" id="' + id + '-E">' + sectionHead(id, "E", "Anknüpfen", "Was wissen Sie schon?", mins(id, sh, "E"));
+    var teile = [cdt ? "Code des Tages" : "", ein.length ? "Vorwissen" : "", (sh.ichkann || []).length ? "Selbsteinschätzung" : ""].filter(Boolean);
+    h += '<details class="sec ank" data-mem="ANK"' + (memOpen(id, "ANK") ? " open" : "") + '><summary><span class="ank-sum">▸ Anknüpfen öffnen</span> <span class="tier-note">' + esc(teile.join(" · ")) + "</span></summary>";
+    h += cdt;
+    if (ein.length) {
+      h += '<h3 class="sub"' + (cdt ? "" : ' style="margin-top:0"') + ">Vorwissen für heute " + pid(id + "-E-W") + '</h3><p style="margin-top:0">' + ES("Was brauchen Sie für das Problem? Beantworten Sie die Fragen zuerst allein. Vergleichen Sie dann mit Ihrer Sitznachbarin oder Ihrem Sitznachbarn.", "Welches Vorwissen brauchen Sie für das Problem? Beantworten Sie die Fragen zuerst allein und vergleichen Sie dann mit Ihrer Sitznachbarin oder Ihrem Sitznachbarn.") + "</p>";
+      if (sh.einstiegIntro) h += renderBlocks(id, sh.einstiegIntro);
+      h += renderTask(id, { id: "E", plain: true, items: ein, hints: [], solution: sh.einstiegLsg || null });
+    }
+    if (sh.ichkann && sh.ichkann.length) {
+      h += '<h3 class="sub">Wo stehen Sie? ' + pid(id + "-E-SE") + '</h3><p style="margin-top:0">' + ES("Schätzen Sie sich ehrlich ein. Danach bekommen Sie eine Empfehlung für die Aufgaben. Am Ende der Stunde schauen Sie noch einmal hin.", "Schätzen Sie sich ehrlich ein. Daraus ergibt sich Ihre Empfehlung für die Aufgaben. Am Ende der Stunde vergleichen Sie.") + "</p>";
+      h += selfAssess(id, sh, "pre");
+    }
+    return h + "</details></section>";
+  }
+
+  /* ---------- Inhaltsleiste mit „Ihr Stand“ (ein- und ausblendbar) ---------- */
+  var tocHtmlAlt = tocHtmlV8;
+  function tocHtml(id) { return ptPanel(id) + tocHtmlAlt(id); }
+
+  /* ---------- Exit-Ticket mit Punkten und Prüfcode ---------- */
+  function sectionReflexionExit(id) {
+    var b = SB(id), scorm = window.SCORM && SCORM.active(), rid = (reiheOf(id) || { r: {} }).r.id;
+    var h = ptSummary(id);
+    h += '<div class="exit-word"><p class="tier-note" style="margin-top:0">Das Exit-Ticket ist für <b>Ihre eigenen Unterlagen</b>: Speichern Sie es als Word-Datei oder kopieren Sie den Text. So können Sie später nachlesen, was Sie gelernt haben. Abgeben müssen Sie es nur, wenn Ihre Lehrkraft das möchte.</p>';
+    h += '<div class="item"><div class="q">Ihr Name (für die Datei):</div><input id="exitName" class="ans" value="' + esc(S.nm || (scorm && SCORM.studentName()) || "") + '" placeholder="Vorname Nachname" autocomplete="name"></div>';
+    h += '<div class="actions"><button class="btn primary" data-act="exitdoc">📄 Als Word-Datei speichern</button><button class="btn" data-act="exittext">📋 Als Text kopieren</button>' + (scorm ? '<button class="btn" data-act="exit">📨 in Moodle abgeben</button>' : "") +
+      (b.x ? '<span class="tier-note">✓ gesichert</span>' : "") + "</div>";
+    if (rid && !soloMode()) h += '<p class="tier-note" style="margin:10px 0 0">🔁 Später wiederholen: <a href="#wiederholen?r=' + esc(rid) + '">Merkkästen, Kernsätze und Code des Tages dieser Reihe</a></p>';
+    return h + "</div>";
+  }
+
+  /* ---------- Lehrerversion: Prüfcode nachrechnen ---------- */
+  ACT.pcheck = function () {
+    var g = function (x) { var e = document.getElementById(x); return e ? e.value : ""; };
+    var out = document.getElementById("pc-out"); if (!out) return;
+    var sid = g("pc-id").trim(), pct = parseInt(g("pc-pct"), 10), n = +g("pc-n");
+    out.innerHTML = sid && pct >= 0 ? "Erwarteter Prüfcode: <code class=\"pt-code\">" + pruefcode(sid, g("pc-name"), pct, n) + "</code>" : "Bitte Lerneinheit, Name und Prozent eintragen.";
+  };
+  function pcheckHtml() {
+    return '<section class="block"><div class="block-head"><h2>Prüfcode einer Belohnung nachrechnen</h2></div>' +
+      '<p class="tier-note">Name genau so, wie Moodle ihn zeigt (z. B. „Muster, Lea“). Groß- und Kleinschreibung, Leerzeichen und Komma spielen keine Rolle.</p>' +
+      '<div class="pc-grid"><label>Lerneinheit <input id="pc-id" class="ans" placeholder="12.1-E07"></label><label>Name <input id="pc-name" class="ans" placeholder="Muster, Lea"></label>' +
+      '<label>Prozent <input id="pc-pct" class="ans" type="number" min="0" max="100" placeholder="92"></label><label>Niveau <select id="pc-n" class="ans"><option value="1">Basis</option><option value="2" selected>Standard</option><option value="3">Experte</option></select></label></div>' +
+      '<div class="actions"><button class="btn primary" data-act="pcheck">Prüfcode berechnen</button><span id="pc-out"></span></div>' +
+      '<p class="tier-note">Belohnungsschwelle zurzeit: ' + BEL.schwelle + " % der Punkte im gewählten Niveau (einstellbar in <code>src/data/course.js</code> unter <code>belohnung</code>).</p></section>";
   }
 
   /* Word-Downloads nur anzeigen, wo die Dateien wirklich liegen (das Claude-Artefakt kann keine .docx ausliefern) */

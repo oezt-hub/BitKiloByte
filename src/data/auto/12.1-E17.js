@@ -78,8 +78,8 @@ window.CONTENT["12.1-E17"] = {
 },
 {
 "t": "code",
-"code": "public class Kundenprogramm {\n    public static void main(String[] args) {\n        Firmenkunde f1 = new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30);\n        Privatkunde p1 = new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true);\n\n        f1.anzeigen();                                                 // geerbte Methode\n        System.out.println(\"Zahlungsziel: \" + f1.getZahlungszielTage() + \" Tage\");   // eigene Methode\n        p1.anzeigen();                                                 // geerbte Methode\n        System.out.println(\"Newsletter: \" + p1.getNewsletter());      // eigene Methode\n    }\n}",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nZahlungsziel: 30 Tage\nKunde 201: Kim Schneider aus Bonn\nNewsletter: true"
+"code": "public class Kundenprogramm {\n    public static void main(String[] args) {\n        Firmenkunde f1 = new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30);\n        Privatkunde p1 = new Privatkunde(201, \"Kim Schneider\", \"Bonn\", true);\n\n        f1.anzeigen();                                                 // geerbte Methode\n        System.out.println(\"Zahlungsziel: \" + f1.getZahlungszielTage() + \" Tage\");   // eigene Methode\n        p1.anzeigen();                                                 // geerbte Methode\n        System.out.println(\"Newsletter: \" + p1.getNewsletter());      // eigene Methode\n    }\n}",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nZahlungsziel: 30 Tage\nKunde 201: Kim Schneider aus Bonn\nNewsletter: true"
 },
 {
 "t": "ul",
@@ -250,7 +250,7 @@ window.CONTENT["12.1-E17"] = {
 "nr": "4",
 "tier": "standard",
 "title": "Die Kundenklassen in BlueJ",
-"x": "Legen Sie das Projekt wheresoft4 an und tippen Sie die vier Klassen ein. Starten Sie das Programm. Ergänzen Sie in der main-Methode den Firmenkunden 102 „Zweirad Kettenblatt“ aus Dortmund mit 14 Tagen Zahlungsziel und lassen Sie ihn anzeigen. Notieren Sie die zusätzliche Ausgabezeile.",
+"x": "Legen Sie das Projekt wheresoft4 an und tippen Sie die vier Klassen ein. Starten Sie das Programm. Ergänzen Sie in der main-Methode den Firmenkunden 102 „Zweirad Brenner“ aus Dortmund mit 14 Tagen Zahlungsziel und lassen Sie ihn anzeigen. Notieren Sie die zusätzliche Ausgabezeile.",
 "items": [
 {
 "id": "f1",
@@ -265,8 +265,8 @@ window.CONTENT["12.1-E17"] = {
 },
 {
 "t": "code",
-"code": "Firmenkunde f2 = new Firmenkunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 14);\nf2.anzeigen();",
-"out": "Kunde 102: Zweirad Kettenblatt aus Dortmund"
+"code": "Firmenkunde f2 = new Firmenkunde(102, \"Zweirad Brenner\", \"Dortmund\", 14);\nf2.anzeigen();",
+"out": "Kunde 102: Zweirad Brenner aus Dortmund"
 }
 ]
 },
@@ -378,7 +378,7 @@ window.CONTENT["12.1-E17"] = {
 "nr": "8",
 "tier": "experte",
 "title": "Eine Methode der Unterklasse nutzt Geerbtes",
-"x": "Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“",
+"x": "Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Schmitz zahlt innerhalb von 30 Tagen.“",
 "items": [
 {
 "id": "a",
@@ -400,8 +400,8 @@ window.CONTENT["12.1-E17"] = {
 },
 {
 "t": "code",
-"code": "public void zeigeZahlungsinfo() {\n    System.out.println(this.getName() + \" zahlt innerhalb von \"\n            + this.zahlungszielTage + \" Tagen.\");\n}\nFirmenkunde f1 = new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30);\nf1.zeigeZahlungsinfo();",
-"out": "Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen."
+"code": "public void zeigeZahlungsinfo() {\n    System.out.println(this.getName() + \" zahlt innerhalb von \"\n            + this.zahlungszielTage + \" Tagen.\");\n}\nFirmenkunde f1 = new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30);\nf1.zeigeZahlungsinfo();",
+"out": "Bäckerei Schmitz zahlt innerhalb von 30 Tagen."
 },
 {
 "t": "p",

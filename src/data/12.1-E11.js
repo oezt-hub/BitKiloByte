@@ -725,7 +725,7 @@ window.CONTENT["12.1-E11"] = {
   }
  ],
  "reflexion": {
-  "q": "Welcher Fehler aus dem Angebot für Zweirad Kettenblatt wäre jetzt nicht mehr passiert, und warum?",
+  "q": "Welcher Fehler aus dem Angebot für Zweirad Brenner wäre jetzt nicht mehr passiert, und warum?",
   "a": "Der vergessene Stammkundenzuschlag: Der switch addiert für S automatisch einen Prozentpunkt."
  },
  "eigen": true,

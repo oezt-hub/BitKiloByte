@@ -45,7 +45,7 @@ window.ERGAENZUNG = {
   },
   "12.2-E01": {
     info: [{ after: 1, sec: { title: "Konsistenz: Daten ohne Widerspruch", blocks: [
-      { t: "p", x: "Ändert eine Kollegin den Ort der Bäckerei Sonnenschein nur in einer von drei Zeilen, widersprechen sich die Daten: Welcher Ort stimmt? Solche Daten nennt man **inkonsistent**." },
+      { t: "p", x: "Ändert eine Kollegin den Ort der Bäckerei Schmitz nur in einer von drei Zeilen, widersprechen sich die Daten: Welcher Ort stimmt? Solche Daten nennt man **inkonsistent**." },
       { t: "ul", items: ["**[[Redundanz]]:** Dieselbe Angabe ist mehrfach gespeichert.", "**[[Inkonsistenz]]:** Gespeicherte Daten widersprechen sich.", "**[[Konsistenz]]:** Die Daten sind widerspruchsfrei.", "Redundanz ist die Ursache, Inkonsistenz die Folge."] },
       { t: "box", kind: "merke", x: "Ziel jeder Datenbank: **Redundanzfreiheit und Konsistenz**. Jede Angabe steht nur einmal; eine Änderung erfolgt an genau einer Stelle; Widersprüche sind ausgeschlossen." }] } }],
     quiz: [{ type: "mc", q: "Zwei Zeilen nennen für denselben Kunden verschiedene Orte. Wie heißt das?", opts: ["Inkonsistenz", "Konsistenz", "Normalisierung", "Projektion"], a: [0], expl: "Die Daten widersprechen sich: inkonsistent." }]

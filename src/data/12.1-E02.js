@@ -86,7 +86,7 @@ window.CONTENT["12.1-E02"] = {
       [
        "`String`",
        "Text (in Anführungszeichen)",
-       "kunde: `\"Bäckerei Sonnenschein\"`"
+       "kunde: `\"Bäckerei Schmitz\"`"
       ],
       [
        "`boolean`",
@@ -235,7 +235,7 @@ window.CONTENT["12.1-E02"] = {
      "id": "b",
      "type": "mc",
      "lbl": "b",
-     "q": "Kunde „Bäckerei Sonnenschein“",
+     "q": "Kunde „Bäckerei Schmitz“",
      "opts": [
       "int",
       "double",

@@ -20,8 +20,8 @@ Object.assign(window.SPRACHE, {
   "12.1-E09": {
     A2: ["Ergänzen Sie die sieben Lücken.",
          "Vervollständigen Sie die sieben Lücken."],
-    A3: ["Schreiben Sie die Methoden aus dem Informationsteil in Ihre Klasse `Rechnung`. Löschen Sie die alte main-Methode aus der Klasse `Rechnung`. Erzeugen Sie mit Rechtsklick ein Objekt mit den Werten `1001`, `\"Bäckerei Sonnenschein\"`, `150.0`.",
-         "Ergänzen Sie Ihre Klasse `Rechnung` um die Methoden aus dem Informationsteil und entfernen Sie die bisherige main-Methode. Instanziieren Sie interaktiv ein Objekt mit den Argumenten `1001`, `\"Bäckerei Sonnenschein\"`, `150.0`."],
+    A3: ["Schreiben Sie die Methoden aus dem Informationsteil in Ihre Klasse `Rechnung`. Löschen Sie die alte main-Methode aus der Klasse `Rechnung`. Erzeugen Sie mit Rechtsklick ein Objekt mit den Werten `1001`, `\"Bäckerei Schmitz\"`, `150.0`.",
+         "Ergänzen Sie Ihre Klasse `Rechnung` um die Methoden aus dem Informationsteil und entfernen Sie die bisherige main-Methode. Instanziieren Sie interaktiv ein Objekt mit den Argumenten `1001`, `\"Bäckerei Schmitz\"`, `150.0`."],
     A4: ["Welchen Rechnungsbetrag haben die beiden Objekte nach jeder Zeile? Schreiben Sie es auf.",
          "Protokollieren Sie den Wert des Attributs rechnungsbetrag beider Objekte nach jeder Anweisung."],
     A5: ["Die Klasse `Rechnung` ist so geschrieben wie im Informationsteil. Im Testprogramm sind vier Fehler.",

@@ -1,7 +1,7 @@
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.2-E01"] = {
 "auto": true,
-"situation": "Die Buchhaltung der wheresoft GmbH führt alle Rechnungen in einer einzigen großen Liste in der Tabellenkalkulation. Letzte Woche ist die Bäckerei Sonnenschein umgezogen. Eine Kollegin hat den neuen Ort eingetragen, aber nicht in allen Zeilen. Jetzt steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Die Geschäftsführung will wissen, wie man Daten so speichert, dass das nicht mehr passieren kann.",
+"situation": "Die Buchhaltung der wheresoft GmbH führt alle Rechnungen in einer einzigen großen Liste in der Tabellenkalkulation. Letzte Woche ist die Bäckerei Schmitz umgezogen. Eine Kollegin hat den neuen Ort eingetragen, aber nicht in allen Zeilen. Jetzt steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Die Geschäftsführung will wissen, wie man Daten so speichert, dass das nicht mehr passieren kann.",
 "ziel": "Am Ende der Stunde können Sie erklären, was Redundanz ist und welche Fehler sie verursacht. Sie können die Begriffe Tabelle, Datensatz, Attribut, Primärschlüssel und Fremdschlüssel an einem Beispiel zeigen.",
 "einstieg": [
 {
@@ -48,7 +48,7 @@ window.CONTENT["12.2-E01"] = {
 "1001",
 "12.01.2027",
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln",
 "Kassensystem Start",
 "1",
@@ -58,7 +58,7 @@ window.CONTENT["12.2-E01"] = {
 "1001",
 "12.01.2027",
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln",
 "Schulung (1 Tag)",
 "2",
@@ -68,7 +68,7 @@ window.CONTENT["12.2-E01"] = {
 "1002",
 "15.01.2027",
 "102",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "Dortmund",
 "Barcode-Scanner",
 "3",
@@ -78,7 +78,7 @@ window.CONTENT["12.2-E01"] = {
 "1003",
 "28.01.2027",
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln",
 "Wartungsvertrag (1 Monat)",
 "12",
@@ -88,7 +88,7 @@ window.CONTENT["12.2-E01"] = {
 "1004",
 "03.02.2027",
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn",
 "Kassensystem Start",
 "1",
@@ -98,7 +98,7 @@ window.CONTENT["12.2-E01"] = {
 "1004",
 "03.02.2027",
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn",
 "Barcode-Scanner",
 "1",
@@ -113,14 +113,14 @@ window.CONTENT["12.2-E01"] = {
 "blocks": [
 {
 "t": "p",
-"x": "Der Name und der Ort der Bäckerei Sonnenschein stehen dreimal in der Liste. Dieselbe Information ist mehrfach gespeichert. Das nennt man **Redundanz**. Redundanz führt zu drei typischen Fehlern. Man nennt sie **Anomalien**."
+"x": "Der Name und der Ort der Bäckerei Schmitz stehen dreimal in der Liste. Dieselbe Information ist mehrfach gespeichert. Das nennt man **Redundanz**. Redundanz führt zu drei typischen Fehlern. Man nennt sie **Anomalien**."
 },
 {
 "t": "ul",
 "items": [
 "**Änderungsanomalie:** Die Bäckerei zieht nach Bonn. Der Ort muss in drei Zeilen geändert werden. Wird eine Zeile vergessen, widersprechen sich die Daten.",
 "**Einfügeanomalie:** Der neue Kunde Getränke Quelle hat noch keine Rechnung. Ohne Rechnungsnummer lässt er sich nicht sinnvoll in die Liste eintragen.",
-"**Löschanomalie:** Die Rechnung 1002 wird gelöscht. Damit verschwindet auch alles, was über den Kunden Zweirad Kettenblatt gespeichert war."
+"**Löschanomalie:** Die Rechnung 1002 wird gelöscht. Damit verschwindet auch alles, was über den Kunden Zweirad Brenner gespeichert war."
 ]
 },
 {
@@ -151,17 +151,17 @@ window.CONTENT["12.2-E01"] = {
 "rows": [
 [
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln"
 ],
 [
 "102",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "Dortmund"
 ],
 [
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn"
 ]
 ]
@@ -202,7 +202,7 @@ window.CONTENT["12.2-E01"] = {
 },
 {
 "t": "p",
-"x": "Der Ort der Bäckerei Sonnenschein steht jetzt nur noch einmal. In der Tabelle rechnung steht statt Firma und Ort nur noch die Kundennummer. Über diese Nummer findet man den Kunden in der Tabelle kunde. Eine Datenbank, die ihre Daten in verknüpften Tabellen speichert, heißt **relationale Datenbank**."
+"x": "Der Ort der Bäckerei Schmitz steht jetzt nur noch einmal. In der Tabelle rechnung steht statt Firma und Ort nur noch die Kundennummer. Über diese Nummer findet man den Kunden in der Tabelle kunde. Eine Datenbank, die ihre Daten in verknüpften Tabellen speichert, heißt **relationale Datenbank**."
 }
 ]
 },
@@ -279,7 +279,7 @@ window.CONTENT["12.2-E01"] = {
 "type": "field",
 "lbl": "a",
 "q": "Welche Angaben stehen mehrfach in der Liste? Nennen Sie drei Beispiele.",
-"sol": "Zum Beispiel: Firma und Ort der Bäckerei Sonnenschein (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal).",
+"sol": "Zum Beispiel: Firma und Ort der Bäckerei Schmitz (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal).",
 "accept": [
 "Zum Beispiel"
 ]
@@ -288,7 +288,7 @@ window.CONTENT["12.2-E01"] = {
 "id": "b",
 "type": "field",
 "lbl": "b",
-"q": "Die Bäckerei Sonnenschein zieht nach Bonn. In wie vielen Zeilen muss der Ort geändert werden?",
+"q": "Die Bäckerei Schmitz zieht nach Bonn. In wie vielen Zeilen muss der Ort geändert werden?",
 "sol": "In 3 Zeilen.",
 "accept": [
 "In 3 Zeilen"
@@ -298,7 +298,7 @@ window.CONTENT["12.2-E01"] = {
 "id": "c",
 "type": "field",
 "lbl": "c",
-"q": "Das Blumenhaus Tulpe heißt ab sofort „Blumenhaus Tulpe und Rose“. In wie vielen Zeilen muss die Firma geändert werden?",
+"q": "Das Blumenhaus Thelen heißt ab sofort „Blumenhaus Thelen“. In wie vielen Zeilen muss die Firma geändert werden?",
 "sol": "In 2 Zeilen.",
 "accept": [
 "In 2 Zeilen"
@@ -308,7 +308,7 @@ window.CONTENT["12.2-E01"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) Zum Beispiel: Firma und Ort der Bäckerei Sonnenschein (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal). b) In 3 Zeilen. c) In 2 Zeilen."
+"x": "a) Zum Beispiel: Firma und Ort der Bäckerei Schmitz (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal). b) In 3 Zeilen. c) In 2 Zeilen."
 }
 ]
 },
@@ -340,7 +340,7 @@ window.CONTENT["12.2-E01"] = {
 "type": "open",
 "lbl": "c",
 "q": "Nennen Sie zwei Attributwerte aus dem Datensatz mit der Kundennummer 103.",
-"sol": "Zwei der Werte 103, Blumenhaus Tulpe und Bonn."
+"sol": "Zwei der Werte 103, Blumenhaus Thelen und Bonn."
 },
 {
 "id": "d",
@@ -356,7 +356,7 @@ window.CONTENT["12.2-E01"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) 3 b) 3 c) Zwei der Werte 103, Blumenhaus Tulpe und Bonn. d) kundennr"
+"x": "a) 3 b) 3 c) Zwei der Werte 103, Blumenhaus Thelen und Bonn. d) kundennr"
 }
 ]
 },
@@ -446,7 +446,7 @@ window.CONTENT["12.2-E01"] = {
 "id": "b",
 "type": "field",
 "lbl": "b",
-"q": "Die Rechnung 1002 wird storniert, ihre Zeile wird gelöscht. Danach weiß niemand mehr, in welcher Stadt der Kunde Zweirad Kettenblatt sitzt.",
+"q": "Die Rechnung 1002 wird storniert, ihre Zeile wird gelöscht. Danach weiß niemand mehr, in welcher Stadt der Kunde Zweirad Brenner sitzt.",
 "sol": "Löschanomalie: Mit der Rechnung gehen die Kundendaten verloren.",
 "accept": [
 "Löschanomalie"
@@ -456,7 +456,7 @@ window.CONTENT["12.2-E01"] = {
 "id": "c",
 "type": "field",
 "lbl": "c",
-"q": "Das Blumenhaus Tulpe ändert seinen Namen. Ein Kollege ändert die Firma in der ersten Zeile der Rechnung 1004 und vergisst die zweite.",
+"q": "Das Blumenhaus Thelen ändert seinen Namen. Ein Kollege ändert die Firma in der ersten Zeile der Rechnung 1004 und vergisst die zweite.",
 "sol": "Änderungsanomalie: Die Änderung wurde nicht in allen Zeilen durchgeführt, die Daten widersprechen sich.",
 "accept": [
 "Änderungsanomalie"
@@ -521,16 +521,16 @@ window.CONTENT["12.2-E01"] = {
 "type": "field",
 "lbl": "a",
 "q": "Welche Firma hat die Rechnung 1004 erhalten?",
-"sol": "Blumenhaus Tulpe. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Tulpe.",
+"sol": "Blumenhaus Thelen. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Thelen.",
 "accept": [
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ]
 },
 {
 "id": "b",
 "type": "open",
 "lbl": "b",
-"q": "Welche Rechnungsnummern gehören zur Bäckerei Sonnenschein?",
+"q": "Welche Rechnungsnummern gehören zur Bäckerei Schmitz?",
 "sol": "1001 und 1003. Weg: Die Bäckerei hat die kundennr 101. Sie steht in der Tabelle rechnung in zwei Zeilen."
 },
 {
@@ -544,7 +544,7 @@ window.CONTENT["12.2-E01"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) Blumenhaus Tulpe. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Tulpe. b) 1001 und 1003. Weg: Die Bäckerei hat die kundennr 101. Sie steht in der Tabelle rechnung in zwei Zeilen. c) In der Tabelle kunde gibt es keinen Kunden mit der Nummer 999. Die Rechnung würde auf einen Kunden verweisen, den es nicht gibt. Der Wert eines Fremdschlüssels muss als Primärschlüssel in der anderen Tabelle vorkommen."
+"x": "a) Blumenhaus Thelen. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Thelen. b) 1001 und 1003. Weg: Die Bäckerei hat die kundennr 101. Sie steht in der Tabelle rechnung in zwei Zeilen. c) In der Tabelle kunde gibt es keinen Kunden mit der Nummer 999. Die Rechnung würde auf einen Kunden verweisen, den es nicht gibt. Der Wert eines Fremdschlüssels muss als Primärschlüssel in der anderen Tabelle vorkommen."
 }
 ]
 },

@@ -81,7 +81,7 @@ window.CONTENT["12.1-E01"] = {
       [
        "Objekt",
        "ein Exemplar nach dem Bauplan",
-       "die Rechnung 1001 an die Bäckerei Sonnenschein"
+       "die Rechnung 1001 an die Bäckerei Schmitz"
       ],
       [
        "Attribut",
@@ -91,7 +91,7 @@ window.CONTENT["12.1-E01"] = {
       [
        "Attributwert",
        "der Wert bei einem Objekt",
-       "\"Bäckerei Sonnenschein\""
+       "\"Bäckerei Schmitz\""
       ],
       [
        "Methode",
@@ -276,7 +276,7 @@ window.CONTENT["12.1-E01"] = {
      "id": "b",
      "type": "mc",
      "lbl": "b",
-     "q": "die Rechnung 1002 an Zweirad Kettenblatt",
+     "q": "die Rechnung 1002 an Zweirad Brenner",
      "opts": [
       "Klasse",
       "Objekt",
@@ -306,7 +306,7 @@ window.CONTENT["12.1-E01"] = {
      "id": "d",
      "type": "mc",
      "lbl": "d",
-     "q": "„Blumenhaus Tulpe“",
+     "q": "„Blumenhaus Thelen“",
      "opts": [
       "Klasse",
       "Objekt",

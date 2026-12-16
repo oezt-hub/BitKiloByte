@@ -164,9 +164,9 @@ window.CONTENT["12.1-A4"] = {
     },
     {
      "t": "code",
-     "code": "public class BuchTest\n{\n    public static void main(String[] args)\n    {\n        Kunde k1 = new Kunde(501, \"Bäckerei Sonnenschein\", \"Köln\");\n        Kunde k2 = new Kunde(502, \"Zweirad Kettenblatt\", \"Dortmund\");\n        Rechnungsbuch rb = new Rechnungsbuch();\n        rb.hinzufuegen(new Rechnung(1031, 238.0, k1));\n        rb.hinzufuegen(new Rechnung(1032, 462.32, k2));\n        rb.hinzufuegen(new Rechnung(1034, 308.21, k2));\n        System.out.println(\"Offen: \" + rb.summeOffen() + \" Euro\");\n        rb.bezahlen(1032);\n        rb.bezahlen(1099);\n        System.out.println(\"Offen: \" + rb.summeOffen() + \" Euro\");\n        rb.offeneFuerKunde(\"Zweirad Kettenblatt\");\n    }\n}",
+     "code": "public class BuchTest\n{\n    public static void main(String[] args)\n    {\n        Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");\n        Kunde k2 = new Kunde(502, \"Zweirad Brenner\", \"Dortmund\");\n        Rechnungsbuch rb = new Rechnungsbuch();\n        rb.hinzufuegen(new Rechnung(1031, 238.0, k1));\n        rb.hinzufuegen(new Rechnung(1032, 462.32, k2));\n        rb.hinzufuegen(new Rechnung(1034, 308.21, k2));\n        System.out.println(\"Offen: \" + rb.summeOffen() + \" Euro\");\n        rb.bezahlen(1032);\n        rb.bezahlen(1099);\n        System.out.println(\"Offen: \" + rb.summeOffen() + \" Euro\");\n        rb.offeneFuerKunde(\"Zweirad Brenner\");\n    }\n}",
      "title": "BuchTest.java",
-     "out": "Offen: 1008.53 Euro\nRechnung 1099 nicht gefunden.\nOffen: 546.21 Euro\n1034 | Zweirad Kettenblatt | 308.21 Euro | offen"
+     "out": "Offen: 1008.53 Euro\nRechnung 1099 nicht gefunden.\nOffen: 546.21 Euro\n1034 | Zweirad Brenner | 308.21 Euro | offen"
     },
     {
      "t": "p",
@@ -248,7 +248,7 @@ window.CONTENT["12.1-A4"] = {
       "Offen: 1008.53 Euro",
       "Rechnung 1099 nicht gefunden.",
       "Offen: 546.21 Euro",
-      "1034 | Zweirad Kettenblatt | 308.21 Euro | offen"
+      "1034 | Zweirad Brenner | 308.21 Euro | offen"
      ]
     },
     {
@@ -266,7 +266,7 @@ window.CONTENT["12.1-A4"] = {
    "solution": [
     {
      "t": "out",
-     "x": "Offen: 1008.53 Euro\nRechnung 1099 nicht gefunden.\nOffen: 546.21 Euro\n1034 | Zweirad Kettenblatt | 308.21 Euro | offen"
+     "x": "Offen: 1008.53 Euro\nRechnung 1099 nicht gefunden.\nOffen: 546.21 Euro\n1034 | Zweirad Brenner | 308.21 Euro | offen"
     },
     {
      "t": "p",
@@ -438,7 +438,7 @@ window.CONTENT["12.1-A4"] = {
      "id": "b",
      "type": "field",
      "lbl": "b",
-     "q": "Ergebnis für „Zweirad Kettenblatt“ vor bezahlen(1032)?",
+     "q": "Ergebnis für „Zweirad Brenner“ vor bezahlen(1032)?",
      "num": 770.53
     }
    ],

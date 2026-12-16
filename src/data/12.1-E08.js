@@ -1,163 +1,137 @@
 /* 12.1-E08 (erzeugt mit tools/reihen/r2.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E08"] = {
- "situation": "Die Position soll selbst rechnen.",
+ "situation": "Frau Roth will Punkte buchen und den Wert in Euro sehen.",
  "ziel": {
-  "e": "Am Ende der Stunde rechnet Ihre Position Netto, Brutto und Rabatt selbst aus.",
-  "s": "Am Ende der Stunde können Sie Methoden mit Rückgabewert und mit Parametern schreiben, aufrufen und ihr Ergebnis weiterverwenden.",
-  "f": "Am Ende der Stunde können Sie Methoden mit Parametern und Rückgabewerten implementieren und den Datenfluss zwischen Aufruf und Methode analysieren."
+  "e": "Am Ende der Lerneinheit können Sie einer Methode einen Wert mitgeben (Parameter). Sie können eine Methode schreiben, die ein Ergebnis zurückgibt.",
+  "s": "Am Ende der Lerneinheit können Sie Methoden mit Parametern und mit Rückgabewert schreiben und beim Aufruf Argument, Parameter und Rückgabewert unterscheiden."
  },
  "ichkann": [
-  "Ich kann eine Methode mit [[Rückgabewert]] schreiben (`return`).",
-  "Ich kann [[Parameter]] und [[Argument]] unterscheiden.",
-  "Ich kann das Ergebnis einer Methode in einer Variablen speichern oder ausgeben."
+  "Ich kann einer Methode beim Aufruf einen Wert mitgeben: `k1.gutschreiben(200);`",
+  "Ich kann eine Methode mit `return` schreiben.",
+  "Ich kann Parameter und Argument unterscheiden."
  ],
  "begriffe": [
-  "Rückgabewert",
   "Parameter",
   "Argument",
+  "Rückgabewert",
   "Methode"
  ],
  "einstieg": [
   {
    "id": "a",
-   "type": "predict",
+   "type": "mc",
    "lbl": "a",
-   "q": "Position p = new Position(\"Etikettenrolle\", 10, 4.5); p.anzeigen(); – Was erscheint?",
-   "lines": [
-    "10 x Etikettenrolle zu je 4.5 Euro"
+   "q": {
+    "e": "Was macht `k1.anzeigen();`?",
+    "s": "Was bewirkt der Aufruf `k1.anzeigen();`?",
+    "f": "Was bewirkt der Aufruf `k1.anzeigen();`?"
+   },
+   "opts": [
+    "Das Objekt k1 führt seine Methode anzeigen aus.",
+    "Es erzeugt ein neues Konto.",
+    "Es löscht das Konto k1."
+   ],
+   "a": [
+    0
    ]
   },
   {
    "id": "b",
-   "type": "field",
+   "type": "open",
    "lbl": "b",
-   "q": "Wie viel Euro netto kosten 10 Etikettenrollen zu je 4,50 €?",
-   "num": 45
+   "q": {
+    "e": "Zweirad Brenner bekommt 200 Punkte für eine Schulung. Café Morgenrot bekommt 25 Punkte. Warum reicht dafür eine Methode wie willkommensbonusGeben() nicht?",
+    "s": "Zweirad Brenner soll 200 Punkte für eine Schulung bekommen, Café Morgenrot 25 Punkte für eine Bestellung. Warum reicht dafür eine Methode wie willkommensbonusGeben() nicht aus?",
+    "f": "Zweirad Brenner soll 200 Punkte für eine Schulung bekommen, Café Morgenrot 25 Punkte für eine Bestellung. Warum reicht dafür eine Methode wie willkommensbonusGeben() nicht aus?"
+   }
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) 10 x Etikettenrolle zu je 4.5 Euro",
-    "b) 45 Euro"
+    "a) Das Objekt k1 führt seine Methode anzeigen aus.",
+    "b) willkommensbonusGeben() bucht immer genau 50 Punkte. Die Anzahl muss sich aber jedes Mal ändern lassen."
    ]
   }
  ],
  "info": [
   {
-   "title": "Methoden mit Rückgabewert",
+   "title": "Parameter: einer Methode einen Wert mitgeben",
    "blocks": [
-    {
-     "t": "code",
-     "code": "public double berechneNetto()\n{\n    return menge * einzelpreis;\n}"
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "e": "Statt `void` steht der **Datentyp des Ergebnisses**: `double`.",
-       "s": "Statt `void` steht der **Rückgabetyp**: Die Methode liefert ein Ergebnis vom Typ `double`.",
-       "f": "Der Rückgabetyp `double` ersetzt `void`."
-      },
-      {
-       "e": "`return` gibt das Ergebnis zurück. Danach ist die Methode fertig.",
-       "s": "`return` liefert das Ergebnis an die Aufrufstelle und beendet die Methode.",
-       "f": "`return` übergibt den Wert an den Aufrufer und beendet die Methode."
-      }
-     ]
-    },
-    {
-     "t": "code",
-     "code": "double n = p1.berechneNetto();\nSystem.out.println(\"Netto: \" + n + \" Euro\");\nSystem.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");",
-     "title": "Aufruf in main",
-     "out": "Netto: 388.5 Euro\nNetto: 388.5 Euro"
-    },
-    {
-     "t": "box",
-     "kind": "merke",
-     "x": {
-      "e": "Eine Methode mit Rückgabewert liefert ein Ergebnis. Man speichert es in einer Variablen oder gibt es direkt aus.",
-      "s": "Eine Methode mit Rückgabewert **liefert ein Ergebnis**. Der Aufruf steht dort, wo man den Wert braucht: in einer Zuweisung, einer Rechnung oder einer Ausgabe.",
-      "f": "Der Aufruf einer Methode mit Rückgabewert ist ein Ausdruck und kann überall stehen, wo ein Wert dieses Typs erwartet wird."
-     }
-    }
-   ]
-  },
-  {
-   "title": "Eine Methode nutzt eine andere",
-   "blocks": [
-    {
-     "t": "code",
-     "code": "public double berechneBrutto()\n{\n    return Math.round(berechneNetto() * 1.19 * 100) / 100.0;\n}"
-    },
     {
      "t": "p",
      "x": {
-      "e": "`berechneBrutto()` benutzt `berechneNetto()`. So steht die Netto-Rechnung nur an einer Stelle.",
-      "s": "`berechneBrutto()` ruft `berechneNetto()` auf und rundet auf Cent (wie in Reihe 1). Die Netto-Rechnung steht nur an einer Stelle – ändert sie sich, stimmt auch das Brutto.",
-      "f": "Die Wiederverwendung von `berechneNetto()` vermeidet Redundanz; das Ergebnis wird kaufmännisch auf Cent gerundet."
+      "e": "Die Methode `gutschreiben` soll verschieden viele Punkte buchen. Die Anzahl gibt man beim Aufruf mit. In der Methode heißt dieser Wert **Parameter**.",
+      "s": "Die Methode `gutschreiben` soll beliebig viele Punkte buchen. Die Anzahl gibt man beim Aufruf mit. Im Methodenkopf steht dafür ein **Parameter**: eine Variable mit Datentyp und Name.",
+      "f": "Die Methode `gutschreiben` soll beliebig viele Punkte buchen. Die Anzahl gibt man beim Aufruf mit. Im Methodenkopf steht dafür ein **Parameter**: eine Variable mit Datentyp und Name."
      }
-    }
-   ]
-  },
-  {
-   "title": "Parameter: Werte an eine Methode übergeben",
-   "blocks": [
-    {
-     "t": "code",
-     "code": "public double berechneRabatt(double prozent)\n{\n    double rabatt = berechneNetto() * prozent / 100;\n    return Math.round(rabatt * 100) / 100.0;\n}"
     },
     {
-     "t": "ul",
-     "items": [
-      {
-       "e": "`prozent` ist ein **Parameter**: ein Platzhalter für einen Wert von außen.",
-       "s": "`double prozent` ist ein **Parameter**: eine Variable, die beim Aufruf einen Wert bekommt.",
-       "f": "Der **formale Parameter** `prozent` ist eine lokale Variable der Methode."
-      },
-      {
-       "e": "Beim Aufruf schreibt man den Wert in die Klammer: `p1.berechneRabatt(3)`. Die 3 ist das **Argument**.",
-       "s": "Beim Aufruf steht der Wert in der Klammer: `p1.berechneRabatt(3)`. Die 3 ist das **Argument**.",
-       "f": "Beim Aufruf wird das **Argument** (aktueller Parameter) an den Parameter übergeben."
-      }
-     ]
+     "t": "code",
+     "code": "public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }",
+     "title": "in Bonuskonto"
+    },
+    {
+     "t": "code",
+     "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(200);\nk1.anzeigen();",
+     "title": "in main",
+     "out": "Zweirad Brenner: 540 Punkte"
     },
     {
      "t": "table",
      "head": [
-      "**Aufruf**",
-      "**prozent**",
-      "**Ergebnis** (Netto 388,50 €)"
+      "**Begriff**",
+      "**Wo?**",
+      "**Beispiel**"
      ],
      "rows": [
       [
-       "`p1.berechneRabatt(2)`",
-       "2.0",
-       "7.77"
+       "Parameter",
+       "im Methodenkopf",
+       "`int anzahl`"
       ],
       [
-       "`p1.berechneRabatt(3)`",
-       "3.0",
-       "11.66"
+       "Argument",
+       "beim Aufruf",
+       "`200` in `k1.gutschreiben(200);`"
       ]
      ]
     },
     {
      "t": "box",
-     "kind": "achtung",
+     "kind": "merke",
      "x": {
-      "e": "Anzahl, Reihenfolge und Datentyp der Argumente müssen zu den Parametern passen.",
-      "s": "Anzahl, Reihenfolge und Datentypen der Argumente müssen zu den Parametern passen. `p1.berechneRabatt()` ohne Argument ist ein Fehler.",
-      "f": "Argumentliste und Parameterliste müssen in Anzahl, Reihenfolge und Typ kompatibel sein."
+      "e": "Beim Aufruf wird das **Argument** in den **Parameter** kopiert. Aus `k1.gutschreiben(200);` wird in der Methode `anzahl = 200`.",
+      "s": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl.",
+      "f": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl."
      }
     }
    ]
   },
   {
-   "title": "Zwei Arten von Methoden und das Klassendiagramm",
+   "title": "Rückgabewert: eine Methode liefert ein Ergebnis",
    "blocks": [
+    {
+     "t": "p",
+     "x": {
+      "e": "10 Punkte sind 1 Euro wert. Die Methode `berechneWert()` rechnet den Wert aus und gibt ihn mit `return` zurück.",
+      "s": "10 Punkte sind 1 Euro wert. Die Methode `berechneWert()` berechnet den Wert in Euro und liefert ihn mit `return` an die Aufrufstelle zurück. Statt `void` steht im Kopf der **Rückgabetyp** `double`.",
+      "f": "10 Punkte sind 1 Euro wert. Die Methode `berechneWert()` berechnet den Wert in Euro und liefert ihn mit `return` an die Aufrufstelle zurück. Statt `void` steht im Kopf der **Rückgabetyp** `double`."
+     }
+    },
+    {
+     "t": "code",
+     "code": "public double berechneWert()\n    {\n        return punkte / 10.0;\n    }",
+     "title": "in Bonuskonto"
+    },
+    {
+     "t": "code",
+     "code": "double wert = k1.berechneWert();\nSystem.out.println(\"Wert: \" + wert + \" Euro\");",
+     "title": "in main",
+     "out": "Wert: 54.0 Euro"
+    },
     {
      "t": "table",
      "head": [
@@ -168,12 +142,12 @@ window.CONTENT["12.1-E08"] = {
      "rows": [
       [
        "Beispiel",
-       "`anzeigen()`",
-       "`berechneNetto()`"
+       "`gutschreiben(int anzahl)`",
+       "`berechneWert()`"
       ],
       [
        "tut …",
-       "etwas (zum Beispiel ausgeben)",
+       "etwas (Punkte buchen)",
        "rechnet und liefert ein Ergebnis"
       ],
       [
@@ -183,27 +157,58 @@ window.CONTENT["12.1-E08"] = {
       ],
       [
        "Aufruf",
-       "`p1.anzeigen();`",
-       "`double n = p1.berechneNetto();`"
+       "`k1.gutschreiben(200);`",
+       "`double wert = k1.berechneWert();`"
       ]
      ]
     },
     {
+     "t": "box",
+     "kind": "achtung",
+     "x": {
+      "e": "`punkte / 10` rechnet mit ganzen Zahlen: 345 / 10 ergibt 34. Schreiben Sie `10.0`, dann ergibt es 34.5.",
+      "s": "Zwei ganze Zahlen teilt Java ganzzahlig: `345 / 10` ergibt 34. Mit `punkte / 10.0` entsteht die Kommazahl 34.5.",
+      "f": "Zwei ganze Zahlen teilt Java ganzzahlig: `345 / 10` ergibt 34. Mit `punkte / 10.0` entsteht die Kommazahl 34.5."
+     }
+    }
+   ]
+  },
+  {
+   "title": "Punkte einlösen",
+   "blocks": [
+    {
+     "t": "p",
+     "x": {
+      "e": "Kunden können Punkte einlösen. Dann werden Punkte abgezogen. Auch hier gibt man die Anzahl mit.",
+      "s": "Kunden lösen Punkte gegen Schulungsstunden oder Gutscheine ein. Die Methode `einloesen(int anzahl)` zieht die Punkte ab – wieder mit einem Parameter.",
+      "f": "Kunden lösen Punkte gegen Schulungsstunden oder Gutscheine ein. Die Methode `einloesen(int anzahl)` zieht die Punkte ab – wieder mit einem Parameter."
+     }
+    },
+    {
+     "t": "code",
+     "code": "public void einloesen(int anzahl)\n    {\n        punkte = punkte - anzahl;\n    }",
+     "title": "in Bonuskonto"
+    },
+    {
+     "t": "box",
+     "kind": "achtung",
+     "x": "Diese Methode prüft noch nichts. Wer mehr einlöst, als da ist, landet im Minus – genau wie bei Blumenhaus Thelen. Das lösen wir in der nächsten Lerneinheit."
+    },
+    {
      "t": "uml",
-     "name": "Position",
+     "name": "Bonuskonto",
      "attrs": [
-      "- artikel : String",
-      "- menge : int",
-      "- einzelpreis : double"
+      "- kunde : String",
+      "- punkte : int"
      ],
      "meths": [
-      "+ Position(artikel : String, menge : int, einzelpreis : double)",
+      "+ Bonuskonto(kunde : String, punkte : int)",
       "+ anzeigen() : void",
-      "+ berechneNetto() : double",
-      "+ berechneBrutto() : double",
-      "+ berechneRabatt(prozent : double) : double"
+      "+ gutschreiben(anzahl : int) : void",
+      "+ berechneWert() : double",
+      "+ einloesen(anzahl : int) : void"
      ],
-     "cap": "Klasse Position mit rechnenden Methoden"
+     "cap": "Klasse Bonuskonto mit Parametern und Rückgabewert"
     }
    ]
   }
@@ -213,68 +218,43 @@ window.CONTENT["12.1-E08"] = {
    "id": "A1",
    "nr": "1",
    "tier": "basis",
-   "title": "Parameter oder Argument?",
-   "min": 4,
+   "title": "Parameter und Argument finden",
+   "min": 3,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "Kopf: `public double berechneRabatt(double prozent)`. Aufruf: `p1.berechneRabatt(5)`.",
-    "s": "Methodenkopf: `public double berechneRabatt(double prozent)`, Aufruf: `p1.berechneRabatt(5)`.",
-    "f": "Gegeben sind Methodenkopf `public double berechneRabatt(double prozent)` und Aufruf `p1.berechneRabatt(5)`."
+    "e": "Markieren Sie den Parameter im Methodenkopf und das Argument im Aufruf.",
+    "s": "Markieren Sie im Methodenkopf den Parameter und im Aufruf das Argument.",
+    "f": "Markieren Sie im Methodenkopf den Parameter und im Aufruf das Argument."
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "`prozent` ist …",
-     "opts": [
-      "der Parameter",
-      "das Argument",
-      "der Rückgabewert"
-     ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "`5` ist …",
-     "opts": [
-      "der Parameter",
-      "das Argument",
-      "der Rückgabewert"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "Der Rückgabetyp ist …",
-     "opts": [
-      "double",
-      "void",
-      "prozent"
-     ],
-     "a": [
-      0
-     ]
+     "type": "mark",
+     "lbl": null,
+     "q": null,
+     "code": "public void gutschreiben(int ⟪anzahl⟫)\n{\n    punkte = punkte + anzahl;\n}\n\n// in main:\nk1.gutschreiben(⟪200⟫);",
+     "fb": {
+      "anzahl": "Hier wird der Parameter nur benutzt. Gesucht ist die Stelle, wo er festgelegt wird: im Methodenkopf.",
+      "punkte": "punkte ist ein Attribut, kein Parameter.",
+      "int": "int ist der Datentyp. Markieren Sie den Namen des Parameters.",
+      "gutschreiben": "Das ist der Name der Methode.",
+      "k1": "k1 ist das Objekt, an dem die Methode aufgerufen wird."
+     },
+     "hilfe": "Klicken Sie zwei Stellen an: den Parameter und das Argument."
     }
    ],
-   "hints": [
-    "Parameter stehen im Methodenkopf, Argumente im Aufruf."
+   "tips": [
+    "Der Parameter steht im Methodenkopf in den Klammern. Das Argument steht beim Aufruf in den Klammern.",
+    "Im Kopf `gutschreiben(int anzahl)`: Datentyp `int`, Name `anzahl`. Markiert wird der Name.",
+    "Den Parameter haben Sie. Welcher Wert steht beim Aufruf `k1.gutschreiben(…)` in den Klammern?"
    ],
    "solution": [
     {
      "t": "p",
-     "x": "a) Parameter b) Argument c) double"
+     "x": "Parameter: `anzahl` im Methodenkopf. Argument: `200` beim Aufruf."
     }
    ]
   },
@@ -282,44 +262,122 @@ window.CONTENT["12.1-E08"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Ausgabe vorhersagen",
+   "title": "Lücken füllen: gutschreiben und berechneWert",
    "min": 5,
    "afb": "I",
    "vh": [
-    1
+    3
    ],
    "x": {
-    "e": "Was steht im Terminal?",
-    "s": "Was gibt das Programm aus?",
-    "f": "Bestimmen Sie die Ausgabe."
+    "e": "Ziehen Sie die passenden Bausteine in die Lücken. Nicht alle passen.",
+    "s": "Füllen Sie die Lücken mit den passenden Bausteinen. Einige Bausteine sind Ablenker.",
+    "f": "Füllen Sie die Lücken mit den passenden Bausteinen. Einige Bausteine sind Ablenker."
    },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "Position p = new Position(\"Etikettenrolle\", 10, 4.5);\nSystem.out.println(p.berechneNetto());\nSystem.out.println(p.berechneBrutto());\nSystem.out.println(p.berechneRabatt(2));",
-     "title": "in main"
-    }
-   ],
    "items": [
     {
      "id": "a",
-     "type": "predict",
-     "q": "Ausgabe:",
-     "lines": [
-      "45.0",
-      "53.55",
-      "0.9"
-     ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "int"
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "anzahl"
+       ],
+       "one": true
+      },
+      {
+       "id": "g2",
+       "want": [
+        "double"
+       ],
+       "one": true
+      },
+      {
+       "id": "g3",
+       "want": [
+        "return"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "int"
+      },
+      {
+       "id": "c1",
+       "x": "anzahl"
+      },
+      {
+       "id": "c2",
+       "x": "double"
+      },
+      {
+       "id": "c3",
+       "x": "return"
+      },
+      {
+       "id": "d0",
+       "x": "void",
+       "why": "void heißt: nichts zurück. berechneWert() liefert aber einen Wert."
+      },
+      {
+       "id": "d1",
+       "x": "200",
+       "why": "200 ist ein Argument beim Aufruf. Im Methodenrumpf steht der Name des Parameters."
+      },
+      {
+       "id": "d2",
+       "x": "String",
+       "why": "Punkte sind ganze Zahlen: int."
+      },
+      {
+       "id": "d3",
+       "x": "println",
+       "why": "println gibt nur etwas aus. Zurückgeben heißt return."
+      }
+     ],
+     "code": "public void gutschreiben(⟦g0⟧ anzahl)\n{\n    punkte = punkte + ⟦g1⟧;\n}\n\npublic ⟦g2⟧ berechneWert()\n{\n    ⟦g3⟧ punkte / 10.0;\n}"
     }
    ],
-   "hints": [
-    "10 · 4,5 = 45. Brutto: 45 · 1,19 = 53,55.",
-    "2 % von 45 sind 0,90 – Java schreibt 0.9."
+   "tips": [
+    "Ein Parameter braucht einen Datentyp. Eine Methode mit Ergebnis braucht einen Rückgabetyp und return.",
+    [
+     {
+      "t": "p",
+      "x": "Zwei Lücken sind schon gefüllt:"
+     },
+     {
+      "t": "code",
+      "code": "public void gutschreiben(int anzahl)\n{\n    punkte = punkte + ___;\n}\n\npublic ___ berechneWert()\n{\n    return punkte / 10.0;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Nur noch eine Lücke ist offen. Welcher Typ hat das Ergebnis 54.0?"
+     },
+     {
+      "t": "code",
+      "code": "public ___ berechneWert()"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "out",
-     "x": "45.0\n53.55\n0.9"
+     "t": "code",
+     "code": "public void gutschreiben(int anzahl)\n{\n    punkte = punkte + anzahl;\n}\n\npublic double berechneWert()\n{\n    return punkte / 10.0;\n}"
     }
    ]
   },
@@ -327,102 +385,216 @@ window.CONTENT["12.1-E08"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Lückencode: die Position rechnet",
+   "title": "Buchen und Wert ausgeben",
    "min": 5,
    "afb": "I",
    "vh": [
     3
    ],
-   "produkt": true,
    "x": {
-    "e": "Füllen Sie die Lücken.",
-    "s": "Ergänzen Sie die Lücken.",
-    "f": "Vervollständigen Sie die Methoden."
+    "e": "Zweirad Brenner hat 340 Punkte und bekommt 200 dazu. Danach soll der Wert erscheinen. Bauen Sie main aus den Bausteinen.",
+    "s": "Zweirad Brenner hat 340 Punkte und bekommt 200 Punkte für eine Schulung. Danach soll der Wert in Euro erscheinen. Setzen Sie main aus den Bausteinen zusammen.",
+    "f": "Zweirad Brenner hat 340 Punkte und bekommt 200 Punkte für eine Schulung. Danach soll der Wert in Euro erscheinen. Setzen Sie main aus den Bausteinen zusammen."
    },
    "items": [
     {
      "id": "a",
-     "type": "gaps",
-     "code": "public ⟦⟧ berechneNetto()\n{\n    ⟦⟧ menge * einzelpreis;\n}\n\npublic double berechneBrutto()\n{\n    return Math.round(⟦⟧ * 1.19 * 100) / 100.0;\n}",
-     "gaps": [
-      [
-       "double"
-      ],
-      [
-       "return"
-      ],
-      [
-       "berechneNetto()"
-      ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "main-Methode",
+       "head": "public static void main(String[] args)\n{",
+       "foot": "}",
+       "want": [
+        "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);",
+        "k1.gutschreiben(200);",
+        "double wert = k1.berechneWert();",
+        "System.out.println(\"Wert: \" + wert + \" Euro\");"
+       ],
+       "ord": true,
+       "ordWhy": "Erst buchen, dann den Wert berechnen und ausgeben.",
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);"
+      },
+      {
+       "id": "p1",
+       "x": "k1.gutschreiben(200);"
+      },
+      {
+       "id": "p2",
+       "x": "double wert = k1.berechneWert();"
+      },
+      {
+       "id": "p3",
+       "x": "System.out.println(\"Wert: \" + wert + \" Euro\");"
+      },
+      {
+       "id": "d0",
+       "x": "k1.gutschreiben();",
+       "why": "gutschreiben braucht ein Argument: Wie viele Punkte? `k1.gutschreiben(200);`"
+      },
+      {
+       "id": "d1",
+       "x": "int wert = k1.berechneWert();",
+       "why": "berechneWert() liefert eine Kommazahl. Die Variable braucht den Typ double."
+      },
+      {
+       "id": "d2",
+       "x": "k1.berechneWert(200);",
+       "why": "berechneWert() hat keinen Parameter. Die Klammern bleiben leer."
+      }
      ]
     }
    ],
-   "hints": [
-    "Das Ergebnis ist eine Kommazahl.",
-    "Brutto nutzt die Netto-Methode."
+   "tips": [
+    "Ablauf: Konto erzeugen → Punkte buchen → Wert berechnen und speichern → ausgeben.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(___);\n___ wert = k1.berechneWert();\nSystem.out.println(\"Wert: \" + wert + \" Euro\");"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welcher Datentyp passt zum Ergebnis von berechneWert()?"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(200);\n___ wert = k1.berechneWert();\nSystem.out.println(\"Wert: \" + wert + \" Euro\");"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public double berechneNetto()\n{\n    return menge * einzelpreis;\n}\n\npublic double berechneBrutto()\n{\n    return Math.round(berechneNetto() * 1.19 * 100) / 100.0;\n}"
+     "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(200);\ndouble wert = k1.berechneWert();\nSystem.out.println(\"Wert: \" + wert + \" Euro\");",
+     "title": "in main",
+     "out": "Wert: 54.0 Euro"
     }
    ]
   },
   {
    "id": "A4",
    "nr": "4",
-   "tier": "standard",
-   "title": "Wertetabelle",
-   "min": 6,
-   "afb": "II",
+   "tier": "basis",
+   "title": "Bonuskonto erweitern in BlueJ",
+   "min": 10,
+   "afb": "I",
    "vh": [
-    1
+    3
    ],
+   "pc": true,
+   "produkt": true,
    "x": {
-    "e": "Eine Position hat 400 Euro netto. Füllen Sie die Tabelle für die drei Aufrufe aus.",
-    "s": "Eine Position hat 400 Euro netto (4 · 100 €). Füllen Sie die Tabelle für die drei Aufrufe von `berechneRabatt` aus.",
-    "f": "Ermitteln Sie für die drei Aufrufe Parameterwert, Zwischenergebnis und Rückgabewert (Netto: 400 €)."
+    "e": "Ergänzen Sie in Bonuskonto `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ: Rechtsklick auf das Konto → gutschreiben, dann berechneWert.",
+    "s": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ per Rechtsklick: erst 200 Punkte gutschreiben, dann den Wert berechnen.",
+    "f": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ per Rechtsklick: erst 200 Punkte gutschreiben, dann den Wert berechnen."
    },
    "items": [
     {
-     "id": "a",
-     "type": "trace",
-     "head": [
-      "Aufruf",
-      "prozent",
-      "rabatt",
-      "Rückgabewert"
+     "id": "c",
+     "type": "code",
+     "q": "Ihre neuen Methoden:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+void\\s+gutschreiben\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "ok": "gutschreiben(int …)",
+       "bad": "public void gutschreiben(int anzahl)"
+      },
+      {
+       "re": "punkte\\s*=\\s*punkte\\s*\\+\\s*\\w+\\s*;|punkte\\s*\\+=\\s*\\w+\\s*;",
+       "ok": "Punkte werden addiert",
+       "bad": "punkte = punkte + anzahl;"
+      },
+      {
+       "re": "public\\s+double\\s+berechneWert\\s*\\(\\s*\\)",
+       "ok": "berechneWert() mit Rückgabetyp double",
+       "bad": "public double berechneWert()"
+      },
+      {
+       "re": "return\\s+punkte\\s*/\\s*10\\.0\\s*;",
+       "ok": "return mit 10.0",
+       "bad": "return punkte / 10.0;"
+      }
      ],
-     "rows": [
+     "fb": [
       [
-       "berechneRabatt(2)",
-       "2.0",
-       "8.0",
-       "8.0"
+       "public\\s+void\\s+berechneWert",
+       "berechneWert() liefert einen Wert. Statt `void` steht dort `double`."
       ],
       [
-       "berechneRabatt(3)",
-       "3.0",
-       "12.0",
-       "12.0"
+       "return\\s+punkte\\s*/\\s*10\\s*;",
+       "`punkte / 10` rechnet mit ganzen Zahlen: 345 / 10 ergibt 34. Schreiben Sie `10.0`."
       ],
       [
-       "berechneRabatt(5)",
-       "5.0",
-       "20.0",
-       "20.0"
+       "gutschreiben\\s*\\(\\s*\\)",
+       "Der Methodenkopf braucht einen Parameter: `gutschreiben(int anzahl)`."
+      ],
+      [
+       "println\\s*\\(\\s*punkte\\s*/",
+       "berechneWert() soll den Wert zurückgeben, nicht ausgeben: `return punkte / 10.0;`"
       ]
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ erledigt:",
+     "list": [
+      "Konto „Zweirad Brenner“, 340 erzeugt",
+      "gutschreiben(200) aufgerufen",
+      "berechneWert() zeigt 54.0"
      ]
     }
    ],
-   "hints": [
-    "rabatt = 400 · prozent / 100.",
-    "Aus der ganzen Zahl 2 wird im Parameter die Kommazahl 2.0."
+   "tips": [
+    "Die beiden Methoden stehen in der Information. Sie kommen unter anzeigen(), vor die letzte Klammer.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public void gutschreiben(int anzahl)\n{\n    punkte = ___;\n}\n\npublic ___ berechneWert()\n{\n    ___ punkte / 10.0;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig:"
+     },
+     {
+      "t": "code",
+      "code": "public void gutschreiben(int anzahl)\n{\n    punkte = punkte + anzahl;\n}\n\npublic double berechneWert()\n{\n    ___\n}"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "gutschreiben ist fertig wie in der Information. In berechneWert() fehlt noch die Zeile, die das Ergebnis zurückgibt."
+    }
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "8.0 · 12.0 · 20.0 – das Argument wird in den Parameter prozent kopiert."
+     "t": "code",
+     "code": "public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\npublic double berechneWert()\n    {\n        return punkte / 10.0;\n    }"
     }
    ]
   },
@@ -430,60 +602,84 @@ window.CONTENT["12.1-E08"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Fehlersuche",
+   "title": "Kontostand verfolgen",
    "min": 6,
    "afb": "II",
    "vh": [
-    4
+    1
    ],
    "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "e": "Was steht nach jeder Zeile in `punkte`? Was gibt die letzte Methode zurück?",
+    "s": "Verfolgen Sie den Wert von `punkte` nach jeder Anweisung und notieren Sie den Rückgabewert.",
+    "f": "Verfolgen Sie den Wert von `punkte` nach jeder Anweisung und notieren Sie den Rückgabewert."
    },
    "items": [
     {
      "id": "a",
-     "type": "bugs",
-     "lines": [
-      "public void berechneNetto()",
-      "{",
-      "    return menge * einzelpreis;",
-      "}",
-      "public double berechneRabatt(prozent)",
-      "{",
-      "    double rabatt = berechneNetto() * prozent / 100;",
-      "}",
-      "// in main:",
-      "double r = p1.berechneRabatt();"
+     "type": "trace",
+     "head": [
+      "Anweisung in main",
+      "punkte danach",
+      "Rückgabewert"
      ],
-     "errors": {
-      "1": "void, obwohl ein Wert zurückgegeben wird: double",
-      "5": "Datentyp des Parameters fehlt: double prozent",
-      "8": "return fehlt vor der schließenden Klammer",
-      "10": "Argument fehlt: p1.berechneRabatt(3)"
-     }
-    },
-    {
-     "id": "b",
-     "type": "open",
-     "lbl": null,
-     "q": "Notieren Sie die Korrekturen.",
-     "core": false
+     "rows": [
+      [
+       "Bonuskonto k = new Bonuskonto(\"Café Morgenrot\", 120);",
+       "120",
+       "=–"
+      ],
+      [
+       "k.gutschreiben(30);",
+       "150",
+       "=–"
+      ],
+      [
+       "k.einloesen(45);",
+       "105",
+       "=–"
+      ],
+      [
+       "double w = k.berechneWert();",
+       "105",
+       "10.5"
+      ]
+     ]
     }
    ],
-   "hints": [
-    "Passt der Rückgabetyp zum return?",
-    "Jeder Parameter braucht einen Datentyp. Jede Methode mit Rückgabetyp braucht ein return."
+   "tips": [
+    "gutschreiben addiert, einloesen zieht ab, berechneWert ändert nichts und rechnet nur.",
+    "Nach dem Konstruktor: 120. Nach gutschreiben(30): 150. Weiter geht es mit einloesen(45).",
+    "punkte: 120, 150, 105, 105. Wie viel Euro sind 105 Punkte (punkte / 10.0)?"
    ],
    "solution": [
     {
-     "t": "ul",
-     "items": [
-      "Zeile 1: `public double berechneNetto()`",
-      "Zeile 5: `double prozent`",
-      "Zeile 8: davor `return Math.round(rabatt * 100) / 100.0;`",
-      "Zeile 10: `p1.berechneRabatt(3)`"
+     "t": "table",
+     "head": [
+      "Anweisung",
+      "punkte",
+      "Rückgabe"
+     ],
+     "rows": [
+      [
+       "new … 120",
+       "120",
+       "–"
+      ],
+      [
+       "gutschreiben(30)",
+       "150",
+       "–"
+      ],
+      [
+       "einloesen(45)",
+       "105",
+       "–"
+      ],
+      [
+       "berechneWert()",
+       "105",
+       "10.5"
+      ]
      ]
     }
    ]
@@ -492,7 +688,7 @@ window.CONTENT["12.1-E08"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Die Position rechnet selbst",
+   "title": "Frau Roths Buchungen der Woche",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -501,60 +697,89 @@ window.CONTENT["12.1-E08"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `berechneNetto()`, `berechneBrutto()` und `berechneRabatt(double prozent)` in Ihre Klasse Position. Erweitern Sie PositionTest: Für die Barcode-Scanner (3 zu je 129,50 €) zeigt es Netto, Brutto und 3 % Rabatt.",
-    "s": "Ergänzen Sie in `Position` die Methoden `berechneNetto()`, `berechneBrutto()` und `berechneRabatt(double prozent)`. Erweitern Sie `PositionTest`: Für die Barcode-Scanner (3 zu je 129,50 €) gibt es Netto, Brutto und 3 % Rabatt aus.",
-    "f": "Implementieren Sie die drei Berechnungsmethoden und erweitern Sie die Testklasse um die Ausgabe für den Testfall 3 × 129,50 € mit 3 % Rabatt."
+    "e": "Schreiben Sie `BonusTest` für diese Buchungen: Zweirad Brenner hat 340 Punkte. Er bekommt 200 für eine Schulung und löst 100 ein. Zeigen Sie das Konto und den Wert an.",
+    "s": "Ergänzen Sie `einloesen(int anzahl)` (aus der Information) und schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an.",
+    "f": "Ergänzen Sie `einloesen(int anzahl)` (aus der Information) und schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Methoden und Ihr Testprogramm:",
+     "q": "Ihre Klasse BonusTest:",
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+double\\s+berechneNetto\\s*\\(\\s*\\)",
-       "ok": "berechneNetto()",
-       "bad": "public double berechneNetto()"
+       "re": "new\\s+Bonuskonto\\s*\\(\\s*\"Zweirad Brenner\"\\s*,\\s*340\\s*\\)",
+       "ok": "Konto mit 340 Punkten",
+       "bad": "new Bonuskonto(\"Zweirad Brenner\", 340)"
       },
       {
-       "re": "public\\s+double\\s+berechneBrutto\\s*\\(\\s*\\)",
-       "ok": "berechneBrutto()",
-       "bad": "public double berechneBrutto()"
+       "re": "\\.gutschreiben\\s*\\(\\s*200\\s*\\)",
+       "ok": "200 Punkte gutgeschrieben",
+       "bad": "k1.gutschreiben(200);"
       },
       {
-       "re": "public\\s+double\\s+berechneRabatt\\s*\\(\\s*double\\s+\\w+\\s*\\)",
-       "ok": "berechneRabatt(double …)",
-       "bad": "public double berechneRabatt(double prozent)"
+       "re": "\\.einloesen\\s*\\(\\s*100\\s*\\)",
+       "ok": "100 Punkte eingelöst",
+       "bad": "k1.einloesen(100);"
       },
       {
-       "re": "return",
-       "ok": "return vorhanden",
-       "bad": "Methoden mit Rückgabetyp brauchen return."
-      },
-      {
-       "re": "berechneRabatt\\s*\\(\\s*3",
-       "ok": "Aufruf mit Argument 3",
-       "bad": "Aufruf: p1.berechneRabatt(3)"
+       "re": "\\.berechneWert\\s*\\(\\s*\\)",
+       "ok": "Wert berechnet",
+       "bad": "double wert = k1.berechneWert();"
       }
      ],
-     "out": "3 x Barcode-Scanner zu je 129.5 Euro\nNetto: 388.5 Euro\nBrutto: 462.32 Euro\nRabatt 3 %: 11.66 Euro"
+     "fb": [
+      [
+       "\\.gutschreiben\\s*\\(\\s*\\)",
+       "gutschreiben braucht ein Argument: `k1.gutschreiben(200);`"
+      ],
+      [
+       "int\\s+\\w+\\s*=\\s*\\w+\\.berechneWert",
+       "berechneWert() liefert double, nicht int."
+      ],
+      [
+       "^\\s*\\w+\\.berechneWert\\s*\\(\\s*\\)\\s*;",
+       "Das Ergebnis von berechneWert() geht so verloren. Speichern oder ausgeben Sie es."
+      ]
+     ],
+     "out": "Zweirad Brenner: 440 Punkte\nWert: 44.0 Euro"
     }
    ],
-   "hints": [
-    "Übernehmen Sie die Methoden aus der Information.",
-    "Ausgabe: System.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");"
+   "tips": [
+    "Vier Schritte: Konto erzeugen, gutschreiben, einloesen, dann anzeigen und den Wert ausgeben.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(___);\nk1.___(100);\nk1.anzeigen();\ndouble wert = ___;\nSystem.out.println(\"Wert: \" + wert + \" Euro\");"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Wie kommt der Wert in die Variable?"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.gutschreiben(200);\nk1.einloesen(100);\nk1.anzeigen();\ndouble wert = ___;\nSystem.out.println(\"Wert: \" + wert + \" Euro\");"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Die Buchungen stehen schon. Rufen Sie noch berechneWert() am Konto auf und speichern Sie das Ergebnis in einer double-Variablen."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class Position\n{\n    private String artikel;\n    private int menge;\n    private double einzelpreis;\n\n    public Position(String artikel, int menge, double einzelpreis)\n    {\n        this.artikel = artikel;\n        this.menge = menge;\n        this.einzelpreis = einzelpreis;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n    }\n\n    public double berechneNetto()\n    {\n        return menge * einzelpreis;\n    }\n\n    public double berechneBrutto()\n    {\n        return Math.round(berechneNetto() * 1.19 * 100) / 100.0;\n    }\n\n    public double berechneRabatt(double prozent)\n    {\n        double rabatt = berechneNetto() * prozent / 100;\n        return Math.round(rabatt * 100) / 100.0;\n    }\n}",
-     "title": "Position.java"
-    },
-    {
-     "t": "code",
-     "code": "Position p1 = new Position(\"Barcode-Scanner\", 3, 129.5);\np1.anzeigen();\nSystem.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");\nSystem.out.println(\"Brutto: \" + p1.berechneBrutto() + \" Euro\");\nSystem.out.println(\"Rabatt 3 %: \" + p1.berechneRabatt(3) + \" Euro\");",
-     "title": "in main von PositionTest"
+     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        k1.gutschreiben(200);\n        k1.einloesen(100);\n        k1.anzeigen();\n        double wert = k1.berechneWert();\n        System.out.println(\"Wert: \" + wert + \" Euro\");\n    }\n}",
+     "out": "Zweirad Brenner: 440 Punkte\nWert: 44.0 Euro"
     }
    ]
   },
@@ -562,17 +787,18 @@ window.CONTENT["12.1-E08"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Ist das eine Großposition?",
+   "title": "Reicht es für eine Schulung?",
    "min": 6,
    "afb": "III",
    "vh": [
+    2,
     3
    ],
    "pc": true,
    "x": {
-    "e": "Ab 1000 Euro netto ist eine Position groß. Schreiben Sie `istGrossposition()`. Sie gibt true oder false zurück.",
-    "s": "Ab 1000 Euro netto spricht Herr Brandt von einer Großposition. Schreiben Sie die Methode `istGrossposition()`, die true oder false zurückgibt.",
-    "f": "Implementieren Sie `istGrossposition()` mit Rückgabetyp boolean (Schwelle: 1000 € netto)."
+    "e": "Eine Schulungsstunde kostet 250 Punkte. Schreiben Sie `reichtFuer(int anzahl)`. Sie gibt `true` zurück, wenn genug Punkte da sind.",
+    "s": "Eine Schulungsstunde kostet 250 Punkte. Schreiben Sie die Methode `reichtFuer(int anzahl)`, die `true` liefert, wenn das Konto mindestens so viele Punkte hat, sonst `false`.",
+    "f": "Eine Schulungsstunde kostet 250 Punkte. Schreiben Sie die Methode `reichtFuer(int anzahl)`, die `true` liefert, wenn das Konto mindestens so viele Punkte hat, sonst `false`."
    },
    "items": [
     {
@@ -582,39 +808,66 @@ window.CONTENT["12.1-E08"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+boolean\\s+istGrossposition\\s*\\(\\s*\\)",
-       "ok": "Methodenkopf mit boolean",
-       "bad": "public boolean istGrossposition()"
+       "re": "public\\s+boolean\\s+reichtFuer\\s*\\(\\s*int\\s+\\w+\\s*\\)",
+       "ok": "Methodenkopf mit boolean und Parameter",
+       "bad": "public boolean reichtFuer(int anzahl)"
       },
       {
-       "re": "return\\s+[^;]*>=\\s*1000",
-       "ok": "Vergleich mit 1000",
-       "bad": "return berechneNetto() >= 1000;"
+       "re": "return\\s+punkte\\s*>=\\s*\\w+\\s*;",
+       "ok": "Vergleich mit >=",
+       "bad": "return punkte >= anzahl;"
       }
+     ],
+     "fb": [
+      [
+       "return\\s+punkte\\s*>\\s*\\w+",
+       "Mit > reicht es bei genau 250 Punkten nicht. „Mindestens“ heißt >=."
+      ]
      ]
     },
     {
      "id": "b",
      "type": "field",
      "lbl": "b",
-     "q": "Was liefert sie für 8 Barcode-Scanner zu je 129,50 €?",
+     "q": "Was liefert `k.reichtFuer(250)` bei einem Konto mit 250 Punkten?",
      "accept": [
       "true"
+     ],
+     "fb": [
+      [
+       "false",
+       "Bei genau 250 Punkten reicht es: 250 >= 250 ist true."
+      ]
      ]
     }
    ],
-   "hints": [
-    "Ein Vergleich wie `a >= b` ist selbst schon true oder false.",
-    "8 · 129,50 = 1036 Euro."
+   "tips": [
+    "Ein Vergleich wie `a >= b` ist selbst schon true oder false. Den kann man direkt zurückgeben.",
+    [
+     {
+      "t": "code",
+      "code": "public boolean reichtFuer(int anzahl)\n{\n    return ___;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Vergleichen Sie punkte mit anzahl. Welcher Vergleichsoperator bedeutet „mindestens“?"
+     },
+     {
+      "t": "code",
+      "code": "return punkte ___ anzahl;"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public boolean istGrossposition()\n{\n    return berechneNetto() >= 1000;\n}"
+     "code": "public boolean reichtFuer(int anzahl)\n{\n    return punkte >= anzahl;\n}"
     },
     {
      "t": "p",
-     "x": "b) true (1036.0 ≥ 1000)"
+     "x": "b) true"
     }
    ]
   },
@@ -622,17 +875,18 @@ window.CONTENT["12.1-E08"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Zahlbetrag mit Skonto",
+   "title": "Punkte übertragen",
    "min": 8,
    "afb": "III",
    "vh": [
+    2,
     3
    ],
    "pc": true,
    "x": {
-    "e": "Schreiben Sie `berechneZahlbetrag(double skontoProzent)`. Sie zieht den Skonto vom Brutto ab und rundet auf Cent.",
-    "s": "Schreiben Sie die Methode `berechneZahlbetrag(double skontoProzent)`: Sie zieht den Skonto vom Bruttobetrag ab und rundet auf Cent. Testen Sie mit den Barcode-Scannern und 2 % Skonto.",
-    "f": "Implementieren Sie `berechneZahlbetrag(double skontoProzent)` unter Wiederverwendung von `berechneBrutto()`; Testfall 3 × 129,50 €, 2 % Skonto."
+    "e": "Ein Kunde verschenkt Punkte an einen anderen Kunden. Schreiben Sie `uebertragen(Bonuskonto ziel, int anzahl)`.",
+    "s": "Kunden dürfen Punkte an andere Kunden verschenken. Schreiben Sie `uebertragen(Bonuskonto ziel, int anzahl)`: Die Punkte werden hier abgezogen und dem Zielkonto gutgeschrieben.",
+    "f": "Kunden dürfen Punkte an andere Kunden verschenken. Schreiben Sie `uebertragen(Bonuskonto ziel, int anzahl)`: Die Punkte werden hier abgezogen und dem Zielkonto gutgeschrieben."
    },
    "items": [
     {
@@ -642,35 +896,71 @@ window.CONTENT["12.1-E08"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+double\\s+berechneZahlbetrag\\s*\\(\\s*double\\s+\\w+\\s*\\)",
-       "ok": "Methodenkopf richtig",
-       "bad": "public double berechneZahlbetrag(double skontoProzent)"
+       "re": "public\\s+void\\s+uebertragen\\s*\\(\\s*Bonuskonto\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "ok": "zwei Parameter",
+       "bad": "public void uebertragen(Bonuskonto ziel, int anzahl)"
       },
       {
-       "re": "berechneBrutto\\s*\\(\\s*\\)",
-       "ok": "nutzt berechneBrutto()",
-       "bad": "Nutzen Sie berechneBrutto()."
+       "re": "\\w+\\.gutschreiben\\s*\\(\\s*\\w+\\s*\\)",
+       "ok": "Zielkonto bekommt die Punkte",
+       "bad": "ziel.gutschreiben(anzahl);"
+      },
+      {
+       "re": "einloesen\\s*\\(\\s*\\w+\\s*\\)|punkte\\s*=\\s*punkte\\s*-",
+       "ok": "Punkte werden hier abgezogen",
+       "bad": "einloesen(anzahl);"
       }
      ],
-     "out": "453.07"
+     "fb": [
+      [
+       "ziel\\.punkte",
+       "Auf `ziel.punkte` darf man von außen nicht zugreifen. Nutzen Sie `ziel.gutschreiben(anzahl);`"
+      ]
+     ]
     }
    ],
-   "hints": [
-    "zahlbetrag = brutto · (100 − skontoProzent) / 100, dann runden."
+   "tips": [
+    "Die Methode bekommt zwei Werte mit: das Zielkonto und die Anzahl. Nutzen Sie vorhandene Methoden.",
+    [
+     {
+      "t": "code",
+      "code": "public void uebertragen(Bonuskonto ziel, int anzahl)\n{\n    ___(anzahl);\n    ziel.___(anzahl);\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Abziehen ist fertig. Wer bekommt die Punkte?"
+     },
+     {
+      "t": "code",
+      "code": "public void uebertragen(Bonuskonto ziel, int anzahl)\n{\n    einloesen(anzahl);\n    ___\n}"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public double berechneZahlbetrag(double skontoProzent)\n{\n    double zahlbetrag = berechneBrutto() * (100 - skontoProzent) / 100;\n    return Math.round(zahlbetrag * 100) / 100.0;\n}"
-    },
-    {
-     "t": "p",
-     "x": "462.32 · 0,98 = 453,07"
+     "code": "public void uebertragen(Bonuskonto ziel, int anzahl)\n{\n    einloesen(anzahl);\n    ziel.gutschreiben(anzahl);\n}"
     }
    ]
   }
  ],
  "quiz": [
+  {
+   "type": "mc",
+   "q": "Was ist in `k1.gutschreiben(200);` das Argument?",
+   "opts": [
+    "200",
+    "gutschreiben",
+    "k1",
+    "anzahl"
+   ],
+   "a": [
+    0
+   ],
+   "expl": "Das Argument steht beim Aufruf in den Klammern."
+  },
   {
    "type": "mc",
    "q": "Was macht `return` in einer Methode?",
@@ -687,50 +977,36 @@ window.CONTENT["12.1-E08"] = {
   },
   {
    "type": "mc",
-   "q": "`p1.berechneRabatt(3)` – was ist die 3?",
+   "q": "Welcher Methodenkopf passt zu `double w = k1.berechneWert();`?",
    "opts": [
-    "das Argument",
-    "der Parameter",
-    "der Rückgabetyp",
-    "der Methodenname"
+    "public double berechneWert()",
+    "public void berechneWert()",
+    "public double berechneWert(double w)",
+    "public int berechneWert()"
    ],
    "a": [
     0
    ],
-   "expl": "Im Aufruf steht das Argument."
+   "expl": "Rückgabetyp double, keine Parameter."
   },
   {
    "type": "mc",
-   "q": "Welcher Kopf passt zu einer Methode, die einen Prozentsatz bekommt und einen Betrag liefert?",
+   "q": "Was ergibt `345 / 10` in Java?",
    "opts": [
-    "public double berechneRabatt(double prozent)",
-    "public void berechneRabatt()",
-    "public double berechneRabatt()",
-    "public void berechneRabatt(double prozent)"
+    "34",
+    "34.5",
+    "35",
+    "3.45"
    ],
    "a": [
     0
    ],
-   "expl": "Parameter in der Klammer, Rückgabetyp vor dem Namen."
-  },
-  {
-   "type": "mc",
-   "q": "Warum ruft berechneBrutto() die Methode berechneNetto() auf?",
-   "opts": [
-    "Damit die Netto-Rechnung nur an einer Stelle steht.",
-    "Weil Java es verlangt.",
-    "Damit das Programm schneller ist.",
-    "Weil Brutto kein double ist."
-   ],
-   "a": [
-    0
-   ],
-   "expl": "Wiederverwendung statt doppeltem Code."
+   "expl": "Ganze Zahlen werden ganzzahlig geteilt."
   }
  ],
  "reflexion": {
-  "q": "Erklären Sie Herrn Brandt ohne Fachwörter, was der Unterschied zwischen anzeigen() und berechneNetto() ist.",
-  "a": "`anzeigen()` schreibt etwas auf den Bildschirm. `berechneNetto()` rechnet etwas aus und gibt die Zahl zurück, damit das Programm damit weiterarbeiten kann."
+  "q": "Erklären Sie an `k1.gutschreiben(200)` und `k1.berechneWert()` den Unterschied zwischen Parameter und Rückgabewert.",
+  "a": "Bei gutschreiben geht ein Wert in die Methode hinein (Argument 200 → Parameter anzahl). Bei berechneWert kommt ein Ergebnis aus der Methode heraus (return)."
  },
  "eigen": true,
  "bild": {

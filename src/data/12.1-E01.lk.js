@@ -30,6 +30,6 @@ window.LEHRKRAFT["12.1-E01"] = {
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
  "vorbereitung": "BlueJ auf den Schulrechnern, Beamer. Die Lernenden arbeiten die ganze Reihe im selben BlueJ-Projekt „wheresoft-rechnung“ (auf dem Netzlaufwerk oder USB-Stick speichern).",
- "stolpersteine": "Werte statt Attribute im Diagramm („Bäckerei Sonnenschein“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
+ "stolpersteine": "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
  "qa": []
 };

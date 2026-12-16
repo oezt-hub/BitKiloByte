@@ -112,7 +112,7 @@ window.LEHRKRAFT["12.1-E17"] = {
 "afb": "II",
 "p": 4,
 "type": "open",
-"q": "**Die Kundenklassen in BlueJ**. Legen Sie das Projekt wheresoft4 an und tippen Sie die vier Klassen ein. Starten Sie das Programm. Ergänzen Sie in der main-Methode den Firmenkunden 102 „Zweirad Kettenblatt“ aus Dortmund mit 14 Tagen Zahlungsziel und lassen Sie ihn anzeigen. Notieren Sie die zusätzliche Ausgabezeile.",
+"q": "**Die Kundenklassen in BlueJ**. Legen Sie das Projekt wheresoft4 an und tippen Sie die vier Klassen ein. Starten Sie das Programm. Ergänzen Sie in der main-Methode den Firmenkunden 102 „Zweirad Brenner“ aus Dortmund mit 14 Tagen Zahlungsziel und lassen Sie ihn anzeigen. Notieren Sie die zusätzliche Ausgabezeile.",
 "loesung": "Die beiden neuen Zeilen der main-Methode und die zusätzliche Ausgabezeile:",
 "eh": [
 {
@@ -122,7 +122,7 @@ window.LEHRKRAFT["12.1-E17"] = {
 ],
 "space": 70,
 "auto": true,
-"lcode": "Firmenkunde f2 = new Firmenkunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 14);\nf2.anzeigen();"
+"lcode": "Firmenkunde f2 = new Firmenkunde(102, \"Zweirad Brenner\", \"Dortmund\", 14);\nf2.anzeigen();"
 },
 {
 "id": "12.1-E17-A5",
@@ -190,7 +190,7 @@ window.LEHRKRAFT["12.1-E17"] = {
 "afb": "III",
 "p": 2,
 "type": "open",
-"q": "**Eine Methode der Unterklasse nutzt Geerbtes**. Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“\na) Schreiben Sie die Methode auf.\nb) Warum funktioniert in dieser Methode `this.name` nicht?",
+"q": "**Eine Methode der Unterklasse nutzt Geerbtes**. Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Schmitz zahlt innerhalb von 30 Tagen.“\na) Schreiben Sie die Methode auf.\nb) Warum funktioniert in dieser Methode `this.name` nicht?",
 "loesung": "a) **b)** Das Attribut name ist in der Klasse Kunde als private deklariert. Es ist nur innerhalb der Klasse Kunde sichtbar. Die Unterklasse erbt das Attribut zwar (jeder Firmenkunde hat einen Namen), darf aber nicht direkt darauf zugreifen. Sie benutzt den geerbten Getter getName().",
 "eh": [
 {
@@ -204,7 +204,7 @@ window.LEHRKRAFT["12.1-E17"] = {
 ],
 "space": 100,
 "auto": true,
-"lcode": "public void zeigeZahlungsinfo() {\n    System.out.println(this.getName() + \" zahlt innerhalb von \"\n            + this.zahlungszielTage + \" Tagen.\");\n}\nFirmenkunde f1 = new Firmenkunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 30);\nf1.zeigeZahlungsinfo();"
+"lcode": "public void zeigeZahlungsinfo() {\n    System.out.println(this.getName() + \" zahlt innerhalb von \"\n            + this.zahlungszielTage + \" Tagen.\");\n}\nFirmenkunde f1 = new Firmenkunde(101, \"Bäckerei Schmitz\", \"Köln\", 30);\nf1.zeigeZahlungsinfo();"
 }
 ],
 "ziel": "Die Lernenden fassen gemeinsame Attribute und Methoden in einer Oberklasse zusammen, bilden Unterklassen mit extends und super und stellen die Vererbung im Klassendiagramm dar.",

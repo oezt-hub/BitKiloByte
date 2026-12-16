@@ -244,7 +244,7 @@ window.CONTENT["12.1-E04"] = {
      "id": "c",
      "type": "mc",
      "lbl": "c",
-     "q": "Kunde „Blumenhaus Tulpe“",
+     "q": "Kunde „Blumenhaus Thelen“",
      "opts": [
       "nextInt()",
       "nextDouble()",

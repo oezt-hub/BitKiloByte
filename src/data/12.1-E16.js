@@ -29,7 +29,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Auf dem Kontoauszug steht „RE 1032 Zweirad Kettenblatt“. Wie gehen Sie in einer Papierliste vor, um die Rechnung zu finden?"
+   "q": "Auf dem Kontoauszug steht „RE 1032 Zweirad Brenner“. Wie gehen Sie in einer Papierliste vor, um die Rechnung zu finden?"
   }
  ],
  "einstiegLsg": [
@@ -576,8 +576,8 @@ window.CONTENT["12.1-E16"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `offeneFuerKunde(String firma)`. Testen Sie mit „Zweirad Kettenblatt“ nach bezahlen(1032).",
-    "s": "Ergänzen Sie `offeneFuerKunde(String firma)`. Sie gibt alle offenen Rechnungen eines Kunden aus – das ist Frau Krügers Mahnliste. Testen Sie mit „Zweirad Kettenblatt“ nach `bezahlen(1032)`.",
+    "e": "Schreiben Sie `offeneFuerKunde(String firma)`. Testen Sie mit „Zweirad Brenner“ nach bezahlen(1032).",
+    "s": "Ergänzen Sie `offeneFuerKunde(String firma)`. Sie gibt alle offenen Rechnungen eines Kunden aus – das ist Frau Krügers Mahnliste. Testen Sie mit „Zweirad Brenner“ nach `bezahlen(1032)`.",
     "f": "Implementieren Sie die gefilterte Ausgabe `offeneFuerKunde(String)` und testen Sie."
    },
    "items": [
@@ -603,7 +603,7 @@ window.CONTENT["12.1-E16"] = {
        "bad": "r.getKunde().getFirma().equals(firma)"
       }
      ],
-     "out": "1034 | Zweirad Kettenblatt | 308.21 Euro | offen"
+     "out": "1034 | Zweirad Brenner | 308.21 Euro | offen"
     }
    ],
    "hints": [

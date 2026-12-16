@@ -34,12 +34,12 @@ window.LEHRKRAFT["12.2-E01"] = {
 "afb": "I",
 "p": 3,
 "type": "open",
-"q": "**Redundanz finden**. Betrachten Sie die Rechnungsliste aus Abschnitt 1.\na) Welche Angaben stehen mehrfach in der Liste? Nennen Sie drei Beispiele.\nb) Die Bäckerei Sonnenschein zieht nach Bonn. In wie vielen Zeilen muss der Ort geändert werden?\nc) Das Blumenhaus Tulpe heißt ab sofort „Blumenhaus Tulpe und Rose“. In wie vielen Zeilen muss die Firma geändert werden?",
-"loesung": "a) Zum Beispiel: Firma und Ort der Bäckerei Sonnenschein (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal). b) In 3 Zeilen. c) In 2 Zeilen.",
+"q": "**Redundanz finden**. Betrachten Sie die Rechnungsliste aus Abschnitt 1.\na) Welche Angaben stehen mehrfach in der Liste? Nennen Sie drei Beispiele.\nb) Die Bäckerei Schmitz zieht nach Bonn. In wie vielen Zeilen muss der Ort geändert werden?\nc) Das Blumenhaus Thelen heißt ab sofort „Blumenhaus Thelen“. In wie vielen Zeilen muss die Firma geändert werden?",
+"loesung": "a) Zum Beispiel: Firma und Ort der Bäckerei Schmitz (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal). b) In 3 Zeilen. c) In 2 Zeilen.",
 "eh": [
 {
 "p": 1,
-"x": "a) Zum Beispiel: Firma und Ort der Bäckerei Sonnenschein (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal)."
+"x": "a) Zum Beispiel: Firma und Ort der Bäckerei Schmitz (dreimal), Firma und Ort des Blumenhauses Tulpe (zweimal), das Datum der Rechnung 1001 (zweimal), Bezeichnung und Preis des Kassensystems Start (zweimal), Bezeichnung und Preis des Barcode-Scanners (zweimal)."
 },
 {
 "p": 1,
@@ -59,7 +59,7 @@ window.LEHRKRAFT["12.2-E01"] = {
 "p": 4,
 "type": "open",
 "q": "**Begriffe am Beispiel**. Betrachten Sie die Tabelle kunde aus Abschnitt 3.\na) Wie viele Datensätze hat die Tabelle?\nb) Wie viele Attribute hat die Tabelle?\nc) Nennen Sie zwei Attributwerte aus dem Datensatz mit der Kundennummer 103.\nd) Welches Attribut ist der Primärschlüssel?",
-"loesung": "a) 3 b) 3 c) Zwei der Werte 103, Blumenhaus Tulpe und Bonn. d) kundennr",
+"loesung": "a) 3 b) 3 c) Zwei der Werte 103, Blumenhaus Thelen und Bonn. d) kundennr",
 "eh": [
 {
 "p": 1,
@@ -71,7 +71,7 @@ window.LEHRKRAFT["12.2-E01"] = {
 },
 {
 "p": 1,
-"x": "c) Zwei der Werte 103, Blumenhaus Tulpe und Bonn."
+"x": "c) Zwei der Werte 103, Blumenhaus Thelen und Bonn."
 },
 {
 "p": 1,
@@ -118,7 +118,7 @@ window.LEHRKRAFT["12.2-E01"] = {
 "afb": "II",
 "p": 3,
 "type": "open",
-"q": "**Welche Anomalie?**. Alle drei Fälle beziehen sich auf die Rechnungsliste aus Abschnitt 1. Schreiben Sie Änderungsanomalie, Einfügeanomalie oder Löschanomalie dahinter.\na) Die wheresoft GmbH nimmt den Etikettendrucker neu ins Sortiment auf. Noch hat ihn niemand gekauft. In der Liste lässt er sich nicht eintragen.\nb) Die Rechnung 1002 wird storniert, ihre Zeile wird gelöscht. Danach weiß niemand mehr, in welcher Stadt der Kunde Zweirad Kettenblatt sitzt.\nc) Das Blumenhaus Tulpe ändert seinen Namen. Ein Kollege ändert die Firma in der ersten Zeile der Rechnung 1004 und vergisst die zweite.",
+"q": "**Welche Anomalie?**. Alle drei Fälle beziehen sich auf die Rechnungsliste aus Abschnitt 1. Schreiben Sie Änderungsanomalie, Einfügeanomalie oder Löschanomalie dahinter.\na) Die wheresoft GmbH nimmt den Etikettendrucker neu ins Sortiment auf. Noch hat ihn niemand gekauft. In der Liste lässt er sich nicht eintragen.\nb) Die Rechnung 1002 wird storniert, ihre Zeile wird gelöscht. Danach weiß niemand mehr, in welcher Stadt der Kunde Zweirad Brenner sitzt.\nc) Das Blumenhaus Thelen ändert seinen Namen. Ein Kollege ändert die Firma in der ersten Zeile der Rechnung 1004 und vergisst die zweite.",
 "loesung": "a) Einfügeanomalie: Ein Artikel ohne Rechnung lässt sich nicht speichern. b) Löschanomalie: Mit der Rechnung gehen die Kundendaten verloren. c) Änderungsanomalie: Die Änderung wurde nicht in allen Zeilen durchgeführt, die Daten widersprechen sich.",
 "eh": [
 {
@@ -166,12 +166,12 @@ window.LEHRKRAFT["12.2-E01"] = {
 "afb": "II",
 "p": 3,
 "type": "open",
-"q": "**Dem Fremdschlüssel folgen**. Benutzen Sie die Tabellen kunde und rechnung aus Abschnitt 3.\na) Welche Firma hat die Rechnung 1004 erhalten?\nb) Welche Rechnungsnummern gehören zur Bäckerei Sonnenschein?\nc) Jemand trägt in die Tabelle rechnung eine neue Zeile mit der kundennr 999 ein. Warum ist das ein Fehler?",
-"loesung": "a) Blumenhaus Tulpe. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Tulpe. b) 1001 und 1003. Weg: Die Bäckerei hat die kundennr 101. Sie steht in der Tabelle rechnung in zwei Zeilen. c) In der Tabelle kunde gibt es keinen Kunden mit der Nummer 999. Die Rechnung würde auf einen Kunden verweisen, den es nicht gibt. Der Wert eines Fremdschlüssels muss als Primärschlüssel in der anderen Tabelle vorkommen.",
+"q": "**Dem Fremdschlüssel folgen**. Benutzen Sie die Tabellen kunde und rechnung aus Abschnitt 3.\na) Welche Firma hat die Rechnung 1004 erhalten?\nb) Welche Rechnungsnummern gehören zur Bäckerei Schmitz?\nc) Jemand trägt in die Tabelle rechnung eine neue Zeile mit der kundennr 999 ein. Warum ist das ein Fehler?",
+"loesung": "a) Blumenhaus Thelen. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Thelen. b) 1001 und 1003. Weg: Die Bäckerei hat die kundennr 101. Sie steht in der Tabelle rechnung in zwei Zeilen. c) In der Tabelle kunde gibt es keinen Kunden mit der Nummer 999. Die Rechnung würde auf einen Kunden verweisen, den es nicht gibt. Der Wert eines Fremdschlüssels muss als Primärschlüssel in der anderen Tabelle vorkommen.",
 "eh": [
 {
 "p": 1,
-"x": "a) Blumenhaus Tulpe. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Tulpe."
+"x": "a) Blumenhaus Thelen. Weg: In der Zeile 1004 steht die kundennr 103, in der Tabelle kunde gehört 103 zum Blumenhaus Thelen."
 },
 {
 "p": 1,

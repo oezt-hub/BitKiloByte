@@ -1,16 +1,15 @@
 /* 12.1-E07 (erzeugt mit tools/reihen/r2.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E07"] = {
- "situation": "Herr Brandt will jede Position gleich angezeigt sehen.",
+ "situation": "Frau Roth will jedes Bonuskonto gleich angezeigt sehen.",
  "ziel": {
-  "e": "Am Ende der Stunde können Sie eine Methode schreiben, die eine Position anzeigt, und sie an einem Objekt aufrufen.",
-  "s": "Am Ende der Stunde können Sie Methoden ohne Parameter schreiben, sie an Objekten aufrufen und den Ablauf von Methodenaufrufen verfolgen.",
-  "f": "Am Ende der Stunde können Sie parameterlose Objektmethoden deklarieren, aufrufen und den Kontrollfluss bei verschachtelten Methodenaufrufen nachvollziehen."
+  "e": "Am Ende der Lerneinheit können Sie eine Methode schreiben, die ein Bonuskonto anzeigt. Sie können die Methode an einem Objekt aufrufen.",
+  "s": "Am Ende der Lerneinheit können Sie Methoden ohne Parameter schreiben, sie an Objekten aufrufen und den Ablauf von Methodenaufrufen verfolgen."
  },
  "ichkann": [
   "Ich kann die Teile eines [[Methodenkopf|Methodenkopfs]] benennen.",
-  "Ich kann eine Methode an einem Objekt aufrufen: `p1.anzeigen();`",
-  "Ich kann verfolgen, in welcher Reihenfolge Methoden ausgeführt werden."
+  "Ich kann eine Methode an einem Objekt aufrufen: `k1.anzeigen();`",
+  "Ich kann sagen, was eine Methode am Objekt verändert."
  ],
  "begriffe": [
   "Methode",
@@ -18,6 +17,13 @@ window.CONTENT["12.1-E07"] = {
   "Objekt",
   "Konstruktor"
  ],
+ "bild": {
+  "id": "IMG-12.1-E07-01",
+  "alt": "Eine Werkbank mit gleichen Werkzeugkästen.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2) mit Akzenten in Dunkelblau #2B3A8F, klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Ort: das helle Büro der wheresoft GmbH, eines kleinen Softwarehauses. Personen jugendlich bis jung erwachsen, divers, freundlich. Motiv: Eine Werkbank mit gleichen Werkzeugkästen. Ein Roboterarm holt immer wieder denselben Kasten mit einem Listen-Symbol (Menü) heraus, statt alles neu zu bauen. Kein Text, keine Buchstaben, keine Ziffern, keine Logos im Bild.",
+  "format": "16:9, mindestens 1600 × 900 Pixel",
+  "cap": "Eine Methode ist ein Werkzeug, das jedes Objekt der Klasse mitbringt."
+ },
  "einstieg": [
   {
    "id": "a",
@@ -25,7 +31,7 @@ window.CONTENT["12.1-E07"] = {
    "lbl": "a",
    "q": {
     "e": "Was macht ein Konstruktor?",
-    "s": "Was macht ein Konstruktor?",
+    "s": "Welche Aufgabe hat ein Konstruktor?",
     "f": "Welche Aufgabe hat ein Konstruktor?"
    },
    "opts": [
@@ -41,7 +47,11 @@ window.CONTENT["12.1-E07"] = {
    "id": "b",
    "type": "open",
    "lbl": "b",
-   "q": "Wie oft hat Herr Brandt auf dem Beleg 1019 die Zeile „Menge x Artikel zu je … Euro“ von Hand geschrieben? Was könnte dabei schiefgehen?"
+   "q": {
+    "e": "Frau Roth schreibt jede Zeile der Kontenliste von Hand. Was kann dabei schiefgehen?",
+    "s": "Frau Roth tippt jede Zeile der Kontenübersicht von Hand ab. Was kann dabei schiefgehen?",
+    "f": "Frau Roth tippt jede Zeile der Kontenübersicht von Hand ab. Was kann dabei schiefgehen?"
+   }
   }
  ],
  "einstiegLsg": [
@@ -49,7 +59,7 @@ window.CONTENT["12.1-E07"] = {
    "t": "ul",
    "items": [
     "a) Er setzt beim Erzeugen die Startwerte.",
-    "b) Dreimal. Jede Zeile kann anders aussehen oder Tippfehler enthalten – zum Beispiel die Menge −2."
+    "b) Jede Zeile sieht anders aus, und beim Abtippen entstehen Fehler – zum Beispiel 430 statt 340 Punkte."
    ]
   }
  ],
@@ -60,15 +70,15 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "p",
      "x": {
-      "e": "Eine **Methode** ist eine Fähigkeit eines Objekts. Eine Position soll sich selbst anzeigen können. Dafür schreiben wir die Methode `anzeigen()`.",
-      "s": "Eine **Methode** ist eine Fähigkeit eines Objekts. Jede Position soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Position` die Methode `anzeigen()`.",
-      "f": "Methoden definieren das Verhalten der Objekte einer Klasse. Die Klasse `Position` erhält die Methode `anzeigen()`, die den Zustand einheitlich ausgibt."
+      "e": "Eine **Methode** ist eine Fähigkeit eines Objekts. Ein Bonuskonto soll sich selbst anzeigen können. Dafür schreiben wir die Methode `anzeigen()`.",
+      "s": "Eine **Methode** ist eine Fähigkeit eines Objekts. Jedes Bonuskonto soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Bonuskonto` die Methode `anzeigen()`.",
+      "f": "Eine **Methode** ist eine Fähigkeit eines Objekts. Jedes Bonuskonto soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Bonuskonto` die Methode `anzeigen()`."
      }
     },
     {
      "t": "code",
-     "code": "public class Position\n{\n    private String artikel;\n    private int menge;\n    private double einzelpreis;\n\n    public Position(String artikel, int menge, double einzelpreis)\n    {\n        this.artikel = artikel;\n        this.menge = menge;\n        this.einzelpreis = einzelpreis;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n    }\n}",
-     "title": "Position.java"
+     "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kunde + \": \" + punkte + \" Punkte\");\n    }\n}",
+     "title": "Bonuskonto.java"
     },
     {
      "t": "table",
@@ -79,11 +89,11 @@ window.CONTENT["12.1-E07"] = {
      "rows": [
       [
        "`public`",
-       "Die Methode darf von anderen Klassen aufgerufen werden."
+       "Andere Klassen dürfen die Methode aufrufen."
       ],
       [
        "`void`",
-       "Die Methode gibt nichts zurück, sie tut nur etwas (hier: anzeigen)."
+       "Die Methode gibt nichts zurück. Sie tut nur etwas (hier: anzeigen)."
       ],
       [
        "`anzeigen`",
@@ -104,8 +114,8 @@ window.CONTENT["12.1-E07"] = {
      "kind": "merke",
      "x": {
       "e": "Eine Methode hat einen **Kopf** und einen **Rumpf**. Der Name ist ein Verb. Die Methode benutzt die Attribute ihres eigenen Objekts.",
-      "s": "Eine Methode besteht aus **Methodenkopf** und **Rumpf**. Methodennamen sind Verben. In der Methode kann man die Attribute des eigenen Objekts direkt benutzen.",
-      "f": "Methodenkopf (Sichtbarkeit, Rückgabetyp, Name, Parameterliste) und Methodenrumpf bilden die Methode; im Rumpf ist der Zustand des aufgerufenen Objekts direkt zugreifbar."
+      "s": "Eine Methode besteht aus **Methodenkopf** und **Rumpf**. Methodennamen sind Verben. In der Methode benutzt man die Attribute des eigenen Objekts direkt.",
+      "f": "Eine Methode besteht aus **Methodenkopf** und **Rumpf**. Methodennamen sind Verben. In der Methode benutzt man die Attribute des eigenen Objekts direkt."
      }
     }
    ]
@@ -115,90 +125,89 @@ window.CONTENT["12.1-E07"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "public class PositionTest\n{\n    public static void main(String[] args)\n    {\n        Position p1 = new Position(\"Barcode-Scanner\", 3, 129.5);\n        Position p2 = new Position(\"Etikettendrucker\", 1, 249.0);\n        p1.anzeigen();\n        p2.anzeigen();\n    }\n}",
-     "title": "PositionTest.java",
-     "out": "3 x Barcode-Scanner zu je 129.5 Euro\n1 x Etikettendrucker zu je 249.0 Euro"
+     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        Bonuskonto k2 = new Bonuskonto(\"Café Morgenrot\", 120);\n        k1.anzeigen();\n        k2.anzeigen();\n    }\n}",
+     "title": "BonusTest.java",
+     "out": "Zweirad Brenner: 340 Punkte\nCafé Morgenrot: 120 Punkte"
     },
     {
      "t": "ul",
      "items": [
       {
-       "e": "`p1.anzeigen();` heißt: Objekt p1, zeig dich an!",
-       "s": "`p1.anzeigen();` heißt: „Objekt p1, führe deine Methode anzeigen aus.“",
-       "f": "Aufrufsyntax: `objekt.methode();`"
+       "e": "`k1.anzeigen();` heißt: Objekt k1, zeig dich an!",
+       "s": "`k1.anzeigen();` heißt: „Objekt k1, führe deine Methode anzeigen aus.“",
+       "f": "`k1.anzeigen();` heißt: „Objekt k1, führe deine Methode anzeigen aus.“"
       },
       {
        "e": "Jedes Objekt zeigt seine **eigenen** Werte.",
        "s": "Jedes Objekt zeigt dabei seine **eigenen** Attributwerte.",
-       "f": "Die Methode arbeitet stets mit dem Zustand des Objekts, an dem sie aufgerufen wird."
+       "f": "Jedes Objekt zeigt dabei seine **eigenen** Attributwerte."
       },
       {
-       "e": "Das Testprogramm steht in einer eigenen Klasse `PositionTest`.",
-       "s": "Das Testprogramm steht in einer eigenen Klasse `PositionTest` mit der main-Methode. So bleibt die Klasse Position sauber.",
-       "f": "Die Testklasse `PositionTest` enthält main; Fach- und Testcode sind getrennt."
+       "e": "Der Aufruf steht in main. Die Methode selbst steht in der Klasse Bonuskonto.",
+       "s": "Der Aufruf steht in der main-Methode von `BonusTest`. Die Methode selbst steht in der Klasse `Bonuskonto`.",
+       "f": "Der Aufruf steht in der main-Methode von `BonusTest`. Die Methode selbst steht in der Klasse `Bonuskonto`."
       }
      ]
     },
     {
      "t": "box",
-     "kind": "tipp",
-     "x": "In BlueJ: Objekt per Rechtsklick auf `Position` erzeugen, dann **Rechtsklick auf das rote Objekt** → `void anzeigen()`. Die Ausgabe erscheint im Terminal."
-    }
-   ]
-  },
-  {
-   "title": "Der Ablauf: Sprung und Rücksprung",
-   "blocks": [
-    {
-     "t": "p",
+     "kind": "achtung",
      "x": {
-      "e": "Ruft main eine Methode auf, springt Java in die Methode. Wenn sie fertig ist, springt Java zurück in main.",
-      "s": "Ruft main eine Methode auf, springt die Ausführung in die Methode. Ist die Methode fertig, geht es in main mit der nächsten Zeile weiter.",
-      "f": "Beim Aufruf wechselt der Kontrollfluss in die Methode und kehrt nach deren Ende an die Aufrufstelle zurück."
+      "e": "Ohne Objekt geht es nicht: `anzeigen();` allein in main kennt Java nicht. Richtig ist `k1.anzeigen();`",
+      "s": "Ein Aufruf in main braucht immer ein Objekt und Klammern: `k1.anzeigen();` – nicht `anzeigen();` und nicht `k1.anzeigen;`",
+      "f": "Ein Aufruf in main braucht immer ein Objekt und Klammern: `k1.anzeigen();` – nicht `anzeigen();` und nicht `k1.anzeigen;`"
      }
     },
     {
-     "t": "ol",
-     "items": [
-      "main: `p1.anzeigen();` → Sprung in `anzeigen()`",
-      "`anzeigen()` gibt die Zeile für p1 aus → Rücksprung",
-      "main: `p2.anzeigen();` → wieder Sprung, diesmal für p2",
-      "Rücksprung, main ist fertig"
-     ]
+     "t": "box",
+     "kind": "tipp",
+     "x": "In BlueJ: Objekt per Rechtsklick auf `Bonuskonto` erzeugen, dann **Rechtsklick auf das rote Objekt** → `void anzeigen()`. Die Ausgabe erscheint im Terminal."
     }
    ]
   },
   {
-   "title": "Methoden rufen Methoden auf",
+   "title": "Eine Methode kann Attribute ändern",
    "blocks": [
     {
+     "t": "p",
+     "x": {
+      "e": "Neue Kunden bekommen 50 Punkte geschenkt. Die Methode `willkommensbonusGeben()` erhöht dafür das Attribut `punkte`.",
+      "s": "Jedes neue Konto bekommt 50 Willkommenspunkte. Die Methode `willkommensbonusGeben()` verändert dafür das Attribut `punkte` des Objekts, an dem sie aufgerufen wird.",
+      "f": "Jedes neue Konto bekommt 50 Willkommenspunkte. Die Methode `willkommensbonusGeben()` verändert dafür das Attribut `punkte` des Objekts, an dem sie aufgerufen wird."
+     }
+    },
+    {
      "t": "code",
-     "code": "\n    public void zeigeLinie()\n    {\n        System.out.println(\"------------------------------\");\n    }\n\n    public void anzeigenMitLinie()\n    {\n        zeigeLinie();\n        anzeigen();\n        zeigeLinie();\n    }\n",
-     "title": "weitere Methoden in Position"
+     "code": "\n    public void willkommensbonusGeben()\n    {\n        punkte = punkte + 50;\n    }\n",
+     "title": "weitere Methode in Bonuskonto"
+    },
+    {
+     "t": "code",
+     "code": "Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 0);\nk3.willkommensbonusGeben();\nk3.anzeigen();",
+     "title": "in main",
+     "out": "Blumenhaus Thelen: 50 Punkte"
     },
     {
      "t": "p",
      "x": {
-      "e": "`anzeigenMitLinie()` benutzt zwei andere Methoden. So muss man den Code nicht doppelt schreiben.",
-      "s": "`anzeigenMitLinie()` ruft zwei andere Methoden derselben Klasse auf. Innerhalb der Klasse schreibt man dafür nur den Namen: `zeigeLinie();`. So wird kein Code doppelt geschrieben.",
-      "f": "Methoden derselben Klasse werden ohne Objektbezug aufgerufen (implizit `this.zeigeLinie()`); das vermeidet Redundanz."
+      "e": "Erst wird der Bonus gebucht, dann angezeigt. Die Reihenfolge der Aufrufe zählt.",
+      "s": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen. Ruft main eine Methode auf, springt Java hinein und danach zurück in die nächste Zeile von main.",
+      "f": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen. Ruft main eine Methode auf, springt Java hinein und danach zurück in die nächste Zeile von main."
      }
     },
     {
      "t": "uml",
-     "name": "Position",
+     "name": "Bonuskonto",
      "attrs": [
-      "- artikel : String",
-      "- menge : int",
-      "- einzelpreis : double"
+      "- kunde : String",
+      "- punkte : int"
      ],
      "meths": [
-      "+ Position(artikel : String, menge : int, einzelpreis : double)",
+      "+ Bonuskonto(kunde : String, punkte : int)",
       "+ anzeigen() : void",
-      "+ zeigeLinie() : void",
-      "+ anzeigenMitLinie() : void"
+      "+ willkommensbonusGeben() : void"
      ],
-     "cap": "Klasse Position nach dieser Stunde"
+     "cap": "Klasse Bonuskonto nach dieser Lerneinheit"
     }
    ]
   }
@@ -209,67 +218,104 @@ window.CONTENT["12.1-E07"] = {
    "nr": "1",
    "tier": "basis",
    "title": "Den Methodenkopf lesen",
-   "min": 4,
+   "min": 3,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "Schauen Sie auf `public void anzeigen()`. Was bedeutet jeder Teil?",
-    "s": "Erklären Sie die Teile des Methodenkopfs `public void anzeigen()`.",
-    "f": "Analysieren Sie den Methodenkopf `public void anzeigen()`."
+    "e": "Ziehen Sie jede Bedeutung zum passenden Teil von `public void anzeigen()`.",
+    "s": "Ordnen Sie jedem Teil des Methodenkopfs `public void anzeigen()` seine Bedeutung zu.",
+    "f": "Ordnen Sie jedem Teil des Methodenkopfs `public void anzeigen()` seine Bedeutung zu."
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "`void` bedeutet …",
-     "opts": [
-      "Die Methode gibt nichts zurück.",
-      "Die Methode ist leer.",
-      "Die Methode ist privat."
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "pairs",
+     "zones": [
+      {
+       "id": "z0",
+       "label": "`public`",
+       "want": [
+        "Andere Klassen dürfen die Methode aufrufen."
+       ],
+       "one": true
+      },
+      {
+       "id": "z1",
+       "label": "`void`",
+       "want": [
+        "Die Methode gibt nichts zurück."
+       ],
+       "one": true
+      },
+      {
+       "id": "z2",
+       "label": "`anzeigen`",
+       "want": [
+        "der Name der Methode, ein Verb"
+       ],
+       "one": true
+      },
+      {
+       "id": "z3",
+       "label": "`()`",
+       "want": [
+        "Die Methode braucht keine Werte von außen."
+       ],
+       "one": true
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "Die leeren Klammern `()` bedeuten …",
-     "opts": [
-      "Die Methode braucht keine Werte von außen.",
-      "Die Methode tut nichts.",
-      "Die Methode hat einen Fehler."
-     ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "`public` bedeutet …",
-     "opts": [
-      "Andere Klassen dürfen die Methode aufrufen.",
-      "Die Methode wird sofort ausgeführt.",
-      "Die Methode gibt etwas zurück."
-     ],
-     "a": [
-      0
+     "cards": [
+      {
+       "id": "c0",
+       "x": "Andere Klassen dürfen die Methode aufrufen.",
+       "code": false,
+       "why": "public sagt, wer die Methode benutzen darf."
+      },
+      {
+       "id": "c1",
+       "x": "Die Methode gibt nichts zurück.",
+       "code": false,
+       "why": "void heißt: kein Ergebnis zurück."
+      },
+      {
+       "id": "c2",
+       "x": "der Name der Methode, ein Verb",
+       "code": false
+      },
+      {
+       "id": "c3",
+       "x": "Die Methode braucht keine Werte von außen.",
+       "code": false,
+       "why": "Leere Klammern: Es wird nichts mitgegeben."
+      },
+      {
+       "id": "d0",
+       "x": "Die Methode erzeugt ein neues Objekt.",
+       "code": false,
+       "why": "Neue Objekte erzeugt `new` mit dem Konstruktor, nicht eine Methode wie anzeigen()."
+      }
      ]
     }
    ],
-   "hints": [
-    "Schauen Sie in die Tabelle im ersten Informationsabschnitt."
+   "tips": [
+    "Schauen Sie in die Tabelle im ersten Informationsabschnitt.",
+    "`public` → Andere Klassen dürfen die Methode aufrufen. `anzeigen` → der Name. Jetzt fehlen noch `void` und `()`.",
+    "Nur `void` ist noch offen: Liefert `anzeigen()` ein Ergebnis zurück – oder tut sie nur etwas?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) Die Methode gibt nichts zurück. b) Sie braucht keine Werte von außen. c) Andere Klassen dürfen sie aufrufen."
+     "t": "ul",
+     "items": [
+      "`public`: Andere Klassen dürfen die Methode aufrufen.",
+      "`void`: Die Methode gibt nichts zurück.",
+      "`anzeigen`: der Name der Methode, ein Verb",
+      "`()`: Die Methode braucht keine Werte von außen."
+     ]
     }
    ]
   },
@@ -277,21 +323,352 @@ window.CONTENT["12.1-E07"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Ausgabe vorhersagen",
+   "title": "Die Methode anzeigen() zusammensetzen",
    "min": 5,
    "afb": "I",
+   "vh": [
+    3
+   ],
+   "x": {
+    "e": "Bauen Sie die Methode `anzeigen()` aus den Bausteinen. Drei Bausteine passen nicht.",
+    "s": "Setzen Sie die Methode `anzeigen()` aus den Bausteinen zusammen. Drei Bausteine sind Ablenker.",
+    "f": "Setzen Sie die Methode `anzeigen()` aus den Bausteinen zusammen. Drei Bausteine sind Ablenker."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "order",
+     "zones": [
+      {
+       "id": "z",
+       "label": "Methode in der Klasse Bonuskonto",
+       "head": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n    // … Konstruktor …\n",
+       "foot": "}",
+       "want": [
+        "public void anzeigen()",
+        "{",
+        "    System.out.println(kunde + \": \" + punkte + \" Punkte\");",
+        "}"
+       ],
+       "ord": true,
+       "ph": "Bausteine hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "p0",
+       "x": "public void anzeigen()"
+      },
+      {
+       "id": "p1",
+       "x": "{"
+      },
+      {
+       "id": "p2",
+       "x": "    System.out.println(kunde + \": \" + punkte + \" Punkte\");"
+      },
+      {
+       "id": "p3",
+       "x": "}"
+      },
+      {
+       "id": "d0",
+       "x": "public anzeigen()",
+       "why": "Im Methodenkopf fehlt der Rückgabetyp. Eine Methode, die nichts zurückgibt, hat `void`."
+      },
+      {
+       "id": "d1",
+       "x": "    System.out.println(\"kunde: punkte Punkte\");",
+       "why": "In Anführungszeichen steht fester Text. Dann erscheint immer „kunde: punkte Punkte“ statt der Werte des Objekts."
+      },
+      {
+       "id": "d2",
+       "x": "public void anzeigen();",
+       "why": "Nach dem Methodenkopf steht kein Semikolon. Danach folgt der Rumpf in geschweiften Klammern."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    "Eine Methode besteht aus Kopf und Rumpf. Der Rumpf steht in geschweiften Klammern.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public ___ anzeigen()\n{\n    System.out.println(___);\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welcher println-Baustein zeigt die Werte des Objekts?"
+     },
+     {
+      "t": "code",
+      "code": "public void anzeigen()\n{\n    System.out.println(___);\n}"
+     }
+    ]
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public void anzeigen()\n{\n    System.out.println(kunde + \": \" + punkte + \" Punkte\");\n}"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "nr": "3",
+   "tier": "basis",
+   "title": "Wo steht der Aufruf?",
+   "min": 5,
+   "afb": "I",
+   "vh": [
+    3
+   ],
+   "x": {
+    "e": "Frau Roth will das Konto von Zweirad Brenner sehen. Ziehen Sie die passenden Zeilen in main. Achten Sie auf die Reihenfolge.",
+    "s": "Frau Roth möchte das Konto von Zweirad Brenner sehen. Ziehen Sie die passenden Anweisungen in die main-Methode – in der richtigen Reihenfolge.",
+    "f": "Frau Roth möchte das Konto von Zweirad Brenner sehen. Ziehen Sie die passenden Anweisungen in die main-Methode – in der richtigen Reihenfolge."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "nest",
+     "zones": [
+      {
+       "id": "main",
+       "label": "main-Methode",
+       "want": [
+        "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);",
+        "k1.anzeigen();"
+       ],
+       "ord": true,
+       "ordWhy": "Erst muss das Objekt erzeugt werden, dann kann es sich anzeigen.",
+       "ph": "Anweisungen hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "c1",
+       "x": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);"
+      },
+      {
+       "id": "c2",
+       "x": "k1.anzeigen();"
+      },
+      {
+       "id": "d1",
+       "x": "anzeigen();",
+       "why": "Ohne Objekt weiß Java nicht, welches Konto sich anzeigen soll. Richtig: `k1.anzeigen();`"
+      },
+      {
+       "id": "d2",
+       "x": "Bonuskonto.anzeigen();",
+       "why": "Die Methode gehört zu einem Objekt, nicht zur Klasse. Richtig: `k1.anzeigen();`"
+      },
+      {
+       "id": "d3",
+       "x": "public void anzeigen()",
+       "why": "Das ist ein Methodenkopf. Er steht in der Klasse Bonuskonto, nicht in main."
+      }
+     ],
+     "frame": {
+      "cls": "datei",
+      "label": "Datei BonusTest.java",
+      "kids": [
+       {
+        "cls": "klasse",
+        "head": "public class BonusTest\n{",
+        "foot": "}",
+        "kids": [
+         {
+          "cls": "methode",
+          "head": "public static void main(String[] args)\n{",
+          "foot": "}",
+          "kids": [
+           {
+            "zone": "main"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "tips": [
+    "Zuerst braucht main ein Objekt. Erst dann kann dieses Objekt etwas tun.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(___, ___);\n___.anzeigen();"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Die erste Zeile steht schon. Welcher Aufruf folgt?"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n___"
+     }
+    ]
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nk1.anzeigen();",
+     "title": "in main",
+     "out": "Zweirad Brenner: 340 Punkte"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "nr": "4",
+   "tier": "basis",
+   "title": "Die Klasse Bonuskonto in BlueJ",
+   "min": 10,
+   "afb": "I",
+   "vh": [
+    3
+   ],
+   "pc": true,
+   "produkt": true,
+   "x": {
+    "e": "Legen Sie in BlueJ das Projekt `wheresoft-bonus` an. Schreiben Sie die Klasse `Bonuskonto` mit Attributen, Konstruktor und `anzeigen()`. Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` auf.",
+    "s": "Legen Sie das Projekt `wheresoft-bonus` an und schreiben Sie die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` am Objekt auf.",
+    "f": "Legen Sie das Projekt `wheresoft-bonus` an und schreiben Sie die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` am Objekt auf."
+   },
+   "items": [
+    {
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Klasse Bonuskonto:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "public\\s+class\\s+Bonuskonto\\b",
+       "ok": "Klasse Bonuskonto",
+       "bad": "Klassenkopf: public class Bonuskonto"
+      },
+      {
+       "re": "public\\s+Bonuskonto\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
+       "ok": "Konstruktor richtig",
+       "bad": "Konstruktor: public Bonuskonto(String kunde, int punkte)"
+      },
+      {
+       "re": "public\\s+void\\s+anzeigen\\s*\\(\\s*\\)",
+       "ok": "Methode anzeigen()",
+       "bad": "Methodenkopf: public void anzeigen()"
+      },
+      {
+       "re": "println\\s*\\(\\s*kunde\\s*\\+",
+       "ok": "Ausgabe beginnt mit dem Kunden",
+       "bad": "Ausgabe: kunde + \": \" + punkte + \" Punkte\""
+      }
+     ],
+     "fb": [
+      [
+       "public\\s+anzeigen\\s*\\(",
+       "Im Methodenkopf fehlt `void`."
+      ],
+      [
+       "println\\s*\\(\\s*\"kunde",
+       "In Anführungszeichen steht fester Text. Schreiben Sie `kunde` ohne Anführungszeichen, dann erscheint der Wert des Objekts."
+      ],
+      [
+       "anzeigen\\s*\\(\\s*\\)\\s*;\\s*\\n\\s*\\{",
+       "Nach `public void anzeigen()` steht kein Semikolon."
+      ]
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ erledigt:",
+     "list": [
+      "Konto „Zweirad Brenner“, 340 per Rechtsklick erzeugt",
+      "anzeigen() am Objekt aufgerufen, Ausgabe stimmt"
+     ]
+    }
+   ],
+   "tips": [
+    "Attribute und Konstruktor stehen in der Information. Die Methode kommt unter den Konstruktor, vor die letzte Klammer.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void anzeigen()\n    {\n        ___\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Nur noch die Ausgabe fehlt. Sie setzt Text und Attribute mit + zusammen:"
+     },
+     {
+      "t": "code",
+      "code": "System.out.println(___ + \": \" + ___ + \" Punkte\");"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Nur noch die Ausgabe fehlt. Sie verbindet die beiden Attribute mit festem Text, zum Beispiel „: “ und „ Punkte“."
+    }
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kunde + \": \" + punkte + \" Punkte\");\n    }\n}"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "nr": "5",
+   "tier": "standard",
+   "title": "Ablauf verfolgen: der Willkommensbonus",
+   "min": 6,
+   "afb": "II",
    "vh": [
     1
    ],
    "x": {
-    "e": "Was steht im Terminal?",
-    "s": "Was gibt das Programm aus?",
-    "f": "Bestimmen Sie die Ausgabe."
+    "e": "Was steht im Terminal? Schreiben Sie jede Zeile auf.",
+    "s": "Notieren Sie die Ausgabe Zeile für Zeile.",
+    "f": "Notieren Sie die Ausgabe Zeile für Zeile."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "Position p1 = new Position(\"Etikettenrolle\", 10, 4.5);\nPosition p2 = new Position(\"Kassensystem Start\", 1, 350.0);\np2.anzeigen();\np1.anzeigen();",
+     "code": "public void willkommensbonusGeben()\n    {\n        punkte = punkte + 50;\n    }",
+     "title": "in Bonuskonto"
+    },
+    {
+     "t": "code",
+     "code": "Bonuskonto k = new Bonuskonto(\"Café Morgenrot\", 120);\nk.anzeigen();\nk.willkommensbonusGeben();\nk.anzeigen();",
      "title": "in main"
     }
    ],
@@ -301,199 +678,34 @@ window.CONTENT["12.1-E07"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "1 x Kassensystem Start zu je 350.0 Euro",
-      "10 x Etikettenrolle zu je 4.5 Euro"
+      "Café Morgenrot: 120 Punkte",
+      "Café Morgenrot: 170 Punkte"
+     ],
+     "fb": [
+      [
+       "120 Punkte\\s*\\n.*120 Punkte",
+       "willkommensbonusGeben() ändert das Attribut punkte. Beim zweiten anzeigen() sind es 50 Punkte mehr."
+      ],
+      [
+       "^\\s*Café Morgenrot: 170",
+       "Beim ersten anzeigen() ist der Bonus noch nicht gebucht. Die Aufrufe laufen von oben nach unten."
+      ],
+      [
+       "Punkte[^\\n]*\\n[^\\n]*Punkte[^\\n]*\\n\\s*\\S",
+       "Es gibt nur zwei Ausgaben: willkommensbonusGeben() gibt selbst nichts aus."
+      ]
      ]
     }
    ],
-   "hints": [
-    "Die Reihenfolge der Aufrufe zählt, nicht die Reihenfolge des Erzeugens.",
-    "Java schreibt 350.0 mit Punkt und einer Nachkommastelle."
+   "tips": [
+    "Gehen Sie die vier Zeilen in main von oben nach unten durch. Nur anzeigen() schreibt etwas ins Terminal.",
+    "Zeile 1 erzeugt das Konto mit 120 Punkten. Zeile 2 gibt aus: `Café Morgenrot: 120 Punkte`. Was macht Zeile 3 mit den Punkten?",
+    "Erste Ausgabe: `Café Morgenrot: 120 Punkte`. Nach willkommensbonusGeben() hat das Konto 120 + 50 Punkte. Wie lautet die zweite Ausgabe?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "1 x Kassensystem Start zu je 350.0 Euro\n10 x Etikettenrolle zu je 4.5 Euro"
-    }
-   ]
-  },
-  {
-   "id": "A3",
-   "nr": "3",
-   "tier": "basis",
-   "title": "Die Klasse Position in BlueJ",
-   "min": 10,
-   "afb": "I",
-   "vh": [
-    3
-   ],
-   "pc": true,
-   "produkt": true,
-   "x": {
-    "e": "Legen Sie das Projekt `wheresoft-positionen` an. Schreiben Sie die Klasse `Position` mit den Attributen, dem Konstruktor und `anzeigen()`. Machen Sie eine Position per Rechtsklick und rufen Sie `anzeigen()` auf.",
-    "s": "Legen Sie das Projekt `wheresoft-positionen` an. Schreiben Sie die Klasse `Position` aus der Information (Attribute, Konstruktor, `anzeigen()`). Erzeugen Sie eine Position per Rechtsklick und rufen Sie `anzeigen()` am Objekt auf.",
-    "f": "Implementieren Sie die Klasse `Position` (Projekt `wheresoft-positionen`) und testen Sie `anzeigen()` interaktiv."
-   },
-   "items": [
-    {
-     "id": "c",
-     "type": "code",
-     "q": "Ihre Klasse Position:",
-     "starter": "",
-     "checks": [
-      {
-       "re": "public\\s+class\\s+Position\\b",
-       "ok": "Klasse Position",
-       "bad": "Klassenkopf: public class Position"
-      },
-      {
-       "re": "public\\s+Position\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)",
-       "ok": "Konstruktor richtig",
-       "bad": "Konstruktor: public Position(String artikel, int menge, double einzelpreis)"
-      },
-      {
-       "re": "public\\s+void\\s+anzeigen\\s*\\(\\s*\\)",
-       "ok": "Methode anzeigen()",
-       "bad": "Methodenkopf: public void anzeigen()"
-      },
-      {
-       "re": "println\\s*\\(\\s*menge\\s*\\+",
-       "ok": "Ausgabe beginnt mit der Menge",
-       "bad": "Ausgabe: menge + \" x \" + artikel + …"
-      }
-     ]
-    },
-    {
-     "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Position „Barcode-Scanner“, 3, 129.5 per Rechtsklick erzeugt",
-      "anzeigen() am Objekt aufgerufen, Ausgabe stimmt"
-     ]
-    }
-   ],
-   "hints": [
-    "Attribute und Konstruktor kennen Sie aus Reihe 1.",
-    "Die Methode steht unter dem Konstruktor, vor der letzten Klammer."
-   ],
-   "solution": [
-    {
-     "t": "code",
-     "code": "public class Position\n{\n    private String artikel;\n    private int menge;\n    private double einzelpreis;\n\n    public Position(String artikel, int menge, double einzelpreis)\n    {\n        this.artikel = artikel;\n        this.menge = menge;\n        this.einzelpreis = einzelpreis;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n    }\n}"
-    }
-   ]
-  },
-  {
-   "id": "A4",
-   "nr": "4",
-   "tier": "standard",
-   "title": "Die Reihenfolge der Ausführung",
-   "min": 6,
-   "afb": "II",
-   "vh": [
-    1
-   ],
-   "x": {
-    "e": "In welcher Reihenfolge laufen die Zeilen? Schreiben Sie die Zeilennummern auf.",
-    "s": "In welcher Reihenfolge werden die nummerierten Zeilen ausgeführt? Notieren Sie die Zeilennummern.",
-    "f": "Geben Sie die Ausführungsreihenfolge der Zeilen an."
-   },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "1  public void zeigeLinie() {\n2      System.out.println(\"-----\");\n3  }\n4  public void anzeigenMitLinie() {\n5      zeigeLinie();\n6      anzeigen();\n7      zeigeLinie();\n8  }\n9  // in main:  p1.anzeigenMitLinie();"
-    }
-   ],
-   "items": [
-    {
-     "id": "a",
-     "type": "field",
-     "lbl": "a",
-     "q": "Reihenfolge der Zeilen 2, 5, 6, 7 (mit Wiederholungen):",
-     "accept": [
-      "5, 2, 6, 7, 2",
-      "5 2 6 7 2",
-      "5,2,6,7,2"
-     ],
-     "ph": "5, …"
-    },
-    {
-     "id": "b",
-     "type": "field",
-     "lbl": "b",
-     "q": "Wie viele Linien erscheinen im Terminal?",
-     "num": 2
-    }
-   ],
-   "hints": [
-    "Zeile 5 springt in zeigeLinie() – dort läuft Zeile 2.",
-    "Nach Zeile 6 (anzeigen) folgt Zeile 7, die wieder in Zeile 2 springt."
-   ],
-   "solution": [
-    {
-     "t": "p",
-     "x": "a) 5, 2, 6, 7, 2 b) zwei Linien, dazwischen die Position."
-    }
-   ]
-  },
-  {
-   "id": "A5",
-   "nr": "5",
-   "tier": "standard",
-   "title": "Fehlersuche",
-   "min": 6,
-   "afb": "II",
-   "vh": [
-    4
-   ],
-   "x": {
-    "e": "Klicken Sie die falschen Zeilen an.",
-    "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
-   },
-   "items": [
-    {
-     "id": "a",
-     "type": "bugs",
-     "lines": [
-      "public anzeigen()",
-      "{",
-      "    System.out.println(menge + \" x \" + Artikel);",
-      "}",
-      "// in main:",
-      "Position p1 = new Position(\"Scanner\", 2, 129.5);",
-      "anzeigen();",
-      "p1.anzeigen;"
-     ],
-     "errors": {
-      "1": "void fehlt",
-      "3": "artikel klein",
-      "7": "Objekt fehlt: p1.anzeigen();",
-      "8": "Klammern fehlen: p1.anzeigen();"
-     }
-    },
-    {
-     "id": "b",
-     "type": "open",
-     "lbl": null,
-     "q": "Notieren Sie die Korrekturen.",
-     "core": false
-    }
-   ],
-   "hints": [
-    "Prüfen Sie den Methodenkopf: Fehlt ein Teil?",
-    "In main braucht ein Aufruf immer ein Objekt und Klammern."
-   ],
-   "solution": [
-    {
-     "t": "ul",
-     "items": [
-      "Zeile 1: `public void anzeigen()`",
-      "Zeile 3: `artikel`",
-      "Zeile 7: `p1.anzeigen();`",
-      "Zeile 8: `p1.anzeigen();`"
-     ]
+     "x": "Café Morgenrot: 120 Punkte\nCafé Morgenrot: 170 Punkte"
     }
    ]
   },
@@ -501,7 +713,7 @@ window.CONTENT["12.1-E07"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Herrn Brandts Beleg als Testprogramm",
+   "title": "Die Kontenübersicht für Frau Roth",
    "min": 12,
    "afb": "II",
    "vh": [
@@ -510,44 +722,83 @@ window.CONTENT["12.1-E07"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `PositionTest`. Sie macht die drei Positionen vom Beleg 1019 (Mengen richtig, also 2 Etikettenrollen) und zeigt sie mit Linien an. Ergänzen Sie dafür in Position `zeigeLinie()` und `anzeigenMitLinie()`.",
-    "s": "Ergänzen Sie in `Position` die Methoden `zeigeLinie()` und `anzeigenMitLinie()`. Schreiben Sie dann die Klasse `PositionTest`: Sie erzeugt die drei Positionen von Beleg 1019 (mit der richtigen Menge 2 bei den Etikettenrollen) und zeigt jede mit Linien an.",
-    "f": "Implementieren Sie `zeigeLinie()` und `anzeigenMitLinie()` und eine Testklasse, die die drei Positionen von Beleg 1019 (korrigierte Menge) instanziiert und ausgibt."
+    "e": "Nehmen Sie die Klasse Bonuskonto aus der Information oder aus Aufgabe 4. Ergänzen Sie die Methode `willkommensbonusGeben()`. Schreiben Sie dann `BonusTest`: drei Konten (Zweirad Brenner 340, Café Morgenrot 120, Blumenhaus Thelen 0). Blumenhaus Thelen ist neu und bekommt den Bonus. Dann zeigen sich alle drei an.",
+    "s": "Ergänzen Sie `willkommensbonusGeben()` in der Klasse Bonuskonto (aus der Information oder aus Aufgabe 4). Schreiben Sie dann die Klasse `BonusTest`: Sie erzeugt die Konten Zweirad Brenner (340), Café Morgenrot (120) und Blumenhaus Thelen (0), bucht für den Neukunden Blumenhaus Thelen den Willkommensbonus und zeigt alle drei Konten an.",
+    "f": "Ergänzen Sie `willkommensbonusGeben()` in der Klasse Bonuskonto (aus der Information oder aus Aufgabe 4). Schreiben Sie dann die Klasse `BonusTest`: Sie erzeugt die Konten Zweirad Brenner (340), Café Morgenrot (120) und Blumenhaus Thelen (0), bucht für den Neukunden Blumenhaus Thelen den Willkommensbonus und zeigt alle drei Konten an."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse PositionTest:",
+     "q": "Ihre Klasse BonusTest:",
      "starter": "",
      "checks": [
       {
-       "re": "new\\s+Position\\s*\\([^)]*\\)[\\s\\S]*new\\s+Position\\s*\\([^)]*\\)[\\s\\S]*new\\s+Position",
-       "ok": "drei Positionen erzeugt",
-       "bad": "Erzeugen Sie drei Positionen mit new."
+       "re": "new\\s+Bonuskonto\\s*\\([^)]*\\)[\\s\\S]*new\\s+Bonuskonto\\s*\\([^)]*\\)[\\s\\S]*new\\s+Bonuskonto",
+       "ok": "drei Konten erzeugt",
+       "bad": "Erzeugen Sie drei Konten mit new."
       },
       {
-       "re": "\\w+\\.anzeigenMitLinie\\s*\\(\\s*\\)\\s*;",
-       "ok": "anzeigenMitLinie() am Objekt aufgerufen",
-       "bad": "Aufruf: p1.anzeigenMitLinie();"
+       "re": "\\w+\\.willkommensbonusGeben\\s*\\(\\s*\\)\\s*;",
+       "ok": "Bonus am Objekt gebucht",
+       "bad": "Aufruf: k3.willkommensbonusGeben();"
       },
       {
-       "re": "Etikettenrolle[^)]*,\\s*2\\s*,",
-       "ok": "Menge der Etikettenrollen: 2",
-       "bad": "Die Menge der Etikettenrollen ist 2, nicht −2."
+       "re": "\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;",
+       "ok": "drei Konten angezeigt",
+       "bad": "Jedes Konto ruft anzeigen() auf: k1.anzeigen(); …"
       }
      ],
-     "out": "------------------------------\n1 x Kassensystem Start zu je 350.0 Euro\n------------------------------\n------------------------------\n2 x Etikettenrollen zu je 12.9 Euro\n------------------------------\n------------------------------\n1 x Schulung (halber Tag) zu je 340.0 Euro\n------------------------------"
+     "fb": [
+      [
+       "(^|[;{}\\s])anzeigen\\s*\\(\\s*\\)\\s*;",
+       "Ein Aufruf in main braucht ein Objekt: `k1.anzeigen();`"
+      ],
+      [
+       "\\.anzeigen\\s*;",
+       "Beim Aufruf fehlen die Klammern: `k1.anzeigen();`"
+      ],
+      [
+       "Blumenhaus Thelen\"\\s*,\\s*50",
+       "Starten Sie Blumenhaus Thelen mit 0 Punkten. Die 50 Punkte bucht willkommensbonusGeben()."
+      ]
+     ],
+     "out": "Zweirad Brenner: 340 Punkte\nCafé Morgenrot: 120 Punkte\nBlumenhaus Thelen: 50 Punkte"
     }
    ],
-   "hints": [
-    "Die Positionen stehen auf dem Beleg in der Haupt-Lernsituation.",
-    "Jede Position einmal: p1.anzeigenMitLinie(); p2.anzeigenMitLinie(); p3.anzeigenMitLinie();"
+   "tips": [
+    "Die Klasse Bonuskonto steht in der Information. In main brauchen Sie: drei Objekte erzeugen, einmal den Bonus buchen, dreimal anzeigen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst:"
+     },
+     {
+      "t": "code",
+      "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        Bonuskonto k2 = ___;\n        Bonuskonto k3 = ___;\n        ___.willkommensbonusGeben();\n        k1.anzeigen();\n        ___\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welches Konto bekommt den Bonus?"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\nBonuskonto k2 = new Bonuskonto(\"Café Morgenrot\", 120);\nBonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 0);\n___.willkommensbonusGeben();\nk1.anzeigen();\nk2.anzeigen();\nk3.anzeigen();"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Erzeugen Sie die drei Konten wie k1. Dann bekommt der Neukunde den Bonus, und alle drei rufen anzeigen() auf."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class PositionTest\n{\n    public static void main(String[] args)\n    {\n        Position p1 = new Position(\"Kassensystem Start\", 1, 350.0);\n        Position p2 = new Position(\"Etikettenrollen\", 2, 12.9);\n        Position p3 = new Position(\"Schulung (halber Tag)\", 1, 340.0);\n        p1.anzeigenMitLinie();\n        p2.anzeigenMitLinie();\n        p3.anzeigenMitLinie();\n    }\n}"
+     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        Bonuskonto k2 = new Bonuskonto(\"Café Morgenrot\", 120);\n        Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 0);\n        k3.willkommensbonusGeben();\n        k1.anzeigen();\n        k2.anzeigen();\n        k3.anzeigen();\n    }\n}"
     }
    ]
   },
@@ -555,7 +806,7 @@ window.CONTENT["12.1-E07"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Verschachtelte Aufrufe",
+   "title": "Methoden rufen Methoden auf",
    "min": 6,
    "afb": "III",
    "vh": [
@@ -563,13 +814,13 @@ window.CONTENT["12.1-E07"] = {
    ],
    "x": {
     "e": "Was steht im Terminal?",
-    "s": "Notieren Sie die vollständige Ausgabe.",
-    "f": "Bestimmen Sie die Ausgabe und erläutern Sie den Kontrollfluss."
+    "s": "Notieren Sie die vollständige Ausgabe und erklären Sie den Ablauf.",
+    "f": "Notieren Sie die vollständige Ausgabe und erklären Sie den Ablauf."
    },
    "blocks": [
     {
      "t": "code",
-     "code": "public void a() { System.out.println(\"A\"); b(); System.out.println(\"C\"); }\npublic void b() { System.out.println(\"B\"); }\n// in main:\np1.b();\np1.a();"
+     "code": "public void zeigeLinie()\n{\n    System.out.println(\"----------\");\n}\n\npublic void anzeigenMitLinie()\n{\n    zeigeLinie();\n    anzeigen();\n    zeigeLinie();\n}\n// in main:\nBonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.willkommensbonusGeben();\nk.anzeigenMitLinie();"
     }
    ],
    "items": [
@@ -578,31 +829,38 @@ window.CONTENT["12.1-E07"] = {
      "type": "predict",
      "q": "Ausgabe:",
      "lines": [
-      "B",
-      "A",
-      "B",
-      "C"
+      "----------",
+      "Zweirad Brenner: 390 Punkte",
+      "----------"
+     ],
+     "fb": [
+      [
+       "340 Punkte",
+       "Vor anzeigenMitLinie() wurde schon der Willkommensbonus gebucht: 340 + 50."
+      ]
      ]
     },
     {
      "id": "b",
      "type": "open",
      "lbl": null,
-     "q": "Erklären Sie, warum B zweimal erscheint.",
+     "q": "Warum steht in `anzeigenMitLinie()` nur `zeigeLinie();` und nicht `k.zeigeLinie();`?",
      "core": false
     }
    ],
-   "hints": [
-    "Erst wird b() direkt aufgerufen, dann a() – und a() ruft selbst b() auf."
+   "tips": [
+    "Folgen Sie den Sprüngen: main → anzeigenMitLinie() → zeigeLinie() → zurück → anzeigen() → zurück …",
+    "Erst wird der Bonus gebucht. Dann ruft anzeigenMitLinie() nacheinander drei Methoden auf.",
+    "Die erste und die letzte Zeile sind Linien. Was steht dazwischen – mit wie vielen Punkten?"
    ],
    "solution": [
     {
      "t": "out",
-     "x": "B\nA\nB\nC"
+     "x": "----------\nZweirad Brenner: 390 Punkte\n----------"
     },
     {
      "t": "p",
-     "x": "b() wird einmal direkt aus main und einmal aus a() heraus aufgerufen. Nach b() kehrt a() zurück und gibt C aus."
+     "x": "b) Innerhalb der Klasse ruft man eigene Methoden ohne Objekt auf. Sie gelten automatisch für dasselbe Objekt (this)."
     }
    ]
   },
@@ -610,7 +868,7 @@ window.CONTENT["12.1-E07"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Eine Zeile für den Lieferschein",
+   "title": "Kurzanzeige für die Kundenkarte",
    "min": 8,
    "afb": "III",
    "vh": [
@@ -619,9 +877,9 @@ window.CONTENT["12.1-E07"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Auf dem Lieferschein steht kein Preis. Schreiben Sie die Methode `anzeigenLieferschein()`. Sie zeigt nur Menge und Artikel. Ergänzen Sie auch das Klassendiagramm.",
-    "s": "Auf dem Lieferschein stehen keine Preise. Schreiben Sie die Methode `anzeigenLieferschein()`, die nur Menge und Artikel ausgibt, und ergänzen Sie das Klassendiagramm.",
-    "f": "Implementieren Sie `anzeigenLieferschein()` (Ausgabe ohne Preis) und notieren Sie die Methode in UML."
+    "e": "Auf der Kundenkarte ist wenig Platz. Schreiben Sie `anzeigenKurz()`. Sie zeigt nur die Punkte, zum Beispiel `340 P.` Ergänzen Sie auch die Zeile im Klassendiagramm.",
+    "s": "Auf der Kundenkarte ist wenig Platz. Schreiben Sie die Methode `anzeigenKurz()`, die nur den Punktestand ausgibt (zum Beispiel `340 P.`), und ergänzen Sie das Klassendiagramm.",
+    "f": "Auf der Kundenkarte ist wenig Platz. Schreiben Sie die Methode `anzeigenKurz()`, die nur den Punktestand ausgibt (zum Beispiel `340 P.`), und ergänzen Sie das Klassendiagramm."
    },
    "items": [
     {
@@ -631,12 +889,18 @@ window.CONTENT["12.1-E07"] = {
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+void\\s+anzeigenLieferschein\\s*\\(\\s*\\)",
+       "re": "public\\s+void\\s+anzeigenKurz\\s*\\(\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public void anzeigenLieferschein()"
+       "bad": "public void anzeigenKurz()"
+      },
+      {
+       "re": "println\\s*\\(\\s*punkte\\s*\\+\\s*\" P\\.\"\\s*\\)",
+       "ok": "Ausgabe richtig",
+       "bad": "System.out.println(punkte + \" P.\");"
       }
      ],
-     "out": "3 x Barcode-Scanner"
+     "fb": [],
+     "out": "340 P."
     },
     {
      "id": "b",
@@ -644,24 +908,53 @@ window.CONTENT["12.1-E07"] = {
      "lbl": "b",
      "q": "Wie lautet die Zeile im Klassendiagramm?",
      "accept": [
-      "+ anzeigenLieferschein() : void",
-      "+anzeigenLieferschein():void",
-      "+ anzeigenLieferschein(): void"
+      "+ anzeigenKurz() : void",
+      "+anzeigenKurz():void",
+      "+ anzeigenKurz(): void"
+     ],
+     "fb": [
+      [
+       "^[^+]",
+       "In UML beginnt eine öffentliche Methode mit +."
+      ],
+      [
+       "void\\s+anzeigenKurz",
+       "In UML steht der Rückgabetyp hinten: `+ anzeigenKurz() : void`"
+      ]
      ]
     }
    ],
-   "hints": [
-    "Wie anzeigen(), nur ohne den Preis.",
-    "UML: Plus, Name, Klammern, Doppelpunkt, Rückgabetyp."
+   "tips": [
+    "Wie anzeigen(), nur ohne den Kundennamen.",
+    [
+     {
+      "t": "code",
+      "code": "public void anzeigenKurz()\n{\n    System.out.println(___ + \" P.\");\n}"
+     },
+     {
+      "t": "p",
+      "x": "UML: Sichtbarkeit, Name, Klammern, Doppelpunkt, Rückgabetyp."
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Methode fertig bis auf den Inhalt der Ausgabe. UML:"
+     },
+     {
+      "t": "code",
+      "code": "+ anzeigenKurz() : void"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public void anzeigenLieferschein()\n{\n    System.out.println(menge + \" x \" + artikel);\n}"
+     "code": "public void anzeigenKurz()\n{\n    System.out.println(punkte + \" P.\");\n}"
     },
     {
      "t": "p",
-     "x": "UML: `+ anzeigenLieferschein() : void`"
+     "x": "UML: `+ anzeigenKurz() : void`"
     }
    ]
   }
@@ -683,12 +976,12 @@ window.CONTENT["12.1-E07"] = {
   },
   {
    "type": "mc",
-   "q": "Wie ruft man `anzeigen()` am Objekt p2 auf?",
+   "q": "Wie ruft man `anzeigen()` am Objekt k2 auf?",
    "opts": [
-    "p2.anzeigen();",
-    "anzeigen(p2);",
-    "Position.anzeigen();",
-    "p2 = anzeigen();"
+    "k2.anzeigen();",
+    "anzeigen(k2);",
+    "Bonuskonto.anzeigen();",
+    "k2 = anzeigen();"
    ],
    "a": [
     0
@@ -697,17 +990,17 @@ window.CONTENT["12.1-E07"] = {
   },
   {
    "type": "mc",
-   "q": "Was passiert nach dem Ende einer Methode?",
+   "q": "Ein Konto hat 120 Punkte. Was zeigt es nach `k.willkommensbonusGeben();` und `k.anzeigen();`?",
    "opts": [
-    "Die Ausführung springt zur Aufrufstelle zurück.",
-    "Das Programm endet.",
-    "Die Methode startet erneut.",
-    "Das Objekt wird gelöscht."
+    "170 Punkte",
+    "120 Punkte",
+    "50 Punkte",
+    "nichts"
    ],
    "a": [
     0
    ],
-   "expl": "Sprung und Rücksprung."
+   "expl": "Die Methode erhöht punkte um 50."
   },
   {
    "type": "mc",
@@ -725,14 +1018,8 @@ window.CONTENT["12.1-E07"] = {
   }
  ],
  "reflexion": {
-  "q": "Was ist für Herrn Brandt besser, seit jede Position eine eigene Methode anzeigen() hat?",
-  "a": "Alle Positionen sehen gleich aus, und niemand muss die Zeile mehr von Hand schreiben. Eine Änderung am Format macht man nur an einer Stelle."
+  "q": "Was ist für Frau Roth besser, seit jedes Bonuskonto die Methode anzeigen() hat?",
+  "a": "Alle Konten sehen gleich aus, und niemand muss die Zeilen mehr abtippen. Eine Änderung am Format macht man nur an einer Stelle."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-E07-01",
-  "alt": "Eine Werkbank mit gleichen Werkzeugkästen.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2) mit Akzenten in Dunkelblau #2B3A8F, klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Ort: das helle Büro der wheresoft GmbH, eines kleinen Softwarehauses. Personen jugendlich bis jung erwachsen, divers, freundlich. Motiv: Eine Werkbank mit gleichen Werkzeugkästen. Ein Roboterarm holt immer wieder denselben Kasten mit einem Listen-Symbol (Menü) heraus, statt alles neu zu bauen. Kein Text, keine Buchstaben, keine Ziffern, keine Logos im Bild.",
-  "format": "16:9, mindestens 1600 × 900 Pixel"
- }
+ "eigen": true
 };

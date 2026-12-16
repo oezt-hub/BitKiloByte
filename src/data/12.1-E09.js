@@ -1,75 +1,90 @@
 /* 12.1-E09 (erzeugt mit tools/reihen/r2.js) */
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E09"] = {
- "situation": "Eine negative Menge darf es nie mehr geben.",
+ "situation": "Bei Blumenhaus Thelen steht das Konto im Minus.",
  "ziel": {
-  "e": "Am Ende der Stunde kann niemand mehr eine falsche Menge in eine Position schreiben.",
-  "s": "Am Ende der Stunde können Sie Getter und Setter mit Prüfung schreiben, sie an Objekten aufrufen und erklären, was Datenkapselung bedeutet.",
-  "f": "Am Ende der Stunde können Sie Attribute kapseln, sondierende und verändernde Methoden mit Plausibilitätsprüfung implementieren und das Geheimnisprinzip begründen."
+  "e": "Am Ende der Lerneinheit können Sie Attribute mit private schützen. Sie können Getter schreiben. Und Sie können eine Methode schreiben, die falsche Werte ablehnt.",
+  "s": "Am Ende der Lerneinheit können Sie Attribute kapseln, Getter und Setter schreiben und Methoden so bauen, dass sie unzulässige Werte ablehnen."
  },
  "ichkann": [
-  "Ich kann einen [[Getter]] und einen [[Setter]] schreiben.",
-  "Ich kann im Setter einen falschen Wert ablehnen.",
-  "Ich kann erklären, was [[Datenkapselung]] bedeutet."
+  "Ich kann erklären, warum Attribute `private` sind.",
+  "Ich kann einen Getter schreiben: `getPunkte()`.",
+  "Ich kann eine Methode schreiben, die zu hohe Werte ablehnt."
  ],
  "begriffe": [
+  "Datenkapselung",
   "Getter",
   "Setter",
-  "Datenkapselung",
-  "Rückgabewert",
-  "Parameter"
+  "private"
  ],
  "einstieg": [
   {
    "id": "a",
-   "type": "field",
-   "lbl": "a",
-   "q": "Was liefert `p.berechneNetto()` für 2 Etikettenrollen zu je 12,90 €?",
-   "num": 25.8
-  },
-  {
-   "id": "b",
    "type": "mc",
-   "lbl": "b",
-   "q": "Herr Brandt schreibt in PositionTest `p1.menge = 2;`. Was passiert?",
+   "lbl": "a",
+   "q": {
+    "e": "Was liefert `k1.berechneWert()` bei 340 Punkten?",
+    "s": "Welchen Wert liefert `k1.berechneWert()` bei einem Konto mit 340 Punkten?",
+    "f": "Welchen Wert liefert `k1.berechneWert()` bei einem Konto mit 340 Punkten?"
+   },
    "opts": [
-    "BlueJ meldet einen Fehler: menge ist private.",
-    "Die Menge wird 2.",
-    "Die Menge wird 0."
+    "34.0",
+    "340",
+    "3.4",
+    "nichts"
    ],
    "a": [
     0
    ]
+  },
+  {
+   "id": "b",
+   "type": "open",
+   "lbl": "b",
+   "q": {
+    "e": "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Was steht jetzt im Konto? Was hätte passieren sollen?",
+    "s": "Blumenhaus Thelen hatte 120 Punkte und hat 300 Punkte eingelöst. Welcher Kontostand entsteht, und was hätte das Programm tun sollen?",
+    "f": "Blumenhaus Thelen hatte 120 Punkte und hat 300 Punkte eingelöst. Welcher Kontostand entsteht, und was hätte das Programm tun sollen?"
+   }
   }
  ],
  "einstiegLsg": [
   {
    "t": "ul",
    "items": [
-    "a) 25.8",
-    "b) Fehler: „menge has private access in Position“ – andere Klassen dürfen private Attribute nicht direkt ändern."
+    "a) 34.0",
+    "b) −180 Punkte. Das Programm hätte das Einlösen ablehnen sollen."
    ]
   }
  ],
  "info": [
   {
-   "title": "Das Problem",
+   "title": "Datenkapselung: private schützt die Attribute",
    "blocks": [
     {
      "t": "p",
      "x": {
-      "e": "Herr Brandt will die Menge später ändern. Aber `p1.menge = 2;` geht nicht, weil `menge` private ist. Das ist gut so: Sonst könnte jeder `p1.menge = -2;` schreiben.",
-      "s": "Herr Brandt will die Menge einer Position nachträglich ändern. `p1.menge = 2;` in `PositionTest` geht nicht, denn `menge` ist `private`. Das ist Absicht: Sonst könnte jeder auch `p1.menge = -2;` schreiben – genau der Fehler von Beleg 1019.",
-      "f": "Der direkte Schreibzugriff `p1.menge = 2;` aus einer anderen Klasse scheitert an der Sichtbarkeit `private`. Ohne diesen Schutz wären auch unplausible Werte wie −2 möglich."
+      "e": "Bis jetzt kann man einfach `k3.punkte = -180;` schreiben – wenn das Attribut nicht geschützt ist. Mit **private** darf nur die eigene Klasse das Attribut ändern.",
+      "s": "Ist ein Attribut nicht geschützt, kann jedes Programm `k3.punkte = -180;` schreiben – und niemand prüft den Wert. Mit **private** darf nur die eigene Klasse auf das Attribut zugreifen. Andere Klassen müssen Methoden benutzen.",
+      "f": "Ist ein Attribut nicht geschützt, kann jedes Programm `k3.punkte = -180;` schreiben – und niemand prüft den Wert. Mit **private** darf nur die eigene Klasse auf das Attribut zugreifen. Andere Klassen müssen Methoden benutzen."
      }
+    },
+    {
+     "t": "code",
+     "code": "Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk3.punkte = -180;",
+     "title": "in BonusTest – geht nicht mehr"
+    },
+    {
+     "t": "out",
+     "x": "error: punkte has private access in Bonuskonto"
     },
     {
      "t": "box",
      "kind": "merke",
      "x": {
-      "e": "**Datenkapselung:** Die Attribute sind private. Von außen kommt man nur über Methoden an sie heran. Die Methoden passen auf, dass die Werte stimmen.",
-      "s": "**Datenkapselung:** Attribute sind `private`. Andere Klassen lesen und ändern sie nur über öffentliche Methoden – und diese Methoden können prüfen, ob ein Wert sinnvoll ist.",
-      "f": "**Datenkapselung (Geheimnisprinzip):** Der Zustand eines Objekts ist verborgen; Zugriff erfolgt ausschließlich über eine öffentliche Schnittstelle, die die Konsistenz sicherstellt."
+      "e": "**Datenkapselung**: Attribute sind private. Von außen geht es nur über Methoden. Die Methoden prüfen die Werte.",
+      "s": "**Datenkapselung** heißt: Attribute sind `private`, der Zugriff von außen läuft nur über Methoden. So kann die Klasse selbst entscheiden, welche Werte sie annimmt.",
+      "f": "**Datenkapselung** heißt: Attribute sind `private`, der Zugriff von außen läuft nur über Methoden. So kann die Klasse selbst entscheiden, welche Werte sie annimmt."
      }
     }
    ]
@@ -78,77 +93,118 @@ window.CONTENT["12.1-E09"] = {
    "title": "Getter: Werte lesen",
    "blocks": [
     {
-     "t": "code",
-     "code": "public int getMenge()\n{\n    return menge;\n}"
+     "t": "p",
+     "x": {
+      "e": "Frau Roth will den Kontostand als Zahl haben, zum Beispiel zum Vergleichen. Ein **Getter** gibt den Wert eines Attributs zurück.",
+      "s": "Frau Roth braucht den Punktestand als Zahl, etwa für eine Liste. Ein **Getter** liefert den Wert eines privaten Attributs zurück. Er heißt `get` plus Attributname.",
+      "f": "Frau Roth braucht den Punktestand als Zahl, etwa für eine Liste. Ein **Getter** liefert den Wert eines privaten Attributs zurück. Er heißt `get` plus Attributname."
+     }
     },
     {
-     "t": "ul",
-     "items": [
-      {
-       "e": "Ein **Getter** gibt den Wert eines Attributs zurück.",
-       "s": "Ein **Getter** liefert den Wert eines Attributs zurück.",
-       "f": "Ein **Getter** (sondierende Methode) gibt den Attributwert zurück."
-      },
-      "Name: `get` + Attributname mit großem Anfangsbuchstaben",
-      "Rückgabetyp = Datentyp des Attributs, keine Parameter"
+     "t": "code",
+     "code": "public int getPunkte()\n    {\n        return punkte;\n    }\n\n    public String getKunde()\n    {\n        return kunde;\n    }",
+     "title": "in Bonuskonto"
+    },
+    {
+     "t": "code",
+     "code": "int stand = k1.getPunkte();\nSystem.out.println(k1.getKunde() + \" hat \" + stand + \" Punkte.\");",
+     "title": "in main",
+     "out": "Zweirad Brenner hat 340 Punkte."
+    },
+    {
+     "t": "table",
+     "head": [
+      "",
+      "**Getter**",
+      "**Setter**"
+     ],
+     "rows": [
+      [
+       "Name",
+       "`getPunkte()`",
+       "`setKunde(String kunde)`"
+      ],
+      [
+       "Rückgabetyp",
+       "Typ des Attributs (`int`)",
+       "`void`"
+      ],
+      [
+       "Parameter",
+       "keiner",
+       "der neue Wert"
+      ],
+      [
+       "Aufgabe",
+       "Wert lesen",
+       "Wert ändern – nur wenn er gültig ist"
+      ]
      ]
     }
    ]
   },
   {
-   "title": "Setter: Werte ändern – mit Prüfung",
+   "title": "Falsche Werte ablehnen",
    "blocks": [
     {
-     "t": "code",
-     "code": "public void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n    else\n    {\n        System.out.println(\"Fehler: Die Menge muss größer als 0 sein.\");\n    }\n}"
+     "t": "p",
+     "x": {
+      "e": "Einlösen darf man nur, wenn genug Punkte da sind. Die Methode prüft das mit **if**. Sonst kommt eine Meldung.",
+      "s": "Einlösen ist nur erlaubt, wenn genug Punkte da sind. Die Methode `einloesen` prüft das mit einer Auswahl (**if / else**). Ist die Anzahl zu hoch, bleibt der Kontostand unverändert und es erscheint eine Meldung.",
+      "f": "Einlösen ist nur erlaubt, wenn genug Punkte da sind. Die Methode `einloesen` prüft das mit einer Auswahl (**if / else**). Ist die Anzahl zu hoch, bleibt der Kontostand unverändert und es erscheint eine Meldung."
+     }
     },
     {
-     "t": "ul",
-     "items": [
-      {
-       "e": "Ein **Setter** bekommt den neuen Wert als Parameter.",
-       "s": "Ein **Setter** bekommt den neuen Wert als Parameter und speichert ihn – aber nur, wenn er sinnvoll ist.",
-       "f": "Ein **Setter** (verändernde Methode) übernimmt einen Wert nur nach erfolgreicher Plausibilitätsprüfung."
-      },
-      {
-       "e": "`if (menge > 0)` prüft: Ist die Menge größer als 0? Nur dann wird sie gespeichert. Sonst kommt eine Meldung.",
-       "s": "`if (menge > 0)` prüft eine Bedingung: Nur wenn sie stimmt, wird gespeichert, sonst (`else`) erscheint eine Fehlermeldung. Mehr zu if und else lernen Sie in Reihe 3.",
-       "f": "Die Verzweigung `if … else` (Reihe 3) trennt gültige von ungültigen Werten."
-      },
-      "Name: `set` + Attributname, Rückgabetyp `void`"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Die fertige Klasse im Klassendiagramm",
-   "blocks": [
+     "t": "code",
+     "code": "public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n        }\n    }",
+     "title": "in Bonuskonto"
+    },
     {
-     "t": "uml",
-     "name": "Position",
-     "attrs": [
-      "- artikel : String",
-      "- menge : int",
-      "- einzelpreis : double"
-     ],
-     "meths": [
-      "+ Position(artikel : String, menge : int, einzelpreis : double)",
-      "+ anzeigen() : void",
-      "+ berechneNetto() : double",
-      "+ berechneBrutto() : double",
-      "+ berechneRabatt(prozent : double) : double",
-      "+ getMenge() : int",
-      "+ setMenge(menge : int) : void",
-      "+ getEinzelpreis() : double",
-      "+ setEinzelpreis(einzelpreis : double) : void",
-      "+ getArtikel() : String"
-     ],
-     "cap": "Die fertige Klasse Position"
+     "t": "code",
+     "code": "Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk3.einloesen(300);\nk3.anzeigen();",
+     "title": "in main",
+     "out": "Abgelehnt: Nicht genug Punkte.\nBlumenhaus Thelen: 120 Punkte"
+    },
+    {
+     "t": "p",
+     "x": {
+      "e": "Ein **Setter** ändert ein Attribut. Er prüft vorher den neuen Wert. Beispiel: Der Kundenname darf nicht leer sein.",
+      "s": "Ein **Setter** ändert ein Attribut – aber nur, wenn der neue Wert gültig ist. Beispiel: Ein Kunde benennt sich um, der Name darf aber nicht leer sein.",
+      "f": "Ein **Setter** ändert ein Attribut – aber nur, wenn der neue Wert gültig ist. Beispiel: Ein Kunde benennt sich um, der Name darf aber nicht leer sein."
+     }
+    },
+    {
+     "t": "code",
+     "code": "public void setKunde(String kunde)\n    {\n        if (kunde.length() > 0)\n        {\n            this.kunde = kunde;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Der Kundenname darf nicht leer sein.\");\n        }\n    }",
+     "title": "in Bonuskonto"
     },
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ: Rechtsklick auf das Objekt → `void setMenge(int menge)` → zum Beispiel −2 eingeben → Meldung im Terminal. Dann `int getMenge()`: Der alte Wert ist noch da."
+     "x": {
+      "e": "Es gibt keinen `setPunkte`. Punkte ändern sich nur über gutschreiben und einloesen. So kann niemand einfach eine Zahl hineinschreiben.",
+      "s": "Bewusst gibt es keinen Setter `setPunkte`: Punkte ändern sich nur über `gutschreiben` und `einloesen`. Das passt zu den Regeln des Bonusprogramms.",
+      "f": "Bewusst gibt es keinen Setter `setPunkte`: Punkte ändern sich nur über `gutschreiben` und `einloesen`. Das passt zu den Regeln des Bonusprogramms."
+     }
+    },
+    {
+     "t": "uml",
+     "name": "Bonuskonto",
+     "attrs": [
+      "- kunde : String",
+      "- punkte : int"
+     ],
+     "meths": [
+      "+ Bonuskonto(kunde : String, punkte : int)",
+      "+ anzeigen() : void",
+      "+ gutschreiben(anzahl : int) : void",
+      "+ berechneWert() : double",
+      "+ getPunkte() : int",
+      "+ getKunde() : String",
+      "+ setKunde(kunde : String) : void",
+      "+ einloesen(anzahl : int) : void"
+     ],
+     "cap": "Die fertige Klasse Bonuskonto"
     }
    ]
   }
@@ -158,82 +214,90 @@ window.CONTENT["12.1-E09"] = {
    "id": "A1",
    "nr": "1",
    "tier": "basis",
-   "title": "Getter oder Setter?",
-   "min": 4,
+   "title": "Was ist von außen erlaubt?",
+   "min": 3,
    "afb": "I",
    "vh": [
     1
    ],
    "x": {
-    "e": "Was ist was?",
-    "s": "Ordnen Sie zu.",
-    "f": "Klassifizieren Sie die Methodenköpfe."
+    "e": "Die Attribute sind private. Sortieren Sie die Zeilen aus BonusTest: Was geht, was meldet BlueJ als Fehler?",
+    "s": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet BlueJ als Fehler?",
+    "f": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet BlueJ als Fehler?"
    },
    "items": [
     {
      "id": "a",
-     "type": "mc",
-     "lbl": "a",
-     "q": "`public int getMenge()`",
-     "opts": [
-      "Getter",
-      "Setter",
-      "Konstruktor"
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "groups",
+     "zones": [
+      {
+       "id": "g0",
+       "label": "✓ erlaubt",
+       "want": [
+        "k1.getPunkte()",
+        "k1.einloesen(50);",
+        "k1.anzeigen();"
+       ]
+      },
+      {
+       "id": "g1",
+       "label": "✗ Fehler: private",
+       "want": [
+        "k1.punkte = -180;",
+        "k1.punkte = k1.punkte + 50;",
+        "System.out.println(k1.kunde);"
+       ]
+      }
      ],
-     "a": [
-      0
-     ]
-    },
-    {
-     "id": "b",
-     "type": "mc",
-     "lbl": "b",
-     "q": "`public void setEinzelpreis(double einzelpreis)`",
-     "opts": [
-      "Getter",
-      "Setter",
-      "Konstruktor"
-     ],
-     "a": [
-      1
-     ]
-    },
-    {
-     "id": "c",
-     "type": "mc",
-     "lbl": "c",
-     "q": "`public Position(String artikel, int menge, double einzelpreis)`",
-     "opts": [
-      "Getter",
-      "Setter",
-      "Konstruktor"
-     ],
-     "a": [
-      2
-     ]
-    },
-    {
-     "id": "d",
-     "type": "mc",
-     "lbl": "d",
-     "q": "`public String getArtikel()`",
-     "opts": [
-      "Getter",
-      "Setter",
-      "Konstruktor"
-     ],
-     "a": [
-      0
+     "cards": [
+      {
+       "id": "c0_0",
+       "x": "k1.getPunkte()",
+       "why": "Ein Getter ist public. So darf man den Wert lesen."
+      },
+      {
+       "id": "c0_1",
+       "x": "k1.einloesen(50);",
+       "why": "einloesen ist eine public-Methode und prüft den Wert selbst."
+      },
+      {
+       "id": "c0_2",
+       "x": "k1.anzeigen();",
+       "why": "anzeigen ist public. Die Methode darf auf die eigenen Attribute zugreifen."
+      },
+      {
+       "id": "c1_0",
+       "x": "k1.punkte = -180;",
+       "why": "punkte ist private. Von außen darf man es nicht ändern."
+      },
+      {
+       "id": "c1_1",
+       "x": "k1.punkte = k1.punkte + 50;",
+       "why": "Auch Lesen und Ändern von k1.punkte ist von außen verboten. Richtig: k1.gutschreiben(50);"
+      },
+      {
+       "id": "c1_2",
+       "x": "System.out.println(k1.kunde);",
+       "why": "Auch Lesen ist bei private verboten. Richtig: k1.getKunde()"
+      }
      ]
     }
    ],
-   "hints": [
-    "Getter liefern etwas zurück und haben keine Parameter. Setter haben einen Parameter und void."
+   "tips": [
+    "Von außen ist nur erlaubt, was über eine public-Methode läuft. Direkter Zugriff auf ein Attribut ist verboten.",
+    "`k1.getPunkte()` ist erlaubt, `k1.punkte = -180;` nicht. Wie ist es mit den anderen?",
+    "Fünf Zeilen sind einsortiert. Bei `System.out.println(k1.kunde);` fragen Sie sich: Greift die Zeile direkt auf ein Attribut zu?"
    ],
    "solution": [
     {
-     "t": "p",
-     "x": "a) Getter b) Setter c) Konstruktor d) Getter"
+     "t": "ul",
+     "items": [
+      "Erlaubt: `k1.getPunkte()`, `k1.einloesen(50);`, `k1.anzeigen();`",
+      "Fehler: `k1.punkte = -180;`, `k1.punkte = k1.punkte + 50;`, `System.out.println(k1.kunde);`"
+     ]
     }
    ]
   },
@@ -241,49 +305,122 @@ window.CONTENT["12.1-E09"] = {
    "id": "A2",
    "nr": "2",
    "tier": "basis",
-   "title": "Lückencode",
+   "title": "Getter und Prüfung ergänzen",
    "min": 5,
    "afb": "I",
    "vh": [
     3
    ],
-   "produkt": true,
    "x": {
-    "e": "Füllen Sie die Lücken.",
-    "s": "Ergänzen Sie die Lücken.",
-    "f": "Vervollständigen Sie Getter und Setter."
+    "e": "Ziehen Sie die Bausteine in die Lücken. Nicht alle passen.",
+    "s": "Vervollständigen Sie den Getter und die Prüfung in einloesen. Einige Bausteine sind Ablenker.",
+    "f": "Vervollständigen Sie den Getter und die Prüfung in einloesen. Einige Bausteine sind Ablenker."
    },
    "items": [
     {
      "id": "a",
-     "type": "gaps",
-     "code": "public ⟦⟧ getEinzelpreis()\n{\n    return ⟦⟧;\n}\n\npublic ⟦⟧ setEinzelpreis(double einzelpreis)\n{\n    if (einzelpreis ⟦⟧ 0)\n    {\n        ⟦⟧.einzelpreis = einzelpreis;\n    }\n}",
-     "gaps": [
-      [
-       "double"
-      ],
-      [
-       "einzelpreis"
-      ],
-      [
-       "void"
-      ],
-      [
-       ">"
-      ],
-      [
-       "this"
-      ]
-     ]
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "gaps",
+     "zones": [
+      {
+       "id": "g0",
+       "want": [
+        "int"
+       ],
+       "one": true
+      },
+      {
+       "id": "g1",
+       "want": [
+        "punkte"
+       ],
+       "one": true
+      },
+      {
+       "id": "g2",
+       "want": [
+        "<="
+       ],
+       "one": true
+      },
+      {
+       "id": "g3",
+       "want": [
+        "-"
+       ],
+       "one": true
+      }
+     ],
+     "cards": [
+      {
+       "id": "c0",
+       "x": "int"
+      },
+      {
+       "id": "c1",
+       "x": "punkte"
+      },
+      {
+       "id": "c2",
+       "x": "<="
+      },
+      {
+       "id": "c3",
+       "x": "-"
+      },
+      {
+       "id": "d0",
+       "x": "void",
+       "why": "Ein Getter liefert einen Wert zurück. Der Rückgabetyp ist der Typ des Attributs: int."
+      },
+      {
+       "id": "d1",
+       "x": ">",
+       "why": "Mit > würde nur eingelöst, wenn mehr verlangt wird, als da ist – genau falsch herum."
+      },
+      {
+       "id": "d2",
+       "x": "+",
+       "why": "Beim Einlösen werden Punkte abgezogen, nicht addiert."
+      },
+      {
+       "id": "d3",
+       "x": "anzahl",
+       "why": "Der Getter gibt das Attribut zurück, nicht den Parameter einer anderen Methode."
+      }
+     ],
+     "code": "public ⟦g0⟧ getPunkte()\n{\n    return ⟦g1⟧;\n}\n\npublic void einloesen(int anzahl)\n{\n    if (anzahl ⟦g2⟧ punkte)\n    {\n        punkte = punkte ⟦g3⟧ anzahl;\n    }\n    else\n    {\n        System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n    }\n}"
     }
    ],
-   "hints": [
-    "Der Getter liefert den Datentyp des Attributs. Der Setter gibt nichts zurück."
+   "tips": [
+    "Der Getter gibt das Attribut zurück. einloesen darf nur abziehen, wenn die Anzahl nicht größer als der Kontostand ist.",
+    [
+     {
+      "t": "p",
+      "x": "Der Getter ist fertig:"
+     },
+     {
+      "t": "code",
+      "code": "public int getPunkte()\n{\n    return punkte;\n}\n…\nif (anzahl ___ punkte)\n{\n    punkte = punkte ___ anzahl;\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Nur noch der Vergleich fehlt. Einlösen ist erlaubt, wenn anzahl höchstens so groß ist wie punkte:"
+     },
+     {
+      "t": "code",
+      "code": "if (anzahl ___ punkte)\n{\n    punkte = punkte - anzahl;\n}"
+     }
+    ]
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public double getEinzelpreis()\n{\n    return einzelpreis;\n}\n\npublic void setEinzelpreis(double einzelpreis)\n{\n    if (einzelpreis > 0)\n    {\n        this.einzelpreis = einzelpreis;\n    }\n}"
+     "code": "public int getPunkte()\n{\n    return punkte;\n}\n\npublic void einloesen(int anzahl)\n{\n    if (anzahl <= punkte)\n    {\n        punkte = punkte - anzahl;\n    }\n    else\n    {\n        System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n    }\n}"
     }
    ]
   },
@@ -291,52 +428,172 @@ window.CONTENT["12.1-E09"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Getter und Setter in BlueJ",
+   "title": "Was passiert wann?",
+   "min": 5,
+   "afb": "I",
+   "vh": [
+    3
+   ],
+   "x": {
+    "e": "Ziehen Sie die Anweisungen in den richtigen Zweig: Was passiert, wenn genug Punkte da sind? Was sonst?",
+    "s": "Ordnen Sie die Anweisungen dem richtigen Zweig von `einloesen` zu. Zwei Bausteine gehören nirgends hin.",
+    "f": "Ordnen Sie die Anweisungen dem richtigen Zweig von `einloesen` zu. Zwei Bausteine gehören nirgends hin."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "dd",
+     "lbl": null,
+     "q": null,
+     "lay": "nest",
+     "zones": [
+      {
+       "id": "dann",
+       "label": "wenn genug Punkte da sind",
+       "want": [
+        "punkte = punkte - anzahl;"
+       ],
+       "ph": "hierher ziehen"
+      },
+      {
+       "id": "sonst",
+       "label": "sonst",
+       "want": [
+        "System.out.println(\"Abgelehnt: Nicht genug Punkte.\");"
+       ],
+       "ph": "hierher ziehen"
+      }
+     ],
+     "cards": [
+      {
+       "id": "c1",
+       "x": "punkte = punkte - anzahl;",
+       "fb": {
+        "sonst": "Im else-Zweig sind nicht genug Punkte da. Dann darf nichts abgezogen werden."
+       }
+      },
+      {
+       "id": "c2",
+       "x": "System.out.println(\"Abgelehnt: Nicht genug Punkte.\");",
+       "fb": {
+        "dann": "Wenn genug Punkte da sind, wird eingelöst, nicht abgelehnt."
+       }
+      },
+      {
+       "id": "d1",
+       "x": "punkte = 0;",
+       "why": "Dann wären alle Punkte weg. Abziehen heißt: `punkte = punkte - anzahl;`"
+      },
+      {
+       "id": "d2",
+       "x": "return punkte;",
+       "why": "einloesen ist void und gibt nichts zurück."
+      }
+     ],
+     "frame": {
+      "cls": "methode",
+      "head": "public void einloesen(int anzahl)\n{",
+      "foot": "}",
+      "kids": [
+       {
+        "cls": "wenn",
+        "head": "if (anzahl <= punkte)\n{",
+        "foot": "}",
+        "kids": [
+         {
+          "zone": "dann"
+         }
+        ]
+       },
+       {
+        "cls": "wenn sonst",
+        "head": "else\n{",
+        "foot": "}",
+        "kids": [
+         {
+          "zone": "sonst"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "tips": [
+    "Der if-Zweig läuft, wenn die Bedingung stimmt. Der else-Zweig läuft, wenn sie nicht stimmt.",
+    "Wenn genug Punkte da sind, werden sie abgezogen. Was passiert im anderen Fall?",
+    "In den if-Zweig gehört `punkte = punkte - anzahl;`. Was bekommt Blumenhaus Thelen bei 300 von 120 Punkten zu sehen?"
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n        }\n    }"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "nr": "4",
+   "tier": "basis",
+   "title": "Das Konto schützen in BlueJ",
    "min": 10,
    "afb": "I",
    "vh": [
-    3,
-    4
+    3
    ],
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `getMenge()`, `setMenge(int menge)` und `getArtikel()` in Ihre Klasse Position. Testen Sie am Objekt: Setzen Sie die Menge auf −2 und dann auf 2.",
-    "s": "Ergänzen Sie in `Position` die Methoden `getMenge()`, `setMenge(int menge)` mit Prüfung und `getArtikel()`. Testen Sie am Objekt in BlueJ: erst Menge −2, dann Menge 2.",
-    "f": "Implementieren Sie `getMenge()`, `setMenge(int)` mit Plausibilitätsprüfung und `getArtikel()` und testen Sie interaktiv mit −2 und 2."
+    "e": "Machen Sie in Bonuskonto beide Attribute private. Ergänzen Sie `getPunkte()`, `getKunde()` und die Prüfung in `einloesen`. Testen Sie: Blumenhaus Thelen (120) will 300 einlösen.",
+    "s": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. Testen Sie in BlueJ den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden.",
+    "f": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. Testen Sie in BlueJ den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Methoden:",
+     "q": "Ihre Klasse Bonuskonto:",
      "starter": "",
      "checks": [
       {
-       "re": "public\\s+int\\s+getMenge\\s*\\(\\s*\\)",
-       "ok": "getMenge()",
-       "bad": "public int getMenge()"
+       "re": "private\\s+String\\s+kunde\\s*;",
+       "ok": "kunde ist private",
+       "bad": "private String kunde;"
       },
       {
-       "re": "public\\s+void\\s+setMenge\\s*\\(\\s*int\\s+\\w+\\s*\\)",
-       "ok": "setMenge(int …)",
-       "bad": "public void setMenge(int menge)"
+       "re": "private\\s+int\\s+punkte\\s*;",
+       "ok": "punkte ist private",
+       "bad": "private int punkte;"
       },
       {
-       "re": "if\\s*\\(\\s*menge\\s*>\\s*0\\s*\\)",
-       "ok": "Prüfung menge > 0",
-       "bad": "if (menge > 0)"
+       "re": "public\\s+int\\s+getPunkte\\s*\\(\\s*\\)",
+       "ok": "Getter getPunkte()",
+       "bad": "public int getPunkte()"
       },
       {
-       "re": "this\\.menge\\s*=\\s*menge",
-       "ok": "Wert wird gespeichert",
-       "bad": "this.menge = menge;"
+       "re": "public\\s+String\\s+getKunde\\s*\\(\\s*\\)",
+       "ok": "Getter getKunde()",
+       "bad": "public String getKunde()"
       },
       {
-       "re": "public\\s+String\\s+getArtikel\\s*\\(\\s*\\)",
-       "ok": "getArtikel()",
-       "bad": "public String getArtikel()"
+       "re": "if\\s*\\(\\s*anzahl\\s*<=\\s*punkte\\s*\\)|if\\s*\\(\\s*punkte\\s*>=\\s*anzahl\\s*\\)",
+       "ok": "Prüfung in einloesen",
+       "bad": "if (anzahl <= punkte)"
       }
+     ],
+     "fb": [
+      [
+       "public\\s+void\\s+getPunkte",
+       "Ein Getter liefert einen Wert. Der Rückgabetyp ist int, nicht void."
+      ],
+      [
+       "if\\s*\\(\\s*anzahl\\s*>\\s*punkte\\s*\\)\\s*\\{?\\s*punkte\\s*=\\s*punkte\\s*-",
+       "Die Bedingung ist verdreht: Abziehen nur, wenn anzahl <= punkte."
+      ],
+      [
+       "public\\s+int\\s+punkte",
+       "Attribute sind private, nicht public."
+      ]
      ]
     },
     {
@@ -344,89 +601,45 @@ window.CONTENT["12.1-E09"] = {
      "type": "check",
      "q": "In BlueJ getestet:",
      "list": [
-      "setMenge(-2): Fehlermeldung erscheint, getMenge() zeigt den alten Wert",
-      "setMenge(2): getMenge() liefert 2"
+      "Konto „Blumenhaus Thelen“, 120 erzeugt",
+      "einloesen(300) zeigt „Abgelehnt“, Punkte bleiben 120",
+      "einloesen(100) klappt, danach 20 Punkte"
      ]
     }
    ],
-   "hints": [
-    "Übernehmen Sie den Setter aus der Information.",
-    "Rechtsklick auf das Objekt zeigt alle Methoden."
+   "tips": [
+    "Drei Änderungen: private vor die Attribute, zwei Getter ergänzen, in einloesen mit if prüfen.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst für einloesen:"
+     },
+     {
+      "t": "code",
+      "code": "public void einloesen(int anzahl)\n{\n    if (___)\n    {\n        punkte = punkte - anzahl;\n    }\n    else\n    {\n        System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n    }\n}"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Getter und Aufbau stehen. Es fehlt nur die Bedingung: Wann darf eingelöst werden?"
+     },
+     {
+      "t": "code",
+      "code": "if (anzahl ___ punkte)"
+     }
+    ]
    ],
-   "solution": [
-    {
-     "t": "code",
-     "code": "public int getMenge()\n{\n    return menge;\n}\n\npublic void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n    else\n    {\n        System.out.println(\"Fehler: Die Menge muss größer als 0 sein.\");\n    }\n}\n\npublic String getArtikel()\n{\n    return artikel;\n}"
-    }
-   ]
-  },
-  {
-   "id": "A4",
-   "nr": "4",
-   "tier": "standard",
-   "title": "Wertetabelle mit zwei Objekten",
-   "min": 6,
-   "afb": "II",
-   "vh": [
-    1
-   ],
-   "x": {
-    "e": "Welche Menge haben p1 und p2 nach jeder Zeile?",
-    "s": "Verfolgen Sie die Menge beider Objekte nach jeder Zeile.",
-    "f": "Erstellen Sie die Wertetabelle für beide Objekte."
-   },
-   "blocks": [
-    {
-     "t": "code",
-     "code": "1  Position p1 = new Position(\"Scanner\", 3, 129.5);\n2  Position p2 = new Position(\"Drucker\", 1, 249.0);\n3  p1.setMenge(5);\n4  p2.setMenge(0);\n5  p2.setMenge(p1.getMenge() - 1);"
-    }
-   ],
-   "items": [
-    {
-     "id": "a",
-     "type": "trace",
-     "head": [
-      "nach Zeile",
-      "p1: menge",
-      "p2: menge"
-     ],
-     "rows": [
-      [
-       "1",
-       "3",
-       "–"
-      ],
-      [
-       "2",
-       "3",
-       "1"
-      ],
-      [
-       "3",
-       "5",
-       "1"
-      ],
-      [
-       "4",
-       "5",
-       "1"
-      ],
-      [
-       "5",
-       "5",
-       "4"
-      ]
-     ]
-    }
-   ],
-   "hints": [
-    "Zeile 4: 0 ist nicht größer als 0 – der Setter lehnt ab.",
-    "Zeile 5: p1.getMenge() liefert 5, minus 1 ergibt 4."
-   ],
-   "solution": [
+   "tip3s": [
     {
      "t": "p",
-     "x": "Zeile 4 ändert nichts (Fehlermeldung), Zeile 5 setzt p2 auf 4."
+     "x": "Getter und if/else stehen wie in der Information. Überlegen Sie für die Bedingung: Wann ist Einlösen erlaubt – im Vergleich von anzahl und punkte?"
+    }
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kunde + \": \" + punkte + \" Punkte\");\n    }\n\n    public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\n    public double berechneWert()\n    {\n        return punkte / 10.0;\n    }\n\n    public int getPunkte()\n    {\n        return punkte;\n    }\n\n    public String getKunde()\n    {\n        return kunde;\n    }\n\n    public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Abgelehnt: Nicht genug Punkte.\");\n        }\n    }\n}"
     }
    ]
   },
@@ -434,7 +647,7 @@ window.CONTENT["12.1-E09"] = {
    "id": "A5",
    "nr": "5",
    "tier": "standard",
-   "title": "Fehlersuche",
+   "title": "Fehlersuche im Getter und Setter",
    "min": 6,
    "afb": "II",
    "vh": [
@@ -443,29 +656,29 @@ window.CONTENT["12.1-E09"] = {
    "x": {
     "e": "Klicken Sie die falschen Zeilen an.",
     "s": "Klicken Sie die Zeilen mit Fehlern an.",
-    "f": "Identifizieren Sie die vier Fehler."
+    "f": "Klicken Sie die Zeilen mit Fehlern an."
    },
    "items": [
     {
      "id": "a",
      "type": "bugs",
      "lines": [
-      "public void getMenge()",
+      "public void getPunkte()",
       "{",
-      "    return menge;",
+      "    return punkte;",
       "}",
-      "public int setMenge(int menge)",
+      "public int setKunde(String kunde)",
       "{",
-      "    if (menge > 0) { menge = menge; }",
+      "    if (kunde.length() > 0) { kunde = kunde; }",
       "}",
-      "// in PositionTest:",
-      "p1.menge = 4;"
+      "// in BonusTest:",
+      "k1.punkte = 50;"
      ],
      "errors": {
-      "1": "Getter braucht Rückgabetyp int",
-      "5": "Setter gibt nichts zurück: void",
-      "7": "this fehlt: this.menge = menge;",
-      "10": "menge ist private: p1.setMenge(4);"
+      "1": "Ein Getter braucht den Rückgabetyp int, nicht void.",
+      "5": "Ein Setter gibt nichts zurück: void.",
+      "7": "this fehlt: `this.kunde = kunde;` – sonst wird der Parameter sich selbst zugewiesen.",
+      "10": "punkte ist private. Richtig: `k1.gutschreiben(50);`"
      }
     },
     {
@@ -476,18 +689,19 @@ window.CONTENT["12.1-E09"] = {
      "core": false
     }
    ],
-   "hints": [
-    "Getter: Rückgabetyp des Attributs. Setter: void.",
-    "Von außen nur über Methoden."
+   "tips": [
+    "Prüfen Sie bei jeder Methode den Rückgabetyp: Liefert sie etwas, oder ändert sie nur?",
+    "Zeile 1 und Zeile 5 haben beide einen falschen Rückgabetyp. Suchen Sie noch zwei Fehler.",
+    "Drei Fehler haben Sie mit dem Tipp. Schauen Sie sich Zeile 7 genau an: Welches kunde ist das Attribut?"
    ],
    "solution": [
     {
      "t": "ul",
      "items": [
-      "Zeile 1: `public int getMenge()`",
-      "Zeile 5: `public void setMenge(int menge)`",
-      "Zeile 7: `this.menge = menge;`",
-      "Zeile 10: `p1.setMenge(4);`"
+      "Zeile 1: `public int getPunkte()`",
+      "Zeile 5: `public void setKunde(String kunde)`",
+      "Zeile 7: `this.kunde = kunde;`",
+      "Zeile 10: `k1.gutschreiben(50);` statt direktem Zugriff"
      ]
     }
    ]
@@ -496,56 +710,94 @@ window.CONTENT["12.1-E09"] = {
    "id": "A6",
    "nr": "6",
    "tier": "standard",
-   "title": "Das Testprogramm mit Änderungen",
+   "title": "Nie wieder ein Minus-Konto",
    "min": 12,
    "afb": "II",
    "vh": [
-    3,
-    4
+    3
    ],
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie auch `getEinzelpreis()` und `setEinzelpreis(…)`. Erweitern Sie PositionTest: Die Menge wird erst auf −2 und dann auf 2 gesetzt. Danach zeigt es Menge und Netto.",
-    "s": "Ergänzen Sie `getEinzelpreis()` und `setEinzelpreis(double einzelpreis)`. Erweitern Sie `PositionTest`: Nach der Ausgabe von Netto, Brutto und Rabatt setzt es die Menge erst auf −2, dann auf 2 und gibt die neue Menge und das neue Netto aus.",
-    "f": "Vervollständigen Sie die Schnittstelle und erweitern Sie die Testklasse um die Testfälle setMenge(−2) und setMenge(2)."
+    "e": "Ergänzen Sie `setKunde(String kunde)` mit Prüfung. Schreiben Sie dann ein Testprogramm: Blumenhaus Thelen (120) will 300 einlösen, bekommt 200 dazu, löst dann 300 ein. Am Ende: Konto und Wert anzeigen.",
+    "s": "Ergänzen Sie den Setter `setKunde(String kunde)` mit Prüfung. Schreiben Sie dann `BonusTest`, der den Fall Blumenhaus Thelen durchspielt: 120 Punkte, Versuch 300 einzulösen, 200 Punkte gutschreiben, 300 einlösen, Konto und Wert anzeigen.",
+    "f": "Ergänzen Sie den Setter `setKunde(String kunde)` mit Prüfung. Schreiben Sie dann `BonusTest`, der den Fall Blumenhaus Thelen durchspielt: 120 Punkte, Versuch 300 einzulösen, 200 Punkte gutschreiben, 300 einlösen, Konto und Wert anzeigen."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihr Testprogramm:",
+     "q": "Ihre Klasse BonusTest (und der Setter):",
      "starter": "",
      "checks": [
       {
-       "re": "setMenge\\s*\\(\\s*-\\s*2\\s*\\)",
-       "ok": "Testfall −2",
-       "bad": "p1.setMenge(-2);"
+       "re": "public\\s+void\\s+setKunde\\s*\\(\\s*String\\s+\\w+\\s*\\)",
+       "ok": "Setter setKunde",
+       "bad": "public void setKunde(String kunde)"
       },
       {
-       "re": "setMenge\\s*\\(\\s*2\\s*\\)",
-       "ok": "Testfall 2",
-       "bad": "p1.setMenge(2);"
+       "re": "this\\.kunde\\s*=\\s*kunde\\s*;",
+       "ok": "this.kunde = kunde;",
+       "bad": "Im Setter: this.kunde = kunde;"
       },
       {
-       "re": "getMenge\\s*\\(\\s*\\)",
-       "ok": "Menge über den Getter gelesen",
-       "bad": "p1.getMenge()"
+       "re": "\\.einloesen\\s*\\(\\s*300\\s*\\)[\\s\\S]*\\.gutschreiben\\s*\\(\\s*200\\s*\\)[\\s\\S]*\\.einloesen\\s*\\(\\s*300\\s*\\)",
+       "ok": "Buchungen in der richtigen Reihenfolge",
+       "bad": "einloesen(300), gutschreiben(200), einloesen(300)"
       }
      ],
-     "out": "3 x Barcode-Scanner zu je 129.5 Euro\nNetto: 388.5 Euro\nBrutto: 462.32 Euro\nRabatt 3 %: 11.66 Euro\nFehler: Die Menge muss größer als 0 sein.\nNeue Menge: 2\nNetto: 259.0 Euro"
+     "fb": [
+      [
+       "\\b(?!this\\b)[a-z]\\w*\\.punkte\\s*=",
+       "Direkt auf punkte zugreifen geht nicht mehr. Nutzen Sie gutschreiben und einloesen."
+      ],
+      [
+       "[^.]\\bkunde\\s*=\\s*kunde\\s*;",
+       "Ohne this wird der Parameter sich selbst zugewiesen. Schreiben Sie `this.kunde = kunde;`"
+      ]
+     ],
+     "out": "Blumenhaus Thelen: 120 Punkte\nAbgelehnt: Nicht genug Punkte.\nBlumenhaus Thelen: 20 Punkte\nWert: 2.0 Euro"
     }
    ],
-   "hints": [
-    "Die Meldung erscheint, weil −2 abgelehnt wird.",
-    "2 · 129,50 = 259,00."
+   "tips": [
+    "Der Setter steht in der Information. Im Testprogramm spielen Sie die Buchungen in genau dieser Reihenfolge durch.",
+    [
+     {
+      "t": "p",
+      "x": "Das Gerüst für main:"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk1.anzeigen();\nk1.einloesen(___);\nk1.___(200);\nk1.einloesen(300);\nk1.anzeigen();\nSystem.out.println(\"Wert: \" + ___ + \" Euro\");"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fast fertig. Welche Methode liefert den Wert in Euro?"
+     },
+     {
+      "t": "code",
+      "code": "Bonuskonto k1 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk1.anzeigen();\nk1.einloesen(300);\nk1.gutschreiben(200);\nk1.einloesen(300);\nk1.anzeigen();\nSystem.out.println(\"Wert: \" + ___ + \" Euro\");"
+     }
+    ]
+   ],
+   "tip3s": [
+    {
+     "t": "p",
+     "x": "Die Buchungen sind klar. Es fehlt die letzte Ausgabe: Rufen Sie dort die Methode auf, die den Wert in Euro zurückgibt."
+    }
    ],
    "solution": [
     {
      "t": "code",
-     "code": "public class PositionTest\n{\n    public static void main(String[] args)\n    {\n        Position p1 = new Position(\"Barcode-Scanner\", 3, 129.5);\n        p1.anzeigen();\n        System.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");\n        System.out.println(\"Brutto: \" + p1.berechneBrutto() + \" Euro\");\n        System.out.println(\"Rabatt 3 %: \" + p1.berechneRabatt(3) + \" Euro\");\n        p1.setMenge(-2);\n        p1.setMenge(2);\n        System.out.println(\"Neue Menge: \" + p1.getMenge());\n        System.out.println(\"Netto: \" + p1.berechneNetto() + \" Euro\");\n    }\n}",
-     "title": "PositionTest.java",
-     "out": "3 x Barcode-Scanner zu je 129.5 Euro\nNetto: 388.5 Euro\nBrutto: 462.32 Euro\nRabatt 3 %: 11.66 Euro\nFehler: Die Menge muss größer als 0 sein.\nNeue Menge: 2\nNetto: 259.0 Euro"
+     "code": "public void setKunde(String kunde)\n    {\n        if (kunde.length() > 0)\n        {\n            this.kunde = kunde;\n        }\n        else\n        {\n            System.out.println(\"Fehler: Der Kundenname darf nicht leer sein.\");\n        }\n    }"
+    },
+    {
+     "t": "code",
+     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\n        k1.anzeigen();\n        k1.einloesen(300);\n        k1.gutschreiben(200);\n        k1.einloesen(300);\n        k1.anzeigen();\n        System.out.println(\"Wert: \" + k1.berechneWert() + \" Euro\");\n    }\n}",
+     "title": "BonusTest.java",
+     "out": "Blumenhaus Thelen: 120 Punkte\nAbgelehnt: Nicht genug Punkte.\nBlumenhaus Thelen: 20 Punkte\nWert: 2.0 Euro"
     }
    ]
   },
@@ -553,43 +805,77 @@ window.CONTENT["12.1-E09"] = {
    "id": "A7",
    "nr": "7",
    "tier": "experte",
-   "title": "Auch der Konstruktor prüft",
-   "min": 7,
+   "title": "Auch negative Anzahlen abwehren",
+   "min": 6,
    "afb": "III",
    "vh": [
-    3,
-    5
+    2,
+    3
    ],
+   "pc": true,
    "x": {
-    "e": "Mit `new Position(\"Scanner\", -2, 129.5)` geht es noch. Ändern Sie den Konstruktor so, dass er die Setter benutzt.",
-    "s": "Noch kann man mit `new Position(\"Scanner\", -2, 129.5)` eine negative Menge erzeugen. Ändern Sie den Konstruktor so, dass er die Setter benutzt. Was passiert jetzt bei −2?",
-    "f": "Lassen Sie den Konstruktor die Setter verwenden, sodass bereits bei der Instanziierung geprüft wird, und bewerten Sie das Ergebnis bei −2."
+    "e": "Was passiert bei `k1.einloesen(-50);`? Verbessern Sie die Prüfung.",
+    "s": "Testen Sie `k1.einloesen(-50);`. Erklären Sie das Ergebnis und verbessern Sie die Bedingung in `einloesen`.",
+    "f": "Testen Sie `k1.einloesen(-50);`. Erklären Sie das Ergebnis und verbessern Sie die Bedingung in `einloesen`."
    },
    "items": [
     {
      "id": "a",
      "type": "open",
      "lbl": "a",
-     "q": "Ihr Konstruktor:"
+     "q": "Was passiert bei `einloesen(-50)` mit der bisherigen Prüfung?"
     },
     {
-     "id": "b",
-     "type": "open",
-     "lbl": "b",
-     "q": "Welche Menge hat die Position nach `new Position(\"Scanner\", -2, 129.5)`? Ist das gut?"
+     "id": "c",
+     "type": "code",
+     "q": "Ihre verbesserte Bedingung:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "anzahl\\s*>\\s*0\\s*&&\\s*anzahl\\s*<=\\s*punkte|anzahl\\s*<=\\s*punkte\\s*&&\\s*anzahl\\s*>\\s*0",
+       "ok": "beide Bedingungen mit &&",
+       "bad": "if (anzahl > 0 && anzahl <= punkte)"
+      }
+     ],
+     "fb": [
+      [
+       "\\|\\|",
+       "Mit || reicht eine der beiden Bedingungen. Es müssen aber beide gelten: &&."
+      ]
+     ]
     }
    ],
-   "hints": [
-    "setMenge(menge); statt this.menge = menge;"
+   "tips": [
+    "Rechnen Sie nach: punkte - (-50) ist dasselbe wie punkte + 50.",
+    [
+     {
+      "t": "p",
+      "x": "Zwei Bedingungen verbindet man mit && (und):"
+     },
+     {
+      "t": "code",
+      "code": "if (anzahl ___ 0 && anzahl <= punkte)"
+     }
+    ],
+    [
+     {
+      "t": "p",
+      "x": "Fertig ist der zweite Teil. Wann ist eine Anzahl gültig?"
+     },
+     {
+      "t": "code",
+      "code": "if (anzahl ___ && anzahl <= punkte)"
+     }
+    ]
    ],
    "solution": [
     {
-     "t": "code",
-     "code": "public Position(String artikel, int menge, double einzelpreis)\n{\n    this.artikel = artikel;\n    setMenge(menge);\n    setEinzelpreis(einzelpreis);\n}"
+     "t": "p",
+     "x": "a) −50 ≤ punkte stimmt immer, also wird gerechnet: punkte − (−50) = punkte + 50. Das Konto bekommt Punkte geschenkt."
     },
     {
-     "t": "p",
-     "x": "b) Die Meldung erscheint, und menge bleibt 0 (Standardwert). Die falsche Menge kommt nicht hinein – aber eine Position mit Menge 0 ist auch nicht sinnvoll. Besser wäre, das Erzeugen ganz abzulehnen (dafür gibt es Ausnahmen, Reihe Z2)."
+     "t": "code",
+     "code": "if (anzahl > 0 && anzahl <= punkte)"
     }
    ]
   },
@@ -597,16 +883,16 @@ window.CONTENT["12.1-E09"] = {
    "id": "A8",
    "nr": "8",
    "tier": "experte",
-   "title": "Braucht jedes Attribut einen Setter?",
+   "title": "Warum kein setPunkte?",
    "min": 6,
    "afb": "III",
    "vh": [
     5
    ],
    "x": {
-    "e": "Herr Brandt fragt: „Soll man auch den Artikel ändern können?“ Was meinen Sie?",
-    "s": "Herr Brandt fragt: „Brauchen wir auch `setArtikel`?“ Beurteilen Sie.",
-    "f": "Beurteilen Sie, ob ein Setter für `artikel` sinnvoll ist."
+    "e": "Ein Kollege will `setPunkte(int punkte)` ergänzen. Was sagen Sie ihm?",
+    "s": "Ein Kollege schlägt vor, `setPunkte(int punkte)` zu ergänzen. Begründen Sie, warum das dem Bonusprogramm schadet, und nennen Sie eine bessere Lösung.",
+    "f": "Ein Kollege schlägt vor, `setPunkte(int punkte)` zu ergänzen. Begründen Sie, warum das dem Bonusprogramm schadet, und nennen Sie eine bessere Lösung."
    },
    "items": [
     {
@@ -616,13 +902,15 @@ window.CONTENT["12.1-E09"] = {
      "q": "Ihre Begründung:"
     }
    ],
-   "hints": [
-    "Wäre es noch dieselbe Position, wenn sich der Artikel ändert?"
+   "tips": [
+    "Denken Sie an die Regeln des Bonusprogramms: Wodurch dürfen sich Punkte ändern?",
+    "Mit setPunkte könnte man jede Zahl setzen, auch 99999. Was müsste die Methode alles prüfen?",
+    "Punkte entstehen durch Gutschreiben und verschwinden durch Einlösen. Welche zwei Methoden reichen also?"
    ],
    "solution": [
     {
      "t": "p",
-     "x": "Eher nicht: Ändert sich der Artikel, ist es fachlich eine andere Position – dann legt man eine neue an. Nur Werte, die sich wirklich ändern dürfen (Menge, Preis), bekommen einen Setter. So bleibt die Schnittstelle klein und sicher."
+     "x": "Mit setPunkte könnte man jeden Stand setzen, ohne dass eine Buchung dahintersteht – auch 99999 oder −180. Nach den Regeln ändern sich Punkte nur durch Gutschreiben und Einlösen. Deshalb gibt es nur gutschreiben und einloesen, die beide prüfen können."
     }
    ]
   }
@@ -630,64 +918,64 @@ window.CONTENT["12.1-E09"] = {
  "quiz": [
   {
    "type": "mc",
-   "q": "Was macht ein Getter?",
+   "q": "Warum ist `punkte` private?",
    "opts": [
-    "Er liefert den Wert eines Attributs.",
-    "Er ändert ein Attribut.",
-    "Er erzeugt ein Objekt.",
-    "Er löscht ein Attribut."
+    "Damit nur die Klasse selbst den Wert ändern und prüfen kann.",
+    "Damit das Programm schneller läuft.",
+    "Damit man den Wert nie lesen kann.",
+    "Weil Java das immer verlangt."
    ],
    "a": [
     0
    ],
-   "expl": "get = lesen."
+   "expl": "Datenkapselung schützt vor unzulässigen Werten."
   },
   {
    "type": "mc",
-   "q": "Welcher Kopf ist ein richtiger Setter?",
+   "q": "Welcher Kopf passt zu einem Getter für `kunde`?",
    "opts": [
-    "public void setMenge(int menge)",
-    "public int setMenge()",
-    "public void setMenge()",
-    "private int setMenge(int menge)"
+    "public String getKunde()",
+    "public void getKunde()",
+    "public String getKunde(String kunde)",
+    "private String getKunde()"
    ],
    "a": [
     0
    ],
-   "expl": "Setter: void, ein Parameter."
+   "expl": "Rückgabetyp des Attributs, keine Parameter, public."
   },
   {
    "type": "mc",
-   "q": "Warum hat setMenge eine if-Prüfung?",
+   "q": "Ein Konto hat 120 Punkte. Was passiert bei `k.einloesen(300);`?",
    "opts": [
-    "Damit keine Menge ≤ 0 gespeichert wird.",
-    "Damit die Methode schneller ist.",
-    "Weil Java es verlangt.",
-    "Damit die Menge immer 0 ist."
+    "Eine Meldung erscheint, die Punkte bleiben 120.",
+    "Das Konto hat −180 Punkte.",
+    "Das Konto hat 0 Punkte.",
+    "Das Programm stürzt ab."
    ],
    "a": [
     0
    ],
-   "expl": "Der Setter schützt vor unsinnigen Werten."
+   "expl": "einloesen prüft und lehnt ab."
   },
   {
    "type": "mc",
-   "q": "Was bedeutet Datenkapselung?",
+   "q": "Was fehlt in `kunde = kunde;` im Setter?",
    "opts": [
-    "Attribute sind private, Zugriff nur über Methoden.",
-    "Alle Attribute sind public.",
-    "Daten werden verschlüsselt.",
-    "Objekte werden in Kapseln gespeichert."
+    "this. vor dem Attribut",
+    "ein return",
+    "ein Semikolon",
+    "der Datentyp"
    ],
    "a": [
     0
    ],
-   "expl": "Geheimnisprinzip."
+   "expl": "this.kunde ist das Attribut, kunde der Parameter."
   }
  ],
  "reflexion": {
-  "q": "Wie hätte die Klasse Position den Fehler auf Beleg 1019 verhindert?",
-  "a": "Die Menge −2 wäre vom Setter abgelehnt worden; direkt ins Attribut schreiben geht wegen private nicht."
+  "q": "Wie verhindert die Klasse Bonuskonto jetzt, dass ein Konto wie bei Blumenhaus Thelen ins Minus rutscht?",
+  "a": "punkte ist private, also kann niemand den Wert direkt ändern. Punkte ändern sich nur über einloesen, und einloesen lehnt zu hohe Anzahlen ab."
  },
  "eigen": true,
  "bild": {

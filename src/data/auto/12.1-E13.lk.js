@@ -90,7 +90,7 @@ window.LEHRKRAFT["12.1-E13"] = {
 "afb": "I",
 "p": 1,
 "type": "open",
-"q": "**Die Klassen in BlueJ**. Legen Sie ein neues Projekt wheresoft2 an. Tippen Sie die Klassen Kunde und Rechnung ein und übersetzen Sie beide. Erzeugen Sie per Rechtsklick den Kunden 102 „Zweirad Kettenblatt“ aus Dortmund mit 0.0 Prozent Rabatt und danach die Rechnung 1002 für diesen Kunden über 89.5 Euro. Rufen Sie anzeigen() auf und notieren Sie die Ausgabe.",
+"q": "**Die Klassen in BlueJ**. Legen Sie ein neues Projekt wheresoft2 an. Tippen Sie die Klassen Kunde und Rechnung ein und übersetzen Sie beide. Erzeugen Sie per Rechtsklick den Kunden 102 „Zweirad Brenner“ aus Dortmund mit 0.0 Prozent Rabatt und danach die Rechnung 1002 für diesen Kunden über 89.5 Euro. Rufen Sie anzeigen() auf und notieren Sie die Ausgabe.",
 "loesung": "In BlueJ entstehen die beiden Objekte per Rechtsklick. Die Programmzeilen oben zeigen, was BlueJ dabei im Hintergrund ausführt.",
 "eh": [
 {
@@ -100,7 +100,7 @@ window.LEHRKRAFT["12.1-E13"] = {
 ],
 "space": 70,
 "auto": true,
-"lcode": "Kunde kunde1 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung rechnung1 = new Rechnung(1002, kunde1, 89.5);\nrechnung1.anzeigen();"
+"lcode": "Kunde kunde1 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung rechnung1 = new Rechnung(1002, kunde1, 89.5);\nrechnung1.anzeigen();"
 },
 {
 "id": "12.1-E13-A4",
@@ -117,16 +117,16 @@ window.LEHRKRAFT["12.1-E13"] = {
 ],
 "space": 70,
 "auto": true,
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());",
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());",
 "lines": false,
-"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());"
+"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nKunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\", 0.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r2 = new Rechnung(1002, k2, 89.5);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nSystem.out.println(r2.getKunde().getOrt());\nSystem.out.println(r3.getKunde().getFirma());\nSystem.out.println(r1.getKunde().getRabattProzent());"
 },
 {
 "id": "12.1-E13-A5",
 "afb": "II",
 "p": 2,
 "type": "open",
-"q": "**Die Rechnung fragt nach dem Rabatt**. Die Klasse Rechnung bekommt die Methode berechneRabattbetrag(). Sie fragt den Kunden nach seinem Rabatt in Prozent und berechnet daraus den Rabatt in Euro.\na) Ergänzen Sie die zwei Lücken.\nb) Tippen Sie die Methode in BlueJ ein und testen Sie sie. Rabattbetrag der Rechnung 1001 (150.0 Euro, Bäckerei Sonnenschein mit 3.0 Prozent):",
+"q": "**Die Rechnung fragt nach dem Rabatt**. Die Klasse Rechnung bekommt die Methode berechneRabattbetrag(). Sie fragt den Kunden nach seinem Rabatt in Prozent und berechnet daraus den Rabatt in Euro.\na) Ergänzen Sie die zwei Lücken.\nb) Tippen Sie die Methode in BlueJ ein und testen Sie sie. Rabattbetrag der Rechnung 1001 (150.0 Euro, Bäckerei Schmitz mit 3.0 Prozent):",
 "loesung": "a) Die Lücken: kunde und prozent. b) 4.5 Euro (150.0 mal 3.0 geteilt durch 100).",
 "eh": [
 {
@@ -142,7 +142,7 @@ window.LEHRKRAFT["12.1-E13"] = {
 "auto": true,
 "code": "public double berechneRabattbetrag() {\n    double prozent = this.________.getRabattProzent();\n    return this.rechnungsbetrag * ________ / 100;\n}",
 "lines": false,
-"lcode": "public double berechneRabattbetrag() {\n    double prozent = this.kunde.getRabattProzent();\n    return this.rechnungsbetrag * prozent / 100;\n}\nKunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nSystem.out.println(r1.berechneRabattbetrag());"
+"lcode": "public double berechneRabattbetrag() {\n    double prozent = this.kunde.getRabattProzent();\n    return this.rechnungsbetrag * prozent / 100;\n}\nKunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nSystem.out.println(r1.berechneRabattbetrag());"
 },
 {
 "id": "12.1-E13-A6",
@@ -166,7 +166,7 @@ window.LEHRKRAFT["12.1-E13"] = {
 "afb": "III",
 "p": 3,
 "type": "open",
-"q": "**Zwei Rechnungen, ein Kunde**. Die Bäckerei Sonnenschein zieht nach Bonn um.\na) Welcher Ort steht in der Ausgabe von r1 und welcher in der Ausgabe von r3?\nb) Erklären Sie das Ergebnis. Wie viele Kunden-Objekte gibt es in diesem Programm?\nc) Welchen Vorteil hat das gegenüber der alten Lösung, bei der jede Rechnung den Empfänger als Text gespeichert hat?",
+"q": "**Zwei Rechnungen, ein Kunde**. Die Bäckerei Schmitz zieht nach Bonn um.\na) Welcher Ort steht in der Ausgabe von r1 und welcher in der Ausgabe von r3?\nb) Erklären Sie das Ergebnis. Wie viele Kunden-Objekte gibt es in diesem Programm?\nc) Welchen Vorteil hat das gegenüber der alten Lösung, bei der jede Rechnung den Empfänger als Text gespeichert hat?",
 "loesung": "a) In beiden Ausgaben steht Bonn. **b)** Es gibt nur ein einziges Kunden-Objekt. Beide Rechnungen haben sich dasselbe Objekt gemerkt, keine Kopie. Wird der Ort an diesem Objekt geändert, sehen beide Rechnungen beim nächsten Nachfragen den neuen Ort. c) Die Adresse wird nur an einer Stelle gespeichert und nur an einer Stelle geändert. Es kann nicht passieren, dass eine Rechnung noch den alten Ort zeigt und eine andere schon den neuen.",
 "eh": [
 {
@@ -184,9 +184,9 @@ window.LEHRKRAFT["12.1-E13"] = {
 ],
 "space": 130,
 "auto": true,
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();",
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();",
 "lines": false,
-"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();"
+"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\nRechnung r3 = new Rechnung(1003, k1, 420.0);\nk1.setOrt(\"Bonn\");\nr1.anzeigen();\nr3.anzeigen();"
 },
 {
 "id": "12.1-E13-A8",
@@ -203,11 +203,11 @@ window.LEHRKRAFT["12.1-E13"] = {
 ],
 "space": 70,
 "auto": true,
-"lcode": "public class Mitarbeiter {\n    private int personalnummer;\n    private String name;\n\n    public Mitarbeiter(int nummer, String mitarbeitername) {\n        this.personalnummer = nummer;\n        this.name = mitarbeitername;\n    }\n\n    public String getName() {\n        return this.name;\n    }\n}\npublic class Rechnung {\n    private int rechnungsnummer;\n    private Kunde kunde;\n    private double rechnungsbetrag;\n    private Mitarbeiter bearbeiter;\n\n    public Rechnung(int nummer, Kunde empfaenger, double betrag,\n                    Mitarbeiter sachbearbeiter) {\n        this.rechnungsnummer = nummer;\n        this.kunde = empfaenger;\n        this.rechnungsbetrag = betrag;\n        this.bearbeiter = sachbearbeiter;\n    }\n\n    public void anzeigen() {\n        System.out.println(\"Rechnung \" + this.rechnungsnummer);\n        System.out.println(\"an \" + this.kunde.getFirma() + \" in \" + this.kunde.getOrt());\n        System.out.println(\"Betrag: \" + this.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Bearbeitet von: \" + this.bearbeiter.getName());\n    }\n}\npublic class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\n        Mitarbeiter m1 = new Mitarbeiter(7, \"Kim Schneider\");\n        Rechnung r1 = new Rechnung(1001, k1, 150.0, m1);\n        r1.anzeigen();\n    }\n}"
+"lcode": "public class Mitarbeiter {\n    private int personalnummer;\n    private String name;\n\n    public Mitarbeiter(int nummer, String mitarbeitername) {\n        this.personalnummer = nummer;\n        this.name = mitarbeitername;\n    }\n\n    public String getName() {\n        return this.name;\n    }\n}\npublic class Rechnung {\n    private int rechnungsnummer;\n    private Kunde kunde;\n    private double rechnungsbetrag;\n    private Mitarbeiter bearbeiter;\n\n    public Rechnung(int nummer, Kunde empfaenger, double betrag,\n                    Mitarbeiter sachbearbeiter) {\n        this.rechnungsnummer = nummer;\n        this.kunde = empfaenger;\n        this.rechnungsbetrag = betrag;\n        this.bearbeiter = sachbearbeiter;\n    }\n\n    public void anzeigen() {\n        System.out.println(\"Rechnung \" + this.rechnungsnummer);\n        System.out.println(\"an \" + this.kunde.getFirma() + \" in \" + this.kunde.getOrt());\n        System.out.println(\"Betrag: \" + this.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Bearbeitet von: \" + this.bearbeiter.getName());\n    }\n}\npublic class Rechnungsprogramm {\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\n        Mitarbeiter m1 = new Mitarbeiter(7, \"Kim Schneider\");\n        Rechnung r1 = new Rechnung(1001, k1, 150.0, m1);\n        r1.anzeigen();\n    }\n}"
 }
 ],
 "ziel": "Die Lernenden verbinden zwei Klassen über ein Attribut vom Objekttyp, lesen die Assoziation mit Multiplizitäten im Klassendiagramm und programmieren Botschaften zwischen Objekten.",
 "kopien": "Blatt M13 für alle.",
 "vorbereitung": "Projekt wheresoft2 mit den Klassen Kunde und Rechnung als Sicherung in Moodle ablegen (für Lernende, die beim Tippen hängen bleiben).",
-"stolpersteine": "Statt des Objekts wird ein Text übergeben (`new Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0)`). Die Rechnung wird vor dem Kunden erzeugt. Direkter Zugriff `this.kunde.firma` statt `this.kunde.getFirma()`. Der Begriff Botschaft ist neu: immer wieder als „Methodenaufruf an einem anderen Objekt“ übersetzen."
+"stolpersteine": "Statt des Objekts wird ein Text übergeben (`new Rechnung(1001, \"Bäckerei Schmitz\", 150.0)`). Die Rechnung wird vor dem Kunden erzeugt. Direkter Zugriff `this.kunde.firma` statt `this.kunde.getFirma()`. Der Begriff Botschaft ist neu: immer wieder als „Methodenaufruf an einem anderen Objekt“ übersetzen."
 };

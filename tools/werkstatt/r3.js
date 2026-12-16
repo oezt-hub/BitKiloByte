@@ -24,12 +24,12 @@ module.exports = {
     }
   },
   "12.1-E11": {
-    tls: ["Die Regel aus der letzten Stunde funktioniert. Aber die Rabattstaffel hat mehr als zwei Stufen. Und die Kundengruppen fehlen noch. Genau das war das Problem bei Zweirad Kettenblatt: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“",
-      "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Kettenblatt zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“"],
+    tls: ["Die Regel aus der letzten Stunde funktioniert. Aber die Rabattstaffel hat mehr als zwei Stufen. Und die Kundengruppen fehlen noch. Genau das war das Problem bei Zweirad Brenner: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“",
+      "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Brenner zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“"],
     frage: ["Die Staffel hat vier Stufen. Dazu kommen drei Kundengruppen. Wie findet der Angebotsrechner immer den richtigen Rabatt?",
       "Die Staffel hat vier Stufen, dazu kommen drei Kundengruppen. Wie findet der Angebotsrechner für jeden Betrag und jede Gruppe den richtigen Rabatt?"],
     pw: {
-      stolper: { q: ["Zweirad Kettenblatt ist Stammkunde (S). Es bestellt für 1.200 € netto. Welcher Rabatt ist richtig? Schauen Sie in die Staffel.", "Der Stammkunde Zweirad Kettenblatt (Gruppe S) bestellt für 1.200 € netto. Welcher Rabatt wäre laut Staffel richtig gewesen?"],
+      stolper: { q: ["Zweirad Brenner ist Stammkunde (S). Es bestellt für 1.200 € netto. Welcher Rabatt ist richtig? Schauen Sie in die Staffel.", "Der Stammkunde Zweirad Brenner (Gruppe S) bestellt für 1.200 € netto. Welcher Rabatt wäre laut Staffel richtig gewesen?"],
         opts: ["3 %", "4 %", "5 %", "1 %"], ok: 1,
         fb: ["Ab 1000 € gilt die Stufe 3 %. Stammkunden bekommen 1 Prozentpunkt dazu: 4 %. Der Rechner muss also zwei Dinge prüfen: die Stufe und die Kundengruppe. Der Fehler hat den Kunden 12 € gekostet.",
           "Ab 1000 € gilt die Stufe 3 %, Stammkunden bekommen 1 Prozentpunkt dazu: 4 %. Der Rechner muss also zwei Dinge prüfen – die Stufe nach dem Betrag und die Kundengruppe. Der Fehler hat den Kunden 12 € gekostet."] },

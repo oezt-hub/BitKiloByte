@@ -1,5 +1,5 @@
 module.exports = {
-  "info.0.blocks.1.items.0": "**Entitätstyp (Rechteck):** eine Sorte von Dingen, über die man Daten speichert. Zum Beispiel Kunde oder Rechnung. Ein einzelnes Ding heißt **Entität**. Zum Beispiel der Kunde Bäckerei Sonnenschein.",
+  "info.0.blocks.1.items.0": "**Entitätstyp (Rechteck):** eine Sorte von Dingen, über die man Daten speichert. Zum Beispiel Kunde oder Rechnung. Ein einzelnes Ding heißt **Entität**. Zum Beispiel der Kunde Bäckerei Schmitz.",
   "info.0.blocks.1.items.2": "**Schlüsselattribut (unterstrichen):** Mit diesem Attribut kann man jede Entität eindeutig erkennen. Zum Beispiel kundennr.",
   "info.0.blocks.1.items.3": "**Beziehungstyp (Raute):** verbindet zwei Entitätstypen. In der Raute steht ein Verb. Zum Beispiel „erhält“.",
   "info.0.blocks.1.items.4": "**Kardinalität (1 und n):** sagt, wie viele Entitäten bei der Beziehung mitmachen. 1 heißt: genau eins. n heißt: mehrere.",

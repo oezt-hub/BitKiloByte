@@ -12,9 +12,11 @@ require("../src/data/course.js"); const C = window.COURSE;
 const ids = []; C.halbjahre.forEach(h => h.reihen.forEach(r => r.blaetter.forEach(b => ids.push(b))));
 const blatt = {};
 ids.forEach(id => {
-  const a = ALT.blatt[id] || {}, n = Object.assign({}, (NEU.extra || {})[id] || {}, NEU.blatt[id] || {}, RX.blatt[id] || {}, GX.blatt[id] || {}, WX[id] || {}), o = {};
+  // neu: true – Lerneinheit mit neuem Szenario (seit 16.12.2026): keine Felder aus älteren Fassungen übernehmen
+  const fresh = !!(GX.blatt[id] && GX.blatt[id].neu);
+  const a = fresh ? {} : (ALT.blatt[id] || {}), n = fresh ? Object.assign({}, GX.blatt[id], WX[id] || {}) : Object.assign({}, (NEU.extra || {})[id] || {}, NEU.blatt[id] || {}, RX.blatt[id] || {}, GX.blatt[id] || {}, WX[id] || {}), o = {};
   ["tls", "frage", "ideen", "weg", "fehler", "kern", "praes", "material", "erkunden", "pw"].forEach(k => { if (n[k] != null) o[k] = n[k]; else if (a[k] != null) o[k] = a[k]; });
-  if (GX.blatt[id] && GX.blatt[id].cdt) o.cdt = GX.blatt[id].cdt; else if (RX.blatt[id] && RX.blatt[id].cdt) o.cdt = RX.blatt[id].cdt; else if (NEU.cdt[id]) o.cdt = NEU.cdt[id];
+  if (GX.blatt[id] && GX.blatt[id].cdt) o.cdt = GX.blatt[id].cdt; else if (fresh) { /* kein alter Code des Tages */ } else if (RX.blatt[id] && RX.blatt[id].cdt) o.cdt = RX.blatt[id].cdt; else if (NEU.cdt[id]) o.cdt = NEU.cdt[id];
   blatt[id] = o;
 });
 const out = { rolle: NEU.rolle, haupt: Object.assign({}, NEU.haupt, RX.haupt, GX.haupt), blatt };

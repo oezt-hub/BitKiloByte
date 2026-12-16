@@ -2,83 +2,79 @@
 window.DIDAKTIK_G = {
  "haupt": {
   "12.1-R2": {
-   "titel": "Positionen, die selbst rechnen",
-   "auftraggeber": "Buchhaltung (Herr Brandt)",
-   "produkt": "Klasse Position mit Methoden und Testprogramm",
+   "titel": "Das Bonusprogramm",
+   "auftraggeber": "Marketing (Frau Roth)",
+   "produkt": "Klasse Bonuskonto mit Testprogramm",
    "kurz": [
-    "Herr Brandt rechnet jede Zeile einer Rechnung von Hand aus. Sie bauen eine Klasse Position. Sie zeigt sich an, rechnet selbst und lässt keine falschen Werte zu.",
-    "Jede Rechnung besteht aus Positionen. Ziel der Reihe: eine Klasse Position, die sich selbst anzeigt, Netto, Brutto und Rabatt berechnet und unsinnige Werte ablehnt.",
-    "Ziel der Reihe ist eine Klasse Position mit Methoden für Ausgabe und Berechnung sowie gekapselten, validierten Attributen."
+    "Im Bonusprogramm von wheresoft stimmen die Punkte nicht, ein Konto steht sogar im Minus. Sie bauen eine Klasse Bonuskonto. Sie zeigt sich an, bucht Punkte und lässt kein Minus zu.",
+    "Im Bonusprogramm von wheresoft wurden Punkte falsch gebucht, ein Konto steht im Minus. Ziel der Reihe: eine Klasse Bonuskonto, die sich selbst anzeigt, Punkte bucht, ihren Wert berechnet und unzulässige Einlösungen ablehnt."
    ],
    "lage": [
-    "Die Klasse Rechnung aus Reihe 1 läuft. Aber eine Rechnung hat oft mehrere Zeilen. Jede Zeile heißt **Position**. Zum Beispiel: 3 Barcode-Scanner zu je 129,50 Euro. Herr Brandt rechnet jede Position noch mit dem Taschenrechner aus.\n\nLetzte Woche ist etwas passiert: Auf Rechnung 1019 stand bei den Etikettenrollen die Menge −2. Herr Brandt hatte sich vertippt. Die Rechnung war dadurch zu niedrig. Dem Kunden fehlten 51,60 Euro netto auf der Rechnung.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Position. Jede Position soll sich selbst anzeigen und selbst rechnen. Und eine falsche Menge soll gar nicht erst hineinkommen.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die Klasse Rechnung aus Reihe 1 ist im Einsatz. Doch eine echte Rechnung besteht meist aus mehreren Zeilen, den **Positionen** – zum Beispiel „3 Barcode-Scanner zu je 129,50 Euro“. Herr Brandt rechnet jede Position noch mit dem Taschenrechner aus und tippt sie einzeln ab.\n\nLetzte Woche ist dabei ein peinlicher Fehler passiert: Auf Rechnung 1019 stand bei den Etikettenrollen die Menge −2 statt 2. Die Rechnung wurde dadurch zu niedrig, dem Kunden wurden 51,60 Euro netto zu wenig berechnet.\n\nFrau Petersen hat eine Idee: „Wir bauen eine Klasse Position. Jede Position kann sich selbst anzeigen, rechnet Netto, Brutto und Rabatt selbst aus – und eine unsinnige Menge kommt gar nicht erst hinein.“ Dafür legen Sie in BlueJ ein neues Projekt an.",
-    "Rechnungen bestehen aus **Positionen** (Artikel, Menge, Einzelpreis). Deren Berechnung erfolgt bislang manuell durch Herrn Brandt. Auf Rechnung 1019 führte eine fehlerhafte Mengenangabe (−2) zu einer um 51,60 € netto zu niedrigen Rechnung.\n\nFrau Petersen beauftragt Sie mit einer Klasse Position, die ihre Daten einheitlich ausgibt, Netto-, Brutto- und Rabattbeträge selbst berechnet und ihre Attribute gegen unplausible Werte schützt (Datenkapselung). Die Umsetzung erfolgt in einem neuen BlueJ-Projekt."
+    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in BlueJ ein neues Projekt an.",
+    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür legen Sie in BlueJ ein neues Projekt an. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
    ],
    "material": [
     {
      "typ": "mail",
-     "von": "Sabine Petersen, Entwicklung",
+     "von": "Katrin Roth, Marketing",
      "an": "Sie",
-     "betreff": "Neuer Auftrag: die Klasse Position",
+     "betreff": "Unser Bonusprogramm braucht eine Klasse",
      "text": [
-      "Hallo,\n\nHerr Brandt braucht eine Klasse Position. Das soll sie können:\n\n1. Eine Position speichert Artikel, Menge und Einzelpreis.\n2. Sie zeigt sich selbst an, immer gleich: „3 x Barcode-Scanner zu je 129.5 Euro“.\n3. Sie rechnet selbst: Netto, Brutto (auf Cent) und Rabatt für einen Prozentsatz.\n4. Menge und Preis kann man nur über Methoden ändern. Werte unter 1 werden abgelehnt.\n5. Ein Testprogramm zeigt, dass alles stimmt.\n\nViele Grüße\nSabine Petersen",
-      "Guten Morgen,\n\nfür Herrn Brandt entsteht jetzt die Klasse Position. Seine Anforderungen:\n\n1. Eine Position speichert Artikel, Menge und Einzelpreis.\n2. Sie zeigt sich selbst einheitlich an, zum Beispiel „3 x Barcode-Scanner zu je 129.5 Euro“.\n3. Sie berechnet selbst Netto, Brutto (auf Cent gerundet) und den Rabatt für einen beliebigen Prozentsatz.\n4. Menge und Einzelpreis lassen sich nur über Methoden ändern, die Werte von 0 oder kleiner ablehnen.\n5. Ein Testprogramm weist nach, dass alles funktioniert.\n\nViele Grüße\nSabine Petersen"
+      "Hallo,\n\nich brauche Hilfe beim Bonusprogramm. Das soll die Klasse Bonuskonto können:\n\n1. Ein Konto speichert den Kunden und die Punkte.\n2. Es zeigt sich selbst an, immer gleich: „Zweirad Brenner: 340 Punkte“.\n3. Man kann Punkte gutschreiben und einlösen. Die Anzahl gibt man jedes Mal mit.\n4. Es sagt, wie viel die Punkte in Euro wert sind (10 Punkte = 1 Euro).\n5. Ein Konto darf nie ins Minus gehen.\n\nViele Grüße\nKatrin Roth",
+      "Guten Morgen,\n\nfür unser Bonusprogramm brauche ich eine Klasse Bonuskonto. Meine Anforderungen:\n\n1. Ein Konto speichert Kundenname und Punktestand.\n2. Es zeigt sich selbst einheitlich an, zum Beispiel „Zweirad Brenner: 340 Punkte“.\n3. Punkte lassen sich gutschreiben und einlösen, jeweils mit beliebiger Anzahl.\n4. Das Konto berechnet seinen Wert in Euro (10 Punkte = 1 Euro).\n5. Ein Konto darf nie ins Minus rutschen; niemand soll den Punktestand direkt überschreiben können.\n\nViele Grüße\nKatrin Roth"
      ]
     },
     {
-     "typ": "beleg",
-     "titel": "Anhang: Rechnung 1019 mit dem Tippfehler",
-     "nr": 1019,
-     "datum": "24.11.2026",
-     "kunde": "Café Morgenrot, Bonn",
-     "pos": [
-      [
-       "Kassensystem Start",
-       1,
-       350
-      ],
-      [
-       "Etikettenrollen",
-       -2,
-       12.9
-      ],
-      [
-       "Schulung (halber Tag)",
-       1,
-       340
-      ]
+     "typ": "tabelle",
+     "titel": "Anhang: Auszug aus Frau Roths Kontenliste",
+     "head": [
+      "Kunde",
+      "Punkte",
+      "Notiz"
      ],
-     "bezahlt": true,
-     "notiz": "Menge −2?! Richtig waren 2 Rollen – 51,60 € netto zu wenig berechnet. (Brandt)"
+     "rows": [
+      [
+       "Zweirad Brenner",
+       "540",
+       "200 für Schulung – doppelt gebucht? (Roth)"
+      ],
+      [
+       "Café Morgenrot",
+       "120",
+       ""
+      ],
+      [
+       "Blumenhaus Thelen",
+       "−180",
+       "300 eingelöst, nur 120 da!"
+      ]
+     ]
     }
    ],
    "problem": [
-    "Wie kann eine Position selbst rechnen und falsche Werte verhindern?",
-    "Wie bringt man einer Position bei, sich selbst anzuzeigen, selbst zu rechnen und falsche Werte abzulehnen?",
-    "Wie lassen sich Verhalten und Datenschutz einer Klasse über Methoden realisieren?"
+    "Wie kann ein Bonuskonto selbst buchen und ein Minus verhindern?",
+    "Wie bringt man einem Bonuskonto bei, sich selbst anzuzeigen, Punkte zu buchen und ein Minus zu verhindern?"
    ],
    "auftrag": [
-    "Sie bauen die Klasse Position in drei Schritten: anzeigen, rechnen, schützen. Dann prüft Herr Brandt die Klasse.",
-    "Entwickeln Sie die Klasse Position in drei Schritten: Methoden zum Anzeigen, Methoden zum Rechnen, Getter und Setter zum Schützen. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Herrn Brandt.",
-    "Implementieren Sie die Klasse Position (Ausgabemethoden, Berechnungsmethoden mit Parametern und Rückgabewerten, Getter/Setter mit Validierung) und übergeben Sie sie mit Testklasse zur Abnahme."
+    "Sie bauen die Klasse Bonuskonto in drei Schritten: anzeigen, buchen, schützen. Dann prüft Frau Roth die Klasse.",
+    "Entwickeln Sie die Klasse Bonuskonto in drei Schritten: eine Methode zum Anzeigen, Methoden mit Parameter und Rückgabewert zum Buchen und Bewerten, Datenkapselung zum Schützen. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Frau Roth."
    ],
    "fertig": [
     {
      "id": "12.1-E07",
-     "t": "Jede Position zeigt sich mit anzeigen() selbst an."
+     "t": "Jedes Konto zeigt sich mit anzeigen() selbst an."
     },
     {
      "id": "12.1-E08",
-     "t": "Methoden berechnen Netto, Brutto und Rabatt jeder Position."
+     "t": "Punkte werden mit Parameter gebucht, der Wert in Euro wird zurückgegeben."
     },
     {
      "id": "12.1-E09",
-     "t": "Menge und Preis sind geschützt; falsche Werte werden abgelehnt."
+     "t": "Die Punkte sind geschützt; ein Minus-Konto ist unmöglich."
     },
     {
      "id": "12.1-A2",
-     "t": "Herr Brandt hat die Klasse Position abgenommen."
+     "t": "Frau Roth hat die Klasse Bonuskonto abgenommen."
     }
    ]
   },
@@ -92,8 +88,8 @@ window.DIDAKTIK_G = {
     "Ziel der Reihe ist ein menügesteuerter Angebotsrechner mit Mehrfachverzweigungen, Eingabevalidierung und Ratenplan."
    ],
    "lage": [
-    "Im Vertrieb der wheresoft GmbH arbeiten Herr Wolff und Frau Seidel. Sie machen Angebote für Kunden. Oft telefonieren sie dabei mit dem Kunden. Den Rabatt suchen sie in einer Tabelle, der **Rabattstaffel**. Dann rechnen sie mit dem Taschenrechner.\n\nLetzten Monat gab es zwei Fehler. Das Café Morgenrot bekam für genau 1000 Euro keinen Rabatt. Dabei steht in der Staffel „ab 1000 Euro“. Und Zweirad Kettenblatt ist Stammkunde. Es hat den Extra-Prozentpunkt nicht bekommen. Der Kunde hat sich beschwert.\n\nHerr Wolff möchte einen **Angebotsrechner**. Er soll die Regeln kennen. Er soll ein Menü haben. Und er soll Ratenpläne zeigen, denn manche Kunden zahlen in Monatsraten.",
-    "Im Vertrieb der wheresoft GmbH erstellen Herr Wolff und Frau Seidel täglich Angebote – oft direkt am Telefon mit dem Kunden. Den Rabatt schlagen sie in der **Rabattstaffel** der Vertriebsrichtlinie nach und rechnen ihn mit dem Taschenrechner aus.\n\nIm letzten Monat ist das zweimal schiefgegangen: Das Café Morgenrot hat für ein Angebot über genau 1000 Euro keinen Rabatt bekommen, obwohl die Staffel „ab 1000 Euro“ sagt. Und der Stammkunde Zweirad Kettenblatt hat seinen zusätzlichen Prozentpunkt nicht erhalten und sich beschwert.\n\nHerr Wolff wünscht sich deshalb einen **Angebotsrechner**: Er soll alle Regeln der Staffel und die Kundengruppen kennen, über ein Menü bedient werden und auf Wunsch einen Ratenplan zeigen, denn einige kleine Kunden zahlen in Monatsraten.",
+    "Im Vertrieb der wheresoft GmbH arbeiten Herr Wolff und Frau Seidel. Sie machen Angebote für Kunden. Oft telefonieren sie dabei mit dem Kunden. Den Rabatt suchen sie in einer Tabelle, der **Rabattstaffel**. Dann rechnen sie mit dem Taschenrechner.\n\nLetzten Monat gab es zwei Fehler. Das Café Morgenrot bekam für genau 1000 Euro keinen Rabatt. Dabei steht in der Staffel „ab 1000 Euro“. Und Zweirad Brenner ist Stammkunde. Es hat den Extra-Prozentpunkt nicht bekommen. Der Kunde hat sich beschwert.\n\nHerr Wolff möchte einen **Angebotsrechner**. Er soll die Regeln kennen. Er soll ein Menü haben. Und er soll Ratenpläne zeigen, denn manche Kunden zahlen in Monatsraten.",
+    "Im Vertrieb der wheresoft GmbH erstellen Herr Wolff und Frau Seidel täglich Angebote – oft direkt am Telefon mit dem Kunden. Den Rabatt schlagen sie in der **Rabattstaffel** der Vertriebsrichtlinie nach und rechnen ihn mit dem Taschenrechner aus.\n\nIm letzten Monat ist das zweimal schiefgegangen: Das Café Morgenrot hat für ein Angebot über genau 1000 Euro keinen Rabatt bekommen, obwohl die Staffel „ab 1000 Euro“ sagt. Und der Stammkunde Zweirad Brenner hat seinen zusätzlichen Prozentpunkt nicht erhalten und sich beschwert.\n\nHerr Wolff wünscht sich deshalb einen **Angebotsrechner**: Er soll alle Regeln der Staffel und die Kundengruppen kennen, über ein Menü bedient werden und auf Wunsch einen Ratenplan zeigen, denn einige kleine Kunden zahlen in Monatsraten.",
     "Der Vertrieb (Herr Wolff, Frau Seidel) ermittelt Angebotsrabatte manuell anhand der Rabattstaffel. Im Vormonat traten Fehler an einer Staffelgrenze (genau 1000 €) und beim Stammkundenzuschlag auf.\n\nGefordert ist ein menügesteuerter Angebotsrechner, der die Staffel samt Kundengruppenzuschlag regelkonform anwendet, ungültige Eingaben abfängt und Ratenpläne ausgibt."
    ],
    "material": [
@@ -185,8 +181,8 @@ window.DIDAKTIK_G = {
     "Ziel der Reihe ist ein Rechnungsbuch mit Assoziationen und dynamischer Liste, das offene Posten verwaltet und auswertet."
    ],
    "lage": [
-    "Frau Krüger leitet die Buchhaltung. Sie führt eine Liste mit allen offenen Rechnungen. In jeder Zeile stehen die Nummer, der Kunde mit Ort und der Betrag. Wenn ein Kunde bezahlt, streicht sie die Zeile durch.\n\nLetzte Woche ist etwas Peinliches passiert. Zweirad Kettenblatt hat eine Mahnung bekommen. Aber der Kunde hatte schon bezahlt. Die Zahlung war nicht eingetragen. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden.\n\nFrau Petersen sagt: „Wir bauen ein **Rechnungsbuch** in Java. Jede Rechnung kennt ihren Kunden. Das Buch kann beliebig viele Rechnungen speichern. Und es weiß immer, was noch offen ist.“",
-    "Frau Krüger leitet die Buchhaltung der wheresoft GmbH. Die offenen Rechnungen führt sie in einer **Offene-Posten-Liste**: In jeder Zeile stehen Rechnungsnummer, Kunde mit Ort und Betrag. Geht eine Zahlung ein, streicht sie die Zeile.\n\nLetzte Woche ist dabei etwas Peinliches passiert: Zweirad Kettenblatt hat eine Mahnung erhalten, obwohl die Rechnung längst bezahlt war – die Zahlung war nicht eingetragen worden. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden, weil er beim Umzug nur in einer von drei Zeilen geändert wurde.\n\nFrau Petersen schlägt ein **Rechnungsbuch** in Java vor: Jede Rechnung kennt ihren Kunden, die Kundendaten gibt es nur einmal, das Buch nimmt beliebig viele Rechnungen auf, findet jede über ihre Nummer und weiß jederzeit, was noch offen ist.",
+    "Frau Krüger leitet die Buchhaltung. Sie führt eine Liste mit allen offenen Rechnungen. In jeder Zeile stehen die Nummer, der Kunde mit Ort und der Betrag. Wenn ein Kunde bezahlt, streicht sie die Zeile durch.\n\nLetzte Woche ist etwas Peinliches passiert. Zweirad Brenner hat eine Mahnung bekommen. Aber der Kunde hatte schon bezahlt. Die Zahlung war nicht eingetragen. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden.\n\nFrau Petersen sagt: „Wir bauen ein **Rechnungsbuch** in Java. Jede Rechnung kennt ihren Kunden. Das Buch kann beliebig viele Rechnungen speichern. Und es weiß immer, was noch offen ist.“",
+    "Frau Krüger leitet die Buchhaltung der wheresoft GmbH. Die offenen Rechnungen führt sie in einer **Offene-Posten-Liste**: In jeder Zeile stehen Rechnungsnummer, Kunde mit Ort und Betrag. Geht eine Zahlung ein, streicht sie die Zeile.\n\nLetzte Woche ist dabei etwas Peinliches passiert: Zweirad Brenner hat eine Mahnung erhalten, obwohl die Rechnung längst bezahlt war – die Zahlung war nicht eingetragen worden. Außerdem stand bei einer Rechnung noch der alte Ort des Kunden, weil er beim Umzug nur in einer von drei Zeilen geändert wurde.\n\nFrau Petersen schlägt ein **Rechnungsbuch** in Java vor: Jede Rechnung kennt ihren Kunden, die Kundendaten gibt es nur einmal, das Buch nimmt beliebig viele Rechnungen auf, findet jede über ihre Nummer und weiß jederzeit, was noch offen ist.",
     "Die Offene-Posten-Liste der Buchhaltung (Frau Krüger) wird manuell geführt und enthält redundante Kundendaten. Folge waren eine Mahnung trotz Zahlung und inkonsistente Adressdaten.\n\nGefordert ist ein Rechnungsbuch mit Assoziation Rechnung → Kunde, dynamischer Sammlung aller Rechnungen sowie Funktionen für Summierung, Suche, Zahlungserfassung und kundenbezogene Mahnliste."
    ],
    "material": [
@@ -203,14 +199,14 @@ window.DIDAKTIK_G = {
      "rows": [
       [
        "1031",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "238,00 €",
        "offen"
       ],
       [
        "1032",
-       "Zweirad Kettenblatt",
+       "Zweirad Brenner",
        "Dortmund",
        "462,32 €",
        "offen ✗ (war bezahlt!)"
@@ -224,14 +220,14 @@ window.DIDAKTIK_G = {
       ],
       [
        "1034",
-       "Zweirad Kettenblatt",
+       "Zweirad Brenner",
        "Bochum",
        "308,21 €",
        "offen"
       ],
       [
        "1035",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "595,00 €",
        "bezahlt"
@@ -380,8 +376,8 @@ window.DIDAKTIK_G = {
     "Ziel der Reihe ist ein redundanzfreier Datenbankentwurf (ER-Modell, Relationenmodell, 3NF) für das Rechnungswesen."
    ],
    "lage": [
-    "Die Buchhaltung von wheresoft hat alle Rechnungen in **einer großen Liste** in der Tabellenkalkulation. In jeder Zeile stehen die Rechnung, der Kunde mit Ort und ein Artikel. Kauft ein Kunde viel, steht er oft in der Liste.\n\nLetzte Woche ist die Bäckerei Sonnenschein umgezogen. Eine Kollegin hat den neuen Ort eingetragen. Aber nicht in allen Zeilen. Jetzt steht der Kunde mit zwei Orten in der Liste. Welcher stimmt? Und Frau Lindner, die Chefin, fragt: „Wie viel Umsatz macht die Bäckerei?“ Das kann niemand schnell sagen.\n\nHerr Okafor arbeitet in der Datenbankentwicklung. Er sagt: „So geht das nicht weiter. Wir planen eine **Datenbank**. Jede Angabe soll nur einmal gespeichert werden.“ Sie planen mit ihm. Zum Schluss machen Sie allein einen Entwurf für die Schulungsabteilung. Herr Okafor prüft ihn.",
-    "Die Buchhaltung der wheresoft GmbH führt alle Rechnungen in **einer einzigen großen Liste** in der Tabellenkalkulation. Jede Zeile enthält eine Rechnung, den Kunden mit Ort und einen Artikel – wer viel kauft, steht entsprechend oft darin.\n\nLetzte Woche ist die Bäckerei Sonnenschein umgezogen. Eine Kollegin hat den neuen Ort eingetragen, aber nicht in allen Zeilen. Seitdem steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Als Frau Lindner, die Geschäftsführerin, wissen will, wie viel Umsatz die Bäckerei im Quartal gebracht hat, kann das niemand verlässlich beantworten.\n\nHerr Okafor aus der Datenbankentwicklung zieht die Konsequenz: „Wir planen eine **Datenbank**, in der jede Angabe genau einmal gespeichert ist.“ Gemeinsam mit ihm entwerfen Sie Schritt für Schritt das Modell für Kunden, Rechnungen und Artikel. Zum Abschluss erstellen Sie selbstständig einen Entwurf für die Schulungsabteilung, den Herr Okafor abnimmt.",
+    "Die Buchhaltung von wheresoft hat alle Rechnungen in **einer großen Liste** in der Tabellenkalkulation. In jeder Zeile stehen die Rechnung, der Kunde mit Ort und ein Artikel. Kauft ein Kunde viel, steht er oft in der Liste.\n\nLetzte Woche ist die Bäckerei Schmitz umgezogen. Eine Kollegin hat den neuen Ort eingetragen. Aber nicht in allen Zeilen. Jetzt steht der Kunde mit zwei Orten in der Liste. Welcher stimmt? Und Frau Lindner, die Chefin, fragt: „Wie viel Umsatz macht die Bäckerei?“ Das kann niemand schnell sagen.\n\nHerr Okafor arbeitet in der Datenbankentwicklung. Er sagt: „So geht das nicht weiter. Wir planen eine **Datenbank**. Jede Angabe soll nur einmal gespeichert werden.“ Sie planen mit ihm. Zum Schluss machen Sie allein einen Entwurf für die Schulungsabteilung. Herr Okafor prüft ihn.",
+    "Die Buchhaltung der wheresoft GmbH führt alle Rechnungen in **einer einzigen großen Liste** in der Tabellenkalkulation. Jede Zeile enthält eine Rechnung, den Kunden mit Ort und einen Artikel – wer viel kauft, steht entsprechend oft darin.\n\nLetzte Woche ist die Bäckerei Schmitz umgezogen. Eine Kollegin hat den neuen Ort eingetragen, aber nicht in allen Zeilen. Seitdem steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Als Frau Lindner, die Geschäftsführerin, wissen will, wie viel Umsatz die Bäckerei im Quartal gebracht hat, kann das niemand verlässlich beantworten.\n\nHerr Okafor aus der Datenbankentwicklung zieht die Konsequenz: „Wir planen eine **Datenbank**, in der jede Angabe genau einmal gespeichert ist.“ Gemeinsam mit ihm entwerfen Sie Schritt für Schritt das Modell für Kunden, Rechnungen und Artikel. Zum Abschluss erstellen Sie selbstständig einen Entwurf für die Schulungsabteilung, den Herr Okafor abnimmt.",
     "Die Rechnungsdaten werden in einer redundanten Gesamtliste geführt; eine unvollständig nachgetragene Adressänderung hat zu Inkonsistenzen geführt, Auswertungen sind unzuverlässig.\n\nDie Datenbankentwicklung (Herr Okafor) beauftragt einen redundanzfreien Entwurf: Analyse der Liste, konzeptionelles ER-Modell, Überführung in das Relationenmodell und Prüfung der Normalformen. Abschließend ist für die Schulungsabteilung eigenständig ein Entwurf zu erstellen und abzunehmen."
    ],
    "material": [
@@ -400,7 +396,7 @@ window.DIDAKTIK_G = {
       [
        "1001",
        "101",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "Kassensystem Start",
        "1"
@@ -408,7 +404,7 @@ window.DIDAKTIK_G = {
       [
        "1001",
        "101",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "Schulung (1 Tag)",
        "2"
@@ -416,7 +412,7 @@ window.DIDAKTIK_G = {
       [
        "1003",
        "101",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Bonn ✗",
        "Wartungsvertrag (1 Monat)",
        "12"
@@ -590,208 +586,204 @@ window.DIDAKTIK_G = {
  },
  "blatt": {
   "12.1-E07": {
+   "neu": true,
    "tls": [
-    "Frau Petersen zeigt auf Beleg 1019: „Jede Zeile hat Herr Brandt selbst geschrieben. Einmal sieht sie so aus, einmal anders. Und einmal stand da −2.“ Heute bekommt die Position eine erste Fähigkeit: Sie soll sich selbst anzeigen. Immer gleich. Dafür schreiben Sie eine **Methode**.",
-    "Frau Petersen legt Beleg 1019 auf den Tisch: „Jede Zeile hat Herr Brandt von Hand geschrieben – mal mit „Stück“, mal mit „x“, und einmal mit der Menge −2.“ Heute bekommt die Klasse Position ihre erste Fähigkeit: Jede Position soll sich selbst anzeigen, immer im gleichen Format. Fähigkeiten eines Objekts programmiert man als **Methoden**.",
-    "Die Positionszeilen auf Beleg 1019 sind uneinheitlich und fehleranfällig. Heute erhält die Klasse Position ihre erste Methode: eine einheitliche Ausgabe des Objektzustands, aufrufbar an jedem Objekt."
+    "Frau Roth zeigt ihre Kontenliste: „Jede Zeile schreibe ich selbst. Einmal so, einmal anders. Und einmal stand da 430 statt 340.“ Heute bekommt das Bonuskonto eine erste Fähigkeit: Es soll sich selbst anzeigen. Immer gleich. Dafür schreiben Sie eine **Methode**.",
+    "Frau Roth legt ihre Kontenübersicht auf den Tisch: „Jede Zeile tippe ich von Hand – mal mit ‚Punkte‘, mal mit ‚P.‘, und einmal stand da 430 statt 340.“ Heute bekommt die Klasse Bonuskonto ihre erste Fähigkeit: Jedes Konto soll sich selbst anzeigen, immer im gleichen Format. Fähigkeiten eines Objekts programmiert man als **Methoden**."
    ],
    "erkunden": [
-    "Schauen Sie auf Beleg 1019. Was steht in jeder Zeile? Was ist bei jeder Zeile gleich?",
-    "Welche Angaben hat jede Position auf Beleg 1019? Was ist in jeder Zeile gleich aufgebaut?",
-    "Welche Struktur haben die Positionszeilen von Beleg 1019?"
+    "Schauen Sie auf die Kontenliste. Was steht in jeder Zeile? Was ist bei jeder Zeile gleich?",
+    "Welche Angaben hat jede Zeile der Kontenliste? Was ist in jeder Zeile gleich aufgebaut?"
    ],
    "frage": [
-    "Wie zeigt sich eine Position selbst an?",
-    "Wie bringt man einer Position bei, sich selbst immer gleich anzuzeigen?",
-    "Wie wird Verhalten als Methode einer Klasse implementiert und aufgerufen?"
+    "Wie zeigt sich ein Bonuskonto selbst an?",
+    "Wie bringt man einem Bonuskonto bei, sich selbst immer gleich anzuzeigen?"
    ],
    "weg": [
     "Wir schreiben die Methode anzeigen() und rufen sie am Objekt auf.",
-    "Wir schreiben die Methode anzeigen() in der Klasse Position und rufen sie im Testprogramm an jedem Objekt auf: p1.anzeigen();"
+    "Wir schreiben die Methode anzeigen() in der Klasse Bonuskonto und rufen sie im Testprogramm an jedem Objekt auf: k1.anzeigen();"
    ],
    "ideen": [
     "eine Vorlage für die Zeile",
-    "ein Befehl, den jede Position kennt",
+    "ein Befehl, den jedes Konto kennt",
     "die Zeile einmal programmieren, oft benutzen"
    ],
    "fehler": {
-    "x": "So hat ein Teammitglied die Positionen ausgegeben:",
-    "code": "public class PositionTest\n{\n    public static void main(String[] args)\n    {\n        Position p1 = new Position(\"Scanner\", 3, 129.5);\n        anzeigen();\n    }\n}",
+    "x": "So hat ein Teammitglied die Konten ausgegeben:",
+    "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Café Morgenrot\", 120);\n        anzeigen();\n    }\n}",
     "q": "BlueJ meldet „cannot find symbol – method anzeigen()“. Warum?",
-    "a": "anzeigen() ist eine Methode der Klasse Position. In PositionTest muss man sagen, welches Objekt sich anzeigen soll: `p1.anzeigen();`."
+    "a": "anzeigen() ist eine Methode der Klasse Bonuskonto. In BonusTest muss man sagen, welches Objekt sich anzeigen soll: `k1.anzeigen();`."
    },
    "kern": [
-    "Eine Methode ist eine Fähigkeit eines Objekts. Man ruft sie so auf: p1.anzeigen();",
-    "Eine Methode beschreibt eine Fähigkeit der Objekte einer Klasse. Sie wird an einem Objekt aufgerufen (`p1.anzeigen();`) und arbeitet mit dessen Attributwerten.",
-    "Methoden implementieren das Verhalten einer Klasse; ein Aufruf `objekt.methode()` überträgt den Kontrollfluss in die Methode und kehrt danach zurück."
+    "Eine Methode ist eine Fähigkeit eines Objekts. Man ruft sie so auf: k1.anzeigen();",
+    "Eine Methode beschreibt eine Fähigkeit der Objekte einer Klasse. Sie wird an einem Objekt aufgerufen (`k1.anzeigen();`) und arbeitet mit dessen Attributwerten."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A4",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "public Rechnung(int nummer, String kunde, double netto)\n{\n    this.nummer = nummer;\n    this.kunde = kunde;\n    this.netto = netto;\n    this.bezahlt = false;\n}",
-    "q": "Woran erkennen Sie, dass das ein Konstruktor ist? Was macht `this.netto = netto;`?",
-    "a": "Er heißt wie die Klasse und hat keinen Rückgabetyp. `this.netto = netto;` speichert den Parameter netto im Attribut netto des neuen Objekts."
+    "code": "public Bonuskonto(String kunde, int punkte)\n{\n    this.kunde = kunde;\n    this.punkte = punkte;\n}",
+    "q": "Woran erkennen Sie, dass das ein Konstruktor ist? Was macht `this.punkte = punkte;`?",
+    "a": "Er heißt wie die Klasse und hat keinen Rückgabetyp. `this.punkte = punkte;` speichert den Parameter punkte im Attribut punkte des neuen Objekts."
    }
   },
   "12.1-E08": {
+   "neu": true,
    "tls": [
-    "Die Positionen zeigen sich jetzt selbst an. Aber Herr Brandt rechnet noch mit dem Taschenrechner. Er schreibt Ihnen: „Kann die Position nicht selbst ausrechnen, was sie kostet? Netto, Brutto und manchmal 3 Prozent Rabatt.“ Dafür braucht die Methode ein **Ergebnis**. Und beim Rabatt muss man ihr sagen, wie viel Prozent.",
-    "Die Positionen zeigen sich jetzt einheitlich an – doch Herr Brandt rechnet die Beträge weiterhin mit dem Taschenrechner aus. In seiner Nachricht bittet er: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Dafür müssen Methoden ein **Ergebnis liefern** – und beim Rabatt einen **Wert von außen** bekommen.",
-    "Herr Brandt fordert, dass Positionen ihre Beträge (netto, brutto, Rabatt für beliebige Prozentsätze) selbst berechnen. Dafür sind Methoden mit Rückgabewerten und Parametern erforderlich."
+    "Die Konten zeigen sich jetzt selbst an. Aber Frau Roth rechnet noch mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte buchen, mal 25. Und Kunden fragen: Was sind meine Punkte in Euro wert?“ Dafür braucht die Methode einen **Wert von außen**. Und sie muss ein **Ergebnis** liefern.",
+    "Die Konten zeigen sich jetzt einheitlich an – doch Frau Roth bucht weiterhin mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte gutschreiben, mal 25, mal 100 einlösen. Und Kunden fragen ständig, was ihre Punkte in Euro wert sind.“ Dafür muss eine Methode einen **Wert von außen bekommen** – und eine andere ein **Ergebnis zurückliefern**."
    ],
    "material": [
     {
      "typ": "notiz",
-     "von": "Herrn Brandt",
+     "von": "Frau Roth",
      "text": [
-      "**Was die Position ausrechnen soll:**\n– Netto = Menge mal Einzelpreis\n– Brutto = Netto plus 19 % (auf Cent)\n– Rabatt: mal 2 %, mal 3 %, mal 5 % – je nach Kunde\n\nTest: 3 Barcode-Scanner zu je 129,50 € → Netto 388,50 €",
-      "**Was die Position selbst berechnen soll:**\n– Netto = Menge · Einzelpreis\n– Brutto = Netto zuzüglich 19 % USt, auf Cent gerundet\n– Rabatt in Euro für einen wechselnden Prozentsatz (2 %, 3 % oder 5 %)\n\nTestfall: 3 Barcode-Scanner zu je 129,50 € → Netto 388,50 €"
+      "**Buchungen dieser Woche:**\n– Zweirad Brenner: +200 (Schulung), −100 (Gutschein)\n– Café Morgenrot: +25 (Bestellung)\n\nWert: 10 Punkte = 1 Euro",
+      "**Buchungen dieser Woche:**\n– Zweirad Brenner: 200 Punkte für eine Schulung gutschreiben, 100 Punkte für einen Gutschein einlösen\n– Café Morgenrot: 25 Punkte für eine Bestellung gutschreiben\n\nUmrechnung: 10 Punkte entsprechen 1 Euro."
      ]
     }
    ],
    "erkunden": [
-    "Welche der drei Rechnungen braucht eine Angabe von außen? Welche nicht?",
-    "Welche Berechnung braucht einen zusätzlichen Wert von außen, welche kommt mit den Attributen aus?",
-    "Welche Berechnungen hängen nur vom Objektzustand ab, welche zusätzlich von einem Eingabewert?"
+    "Welche Buchung braucht eine Zahl von außen? Welche Frage braucht eine Antwort zurück?",
+    "Welche Aufgaben brauchen einen Wert von außen, welche liefern ein Ergebnis zurück?"
    ],
    "frage": [
-    "Wie liefert eine Methode ein Ergebnis?",
-    "Wie liefert eine Methode ein Ergebnis zurück, und wie gibt man ihr einen Wert mit?",
-    "Wie werden Rückgabewerte und Parameter in Methoden umgesetzt?"
+    "Wie bekommt eine Methode einen Wert, und wie liefert sie ein Ergebnis?",
+    "Wie gibt man einer Methode einen Wert mit, und wie liefert sie ein Ergebnis zurück?"
    ],
    "weg": [
-    "Wir schreiben Methoden mit return und mit Parametern.",
-    "Wir schreiben Methoden mit Rückgabetyp und `return` (Netto, Brutto) und eine Methode mit Parameter (Rabatt)."
+    "Wir schreiben Methoden mit Parametern und mit return.",
+    "Wir schreiben eine Methode mit Parameter (gutschreiben) und eine mit Rückgabetyp und `return` (berechneWert)."
    ],
    "ideen": [
+    "beim Aufruf die Anzahl mitgeben",
     "die Methode rechnet und gibt das Ergebnis zurück",
-    "beim Aufruf den Prozentsatz mitgeben",
-    "Brutto aus Netto berechnen"
+    "den Wert aus den Punkten berechnen"
    ],
    "fehler": {
     "x": "Diese Methode lässt sich nicht übersetzen:",
-    "code": "public void berechneNetto()\n{\n    return menge * einzelpreis;\n}",
+    "code": "public void berechneWert()\n{\n    return punkte / 10.0;\n}",
     "q": "Was meldet BlueJ, und wie lautet die richtige Zeile?",
-    "a": "BlueJ meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneNetto()`."
+    "a": "BlueJ meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
    },
    "kern": [
-    "Mit return liefert eine Methode ein Ergebnis. Parameter bringen Werte in die Methode.",
-    "Eine Methode mit Rückgabetyp liefert mit `return` ein Ergebnis an die Aufrufstelle. Parameter nehmen beim Aufruf die Argumente auf.",
-    "Rückgabewerte transportieren Ergebnisse zum Aufrufer, Parameter übergeben Eingabewerte an die Methode; Typen und Anzahl müssen übereinstimmen."
+    "Parameter bringen Werte in die Methode. Mit return liefert eine Methode ein Ergebnis.",
+    "Parameter nehmen beim Aufruf die Argumente auf. Eine Methode mit Rückgabetyp liefert mit `return` ein Ergebnis an die Aufrufstelle."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "public void anzeigen()\n{\n    System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n}",
-    "q": "Was bedeutet void? Was gibt `p.anzeigen();` für 10 Etikettenrollen zu je 4,50 € aus?",
-    "a": "void: Die Methode gibt nichts zurück. Ausgabe: `10 x Etikettenrolle zu je 4.5 Euro`."
+    "code": "public void anzeigen()\n{\n    System.out.println(kunde + \": \" + punkte + \" Punkte\");\n}",
+    "q": "Was bedeutet void? Was gibt `k.anzeigen();` für Café Morgenrot mit 120 Punkten aus?",
+    "a": "void: Die Methode gibt nichts zurück. Ausgabe: `Café Morgenrot: 120 Punkte`."
    }
   },
   "12.1-E09": {
+   "neu": true,
    "tls": [
-    "Herr Brandt testet die Klasse. Ein Kunde will 2 statt 3 Scanner. Herr Brandt schreibt `p1.menge = 2;`. BlueJ zeigt einen Fehler. Er ruft an: „Wie ändere ich die Menge? Aber bitte so, dass nie wieder −2 drinsteht!“ Heute bauen Sie Methoden zum Lesen und Ändern. Sie lassen nur gute Werte herein.",
-    "Herr Brandt testet die Klasse Position. Ein Kunde reduziert seine Bestellung von 3 auf 2 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;` – und BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Heute bekommt die Position Methoden zum Lesen und Ändern, die nur sinnvolle Werte durchlassen.",
-    "Der direkte Schreibzugriff auf `menge` aus der Testklasse scheitert an der Sichtbarkeit private. Gefordert ist eine kontrollierte Schnittstelle: lesende und verändernde Methoden, die nur plausible Werte zulassen (Datenkapselung)."
+    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Jetzt steht das Konto bei −180. Frau Roth ruft an: „Das darf nie wieder passieren! Und niemand soll einfach eine Zahl in ein Konto schreiben können.“ Heute schützen Sie die Punkte. Nur Methoden dürfen sie ändern, und die prüfen den Wert.",
+    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst – das Konto steht bei −180. Frau Roth ist verärgert: „Das darf nie wieder passieren. Und niemand soll den Punktestand einfach überschreiben können!“ Heute schützen Sie die Attribute: Nur Methoden der Klasse dürfen sie ändern – und diese Methoden prüfen jeden Wert."
    ],
    "material": [
     {
      "typ": "code",
-     "titel": "Herrn Brandts Versuch in PositionTest",
-     "code": "Position p1 = new Position(\"Barcode-Scanner\", 3, 129.5);\np1.menge = 2;   // Kunde will nur 2 Stück"
-    },
-    {
-     "typ": "terminal",
-     "titel": "Meldung von BlueJ",
-     "x": "menge has private access in Position"
+     "titel": "Frau Roths Buchung im Testprogramm",
+     "code": "Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk3.einloesen(300);\nk3.anzeigen();      // Blumenhaus Thelen: -180 Punkte\nk3.punkte = 0;      // schnell \"repariert\""
     }
    ],
    "erkunden": [
-    "Warum meldet BlueJ einen Fehler? Lesen Sie die Meldung genau.",
-    "Was bedeutet die Meldung „private access“? Warum ist dieser Schutz eigentlich gut?",
-    "Erläutern Sie die Fehlermeldung und bewerten Sie den Zugriffsschutz."
+    "Wie konnte das Konto ins Minus rutschen? Wer hätte es verhindern können?",
+    "Wodurch konnte das Konto ins Minus rutschen, und an welcher Stelle hätte das Programm eingreifen müssen?"
    ],
    "frage": [
-    "Wie ändert man die Menge sicher?",
-    "Wie kann man Menge und Preis ändern, ohne dass falsche Werte hineinkommen?",
-    "Wie wird kontrollierter Zugriff auf gekapselte Attribute realisiert?"
+    "Wie schützen wir die Punkte vor falschen Werten?",
+    "Wie verhindern wir, dass jemand die Punkte direkt ändert oder zu viel einlöst?"
    ],
    "weg": [
-    "Wir schreiben Getter zum Lesen und Setter mit Prüfung zum Ändern.",
-    "Wir schreiben Getter zum Lesen und Setter zum Ändern, die mit `if` prüfen, ob der Wert sinnvoll ist: Datenkapselung."
+    "Wir machen die Attribute private und prüfen in einloesen mit if.",
+    "Wir kapseln die Attribute mit private, schreiben Getter und prüfen in einloesen und im Setter jeden Wert."
    ],
    "ideen": [
-    "eine Methode, die die Menge ändert und vorher prüft",
-    "eine Methode, die die Menge nur verrät",
-    "private lassen, aber eine Tür mit Kontrolle einbauen"
+    "Attribute verstecken",
+    "vor dem Abziehen nachsehen, ob genug da ist",
+    "nur bestimmte Methoden dürfen ändern"
    ],
    "fehler": {
     "x": "Dieser Getter lässt sich nicht übersetzen:",
-    "code": "public void getMenge()\n{\n    return menge;\n}",
+    "code": "public void getPunkte()\n{\n    return punkte;\n}",
     "q": "Was ist falsch, und wie lautet die richtige Zeile?",
-    "a": "Ein Getter liefert einen Wert, also darf der Rückgabetyp nicht `void` sein. Richtig: `public int getMenge()`."
+    "a": "Ein Getter liefert einen Wert, also darf der Rückgabetyp nicht `void` sein. Richtig: `public int getPunkte()`."
    },
    "kern": [
-    "Attribute sind private. Getter lesen, Setter ändern und prüfen.",
-    "Datenkapselung: Attribute sind `private`; Getter liefern ihre Werte, Setter ändern sie und lehnen unsinnige Werte ab.",
-    "Kapselung verbirgt den Zustand; die öffentliche Schnittstelle aus Gettern und validierenden Settern sichert die Konsistenz des Objekts."
+    "Attribute sind private. Von außen geht es nur über Methoden, und die prüfen die Werte.",
+    "Datenkapselung: Attribute sind `private`, Zugriff von außen nur über Methoden (Getter, Setter, Buchungsmethoden), die unzulässige Werte ablehnen."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A4",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
-    "code": "public double berechneRabatt(double prozent)\n{\n    double rabatt = berechneNetto() * prozent / 100;\n    return Math.round(rabatt * 100) / 100.0;\n}",
-    "q": "Was ist hier Parameter, was Rückgabewert? Was liefert der Aufruf mit 3 bei 388,50 € netto?",
-    "a": "prozent ist der Parameter, der gerundete Rabatt der Rückgabewert. Ergebnis: 11.66."
+    "code": "public double berechneWert()\n{\n    return punkte / 10.0;\n}",
+    "q": "Was liefert die Methode bei 345 Punkten? Was würde `punkte / 10` liefern?",
+    "a": "34.5 – mit `punkte / 10` käme 34 heraus, weil Java zwei ganze Zahlen ganzzahlig teilt."
    }
   },
   "12.1-A2": {
+   "neu": true,
    "tls": [
-    "Heute ist Abnahme. Herr Brandt kommt mit seiner Liste. Er prüft: Zeigt sich die Position an? Rechnet sie richtig? Lehnt sie −2 ab? Wenn alles stimmt, unterschreibt er.",
-    "Heute ist Abnahmetermin. Herr Brandt prüft mit seiner Checkliste, ob die Klasse Position alles kann, was vereinbart war: einheitlich anzeigen, Netto, Brutto und Rabatt richtig berechnen und falsche Mengen ablehnen. Danach stellt er Rückfragen – und hat einen Änderungswunsch.",
-    "Abnahme der Klasse Position durch den Auftraggeber: Prüfung der Anforderungen, Erläuterung des Codes, Beantwortung von Rückfragen und Umsetzung eines Änderungswunsches."
+    "Heute ist Abnahme. Frau Roth kommt mit ihrer Liste. Sie prüft: Zeigt sich das Konto an? Bucht es richtig? Lehnt es zu hohe Einlösungen ab? Wenn alles stimmt, unterschreibt sie.",
+    "Heute ist Abnahmetermin. Frau Roth prüft mit ihrer Checkliste, ob die Klasse Bonuskonto alles kann, was vereinbart war: einheitlich anzeigen, Punkte buchen, den Wert berechnen und zu hohe Einlösungen ablehnen. Danach stellt sie Rückfragen – und hat einen Änderungswunsch."
    ],
    "material": [
     {
      "typ": "mail",
-     "von": "Thomas Brandt, Buchhaltung",
+     "von": "Katrin Roth, Marketing",
      "an": "Sie",
-     "betreff": "Abnahme der Klasse Position",
+     "betreff": "Abnahme der Klasse Bonuskonto",
      "text": [
-      "Hallo,\n\nich teste heute:\n\n1. 3 Barcode-Scanner zu je 129,50 €: Netto 388,50 €, Brutto 462,32 €.\n2. 3 % Rabatt: 11,66 €.\n3. Menge −2: Das Programm muss das ablehnen.\n4. Menge 2: Dann muss Netto 259,00 € sein.\n\nUnd danach habe ich noch einen Wunsch.\n\nThomas Brandt",
-      "Hallo,\n\nfür die Abnahme teste ich Folgendes:\n\n1. 3 Barcode-Scanner zu je 129,50 €: Netto 388,50 €, Brutto 462,32 €.\n2. 3 % Rabatt auf diese Position: 11,66 €.\n3. Änderung der Menge auf −2: muss abgelehnt werden.\n4. Änderung der Menge auf 2: Netto muss danach 259,00 € betragen.\n\nIm Anschluss habe ich noch einen Änderungswunsch.\n\nViele Grüße\nThomas Brandt"
+      "Hallo,\n\nich teste heute so:\n\n1. Konto Blumenhaus Thelen mit 120 Punkten anlegen und anzeigen.\n2. 300 Punkte einlösen. Das muss abgelehnt werden.\n3. 200 Punkte gutschreiben und dann 300 einlösen.\n4. Wert in Euro anzeigen. Ich erwarte 2.0 Euro.\n\nBitte erklären Sie mir danach den Code.\n\nViele Grüße\nKatrin Roth",
+      "Guten Morgen,\n\nfür die Abnahme spiele ich diesen Fall durch:\n\n1. Konto Blumenhaus Thelen mit 120 Punkten anlegen und anzeigen.\n2. 300 Punkte einlösen – das muss abgelehnt werden.\n3. 200 Punkte gutschreiben, anschließend 300 Punkte einlösen.\n4. Den Wert in Euro anzeigen – erwartet sind 2.0 Euro.\n\nIm Anschluss möchte ich den Code so erklärt bekommen, dass auch eine Kollegin ihn pflegen kann.\n\nViele Grüße\nKatrin Roth"
      ]
     }
    ],
    "erkunden": [
-    "Welche Punkte aus der E-Mail können Sie schon sicher? Wo sind Sie unsicher?",
-    "Welche Testfälle aus der E-Mail erfüllt Ihr Code schon? Bei welchem sind Sie unsicher?",
-    "Gleichen Sie die Testfälle mit Ihrem Implementierungsstand ab."
-   ],
-   "frage": [
-    "Kann die Klasse Position alles, was vereinbart war?",
-    "Erfüllt die Klasse Position alle vereinbarten Anforderungen?",
-    "Erfüllt das Produkt die Anforderungen des Auftraggebers?"
-   ],
-   "weg": [
-    "Wir testen mit der Checkliste und erklären den Code.",
-    "Wir testen mit der Checkliste, rechnen die Testfälle nach, erklären den Code und setzen einen Änderungswunsch um."
+    "Lesen Sie Frau Roths Testfall. Welche Methode wird bei jedem Schritt gebraucht?",
+    "Ordnen Sie jedem Schritt aus Frau Roths Testfall die Methode zu, die ihn erledigt."
    ],
    "ideen": [
-    "jeden Punkt der E-Mail ausprobieren",
-    "die Beträge von Hand nachrechnen"
+    "den Testfall Schritt für Schritt durchspielen",
+    "vorher aufschreiben, was herauskommen muss",
+    "den Code mit Fachwörtern erklären"
+   ],
+   "weg": [
+    "Wir testen mit der Checkliste, sagen die Ausgabe voraus und erklären den Code.",
+    "Wir prüfen jede Anforderung mit einem Test, sagen die Ausgabe von BonusTest voraus und übergeben die Klasse mit Erklärung."
    ],
    "fehler": {
-    "x": "Bei der Übergabe sagt ein Azubi über `p1.berechneRabatt(3)`:",
-    "code": "p1.berechneRabatt(3)",
-    "q": "„Die 3 ist der Parameter.“ Stimmt das?",
-    "a": "Nein. Die 3 im Aufruf ist das Argument. Der Parameter ist `prozent` im Methodenkopf; er bekommt beim Aufruf den Wert 3."
+    "x": "Bei der Abnahme zeigt das Programm einen falschen Wert:",
+    "code": "public double berechneWert()\n{\n    return punkte / 10;\n}",
+    "q": "Frau Roth erwartet bei 25 Punkten 2.5 Euro. Was kommt heraus, und warum?",
+    "a": "Es kommt 2.0 heraus. `punkte / 10` teilt zwei ganze Zahlen, der Rest fällt weg. Richtig: `return punkte / 10.0;`."
    },
+   "frage": [
+    "Kann die Klasse Bonuskonto alles, was Frau Roth will?",
+    "Erfüllt die Klasse Bonuskonto alle Anforderungen von Frau Roth?"
+   ],
    "kern": [
-    "Die Position rechnet selbst und schützt ihre Werte.",
-    "Die Klasse Position stellt über Methoden Anzeige und Berechnungen bereit und schützt ihre Attribute durch Kapselung.",
-    "Methoden mit Parametern und Rückgabewerten sowie validierende Setter bilden die öffentliche Schnittstelle der gekapselten Klasse Position."
+    "Eine Klasse ist fertig, wenn sie alle Anforderungen erfüllt und man ihren Code erklären kann.",
+    "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft; der Code muss für andere verständlich erklärt werden können."
    ],
    "praes": "A2",
    "cdt": {
-    "code": "public void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n}",
-    "q": "Was passiert bei `p1.setMenge(0);`?",
-    "a": "Nichts wird gespeichert, weil 0 nicht größer als 0 ist. Die alte Menge bleibt erhalten."
+    "code": "public void einloesen(int anzahl)\n{\n    if (anzahl <= punkte)\n    {\n        punkte = punkte - anzahl;\n    }\n}",
+    "q": "Was passiert bei `k.einloesen(300);` mit 120 Punkten?",
+    "a": "Nichts wird abgezogen, weil 300 nicht kleiner oder gleich 120 ist. Der Stand bleibt 120."
    }
   },
   "12.1-E10": {
@@ -863,26 +855,26 @@ window.DIDAKTIK_G = {
   },
   "12.1-E11": {
    "tls": [
-    "Die Regel aus Stunde 1 klappt. Aber die Staffel hat mehr Stufen: 2 %, 3 % und 5 %. Und Stammkunden bekommen einen Prozentpunkt mehr. Das hat bei Zweirad Kettenblatt gefehlt. Heute kann Ihr Rechner viele Fälle unterscheiden.",
-    "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Kettenblatt zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Heute lernt der Angebotsrechner, **mehrere Fälle** zu unterscheiden.",
-    "Die Rabattstaffel umfasst vier Stufen und einen gruppenabhängigen Zuschlag; beim Stammkunden Zweirad Kettenblatt wurde dieser vergessen. Heute werden Mehrfachverzweigungen implementiert."
+    "Die Regel aus Stunde 1 klappt. Aber die Staffel hat mehr Stufen: 2 %, 3 % und 5 %. Und Stammkunden bekommen einen Prozentpunkt mehr. Das hat bei Zweirad Brenner gefehlt. Heute kann Ihr Rechner viele Fälle unterscheiden.",
+    "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Brenner zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Heute lernt der Angebotsrechner, **mehrere Fälle** zu unterscheiden.",
+    "Die Rabattstaffel umfasst vier Stufen und einen gruppenabhängigen Zuschlag; beim Stammkunden Zweirad Brenner wurde dieser vergessen. Heute werden Mehrfachverzweigungen implementiert."
    ],
    "material": [
     {
      "typ": "mail",
-     "von": "Zweirad Kettenblatt, Einkauf",
+     "von": "Zweirad Brenner, Einkauf",
      "an": "Vertrieb wheresoft",
      "betreff": "Unser Angebot vom 12.11.",
      "text": [
-      "Guten Tag,\n\nwir sind seit drei Jahren Ihr Kunde. Im Angebot über 1.200 Euro stehen nur 3 % Rabatt. Als Stammkunde bekommen wir doch 4 %. Bitte prüfen Sie das.\n\nMit freundlichen Grüßen\nZweirad Kettenblatt",
-      "Guten Tag,\n\nwir sind seit drei Jahren Stammkunde bei Ihnen. In Ihrem Angebot über 1.200 Euro netto sind jedoch nur 3 % Rabatt berücksichtigt – laut Ihrer Vertriebsrichtlinie stehen uns 4 % zu. Wir bitten um Korrektur.\n\nMit freundlichen Grüßen\nZweirad Kettenblatt, Einkauf"
+      "Guten Tag,\n\nwir sind seit drei Jahren Ihr Kunde. Im Angebot über 1.200 Euro stehen nur 3 % Rabatt. Als Stammkunde bekommen wir doch 4 %. Bitte prüfen Sie das.\n\nMit freundlichen Grüßen\nZweirad Brenner",
+      "Guten Tag,\n\nwir sind seit drei Jahren Stammkunde bei Ihnen. In Ihrem Angebot über 1.200 Euro netto sind jedoch nur 3 % Rabatt berücksichtigt – laut Ihrer Vertriebsrichtlinie stehen uns 4 % zu. Wir bitten um Korrektur.\n\nMit freundlichen Grüßen\nZweirad Brenner, Einkauf"
      ]
     }
    ],
    "erkunden": [
-    "Wie viel Rabatt in Euro hätte Zweirad Kettenblatt bekommen müssen?",
-    "Wie viel Rabatt hätte Zweirad Kettenblatt erhalten müssen, und wie viel Euro macht der Fehler aus?",
-    "Quantifizieren Sie den Fehler im Angebot an Zweirad Kettenblatt."
+    "Wie viel Rabatt in Euro hätte Zweirad Brenner bekommen müssen?",
+    "Wie viel Rabatt hätte Zweirad Brenner erhalten müssen, und wie viel Euro macht der Fehler aus?",
+    "Quantifizieren Sie den Fehler im Angebot an Zweirad Brenner."
    ],
    "frage": [
     "Wie unterscheidet ein Programm viele Fälle?",
@@ -971,8 +963,8 @@ window.DIDAKTIK_G = {
   },
   "12.1-E12b": {
    "tls": [
-    "Die Bäckerei Sonnenschein ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
-    "Die Bäckerei Sonnenschein möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
+    "Die Bäckerei Schmitz ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
+    "Die Bäckerei Schmitz möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
     "Für Ratenzahlungen soll der Angebotsrechner einen Ratenplan für eine vorgegebene Zahl von Monaten ausgeben. Die Anzahl der Wiederholungen ist vorab bekannt."
    ],
    "material": [
@@ -980,8 +972,8 @@ window.DIDAKTIK_G = {
      "typ": "notiz",
      "von": "Frau Seidel",
      "text": [
-      "**Ratenplan Bäckerei Sonnenschein**\nEndbetrag: 1.152,00 €\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\n(von Hand – dauert!)",
-      "**Ratenplan Bäckerei Sonnenschein (von Hand)**\nEndbetrag: 1.152,00 €, 6 Monate\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\nBei 12 oder 24 Monaten wird das mühsam."
+      "**Ratenplan Bäckerei Schmitz**\nEndbetrag: 1.152,00 €\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\n(von Hand – dauert!)",
+      "**Ratenplan Bäckerei Schmitz (von Hand)**\nEndbetrag: 1.152,00 €, 6 Monate\nMonat 1: 192,00 €\nMonat 2: 192,00 €\nMonat 3: …\nBei 12 oder 24 Monaten wird das mühsam."
      ]
     }
    ],
@@ -1078,8 +1070,8 @@ window.DIDAKTIK_G = {
   },
   "12.1-E13": {
    "tls": [
-    "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht dreimal da. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn jetzt?“ Heute bekommt jede Rechnung einen Verweis auf ihren Kunden. Die Kundendaten gibt es dann nur noch einmal.",
-    "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Kundendaten nur noch **einmal** existieren und jede Rechnung auf ihren Kunden **verweist**.",
+    "Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht dreimal da. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn jetzt?“ Heute bekommt jede Rechnung einen Verweis auf ihren Kunden. Die Kundendaten gibt es dann nur noch einmal.",
+    "Frau Krüger zeigt auf ihre Liste: „Zweirad Brenner steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Kundendaten nur noch **einmal** existieren und jede Rechnung auf ihren Kunden **verweist**.",
     "Redundante Kundendaten in der Offene-Posten-Liste haben zu Inkonsistenzen geführt. Heute wird die Beziehung Rechnung → Kunde als Assoziation modelliert und implementiert."
    ],
    "erkunden": [
@@ -1103,9 +1095,9 @@ window.DIDAKTIK_G = {
    ],
    "fehler": {
     "x": "So hat ein Teammitglied die Rechnung erzeugt:",
-    "code": "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Sonnenschein\");",
+    "code": "Rechnung r = new Rechnung(1031, 238.0, \"Bäckerei Schmitz\");",
     "q": "BlueJ meldet „incompatible types: String cannot be converted to Kunde“. Warum?",
-    "a": "Der Konstruktor erwartet ein Kunde-Objekt, keinen Text. Erst den Kunden erzeugen: `Kunde k1 = new Kunde(501, \"Bäckerei Sonnenschein\", \"Köln\");`, dann `new Rechnung(1031, 238.0, k1)`."
+    "a": "Der Konstruktor erwartet ein Kunde-Objekt, keinen Text. Erst den Kunden erzeugen: `Kunde k1 = new Kunde(501, \"Bäckerei Schmitz\", \"Köln\");`, dann `new Rechnung(1031, 238.0, k1)`."
    },
    "kern": [
     "Eine Rechnung kennt ihren Kunden über ein Attribut vom Typ Kunde.",
@@ -1121,14 +1113,14 @@ window.DIDAKTIK_G = {
   },
   "12.1-E21": {
    "tls": [
-    "Frau Krüger fragt: „Wie viel schuldet uns Zweirad Kettenblatt insgesamt?“ Der Kunde hat vier offene Rechnungen. Für jeden Betrag eine eigene Variable? Bei 100 Rechnungen wären das 100 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
-    "Frau Krüger möchte wissen, wie viel Zweirad Kettenblatt insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen, bei 100 Rechnungen hundert. Heute lernen Sie das **Array** kennen.",
+    "Frau Krüger fragt: „Wie viel schuldet uns Zweirad Brenner insgesamt?“ Der Kunde hat vier offene Rechnungen. Für jeden Betrag eine eigene Variable? Bei 100 Rechnungen wären das 100 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
+    "Frau Krüger möchte wissen, wie viel Zweirad Brenner insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen, bei 100 Rechnungen hundert. Heute lernen Sie das **Array** kennen.",
     "Für die Auswertung der vier offenen Beträge eines Kunden (Summe, Maximum, Anzahl über 500 €) ist eine Datenstruktur für mehrere gleichartige Werte erforderlich."
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Offene Rechnungen von Zweirad Kettenblatt",
+     "titel": "Offene Rechnungen von Zweirad Brenner",
      "head": [
       "**Nr.**",
       "**Betrag**"
@@ -1235,8 +1227,8 @@ window.DIDAKTIK_G = {
   },
   "12.1-E16": {
    "tls": [
-    "Auf dem Kontoauszug steht: „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen. Das Rechnungsbuch muss die Rechnung also finden. Und es soll eine Mahnliste machen, damit nie wieder ein Kunde aus Versehen gemahnt wird.",
-    "Auf dem Kontoauszug steht „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen – dafür muss das Rechnungsbuch die Rechnung über ihre Nummer **finden** und als bezahlt **markieren**. Danach möchte sie eine Mahnliste je Kunde, damit nie wieder jemand gemahnt wird, der schon bezahlt hat.",
+    "Auf dem Kontoauszug steht: „RE 1032 Zweirad Brenner, 462,32 Euro“. Frau Krüger will die Zahlung eintragen. Das Rechnungsbuch muss die Rechnung also finden. Und es soll eine Mahnliste machen, damit nie wieder ein Kunde aus Versehen gemahnt wird.",
+    "Auf dem Kontoauszug steht „RE 1032 Zweirad Brenner, 462,32 Euro“. Frau Krüger will die Zahlung eintragen – dafür muss das Rechnungsbuch die Rechnung über ihre Nummer **finden** und als bezahlt **markieren**. Danach möchte sie eine Mahnliste je Kunde, damit nie wieder jemand gemahnt wird, der schon bezahlt hat.",
     "Zahlungseingänge sollen über die Rechnungsnummer erfasst und kundenbezogene Mahnlisten erzeugt werden; erforderlich sind Suche, Aktualisierung und gefilterte Ausgabe."
    ],
    "material": [
@@ -1251,7 +1243,7 @@ window.DIDAKTIK_G = {
      "rows": [
       [
        "07.12.",
-       "RE 1032 Zweirad Kettenblatt",
+       "RE 1032 Zweirad Brenner",
        "+462,32 €"
       ],
       [
@@ -1312,8 +1304,8 @@ window.DIDAKTIK_G = {
      "an": "Sie",
      "betreff": "Abnahme Rechnungsbuch",
      "text": [
-      "Hallo,\n\nich teste:\n1. Offene Summe der Rechnungen 1031, 1032, 1034: 1.008,53 €\n2. Zahlung 1032 eintragen: danach 546,21 €\n3. Zahlung 1099: muss gemeldet werden\n4. Mahnliste Zweirad Kettenblatt\n\nPetra Krüger",
-      "Hallo,\n\nfür die Abnahme teste ich:\n1. die offene Summe der Rechnungen 1031, 1032 und 1034 (erwartet: 1.008,53 €),\n2. das Eintragen der Zahlung zu 1032 (danach erwartet: 546,21 €),\n3. eine Zahlung zur nicht existierenden Rechnung 1099 (muss gemeldet werden),\n4. die Mahnliste für Zweirad Kettenblatt.\n\nViele Grüße\nPetra Krüger"
+      "Hallo,\n\nich teste:\n1. Offene Summe der Rechnungen 1031, 1032, 1034: 1.008,53 €\n2. Zahlung 1032 eintragen: danach 546,21 €\n3. Zahlung 1099: muss gemeldet werden\n4. Mahnliste Zweirad Brenner\n\nPetra Krüger",
+      "Hallo,\n\nfür die Abnahme teste ich:\n1. die offene Summe der Rechnungen 1031, 1032 und 1034 (erwartet: 1.008,53 €),\n2. das Eintragen der Zahlung zu 1032 (danach erwartet: 546,21 €),\n3. eine Zahlung zur nicht existierenden Rechnung 1099 (muss gemeldet werden),\n4. die Mahnliste für Zweirad Brenner.\n\nViele Grüße\nPetra Krüger"
      ]
     }
    ],
@@ -1578,14 +1570,14 @@ window.DIDAKTIK_G = {
   },
   "12.2-E01": {
    "tls": [
-    "Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Sonnenschein“, sagt er. Einmal steht Köln da, einmal Bonn. Heute finden Sie heraus, warum so etwas passiert. Und Sie zerlegen die Liste in kleinere Tabellen.",
-    "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Sonnenschein an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Heute untersuchen Sie, woher solche Widersprüche kommen, und zerlegen die Liste so in mehrere Tabellen, dass jede Angabe nur noch einmal vorkommt.",
+    "Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Schmitz“, sagt er. Einmal steht Köln da, einmal Bonn. Heute finden Sie heraus, warum so etwas passiert. Und Sie zerlegen die Liste in kleinere Tabellen.",
+    "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Schmitz an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Heute untersuchen Sie, woher solche Widersprüche kommen, und zerlegen die Liste so in mehrere Tabellen, dass jede Angabe nur noch einmal vorkommt.",
     "Die Rechnungsliste enthält widersprüchliche Ortsangaben für denselben Kunden. Heute werden Redundanz, Inkonsistenz und Anomalien analysiert und die Liste in Tabellen mit Schlüsseln zerlegt."
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Rechnungsliste (Ausschnitt): die Zeilen der Bäckerei Sonnenschein",
+     "titel": "Rechnungsliste (Ausschnitt): die Zeilen der Bäckerei Schmitz",
      "head": [
       "**rechnungsnr**",
       "**firma**",
@@ -1595,19 +1587,19 @@ window.DIDAKTIK_G = {
      "rows": [
       [
        "1001",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "Kassensystem Start"
       ],
       [
        "1001",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "Schulung (1 Tag)"
       ],
       [
        "1003",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Bonn",
        "Wartungsvertrag (1 Monat)"
       ]
@@ -1779,13 +1771,13 @@ window.DIDAKTIK_G = {
      "rows": [
       [
        "1001",
-       "Bäckerei Sonnenschein",
+       "Bäckerei Schmitz",
        "Köln",
        "3 Kassensystem Start 350.00 (1 Stück), 4 Schulung (1 Tag) 680.00 (2 Stück)"
       ],
       [
        "1002",
-       "Zweirad Kettenblatt",
+       "Zweirad Brenner",
        "Dortmund",
        "6 Barcode-Scanner 129.50 (3 Stück)"
       ]
@@ -1856,8 +1848,8 @@ window.DIDAKTIK_G = {
      "typ": "notiz",
      "von": "Herrn Okafor",
      "text": [
-      "**Heute zu tun:**\n– Neukunde: 108, Reisebüro Fernweh, 48143 Münster\n– Die Bäckerei Sonnenschein (101) ist nach 53111 Bonn gezogen\n– Rechnung 1009 wurde storniert",
-      "**Aufträge für heute:**\n– Neukunde erfassen: 108, Reisebüro Fernweh, 48143 Münster\n– Umzug nachtragen: Bäckerei Sonnenschein (101) nach 53111 Bonn – diesmal an einer einzigen Stelle\n– Storno: Rechnung 1009 mit ihrer Position löschen"
+      "**Heute zu tun:**\n– Neukunde: 108, Reisebüro Fernweh, 48143 Münster\n– Die Bäckerei Schmitz (101) ist nach 53111 Bonn gezogen\n– Rechnung 1009 wurde storniert",
+      "**Aufträge für heute:**\n– Neukunde erfassen: 108, Reisebüro Fernweh, 48143 Münster\n– Umzug nachtragen: Bäckerei Schmitz (101) nach 53111 Bonn – diesmal an einer einzigen Stelle\n– Storno: Rechnung 1009 mit ihrer Position löschen"
      ]
     }
    ],

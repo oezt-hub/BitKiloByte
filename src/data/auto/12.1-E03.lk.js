@@ -85,7 +85,7 @@ window.LEHRKRAFT["12.1-E03"] = {
 ],
 "space": 100,
 "auto": true,
-"lcode": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Sonnenschein\";\n        double nettobetrag = 350.0;\n        double umsatzsteuer = nettobetrag * 0.19;\n        double bruttobetrag = nettobetrag + umsatzsteuer;\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}"
+"lcode": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Schmitz\";\n        double nettobetrag = 350.0;\n        double umsatzsteuer = nettobetrag * 0.19;\n        double bruttobetrag = nettobetrag + umsatzsteuer;\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}"
 },
 {
 "id": "12.1-E03-A4",
@@ -129,7 +129,7 @@ window.LEHRKRAFT["12.1-E03"] = {
 "afb": "II",
 "p": 4,
 "type": "open",
-"q": "**Rechnungskopf programmieren**. Schreiben Sie die Klasse Rechnungskopf mit einer main-Methode. Speichern Sie die Rechnungsnummer 1001, den Empfänger „Zweirad Kettenblatt“ und den Betrag 150.5 in drei Variablen mit passendem Datentyp. Das Programm soll genau diese drei Zeilen ausgeben:\nIhr Code (testen Sie ihn danach in BlueJ):",
+"q": "**Rechnungskopf programmieren**. Schreiben Sie die Klasse Rechnungskopf mit einer main-Methode. Speichern Sie die Rechnungsnummer 1001, den Empfänger „Zweirad Brenner“ und den Betrag 150.5 in drei Variablen mit passendem Datentyp. Das Programm soll genau diese drei Zeilen ausgeben:\nIhr Code (testen Sie ihn danach in BlueJ):",
 "loesung": "Erklärung: Die Rechnungsnummer ist eine ganze Zahl (int), der Empfänger ein Text (String), der Betrag eine Kommazahl (double). Die Leerzeichen hinter „Nr.“ und vor „Euro“ stehen im Text.",
 "eh": [
 {
@@ -139,7 +139,7 @@ window.LEHRKRAFT["12.1-E03"] = {
 ],
 "space": 70,
 "auto": true,
-"lcode": "public class Rechnungskopf {\n    public static void main(String[] args) {\n        int rechnungsnummer = 1001;\n        String empfaenger = \"Zweirad Kettenblatt\";\n        double betrag = 150.5;\n\n        System.out.println(\"Rechnung Nr. \" + rechnungsnummer);\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Betrag: \" + betrag + \" Euro\");\n    }\n}"
+"lcode": "public class Rechnungskopf {\n    public static void main(String[] args) {\n        int rechnungsnummer = 1001;\n        String empfaenger = \"Zweirad Brenner\";\n        double betrag = 150.5;\n\n        System.out.println(\"Rechnung Nr. \" + rechnungsnummer);\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Betrag: \" + betrag + \" Euro\");\n    }\n}"
 },
 {
 "id": "12.1-E03-A7",

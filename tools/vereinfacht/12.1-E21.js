@@ -2,7 +2,7 @@ module.exports = {
   "ichkann.0": "Ich kann ein [[Array]] mit Startwerten anlegen.",
   "ichkann.1": "Ich kann über den [[Index]] einen Wert lesen und ändern.",
   "ichkann.2": "Ich kann mit `for` und `length` alle Werte durchgehen und zusammenzählen.",
-  "einstieg.0.q": "Zweirad Kettenblatt hat vier offene Rechnungen. Wie viele Variablen bräuchten Sie bisher für die Beträge?",
+  "einstieg.0.q": "Zweirad Brenner hat vier offene Rechnungen. Wie viele Variablen bräuchten Sie bisher für die Beträge?",
   "aufgaben.0.items.3.opts.0": "Das Programm bricht ab. Einen Index 3 gibt es nicht.",
   "aufgaben.2.hints.0": "Die Summe beginnt bei 0. Die Schleife läuft bis zur Länge des Arrays.",
   "aufgaben.3.hints.0": "Beim ersten Durchlauf ist `i = 0`.",

@@ -40,9 +40,9 @@ window.CONTENT["12.1-E01"] = {
 "t": "ul",
 "items": [
 "**Klasse:** Rechnung (der Bauplan für alle Rechnungen)",
-"**Objekt:** die Rechnung Nummer 1001 an die Bäckerei Sonnenschein",
+"**Objekt:** die Rechnung Nummer 1001 an die Bäckerei Schmitz",
 "**Attribute** (Eigenschaften): rechnungsnummer, empfaenger, rechnungsbetrag, bezahlt",
-"**Attributwerte** (die Werte eines bestimmten Objekts): 1001, \"Bäckerei Sonnenschein\", 150.0, false",
+"**Attributwerte** (die Werte eines bestimmten Objekts): 1001, \"Bäckerei Schmitz\", 150.0, false",
 "**Methoden** (Fähigkeiten): zum Beispiel anzeigen()"
 ]
 }

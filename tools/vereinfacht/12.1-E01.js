@@ -3,7 +3,7 @@ module.exports = {
   "info.3.blocks.0.items.2": "Doppelklicken Sie auf die Klasse. Der Editor geht auf. Löschen Sie die Vorlage. Nur das Grundgerüst bleibt stehen.",
   "aufgaben.0.items.0.q": "Rechnung als Bauplan für alle Rechnungen",
   "aufgaben.0.hints.0": "Der Bauplan gilt für alle Rechnungen. Ein Objekt ist genau eine Rechnung.",
-  "aufgaben.0.hints.1": "Ein Attribut ist der Name einer Eigenschaft, zum Beispiel `kunde`. Ein Attributwert gehört zu einer bestimmten Rechnung, zum Beispiel „Blumenhaus Tulpe“.",
+  "aufgaben.0.hints.1": "Ein Attribut ist der Name einer Eigenschaft, zum Beispiel `kunde`. Ein Attributwert gehört zu einer bestimmten Rechnung, zum Beispiel „Blumenhaus Thelen“.",
   "aufgaben.1.items.2.opts.0": "Man kann ihn immer aus dem Netto ausrechnen. Zwei gespeicherte Beträge könnten sich widersprechen.",
   "aufgaben.1.hints.0": "Punkt 1 der E-Mail nennt die Angaben.",
   "aufgaben.1.hints.1": "Denken Sie an die falsche Rechnung 1007: Das Netto war richtig, das Brutto war falsch.",

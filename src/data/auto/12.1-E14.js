@@ -319,7 +319,7 @@ window.CONTENT["12.1-E14"] = {
 "solution": [
 {
 "t": "code",
-"code": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\n// die drei gesuchten Zeilen:\nk1.setOrt(\"Bonn\");\nKunde kunde = r1.getKunde();\nString ort = kunde.getOrt();\n// zur Kontrolle:\nSystem.out.println(ort);",
+"code": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\n// die drei gesuchten Zeilen:\nk1.setOrt(\"Bonn\");\nKunde kunde = r1.getKunde();\nString ort = kunde.getOrt();\n// zur Kontrolle:\nSystem.out.println(ort);",
 "out": "Bonn"
 },
 {

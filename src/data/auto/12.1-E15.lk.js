@@ -93,7 +93,7 @@ window.LEHRKRAFT["12.1-E15"] = {
 ],
 "space": 70,
 "auto": true,
-"code": "import java.util._____;\n\npublic class Kundenliste {\n    public static void main(String[] args) {\n        ArrayList<_____> kunden = _____ ArrayList<String>();\n        kunden._____(\"Blumenhaus Tulpe\");\n        kunden.add(\"Getränke Quelle\");\n        for (String kunde _____ kunden) {\n            System.out.println(kunde);\n        }\n    }\n}",
+"code": "import java.util._____;\n\npublic class Kundenliste {\n    public static void main(String[] args) {\n        ArrayList<_____> kunden = _____ ArrayList<String>();\n        kunden._____(\"Blumenhaus Thelen\");\n        kunden.add(\"Getränke Quelle\");\n        for (String kunde _____ kunden) {\n            System.out.println(kunde);\n        }\n    }\n}",
 "lines": false
 },
 {

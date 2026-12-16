@@ -8,7 +8,7 @@ window.CONTENT["12.1-E06"] = {
 "id": "a",
 "type": "open",
 "lbl": "a",
-"q": "Schreiben Sie die Zeile auf, die ein Objekt der Klasse Rechnung mit der Nummer 1001, dem Empfänger Bäckerei Sonnenschein und dem Betrag 150.0 erzeugt."
+"q": "Schreiben Sie die Zeile auf, die ein Objekt der Klasse Rechnung mit der Nummer 1001, dem Empfänger Bäckerei Schmitz und dem Betrag 150.0 erzeugt."
 },
 {
 "id": "b",
@@ -30,7 +30,7 @@ window.CONTENT["12.1-E06"] = {
 {
 "t": "code",
 "code": "import java.util.Scanner;                           // 1. importieren (ganz oben)\n\npublic class Spickzettel {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);   // 2. Scanner-Objekt erzeugen (einmal)\n\n        System.out.println(\"Firma:\");\n        String firma = scanner.nextLine();          // 3. Text einlesen\n        System.out.println(\"Menge:\");\n        int menge = scanner.nextInt();              // 3. ganze Zahl einlesen\n        System.out.println(\"Preis:\");\n        double preis = scanner.nextDouble();        // 3. Kommazahl einlesen\n\n        System.out.println(firma + \": \" + menge + \" Stück zu \" + preis + \" Euro\");\n        scanner.close();                            // 4. am Ende schließen (einmal)\n    }\n}",
-"out": "Firma:\n> Blumenhaus Tulpe\nMenge:\n> 3\nPreis:\n> 59,5\nBlumenhaus Tulpe: 3 Stück zu 59.5 Euro"
+"out": "Firma:\n> Blumenhaus Thelen\nMenge:\n> 3\nPreis:\n> 59,5\nBlumenhaus Thelen: 3 Stück zu 59.5 Euro"
 }
 ]
 },
@@ -257,7 +257,7 @@ window.CONTENT["12.1-E06"] = {
 "nr": "3",
 "tier": "basis",
 "title": "Das Programm reparieren",
-"x": "Tippen Sie das Programm Falle aus dem Informationsteil in BlueJ ein. Probieren Sie zuerst den Fehler aus. Ergänzen Sie dann die fehlende Zeile. Testen Sie mit der Rechnungsnummer 1001 und dem Empfänger Bäckerei Sonnenschein. Die letzte Zeile muss lauten:",
+"x": "Tippen Sie das Programm Falle aus dem Informationsteil in BlueJ ein. Probieren Sie zuerst den Fehler aus. Ergänzen Sie dann die fehlende Zeile. Testen Sie mit der Rechnungsnummer 1001 und dem Empfänger Bäckerei Schmitz. Die letzte Zeile muss lauten:",
 "items": [
 {
 "id": "s1",
@@ -265,7 +265,7 @@ window.CONTENT["12.1-E06"] = {
 "blocks": [
 {
 "t": "out",
-"x": "Rechnung 1001 an Bäckerei Sonnenschein"
+"x": "Rechnung 1001 an Bäckerei Schmitz"
 }
 ]
 },
@@ -279,7 +279,7 @@ window.CONTENT["12.1-E06"] = {
 {
 "t": "code",
 "code": "import java.util.Scanner;\n\npublic class Falle {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        System.out.println(\"Rechnungsnummer:\");\n        int nummer = scanner.nextInt();\n        scanner.nextLine();                         // Zeilenende wegräumen\n        System.out.println(\"Empfänger:\");\n        String empfaenger = scanner.nextLine();\n        System.out.println(\"Rechnung \" + nummer + \" an \" + empfaenger);\n        scanner.close();\n    }\n}",
-"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Sonnenschein\nRechnung 1001 an Bäckerei Sonnenschein"
+"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Schmitz\nRechnung 1001 an Bäckerei Schmitz"
 }
 ]
 },
@@ -340,7 +340,7 @@ window.CONTENT["12.1-E06"] = {
 "blocks": [
 {
 "t": "out",
-"x": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Sonnenschein\nBetrag in Euro:\n> 150,5\nRechnung 1001 an Bäckerei Sonnenschein über 150.5 Euro"
+"x": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Schmitz\nBetrag in Euro:\n> 150,5\nRechnung 1001 an Bäckerei Schmitz über 150.5 Euro"
 }
 ]
 },
@@ -354,7 +354,7 @@ window.CONTENT["12.1-E06"] = {
 {
 "t": "code",
 "code": "import java.util.Scanner;\n\npublic class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        System.out.println(\"Rechnungsnummer:\");\n        int nummer = scanner.nextInt();\n        scanner.nextLine();                         // Zeilenende wegräumen\n        System.out.println(\"Empfänger:\");\n        String name = scanner.nextLine();\n        System.out.println(\"Betrag in Euro:\");\n        double betrag = scanner.nextDouble();\n\n        Rechnung r1 = new Rechnung(nummer, name, betrag);\n\n        System.out.println(\"Rechnung \" + r1.rechnungsnummer + \" an \" + r1.empfaenger\n                + \" über \" + r1.rechnungsbetrag + \" Euro\");\n        scanner.close();\n    }\n}",
-"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Sonnenschein\nBetrag in Euro:\n> 150,5\nRechnung 1001 an Bäckerei Sonnenschein über 150.5 Euro"
+"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Schmitz\nBetrag in Euro:\n> 150,5\nRechnung 1001 an Bäckerei Schmitz über 150.5 Euro"
 },
 {
 "t": "p",
@@ -407,7 +407,7 @@ window.CONTENT["12.1-E06"] = {
 "nr": "7",
 "tier": "experte",
 "title": "Zwei Rechnungen erfassen",
-"x": "Erweitern Sie Ihr Programm aus Aufgabe 5: Es erfasst nacheinander zwei Rechnungen und erzeugt zwei Objekte. Am Ende gibt es die Summe beider Rechnungsbeträge aus. Überlegen Sie genau, an welchen Stellen das zusätzliche nextLine() nötig ist. Testen Sie mit 1001, Bäckerei Sonnenschein, 150,5 und 1002, Zweirad Kettenblatt, 89,5. Die letzte Zeile lautet dann:",
+"x": "Erweitern Sie Ihr Programm aus Aufgabe 5: Es erfasst nacheinander zwei Rechnungen und erzeugt zwei Objekte. Am Ende gibt es die Summe beider Rechnungsbeträge aus. Überlegen Sie genau, an welchen Stellen das zusätzliche nextLine() nötig ist. Testen Sie mit 1001, Bäckerei Schmitz, 150,5 und 1002, Zweirad Brenner, 89,5. Die letzte Zeile lautet dann:",
 "items": [
 {
 "id": "s1",
@@ -433,7 +433,7 @@ window.CONTENT["12.1-E06"] = {
 {
 "t": "code",
 "code": "import java.util.Scanner;\n\npublic class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        System.out.println(\"Rechnungsnummer:\");\n        int nummer1 = scanner.nextInt();\n        scanner.nextLine();                         // nach der Zahl folgt ein Text\n        System.out.println(\"Empfänger:\");\n        String name1 = scanner.nextLine();\n        System.out.println(\"Betrag in Euro:\");\n        double betrag1 = scanner.nextDouble();\n        Rechnung r1 = new Rechnung(nummer1, name1, betrag1);\n\n        System.out.println(\"Rechnungsnummer:\");\n        int nummer2 = scanner.nextInt();            // Zahl nach Zahl: kein Problem\n        scanner.nextLine();                         // nach der Zahl folgt wieder ein Text\n        System.out.println(\"Empfänger:\");\n        String name2 = scanner.nextLine();\n        System.out.println(\"Betrag in Euro:\");\n        double betrag2 = scanner.nextDouble();\n        Rechnung r2 = new Rechnung(nummer2, name2, betrag2);\n\n        double summe = r1.rechnungsbetrag + r2.rechnungsbetrag;\n        System.out.println(\"Summe: \" + summe + \" Euro\");\n        scanner.close();\n    }\n}",
-"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Sonnenschein\nBetrag in Euro:\n> 150,5\nRechnungsnummer:\n> 1002\nEmpfänger:\n> Zweirad Kettenblatt\nBetrag in Euro:\n> 89,5\nSumme: 240.0 Euro"
+"out": "Rechnungsnummer:\n> 1001\nEmpfänger:\n> Bäckerei Schmitz\nBetrag in Euro:\n> 150,5\nRechnungsnummer:\n> 1002\nEmpfänger:\n> Zweirad Brenner\nBetrag in Euro:\n> 89,5\nSumme: 240.0 Euro"
 },
 {
 "t": "p",
@@ -502,7 +502,7 @@ window.CONTENT["12.1-E06"] = {
 "einstiegLsg": [
 {
 "t": "p",
-"x": "**a)** `Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0);` b) Er wird beim Erzeugen eines Objekts ausgeführt und gibt den Attributen ihre Anfangswerte. c) nextInt() liest eine ganze Zahl, nextLine() liest einen Text."
+"x": "**a)** `Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 150.0);` b) Er wird beim Erzeugen eines Objekts ausgeführt und gibt den Attributen ihre Anfangswerte. c) nextInt() liest eine ganze Zahl, nextLine() liest einen Text."
 }
 ]
 };

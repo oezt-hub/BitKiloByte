@@ -85,7 +85,7 @@ window.LEHRKRAFT["12.1-E04"] = {
 "afb": "I",
 "p": 2,
 "type": "open",
-"q": "**Das Programm testen**. Tippen Sie das Programm Rechnungseingabe in BlueJ ein. Testen Sie es mit den folgenden Eingaben und notieren Sie den ausgegebenen Bruttobetrag.\na) Empfänger: Zweirad Kettenblatt, Nettobetrag: 100,0 → Bruttobetrag:\nb) Empfänger: Blumenhaus Tulpe, Nettobetrag: 50,0 → Bruttobetrag:",
+"q": "**Das Programm testen**. Tippen Sie das Programm Rechnungseingabe in BlueJ ein. Testen Sie es mit den folgenden Eingaben und notieren Sie den ausgegebenen Bruttobetrag.\na) Empfänger: Zweirad Brenner, Nettobetrag: 100,0 → Bruttobetrag:\nb) Empfänger: Blumenhaus Thelen, Nettobetrag: 50,0 → Bruttobetrag:",
 "loesung": "a) 119.0 Euro, b) 59.5 Euro.",
 "eh": [
 {

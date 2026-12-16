@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E21"] = {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Frau Krügers Frage: Wie viel schuldet Zweirad Kettenblatt insgesamt? Vier Variablen – und bei 100 Rechnungen?"
+   "x": "Frau Krügers Frage: Wie viel schuldet Zweirad Brenner insgesamt? Vier Variablen – und bei 100 Rechnungen?"
   },
   {
    "l": "Code des Tages, Anknüpfen",

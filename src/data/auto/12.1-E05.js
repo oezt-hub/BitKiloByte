@@ -1,7 +1,7 @@
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E05"] = {
 "auto": true,
-"situation": "Die Klasse Rechnung ist bisher nur ein Bauplan. Die wheresoft GmbH hat aber echte Rechnungen: Nummer 1001 an die Bäckerei Sonnenschein über 150,00 Euro, Nummer 1002 an Zweirad Kettenblatt über 89,50 Euro. Aus dem Bauplan sollen jetzt einzelne Rechnungen entstehen.",
+"situation": "Die Klasse Rechnung ist bisher nur ein Bauplan. Die wheresoft GmbH hat aber echte Rechnungen: Nummer 1001 an die Bäckerei Schmitz über 150,00 Euro, Nummer 1002 an Zweirad Brenner über 89,50 Euro. Aus dem Bauplan sollen jetzt einzelne Rechnungen entstehen.",
 "ziel": "Am Ende der Stunde können Sie einen Konstruktor schreiben und damit Objekte erzeugen – per Mausklick in BlueJ und im Programmcode.",
 "einstieg": [
 {
@@ -54,8 +54,8 @@ window.CONTENT["12.1-E05"] = {
 },
 {
 "t": "code",
-"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    // Konstruktor: Er heißt genauso wie die Klasse.\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;    // Wert des Parameters ins Attribut speichern\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;             // eine neue Rechnung ist noch nicht bezahlt\n    }\n\n    public static void main(String[] args) {\n        // zwei Objekte erzeugen\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Kettenblatt\", 89.5);\n\n        // die Objekte verwenden\n        System.out.println(\"Rechnung \" + r1.rechnungsnummer + \" an \" + r1.empfaenger);\n        System.out.println(\"Betrag: \" + r1.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Rechnung \" + r2.rechnungsnummer + \" an \" + r2.empfaenger);\n        System.out.println(\"Betrag: \" + r2.rechnungsbetrag + \" Euro\");\n    }\n}",
-"out": "Rechnung 1001 an Bäckerei Sonnenschein\nBetrag: 150.0 Euro\nRechnung 1002 an Zweirad Kettenblatt\nBetrag: 89.5 Euro"
+"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    // Konstruktor: Er heißt genauso wie die Klasse.\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;    // Wert des Parameters ins Attribut speichern\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;             // eine neue Rechnung ist noch nicht bezahlt\n    }\n\n    public static void main(String[] args) {\n        // zwei Objekte erzeugen\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 150.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 89.5);\n\n        // die Objekte verwenden\n        System.out.println(\"Rechnung \" + r1.rechnungsnummer + \" an \" + r1.empfaenger);\n        System.out.println(\"Betrag: \" + r1.rechnungsbetrag + \" Euro\");\n        System.out.println(\"Rechnung \" + r2.rechnungsnummer + \" an \" + r2.empfaenger);\n        System.out.println(\"Betrag: \" + r2.rechnungsbetrag + \" Euro\");\n    }\n}",
+"out": "Rechnung 1001 an Bäckerei Schmitz\nBetrag: 150.0 Euro\nRechnung 1002 an Zweirad Brenner\nBetrag: 89.5 Euro"
 },
 {
 "t": "p",
@@ -77,7 +77,7 @@ window.CONTENT["12.1-E05"] = {
 {
 "t": "ul",
 "items": [
-"`new Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0)` erzeugt ein neues Objekt und ruft den Konstruktor auf.",
+"`new Rechnung(1001, \"Bäckerei Schmitz\", 150.0)` erzeugt ein neues Objekt und ruft den Konstruktor auf.",
 "Die Werte müssen in derselben Reihenfolge und mit demselben Datentyp stehen wie die Parameter.",
 "`Rechnung r1 = …` speichert das neue Objekt in der Variablen r1. Der Datentyp der Variablen ist die Klasse.",
 "`r1.empfaenger` lesen Sie als „der Empfänger von r1“. Der Punkt verbindet das Objekt mit seinem Attribut."
@@ -104,7 +104,7 @@ window.CONTENT["12.1-E05"] = {
 "x": "1. Übersetzen Sie die Klasse Rechnung.",
 "items": [
 "2. Rechtsklick auf den Kasten Rechnung. Wählen Sie `new Rechnung(int nummer, String name, double betrag)`.",
-"3. Im Dialog steht oben der Name des Objekts (zum Beispiel rechnung1). Tragen Sie darunter die drei Werte ein. Texte stehen in Anführungszeichen: `\"Bäckerei Sonnenschein\"`. Kommazahlen schreiben Sie mit Punkt: `150.0`.",
+"3. Im Dialog steht oben der Name des Objekts (zum Beispiel rechnung1). Tragen Sie darunter die drei Werte ein. Texte stehen in Anführungszeichen: `\"Bäckerei Schmitz\"`. Kommazahlen schreiben Sie mit Punkt: `150.0`.",
 "4. Nach OK erscheint das Objekt als roter Kasten auf der Objektleiste.",
 "5. Rechtsklick auf den roten Kasten und **Inspizieren** zeigt die Attributwerte dieses Objekts."
 ]
@@ -117,9 +117,9 @@ window.CONTENT["12.1-E05"] = {
 {
 "t": "ul",
 "items": [
-"**Falsche Anzahl:** `new Rechnung(1001, \"Bäckerei Sonnenschein\")` – der Konstruktor erwartet drei Werte.",
-"**new vergessen:** `Rechnung r = Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0);`",
-"**Falsche Reihenfolge:** `new Rechnung(\"Bäckerei Sonnenschein\", 1001, 150.0)` – an erster Stelle wird eine ganze Zahl erwartet."
+"**Falsche Anzahl:** `new Rechnung(1001, \"Bäckerei Schmitz\")` – der Konstruktor erwartet drei Werte.",
+"**new vergessen:** `Rechnung r = Rechnung(1001, \"Bäckerei Schmitz\", 150.0);`",
+"**Falsche Reihenfolge:** `new Rechnung(\"Bäckerei Schmitz\", 1001, 150.0)` – an erster Stelle wird eine ganze Zahl erwartet."
 ]
 },
 {
@@ -166,7 +166,7 @@ window.CONTENT["12.1-E05"] = {
 "nr": "2",
 "tier": "basis",
 "title": "Objektkarte ausfüllen",
-"x": "Im Programm steht die Zeile `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Tulpe\", 420.0);`. Tragen Sie ein, welche Werte das neue Objekt hat.",
+"x": "Im Programm steht die Zeile `Rechnung r3 = new Rechnung(1003, \"Blumenhaus Thelen\", 420.0);`. Tragen Sie ein, welche Werte das neue Objekt hat.",
 "items": [
 {
 "id": "a",
@@ -191,9 +191,9 @@ window.CONTENT["12.1-E05"] = {
 "type": "field",
 "lbl": "c",
 "q": "empfaenger =",
-"sol": "\"Blumenhaus Tulpe\"",
+"sol": "\"Blumenhaus Thelen\"",
 "accept": [
-"\"Blumenhaus Tulpe\""
+"\"Blumenhaus Thelen\""
 ]
 },
 {
@@ -221,7 +221,7 @@ window.CONTENT["12.1-E05"] = {
 "solution": [
 {
 "t": "p",
-"x": "a) r3, b) 1003, c) \"Blumenhaus Tulpe\", d) 420.0, e) false. Erklärung: Die drei Werte werden in der Reihenfolge der Parameter übergeben. Das Attribut bezahlt wird im Konstruktor immer auf false gesetzt."
+"x": "a) r3, b) 1003, c) \"Blumenhaus Thelen\", d) 420.0, e) false. Erklärung: Die drei Werte werden in der Reihenfolge der Parameter übergeben. Das Attribut bezahlt wird im Konstruktor immer auf false gesetzt."
 }
 ]
 },
@@ -271,7 +271,7 @@ window.CONTENT["12.1-E05"] = {
 "solution": [
 {
 "t": "p",
-"x": "Kontrolle am Bildschirm. Auf der Objektleiste liegen zwei rote Kästen. Inspizieren zeigt 1001, \"Bäckerei Sonnenschein\", 150.0, false und 1002, \"Zweirad Kettenblatt\", 89.5, false."
+"x": "Kontrolle am Bildschirm. Auf der Objektleiste liegen zwei rote Kästen. Inspizieren zeigt 1001, \"Bäckerei Schmitz\", 150.0, false und 1002, \"Zweirad Brenner\", 89.5, false."
 }
 ]
 },
@@ -353,8 +353,8 @@ window.CONTENT["12.1-E05"] = {
 },
 {
 "t": "code",
-"code": "public class Kunde {\n    private int kundennummer;\n    private String firma;\n    private String ort;\n\n    public Kunde(int nummer, String firmenname, String wohnort) {\n        this.kundennummer = nummer;\n        this.firma = firmenname;\n        this.ort = wohnort;\n    }\n\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\");\n        Kunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\");\n\n        System.out.println(\"Kunde \" + k1.kundennummer + \": \" + k1.firma + \" aus \" + k1.ort);\n        System.out.println(\"Kunde \" + k2.kundennummer + \": \" + k2.firma + \" aus \" + k2.ort);\n    }\n}",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nKunde 102: Zweirad Kettenblatt aus Dortmund"
+"code": "public class Kunde {\n    private int kundennummer;\n    private String firma;\n    private String ort;\n\n    public Kunde(int nummer, String firmenname, String wohnort) {\n        this.kundennummer = nummer;\n        this.firma = firmenname;\n        this.ort = wohnort;\n    }\n\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\");\n        Kunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\");\n\n        System.out.println(\"Kunde \" + k1.kundennummer + \": \" + k1.firma + \" aus \" + k1.ort);\n        System.out.println(\"Kunde \" + k2.kundennummer + \": \" + k2.firma + \" aus \" + k2.ort);\n    }\n}",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nKunde 102: Zweirad Brenner aus Dortmund"
 },
 {
 "t": "p",
@@ -367,7 +367,7 @@ window.CONTENT["12.1-E05"] = {
 "nr": "6",
 "tier": "standard",
 "title": "Zwei Kunden im Programm",
-"x": "Tippen Sie die Klasse Kunde aus Aufgabe 5 in BlueJ ein. Ergänzen Sie eine main-Methode in der Klasse Kunde. Erzeugen Sie darin die Kunden 101 „Bäckerei Sonnenschein“ aus Köln und 102 „Zweirad Kettenblatt“ aus Dortmund. Geben Sie für jeden Kunden eine Zeile aus, zum Beispiel:",
+"x": "Tippen Sie die Klasse Kunde aus Aufgabe 5 in BlueJ ein. Ergänzen Sie eine main-Methode in der Klasse Kunde. Erzeugen Sie darin die Kunden 101 „Bäckerei Schmitz“ aus Köln und 102 „Zweirad Brenner“ aus Dortmund. Geben Sie für jeden Kunden eine Zeile aus, zum Beispiel:",
 "items": [
 {
 "id": "s1",
@@ -375,7 +375,7 @@ window.CONTENT["12.1-E05"] = {
 "blocks": [
 {
 "t": "out",
-"x": "Kunde 101: Bäckerei Sonnenschein aus Köln"
+"x": "Kunde 101: Bäckerei Schmitz aus Köln"
 }
 ]
 },
@@ -396,8 +396,8 @@ window.CONTENT["12.1-E05"] = {
 },
 {
 "t": "code",
-"code": "public class Kunde {\n    private int kundennummer;\n    private String firma;\n    private String ort;\n\n    public Kunde(int nummer, String firmenname, String wohnort) {\n        this.kundennummer = nummer;\n        this.firma = firmenname;\n        this.ort = wohnort;\n    }\n\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\");\n        Kunde k2 = new Kunde(102, \"Zweirad Kettenblatt\", \"Dortmund\");\n\n        System.out.println(\"Kunde \" + k1.kundennummer + \": \" + k1.firma + \" aus \" + k1.ort);\n        System.out.println(\"Kunde \" + k2.kundennummer + \": \" + k2.firma + \" aus \" + k2.ort);\n    }\n}",
-"out": "Kunde 101: Bäckerei Sonnenschein aus Köln\nKunde 102: Zweirad Kettenblatt aus Dortmund"
+"code": "public class Kunde {\n    private int kundennummer;\n    private String firma;\n    private String ort;\n\n    public Kunde(int nummer, String firmenname, String wohnort) {\n        this.kundennummer = nummer;\n        this.firma = firmenname;\n        this.ort = wohnort;\n    }\n\n    public static void main(String[] args) {\n        Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\");\n        Kunde k2 = new Kunde(102, \"Zweirad Brenner\", \"Dortmund\");\n\n        System.out.println(\"Kunde \" + k1.kundennummer + \": \" + k1.firma + \" aus \" + k1.ort);\n        System.out.println(\"Kunde \" + k2.kundennummer + \": \" + k2.firma + \" aus \" + k2.ort);\n    }\n}",
+"out": "Kunde 101: Bäckerei Schmitz aus Köln\nKunde 102: Zweirad Brenner aus Dortmund"
 },
 {
 "t": "p",
@@ -422,7 +422,7 @@ window.CONTENT["12.1-E05"] = {
 "id": "b",
 "type": "open",
 "lbl": "b",
-"q": "Welcher Konstruktor wird bei `new Rechnung(1010, \"Blumenhaus Tulpe\")` ausgeführt? Woran erkennt Java das?"
+"q": "Welcher Konstruktor wird bei `new Rechnung(1010, \"Blumenhaus Thelen\")` ausgeführt? Woran erkennt Java das?"
 }
 ],
 "solution": [
@@ -432,8 +432,8 @@ window.CONTENT["12.1-E05"] = {
 },
 {
 "t": "code",
-"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;\n    }\n\n    // zweiter Konstruktor mit nur zwei Parametern\n    public Rechnung(int nummer, String name) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = 0.0;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args) {\n        Rechnung r10 = new Rechnung(1010, \"Blumenhaus Tulpe\");\n        System.out.println(\"Rechnung \" + r10.rechnungsnummer + \" an \" + r10.empfaenger);\n        System.out.println(\"Betrag: \" + r10.rechnungsbetrag + \" Euro\");\n    }\n}",
-"out": "Rechnung 1010 an Blumenhaus Tulpe\nBetrag: 0.0 Euro"
+"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String name, double betrag) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = betrag;\n        this.bezahlt = false;\n    }\n\n    // zweiter Konstruktor mit nur zwei Parametern\n    public Rechnung(int nummer, String name) {\n        this.rechnungsnummer = nummer;\n        this.empfaenger = name;\n        this.rechnungsbetrag = 0.0;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args) {\n        Rechnung r10 = new Rechnung(1010, \"Blumenhaus Thelen\");\n        System.out.println(\"Rechnung \" + r10.rechnungsnummer + \" an \" + r10.empfaenger);\n        System.out.println(\"Betrag: \" + r10.rechnungsbetrag + \" Euro\");\n    }\n}",
+"out": "Rechnung 1010 an Blumenhaus Thelen\nBetrag: 0.0 Euro"
 },
 {
 "t": "p",
@@ -462,7 +462,7 @@ window.CONTENT["12.1-E05"] = {
 "id": "a",
 "type": "open",
 "lbl": "a",
-"q": "Probieren Sie es in BlueJ aus: Erzeugen Sie ein Objekt mit den Werten 1001, \"Bäckerei Sonnenschein\", 150.0 und inspizieren Sie es. Notieren Sie die Attributwerte."
+"q": "Probieren Sie es in BlueJ aus: Erzeugen Sie ein Objekt mit den Werten 1001, \"Bäckerei Schmitz\", 150.0 und inspizieren Sie es. Notieren Sie die Attributwerte."
 },
 {
 "id": "b",
@@ -478,7 +478,7 @@ window.CONTENT["12.1-E05"] = {
 },
 {
 "t": "code",
-"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n\n    public Rechnung(int rechnungsnummer, String empfaenger, double rechnungsbetrag) {\n        rechnungsnummer = rechnungsnummer;\n        empfaenger = empfaenger;\n        rechnungsbetrag = rechnungsbetrag;\n    }\n\n    public static void main(String[] args) {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", 150.0);\n        System.out.println(r1.rechnungsnummer + \" / \" + r1.empfaenger + \" / \" + r1.rechnungsbetrag);\n    }\n}"
+"code": "public class Rechnung {\n    private int rechnungsnummer;\n    private String empfaenger;\n    private double rechnungsbetrag;\n\n    public Rechnung(int rechnungsnummer, String empfaenger, double rechnungsbetrag) {\n        rechnungsnummer = rechnungsnummer;\n        empfaenger = empfaenger;\n        rechnungsbetrag = rechnungsbetrag;\n    }\n\n    public static void main(String[] args) {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 150.0);\n        System.out.println(r1.rechnungsnummer + \" / \" + r1.empfaenger + \" / \" + r1.rechnungsbetrag);\n    }\n}"
 },
 {
 "t": "p",

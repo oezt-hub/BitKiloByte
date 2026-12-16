@@ -62,7 +62,7 @@ window.LEHRKRAFT["12.2-E02"] = {
 "afb": "I",
 "p": 6,
 "type": "open",
-"q": "**Entitätstyp oder Entität?**. Schreiben Sie T für Entitätstyp oder E für Entität dahinter.\na) Kunde\nb) Bäckerei Sonnenschein\nc) Artikel\nd) der Barcode-Scanner mit der Artikelnummer 6\ne) die Rechnung 1004\nf) Rechnung",
+"q": "**Entitätstyp oder Entität?**. Schreiben Sie T für Entitätstyp oder E für Entität dahinter.\na) Kunde\nb) Bäckerei Schmitz\nc) Artikel\nd) der Barcode-Scanner mit der Artikelnummer 6\ne) die Rechnung 1004\nf) Rechnung",
 "loesung": "a) T b) E c) T d) E e) E f) T. Erklärung: Der Entitätstyp ist die Sorte (wie die Klasse), die Entität ist das einzelne Ding (wie das Objekt).",
 "eh": [
 {
@@ -142,8 +142,8 @@ window.LEHRKRAFT["12.2-E02"] = {
 "afb": "II",
 "p": 1,
 "type": "open",
-"q": "**Richtig oder falsch?**. Kreuzen Sie die richtigen Aussagen an. ☐ Ein Entitätstyp wird als Rechteck gezeichnet. ☐ „Bäckerei Sonnenschein“ ist ein Entitätstyp. ☐ Das Schlüsselattribut wird unterstrichen. ☐ Eine Beziehung wird als Raute gezeichnet und mit einem Verb benannt. ☐ Im ER-Diagramm stehen auch die Methoden. ☐ Bei einer 1:n-Beziehung steht das n bei dem Entitätstyp, von dem es mehrere geben kann.\nIhre Lösung:",
-"loesung": "Richtig sind die erste, die dritte, die vierte und die sechste Aussage. Zur zweiten Aussage: Die Bäckerei Sonnenschein ist eine Entität, der Entitätstyp heißt Kunde. Zur fünften Aussage: Ein ER-Diagramm enthält keine Methoden.",
+"q": "**Richtig oder falsch?**. Kreuzen Sie die richtigen Aussagen an. ☐ Ein Entitätstyp wird als Rechteck gezeichnet. ☐ „Bäckerei Schmitz“ ist ein Entitätstyp. ☐ Das Schlüsselattribut wird unterstrichen. ☐ Eine Beziehung wird als Raute gezeichnet und mit einem Verb benannt. ☐ Im ER-Diagramm stehen auch die Methoden. ☐ Bei einer 1:n-Beziehung steht das n bei dem Entitätstyp, von dem es mehrere geben kann.\nIhre Lösung:",
+"loesung": "Richtig sind die erste, die dritte, die vierte und die sechste Aussage. Zur zweiten Aussage: Die Bäckerei Schmitz ist eine Entität, der Entitätstyp heißt Kunde. Zur fünften Aussage: Ein ER-Diagramm enthält keine Methoden.",
 "eh": [
 {
 "p": 1,

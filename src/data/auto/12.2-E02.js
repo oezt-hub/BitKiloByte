@@ -36,7 +36,7 @@ window.CONTENT["12.2-E02"] = {
 {
 "t": "ul",
 "items": [
-"**Entitätstyp (Rechteck):** eine Sorte von Dingen, über die Daten gespeichert werden, zum Beispiel Kunde oder Rechnung. Ein einzelnes Ding heißt **Entität**, zum Beispiel der Kunde Bäckerei Sonnenschein.",
+"**Entitätstyp (Rechteck):** eine Sorte von Dingen, über die Daten gespeichert werden, zum Beispiel Kunde oder Rechnung. Ein einzelnes Ding heißt **Entität**, zum Beispiel der Kunde Bäckerei Schmitz.",
 "**Attribut (Oval):** eine Eigenschaft des Entitätstyps, zum Beispiel firma.",
 "**Schlüsselattribut (unterstrichen):** das Attribut, das jede Entität eindeutig macht, zum Beispiel kundennr.",
 "**Beziehungstyp (Raute):** verbindet zwei Entitätstypen. In der Raute steht ein Verb, zum Beispiel „erhält“.",
@@ -202,7 +202,7 @@ window.CONTENT["12.2-E02"] = {
 "id": "b",
 "type": "field",
 "lbl": "b",
-"q": "Bäckerei Sonnenschein",
+"q": "Bäckerei Schmitz",
 "sol": "E",
 "accept": [
 "E"
@@ -370,7 +370,7 @@ window.CONTENT["12.2-E02"] = {
 "blocks": [
 {
 "t": "p",
-"x": "☐ „Bäckerei Sonnenschein“ ist ein Entitätstyp."
+"x": "☐ „Bäckerei Schmitz“ ist ein Entitätstyp."
 }
 ]
 },
@@ -423,7 +423,7 @@ window.CONTENT["12.2-E02"] = {
 "solution": [
 {
 "t": "p",
-"x": "Richtig sind die erste, die dritte, die vierte und die sechste Aussage. Zur zweiten Aussage: Die Bäckerei Sonnenschein ist eine Entität, der Entitätstyp heißt Kunde. Zur fünften Aussage: Ein ER-Diagramm enthält keine Methoden."
+"x": "Richtig sind die erste, die dritte, die vierte und die sechste Aussage. Zur zweiten Aussage: Die Bäckerei Schmitz ist eine Entität, der Entitätstyp heißt Kunde. Zur fünften Aussage: Ein ER-Diagramm enthält keine Methoden."
 }
 ]
 },

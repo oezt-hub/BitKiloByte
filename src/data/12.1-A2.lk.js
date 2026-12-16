@@ -1,7 +1,7 @@
 /* 12.1-A2 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-A2"] = {
- "ziel": "Die Lernenden weisen nach, dass die Klasse Position die vereinbarten Anforderungen erfüllt, und erklären den Code im Rahmen der Abnahme durch den Auftraggeber.",
+ "ziel": "Die Lernenden weisen nach, dass die Klasse Bonuskonto die vereinbarten Anforderungen erfüllt, und erklären den Code im Rahmen der Abnahme durch die Auftraggeberin.",
  "ablauf": [
   {
    "l": "Code des Tages",
@@ -36,6 +36,6 @@ window.LEHRKRAFT["12.1-A2"] = {
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
  "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
- "stolpersteine": "Code wird vorgelesen statt erklärt – Satzanfänge an die Tafel. Rundung 462,315 → 462,32 nachrechnen lassen. Argument und Parameter werden verwechselt.",
+ "stolpersteine": "Code wird vorgelesen statt erklärt – Satzanfänge an die Tafel. Ganzzahldivision (punkte / 10) nachrechnen lassen. Argument und Parameter werden verwechselt.",
  "qa": []
 };

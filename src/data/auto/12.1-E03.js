@@ -100,8 +100,8 @@ window.CONTENT["12.1-E03"] = {
 "blocks": [
 {
 "t": "code",
-"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Sonnenschein\";        // Text\n        double nettobetrag = 200.0;                         // Kommazahl\n        double umsatzsteuer = nettobetrag * 0.19;           // 19 Prozent berechnen\n        double bruttobetrag = nettobetrag + umsatzsteuer;   // addieren\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}",
-"out": "Rechnung der wheresoft GmbH\nEmpfänger: Bäckerei Sonnenschein\nNettobetrag: 200.0 Euro\nUmsatzsteuer: 38.0 Euro\nBruttobetrag: 238.0 Euro"
+"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Schmitz\";        // Text\n        double nettobetrag = 200.0;                         // Kommazahl\n        double umsatzsteuer = nettobetrag * 0.19;           // 19 Prozent berechnen\n        double bruttobetrag = nettobetrag + umsatzsteuer;   // addieren\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}",
+"out": "Rechnung der wheresoft GmbH\nEmpfänger: Bäckerei Schmitz\nNettobetrag: 200.0 Euro\nUmsatzsteuer: 38.0 Euro\nBruttobetrag: 238.0 Euro"
 }
 ]
 },
@@ -264,8 +264,8 @@ window.CONTENT["12.1-E03"] = {
 "solution": [
 {
 "t": "code",
-"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Sonnenschein\";\n        double nettobetrag = 350.0;\n        double umsatzsteuer = nettobetrag * 0.19;\n        double bruttobetrag = nettobetrag + umsatzsteuer;\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}",
-"out": "Rechnung der wheresoft GmbH\nEmpfänger: Bäckerei Sonnenschein\nNettobetrag: 350.0 Euro\nUmsatzsteuer: 66.5 Euro\nBruttobetrag: 416.5 Euro"
+"code": "public class Rechnungsprogramm {\n    public static void main(String[] args) {\n        String empfaenger = \"Bäckerei Schmitz\";\n        double nettobetrag = 350.0;\n        double umsatzsteuer = nettobetrag * 0.19;\n        double bruttobetrag = nettobetrag + umsatzsteuer;\n\n        System.out.println(\"Rechnung der wheresoft GmbH\");\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Nettobetrag: \" + nettobetrag + \" Euro\");\n        System.out.println(\"Umsatzsteuer: \" + umsatzsteuer + \" Euro\");\n        System.out.println(\"Bruttobetrag: \" + bruttobetrag + \" Euro\");\n    }\n}",
+"out": "Rechnung der wheresoft GmbH\nEmpfänger: Bäckerei Schmitz\nNettobetrag: 350.0 Euro\nUmsatzsteuer: 66.5 Euro\nBruttobetrag: 416.5 Euro"
 },
 {
 "t": "p",
@@ -461,7 +461,7 @@ window.CONTENT["12.1-E03"] = {
 "nr": "6",
 "tier": "standard",
 "title": "Rechnungskopf programmieren",
-"x": "Schreiben Sie die Klasse Rechnungskopf mit einer main-Methode. Speichern Sie die Rechnungsnummer 1001, den Empfänger „Zweirad Kettenblatt“ und den Betrag 150.5 in drei Variablen mit passendem Datentyp. Das Programm soll genau diese drei Zeilen ausgeben:",
+"x": "Schreiben Sie die Klasse Rechnungskopf mit einer main-Methode. Speichern Sie die Rechnungsnummer 1001, den Empfänger „Zweirad Brenner“ und den Betrag 150.5 in drei Variablen mit passendem Datentyp. Das Programm soll genau diese drei Zeilen ausgeben:",
 "items": [
 {
 "id": "s1",
@@ -469,7 +469,7 @@ window.CONTENT["12.1-E03"] = {
 "blocks": [
 {
 "t": "out",
-"x": "Rechnung Nr. 1001\nEmpfänger: Zweirad Kettenblatt\nBetrag: 150.5 Euro"
+"x": "Rechnung Nr. 1001\nEmpfänger: Zweirad Brenner\nBetrag: 150.5 Euro"
 }
 ]
 },
@@ -482,8 +482,8 @@ window.CONTENT["12.1-E03"] = {
 "solution": [
 {
 "t": "code",
-"code": "public class Rechnungskopf {\n    public static void main(String[] args) {\n        int rechnungsnummer = 1001;\n        String empfaenger = \"Zweirad Kettenblatt\";\n        double betrag = 150.5;\n\n        System.out.println(\"Rechnung Nr. \" + rechnungsnummer);\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Betrag: \" + betrag + \" Euro\");\n    }\n}",
-"out": "Rechnung Nr. 1001\nEmpfänger: Zweirad Kettenblatt\nBetrag: 150.5 Euro"
+"code": "public class Rechnungskopf {\n    public static void main(String[] args) {\n        int rechnungsnummer = 1001;\n        String empfaenger = \"Zweirad Brenner\";\n        double betrag = 150.5;\n\n        System.out.println(\"Rechnung Nr. \" + rechnungsnummer);\n        System.out.println(\"Empfänger: \" + empfaenger);\n        System.out.println(\"Betrag: \" + betrag + \" Euro\");\n    }\n}",
+"out": "Rechnung Nr. 1001\nEmpfänger: Zweirad Brenner\nBetrag: 150.5 Euro"
 },
 {
 "t": "p",

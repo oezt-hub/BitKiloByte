@@ -22,7 +22,7 @@ window.CONTENT["12.2-E13"] = {
 "lbl": "c",
 "q": "Benutzen Sie das Datenblatt: Welche Firma hat die Rechnung 1008 erhalten? Beschreiben Sie Ihren Weg.",
 "accept": [
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ]
 }
 ],
@@ -53,22 +53,22 @@ window.CONTENT["12.2-E13"] = {
 [
 "1001",
 "2027-01-12",
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
 "1002",
 "2027-01-15",
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ],
 [
 "1003",
 "2027-01-28",
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
 "1004",
 "2027-02-03",
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ],
 [
 "1005",
@@ -122,17 +122,17 @@ window.CONTENT["12.2-E13"] = {
 ],
 [
 "1006",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "Köln"
 ],
 [
 "1008",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "Dortmund"
 ],
 [
 "1009",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "Bonn"
 ],
 [
@@ -211,25 +211,25 @@ window.CONTENT["12.2-E13"] = {
 ],
 "rows": [
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1002",
 "6",
 "3"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1002",
 "7",
 "1"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1008",
 "7",
 "2"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1008",
 "8",
 "1"
@@ -264,7 +264,7 @@ window.CONTENT["12.2-E13"] = {
 [
 "=1004",
 "103",
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ],
 [
 "=1005",
@@ -291,7 +291,7 @@ window.CONTENT["12.2-E13"] = {
 [
 "1004",
 "103",
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ],
 [
 "1005",
@@ -454,15 +454,15 @@ window.CONTENT["12.2-E13"] = {
 "rows": [
 [
 "1001",
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
 "1003",
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
 "1006",
-"Bäckerei Sonnenschein"
+"Bäckerei Schmitz"
 ],
 [
 "1007",
@@ -619,12 +619,12 @@ window.CONTENT["12.2-E13"] = {
 [
 "1008",
 "2027-03-09",
-"Zweirad Kettenblatt"
+"Zweirad Brenner"
 ],
 [
 "1009",
 "2027-03-16",
-"Blumenhaus Tulpe"
+"Blumenhaus Thelen"
 ],
 [
 "1010",
@@ -811,7 +811,7 @@ window.CONTENT["12.2-E13"] = {
 "einstiegLsg": [
 {
 "t": "p",
-"x": "**a)** Ein Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist. b) In rechnung verweist kundennr auf die Tabelle kunde. In rechnungsposition verweisen rechnungsnr auf rechnung und artikelnr auf artikel. c) Zweirad Kettenblatt. Weg: In der Tabelle rechnung steht bei 1008 die Kundennummer 102. In der Tabelle kunde gehört 102 zu Zweirad Kettenblatt."
+"x": "**a)** Ein Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist. b) In rechnung verweist kundennr auf die Tabelle kunde. In rechnungsposition verweisen rechnungsnr auf rechnung und artikelnr auf artikel. c) Zweirad Brenner. Weg: In der Tabelle rechnung steht bei 1008 die Kundennummer 102. In der Tabelle kunde gehört 102 zu Zweirad Brenner."
 }
 ]
 };

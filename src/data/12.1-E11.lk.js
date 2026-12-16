@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E11"] = {
    "l": "Einstieg",
    "m": 8,
    "so": "Partnerarbeit",
-   "x": "Rabattstaffel und das Angebot an Zweirad Kettenblatt: Was fehlt der Regel aus Stunde 1?"
+   "x": "Rabattstaffel und das Angebot an Zweirad Brenner: Was fehlt der Regel aus Stunde 1?"
   },
   {
    "l": "Code des Tages, Anknüpfen",

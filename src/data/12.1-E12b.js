@@ -268,7 +268,7 @@ window.CONTENT["12.1-E12b"] = {
    "blocks": [
     {
      "t": "code",
-     "code": "Angebot a = new Angebot(\"Bäckerei Sonnenschein\", 750.0, \"N\");\na.zeigeRatenplan(3);"
+     "code": "Angebot a = new Angebot(\"Bäckerei Schmitz\", 750.0, \"N\");\na.zeigeRatenplan(3);"
     }
    ],
    "items": [

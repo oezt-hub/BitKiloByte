@@ -98,4 +98,39 @@ function writeSheet(id, c, lk, quelle) {
   fs.writeFileSync(path.join(OUT, id + ".lk.js"), "/* " + id + " – Hinweise für die Lehrkraft */\nwindow.LEHRKRAFT = window.LEHRKRAFT || {};\nwindow.LEHRKRAFT[\"" + id + "\"] = " + JSON.stringify(lk, null, 1) + ";\n");
 }
 
-module.exports = { L, T, mc, fld, opn, chk, codeIt, ck, p, ul, ol, box, table, code, out, uml, umlN, sec, mq, LK, ablaufK, ABLAUF_A, lkA, ablA, checkTask, REFL_A, writeSheet, bildOf, OUT };
+
+/* ---------- Version 10 (16.12.2026): Ziehen und Ablegen, Markieren, Tipp-Leiter ---------- */
+const dd = (id, lbl, q, lay, zones, cards, o) => Object.assign({ id: id, type: "dd", lbl: lbl, q: q, lay: lay, zones: zones, cards: cards }, o || {});
+/* Code-Puzzle: Zeilen in richtiger Reihenfolge, dazu Ablenker {x, why}. o: label, head, foot, alt (weitere richtige Reihenfolgen) */
+function puzzle(id, lbl, q, lines, distr, o) {
+  o = o || {};
+  const cards = lines.map((x, i) => ({ id: "p" + i, x: x })).concat((distr || []).map((d, i) => ({ id: "d" + i, x: d.x, why: d.why })));
+  return dd(id, lbl, q, "order", [{ id: "z", label: o.label || "Ihr Programm", head: o.head, foot: o.foot, want: lines, ord: true, alt: o.alt, ordWhy: o.ordWhy, ph: o.ph || "Bausteine hierher ziehen" }], cards, o.extra);
+}
+/* Lücken per Ziehen: Code mit ⟦⟧, je Lücke die Lösung; Ablenker als Text oder {x, why} */
+function dgaps(id, lbl, q, codeTxt, gaps, distr, o) {
+  let i = -1; const c2 = codeTxt.replace(/⟦⟧/g, () => "⟦g" + (++i) + "⟧");
+  const zones = gaps.map((g, j) => ({ id: "g" + j, want: [g], one: true }));
+  const cards = gaps.map((g, j) => ({ id: "c" + j, x: g })).concat((distr || []).map((d, j) => typeof d === "string" ? { id: "d" + j, x: d } : { id: "d" + j, x: d.x, why: d.why }));
+  return dd(id, lbl, q, "gaps", zones, cards, Object.assign({ code: c2 }, o || {}));
+}
+/* Zuordnen: Paare [links, rechts, Meldung bei falscher Zuordnung]; Ablenker {x, why} */
+function zuordnen(id, lbl, q, pairs, distr, o) {
+  const zones = pairs.map((pp, j) => ({ id: "z" + j, label: pp[0], want: [pp[1]], one: true }));
+  const cards = pairs.map((pp, j) => ({ id: "c" + j, x: pp[1], code: false, why: pp[2] })).concat((distr || []).map((d, j) => ({ id: "d" + j, x: d.x, code: false, why: d.why })));
+  return dd(id, lbl, q, "pairs", zones, cards, o);
+}
+/* Sortieren in Gruppen: [[Gruppe, [Karten …]], …]; why: {Karte: Meldung} */
+function gruppen(id, lbl, q, groups, why, o) {
+  const zones = groups.map((g, j) => ({ id: "g" + j, label: g[0], want: g[1] }));
+  const cards = []; groups.forEach((g, j) => g[1].forEach((x, k) => cards.push({ id: "c" + j + "_" + k, x: x, why: (why || {})[x] })));
+  return dd(id, lbl, q, "groups", zones, cards, o);
+}
+/* Ineinander schachteln: frame = Baum aus {cls, label, head, foot, kids} mit Blättern {zone} oder {code}; zones {id, label, want, ord}; cards {id, x, why, fb: {zone: Meldung}} */
+function schachteln(id, lbl, q, frame, zones, cards, o) { return dd(id, lbl, q, "nest", zones, cards, Object.assign({ frame: frame }, o || {})); }
+/* Markieren im Code: richtige Stellen zwischen ⟪ und ⟫; fb: {Wort: Meldung, wenn es falsch markiert wird} */
+const markieren = (id, lbl, q, codeTxt, fb, o) => Object.assign({ id: id, type: "mark", lbl: lbl, q: q, code: codeTxt, fb: fb || {} }, o || {});
+/* Code-Aufgabe mit fehlerspezifischen Hinweisen: fb = [[Muster, Meldung], …] */
+const codeFb = (q, starter, checks, fb, o) => Object.assign({ id: "c", type: "code", q: q, starter: starter, checks: checks, fb: fb }, o || {});
+
+module.exports = { dd, puzzle, dgaps, zuordnen, gruppen, schachteln, markieren, codeFb, L, T, mc, fld, opn, chk, codeIt, ck, p, ul, ol, box, table, code, out, uml, umlN, sec, mq, LK, ablaufK, ABLAUF_A, lkA, ablA, checkTask, REFL_A, writeSheet, bildOf, OUT };

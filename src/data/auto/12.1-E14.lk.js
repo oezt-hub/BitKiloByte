@@ -112,7 +112,7 @@ window.LEHRKRAFT["12.1-E14"] = {
 ],
 "space": 70,
 "auto": true,
-"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Sonnenschein\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\n// die drei gesuchten Zeilen:\nk1.setOrt(\"Bonn\");\nKunde kunde = r1.getKunde();\nString ort = kunde.getOrt();\n// zur Kontrolle:\nSystem.out.println(ort);"
+"lcode": "Kunde k1 = new Kunde(101, \"Bäckerei Schmitz\", \"Köln\", 3.0);\nRechnung r1 = new Rechnung(1001, k1, 150.0);\n// die drei gesuchten Zeilen:\nk1.setOrt(\"Bonn\");\nKunde kunde = r1.getKunde();\nString ort = kunde.getOrt();\n// zur Kontrolle:\nSystem.out.println(ort);"
 },
 {
 "id": "12.1-E14-A5",
@@ -132,7 +132,7 @@ window.LEHRKRAFT["12.1-E14"] = {
 }
 ],
 "ziel": "Die Lernenden lesen Sequenzdiagramme, ergänzen fehlende Botschaften und Rückgabewerte und übersetzen ein Diagramm in Java-Code.",
-"kopien": "Blatt M14 für alle. Für das Rollenspiel sechs Karten: anzeigen(), getFirma(), \"Bäckerei Sonnenschein\", getOrt(), \"Köln\", leere Antwort.",
+"kopien": "Blatt M14 für alle. Für das Rollenspiel sechs Karten: anzeigen(), getFirma(), \"Bäckerei Schmitz\", getOrt(), \"Köln\", leere Antwort.",
 "vorbereitung": "Projekt wheresoft2 von Blatt M13 bereithalten.",
 "stolpersteine": "Pfeilrichtung (der Pfeil zeigt auf das Objekt, dessen Methode ausgeführt wird). Verwechslung des gestrichelten Antwortpfeils mit dem gestrichelten „benutzt“-Pfeil in BlueJ. Die Antwort auf anzeigen() ist leer, weil die Methode void ist.",
 "hinweise": [

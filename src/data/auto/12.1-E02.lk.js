@@ -34,7 +34,7 @@ window.LEHRKRAFT["12.1-E02"] = {
 "afb": "I",
 "p": 8,
 "type": "open",
-"q": "**Den passenden Datentyp wählen**. Schreiben Sie hinter jeden Wert den Datentyp: int, double, String oder boolean.\na) Rechnungsnummer 1001:\nb) Rechnungsbetrag 150,50 Euro:\nc) Firmenname „Zweirad Kettenblatt“:\nd) Rechnung bezahlt (ja oder nein):\ne) Anzahl der Beschäftigten:\nf) Postleitzahl 01067:\ng) Rabatt 2,5 Prozent:\nh) Telefonnummer 0221 5550100:",
+"q": "**Den passenden Datentyp wählen**. Schreiben Sie hinter jeden Wert den Datentyp: int, double, String oder boolean.\na) Rechnungsnummer 1001:\nb) Rechnungsbetrag 150,50 Euro:\nc) Firmenname „Zweirad Brenner“:\nd) Rechnung bezahlt (ja oder nein):\ne) Anzahl der Beschäftigten:\nf) Postleitzahl 01067:\ng) Rabatt 2,5 Prozent:\nh) Telefonnummer 0221 5550100:",
 "loesung": "a) int, b) double, c) String, d) boolean, e) int, f) String, g) double, h) String. Erklärung zu f) und h): Mit Postleitzahl und Telefonnummer wird nicht gerechnet. Die führende Null ginge bei einer Zahl verloren. Leerzeichen sind in einer Zahl nicht erlaubt.",
 "eh": [
 {

@@ -55,31 +55,31 @@ window.CONTENT["12.2-E14"] = {
 ],
 "rows": [
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "1001"
 ],
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "1003"
 ],
 [
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "1006"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1002"
 ],
 [
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "1008"
 ],
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "1004"
 ],
 [
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "1009"
 ],
 [
@@ -170,17 +170,17 @@ window.CONTENT["12.2-E14"] = {
 "rows": [
 [
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "3"
 ],
 [
 "102",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "2"
 ],
 [
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "2"
 ],
 [

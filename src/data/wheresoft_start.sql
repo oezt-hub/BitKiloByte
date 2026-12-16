@@ -36,9 +36,9 @@ CREATE TABLE rechnungsposition (
 );
 
 INSERT INTO kunde (kundennr, firma, plz, ort) VALUES
-  (101, 'Bäckerei Sonnenschein', '50667', 'Köln'),
-  (102, 'Zweirad Kettenblatt', '44135', 'Dortmund'),
-  (103, 'Blumenhaus Tulpe', '53111', 'Bonn'),
+  (101, 'Bäckerei Schmitz', '50667', 'Köln'),
+  (102, 'Zweirad Brenner', '44135', 'Dortmund'),
+  (103, 'Blumenhaus Thelen', '53111', 'Bonn'),
   (104, 'Getränke Quelle', '45127', 'Essen'),
   (105, 'Stadtwerke Rheinaue', '50679', 'Köln'),
   (106, 'Buchhandlung Lesezeichen', '40213', 'Düsseldorf'),

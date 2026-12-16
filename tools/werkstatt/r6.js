@@ -33,7 +33,7 @@ module.exports = {
           "Ohne Angabe, welche Zeile gemeint ist, ändert die Datenbank alle Zeilen. Bei jedem Ändern und Löschen muss man genau sagen, welche Zeilen betroffen sind."] },
       start: ["Ich würde …, damit …", "Beim Ändern muss man …"],
       anstoss: [["Wie schreibt man einen Brief, damit er genau bei einer Person ankommt?", "Wie adressiert man einen Brief, damit er genau bei einer einzigen Person ankommt?"],
-        ["Woran erkennt die Datenbank eindeutig die Bäckerei Sonnenschein?", "Woran erkennt die Datenbank eindeutig die Bäckerei Sonnenschein?"]],
+        ["Woran erkennt die Datenbank eindeutig die Bäckerei Schmitz?", "Woran erkennt die Datenbank eindeutig die Bäckerei Schmitz?"]],
       ideen: [
         { x: "Die Daten direkt in der Tabellenansicht überschreiben.", k: ["Geht bei einer Zeile. Bei vielen Änderungen ist es langsam, und man kann sich verklicken.", "Geht bei einer Zeile – bei vielen Änderungen ist es langsam, und man kann sich verklicken."] },
         { x: ["Drei Befehle: neue Zeilen einfügen, bestimmte Zeilen ändern, bestimmte Zeilen löschen. Beim Ändern und Löschen immer genau sagen, welche – zum Beispiel über die Kundennummer.", "Drei verschiedene Befehle: neue Zeilen einfügen, bestimmte Zeilen ändern, bestimmte Zeilen löschen – beim Ändern und Löschen immer genau angeben, welche (zum Beispiel über die Kundennummer)."], k: ["Das ist die Idee der Stunde: **INSERT INTO**, **UPDATE … SET … WHERE** und **DELETE FROM … WHERE**. Das `WHERE` begrenzt die Zeilen.", "Das ist die Idee der Stunde: **INSERT INTO**, **UPDATE … SET … WHERE** und **DELETE FROM … WHERE**. Das `WHERE` begrenzt die betroffenen Zeilen."] },

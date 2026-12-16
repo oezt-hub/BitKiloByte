@@ -16,16 +16,16 @@ Object.assign(window.SPRACHE, {
          "Analysieren Sie das Klassendiagramm im Informationsteil."],
     A3: ["Ergänzen Sie die vier Lücken.",
          "Vervollständigen Sie die vier Lücken."],
-    A4: ["Legen Sie das Projekt wheresoft4 an. Tippen Sie die vier Klassen ab. Starten Sie das Programm. Ergänzen Sie in der main-Methode einen Firmenkunden: 102 „Zweirad Kettenblatt“ aus Dortmund mit 14 Tagen Zahlungsziel. Lassen Sie ihn anzeigen. Schreiben Sie die neue Ausgabezeile auf.",
-         "Legen Sie das Projekt wheresoft4 an, implementieren Sie die vier Klassen und führen Sie das Programm aus. Instanziieren Sie in der main-Methode den Firmenkunden 102 „Zweirad Kettenblatt“ (Dortmund, Zahlungsziel 14 Tage), rufen Sie seine Anzeige auf und dokumentieren Sie die zusätzliche Ausgabezeile."],
+    A4: ["Legen Sie das Projekt wheresoft4 an. Tippen Sie die vier Klassen ab. Starten Sie das Programm. Ergänzen Sie in der main-Methode einen Firmenkunden: 102 „Zweirad Brenner“ aus Dortmund mit 14 Tagen Zahlungsziel. Lassen Sie ihn anzeigen. Schreiben Sie die neue Ausgabezeile auf.",
+         "Legen Sie das Projekt wheresoft4 an, implementieren Sie die vier Klassen und führen Sie das Programm aus. Instanziieren Sie in der main-Methode den Firmenkunden 102 „Zweirad Brenner“ (Dortmund, Zahlungsziel 14 Tage), rufen Sie seine Anzeige auf und dokumentieren Sie die zusätzliche Ausgabezeile."],
     A5: ["Es gibt die Objekte f1 (Firmenkunde) und p1 (Privatkunde) aus dem Informationsteil. Ist jeder Aufruf erlaubt? Sagen Sie kurz, warum.",
          "Gegeben sind f1 (Firmenkunde) und p1 (Privatkunde). Entscheiden Sie für jeden Aufruf, ob er zulässig ist, und begründen Sie mit der Vererbungsrichtung."],
     A6: ["Ein Kollege hat diese beiden Klassen geplant. Zeichnen Sie ein besseres Klassendiagramm mit einer Oberklasse Artikel.",
          "Überarbeiten Sie den Entwurf des Kollegen: Modellieren Sie ein Klassendiagramm mit der Oberklasse Artikel, das die Redundanz beseitigt."],
     A7: ["Schreiben Sie Ihr Klassendiagramm aus Aufgabe 6 in Java: die Oberklasse Artikel und die Unterklassen Softwareartikel und Dienstleistung. Schreiben Sie ein Testprogramm. Es erzeugt von jeder Unterklasse ein Objekt, zeigt es an und gibt das besondere Attribut aus. Nehmen Sie diese Werte: Softwareartikel 3, „Kassensystem Start“, 350.0 Euro, 5 Lizenzen. Dienstleistung 4, „Schulung (1 Tag)“, 680.0 Euro, 8 Stunden.",
          "Implementieren Sie das Klassendiagramm aus Aufgabe 6: Oberklasse Artikel, Unterklassen Softwareartikel und Dienstleistung. Ein Testprogramm instanziiert je ein Objekt, ruft die Anzeige auf und gibt das spezifische Attribut aus. Testdaten: Softwareartikel 3, „Kassensystem Start“, 350.0 Euro, 5 Lizenzen; Dienstleistung 4, „Schulung (1 Tag)“, 680.0 Euro, 8 Stunden."],
-    A8: ["Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“",
-         "Implementieren Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(), die für f1 „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“ ausgibt; den Namen erhält sie über den geerbten Getter."]
+    A8: ["Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Schmitz zahlt innerhalb von 30 Tagen.“",
+         "Implementieren Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(), die für f1 „Bäckerei Schmitz zahlt innerhalb von 30 Tagen.“ ausgibt; den Namen erhält sie über den geerbten Getter."]
   },
   "12.1-E18": {
     S: ["Durch die Vererbung spart die wheresoft GmbH viel Code. Zwei Wünsche sind noch offen. Erstens: Bei einem Firmenkunden soll anzeigen() auch das Zahlungsziel zeigen. Zweitens: Firmenkunden bekommen 5 Prozent Rabatt, Privatkunden 2 Prozent. Jede Kundenart soll ihren Rabatt selbst ausrechnen. Und noch etwas: Einen Kunden, der weder Firmen- noch Privatkunde ist, gibt es gar nicht.",

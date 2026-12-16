@@ -1,7 +1,7 @@
 window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E12b"] = {
 "auto": true,
-"situation": "Die wheresoft GmbH bietet ihren Kunden Ratenzahlung an. Für die Bäckerei Sonnenschein soll das Programm einen Ratenplan ausgeben: „Rate 1 von 6“, „Rate 2 von 6“ bis „Rate 6 von 6“. Mit der while-Schleife geht das. Aber Startwert, Bedingung und Veränderung stehen an drei verschiedenen Stellen im Code, und wer die Veränderung vergisst, baut eine Endlosschleife. Die for-Schleife fasst alle drei Zutaten an einer Stelle zusammen.",
+"situation": "Die wheresoft GmbH bietet ihren Kunden Ratenzahlung an. Für die Bäckerei Schmitz soll das Programm einen Ratenplan ausgeben: „Rate 1 von 6“, „Rate 2 von 6“ bis „Rate 6 von 6“. Mit der while-Schleife geht das. Aber Startwert, Bedingung und Veränderung stehen an drei verschiedenen Stellen im Code, und wer die Veränderung vergisst, baut eine Endlosschleife. Die for-Schleife fasst alle drei Zutaten an einer Stelle zusammen.",
 "ziel": "Am Ende der Stunde können Sie eine for-Schleife lesen und schreiben, eine while-Schleife in eine for-Schleife umwandeln und Fehler in for-Schleifen mit BlueJ finden.",
 "einstieg": [
 {

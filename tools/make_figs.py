@@ -46,7 +46,7 @@ def svg(w, h, body, label):
     return f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(label)}">' + "".join(body) + "</svg>"
 
 
-KUNDE = [(101, "Bäckerei Sonnenschein", "50667", "Köln"), (102, "Zweirad Kettenblatt", "44135", "Dortmund"), (103, "Blumenhaus Tulpe", "53111", "Bonn"),
+KUNDE = [(101, "Bäckerei Schmitz", "50667", "Köln"), (102, "Zweirad Brenner", "44135", "Dortmund"), (103, "Blumenhaus Thelen", "53111", "Bonn"),
          (104, "Getränke Quelle", "45127", "Essen"), (105, "Stadtwerke Rheinaue", "50679", "Köln"), (106, "Buchhandlung Lesezeichen", "40213", "Düsseldorf"),
          (107, "Fitnessstudio Kraftwerk", "44787", "Bochum")]
 ARTIKEL = [(1, "Lagerverwaltung Basic", "Software", "490"), (2, "Rechnungsprogramm Pro", "Software", "790"), (3, "Kassensystem Start", "Software", "350"),
@@ -95,7 +95,7 @@ def schema():
     b.append(t(480 + bw + 10, ry(1) - 6, "n", 15, "middle", 700, fill=DB)); b.append(t(708, ry(0) - 6, "1", 15, "middle", 700, fill=DB))
     b.append(t(W / 2, 32, "Relationenmodell der Datenbank wheresoft", 19, "middle", 700))
     b.append(t(20, 262, "Unterstrichen: Primärschlüssel (PK).  (FK): Fremdschlüssel.  Der Pfeil zeigt vom Fremdschlüssel zum Primärschlüssel, auf den er verweist.", 13, fill="#4a5568"))
-    b.append(t(20, 286, "Beispiel: Rechnung 1004 hat kundennr = 103 → in der Tabelle kunde ist 103 das Blumenhaus Tulpe.", 13, fill="#4a5568"))
+    b.append(t(20, 286, "Beispiel: Rechnung 1004 hat kundennr = 103 → in der Tabelle kunde ist 103 das Blumenhaus Thelen.", 13, fill="#4a5568"))
     b.append(t(20, 310, "Zeilen im Startzustand: kunde 7 · rechnung 10 · rechnungsposition 21 · artikel 9", 13, fill="#4a5568"))
     return svg(W, H, b, "Relationenmodell der Datenbank wheresoft mit vier Tabellen und Fremdschlüsseln")
 
@@ -222,8 +222,8 @@ def join(left_join=False):
 def redundanz():
     W, H = 920, 360
     b = [rect(0, 0, W, H, "#fff", "none", 0), t(W / 2, 28, "Eine große Liste → zwei Tabellen ohne Redundanz", 18, "middle", 700)]
-    liste = [("1001", "101", "Bäckerei Sonnenschein", "Köln"), ("1003", "101", "Bäckerei Sonnenschein", "Köln"), ("1006", "101", "Bäckerei Sonnenschein", "Köln"),
-             ("1002", "102", "Zweirad Kettenblatt", "Dortmund"), ("1004", "103", "Blumenhaus Tulpe", "Bonn")]
+    liste = [("1001", "101", "Bäckerei Schmitz", "Köln"), ("1003", "101", "Bäckerei Schmitz", "Köln"), ("1006", "101", "Bäckerei Schmitz", "Köln"),
+             ("1002", "102", "Zweirad Brenner", "Dortmund"), ("1004", "103", "Blumenhaus Thelen", "Bonn")]
     b += grid(20, 50, ["rechnungsnr", "kundennr", "firma", "ort"], liste, [100, 80, 190, 80], hl_rows=(0, 1, 2), rcol=ROSA, mono_cols=(0, 1))
     b.append(t(20, 230, "Rosa: Firma und Ort der Bäckerei stehen dreimal da (Redundanz).", 13, fill="#4a5568"))
     b.append(t(20, 252, "Zieht sie um, muss man drei Zeilen ändern – vergisst man eine,", 13, fill="#4a5568"))
@@ -231,7 +231,7 @@ def redundanz():
     b.append(path("M480,120 H520"))
     b.append(head(530, 120, "right"))
     b.append(t(560, 54, "kunde", 14, weight=700, mono=True))
-    b += grid(560, 62, ["kundennr", "firma", "ort"], [("101", "Bäckerei Sonnenschein", "Köln"), ("102", "Zweirad Kettenblatt", "Dortmund"), ("103", "Blumenhaus Tulpe", "Bonn")], [80, 170, 85], hl_cols=(0,), hcol=BLAU, mono_cols=(0,))
+    b += grid(560, 62, ["kundennr", "firma", "ort"], [("101", "Bäckerei Schmitz", "Köln"), ("102", "Zweirad Brenner", "Dortmund"), ("103", "Blumenhaus Thelen", "Bonn")], [80, 170, 85], hl_cols=(0,), hcol=BLAU, mono_cols=(0,))
     b.append(t(560, 194, "rechnung", 14, weight=700, mono=True))
     b += grid(560, 202, ["rechnungsnr", "kundennr"], [("1001", "101"), ("1003", "101"), ("1006", "101"), ("1002", "102"), ("1004", "103")], [110, 90], hl_cols=(1,), hcol=GELB, mono_cols=(0, 1))
     b.append(t(790, 240, "Der Ort steht", 13, fill="#4a5568"))

@@ -45,19 +45,19 @@ window.CONTENT["12.2-D"] = {
 "rows": [
 [
 "101",
-"Bäckerei Sonnenschein",
+"Bäckerei Schmitz",
 "50667",
 "Köln"
 ],
 [
 "102",
-"Zweirad Kettenblatt",
+"Zweirad Brenner",
 "44135",
 "Dortmund"
 ],
 [
 "103",
-"Blumenhaus Tulpe",
+"Blumenhaus Thelen",
 "53111",
 "Bonn"
 ],
