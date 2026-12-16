@@ -296,6 +296,8 @@
       if (st === "input") { this.status("wartet auf Eingabe"); var row = this.root.querySelector(".jl-inrow"); row.hidden = false; var inp = row.querySelector("input"); setTimeout(function () { inp.focus(); }, 0); this.pendMode = mode; if (this.dbg) this.showDebug(); return; }
       if (st === "dialog") { this.status("Dialogfenster offen"); this.pendMode = mode; this.dialog(run.dlg); return; }
       if (st === "sleep") { this.timer = setTimeout(function () { run.state = "ready"; self.pump(mode); }, Math.min(3000, run.sleepMs || 0)); return; }
+      // Schritte in unsichtbaren Klassen (Musterlösung im Hintergrund) nicht anzeigen: gleich wieder heraus
+      if (st === "paused" && run.why === "step" && this.inHidden()) { this.timer = setTimeout(function () { self.pump("out"); }, 0); return; }
       if (st === "paused") {
         if (run.why === "limit") {
           this.status("läuft sehr lange");
@@ -337,6 +339,11 @@
     a_cont: function () { if (!this.run) return; this.msg(null); this.pump("run"); },
     step: function (mode) { if (!this.run || this.run.state === "input" || this.run.state === "dialog") return; this.pump(mode); },
     // ---- Debugger-Ansicht ----
+    inHidden: function () {
+      var st = this.run && this.run.m.stack, top = st && st[st.length - 1]; if (!top) return false;
+      var pos = this.mapLine(top.file, top.line), f = this.files.filter(function (x) { return x.name === pos.file; })[0];
+      return !!(f && f.hidden);
+    },
     showDebug: function () {
       var run = this.run; if (!run) return;
       var m = run.m, st = m.stack, top = st[st.length - 1], self = this;
