@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M17": {
+  "12.1-E17": {
     S: ["Die wheresoft GmbH hat zwei Arten von Kunden. Firmenkunden haben ein Zahlungsziel in Tagen. Privatkunden können den Newsletter bekommen. Beide haben Kundennummer, Name und Ort. Ein Kollege hat zwei getrennte Klassen geschrieben. Dabei hat er die Hälfte des Codes kopiert. Dann sollte sich die Anzeige ändern. Er musste alles an zwei Stellen ändern – und hat eine Stelle vergessen.",
         "Die wheresoft GmbH unterscheidet Firmenkunden (mit Zahlungsziel in Tagen) und Privatkunden (mit Newsletter-Abonnement); Kundennummer, Name und Ort sind gemeinsam. Zwei unabhängige Klassen führten zu redundantem Code und bei einer Änderung der Anzeige zu inkonsistenten Ständen. Die Lösung ist eine Generalisierung in eine gemeinsame Oberklasse."],
     Z: ["Am Ende der Stunde können Sie gleiche Attribute und Methoden in einer Oberklasse sammeln, Unterklassen mit extends bilden und die Vererbung im Klassendiagramm zeichnen.",
@@ -27,7 +27,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Ergänzen Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(). Für f1 soll sie ausgeben: „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“",
          "Implementieren Sie in der Klasse Firmenkunde die Methode zeigeZahlungsinfo(), die für f1 „Bäckerei Sonnenschein zahlt innerhalb von 30 Tagen.“ ausgibt; den Namen erhält sie über den geerbten Getter."]
   },
-  "12.1-M18": {
+  "12.1-E18": {
     S: ["Durch die Vererbung spart die wheresoft GmbH viel Code. Zwei Wünsche sind noch offen. Erstens: Bei einem Firmenkunden soll anzeigen() auch das Zahlungsziel zeigen. Zweitens: Firmenkunden bekommen 5 Prozent Rabatt, Privatkunden 2 Prozent. Jede Kundenart soll ihren Rabatt selbst ausrechnen. Und noch etwas: Einen Kunden, der weder Firmen- noch Privatkunde ist, gibt es gar nicht.",
         "Die Vererbung reduziert Redundanz, zwei Anforderungen sind jedoch offen: anzeigen() soll bei Firmenkunden zusätzlich das Zahlungsziel ausgeben, und der Rabatt (Firmenkunden 5 Prozent, Privatkunden 2 Prozent) soll von jeder Unterklasse selbst berechnet werden. Zudem existieren keine Kunden, die weder Firmen- noch Privatkunde sind; die Oberklasse ist daher abstrakt."],
     Z: ["Am Ende der Stunde können Sie geerbte Methoden neu schreiben (überschreiben), abstrakte Klassen und Methoden benutzen und Objekte verschiedener Unterklassen zusammen in einer Liste bearbeiten.",
@@ -51,7 +51,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Später kommt vielleicht eine vierte Kundenart dazu. Welchen Vorteil hat dann die abstrakte Methode berechneRabatt? Erklären Sie mit eigenen Worten.",
          "Erläutern Sie den Vorteil der abstrakten Methode berechneRabatt für die Erweiterbarkeit um eine vierte Kundenart."]
   },
-  "12.1-M19": {
+  "12.1-E19": {
     S: ["Eine neue Mitarbeiterin tippt bei der Menge aus Versehen „zwölf“ statt 12 ein. Das Programm stürzt mit einer roten Fehlermeldung ab. Alle Eingaben sind weg. Ein gutes Programm darf bei einem Tippfehler nicht abstürzen. Es soll den Fehler merken und freundlich um eine neue Eingabe bitten.",
         "Bei der Eingabe „zwölf“ statt 12 bricht das Programm mit einer Ausnahme ab; bisherige Eingaben gehen verloren. Ein robustes Programm fängt solche Eingabefehler ab und fordert eine erneute Eingabe an, statt abzustürzen."],
     Z: ["Am Ende der Stunde können Sie Eingabefehler mit try und catch abfangen und eine Eingabe so lange wiederholen lassen, bis sie stimmt.",
@@ -77,7 +77,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Eine Menge von 0 oder -5 ist eine ganze Zahl. Sinnvoll ist sie aber nicht. Erweitern Sie das Programm Mengeneingabe. Die Schleife hört erst auf, wenn die Zahl größer als 0 ist. Bei 0 oder einer Zahl unter 0 erscheint „Fehler: Die Menge muss größer als 0 sein.“",
          "Mengen wie 0 oder -5 sind syntaktisch gültige int-Werte, fachlich aber unzulässig. Erweitern Sie Mengeneingabe um eine Plausibilitätsprüfung: Die Schleife terminiert erst bei einer ganzen Zahl größer als 0; andernfalls erscheint „Fehler: Die Menge muss größer als 0 sein.“"]
   },
-  "12.1-M20": {
+  "12.1-E20": {
     S: ["Die Buchhaltung arbeitet nicht gern im Terminalfenster. Sie will Fenster mit Eingabefeldern, einer Auswahlliste und Knöpfen. So kennt sie es von anderen Programmen. Der Rabattrechner soll ein kleines Fenster werden.",
         "Die Buchhaltung wünscht statt der Konsolenanwendung eine grafische Benutzeroberfläche mit Eingabefeldern, Auswahlliste (Combobox) und Schaltflächen. Der Rabattrechner wird als Fensteranwendung umgesetzt."],
     Z: ["Am Ende der Stunde können Sie kleine Dialogfenster für Eingaben und Meldungen benutzen, ein einfaches Fenster mit Auswahlliste und Knopf lesen und ändern und erklären, was Ereignissteuerung heißt.",

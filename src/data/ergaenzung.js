@@ -1,7 +1,7 @@
 /* Ergänzungen zu übernommenen Blättern (Dezember 2026): switch-case, do-while, CREATE DATABASE, Konsistenz.
    Werden beim ersten Öffnen des Blatts eingefügt (app.js, applyErg). Die übernommenen Dateien bleiben unverändert. */
 window.ERGAENZUNG = {
-  "12.1-M11": {
+  "12.1-E11": {
     info: [{ after: 0, sec: { title: "Mehrere feste Fälle mit switch-case", blocks: [
       { t: "p", x: "Im Menü wird **ein** Wert mit mehreren festen Fällen verglichen: 1, 2 oder 3. Dafür gibt es `switch-case`." },
       { t: "code", title: "Menü", code: "int auswahl = 2;\nswitch (auswahl) {\n    case 1:\n        System.out.println(\"Neue Rechnung\");\n        break;\n    case 2:\n        System.out.println(\"Rechnungen anzeigen\");\n        break;\n    case 3:\n        System.out.println(\"Beenden\");\n        break;\n    default:\n        System.out.println(\"Ungültige Auswahl\");\n}", out: "Rechnungen anzeigen" },
@@ -17,7 +17,7 @@ window.ERGAENZUNG = {
       solution: [{ t: "p", x: "a) auswahl, case, break, default. b) Ungültige Auswahl. c) else if: switch-case vergleicht nur mit festen Werten, nicht mit Bereichen wie „mindestens 1000“." }] } }],
     quiz: [{ type: "mc", q: "Was passiert, wenn in einem case das `break` fehlt?", opts: ["Der nächste Fall wird auch ausgeführt.", "Das Programm stürzt ab.", "Der switch wird übersprungen.", "Nichts."], a: [0], expl: "Ohne break läuft das Programm in den nächsten Fall weiter." }]
   },
-  "12.1-M12": {
+  "12.1-E12": {
     info: [{ after: 4, sec: { title: "Erst tun, dann prüfen: do-while", blocks: [
       { t: "p", x: "Das Menü soll **mindestens einmal** erscheinen. Bei `while` braucht man dafür einen künstlichen Startwert (`auswahl = 0`). Mit `do-while` wird der Block zuerst ausgeführt, die Bedingung wird erst danach geprüft." },
       { t: "code", title: "Menü mit do-while", code: "Scanner scanner = new Scanner(System.in);\nint auswahl;\ndo {\n    System.out.println(\"1 = Rechnung anzeigen, 5 = Beenden\");\n    auswahl = scanner.nextInt();\n    if (auswahl == 1) {\n        System.out.println(\"Rechnung wird angezeigt.\");\n    }\n} while (auswahl != 5);\nSystem.out.println(\"Programm beendet.\");", out: "1 = Rechnung anzeigen, 5 = Beenden\n> 1\nRechnung wird angezeigt.\n1 = Rechnung anzeigen, 5 = Beenden\n> 5\nProgramm beendet." },
@@ -32,7 +32,7 @@ window.ERGAENZUNG = {
       solution: [{ t: "p", x: "a) do, while, != b) einmal c) Das Menü muss mindestens einmal erscheinen, bevor die Auswahl geprüft werden kann." }] } }],
     quiz: [{ type: "mc", q: "Wie oft läuft eine do-while-Schleife mindestens?", opts: ["gar nicht", "einmal", "zweimal", "das hängt von der Bedingung ab"], a: [1], expl: "Die Bedingung wird erst nach dem ersten Durchlauf geprüft." }]
   },
-  "12.2-M07": {
+  "12.2-E07": {
     info: [{ after: 1, sec: { title: "Die Datenbank anlegen: CREATE DATABASE", blocks: [
       { t: "p", x: "Bevor es Tabellen gibt, braucht es die Datenbank selbst. In MySQL oder MariaDB legt man sie so an und wählt sie aus:" },
       { t: "code", code: "CREATE DATABASE wheresoft;\nUSE wheresoft;" },
@@ -43,7 +43,7 @@ window.ERGAENZUNG = {
       hints: ["Erst die Datenbank, dann die Tabellen. Eine Tabelle mit Fremdschlüssel braucht die Tabelle, auf die sie verweist."],
       solution: [{ t: "p", x: "CREATE DATABASE – USE – CREATE TABLE kunde – CREATE TABLE rechnung." }] } }]
   },
-  "12.2-M01": {
+  "12.2-E01": {
     info: [{ after: 1, sec: { title: "Konsistenz: Daten ohne Widerspruch", blocks: [
       { t: "p", x: "Ändert eine Kollegin den Ort der Bäckerei Sonnenschein nur in einer von drei Zeilen, widersprechen sich die Daten: Welcher Ort stimmt? Solche Daten nennt man **inkonsistent**." },
       { t: "ul", items: ["**[[Redundanz]]:** Dieselbe Angabe ist mehrfach gespeichert.", "**[[Inkonsistenz]]:** Gespeicherte Daten widersprechen sich.", "**[[Konsistenz]]:** Die Daten sind widerspruchsfrei.", "Redundanz ist die Ursache, Inkonsistenz die Folge."] },

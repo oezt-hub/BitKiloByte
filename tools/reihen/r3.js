@@ -32,7 +32,7 @@ module.exports = function (H) {
   const sheets = {}, blatt = {};
 
   /* ===================== M10 if und else ===================== */
-  sheets["12.1-M10"] = [{
+  sheets["12.1-E10"] = [{
     situation: "Ab 1000 Euro gibt es Rabatt – aber nur dann.",
     ziel: { e: "Am Ende der Stunde gibt Ihr Angebot ab 1000 Euro automatisch 3 % Rabatt.", s: "Am Ende der Stunde können Sie mit if und else eine Rabattregel programmieren, als Struktogramm darstellen und mit Grenzwerten testen.", f: "Am Ende der Stunde können Sie Verzweigungen mit if und else implementieren, im Struktogramm modellieren und mit Grenzwertanalyse testen." },
     ichkann: ["Ich kann eine [[Verzweigung]] mit if und else schreiben.", "Ich kann Vergleichsoperatoren richtig benutzen (zum Beispiel >= und ==).", "Ich kann eine Verzweigung als [[Struktogramm]] darstellen und mit Grenzwerten testen."],
@@ -94,7 +94,7 @@ module.exports = function (H) {
     "Semikolon nach if (…). = statt ==. > statt >= (Grenzfall 1000). else mit Bedingung. Testfälle ohne Grenzwerte.", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-angebote“ – darin entsteht die ganze Reihe." })];
 
   /* ===================== M11 else if und switch-case ===================== */
-  sheets["12.1-M11"] = [{
+  sheets["12.1-E11"] = [{
     situation: "Die Rabattstaffel hat mehr als zwei Stufen.",
     ziel: { e: "Am Ende der Stunde berechnet Ihr Angebot den Rabatt nach der ganzen Staffel und nach der Kundengruppe.", s: "Am Ende der Stunde können Sie mehrere Fälle mit else if und switch-case unterscheiden und Texte richtig vergleichen.", f: "Am Ende der Stunde können Sie Mehrfachverzweigungen mit else if und switch-case implementieren, die Reihenfolge der Bedingungen begründen und Strings mit equals vergleichen." },
     ichkann: ["Ich kann mehrere Fälle mit else if unterscheiden und die richtige Reihenfolge wählen.", "Ich kann eine [[switch-case|Mehrfachauswahl mit switch]] schreiben (case, break, default).", "Ich kann erklären, warum man Texte mit equals vergleicht."],
@@ -155,7 +155,7 @@ module.exports = function (H) {
     "Falsche Reihenfolge der Grenzen. break vergessen. Doppelpunkt nach case vergessen. Strings mit == verglichen. Konstruktor geändert, aber Aufrufe in AngebotTest nicht angepasst.")];
 
   /* ===================== M12 while und do-while ===================== */
-  sheets["12.1-M12"] = [{
+  sheets["12.1-E12"] = [{
     situation: "Das Menü soll immer wiederkommen.",
     ziel: { e: "Am Ende der Stunde hat Ihr Angebotsrechner ein Menü. Es kommt immer wieder, bis man 0 tippt.", s: "Am Ende der Stunde können Sie mit do-while ein Menü wiederholen und mit while falsche Eingaben abfangen.", f: "Am Ende der Stunde können Sie fuß- und kopfgesteuerte Schleifen implementieren, unterscheiden und gegen Endlosschleifen absichern." },
     ichkann: ["Ich kann ein Menü mit [[do-while]] wiederholen.", "Ich kann mit einer while-Schleife eine Eingabe so lange abfragen, bis sie stimmt.", "Ich kann kopf- und fußgesteuerte Schleifen unterscheiden."],
@@ -214,7 +214,7 @@ module.exports = function (H) {
     "Semikolon nach do-while vergessen bzw. fälschlich nach while-Kopf gesetzt. wahl im Block deklariert. Endlosschleife, weil netto nicht neu eingelesen wird – Stoppen in BlueJ zeigen. Zähler/Summe in der Schleife mit 0 begonnen.")];
 
   /* ===================== M12b for ===================== */
-  sheets["12.1-M12b"] = [{
+  sheets["12.1-E12b"] = [{
     situation: "Die Bäckerei möchte in Monatsraten zahlen.",
     ziel: { e: "Am Ende der Stunde zeigt Ihr Angebot einen Ratenplan für mehrere Monate an.", s: "Am Ende der Stunde können Sie mit der Zählschleife for einen Ratenplan ausgeben und das Menü mit switch um diese Funktion erweitern.", f: "Am Ende der Stunde können Sie Zählschleifen implementieren, Schleifenköpfe analysieren und die passende Schleifenart begründet auswählen." },
     ichkann: ["Ich kann den Kopf einer [[for-Schleife]] lesen: Start, Bedingung, Schritt.", "Ich kann mit for einen Ratenplan ausgeben.", "Ich kann begründen, wann for und wann while passt."],
@@ -324,13 +324,13 @@ module.exports = function (H) {
     problem: ["Wie trifft ein Programm Entscheidungen und wiederholt Abläufe?", "Wie kann ein Programm je nach Betrag und Kunde richtig entscheiden und Abläufe wiederholen?", "Wie werden Entscheidungs- und Wiederholungsstrukturen zur Umsetzung von Geschäftsregeln eingesetzt?"],
     auftrag: ["Sie bauen den Angebotsrechner in vier Schritten: Rabattregel, Staffel, Menü, Ratenplan. Dann prüft Herr Wolff ihn.", "Entwickeln Sie den Angebotsrechner in vier Schritten: Rabattregel mit if, Staffel und Kundengruppen, Menü mit Eingabeprüfung, Ratenplan. Zum Schluss nimmt Herr Wolff ihn mit Grenzwerttests ab.", "Implementieren Sie den Angebotsrechner (Verzweigungen, Mehrfachauswahl, kopf- und fußgesteuerte Schleifen, Zählschleife) und übergeben Sie ihn nach Grenzwerttests zur Abnahme."],
     fertig: [
-      { id: "12.1-M10", t: "Ab 1000 Euro gibt es 3 % – getestet an der Grenze." },
-      { id: "12.1-M11", t: "Die ganze Staffel und die Kundengruppen werden richtig angewendet." },
-      { id: "12.1-M12", t: "Ein Menü wiederholt sich; falsche Beträge werden neu abgefragt." },
-      { id: "12.1-M12b", t: "Der Angebotsrechner zeigt einen Ratenplan." },
+      { id: "12.1-E10", t: "Ab 1000 Euro gibt es 3 % – getestet an der Grenze." },
+      { id: "12.1-E11", t: "Die ganze Staffel und die Kundengruppen werden richtig angewendet." },
+      { id: "12.1-E12", t: "Ein Menü wiederholt sich; falsche Beträge werden neu abgefragt." },
+      { id: "12.1-E12b", t: "Der Angebotsrechner zeigt einen Ratenplan." },
       { id: "12.1-A3", t: "Herr Wolff hat den Angebotsrechner abgenommen." }]
   };
-  blatt["12.1-M10"] = {
+  blatt["12.1-E10"] = {
     tls: ["Frau Seidel zeigt Ihnen das Angebot für das Café Morgenrot. Es hat genau 1000 Euro. Rabatt: 0 Euro. „Ich dachte, ab heißt über“, sagt sie. Heute bauen Sie die erste Regel in den Rechner ein: Ab 1000 Euro gibt es 3 % Rabatt. Das Programm muss also entscheiden.",
       "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe „ab 1000“ als „über 1000“ gelesen“, gibt sie zu. Heute bauen Sie die erste Regel in den Angebotsrechner ein: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Dafür muss das Programm eine **Entscheidung** treffen – und genau an der Grenze richtig liegen.",
       "Das Angebot an das Café Morgenrot (exakt 1000 €) wurde fälschlich ohne Rabatt erstellt. Heute wird die Grundregel „ab 1000 € netto 3 % Rabatt“ als Verzweigung implementiert und an der Grenze getestet."],
@@ -344,7 +344,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "public void setMenge(int menge)\n{\n    if (menge > 0)\n    {\n        this.menge = menge;\n    }\n}", q: "Was passiert bei setMenge(0) und bei setMenge(5)?", a: "Bei 0 ist die Bedingung falsch – nichts wird gespeichert. Bei 5 ist sie wahr – die Menge wird 5." }
   };
-  blatt["12.1-M11"] = {
+  blatt["12.1-E11"] = {
     tls: ["Die Regel aus Stunde 1 klappt. Aber die Staffel hat mehr Stufen: 2 %, 3 % und 5 %. Und Stammkunden bekommen einen Prozentpunkt mehr. Das hat bei Zweirad Kettenblatt gefehlt. Heute kann Ihr Rechner viele Fälle unterscheiden.",
       "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Kettenblatt zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Heute lernt der Angebotsrechner, **mehrere Fälle** zu unterscheiden.",
       "Die Rabattstaffel umfasst vier Stufen und einen gruppenabhängigen Zuschlag; beim Stammkunden Zweirad Kettenblatt wurde dieser vergessen. Heute werden Mehrfachverzweigungen implementiert."],
@@ -358,7 +358,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "if (netto >= 1000)\n{\n    return 3;\n}\nelse\n{\n    return 0;\n}", q: "Was liefert der Code für 1000 und für 999.99?", a: "Für 1000 die 3 (>= schließt die Grenze ein), für 999.99 die 0." }
   };
-  blatt["12.1-M12"] = {
+  blatt["12.1-E12"] = {
     tls: ["Frau Seidel arbeitet jetzt mit dem Rechner. Aber für jedes Angebot startet sie das Programm neu. Und einmal hat sie aus Versehen −50 eingetippt. Sie wünscht sich ein Menü. Es soll immer wiederkommen. Und falsche Beträge soll es nicht annehmen.",
       "Frau Seidel nutzt den Angebotsrechner inzwischen täglich. Doch für jedes Angebot muss sie das Programm neu starten – bei zwanzig Angeboten am Tag lästig. Außerdem hat sie neulich versehentlich −50 eingetippt, und das Programm hat ein unsinniges Angebot berechnet. Sie wünscht sich ein **Menü**, das immer wiederkommt, und eine Eingabe, die falsche Beträge gar nicht erst annimmt.",
       "Der Angebotsrechner muss bislang für jedes Angebot neu gestartet werden und akzeptiert ungültige Beträge. Gefordert sind ein wiederholbares Menü und eine Eingabevalidierung."],
@@ -372,7 +372,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "switch (gruppe)\n{\n    case \"S\":\n        prozent = prozent + 1;\n        break;\n    case \"G\":\n        prozent = prozent + 2;\n        break;\n    default:\n        break;\n}", q: "Was passiert bei gruppe = \"S\", wenn das erste break fehlt?", a: "Die Ausführung läuft in den Fall G weiter: Es kommen 1 + 2 = 3 Prozentpunkte dazu statt 1." }
   };
-  blatt["12.1-M12b"] = {
+  blatt["12.1-E12b"] = {
     tls: ["Die Bäckerei Sonnenschein ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
       "Die Bäckerei Sonnenschein möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
       "Für Ratenzahlungen soll der Angebotsrechner einen Ratenplan für eine vorgegebene Zahl von Monaten ausgeben. Die Anzahl der Wiederholungen ist vorab bekannt."],

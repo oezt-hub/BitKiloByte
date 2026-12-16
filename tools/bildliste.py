@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt die Liste der Bildaufträge als Word-Datei (src/downloads/Bildauftraege.docx).
 Jeder Auftrag hat eine feste Bild-ID. Das fertige Bild wird unter genau dieser ID gespeichert
-(z. B. IMG-12.2-M09-01.png) und in den Ordner img/ gelegt – die Plattform setzt es dann selbst ein."""
+(z. B. IMG-12.2-E09-01.png) und in den Ordner img/ gelegt – die Plattform setzt es dann selbst ein."""
 import json, subprocess, sys
 from pathlib import Path
 from docx import Document
@@ -57,7 +57,7 @@ def main():
     p = doc.add_paragraph()
     p.add_run("So geht es: ").bold = True
     p.add_run("Kopieren Sie den Prompt in ein Bildwerkzeug Ihrer Wahl. Speichern Sie das Ergebnis unter seiner Bild-ID, "
-              "zum Beispiel IMG-12.2-M09-01.png (erlaubt sind .png, .jpg und .webp, mindestens 1600 × 900 Pixel). "
+              "zum Beispiel IMG-12.2-E09-01.png (erlaubt sind .png, .jpg und .webp, mindestens 1600 × 900 Pixel). "
               "Geben Sie die Bilder mit ihren IDs zurück oder legen Sie sie selbst in den Ordner img/ der Plattform. "
               "Die Plattform setzt jedes Bild automatisch an die richtige Stelle. Im Bild soll kein Text stehen.")
     doc.add_paragraph(f"{len(prompts)} Aufträge · davon {sum(1 for x in prompts if x['id'] in have)} schon erledigt · Stand: automatisch erzeugt beim Bauen der Plattform.")

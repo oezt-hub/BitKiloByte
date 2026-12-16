@@ -8,7 +8,7 @@ async def main():
         pg.on("pageerror",lambda e: errs.append(str(e)[:150])); pg.on("console",lambda m: cons.append(m.text[:150]) if m.type=="error" else None)
         await pg.goto(ROOT+"#karte"); await pg.wait_for_timeout(800)
         print("Karte:", await pg.evaluate("document.querySelectorAll('main *').length"))
-        await pg.goto(ROOT+"#12.2-M09"); await pg.wait_for_timeout(800)
+        await pg.goto(ROOT+"#12.2-E09"); await pg.wait_for_timeout(800)
         btn=pg.locator("[data-act=runsql]").first
         await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
         await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(2500)

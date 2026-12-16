@@ -7,7 +7,7 @@ async def main():
         pg=await b.new_page(viewport={"width":1536,"height":900})
         await pg.goto(ROOT+"#karte"); await pg.wait_for_timeout(300)
         await pg.evaluate("localStorage.clear(); localStorage.setItem('wi-plattform-v1', JSON.stringify({p:{n:2,s:2,u:2,d:90,t:false},b:{},k:'WG12a',ui:{guide:1}}))")
-        for sid in ["12.1-M05"]:
+        for sid in ["12.1-E05"]:
             await pg.goto(ROOT+"#"+sid); await pg.reload(); await pg.wait_for_timeout(500)
             for sec in ["E","R"]:
                 q=f"section[id='{sid}-{sec}']"

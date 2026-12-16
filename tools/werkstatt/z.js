@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Zusatzreihen Z1 (Vererbung) und Z2 (Fehlerbehandlung und Fenster). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.1-M17": {
+  "12.1-E17": {
     tls: ["Frau Seidel möchte: In der Anzeige soll zuerst die Kundennummer stehen. Ein Kollege ändert die Klasse Firmenkunde. Privatkunde vergisst er. Seitdem sehen die Anzeigen verschieden aus. „Die beiden Klassen sind doch fast gleich“, sagt er. „Warum muss ich alles doppelt ändern?“",
       "Frau Seidel möchte, dass in der Anzeige zuerst die Kundennummer steht. Ein Kollege ändert die Klasse Firmenkunde – und vergisst Privatkunde. Seitdem sehen die Anzeigen unterschiedlich aus. „Die beiden Klassen sind doch zu 80 Prozent gleich“, sagt er. „Warum muss ich alles doppelt ändern?“"],
     frage: ["Firmenkunde und Privatkunde haben fast denselben Code. Wie schreiben wir das Gleiche nur einmal? Und wie behält jede Kundenart ihre Besonderheit?",
@@ -23,7 +23,7 @@ module.exports = {
         "Ihre Idee „das Gemeinsame einmal, das Besondere extra“ heißt **Vererbung**: `public class Firmenkunde extends Kunde`. Die **Oberklasse** `Kunde` enthält, was alle haben; die **Unterklassen** erben es und ergänzen nur ihr Besonderes. `super(…)` ruft den Konstruktor der Oberklasse auf. Im Klassendiagramm zeigt ein Pfeil mit leerem Dreieck auf die Oberklasse."]
     }
   },
-  "12.1-M18": {
+  "12.1-E18": {
     frage: ["Firmenkunden bekommen 3 %. Privatkunden bekommen bei der ersten Bestellung 5 %. Wie fragt Frau Seidel alle Kunden mit derselben Methode – und jeder bekommt seinen richtigen Rabatt?",
       "Firmenkunden bekommen 3 %, Privatkunden bei der ersten Bestellung 5 %. Wie fragt Frau Seidel für alle Kunden einer Liste mit derselben Methode den Rabatt ab – und jeder bekommt trotzdem seinen richtigen?"],
     pw: {
@@ -44,7 +44,7 @@ module.exports = {
         "Ihre Idee „dieselbe Methode, jede Kundenart mit eigener Regel“ heißt **Überschreiben**: Die Unterklasse schreibt eine geerbte Methode neu (`@Override`). Ruft man `k.berechneRabattProzent()` an einem Kunden aus der Liste auf, nimmt Java automatisch die Version der echten Kundenart – das nennt man **Polymorphie**. Soll es „einfach nur Kunde“ nicht geben, macht man die Oberklasse **abstrakt**."]
     }
   },
-  "12.1-M19": {
+  "12.1-E19": {
     tls: ["Sie testen das alte Buchungsprogramm. Sie tippen „drei“ ein. Das Programm bricht mit einer roten Meldung ab. Frau Demir sagt: „Das darf bei unseren Kolleginnen nicht passieren. Die tippen auch mal ‚drei‘.“",
       "Sie testen das alte Buchungsprogramm und tippen „drei“ ein – das Programm bricht mit einer roten Meldung ab. Frau Demir schüttelt den Kopf: „Das darf bei unseren Kolleginnen nicht passieren. Die tippen auch mal ‚drei‘.“"],
     frage: ["Wer „drei“ statt 3 eintippt, bringt das Programm zum Absturz. Wie bleibt das Programm stabil? Und wie hilft es der Person, es richtig zu machen?",
@@ -67,7 +67,7 @@ module.exports = {
         "Ihre Idee „die gefährliche Stelle absichern und bei Fehlern neu fragen“ heißt **Ausnahmebehandlung**: Was schiefgehen kann, steht in `try { … }`. Tritt eine **Exception** auf, springt Java in `catch (NumberFormatException e) { … }` – das Programm läuft weiter. Mit einer `do-while`-Schleife fragt es, bis die Eingabe stimmt."]
     }
   },
-  "12.1-M20": {
+  "12.1-E20": {
     frage: ["Frau Demirs Team will Fenster statt Terminal. Den Kurs soll man aus einer Liste wählen. Wie fragt das Programm in Fenstern? Und was wählt man besser aus, statt es zu tippen?",
       "Frau Demirs Team will Fenster statt Terminal – mit einer Liste, aus der man den Kurs auswählt. Wie fragt das Programm Angaben in Fenstern ab, und welche Angaben wählt man besser aus, statt sie zu tippen?"],
     pw: {

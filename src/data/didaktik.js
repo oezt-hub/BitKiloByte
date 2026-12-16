@@ -71,23 +71,23 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M01",
+     "id": "12.1-E01",
      "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ."
     },
     {
-     "id": "12.1-M02",
+     "id": "12.1-E02",
      "t": "Die Klasse speichert Nummer, Kunde, Nettobetrag und ob bezahlt ist."
     },
     {
-     "id": "12.1-M03",
+     "id": "12.1-E03",
      "t": "Ein Programm zeigt eine Rechnung mit Netto und Brutto an."
     },
     {
-     "id": "12.1-M04",
+     "id": "12.1-E04",
      "t": "Herr Brandt kann den Nettobetrag selbst eintippen."
     },
     {
-     "id": "12.1-M05",
+     "id": "12.1-E05",
      "t": "Mehrere Rechnungen sind eigene Objekte mit eigenen Werten."
     },
     {
@@ -160,15 +160,15 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M07",
+     "id": "12.1-E07",
      "t": "Jede Position zeigt sich mit anzeigen() selbst an."
     },
     {
-     "id": "12.1-M08",
+     "id": "12.1-E08",
      "t": "Methoden berechnen Netto, Brutto und Rabatt jeder Position."
     },
     {
-     "id": "12.1-M09",
+     "id": "12.1-E09",
      "t": "Menge und Preis sind geschützt; falsche Werte werden abgelehnt."
     },
     {
@@ -249,19 +249,19 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M10",
+     "id": "12.1-E10",
      "t": "Ab 1000 Euro gibt es 3 % – getestet an der Grenze."
     },
     {
-     "id": "12.1-M11",
+     "id": "12.1-E11",
      "t": "Die ganze Staffel und die Kundengruppen werden richtig angewendet."
     },
     {
-     "id": "12.1-M12",
+     "id": "12.1-E12",
      "t": "Ein Menü wiederholt sich; falsche Beträge werden neu abgefragt."
     },
     {
-     "id": "12.1-M12b",
+     "id": "12.1-E12b",
      "t": "Der Angebotsrechner zeigt einen Ratenplan."
     },
     {
@@ -356,19 +356,19 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M13",
+     "id": "12.1-E13",
      "t": "Jede Rechnung kennt ihren Kunden."
     },
     {
-     "id": "12.1-M21",
+     "id": "12.1-E21",
      "t": "Offene Beträge eines Kunden lassen sich im Array auswerten."
     },
     {
-     "id": "12.1-M15",
+     "id": "12.1-E15",
      "t": "Das Rechnungsbuch sammelt Rechnungen und summiert die offenen."
     },
     {
-     "id": "12.1-M16",
+     "id": "12.1-E16",
      "t": "Zahlungen werden über die Nummer eingetragen; die Mahnliste stimmt."
     },
     {
@@ -376,7 +376,7 @@ window.DIDAKTIK = {
      "t": "Frau Krüger hat das Rechnungsbuch abgenommen."
     },
     {
-     "id": "12.1-M14",
+     "id": "12.1-E14",
      "t": "Der Ablauf ist als Sequenzdiagramm dokumentiert (Vertiefung)."
     }
    ]
@@ -414,11 +414,11 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M17",
+     "id": "12.1-E17",
      "t": "Firmenkunde und Privatkunde erben von Kunde."
     },
     {
-     "id": "12.1-M18",
+     "id": "12.1-E18",
      "t": "Jede Kundenart berechnet ihren Rabatt selbst; eine Liste verarbeitet alle."
     }
    ]
@@ -456,11 +456,11 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.1-M19",
+     "id": "12.1-E19",
      "t": "Tippfehler werden abgefangen; das Programm fragt erneut."
     },
     {
-     "id": "12.1-M20",
+     "id": "12.1-E20",
      "t": "Die Buchung läuft über Fenster mit Auswahlliste."
     }
    ]
@@ -541,23 +541,23 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.2-M01",
+     "id": "12.2-E01",
      "t": "Die Liste ist in Tabellen zerlegt; Redundanz und ihre Folgen sind erklärt."
     },
     {
-     "id": "12.2-M02",
+     "id": "12.2-E02",
      "t": "Ein ER-Diagramm zeigt Kunde und Rechnung mit 1:n."
     },
     {
-     "id": "12.2-M03",
+     "id": "12.2-E03",
      "t": "Das ER-Modell enthält Rechnung und Artikel mit n:m und der Menge."
     },
     {
-     "id": "12.2-M04",
+     "id": "12.2-E04",
      "t": "Das Relationenmodell mit Primär- und Fremdschlüsseln steht."
     },
     {
-     "id": "12.2-M05",
+     "id": "12.2-E05",
      "t": "Alle Tabellen sind in der dritten Normalform."
     },
     {
@@ -604,19 +604,19 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.2-M07",
+     "id": "12.2-E07",
      "t": "Datenbank und Tabellen sind mit allen Schlüsseln angelegt."
     },
     {
-     "id": "12.2-M08",
+     "id": "12.2-E08",
      "t": "Daten werden eingefügt, geändert und gelöscht – die Schlüssel schützen."
     },
     {
-     "id": "12.2-M09",
+     "id": "12.2-E09",
      "t": "Abfragen beantworten die Fragen der Abteilungen."
     },
     {
-     "id": "12.2-M10",
+     "id": "12.2-E10",
      "t": "Ergebnisse sind sortiert und gezielt gesucht."
     },
     {
@@ -661,19 +661,19 @@ window.DIDAKTIK = {
    ],
    "fertig": [
     {
-     "id": "12.2-M11",
+     "id": "12.2-E11",
      "t": "Kennzahlen wie Anzahl, Summe und Durchschnitt stehen."
     },
     {
-     "id": "12.2-M12",
+     "id": "12.2-E12",
      "t": "Kennzahlen je Kunde und je Kategorie stehen."
     },
     {
-     "id": "12.2-M13",
+     "id": "12.2-E13",
      "t": "Offene Rechnungen werden mit Firmenname angezeigt."
     },
     {
-     "id": "12.2-M14",
+     "id": "12.2-E14",
      "t": "Kunden ohne Rechnung werden gefunden."
     },
     {
@@ -684,7 +684,7 @@ window.DIDAKTIK = {
   }
  },
  "blatt": {
-  "12.1-M01": {
+  "12.1-E01": {
    "tls": [
     "Montagmorgen in der Entwicklung. Frau Petersen legt Ihnen drei Rechnungen hin: an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. „Wir brauchen ein Programm für alle unsere Rechnungen“, sagt sie. „Heute sind es drei. Nächstes Jahr sind es Hunderte. Und jede sieht etwas anders aus.“ Bevor jemand Code schreibt, soll das Team klären: Wie beschreibt man eine Rechnung im Programm? Die Beschreibung soll das ganze Team lesen können.",
     "Montagmorgen in der Entwicklung: Frau Petersen legt Ihnen drei Rechnungen aus dem letzten Monat auf den Tisch – an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. „Wir brauchen ein Programm, das alle unsere Rechnungen verwalten kann“, sagt sie. „Heute sind es drei, nächstes Jahr Hunderte – und jede sieht ein bisschen anders aus.“ Bevor eine Zeile Code entsteht, soll das Team klären, wie man eine Rechnung im Programm beschreibt, und zwar so, dass alle im Team diese Beschreibung lesen können."
@@ -855,7 +855,7 @@ window.DIDAKTIK = {
     ]
    }
   },
-  "12.1-M02": {
+  "12.1-E02": {
    "tls": [
     "Frau Petersen findet Ihr Klassendiagramm gut. Jetzt soll es genau werden. Herr Brandt hat eine Notiz geschrieben. Darin steht, was die Klasse speichern muss. Für den Computer gibt es verschiedene Arten von Werten: ganze Zahlen, Kommazahlen, Text und ja oder nein. Mit Zahlen kann der Computer rechnen. Mit Text kann er nicht rechnen. Sie wählen für jede Angabe die passende Art. Diese Art heißt **Datentyp**. Ist der Datentyp falsch, rechnet das Programm später nicht richtig.",
     "Ihr Klassendiagramm kommt bei Frau Petersen gut an. „Jetzt wird es genau“, sagt sie und leitet Ihnen eine Notiz von Herrn Brandt weiter. Darin steht, welche Angaben die Klasse speichern muss und wie diese Angaben aussehen. Für den Computer ist das ein wichtiger Unterschied: Mit einer ganzen Zahl oder einer Kommazahl kann er rechnen, mit einem Text nicht, und manche Angaben kennen nur „ja“ oder „nein“. Wählen Sie für jede Angabe den passenden **Datentyp** und legen Sie die Attribute in der Klasse an – sonst rechnet das Programm später falsch oder gar nicht.",
@@ -980,7 +980,7 @@ window.DIDAKTIK = {
     "a": "Die Datei heißt `Rechnung.java`. Die Klasse ist ein leerer Bauplan: Es fehlen die Attribute nummer, kunde, netto und bezahlt."
    }
   },
-  "12.1-M03": {
+  "12.1-E03": {
    "tls": [
     "Die Klasse speichert jetzt alle Angaben. Aber Herr Brandt sieht nichts davon. Er kommt in die Entwicklung und fragt: „Wo ist denn meine Rechnung?“ Er hat aufgemalt, wie die Anzeige aussehen soll. Das Brutto ist ihm besonders wichtig. Dort hat er bisher die meisten Fehler gemacht. Ein Java-Programm braucht einen festen Startpunkt. Von dort aus soll es die Rechnung anzeigen. Das Brutto soll das Programm selbst ausrechnen.",
     "Die Klasse kann jetzt alle Angaben speichern – nur sieht Herr Brandt davon nichts. „Und wo ist meine Rechnung?“, fragt er, als er in die Entwicklung kommt. Er hat skizziert, wie die Anzeige aussehen soll. Am wichtigsten ist ihm der Bruttobetrag, denn genau dort sind bisher die meisten Fehler passiert. Damit ein Java-Programm überhaupt startet, braucht es einen festen Startpunkt. Von dort aus soll das Programm die Rechnung im Terminal anzeigen und den Bruttobetrag selbst ausrechnen.",
@@ -1100,7 +1100,7 @@ window.DIDAKTIK = {
     "a": "Alle Attribute sind `private`. nummer ist eine ganze Zahl (int), kunde ein Text (String), netto eine Kommazahl (double), bezahlt ja/nein (boolean). Startwerte ohne Zuweisung: 0, null, 0.0, false."
    }
   },
-  "12.1-M04": {
+  "12.1-E04": {
    "tls": [
     "Herr Brandt testet das Programm. Er ist zufrieden. Aber dann kommt die nächste Rechnung. Er schreibt eine E-Mail: Für jede neue Rechnung muss jemand den Betrag im Code ändern. Das geht so nicht. Herr Brandt will das Programm starten und den Betrag selbst eintippen. Dann will er sofort das Brutto sehen. Ein Programm kann Eingaben von der Tastatur lesen. Dafür braucht es ein Werkzeug. Java bringt dieses Werkzeug schon mit. Die Zeilen dafür müssen Sie nicht auswendig können. Sie sollen aber verstehen, was jede Zeile macht.",
     "Herr Brandt hat das Programm getestet und ist zufrieden – bis zur nächsten Rechnung. In einer E-Mail beschwert er sich: Für jeden neuen Betrag muss jemand aus der Entwicklung den Code ändern. Er möchte das Programm einfach starten, den Nettobetrag eintippen und sofort das Brutto sehen. Damit ein Programm während des Laufens etwas von der Tastatur lesen kann, braucht es ein Werkzeug, das Java schon mitbringt. Die Zeilen dafür müssen Sie nicht auswendig können, aber Sie sollten verstehen, was jede Zeile tut.",
@@ -1233,7 +1233,7 @@ window.DIDAKTIK = {
     "a": "Ausgabe: `Brutto: 238.0 Euro`. 200.0 · 1.19 = 238.0; danach werden Text, Wert und „ Euro“ aneinandergehängt."
    }
   },
-  "12.1-M05": {
+  "12.1-E05": {
    "tls": [
     "Herr Brandt kann jetzt Beträge eintippen. Aber das Programm kennt immer nur eine Rechnung. Im November hat die wheresoft GmbH 23 Rechnungen geschrieben. Jede hat eine eigene Nummer, einen eigenen Kunden und einen eigenen Betrag. Frau Petersen zeigt Ihnen einen Auszug aus der Liste. „Aus unserem Bauplan sollen jetzt echte Rechnungen werden“, sagt sie. „Letzte Woche fehlte im Test bei einer Rechnung die Nummer. Das darf in der Buchhaltung nicht passieren.“",
     "Herr Brandt kann jetzt Beträge eintippen, doch das Programm kennt immer nur eine einzige Rechnung. Im November hat die wheresoft GmbH 23 Rechnungen geschrieben – jede mit eigener Nummer, eigenem Kunden und eigenem Betrag. Frau Petersen zeigt Ihnen einen Auszug aus der Liste. „Aus unserem Bauplan sollen jetzt echte Rechnungen entstehen“, sagt sie. „Letzte Woche fehlte im Test bei einer Rechnung die Nummer – so etwas darf in der Buchhaltung nicht passieren.“"
@@ -1433,7 +1433,7 @@ window.DIDAKTIK = {
     "a": "Mit `new` entsteht ein neues Objekt der Klasse Rechnung. Der Konstruktor bekommt Nummer, Kunde und Nettobetrag, speichert sie in den Attributen und setzt bezahlt auf false. `r1` verweist auf das Objekt."
    }
   },
-  "12.1-M07": {
+  "12.1-E07": {
    "tls": [
     "Frau Petersen legt Beleg 1019 auf den Tisch. „Jede Zeile hat Herr Brandt von Hand geschrieben“, sagt sie. „Mal mit ‚Stück‘, mal mit ‚x‘. Und einmal mit der Menge −2.“ Im Testprogramm ist es nicht besser: Für jede Position steht dort eine eigene lange Ausgabe. Jede sieht etwas anders aus. Herr Brandt wünscht sich: Jede Position erscheint immer im gleichen Format. Egal, wer das Programm schreibt.",
     "Frau Petersen legt Beleg 1019 auf den Tisch: „Jede Zeile hat Herr Brandt von Hand geschrieben – mal mit ‚Stück‘, mal mit ‚x‘, und einmal mit der Menge −2.“ Im Testprogramm sieht es nicht besser aus: Für jede Position steht dort eine eigene, lange Ausgabezeile, und jede ist etwas anders aufgebaut. Herr Brandt wünscht sich, dass jede Position immer im gleichen Format erscheint – ganz egal, wer das Programm gerade schreibt."
@@ -1548,7 +1548,7 @@ window.DIDAKTIK = {
     "a": "Er heißt wie die Klasse und hat keinen Rückgabetyp. `this.netto = netto;` speichert den Parameter netto im Attribut netto des neuen Objekts."
    }
   },
-  "12.1-M08": {
+  "12.1-E08": {
    "tls": [
     "Die Positionen zeigen sich jetzt alle gleich an. Aber Herr Brandt rechnet die Beträge noch mit dem Taschenrechner aus. Er schreibt: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnung. Mal will er Positionen vergleichen. Nur anzeigen reicht ihm nicht.",
     "Die Positionen zeigen sich jetzt einheitlich an – doch Herr Brandt rechnet die Beträge weiterhin mit dem Taschenrechner aus. In seiner Nachricht bittet er: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnungssumme, mal für einen Vergleich – nur anzeigen reicht ihm nicht."
@@ -1673,7 +1673,7 @@ window.DIDAKTIK = {
     "a": "void: Die Methode gibt nichts zurück. Ausgabe: `10 x Etikettenrolle zu je 4.5 Euro`."
    }
   },
-  "12.1-M09": {
+  "12.1-E09": {
    "tls": [
     "Herr Brandt testet die Klasse Position. Ein Kunde will nur noch 2 statt 3 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;`. BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen sagt: „Die Menge darf nicht für jeden offen sein. Sonst haben wir die nächste −2.“",
     "Herr Brandt testet die Klasse Position. Ein Kunde reduziert seine Bestellung von 3 auf 2 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;` – und BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen ergänzt: „Und die Menge darf nicht wieder offen für jeden sein – sonst haben wir die nächste −2.“"
@@ -1854,7 +1854,7 @@ window.DIDAKTIK = {
     "a": "Nichts wird gespeichert, weil 0 nicht größer als 0 ist. Die alte Menge bleibt erhalten."
    }
   },
-  "12.1-M10": {
+  "12.1-E10": {
    "tls": [
     "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, sagt sie. Der Angebotsrechner soll diese Regel künftig selbst richtig anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Auch genau an der Grenze soll er richtig liegen.",
     "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, gibt sie zu. Künftig soll der Angebotsrechner die erste Regel der Staffel selbst anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen – und zwar auch genau an der Grenze richtig."
@@ -1990,7 +1990,7 @@ window.DIDAKTIK = {
     "a": "Bei 0 ist die Bedingung falsch – nichts wird gespeichert. Bei 5 ist sie wahr – die Menge wird 5."
    }
   },
-  "12.1-M11": {
+  "12.1-E11": {
    "tls": [
     "Die Regel aus der letzten Stunde funktioniert. Aber die Rabattstaffel hat mehr als zwei Stufen. Und die Kundengruppen fehlen noch. Genau das war das Problem bei Zweirad Kettenblatt: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“",
     "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Kettenblatt zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“"
@@ -2114,7 +2114,7 @@ window.DIDAKTIK = {
     "a": "Für 1000 die 3 (>= schließt die Grenze ein), für 999.99 die 0."
    }
   },
-  "12.1-M12": {
+  "12.1-E12": {
    "tls": [
     "Frau Seidel arbeitet jetzt mit dem Rechner. Aber für jedes Angebot startet sie das Programm neu. Und einmal hat sie aus Versehen −50 eingetippt. Sie wünscht sich ein Menü. Es soll immer wiederkommen. Und falsche Beträge soll es nicht annehmen.",
     "Frau Seidel nutzt den Angebotsrechner inzwischen täglich. Doch für jedes Angebot muss sie das Programm neu starten – bei zwanzig Angeboten am Tag lästig. Außerdem hat sie neulich versehentlich −50 eingetippt, und das Programm hat ein unsinniges Angebot berechnet. Sie wünscht sich ein **Menü**, das immer wiederkommt, und eine Eingabe, die falsche Beträge gar nicht erst annimmt.",
@@ -2240,7 +2240,7 @@ window.DIDAKTIK = {
     "a": "Die Ausführung läuft in den Fall G weiter: Es kommen 1 + 2 = 3 Prozentpunkte dazu statt 1."
    }
   },
-  "12.1-M12b": {
+  "12.1-E12b": {
    "tls": [
     "Die Bäckerei Sonnenschein ruft an. Sie will 1152 Euro in sechs Monaten zahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner. Herr Wolff sagt: „Das soll der Rechner können. Und zwar für jede Zahl von Monaten.“",
     "Die Bäckerei Sonnenschein möchte ihr Angebot über 1152 Euro in sechs Monatsraten bezahlen. Frau Seidel rechnet die Raten mit dem Taschenrechner aus und schreibt sie einzeln auf. Herr Wolff winkt ab: „Das soll der Angebotsrechner können – für jede beliebige Zahl von Monaten.“ Diesmal steht vorher fest, wie oft sich etwas wiederholt.",
@@ -2420,7 +2420,7 @@ window.DIDAKTIK = {
     "a": "Vier: Monat 1 bis Monat 4."
    }
   },
-  "12.1-M13": {
+  "12.1-E13": {
    "tls": [
     "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen. Geändert wurde aber nur eine Zeile. Frau Krüger sagt: „So etwas darf nicht mehr passieren.“",
     "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. „So etwas darf uns nicht mehr passieren“, sagt Frau Krüger."
@@ -2535,7 +2535,7 @@ window.DIDAKTIK = {
     "a": "Dreimal; monat ist 1, 2, 3 (danach 4, dann endet die Schleife)."
    }
   },
-  "12.1-M21": {
+  "12.1-E21": {
    "tls": [
     "Frau Krüger möchte drei Dinge wissen: Wie viel schuldet Zweirad Kettenblatt insgesamt? Welcher Betrag ist der höchste? Wie viele Rechnungen liegen über 500 Euro? Der Kunde hat vier offene Rechnungen. Mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“",
     "Frau Krüger möchte wissen, wie viel Zweirad Kettenblatt insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“"
@@ -2678,7 +2678,7 @@ window.DIDAKTIK = {
     "a": "r.getKunde() liefert das Kunde-Objekt der Rechnung, an dem getFirma() aufgerufen wird. Ausgegeben wird der Firmenname."
    }
   },
-  "12.1-M15": {
+  "12.1-E15": {
    "tls": [
     "Jeden Tag kommen neue Rechnungen dazu. Ein Array hat eine feste Länge. Es ist schnell voll. „Ich weiß heute doch nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. „Und wie viel noch offen ist, will ich auch wissen.“",
     "Jeden Tag kommen neue Rechnungen hinzu – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. „Und ausrechnen, wie viel noch offen ist, möchte ich auch.“"
@@ -2793,7 +2793,7 @@ window.DIDAKTIK = {
     "a": "0 ist der neutrale Startwert für eine Summe. Mit <= würde auf offen[length] zugegriffen, den es nicht gibt."
    }
   },
-  "12.1-M16": {
+  "12.1-E16": {
    "tls": [
     "Auf dem Kontoauszug steht: „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen. Das Rechnungsbuch muss die Rechnung also finden. Und es soll eine Mahnliste machen, damit nie wieder ein Kunde aus Versehen gemahnt wird.",
     "Auf dem Kontoauszug steht „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen – dafür muss das Rechnungsbuch die Rechnung über ihre Nummer **finden** und als bezahlt **markieren**. Danach möchte sie eine Mahnliste je Kunde, damit nie wieder jemand gemahnt wird, der schon bezahlt hat.",
@@ -2986,7 +2986,7 @@ window.DIDAKTIK = {
     "a": "suche liefert null, wenn es die Nummer nicht gibt. Ohne Prüfung käme es bei r.bezahlen() zu einer NullPointerException."
    }
   },
-  "12.1-M14": {
+  "12.1-E14": {
    "tls": [
     "Frau Neumann ist neu im Entwicklungsteam. Sie soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei `rb.bezahlen(1032)`?“, fragt sie. Den ganzen Code wollen Sie ihr nicht vorlesen. Sie soll den Ablauf auf einen Blick sehen.",
     "Frau Neumann ist neu im Entwicklungsteam und soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei `rb.bezahlen(1032)`?“, fragt sie. Den ganzen Code wollen Sie ihr nicht vorlesen – sie soll den Ablauf auf einen Blick sehen."
@@ -3097,7 +3097,7 @@ window.DIDAKTIK = {
     "a": "Erst suche(nummer) beim Rechnungsbuch selbst (dabei getNummer() bei den Rechnungen), dann bezahlen() bei der gefundenen Rechnung."
    }
   },
-  "12.1-M17": {
+  "12.1-E17": {
    "tls": [
     "Frau Seidel möchte: In der Anzeige soll zuerst die Kundennummer stehen. Ein Kollege ändert die Klasse Firmenkunde. Privatkunde vergisst er. Seitdem sehen die Anzeigen verschieden aus. „Die beiden Klassen sind doch fast gleich“, sagt er. „Warum muss ich alles doppelt ändern?“",
     "Frau Seidel möchte, dass in der Anzeige zuerst die Kundennummer steht. Ein Kollege ändert die Klasse Firmenkunde – und vergisst Privatkunde. Seitdem sehen die Anzeigen unterschiedlich aus. „Die beiden Klassen sind doch zu 80 Prozent gleich“, sagt er. „Warum muss ich alles doppelt ändern?“"
@@ -3212,7 +3212,7 @@ window.DIDAKTIK = {
     "a": "Assoziation: Die Klasse hat ein Attribut vom Typ Kunde (hat-ein), sie erbt nicht von Kunde."
    }
   },
-  "12.1-M18": {
+  "12.1-E18": {
    "tls": [
     "Jetzt kommen die Rabatte. Firmen bekommen 3 %. Privatleute bekommen bei der ersten Bestellung 5 %. Frau Seidel will alle Kunden in einer Liste haben und für jeden den Preis sehen.",
     "Jetzt geht es um die Rabatte: Firmenkunden erhalten 3 %, Privatkunden bei ihrer ersten Bestellung 5 %. Frau Seidel möchte alle Kunden in **einer** Liste führen und für jeden mit derselben Methode den Preis einer Schulung abfragen – egal, welche Kundenart es ist.",
@@ -3324,7 +3324,7 @@ window.DIDAKTIK = {
     "a": "Es ruft den Konstruktor der Oberklasse Kunde auf, der kundennr, name und ort setzt."
    }
   },
-  "12.1-M19": {
+  "12.1-E19": {
    "tls": [
     "Sie testen das alte Buchungsprogramm. Sie tippen „drei“ ein. Das Programm bricht mit einer roten Meldung ab. Frau Demir sagt: „Das darf bei unseren Kolleginnen nicht passieren. Die tippen auch mal ‚drei‘.“",
     "Sie testen das alte Buchungsprogramm und tippen „drei“ ein – das Programm bricht mit einer roten Meldung ab. Frau Demir schüttelt den Kopf: „Das darf bei unseren Kolleginnen nicht passieren. Die tippen auch mal ‚drei‘.“"
@@ -3436,7 +3436,7 @@ window.DIDAKTIK = {
     "a": "Eine InputMismatchException – das Programm bricht ab."
    }
   },
-  "12.1-M20": {
+  "12.1-E20": {
    "tls": [
     "Das Programm stürzt nicht mehr ab. Aber Frau Demirs Team findet das Terminal komisch. „Kann das nicht aussehen wie ein normales Programm? Mit Fenstern?“ Heute bauen Sie Fenster.",
     "Das Programm stürzt nicht mehr ab – doch Frau Demirs Team findet das Terminal umständlich. „Kann das nicht wie ein normales Programm aussehen – mit Fenstern und einer Liste, aus der man den Kurs auswählt?“ Heute bauen Sie eine Fensterversion.",
@@ -3562,7 +3562,7 @@ window.DIDAKTIK = {
     "a": "Bei „3“: teilnehmer = 3, ok = true. Bei „drei“: Ausnahme, Hinweis wird ausgegeben, ok bleibt false."
    }
   },
-  "12.2-M01": {
+  "12.2-E01": {
    "tls": [
     "Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Sonnenschein“, sagt er. In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und wie verhindern wir, dass so etwas wieder passiert?",
     "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Sonnenschein an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und vor allem: Wie verhindern wir, dass so etwas noch einmal passiert?"
@@ -3706,7 +3706,7 @@ window.DIDAKTIK = {
     "a": "Kundennummer, Firma und Ort. Eindeutig ist die Kundennummer – in der Datenbank heißt das später Primärschlüssel."
    }
   },
-  "12.2-M02": {
+  "12.2-E02": {
    "tls": [
     "Die Liste ist zerlegt. Aber wie hängen die Teile zusammen? Herr Okafor will: Das ganze Team versteht den Aufbau, bevor jemand eine Tabelle anlegt. „Ich will auf einem Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“",
     "Die Liste ist zerlegt – aber wie hängen die Teile zusammen? Herr Okafor möchte, dass das ganze Team den Aufbau versteht, bevor irgendjemand eine Tabelle anlegt: „Ich will auf einem einzigen Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“"
@@ -3828,7 +3828,7 @@ window.DIDAKTIK = {
     "a": "Derselbe Kunde steht zweimal da (Redundanz), und die Orte widersprechen sich (Inkonsistenz)."
    }
   },
-  "12.2-M03": {
+  "12.2-E03": {
    "tls": [
     "Herr Okafor zeigt auf Rechnung 1001. Darauf stehen zwei Artikel. Und den Barcode-Scanner gibt es auf vielen Rechnungen. „Wie zeichnen wir das?“, fragt er. Heute lernen Sie die Beziehung n:m kennen.",
     "Herr Okafor zeigt auf Rechnung 1001: Kassensystem und Schulung stehen darauf. Gleichzeitig taucht der Barcode-Scanner auf vielen verschiedenen Rechnungen auf. „Wie bilden wir das im Modell ab – und wo speichern wir, wie viele Stück verkauft wurden?“ Heute vervollständigen Sie das ER-Modell der wheresoft GmbH.",
@@ -3979,7 +3979,7 @@ window.DIDAKTIK = {
     "a": "Ein Kunde erhält viele Rechnungen. Eine Rechnung geht an genau einen Kunden."
    }
   },
-  "12.2-M04": {
+  "12.2-E04": {
    "tls": [
     "Das ER-Modell ist fertig. Aber ein Datenbanksystem kennt keine Rauten und Ovale. Es kennt nur Tabellen. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Jede Linie im Bild soll auch in den Tabellen erhalten bleiben.“",
     "Das ER-Modell ist fertig – doch ein Datenbanksystem kennt keine Rauten und Ovale, sondern nur **Tabellen**. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Und zwar so, dass jede Linie im Bild auch in den Tabellen erhalten bleibt.“"
@@ -4094,7 +4094,7 @@ window.DIDAKTIK = {
     "a": "Die Menge hängt davon ab, welcher Artikel auf welcher Rechnung steht. Sie gehört weder nur zur Rechnung noch nur zum Artikel."
    }
   },
-  "12.2-M05": {
+  "12.2-E05": {
    "tls": [
     "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben. „Dann sieht man alles auf einen Blick“, sagt er. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“",
     "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben – „damit man alles auf einen Blick sieht“. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“"
@@ -4271,7 +4271,7 @@ window.DIDAKTIK = {
     "a": "Nein. `bezeichnung` hängt nur von `artikelnr` ab, also nur von einem Teil des Schlüssels. Sie gehört in die Tabelle artikel."
    }
   },
-  "12.2-M07": {
+  "12.2-E07": {
    "tls": [
     "Jetzt wird gebaut. Sie öffnen das SQL-Labor. Das Relationenmodell liegt neben Ihnen. Herr Okafor sagt: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es nicht gibt, darf gar nicht erst hinein.“",
     "Jetzt wird gebaut: Sie öffnen das SQL-Labor im Browser, das Relationenmodell liegt neben Ihnen. Herr Okafor stellt eine Bedingung: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es gar nicht gibt, darf nicht hineinkommen – egal, wer gerade tippt.“"
@@ -4383,7 +4383,7 @@ window.DIDAKTIK = {
     "a": "Zuerst kunde. Der Fremdschlüssel in rechnung verweist auf kunde; die Tabelle muss also schon existieren."
    }
   },
-  "12.2-M08": {
+  "12.2-E08": {
    "tls": [
     "Die Tabellen sind leer. Heute füllen Sie sie. Ein neuer Kunde kommt dazu. Ein Kunde zieht um. Eine Rechnung wird storniert. Herr Okafor sagt: „Vorsicht! In der Datenbank gibt es keine Rückgängig-Taste.“",
     "Die Tabellen stehen, sind aber noch leer. Heute kommt Leben hinein: Ein neuer Kunde wird erfasst, ein anderer zieht um, eine Rechnung wird storniert. Herr Okafor mahnt zur Vorsicht: „In der Datenbank gibt es keine Rückgängig-Taste.“"
@@ -4508,7 +4508,7 @@ window.DIDAKTIK = {
     "a": "Tabelle kunde wird angelegt. `kundennr` ist eine ganze Zahl und Primärschlüssel, `firma` und `ort` sind Texte mit höchstens 60 bzw. 40 Zeichen."
    }
   },
-  "12.2-M09": {
+  "12.2-E09": {
    "tls": [
     "Die Datenbank ist gefüllt. Jetzt kommen Fragen. Der Vertrieb fragt: „Welche Kunden sitzen in Köln?“ Die Buchhaltung fragt: „Welche Rechnungen sind offen?“ Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will nur sehen, was sie braucht.",
     "Die Datenbank ist gefüllt – und die Abteilungen haben Fragen: Der Vertrieb möchte wissen, welche Kunden in Köln sitzen. Die Buchhaltung braucht alle offenen Rechnungen. Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will genau das sehen, was sie braucht – nicht mehr."
@@ -4633,7 +4633,7 @@ window.DIDAKTIK = {
     "a": "Ein neuer Datensatz wird in die Tabelle kunde eingefügt: Kundennummer 108, Firma Kiosk Ecke, Ort Hamm."
    }
   },
-  "12.2-M10": {
+  "12.2-E10": {
    "tls": [
     "Die Abfragen klappen. Aber der Vertrieb will die Liste sortiert. Und er sucht alle Kunden, deren Name mit „B“ anfängt. Heute sortieren und suchen Sie.",
     "Die Abfragen funktionieren – doch die Abteilungen werden anspruchsvoller: Der Vertrieb möchte die Artikel nach Preis sortiert, sucht alle Kunden, deren Firmenname mit „B“ beginnt, und braucht eine Liste aller Orte ohne Doppelte. Heute sortieren Sie und suchen gezielt.",
@@ -4785,7 +4785,7 @@ window.DIDAKTIK = {
     "a": "Bezeichnung und Preis aller Artikel, vom teuersten zum billigsten."
    }
   },
-  "12.2-M11": {
+  "12.2-E11": {
    "tls": [
     "Frau Lindner will keine langen Listen. Sie will Zahlen: „Wie viele Kunden haben wir? Was kostet unser teuerster Artikel? Wie viele Rechnungen sind offen?“",
     "Frau Lindner legt ihre Notiz auf den Tisch: „Ich brauche keine Listen, ich brauche Zahlen.“ Wie viele Kunden hat wheresoft? Was kostet der teuerste Artikel, was der günstigste? Wie viele Rechnungen sind offen? Bisher liefert jede Abfrage nur lange Listen."
@@ -4900,7 +4900,7 @@ window.DIDAKTIK = {
     "a": "Der Kunde 107 wird gelöscht – auf ihn verweist keine Rechnung. Ohne WHERE beträfe der Befehl alle Kunden: Ist die Fremdschlüsselprüfung eingeschaltet, lehnt das Datenbanksystem den ganzen Befehl ab, weil Rechnungen auf Kunden verweisen. Ist sie aus (Standard im SQL-Labor), sind alle Kunden gelöscht – und die Rechnungen verweisen ins Leere."
    }
   },
-  "12.2-M12": {
+  "12.2-E12": {
    "tls": [
     "Die Kennzahlen gefallen Frau Lindner. Aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Und: „Ich will nur die Kunden sehen, die mehr als zwei Rechnungen haben.“",
     "Die Kennzahlen gefallen Frau Lindner – aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Und dann noch: „Zeigen Sie mir nur die Kunden, die mehr als zwei Rechnungen haben.“"
@@ -5014,7 +5014,7 @@ window.DIDAKTIK = {
     "a": "Eine einzige Zahl: die Anzahl der Kunden aus Köln."
    }
   },
-  "12.2-M13": {
+  "12.2-E13": {
    "tls": [
     "Frau Lindner schaut auf die offenen Rechnungen. Da steht nur „Kunde 104“. „Wer ist das?“, fragt sie. „Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde. Die Rechnung steht in der Tabelle rechnung.",
     "Frau Lindner schaut auf die Liste der offenen Rechnungen und stutzt: Dort steht nur „Kunde 104“. „Wer ist das? Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde, die Rechnung in der Tabelle rechnung."
@@ -5128,7 +5128,7 @@ window.DIDAKTIK = {
     "a": "Für jede Kundennummer eine Zeile mit der Anzahl ihrer Rechnungen."
    }
   },
-  "12.2-M14": {
+  "12.2-E14": {
    "tls": [
     "Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben. Und Frau Lindner will wissen: Welche Artikel verkauft niemand? Aber der INNER JOIN zeigt nur Kunden mit Rechnung. Genau die Gesuchten fehlen.",
     "Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben – und Frau Lindner will wissen, welche Artikel Ladenhüter sind. Doch der INNER JOIN zeigt nur Kunden mit Rechnung; genau die Gesuchten fehlen."

@@ -11,7 +11,7 @@ const UML2 = uml("Rechnung", ["- nummer : int", "- kunde : String", "- netto : d
 const UML5 = uml("Rechnung", ["- nummer : int", "- kunde : String", "- netto : double", "- bezahlt : boolean"], ["+ Rechnung(nummer : int, kunde : String, netto : double)"], { cap: "Klassendiagramm mit Konstruktor" });
 
 /* ===================== M01 ===================== */
-W("12.1-M01", {
+W("12.1-E01", {
   situation: "Frau Petersen legt Ihnen drei Rechnungen vor.",
   ziel: { e: "Am Ende der Stunde können Sie einen Bauplan für Rechnungen zeichnen und die Klasse Rechnung in BlueJ anlegen.", s: "Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und die Klasse Rechnung als Grundgerüst in BlueJ anlegen.", f: "Am Ende der Stunde können Sie eine Klasse im UML-Klassendiagramm modellieren und das Klassengerüst in BlueJ implementieren." },
   ichkann: ["Ich kann [[Klasse]], [[Objekt]] und [[Attribut]] an einer Rechnung erklären.", "Ich kann ein UML-Klassendiagramm lesen und zeichnen.", "Ich kann eine Klasse in BlueJ anlegen und übersetzen."],
@@ -114,7 +114,7 @@ W("12.1-M01", {
   { vorbereitung: "BlueJ auf den Schulrechnern, Beamer. Die Lernenden arbeiten die ganze Reihe im selben BlueJ-Projekt „wheresoft-rechnung“ (auf dem Netzlaufwerk oder USB-Stick speichern)." }));
 
 /* ===================== M02 ===================== */
-W("12.1-M02", {
+W("12.1-E02", {
   situation: "Herr Brandt schickt eine Notiz.",
   ziel: { e: "Am Ende der Stunde können Sie für jede Angabe der Rechnung den passenden Datentyp wählen und die Attribute anlegen.", s: "Am Ende der Stunde können Sie die vier Attribute der Klasse Rechnung mit dem passenden Datentyp deklarieren, im Klassendiagramm ergänzen und im Objektinspektor prüfen.", f: "Am Ende der Stunde können Sie Attribute mit Sichtbarkeit, Datentyp und Bezeichner deklarieren, im Klassendiagramm notieren und ihre Standardwerte erläutern." },
   ichkann: ["Ich kann für eine Angabe den passenden [[Datentyp]] wählen: int, double, String oder boolean.", "Ich kann ein [[Attribut]] mit private, Datentyp und Namen deklarieren und im Klassendiagramm notieren.", "Ich kann im Objektinspektor die Attributwerte eines Objekts ansehen."],
@@ -193,7 +193,7 @@ W("12.1-M02", {
 
 /* ===================== M03 ===================== */
 const M03_PROG = "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Sonnenschein\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}";
-W("12.1-M03", {
+W("12.1-E03", {
   situation: "Herr Brandt will seine Rechnung sehen.",
   ziel: { e: "Am Ende der Stunde können Sie ein Programm starten, das eine Rechnung anzeigt und das Brutto selbst ausrechnet.", s: "Am Ende der Stunde können Sie ein Java-Programm mit der main-Methode starten, eine Rechnung im Terminal ausgeben und den Bruttobetrag berechnen und auf Cent runden lassen.", f: "Am Ende der Stunde können Sie die main-Methode als Einstiegspunkt implementieren, Konsolenausgaben erzeugen, Berechnungen mit lokalen Variablen durchführen und von Attributen abgrenzen." },
   ichkann: ["Ich kann die [[main-Methode]] als Startpunkt schreiben und in BlueJ starten.", "Ich kann Texte und Werte mit `System.out.println` ausgeben.", "Ich kann mit Variablen rechnen und den Ablauf in einer [[Wertetabelle]] verfolgen."],
@@ -281,7 +281,7 @@ W("12.1-M03", {
 
 /* ===================== M04 ===================== */
 const M04_PROG = "import java.util.Scanner;\n\npublic class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag in Euro:\");\n        double netto = sc.nextDouble();\n        double brutto = Math.round(netto * 1.19 * 100) / 100.0;\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}";
-W("12.1-M04", {
+W("12.1-E04", {
   situation: "Herr Brandt will den Betrag selbst eintippen.",
   ziel: { e: "Am Ende der Stunde kann Herr Brandt den Nettobetrag selbst eintippen. Sie können erklären, wie das funktioniert.", s: "Am Ende der Stunde können Sie den Nettobetrag mit dem Scanner über die Tastatur einlesen und damit weiterrechnen.", f: "Am Ende der Stunde können Sie Benutzereingaben zur Laufzeit mit der Klasse Scanner einlesen und nach dem EVA-Prinzip verarbeiten." },
   ichkann: ["Ich kann erklären, was die vier Scanner-Zeilen tun.", "Ich kann ganze Zahlen, Kommazahlen und Texte einlesen.", "Ich kann ein Programm nach dem EVA-Prinzip aufbauen."],
@@ -351,7 +351,7 @@ W("12.1-M04", {
 const M05_KON = "public Rechnung(int nummer, String kunde, double netto)\n{\n    this.nummer = nummer;\n    this.kunde = kunde;\n    this.netto = netto;\n    this.bezahlt = false;\n}";
 const M05_PROG = "import java.util.Scanner;\n\npublic class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public Rechnung(int nummer, String kunde, double netto)\n    {\n        this.nummer = nummer;\n        this.kunde = kunde;\n        this.netto = netto;\n        this.bezahlt = false;\n    }\n\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag:\");\n        double eingabe = sc.nextDouble();\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Sonnenschein\", eingabe);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Kettenblatt\", 200.0);\n        System.out.println(\"Rechnung \" + r1.nummer + \" an \" + r1.kunde);\n        System.out.println(\"Netto: \" + r1.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r1.netto * 1.19 * 100) / 100.0 + \" Euro\");\n        System.out.println(\"Rechnung \" + r2.nummer + \" an \" + r2.kunde);\n        System.out.println(\"Netto: \" + r2.netto + \" Euro\");\n        System.out.println(\"Brutto: \" + Math.round(r2.netto * 1.19 * 100) / 100.0 + \" Euro\");\n    }\n}";
 const M05_OUT = "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Sonnenschein\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Kettenblatt\nNetto: 200.0 Euro\nBrutto: 238.0 Euro";
-W("12.1-M05", {
+W("12.1-E05", {
   situation: "Aus dem Bauplan sollen echte Rechnungen werden.",
   ziel: { e: "Am Ende der Stunde können Sie mehrere Rechnungen nach dem Bauplan erzeugen. Jede Rechnung bekommt gleich ihre eigenen Werte.", s: "Am Ende der Stunde können Sie einen Konstruktor schreiben und mehrere Rechnungen als Objekte mit eigenen Werten erzeugen – per Mausklick in BlueJ und im Programm.", f: "Am Ende der Stunde können Sie einen parametrisierten Konstruktor implementieren, im Klassendiagramm notieren und mehrere Objekte mit individuellen Attributwerten instanziieren." },
   ichkann: ["Ich kann erklären, was ein [[Konstruktor]] macht.", "Ich kann Objekte mit `new` erzeugen.", "Ich kann erklären, warum zwei Objekte eigene Attributwerte haben."],

@@ -16,15 +16,15 @@ module.exports = function () {
     problem: ["Wie speichert man Daten ohne Doppelungen?", "Wie plant man eine Datenbank, in der jede Angabe nur einmal steht und sich nichts widerspricht?", "Wie wird ein redundanzfreies, konsistentes Datenmodell systematisch entworfen?"],
     auftrag: ["Sie planen die Datenbank in fünf Schritten: Liste zerlegen, ER-Modell, viele Artikel, Tabellen, Normalformen. Dann machen Sie allein einen Entwurf.", "Entwerfen Sie die Datenbank in fünf Schritten: Redundanz erkennen, ER-Modell, n:m-Beziehungen, Relationenmodell und Normalisierung. Zum Abschluss entwerfen Sie selbstständig die Schulungsdatenbank.", "Erstellen Sie systematisch ein ER-Modell, überführen Sie es in ein normalisiertes Relationenmodell und weisen Sie Ihre Entwurfskompetenz an einem neuen Anwendungsfall nach."],
     fertig: [
-      { id: "12.2-M01", t: "Die Liste ist in Tabellen zerlegt; Redundanz und ihre Folgen sind erklärt." },
-      { id: "12.2-M02", t: "Ein ER-Diagramm zeigt Kunde und Rechnung mit 1:n." },
-      { id: "12.2-M03", t: "Das ER-Modell enthält Rechnung und Artikel mit n:m und der Menge." },
-      { id: "12.2-M04", t: "Das Relationenmodell mit Primär- und Fremdschlüsseln steht." },
-      { id: "12.2-M05", t: "Alle Tabellen sind in der dritten Normalform." },
+      { id: "12.2-E01", t: "Die Liste ist in Tabellen zerlegt; Redundanz und ihre Folgen sind erklärt." },
+      { id: "12.2-E02", t: "Ein ER-Diagramm zeigt Kunde und Rechnung mit 1:n." },
+      { id: "12.2-E03", t: "Das ER-Modell enthält Rechnung und Artikel mit n:m und der Menge." },
+      { id: "12.2-E04", t: "Das Relationenmodell mit Primär- und Fremdschlüsseln steht." },
+      { id: "12.2-E05", t: "Alle Tabellen sind in der dritten Normalform." },
       { id: "12.2-A5", t: "Herr Okafor hat Ihren Entwurf für die Schulungsabteilung abgenommen." }]
   };
   const blatt = {};
-  blatt["12.2-M01"] = {
+  blatt["12.2-E01"] = {
     tls: ["Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Sonnenschein“, sagt er. Einmal steht Köln da, einmal Bonn. Heute finden Sie heraus, warum so etwas passiert. Und Sie zerlegen die Liste in kleinere Tabellen.",
       "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Sonnenschein an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Heute untersuchen Sie, woher solche Widersprüche kommen, und zerlegen die Liste so in mehrere Tabellen, dass jede Angabe nur noch einmal vorkommt.",
       "Die Rechnungsliste enthält widersprüchliche Ortsangaben für denselben Kunden. Heute werden Redundanz, Inkonsistenz und Anomalien analysiert und die Liste in Tabellen mit Schlüsseln zerlegt."],
@@ -34,7 +34,7 @@ module.exports = function () {
     weg: ["Wir suchen doppelte Daten und teilen die Liste in Tabellen.", "Wir finden Redundanz und ihre Folgen (Anomalien) und zerlegen die Liste in Tabellen, die über Schlüssel verbunden sind."],
     kern: ["Doppelte Daten führen zu Widersprüchen. Darum teilt man die Liste in Tabellen.", "Redundanz (doppelte Daten) führt bei Änderungen zu Inkonsistenz. Zerlegt man die Liste in Tabellen mit Primär- und Fremdschlüsseln, steht jede Angabe nur einmal.", "Redundanz verursacht Anomalien und Inkonsistenzen; die Zerlegung in über Schlüssel verknüpfte Relationen beseitigt sie."]
   };
-  blatt["12.2-M02"] = {
+  blatt["12.2-E02"] = {
     tls: ["Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Der Plan heißt ER-Diagramm. Heute zeichnen Sie Kunde und Rechnung und wie sie zusammenhängen.",
       "Die Liste ist zerlegt – aber wie hängen die Teile zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. In der Datenbankentwicklung heißt dieser Plan **ER-Diagramm**. Heute modellieren Sie Kunde und Rechnung und bestimmen, wie viele Rechnungen ein Kunde haben kann.",
       "Vor der Implementierung wird das konzeptionelle Datenmodell als Entity-Relationship-Diagramm erstellt. Heute werden die Entitätstypen Kunde und Rechnung mit ihrer 1:n-Beziehung modelliert."],
@@ -44,7 +44,7 @@ module.exports = function () {
     weg: ["Wir zeichnen ein ER-Diagramm mit Rechtecken, Ovalen und einer Raute.", "Wir zeichnen ein ER-Diagramm in vier Schritten und bestimmen die Kardinalität mit zwei Fragen."],
     kern: ["Ein ER-Diagramm zeigt Dinge, Eigenschaften und Beziehungen.", "Das ER-Diagramm zeigt Entitätstypen (Rechteck), Attribute (Oval) und Beziehungen (Raute) mit Kardinalitäten wie 1:n.", "Das ER-Modell beschreibt Entitätstypen, Attribute, Beziehungstypen und Kardinalitäten implementierungsunabhängig."]
   };
-  blatt["12.2-M03"] = {
+  blatt["12.2-E03"] = {
     tls: ["Herr Okafor zeigt auf Rechnung 1001. Darauf stehen zwei Artikel. Und den Barcode-Scanner gibt es auf vielen Rechnungen. „Wie zeichnen wir das?“, fragt er. Heute lernen Sie die Beziehung n:m kennen.",
       "Herr Okafor zeigt auf Rechnung 1001: Kassensystem und Schulung stehen darauf. Gleichzeitig taucht der Barcode-Scanner auf vielen verschiedenen Rechnungen auf. „Wie bilden wir das im Modell ab – und wo speichern wir, wie viele Stück verkauft wurden?“ Heute vervollständigen Sie das ER-Modell der wheresoft GmbH.",
       "Rechnung und Artikel stehen in einer n:m-Beziehung; die Menge ist ein Attribut der Beziehung. Heute wird das ER-Modell vervollständigt."],
@@ -54,7 +54,7 @@ module.exports = function () {
     weg: ["Wir lernen 1:1, 1:n und n:m und schreiben die Menge an die Beziehung.", "Wir unterscheiden 1:1, 1:n und n:m, setzen die Menge als Attribut an die Beziehung und vervollständigen das ER-Modell."],
     kern: ["Rechnung und Artikel: viele zu viele (n:m). Die Menge gehört zur Beziehung.", "Zwischen Rechnung und Artikel besteht eine n:m-Beziehung. Die Menge ist ein Attribut der Beziehung, weil sie weder nur zur Rechnung noch nur zum Artikel gehört.", "n:m-Beziehungen verknüpfen beliebig viele Entitäten beider Seiten; Attribute, die von beiden abhängen, sind Beziehungsattribute."]
   };
-  blatt["12.2-M04"] = {
+  blatt["12.2-E04"] = {
     tls: ["Das ER-Modell ist fertig. Aber eine Datenbank kennt keine Rauten und Ovale. Sie kennt nur Tabellen. Heute übersetzen Sie das Modell mit drei Regeln in Tabellen.",
       "Das ER-Modell ist fertig – doch ein Datenbanksystem kennt keine Rauten und Ovale, sondern nur **Tabellen**. Herr Okafor gibt Ihnen drei Regeln, mit denen jedes ER-Modell in Tabellen übersetzt wird. Heute entsteht das Relationenmodell der wheresoft-Datenbank.",
       "Das konzeptionelle ER-Modell ist in das logische Relationenmodell zu überführen; dafür gelten drei Abbildungsregeln."],
@@ -63,7 +63,7 @@ module.exports = function () {
     weg: ["Wir benutzen drei Regeln.", "Wir wenden drei Regeln an: Entitätstyp → Tabelle, 1:n → Fremdschlüssel auf der n-Seite, n:m → eigene Tabelle."],
     kern: ["Jedes Ding wird eine Tabelle. Bei 1:n kommt ein Fremdschlüssel dazu. n:m wird eine eigene Tabelle.", "Regel 1: Jeder Entitätstyp wird eine Tabelle. Regel 2: Bei 1:n wandert der Primärschlüssel der 1-Seite als Fremdschlüssel zur n-Seite. Regel 3: Eine n:m-Beziehung wird eine eigene Tabelle mit zusammengesetztem Schlüssel.", "Abbildungsregeln: Entitätstypen werden Relationen; 1:n über Fremdschlüssel auf der n-Seite; n:m über eine Zwischenrelation mit zusammengesetztem Primärschlüssel."]
   };
-  blatt["12.2-M05"] = {
+  blatt["12.2-E05"] = {
     tls: ["Ein Praktikant hat alle Daten in eine einzige Tabelle geschrieben. „Dann sieht man alles auf einen Blick“, sagt er. Herr Okafor schüttelt den Kopf. „Jede Tabelle muss drei Prüfungen bestehen.“ Heute lernen Sie diese Prüfungen kennen.",
       "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben – „damit man alles auf einen Blick sieht“. Herr Okafor schüttelt den Kopf: „Bevor eine Tabelle in unsere Datenbank kommt, muss sie drei Prüfungen bestehen.“ Diese Prüfungen heißen **Normalformen**. Heute prüfen Sie die Tabelle des Praktikanten und bringen sie in Ordnung.",
       "Die Tabelle eines Praktikanten verletzt mehrere Normalformen. Heute wird sie schrittweise in die erste, zweite und dritte Normalform überführt."],

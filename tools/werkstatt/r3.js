@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 3 (Angebotsrechner: Verzweigungen und Schleifen). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.1-M10": {
+  "12.1-E10": {
     tls: ["Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, sagt sie. Der Angebotsrechner soll diese Regel künftig selbst richtig anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen. Auch genau an der Grenze soll er richtig liegen.",
       "Frau Seidel zeigt Ihnen das Angebot an das Café Morgenrot: genau 1000 Euro netto, Rabatt 0 Euro. „Ich habe ‚ab 1000‘ als ‚über 1000‘ gelesen“, gibt sie zu. Künftig soll der Angebotsrechner die erste Regel der Staffel selbst anwenden: Ab 1000 Euro gibt es 3 % Rabatt, sonst keinen – und zwar auch genau an der Grenze richtig."],
     frage: ["Ab 1000 Euro gibt es 3 % Rabatt. Sonst gibt es keinen. Wie macht der Angebotsrechner das selbst richtig – auch bei genau 1000 Euro?",
@@ -23,7 +23,7 @@ module.exports = {
         "Ihre Idee „wenn der Betrag mindestens 1000 ist, dann …, sonst …“ heißt in Java **Verzweigung**: `if (netto >= 1000) { … } else { … }`. Die Bedingung in der Klammer ist wahr oder falsch; im **Struktogramm** zeichnet man sie mit zwei Zweigen. Getestet wird genau an der Grenze: 999,99 €, 1000 € und 1000,01 €."]
     }
   },
-  "12.1-M11": {
+  "12.1-E11": {
     tls: ["Die Regel aus der letzten Stunde funktioniert. Aber die Rabattstaffel hat mehr als zwei Stufen. Und die Kundengruppen fehlen noch. Genau das war das Problem bei Zweirad Kettenblatt: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“",
       "Die Regel aus der letzten Stunde funktioniert – aber die Rabattstaffel hat mehr als zwei Stufen, und die Kundengruppen fehlen noch. Genau das wurde Zweirad Kettenblatt zum Verhängnis: Als Stammkunde hätte es einen Prozentpunkt mehr bekommen müssen. Frau Seidel seufzt: „Es gibt eben nicht nur ‚Rabatt oder kein Rabatt‘.“"],
     frage: ["Die Staffel hat vier Stufen. Dazu kommen drei Kundengruppen. Wie findet der Angebotsrechner immer den richtigen Rabatt?",
@@ -46,7 +46,7 @@ module.exports = {
         "Ihre Idee „von oben nach unten prüfen, der erste Treffer gilt“ heißt in Java **Mehrfachverzweigung**: `if (netto >= 5000) … else if (netto >= 1000) … else if (netto >= 500) … else …`. Für die Kundengruppen N, S und G gibt es `switch (gruppe)` mit einem `case` je Gruppe."]
     }
   },
-  "12.1-M12": {
+  "12.1-E12": {
     frage: ["Frau Seidel will nicht für jedes Angebot neu starten. Und −50 soll nicht durchkommen. Wie wiederholt das Programm etwas, solange es nötig ist?",
       "Frau Seidel will nicht für jedes Angebot neu starten, und −50 soll gar nicht erst durchkommen. Wie bringen wir das Programm dazu, Dinge so lange zu wiederholen, wie es nötig ist?"],
     pw: {
@@ -67,7 +67,7 @@ module.exports = {
         "Ihre Idee „wiederholen, solange es nötig ist“ heißt **Schleife**. `while (Bedingung)` prüft zuerst und wiederholt, solange die Bedingung wahr ist – passend für die Nachfrage bei falscher Eingabe. `do … while` läuft mindestens einmal und prüft danach – passend für das Menü."]
     }
   },
-  "12.1-M12b": {
+  "12.1-E12b": {
     frage: ["Frau Seidel braucht Ratenpläne für 6, 12 oder 24 Monate. Wie macht der Angebotsrechner den Plan für jede Zahl von Monaten?",
       "Frau Seidel braucht Ratenpläne für 6, 12 oder 24 Monate. Wie erstellt der Angebotsrechner den Plan für jede beliebige Zahl von Monaten?"],
     pw: {

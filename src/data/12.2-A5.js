@@ -310,8 +310,8 @@ window.CONTENT["12.2-A5"] = {
    "solution": [
     {
      "t": "pic",
-     "src": "img/doc/12.2-M06-L-1.png",
-     "alt": "Abbildung 1 zu 12.2-M06-L",
+     "src": "img/doc/12.2-E06-L-1.png",
+     "alt": "Abbildung 1 zu 12.2-E06-L",
      "key": "P1"
     }
    ],
@@ -655,7 +655,7 @@ window.CONTENT["12.2-A5"] = {
   "a": "Individuell. Erwartet wird eine konkrete Rückfrage oder ein Fachbegriff und ein konkreter Schritt zum Nacharbeiten."
  },
  "bild": {
-  "id": "IMG-12.2-M06-01",
+  "id": "IMG-12.2-E06-01",
   "alt": "Ein Schulungsraum mit einer Pinnwand voller Terminzettel.",
   "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2) mit Akzenten in Dunkelblau #2B3A8F, klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Ort: das helle Büro der wheresoft GmbH, eines kleinen Softwarehauses. Personen jugendlich bis jung erwachsen, divers, freundlich. Motiv: Ein Schulungsraum mit einer Pinnwand voller Terminzettel. Eine Person ordnet die Zettel zu einem Plan aus Formen und Tabellen. Kein Text, keine Buchstaben, keine Ziffern, keine Logos im Bild.",
   "format": "16:9, mindestens 1600 × 900 Pixel"

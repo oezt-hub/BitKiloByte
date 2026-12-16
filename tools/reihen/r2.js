@@ -22,7 +22,7 @@ module.exports = function (H) {
   const blatt = {};
 
   /* ===================== M07 Methoden ohne Parameter ===================== */
-  sheets["12.1-M07"] = [{
+  sheets["12.1-E07"] = [{
     situation: "Herr Brandt will jede Position gleich angezeigt sehen.",
     ziel: { e: "Am Ende der Stunde können Sie eine Methode schreiben, die eine Position anzeigt, und sie an einem Objekt aufrufen.", s: "Am Ende der Stunde können Sie Methoden ohne Parameter schreiben, sie an Objekten aufrufen und den Ablauf von Methodenaufrufen verfolgen.", f: "Am Ende der Stunde können Sie parameterlose Objektmethoden deklarieren, aufrufen und den Kontrollfluss bei verschachtelten Methodenaufrufen nachvollziehen." },
     ichkann: ["Ich kann die Teile eines [[Methodenkopf|Methodenkopfs]] benennen.", "Ich kann eine Methode an einem Objekt aufrufen: `p1.anzeigen();`", "Ich kann verfolgen, in welcher Reihenfolge Methoden ausgeführt werden."],
@@ -91,7 +91,7 @@ module.exports = function (H) {
     "void vergessen. Aufruf ohne Objekt in main (anzeigen(); statt p1.anzeigen();). Klammern beim Aufruf vergessen. Methode außerhalb der Klasse.", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-positionen“ – darin entsteht die ganze Reihe." })];
 
   /* ===================== M08 Parameter und Rückgabewerte ===================== */
-  sheets["12.1-M08"] = [{
+  sheets["12.1-E08"] = [{
     situation: "Die Position soll selbst rechnen.",
     ziel: { e: "Am Ende der Stunde rechnet Ihre Position Netto, Brutto und Rabatt selbst aus.", s: "Am Ende der Stunde können Sie Methoden mit Rückgabewert und mit Parametern schreiben, aufrufen und ihr Ergebnis weiterverwenden.", f: "Am Ende der Stunde können Sie Methoden mit Parametern und Rückgabewerten implementieren und den Datenfluss zwischen Aufruf und Methode analysieren." },
     ichkann: ["Ich kann eine Methode mit [[Rückgabewert]] schreiben (`return`).", "Ich kann [[Parameter]] und [[Argument]] unterscheiden.", "Ich kann das Ergebnis einer Methode in einer Variablen speichern oder ausgeben."],
@@ -156,7 +156,7 @@ module.exports = function (H) {
     "void trotz return. return vergessen. Datentyp beim Parameter vergessen. Aufruf ohne Argument. Ergebnis berechnet, aber nicht ausgegeben (Aufruf ohne println).")];
 
   /* ===================== M09 Getter, Setter, Datenkapselung ===================== */
-  sheets["12.1-M09"] = [{
+  sheets["12.1-E09"] = [{
     situation: "Eine negative Menge darf es nie mehr geben.",
     ziel: { e: "Am Ende der Stunde kann niemand mehr eine falsche Menge in eine Position schreiben.", s: "Am Ende der Stunde können Sie Getter und Setter mit Prüfung schreiben, sie an Objekten aufrufen und erklären, was Datenkapselung bedeutet.", f: "Am Ende der Stunde können Sie Attribute kapseln, sondierende und verändernde Methoden mit Plausibilitätsprüfung implementieren und das Geheimnisprinzip begründen." },
     ichkann: ["Ich kann einen [[Getter]] und einen [[Setter]] schreiben.", "Ich kann im Setter einen falschen Wert ablehnen.", "Ich kann erklären, was [[Datenkapselung]] bedeutet."],
@@ -266,12 +266,12 @@ module.exports = function (H) {
     problem: ["Wie kann eine Position selbst rechnen und falsche Werte verhindern?", "Wie bringt man einer Position bei, sich selbst anzuzeigen, selbst zu rechnen und falsche Werte abzulehnen?", "Wie lassen sich Verhalten und Datenschutz einer Klasse über Methoden realisieren?"],
     auftrag: ["Sie bauen die Klasse Position in drei Schritten: anzeigen, rechnen, schützen. Dann prüft Herr Brandt die Klasse.", "Entwickeln Sie die Klasse Position in drei Schritten: Methoden zum Anzeigen, Methoden zum Rechnen, Getter und Setter zum Schützen. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Herrn Brandt.", "Implementieren Sie die Klasse Position (Ausgabemethoden, Berechnungsmethoden mit Parametern und Rückgabewerten, Getter/Setter mit Validierung) und übergeben Sie sie mit Testklasse zur Abnahme."],
     fertig: [
-      { id: "12.1-M07", t: "Jede Position zeigt sich mit anzeigen() selbst an." },
-      { id: "12.1-M08", t: "Methoden berechnen Netto, Brutto und Rabatt jeder Position." },
-      { id: "12.1-M09", t: "Menge und Preis sind geschützt; falsche Werte werden abgelehnt." },
+      { id: "12.1-E07", t: "Jede Position zeigt sich mit anzeigen() selbst an." },
+      { id: "12.1-E08", t: "Methoden berechnen Netto, Brutto und Rabatt jeder Position." },
+      { id: "12.1-E09", t: "Menge und Preis sind geschützt; falsche Werte werden abgelehnt." },
       { id: "12.1-A2", t: "Herr Brandt hat die Klasse Position abgenommen." }]
   };
-  blatt["12.1-M07"] = {
+  blatt["12.1-E07"] = {
     tls: ["Frau Petersen zeigt auf Beleg 1019: „Jede Zeile hat Herr Brandt selbst geschrieben. Einmal sieht sie so aus, einmal anders. Und einmal stand da −2.“ Heute bekommt die Position eine erste Fähigkeit: Sie soll sich selbst anzeigen. Immer gleich. Dafür schreiben Sie eine **Methode**.",
       "Frau Petersen legt Beleg 1019 auf den Tisch: „Jede Zeile hat Herr Brandt von Hand geschrieben – mal mit „Stück“, mal mit „x“, und einmal mit der Menge −2.“ Heute bekommt die Klasse Position ihre erste Fähigkeit: Jede Position soll sich selbst anzeigen, immer im gleichen Format. Fähigkeiten eines Objekts programmiert man als **Methoden**.",
       "Die Positionszeilen auf Beleg 1019 sind uneinheitlich und fehleranfällig. Heute erhält die Klasse Position ihre erste Methode: eine einheitliche Ausgabe des Objektzustands, aufrufbar an jedem Objekt."],
@@ -284,7 +284,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "public Rechnung(int nummer, String kunde, double netto)\n{\n    this.nummer = nummer;\n    this.kunde = kunde;\n    this.netto = netto;\n    this.bezahlt = false;\n}", q: "Woran erkennen Sie, dass das ein Konstruktor ist? Was macht `this.netto = netto;`?", a: "Er heißt wie die Klasse und hat keinen Rückgabetyp. `this.netto = netto;` speichert den Parameter netto im Attribut netto des neuen Objekts." }
   };
-  blatt["12.1-M08"] = {
+  blatt["12.1-E08"] = {
     tls: ["Die Positionen zeigen sich jetzt selbst an. Aber Herr Brandt rechnet noch mit dem Taschenrechner. Er schreibt Ihnen: „Kann die Position nicht selbst ausrechnen, was sie kostet? Netto, Brutto und manchmal 3 Prozent Rabatt.“ Dafür braucht die Methode ein **Ergebnis**. Und beim Rabatt muss man ihr sagen, wie viel Prozent.",
       "Die Positionen zeigen sich jetzt einheitlich an – doch Herr Brandt rechnet die Beträge weiterhin mit dem Taschenrechner aus. In seiner Nachricht bittet er: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Dafür müssen Methoden ein **Ergebnis liefern** – und beim Rabatt einen **Wert von außen** bekommen.",
       "Herr Brandt fordert, dass Positionen ihre Beträge (netto, brutto, Rabatt für beliebige Prozentsätze) selbst berechnen. Dafür sind Methoden mit Rückgabewerten und Parametern erforderlich."],
@@ -298,7 +298,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "public void anzeigen()\n{\n    System.out.println(menge + \" x \" + artikel + \" zu je \" + einzelpreis + \" Euro\");\n}", q: "Was bedeutet void? Was gibt `p.anzeigen();` für 10 Etikettenrollen zu je 4,50 € aus?", a: "void: Die Methode gibt nichts zurück. Ausgabe: `10 x Etikettenrolle zu je 4.5 Euro`." }
   };
-  blatt["12.1-M09"] = {
+  blatt["12.1-E09"] = {
     tls: ["Herr Brandt testet die Klasse. Ein Kunde will 2 statt 3 Scanner. Herr Brandt schreibt `p1.menge = 2;`. BlueJ zeigt einen Fehler. Er ruft an: „Wie ändere ich die Menge? Aber bitte so, dass nie wieder −2 drinsteht!“ Heute bauen Sie Methoden zum Lesen und Ändern. Sie lassen nur gute Werte herein.",
       "Herr Brandt testet die Klasse Position. Ein Kunde reduziert seine Bestellung von 3 auf 2 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;` – und BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Heute bekommt die Position Methoden zum Lesen und Ändern, die nur sinnvolle Werte durchlassen.",
       "Der direkte Schreibzugriff auf `menge` aus der Testklasse scheitert an der Sichtbarkeit private. Gefordert ist eine kontrollierte Schnittstelle: lesende und verändernde Methoden, die nur plausible Werte zulassen (Datenkapselung)."],

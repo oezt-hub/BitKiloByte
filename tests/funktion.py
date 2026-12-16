@@ -39,19 +39,19 @@ async def main():
         print("SQL-Prüfung mit Musterlösungen:", total, "geprüfte Zeilen, Fehlschläge:", len(bad))
         for x in bad[:20]: print("  ", x)
         # Blitzcheck auswerten
-        await pg.evaluate("location.hash='#12.2-M11'; 1"); await pg.wait_for_timeout(150)
+        await pg.evaluate("location.hash='#12.2-E11'; 1"); await pg.wait_for_timeout(150)
         await pg.click("[data-act=quiz]"); await pg.wait_for_timeout(150)
         print("Blitzcheck:", await pg.inner_text(".score"))
         # Plan ohne Datum: verschieben, freies Feld, hier sind wir (per Klick)
-        await pg.evaluate("location.hash='#12.1-M10'; 1"); await pg.wait_for_timeout(150)
+        await pg.evaluate("location.hash='#12.1-E10'; 1"); await pg.wait_for_timeout(150)
         await pg.click(".chips [data-act=phere]"); await pg.wait_for_timeout(300)
         print("Hier sind wir per Chip:", await pg.evaluate("(s => s.plans[s.k].here)(JSON.parse(localStorage.getItem('wi-plattform-v1')))"))
         await pg.click(".hb-row2 .planbtn"); await pg.wait_for_timeout(200)
-        await pg.click(".seq-row[data-id='12.1-M11'] .seq-lane"); await pg.wait_for_timeout(200)
+        await pg.click(".seq-row[data-id='12.1-E11'] .seq-lane"); await pg.wait_for_timeout(200)
         await pg.click(".seq-detail [data-act=pmove][data-d='-1']"); await pg.wait_for_timeout(300)
         st = await pg.evaluate("(s => s.plans[s.k])(JSON.parse(localStorage.getItem('wi-plattform-v1')))")
         f = [x if isinstance(x, str) else x.get('key') for x in st['folge']]
-        print("Reihenfolge nach ▲ bei M11:", f[f.index('12.1-M10') - 2:f.index('12.1-M10') + 2])
+        print("Reihenfolge nach ▲ bei M11:", f[f.index('12.1-E10') - 2:f.index('12.1-E10') + 2])
         await pg.fill(".seq-detail input.ptext", "nach den Herbstferien"); await pg.press(".seq-detail input.ptext", "Tab"); await pg.wait_for_timeout(900)
         print("Freies Feld:", await pg.evaluate("(s => s.plans[s.k].txt)(JSON.parse(localStorage.getItem('wi-plattform-v1')))"))
         await pg.click(".seq-detail [data-act=phere]"); await pg.wait_for_timeout(300)
@@ -67,7 +67,7 @@ async def main():
         print("Kurswechsel im Plan:", await pg.inner_text(".plan-here"))
         await pg.keyboard.press("Escape")
         # Abbildung speichern
-        await pg.evaluate("location.hash='#12.2-M13'; 1"); await pg.wait_for_timeout(200)
+        await pg.evaluate("location.hash='#12.2-E13'; 1"); await pg.wait_for_timeout(200)
         await pg.evaluate("(() => { let e = document.querySelector(\"figure.fig[id$='innerjoin']\"); while (e) { if (e.tagName === 'DETAILS') e.open = true; e = e.parentElement; } })()")  # Abschnitte sind standardmäßig eingeklappt
         await pg.wait_for_timeout(150)
         await pg.click("figure.fig[id$='innerjoin'] .figbtn"); await pg.wait_for_timeout(200)
@@ -80,7 +80,7 @@ async def main():
         d = await dl.value; print("SVG:", d.suggested_filename, open(await d.path()).read()[:60])
         await pg.keyboard.press("Escape")
         # Testgenerator
-        await pg.goto(ROOT + "#test?b=12.2-M09,12.2-M11,12.2-M12"); await pg.wait_for_timeout(200)
+        await pg.goto(ROOT + "#test?b=12.2-E09,12.2-E11,12.2-E12"); await pg.wait_for_timeout(200)
         await pg.click("[data-act=gen]"); await pg.wait_for_timeout(300)
         print("Test:", await pg.inner_text(".afb-summary"))
         print("Fehler:", errs)

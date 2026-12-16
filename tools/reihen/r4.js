@@ -21,7 +21,7 @@ module.exports = function (H) {
   const sheets = {}, blatt = {};
 
   /* ===================== M13 Assoziation ===================== */
-  sheets["12.1-M13"] = [{
+  sheets["12.1-E13"] = [{
     situation: "Jede Rechnung soll ihren Kunden kennen.",
     ziel: { e: "Am Ende der Stunde kennt jede Rechnung ihren Kunden. Sie können die Firma des Kunden über die Rechnung abfragen.", s: "Am Ende der Stunde können Sie eine Assoziation zwischen Rechnung und Kunde im Klassendiagramm darstellen, programmieren und über die Rechnung auf den Kunden zugreifen.", f: "Am Ende der Stunde können Sie gerichtete Assoziationen mit Multiplizitäten modellieren, als Referenzattribut implementieren und Objektbeziehungen navigieren." },
     ichkann: ["Ich kann eine [[Assoziation]] im Klassendiagramm lesen und zeichnen, auch mit 1 und *.", "Ich kann ein Attribut vom Typ einer anderen Klasse anlegen (`private Kunde kunde;`).", "Ich kann über eine Rechnung auf ihren Kunden zugreifen: `r.getKunde().getFirma()`."],
@@ -82,7 +82,7 @@ module.exports = function (H) {
     "Kunde als String übergeben. getKunde ohne Klammern. In BlueJ: Kunde-Objekt beim Erzeugen der Rechnung nicht ausgewählt. Multiplizitäten an der falschen Seite notiert.", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-rechnungsbuch“ – darin entsteht die ganze Reihe." })];
 
   /* ===================== M21 Arrays ===================== */
-  sheets["12.1-M21"] = [{
+  sheets["12.1-E21"] = [{
     situation: "Frau Krüger will die offenen Beträge eines Kunden auf einen Blick.",
     ziel: { e: "Am Ende der Stunde speichern Sie viele Beträge in einem Array und rechnen ihre Summe aus.", s: "Am Ende der Stunde können Sie viele Beträge in einem Array speichern, über den Index darauf zugreifen und mit einer for-Schleife Summe, Höchstwert und Anzahl berechnen.", f: "Am Ende der Stunde können Sie eindimensionale Arrays deklarieren, initialisieren und mit Zählschleifen traversieren, um Aggregate zu berechnen." },
     ichkann: ["Ich kann ein [[Array]] mit Startwerten anlegen.", "Ich kann über den [[Index]] einen Wert lesen und ändern.", "Ich kann mit for und length alle Werte durchlaufen und addieren."],
@@ -143,7 +143,7 @@ module.exports = function (H) {
     "Index ab 1 oder <= length (ArrayIndexOutOfBoundsException). new double(5) statt new double[5]. Maximum mit 0 begonnen (falsch bei nur negativen Werten). Ganzzahldivision beim Durchschnitt mit int-Summe.")];
 
   /* ===================== M15 ArrayList und for-each ===================== */
-  sheets["12.1-M15"] = [{
+  sheets["12.1-E15"] = [{
     situation: "Rechnungen kommen jeden Tag dazu – die Liste muss mitwachsen.",
     ziel: { e: "Am Ende der Stunde sammelt Ihr Rechnungsbuch beliebig viele Rechnungen und rechnet die offene Summe aus.", s: "Am Ende der Stunde können Sie Rechnungen in einer ArrayList sammeln, sie mit for-each durchlaufen und die Summe der offenen Rechnungen berechnen.", f: "Am Ende der Stunde können Sie Objekte in einer generischen ArrayList verwalten, mit der erweiterten for-Schleife traversieren und bedingt aggregieren." },
     ichkann: ["Ich kann eine [[ArrayList]] anlegen und mit `add` füllen.", "Ich kann alle Objekte einer Liste mit [[for-each]] durchlaufen.", "Ich kann die Summe nur der offenen Rechnungen berechnen."],
@@ -199,7 +199,7 @@ module.exports = function (H) {
     "Liste im Konstruktor nicht erzeugt (NullPointerException). length statt size(). add[...] statt add(...). import vergessen. for (Rechnung r in …) statt Doppelpunkt.")];
 
   /* ===================== M16 Suchen und aktualisieren ===================== */
-  sheets["12.1-M16"] = [{
+  sheets["12.1-E16"] = [{
     situation: "Eine Zahlung geht ein – welche Rechnung war das?",
     ziel: { e: "Am Ende der Stunde findet Ihr Rechnungsbuch eine Rechnung über ihre Nummer und markiert sie als bezahlt.", s: "Am Ende der Stunde können Sie in einer Liste nach einer Rechnung suchen, sie aktualisieren und mit null umgehen, wenn nichts gefunden wird.", f: "Am Ende der Stunde können Sie lineare Suche implementieren, gefundene Objekte verändern, den Fall „nicht gefunden“ (null) behandeln und gefiltert ausgeben." },
     ichkann: ["Ich kann eine Rechnung in einer Liste über ihre Nummer suchen.", "Ich kann mit `null` prüfen, ob etwas gefunden wurde.", "Ich kann alle offenen Rechnungen eines Kunden ausgeben."],
@@ -288,7 +288,7 @@ module.exports = function (H) {
   }, lkA("Die Lernenden weisen nach, dass das Rechnungsbuch die vereinbarten Anforderungen erfüllt, und erklären Assoziation, Liste, Suche und Filter im Rahmen der Abnahme.", "Summen nicht nachgerechnet. null-Fall nicht getestet (vertippte Nummer). Assoziation als „Kunde in der Rechnung gespeichert“ beschrieben statt als Verweis.")];
 
   /* ===================== M14 Sequenzdiagramm (Vertiefung) ===================== */
-  sheets["12.1-M14"] = [{
+  sheets["12.1-E14"] = [{
     situation: "Eine neue Kollegin will verstehen, was bei bezahlen(1032) passiert.",
     ziel: { e: "Am Ende der Stunde können Sie ein Sequenzdiagramm lesen und einen einfachen Ablauf selbst aufzeichnen.", s: "Am Ende der Stunde können Sie Abläufe zwischen Objekten als UML-Sequenzdiagramm lesen, zeichnen und mit dem Code vergleichen.", f: "Am Ende der Stunde können Sie Interaktionen zwischen Objekten als Sequenzdiagramm modellieren und Code und Diagramm wechselseitig überführen." },
     ichkann: ["Ich kann Lebenslinie, Aufruf und Rückgabe in einem [[Sequenzdiagramm]] erkennen.", "Ich kann zu einem Methodenaufruf das Sequenzdiagramm zeichnen.", "Ich kann aus einem Sequenzdiagramm den Ablauf im Code finden."],
@@ -341,14 +341,14 @@ module.exports = function (H) {
     problem: ["Wie verwaltet ein Programm viele Rechnungen mit ihren Kunden?", "Wie kann ein Programm viele Rechnungen samt Kunden verwalten und jederzeit sagen, was noch offen ist?", "Wie werden Objektbeziehungen und Objektsammlungen modelliert, implementiert und ausgewertet?"],
     auftrag: ["Sie bauen das Rechnungsbuch in vier Schritten: Kunde und Rechnung verbinden, viele Beträge speichern, Liste anlegen, suchen und filtern. Dann prüft Frau Krüger es.", "Entwickeln Sie das Rechnungsbuch in vier Schritten: Assoziation Rechnung → Kunde, Arrays als Einstieg, ArrayList mit Summe, Suchen und Filtern. Zum Schluss nimmt Frau Krüger es ab.", "Implementieren Sie Assoziation, Array-Auswertung, ArrayList-Verwaltung sowie Such- und Filterfunktionen und übergeben Sie das Rechnungsbuch zur Abnahme."],
     fertig: [
-      { id: "12.1-M13", t: "Jede Rechnung kennt ihren Kunden." },
-      { id: "12.1-M21", t: "Offene Beträge eines Kunden lassen sich im Array auswerten." },
-      { id: "12.1-M15", t: "Das Rechnungsbuch sammelt Rechnungen und summiert die offenen." },
-      { id: "12.1-M16", t: "Zahlungen werden über die Nummer eingetragen; die Mahnliste stimmt." },
+      { id: "12.1-E13", t: "Jede Rechnung kennt ihren Kunden." },
+      { id: "12.1-E21", t: "Offene Beträge eines Kunden lassen sich im Array auswerten." },
+      { id: "12.1-E15", t: "Das Rechnungsbuch sammelt Rechnungen und summiert die offenen." },
+      { id: "12.1-E16", t: "Zahlungen werden über die Nummer eingetragen; die Mahnliste stimmt." },
       { id: "12.1-A4", t: "Frau Krüger hat das Rechnungsbuch abgenommen." },
-      { id: "12.1-M14", t: "Der Ablauf ist als Sequenzdiagramm dokumentiert (Vertiefung)." }]
+      { id: "12.1-E14", t: "Der Ablauf ist als Sequenzdiagramm dokumentiert (Vertiefung)." }]
   };
-  blatt["12.1-M13"] = {
+  blatt["12.1-E13"] = {
     tls: ["Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht dreimal da. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn jetzt?“ Heute bekommt jede Rechnung einen Verweis auf ihren Kunden. Die Kundendaten gibt es dann nur noch einmal.",
       "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Kundendaten nur noch **einmal** existieren und jede Rechnung auf ihren Kunden **verweist**.",
       "Redundante Kundendaten in der Offene-Posten-Liste haben zu Inkonsistenzen geführt. Heute wird die Beziehung Rechnung → Kunde als Assoziation modelliert und implementiert."],
@@ -361,7 +361,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "for (int monat = 1; monat <= monate; monat++)\n{\n    System.out.println(\"Monat \" + monat + \": \" + rate + \" Euro\");\n}", q: "Wie oft läuft die Schleife bei monate = 3? Welche Werte nimmt monat an?", a: "Dreimal; monat ist 1, 2, 3 (danach 4, dann endet die Schleife)." }
   };
-  blatt["12.1-M21"] = {
+  blatt["12.1-E21"] = {
     tls: ["Frau Krüger fragt: „Wie viel schuldet uns Zweirad Kettenblatt insgesamt?“ Der Kunde hat vier offene Rechnungen. Für jeden Betrag eine eigene Variable? Bei 100 Rechnungen wären das 100 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
       "Frau Krüger möchte wissen, wie viel Zweirad Kettenblatt insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen, bei 100 Rechnungen hundert. Heute lernen Sie das **Array** kennen.",
       "Für die Auswertung der vier offenen Beträge eines Kunden (Summe, Maximum, Anzahl über 500 €) ist eine Datenstruktur für mehrere gleichartige Werte erforderlich."],
@@ -375,7 +375,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "System.out.println(r.getKunde().getFirma());", q: "Was passiert hier Schritt für Schritt?", a: "r.getKunde() liefert das Kunde-Objekt der Rechnung, an dem getFirma() aufgerufen wird. Ausgegeben wird der Firmenname." }
   };
-  blatt["12.1-M15"] = {
+  blatt["12.1-E15"] = {
     tls: ["Jeden Tag schreibt wheresoft neue Rechnungen. Ein Array hat aber eine feste Länge. Frau Krüger sagt: „Ich weiß doch nicht, wie viele Rechnungen es im Dezember werden!“ Heute bekommt das Rechnungsbuch eine Liste, die mitwächst.",
       "Jeden Tag kommen neue Rechnungen hinzu – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. Heute bekommt das Rechnungsbuch eine **Liste, die mitwächst**, und kann die offene Summe ausrechnen.",
       "Die Anzahl der Rechnungen ist dynamisch. Benötigt wird eine wachsende Sammlung von Rechnung-Objekten mit Auswertung der offenen Posten."],
@@ -388,7 +388,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "double summe = 0;\nfor (int i = 0; i < offen.length; i++)\n{\n    summe = summe + offen[i];\n}", q: "Warum beginnt summe bei 0, und warum steht < statt <=?", a: "0 ist der neutrale Startwert für eine Summe. Mit <= würde auf offen[length] zugegriffen, den es nicht gibt." }
   };
-  blatt["12.1-M16"] = {
+  blatt["12.1-E16"] = {
     tls: ["Auf dem Kontoauszug steht: „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen. Das Rechnungsbuch muss die Rechnung also finden. Und es soll eine Mahnliste machen, damit nie wieder ein Kunde aus Versehen gemahnt wird.",
       "Auf dem Kontoauszug steht „RE 1032 Zweirad Kettenblatt, 462,32 Euro“. Frau Krüger will die Zahlung eintragen – dafür muss das Rechnungsbuch die Rechnung über ihre Nummer **finden** und als bezahlt **markieren**. Danach möchte sie eine Mahnliste je Kunde, damit nie wieder jemand gemahnt wird, der schon bezahlt hat.",
       "Zahlungseingänge sollen über die Rechnungsnummer erfasst und kundenbezogene Mahnlisten erzeugt werden; erforderlich sind Suche, Aktualisierung und gefilterte Ausgabe."],
@@ -414,7 +414,7 @@ module.exports = function (H) {
     praes: "A2",
     cdt: { code: "Rechnung r = suche(nummer);\nif (r != null)\n{\n    r.bezahlen();\n}", q: "Warum ist die if-Abfrage nötig?", a: "suche liefert null, wenn es die Nummer nicht gibt. Ohne Prüfung käme es bei r.bezahlen() zu einer NullPointerException." }
   };
-  blatt["12.1-M14"] = {
+  blatt["12.1-E14"] = {
     tls: ["Frau Neumann ist neu im Entwicklungsteam. Sie soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich bei bezahlen(1032)?“, fragt sie. Sie zeichnen es ihr auf.", "Frau Neumann ist neu im Entwicklungsteam und soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei rb.bezahlen(1032)?“, fragt sie. Statt ihr den ganzen Code zu erklären, zeichnen Sie den Ablauf als **Sequenzdiagramm**.", "Zur Einarbeitung einer neuen Entwicklerin soll die Interaktion der Objekte bei rb.bezahlen(1032) als UML-Sequenzdiagramm dokumentiert werden."],
     erkunden: ["Welche Objekte machen bei bezahlen(1032) mit?", "Welche Objekte sind beteiligt, und welche Methoden rufen sie nacheinander auf?", "Ermitteln Sie die beteiligten Objekte und die Aufruffolge."],
     frage: ["Wie zeigt man, wer wann wen aufruft?", "Wie stellt man den Ablauf zwischen Objekten übersichtlich dar?", "Wie werden Interaktionen zwischen Objekten modelliert?"],

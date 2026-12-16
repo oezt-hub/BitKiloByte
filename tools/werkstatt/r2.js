@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 2 (Positionen, die selbst rechnen). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.1-M07": {
+  "12.1-E07": {
     tls: ["Frau Petersen legt Beleg 1019 auf den Tisch. „Jede Zeile hat Herr Brandt von Hand geschrieben“, sagt sie. „Mal mit ‚Stück‘, mal mit ‚x‘. Und einmal mit der Menge −2.“ Im Testprogramm ist es nicht besser: Für jede Position steht dort eine eigene lange Ausgabe. Jede sieht etwas anders aus. Herr Brandt wünscht sich: Jede Position erscheint immer im gleichen Format. Egal, wer das Programm schreibt.",
       "Frau Petersen legt Beleg 1019 auf den Tisch: „Jede Zeile hat Herr Brandt von Hand geschrieben – mal mit ‚Stück‘, mal mit ‚x‘, und einmal mit der Menge −2.“ Im Testprogramm sieht es nicht besser aus: Für jede Position steht dort eine eigene, lange Ausgabezeile, und jede ist etwas anders aufgebaut. Herr Brandt wünscht sich, dass jede Position immer im gleichen Format erscheint – ganz egal, wer das Programm gerade schreibt."],
     frage: ["Herr Brandt will jede Position immer gleich angezeigt bekommen. Wie schaffen wir das, ohne die Anzeige jedes Mal neu zu schreiben?",
@@ -23,7 +23,7 @@ module.exports = {
         "Ihre Idee „das Format einmal in der Klasse festlegen“ heißt in Java **Methode**: eine Fähigkeit, die jedes Objekt der Klasse hat. Man schreibt sie einmal (`public void anzeigen()`) und ruft sie an jedem Objekt auf: `p1.anzeigen();`"]
     }
   },
-  "12.1-M08": {
+  "12.1-E08": {
     tls: ["Die Positionen zeigen sich jetzt alle gleich an. Aber Herr Brandt rechnet die Beträge noch mit dem Taschenrechner aus. Er schreibt: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnung. Mal will er Positionen vergleichen. Nur anzeigen reicht ihm nicht.",
       "Die Positionen zeigen sich jetzt einheitlich an – doch Herr Brandt rechnet die Beträge weiterhin mit dem Taschenrechner aus. In seiner Nachricht bittet er: „Kann die Position nicht selbst ausrechnen, was sie netto und brutto kostet? Und wie viel Rabatt es bei 2, 3 oder 5 Prozent gibt?“ Mal braucht er die Zahlen für die Rechnungssumme, mal für einen Vergleich – nur anzeigen reicht ihm nicht."],
     frage: ["Herr Brandt will mit den Beträgen weiterrechnen. Und er will den Rabatt mal für 2 %, mal für 5 % wissen. Wie bekommt er die Zahlen aus der Position? Und wie sagt er ihr den Prozentsatz?",
@@ -46,7 +46,7 @@ module.exports = {
         "Ihre Idee „die Position gibt die Zahl zurück und bekommt den Prozentsatz mitgeteilt“: Eine Methode mit **Rückgabetyp** liefert mit `return` ein Ergebnis an den Aufrufer (`double netto = p1.berechneNetto();`). Werte, die man beim Aufruf mitgibt, heißen **Parameter**: `p1.berechneRabatt(3)`."]
     }
   },
-  "12.1-M09": {
+  "12.1-E09": {
     tls: ["Herr Brandt testet die Klasse Position. Ein Kunde will nur noch 2 statt 3 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;`. BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen sagt: „Die Menge darf nicht für jeden offen sein. Sonst haben wir die nächste −2.“",
       "Herr Brandt testet die Klasse Position. Ein Kunde reduziert seine Bestellung von 3 auf 2 Scanner. Herr Brandt schreibt in sein Testprogramm `p1.menge = 2;` – und BlueJ meldet einen Fehler. Am Telefon sagt er: „Ich muss die Menge doch ändern können! Aber bitte so, dass nie wieder eine −2 hineinrutscht.“ Frau Petersen ergänzt: „Und die Menge darf nicht wieder offen für jeden sein – sonst haben wir die nächste −2.“"],
     frage: ["Die Menge muss man ändern können. Aber −2 darf nie wieder hineinkommen. Wie geht beides?",

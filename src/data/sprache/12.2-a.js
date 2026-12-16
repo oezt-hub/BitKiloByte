@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.2-M01": {
+  "12.2-E01": {
     S: ["Die Buchhaltung hat alle Rechnungen in einer einzigen großen Liste in der Tabellenkalkulation. Letzte Woche ist die Bäckerei Sonnenschein umgezogen. Eine Kollegin hat den neuen Ort eingetragen – aber nicht in allen Zeilen. Jetzt steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Die Geschäftsführung fragt: Wie speichern wir Daten so, dass das nicht mehr passiert?",
         "Die Buchhaltung verwaltet alle Rechnungen in einer einzigen Tabelle der Tabellenkalkulation. Nach dem Umzug der Bäckerei Sonnenschein wurde der neue Ort nur in einem Teil der Zeilen aktualisiert; die Daten sind nun inkonsistent. Die Geschäftsführung verlangt eine Speicherform, die solche Widersprüche ausschließt."],
     Z: ["Am Ende der Stunde können Sie erklären, was Redundanz ist und welche Fehler sie macht. Sie können die Begriffe Tabelle, Datensatz, Attribut, Primärschlüssel und Fremdschlüssel an einem Beispiel zeigen.",
@@ -25,7 +25,7 @@ Object.assign(window.SPRACHE, {
     A7: ["Auch die Artikel stehen in der Rechnungsliste mehrmals.",
          "Auch die Artikeldaten sind in der Rechnungsliste redundant gespeichert."]
   },
-  "12.2-M02": {
+  "12.2-E02": {
     S: ["Die wheresoft GmbH will ihre Rechnungen in einer Datenbank verwalten. In 12.1 haben Sie gelernt: Erst kommt das Klassendiagramm, dann der Code. Bei Datenbanken ist es genauso. Bevor es die erste Tabelle gibt, machen Sie einen Plan. Dieser Plan heißt Entity-Relationship-Modell, kurz ER-Modell.",
         "Die Rechnungsverwaltung soll auf eine relationale Datenbank umgestellt werden. Analog zur objektorientierten Modellierung in 12.1 geht der Implementierung ein konzeptioneller Entwurf voraus: das Entity-Relationship-Modell (ER-Modell)."],
     Z: ["Am Ende der Stunde können Sie ein ER-Diagramm lesen und für eine einfache Situation mit zwei Entitätstypen selbst zeichnen.",
@@ -47,7 +47,7 @@ Object.assign(window.SPRACHE, {
     A6: ["Die wheresoft GmbH hat zwei Schulungsräume. Zu jedem Raum speichert man die Raumnummer, den Namen und die Anzahl der Plätze. In jedem Raum gibt es viele Schulungstermine. Ein Schulungstermin ist in genau einem Raum. Zu jedem Termin speichert man die Terminnummer und das Datum.",
          "Die wheresoft GmbH verfügt über zwei Schulungsräume mit Raumnummer, Name und Anzahl der Plätze. In jedem Raum finden viele Schulungstermine statt; jeder Schulungstermin ist genau einem Raum zugeordnet und wird durch Terminnummer und Datum beschrieben."]
   },
-  "12.2-M03": {
+  "12.2-E03": {
     S: ["Das ER-Modell der wheresoft GmbH ist noch nicht fertig. Auf einer Rechnung stehen mehrere Artikel. Und derselbe Artikel steht auf vielen Rechnungen. Das passt nicht zu 1:n. Außerdem fragt die Buchhaltung: Wo speichern wir eigentlich die Menge?",
         "Das ER-Modell ist unvollständig: Eine Rechnung umfasst mehrere Artikel, ein Artikel erscheint auf vielen Rechnungen. Diese Beziehung ist nicht vom Typ 1:n. Zudem ist offen, wo das Attribut Menge modelliert wird."],
     Z: ["Am Ende der Stunde können Sie die drei Arten von Beziehungen unterscheiden, eine n:m-Beziehung mit einem Attribut an der Beziehung zeichnen und das ganze ER-Modell der wheresoft GmbH lesen.",
@@ -65,7 +65,7 @@ Object.assign(window.SPRACHE, {
     A5: ["Das Gesamtmodell bekommt die Lieferanten dazu (siehe Blatt M02, Aufgabe 4). Ein Lieferant liefert mehrere Artikel. Jeder Artikel kommt von genau einem Lieferanten.",
          "Erweitern Sie das Gesamtmodell um den Entitätstyp Lieferant (vgl. M02, Aufgabe 4): Ein Lieferant liefert mehrere Artikel, jeder Artikel stammt von genau einem Lieferanten."]
   },
-  "12.2-M04": {
+  "12.2-E04": {
     S: ["Das ER-Modell der wheresoft GmbH hängt als Plakat im Büro. Eine Datenbank kennt aber keine Rauten und Ovale. Sie kennt nur Tabellen. Der Plan muss also in Tabellen übersetzt werden. Dafür gibt es feste Regeln. Man wendet sie immer gleich an.",
         "Das ER-Modell liegt als konzeptionelles Schema vor. Ein relationales Datenbanksystem verarbeitet jedoch ausschließlich Relationen. Das ER-Modell wird daher nach festen Abbildungsregeln in ein Relationenmodell (logisches Schema) überführt."],
     Z: ["Am Ende der Stunde können Sie ein ER-Modell mit drei Regeln in Tabellen übersetzen und Primärschlüssel und Fremdschlüssel richtig markieren.",
@@ -87,7 +87,7 @@ Object.assign(window.SPRACHE, {
     A7: ["Das erweiterte Modell hat diese Teile: Kunde (1) erhält Rechnung (n). Rechnung (n) enthält Artikel (m), mit dem Attribut menge. Lieferant (1) liefert Artikel (n). Firmenwagen (kennzeichen, modell) hat Stellplatz (platznr, etage), das ist eine 1:1-Beziehung. Schreiben Sie das ganze Relationenmodell auf. Die Attribute von Kunde, Rechnung, Artikel und Lieferant kennen Sie von den bisherigen Blättern.",
          "Das erweiterte ER-Modell umfasst: Kunde (1) erhält Rechnung (n); Rechnung (n) enthält Artikel (m) mit dem Beziehungsattribut menge; Lieferant (1) liefert Artikel (n); Firmenwagen (kennzeichen, modell) hat Stellplatz (platznr, etage) in einer 1:1-Beziehung. Überführen Sie es vollständig in ein Relationenmodell; die Attribute von Kunde, Rechnung, Artikel und Lieferant sind aus den bisherigen Blättern bekannt."]
   },
-  "12.2-M05": {
+  "12.2-E05": {
     S: ["Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben. Er sagt: „damit man alles auf einen Blick sieht“. Die Leiterin der Entwicklung schüttelt den Kopf: „Bevor eine Tabelle in unsere Datenbank kommt, muss sie drei Prüfungen bestehen.“ Diese drei Prüfungen heißen Normalformen.",
         "Ein Praktikant hat sämtliche Rechnungsdaten in einer einzigen Relation erfasst, „damit man alles auf einen Blick sieht“. Die Leiterin der Entwicklung verlangt: „Bevor eine Tabelle in unsere Datenbank kommt, muss sie drei Prüfungen bestehen.“ Gemeint sind die erste bis dritte Normalform."],
     Z: ["Am Ende der Stunde können Sie eine Tabelle Schritt für Schritt in die erste, zweite und dritte Normalform bringen und erklären, warum es danach keine Anomalien mehr gibt.",

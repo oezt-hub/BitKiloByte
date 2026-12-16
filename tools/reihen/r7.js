@@ -12,14 +12,14 @@ module.exports = function () {
     problem: ["Wie bekommt man Zahlen statt langer Listen?", "Wie verdichtet man Daten zu Kennzahlen und verbindet Tabellen für den Monatsbericht?", "Wie werden Daten aggregiert, gruppiert und über mehrere Relationen verknüpft?"],
     auftrag: ["Sie schreiben Abfragen für jede Frage von Frau Lindner.", "Entwickeln Sie für jede Frage von Frau Lindner eine Abfrage – mit Aggregatfunktionen, GROUP BY, INNER JOIN und LEFT JOIN – und übergeben Sie den geprüften Monatsbericht.", "Implementieren Sie die Berichtsabfragen (Aggregation, Gruppierung, Joins) und weisen Sie ihre Korrektheit nach."],
     fertig: [
-      { id: "12.2-M11", t: "Kennzahlen wie Anzahl, Summe und Durchschnitt stehen." },
-      { id: "12.2-M12", t: "Kennzahlen je Kunde und je Kategorie stehen." },
-      { id: "12.2-M13", t: "Offene Rechnungen werden mit Firmenname angezeigt." },
-      { id: "12.2-M14", t: "Kunden ohne Rechnung werden gefunden." },
+      { id: "12.2-E11", t: "Kennzahlen wie Anzahl, Summe und Durchschnitt stehen." },
+      { id: "12.2-E12", t: "Kennzahlen je Kunde und je Kategorie stehen." },
+      { id: "12.2-E13", t: "Offene Rechnungen werden mit Firmenname angezeigt." },
+      { id: "12.2-E14", t: "Kunden ohne Rechnung werden gefunden." },
       { id: "12.2-A7", t: "Frau Lindner hat den Monatsbericht abgenommen." }]
   };
   const blatt = {};
-  blatt["12.2-M11"] = {
+  blatt["12.2-E11"] = {
     tls: ["Frau Lindner will keine langen Listen. Sie will Zahlen. „Wie viele Kunden haben wir? Was kostet unser teuerster Artikel?“ Heute rechnet die Datenbank für Sie.",
       "Frau Lindner legt ihre Notiz auf den Tisch: „Ich brauche keine Listen, ich brauche Zahlen.“ Wie viele Kunden hat wheresoft? Was kostet der teuerste Artikel, was der günstigste? Wie viele Rechnungen sind offen? Heute lassen Sie die Datenbank selbst zählen und rechnen.",
       "Für den Monatsbericht sind Kennzahlen über Aggregatfunktionen zu ermitteln."],
@@ -28,7 +28,7 @@ module.exports = function () {
     weg: ["Wir benutzen COUNT, SUM, AVG, MIN und MAX.", "Wir nutzen die Aggregatfunktionen COUNT, SUM, AVG, MIN und MAX – auch zusammen mit WHERE."],
     kern: ["COUNT zählt, SUM addiert, AVG bildet den Durchschnitt.", "Aggregatfunktionen verdichten viele Zeilen zu einem Wert: COUNT zählt, SUM summiert, AVG mittelt, MIN und MAX finden Extremwerte. WHERE wählt vorher die Zeilen aus.", "Aggregatfunktionen fassen eine Tupelmenge zu einem Skalar zusammen; die Selektion erfolgt vor der Aggregation."]
   };
-  blatt["12.2-M12"] = {
+  blatt["12.2-E12"] = {
     tls: ["Frau Lindner will mehr wissen. „Wie viele Rechnungen hat jeder Kunde?“ Eine Zahl für alle reicht nicht. Sie braucht eine Zahl je Kunde. Heute bilden Sie Gruppen.",
       "Die Kennzahlen gefallen Frau Lindner – aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Heute bilden Sie Gruppen und berechnen die Kennzahlen je Gruppe.",
       "Kennzahlen sind je Kunde bzw. je Kategorie zu ermitteln; dafür werden Gruppierungen und Gruppenfilter benötigt."],
@@ -37,7 +37,7 @@ module.exports = function () {
     weg: ["Wir benutzen GROUP BY und HAVING.", "Wir bilden Gruppen mit GROUP BY, rechnen je Gruppe und filtern Gruppen mit HAVING."],
     kern: ["GROUP BY bildet Gruppen. HAVING filtert Gruppen.", "GROUP BY bildet Stapel gleicher Werte; jede Aggregatfunktion rechnet je Stapel. WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach.", "Gruppierung partitioniert die Tupel; HAVING selektiert auf aggregierter Ebene, WHERE auf Tupelebene."]
   };
-  blatt["12.2-M13"] = {
+  blatt["12.2-E13"] = {
     tls: ["Frau Lindner schaut auf die offenen Rechnungen. Da steht nur „Kunde 104“. „Wer ist das denn?“, fragt sie. Der Name steht in einer anderen Tabelle. Heute verbinden Sie zwei Tabellen.",
       "Frau Lindner schaut auf die Liste der offenen Rechnungen und stutzt: Dort steht nur „Kunde 104“. „Wer ist das? Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde, die Rechnung in der Tabelle rechnung. Heute verbinden Sie Tabellen – und berechnen sogar Rechnungsbeträge aus drei Tabellen.",
       "Für den Bericht sind Daten aus mehreren Relationen über ihre Schlüsselbeziehungen zu verknüpfen (INNER JOIN)."],
@@ -46,7 +46,7 @@ module.exports = function () {
     weg: ["Wir benutzen INNER JOIN mit ON.", "Wir verbinden Tabellen mit INNER JOIN … ON über Fremdschlüssel und Primärschlüssel – auch drei Tabellen."],
     kern: ["INNER JOIN verbindet Tabellen über den Schlüssel.", "INNER JOIN verbindet Zeilen zweier Tabellen, deren Schlüssel übereinstimmen (ON fremdschlüssel = primärschlüssel); Zeilen ohne Partner fallen heraus.", "Der Inner Join liefert die Tupelpaare, die die Verbundbedingung erfüllen; nicht passende Tupel entfallen."]
   };
-  blatt["12.2-M14"] = {
+  blatt["12.2-E14"] = {
     tls: ["Der Vertrieb plant eine Werbeaktion. Sie ist für Kunden, die noch nie gekauft haben. Aber der INNER JOIN zeigt diese Kunden gar nicht. Heute finden Sie sie.",
       "Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben – und Frau Lindner will wissen, welche Artikel Ladenhüter sind. Doch der INNER JOIN zeigt nur Kunden mit Rechnung; genau die Gesuchten fehlen. Heute lernen Sie eine Verbindung kennen, die niemanden verliert.",
       "Gesucht sind Datensätze ohne Verbundpartner (Kunden ohne Rechnung, Artikel ohne Verkauf); dies erfordert einen Outer Join."],

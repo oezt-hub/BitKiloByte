@@ -1,7 +1,7 @@
 /* Problem-Werkstatt, Reihe 1 (Rechnungen als Objekte). Texte als [vereinfacht, standard]; ein einzelner Text gilt für beide.
    Grundsatz: Die Teil-Lernsituation zeigt das Problem, nicht die Lösung. Die Lösungsidee entsteht in der Werkstatt. */
 module.exports = {
-  "12.1-M01": {
+  "12.1-E01": {
     tls: ["Montagmorgen in der Entwicklung. Frau Petersen legt Ihnen drei Rechnungen hin: an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. „Wir brauchen ein Programm für alle unsere Rechnungen“, sagt sie. „Heute sind es drei. Nächstes Jahr sind es Hunderte. Und jede sieht etwas anders aus.“ Bevor jemand Code schreibt, soll das Team klären: Wie beschreibt man eine Rechnung im Programm? Die Beschreibung soll das ganze Team lesen können.",
       "Montagmorgen in der Entwicklung: Frau Petersen legt Ihnen drei Rechnungen aus dem letzten Monat auf den Tisch – an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. „Wir brauchen ein Programm, das alle unsere Rechnungen verwalten kann“, sagt sie. „Heute sind es drei, nächstes Jahr Hunderte – und jede sieht ein bisschen anders aus.“ Bevor eine Zeile Code entsteht, soll das Team klären, wie man eine Rechnung im Programm beschreibt, und zwar so, dass alle im Team diese Beschreibung lesen können."],
     frage: ["Das Programm soll viele Rechnungen kennen. Wie beschreiben wir eine Rechnung so, dass die Beschreibung für alle Rechnungen passt?",
@@ -24,7 +24,7 @@ module.exports = {
         "Ihre Idee „eine Vorlage, auf der steht, welche Angaben jede Rechnung hat“ heißt in der Informatik **Klasse**. Die Angaben heißen **Attribute**. Den Bauplan zeichnet man als **UML-Klassendiagramm** – so kann ihn das ganze Team lesen."]
     }
   },
-  "12.1-M02": {
+  "12.1-E02": {
     frage: ["Herr Brandt will mit den Beträgen rechnen. Wie muss die Klasse die vier Angaben speichern, damit das Programm richtig damit arbeitet?",
       "Herr Brandt will mit den Beträgen rechnen. Wie muss die Klasse die vier Angaben speichern, damit das Programm richtig mit ihnen umgehen kann?"],
     pw: {
@@ -45,7 +45,7 @@ module.exports = {
         "Ihre Idee „für jede Angabe die passende Art wählen“ heißt in Java: Jede Angabe wird ein **Attribut** mit einem **Datentyp** – ganze Zahlen `int`, Kommazahlen `double`, Text `String`, ja/nein `boolean`."]
     }
   },
-  "12.1-M03": {
+  "12.1-E03": {
     frage: ["Herr Brandt sieht von der Klasse noch nichts. Wie bringen wir das Programm dazu, zu starten, die Rechnung zu zeigen und das Brutto selbst auszurechnen?",
       "Herr Brandt sieht von der Klasse bisher nichts. Wie bringen wir das Programm dazu, zu starten, die Rechnung anzuzeigen und den Bruttobetrag selbst auszurechnen?"],
     pw: {
@@ -66,7 +66,7 @@ module.exports = {
         "Ihre Idee „sagen, wo das Programm anfängt, und dann Zeile für Zeile ausgeben“: Der feste Startpunkt heißt **main-Methode**. Mit `System.out.println(…)` erscheint eine Zeile im **Terminal**. Und das Brutto rechnet das Programm selbst mit `netto * 1.19`."]
     }
   },
-  "12.1-M04": {
+  "12.1-E04": {
     frage: ["Herr Brandt will den Betrag selbst eintippen. Wie kommt die Zahl in das Programm, während es läuft?",
       "Herr Brandt will jeden Betrag selbst eintippen. Wie kommt eine Zahl, die er tippt, in das laufende Programm?"],
     pw: {
@@ -87,7 +87,7 @@ module.exports = {
         "Ihre Idee „das Programm fragt, wartet und merkt sich die Zahl“: Java bringt dafür ein Werkzeug mit, den **Scanner**. Er liest die Tastatur; `nextDouble()` wartet auf eine Kommazahl, die dann in einer **Variablen** landet – mit ihr rechnet das Programm weiter."]
     }
   },
-  "12.1-M05": {
+  "12.1-E05": {
     tls: ["Herr Brandt kann jetzt Beträge eintippen. Aber das Programm kennt immer nur eine Rechnung. Im November hat die wheresoft GmbH 23 Rechnungen geschrieben. Jede hat eine eigene Nummer, einen eigenen Kunden und einen eigenen Betrag. Frau Petersen zeigt Ihnen einen Auszug aus der Liste. „Aus unserem Bauplan sollen jetzt echte Rechnungen werden“, sagt sie. „Letzte Woche fehlte im Test bei einer Rechnung die Nummer. Das darf in der Buchhaltung nicht passieren.“",
       "Herr Brandt kann jetzt Beträge eintippen, doch das Programm kennt immer nur eine einzige Rechnung. Im November hat die wheresoft GmbH 23 Rechnungen geschrieben – jede mit eigener Nummer, eigenem Kunden und eigenem Betrag. Frau Petersen zeigt Ihnen einen Auszug aus der Liste. „Aus unserem Bauplan sollen jetzt echte Rechnungen entstehen“, sagt sie. „Letzte Woche fehlte im Test bei einer Rechnung die Nummer – so etwas darf in der Buchhaltung nicht passieren.“"],
     frage: ["Im November gab es 23 Rechnungen. Wie entstehen aus dem Bauplan viele echte Rechnungen – jede mit ihren eigenen Werten?",

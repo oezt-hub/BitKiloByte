@@ -11,7 +11,7 @@ Aufruf:  python3 build.py [--base-url https://name.github.io/repo/] [--ohne-loes
   --base-url        Adresse der GitHub-Fassung; damit führen QR-Codes in den Moodle-Paketen dorthin.
   --ohne-loesungen  In den Moodle-Paketen für Lernende gibt es nur Tipps, keine „Lösung zeigen“.
 """
-import argparse, json, re, shutil, zipfile
+import argparse, json, re, shutil, subprocess, zipfile
 from datetime import date
 from pathlib import Path
 
@@ -63,9 +63,19 @@ def sprache_files(dst):
     return out
 
 
-def write_index(dst, data_files, title):
-    data_files = sprache_files(dst) + list(data_files)
+# Kürzung A (16.12.2026): Lernpakete brauchen weder Klausurvorlage noch Klausurgenerator noch QR-Codes.
+NUR_LEHRKRAFT_DATA = ["klausur_vorlage.js"]
+NUR_LEHRKRAFT_JS = ["klausur.js", "qr.js"]
+
+
+def write_index(dst, data_files, title, solo=None):
+    data_files = (["sprache/sprache.js", "sprache/vx.js"] if solo else sprache_files(dst)) + list(data_files)
     html = (SRC / "index.html").read_text(encoding="utf-8")
+    if solo:
+        for f in NUR_LEHRKRAFT_DATA:
+            html = html.replace(f'<script src="data/{f}"></script>\n', "")
+        for f in NUR_LEHRKRAFT_JS:
+            html = html.replace(f'<script src="js/{f}"></script>\n', "")
     block = "\n".join(f'<script src="data/{f}"></script>' for f in data_files)
     html = re.sub(r"<!-- DATA -->.*?<!-- /DATA -->", "<!-- DATA -->\n" + block + "\n<!-- /DATA -->", html, flags=re.S)
     if '<script src="img/bilder.js"></script>' not in html:
@@ -80,14 +90,11 @@ def write_config(dst, cfg):
 
 
 def copy_downloads(dst, only=None):
-    """Word-Dateien der Arbeitsblätter (aus tools/split_docx.py) und ihre Liste."""
+    """Downloads. Die Word-Arbeitsblätter sind seit dem 16.12.2026 entfallen; die Liste bleibt leer.
+    Nur die Lehrerversion bekommt die Bildaufträge."""
     src = SRC / "downloads"
     (dst / "downloads").mkdir()
-    liste = json.loads((src / "liste.json").read_text(encoding="utf-8")) if (src / "liste.json").exists() else {}
-    if only is not None:
-        liste = {k: v for k, v in liste.items() if k in only}
-    for v in liste.values():
-        shutil.copy(src / v["datei"], dst / "downloads" / v["datei"])
+    liste = {}
     if only is None and (src / "Bildauftraege.docx").exists():
         shutil.copy(src / "Bildauftraege.docx", dst / "downloads" / "Bildauftraege.docx")
     (dst / "downloads" / "liste.js").write_text("window.DOWNLOADS = " + json.dumps(liste, ensure_ascii=False) + ";\n", encoding="utf-8")
@@ -202,8 +209,14 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
         folder.mkdir(parents=True)
         copy_common(folder, sheet_image_ids(s), downloads={s})
         shutil.copy(data_file(s, ".js"), folder / "data" / f"{s}.js")   # bewusst OHNE .lk.js
+        for f in NUR_LEHRKRAFT_DATA:
+            (folder / "data" / f).unlink(missing_ok=True)
+        for f in NUR_LEHRKRAFT_JS:
+            (folder / "js" / f).unlink(missing_ok=True)
+        # Kürzung B: nur die Daten der eigenen Lerneinheit (Didaktik, Sprachfassungen, Abbildungen)
+        subprocess.run(["node", str(ROOT / "tools" / "paketdaten.js"), s, str(SRC / "data"), str(folder / "data")], check=True)
         title = f"{s} {sheet_title(s)}"
-        write_index(folder, [f"{s}.js"], title)
+        write_index(folder, [f"{s}.js"], title, solo=s)
         write_config(folder, {"name": "ByteBach", "mode": "scorm", "lehrkraft": False, "loesungen": loesungen, "baseUrl": base_url, "sheet": s, "version": VERSION, "tour": True})
         ident = "WI-" + s.replace(".", "-")
         zp = out / f"WI-{s}.zip"

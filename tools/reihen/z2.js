@@ -8,7 +8,7 @@ module.exports = function (H) {
   const NSD19 = { t: "nsd", title: "Teilnehmerzahl sicher einlesen", body: ["ok = false", { do: ["Frage ausgeben, Text einlesen", "versuche: teilnehmer = Zahl aus Text; ok = true", "bei NumberFormatException: Hinweis ausgeben"], until: "nicht ok" }, "Gesamtpreis ausgeben"] };
   const sheets = {}, blatt = {};
 
-  sheets["12.1-M19"] = [{
+  sheets["12.1-E19"] = [{
     situation: "Ein Tippfehler bringt das Programm zum Absturz.",
     ziel: { e: "Am Ende der Stunde stürzt Ihr Programm bei „drei“ statt 3 nicht mehr ab. Es fragt einfach noch einmal.", s: "Am Ende der Stunde können Sie Ausnahmen mit try und catch abfangen und eine Eingabe so lange wiederholen, bis sie gültig ist.", f: "Am Ende der Stunde können Sie Laufzeitfehler als Ausnahmen behandeln, gezielt abfangen und mit einer Wiederholungsschleife robuste Eingaben implementieren." },
     ichkann: ["Ich kann erklären, was eine [[Ausnahme]] (Exception) ist.", "Ich kann eine Ausnahme mit try und catch abfangen.", "Ich kann eine Eingabe wiederholen, bis sie gültig ist."],
@@ -62,7 +62,7 @@ module.exports = function (H) {
     ablaufK(true, "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Aufgabe 6 vorstellen, Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
     "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-buchung“." })];
 
-  sheets["12.1-M20"] = [{
+  sheets["12.1-E20"] = [{
     situation: "Frau Demir möchte Fenster statt Terminal.",
     ziel: { e: "Am Ende der Stunde fragt Ihr Programm in kleinen Fenstern nach Schulung und Teilnehmerzahl.", s: "Am Ende der Stunde können Sie mit JOptionPane Eingabe-, Auswahl- und Meldungsfenster einsetzen und Eingaben aus Fenstern sicher verarbeiten.", f: "Am Ende der Stunde können Sie einfache grafische Dialoge mit JOptionPane implementieren, Rückgabewerte (auch null) behandeln und Terminal- und Dialogbedienung bewerten." },
     ichkann: ["Ich kann mit `JOptionPane.showInputDialog` eine Eingabe im Fenster abfragen.", "Ich kann eine Auswahlliste anzeigen und das Ergebnis auswerten.", "Ich kann mit `showMessageDialog` ein Ergebnis anzeigen."],
@@ -123,10 +123,10 @@ module.exports = function (H) {
     problem: ["Wie stürzt ein Programm bei Tippfehlern nicht ab?", "Wie reagiert ein Programm auf Tippfehler, ohne abzustürzen – und wie bekommt es Fenster?", "Wie werden Laufzeitfehler behandelt und grafische Dialoge eingesetzt?"],
     auftrag: ["Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster.", "Machen Sie die Buchung mit try/catch robust und bauen Sie anschließend eine Fensterversion mit Auswahlliste.", "Implementieren Sie Ausnahmebehandlung und eine dialogbasierte Benutzeroberfläche."],
     fertig: [
-      { id: "12.1-M19", t: "Tippfehler werden abgefangen; das Programm fragt erneut." },
-      { id: "12.1-M20", t: "Die Buchung läuft über Fenster mit Auswahlliste." }]
+      { id: "12.1-E19", t: "Tippfehler werden abgefangen; das Programm fragt erneut." },
+      { id: "12.1-E20", t: "Die Buchung läuft über Fenster mit Auswahlliste." }]
   };
-  blatt["12.1-M19"] = {
+  blatt["12.1-E19"] = {
     tls: ["Sie probieren das alte Programm aus. Sie tippen „drei“. Das Programm stürzt ab. Im Terminal steht eine rote Meldung. Heute sorgen Sie dafür, dass das nicht mehr passiert.", "Sie testen das alte Buchungsprogramm und tippen „drei“ ein – das Programm bricht mit einer roten Meldung ab. Heute sorgen Sie dafür, dass das Programm den Fehler **abfängt**, einen Hinweis gibt und einfach noch einmal fragt.", "Das Buchungsprogramm bricht bei ungültiger Eingabe mit einer NumberFormatException ab. Heute wird eine Ausnahmebehandlung mit Wiederholung implementiert."],
     erkunden: ["Lesen Sie die rote Meldung. Welches Wort darin kennen Sie?", "Lesen Sie die Fehlermeldung genau: Welche Ausnahme ist aufgetreten, und bei welcher Eingabe?", "Analysieren Sie die Fehlermeldung (Ausnahmeklasse, Ursache)."],
     frage: ["Wie verhindert man den Absturz?", "Wie kann ein Programm einen Fehler abfangen, statt abzustürzen?", "Wie werden Ausnahmen behandelt?"],
@@ -137,7 +137,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "Scanner sc = new Scanner(System.in);\nint anzahl = sc.nextInt();", q: "Was passiert bei der Eingabe „zwei“?", a: "Eine InputMismatchException – das Programm bricht ab." }
   };
-  blatt["12.1-M20"] = {
+  blatt["12.1-E20"] = {
     tls: ["Das Programm stürzt nicht mehr ab. Aber Frau Demirs Team findet das Terminal komisch. „Kann das nicht aussehen wie ein normales Programm? Mit Fenstern?“ Heute bauen Sie Fenster.", "Das Programm stürzt nicht mehr ab – doch Frau Demirs Team findet das Terminal umständlich. „Kann das nicht wie ein normales Programm aussehen – mit Fenstern und einer Liste, aus der man den Kurs auswählt?“ Heute bauen Sie eine Fensterversion.", "Die Bedienung soll über grafische Dialoge erfolgen, die Kursauswahl über eine Liste."],
     material: [{ typ: "notiz", von: "Frau Demir", text: ["**Unsere Schulungen:**\n– Excel Grundlagen: 340 €\n– Kassensystem Start: 680 €\n– Datenschutz kompakt: 190 €\n(Preis pro Person)", "**Schulungsangebot (Preis pro Person):**\n– Excel Grundlagen: 340 €\n– Kassensystem Start: 680 €\n– Datenschutz kompakt: 190 €"] }],
     erkunden: ["Was soll man im Fenster auswählen, was soll man eintippen?", "Welche Angaben eignen sich für eine Auswahlliste, welche müssen getippt werden?", "Bestimmen Sie geeignete Dialogtypen für die Eingaben."],

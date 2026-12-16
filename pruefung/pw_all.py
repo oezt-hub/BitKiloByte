@@ -41,7 +41,7 @@ async def main():
             await pg.click('.pwp [data-x=br]'); await pg.wait_for_timeout(150)
             ptxt=await pg.evaluate("(document.querySelector('.pwp')||{}).innerText||''")
             if "Ihre Idee heißt" not in ptxt and "Ihre Wünsche heißen" not in ptxt and "Ihre Idee" not in ptxt: bad.append((sid,"T","Brücke fehlt im Plenum", ptxt[-160:]))
-            if pref=="12.2" and sid=="12.2-M13": await pg.screenshot(path="/tmp/pw22_plenum.png")
+            if pref=="12.2" and sid=="12.2-E13": await pg.screenshot(path="/tmp/pw22_plenum.png")
             await pg.keyboard.press("Escape")
         print("geprüft:", len(ids), "Blätter"); print("PROBLEME:", bad); print("JS-Fehler:", errs[:5])
         await b.close()

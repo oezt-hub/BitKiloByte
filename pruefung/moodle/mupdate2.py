@@ -1,6 +1,6 @@
 import asyncio, base64, subprocess
 from playwright.async_api import async_playwright
-BASE="http://localhost:8045"; CMID="43"; ZIP="/tmp/upd/WI-12.1-M05 (1).zip"
+BASE="http://localhost:8045"; CMID="43"; ZIP="/tmp/upd/WI-12.1-E05 (1).zip"
 def db(sql): return subprocess.run(["psql","-h","localhost","-U","moodle","-d","moodle45","-At","-c",sql],capture_output=True,text=True,env={"PGPASSWORD":"moodle","PATH":"/usr/bin:/bin"}).stdout.strip()
 DROP="""([d,name])=>{ const bin=atob(d), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   const file=new File([u],name,{type:'application/zip'}); const dt=new DataTransfer(); dt.items.add(file);
@@ -16,7 +16,7 @@ async def main():
         await pg.goto(BASE+"/course/modedit.php?update="+CMID); await pg.wait_for_load_state("networkidle")
         await pg.evaluate("document.querySelector('#fitem_id_packagefile').scrollIntoView({block:'center'})")
         data=base64.b64encode(open(ZIP,"rb").read()).decode()
-        await pg.evaluate(DROP,[data,"WI-12.1-M05 (1).zip"]); await pg.wait_for_timeout(2000)
+        await pg.evaluate(DROP,[data,"WI-12.1-E05 (1).zip"]); await pg.wait_for_timeout(2000)
         print("Meldung bei anderem Namen:", await pg.evaluate("[...document.querySelectorAll('.moodle-dialogue-base:not(.moodle-dialogue-hidden) .moodle-dialogue-bd, .fp-msg:not(.hidden), .modal.show')].map(x=>x.innerText.replace(/\\s+/g,' ').slice(0,200))"))
         await pg.screenshot(path="/tmp/u3_1.png")
         for _ in range(3):
@@ -32,7 +32,7 @@ async def main():
             if x: await x.click(); print("bestätigt:",sel); break
         await pg.wait_for_timeout(1500)
         print("Dateien nach Löschen:", await pg.evaluate("[...document.querySelectorAll('#fitem_id_packagefile .fp-filename')].map(x=>x.textContent)"))
-        await pg.evaluate(DROP,[data,"WI-12.1-M05 (1).zip"]); await pg.wait_for_timeout(3000)
+        await pg.evaluate(DROP,[data,"WI-12.1-E05 (1).zip"]); await pg.wait_for_timeout(3000)
         print("Dateien nach neuem Ziehen:", await pg.evaluate("[...document.querySelectorAll('#fitem_id_packagefile .fp-filename')].map(x=>x.textContent)"))
         await pg.click("#id_submitbutton2"); await pg.wait_for_load_state("networkidle")
         print("gespeichert:", pg.url, "| Revision:", db("select revision from mdl_scorm where id=35"), "| Werte:", db("select count(*) from mdl_scorm_scoes_value v join mdl_scorm_attempt a on a.id=v.attemptid where a.scormid=35"), "| Paketname:", db("select f.filename from mdl_files f join mdl_context c on c.id=f.contextid where c.contextlevel=70 and c.instanceid=43 and f.filearea='package' and f.filename<>'.'"))

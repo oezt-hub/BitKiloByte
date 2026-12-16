@@ -1,0 +1,651 @@
+/* 12.1-E18 (erzeugt mit tools/reihen/z1.js) */
+window.CONTENT = window.CONTENT || {};
+window.CONTENT["12.1-E18"] = {
+ "situation": "Jede Kundenart bekommt einen anderen Rabatt.",
+ "ziel": {
+  "e": "Am Ende der Stunde berechnet jede Kundenart ihren eigenen Rabatt – mit derselben Methode.",
+  "s": "Am Ende der Stunde können Sie Methoden in Unterklassen überschreiben, eine abstrakte Oberklasse verwenden und Objekte verschiedener Unterklassen gemeinsam in einer Liste verarbeiten.",
+  "f": "Am Ende der Stunde können Sie Methoden überschreiben, abstrakte Klassen und Methoden einsetzen und Polymorphie bei der Verarbeitung heterogener Objektsammlungen erläutern."
+ },
+ "ichkann": [
+  "Ich kann eine geerbte Methode [[Überschreiben|überschreiben]] (@Override).",
+  "Ich kann erklären, was eine [[abstrakte Klasse]] ist.",
+  "Ich kann erklären, warum `k.berechnePreis(680)` je nach Objekt etwas anderes liefert."
+ ],
+ "begriffe": [
+  "Überschreiben",
+  "abstrakte Klasse",
+  "Vererbung",
+  "Oberklasse"
+ ],
+ "einstieg": [
+  {
+   "id": "a",
+   "type": "mc",
+   "lbl": "a",
+   "q": "Was steht in der Klasse Firmenkunde hinter `extends`?",
+   "opts": [
+    "Kunde",
+    "Privatkunde",
+    "super"
+   ],
+   "a": [
+    0
+   ]
+  },
+  {
+   "id": "b",
+   "type": "open",
+   "lbl": "b",
+   "q": "Firmenkunden bekommen 3 % Rabatt, Privatkunden bei der ersten Bestellung 5 %. Wo würden Sie die Regel programmieren?"
+  }
+ ],
+ "einstiegLsg": [
+  {
+   "t": "ul",
+   "items": [
+    "a) Kunde",
+    "b) In jeder Unterklasse eine eigene Regel – aber mit demselben Methodennamen, damit man alle Kunden gleich behandeln kann."
+   ]
+  }
+ ],
+ "info": [
+  {
+   "title": "Methoden überschreiben",
+   "blocks": [
+    {
+     "t": "code",
+     "code": "@Override\npublic double berechneRabattProzent()\n{\n    return 3;\n}",
+     "title": "in Firmenkunde"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "e": "Die Unterklasse schreibt eine Methode mit **genau demselben Kopf** wie die Oberklasse. Dann gilt ihre eigene Version.",
+       "s": "Eine Unterklasse kann eine geerbte Methode **überschreiben**: gleicher Name, gleiche Parameter, gleicher Rückgabetyp – aber eigener Rumpf.",
+       "f": "Überschreiben: Neuimplementierung einer geerbten Methode mit identischer Signatur."
+      },
+      {
+       "e": "`@Override` zeigt: Hier wird überschrieben. BlueJ prüft dann, ob der Kopf stimmt.",
+       "s": "`@Override` macht das sichtbar; BlueJ meldet einen Fehler, wenn es gar keine passende Methode in der Oberklasse gibt.",
+       "f": "`@Override` lässt den Compiler die Signatur prüfen."
+      },
+      {
+       "e": "Mit `super.anzeigen()` kann man die alte Version mitbenutzen.",
+       "s": "Mit `super.anzeigen();` ruft man die Version der Oberklasse auf und ergänzt sie.",
+       "f": "`super.methode()` delegiert an die Oberklassenimplementierung."
+      }
+     ]
+    },
+    {
+     "t": "code",
+     "code": "@Override\npublic void anzeigen()\n{\n    super.anzeigen();\n    System.out.println(\"   USt-IdNr.: \" + ustId);\n}",
+     "title": "anzeigen() in Firmenkunde"
+    }
+   ]
+  },
+  {
+   "title": "Die abstrakte Oberklasse",
+   "blocks": [
+    {
+     "t": "code",
+     "code": "public abstract class Kunde\n{\n    protected int kundennr;\n    protected String name;\n    protected String ort;\n\n    public Kunde(int kundennr, String name, String ort)\n    {\n        this.kundennr = kundennr;\n        this.name = name;\n        this.ort = ort;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kundennr + \" \" + name + \", \" + ort);\n    }\n\n    public abstract double berechneRabattProzent();\n\n    public double berechnePreis(double listenpreis)\n    {\n        return Math.round(listenpreis * (100 - berechneRabattProzent())) / 100.0;\n    }\n}",
+     "title": "Kunde.java"
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "e": "`abstract` heißt: Von Kunde selbst macht man keine Objekte. Es gibt nur Firmen- und Privatkunden.",
+       "s": "`public abstract class Kunde`: Von Kunde selbst kann man **keine Objekte** erzeugen – jeder Kunde ist entweder Firmen- oder Privatkunde.",
+       "f": "Abstrakte Klassen sind nicht instanziierbar."
+      },
+      {
+       "e": "Die abstrakte Methode hat keinen Rumpf. Jede Unterklasse **muss** sie schreiben.",
+       "s": "`public abstract double berechneRabattProzent();` hat **keinen Rumpf**. Jede Unterklasse **muss** sie überschreiben.",
+       "f": "Abstrakte Methoden erzwingen eine Implementierung in jeder konkreten Unterklasse."
+      },
+      {
+       "e": "`berechnePreis` benutzt die Methode trotzdem. Welche Version läuft, hängt vom Objekt ab.",
+       "s": "`berechnePreis` nutzt `berechneRabattProzent()` – welche Version läuft, entscheidet das Objekt zur Laufzeit.",
+       "f": "`berechnePreis` ruft die abstrakte Methode auf; die Bindung erfolgt dynamisch."
+      }
+     ]
+    },
+    {
+     "t": "uml",
+     "classes": [
+      {
+       "name": "Kunde",
+       "abstract": true,
+       "attrs": [
+        "# kundennr : int",
+        "# name : String",
+        "# ort : String"
+       ],
+       "meths": [
+        "+ anzeigen() : void",
+        "+ berechneRabattProzent() : double {abstract}",
+        "+ berechnePreis(listenpreis : double) : double"
+       ]
+      },
+      {
+       "name": "Firmenkunde",
+       "attrs": [
+        "- ustId : String"
+       ],
+       "meths": [
+        "+ berechneRabattProzent() : double",
+        "+ anzeigen() : void"
+       ]
+      },
+      {
+       "name": "Privatkunde",
+       "attrs": [
+        "- ersteBestellung : boolean"
+       ],
+       "meths": [
+        "+ berechneRabattProzent() : double"
+       ]
+      }
+     ],
+     "rel": [
+      {
+       "a": 1,
+       "b": 0,
+       "type": "inherit"
+      },
+      {
+       "a": 2,
+       "b": 0,
+       "type": "inherit"
+      }
+     ],
+     "cap": "Abstrakte Oberklasse (Name kursiv): Jede Unterklasse muss berechneRabattProzent() selbst festlegen."
+    }
+   ]
+  },
+  {
+   "title": "Eine Liste, verschiedene Kunden: Polymorphie",
+   "blocks": [
+    {
+     "t": "code",
+     "code": "import java.util.ArrayList;\n\npublic class KundenTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\n        kunden.add(new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true));\n        kunden.add(new Privatkunde(603, \"Tim Weber\", \"Bonn\", false));\n        for (Kunde k : kunden)\n        {\n            k.anzeigen();\n            System.out.println(\"   Schulung Kassensystem: \" + k.berechnePreis(680.0) + \" Euro\");\n        }\n    }\n}",
+     "title": "KundenTest.java",
+     "out": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"
+    },
+    {
+     "t": "box",
+     "kind": "merke",
+     "x": {
+      "e": "Derselbe Aufruf `k.berechnePreis(680.0)` gibt verschiedene Preise. Das Objekt entscheidet. Das heißt **Polymorphie**.",
+      "s": "Derselbe Aufruf `k.berechnePreis(680.0)` liefert je nach Objekt einen anderen Preis – das Objekt entscheidet, welche Version von `berechneRabattProzent()` läuft. Das nennt man **Polymorphie** (Vielgestaltigkeit).",
+      "f": "Polymorphie: Ein Aufruf über eine Oberklassenreferenz führt die Implementierung der tatsächlichen Klasse des Objekts aus (dynamische Bindung)."
+     }
+    }
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "A1",
+   "nr": "1",
+   "tier": "basis",
+   "title": "Welche Version läuft?",
+   "min": 4,
+   "afb": "I",
+   "vh": [
+    1
+   ],
+   "x": {
+    "e": "Was liefert `berechneRabattProzent()`?",
+    "s": "Bestimmen Sie den Rückgabewert von `berechneRabattProzent()`.",
+    "f": "Bestimmen Sie den Rückgabewert."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "field",
+     "lbl": "a",
+     "q": "Firmenkunde",
+     "num": 3
+    },
+    {
+     "id": "b",
+     "type": "field",
+     "lbl": "b",
+     "q": "Privatkunde mit ersteBestellung = true",
+     "num": 5
+    },
+    {
+     "id": "c",
+     "type": "field",
+     "lbl": "c",
+     "q": "Privatkunde mit ersteBestellung = false",
+     "num": 0
+    }
+   ],
+   "hints": [
+    "Schauen Sie in die überschriebenen Methoden."
+   ],
+   "solution": [
+    {
+     "t": "p",
+     "x": "a) 3 b) 5 c) 0"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "nr": "2",
+   "tier": "basis",
+   "title": "Ausgabe vorhersagen",
+   "min": 6,
+   "afb": "I",
+   "vh": [
+    1
+   ],
+   "x": {
+    "e": "Was gibt KundenTest aus?",
+    "s": "Bestimmen Sie die Ausgabe von KundenTest.",
+    "f": "Bestimmen Sie die Ausgabe."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "predict",
+     "q": "Ausgabe:",
+     "lines": [
+      "601 Café Morgenrot, Bonn",
+      "   USt-IdNr.: DE123456789",
+      "   Schulung Kassensystem: 659.6 Euro",
+      "602 Lena Hoffmann, Köln",
+      "   Schulung Kassensystem: 646.0 Euro",
+      "603 Tim Weber, Bonn",
+      "   Schulung Kassensystem: 680.0 Euro"
+     ]
+    }
+   ],
+   "hints": [
+    "680 · 0,97 = 659,60; 680 · 0,95 = 646,00.",
+    "Nur der Firmenkunde zeigt die USt-IdNr."
+   ],
+   "solution": [
+    {
+     "t": "out",
+     "x": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "nr": "3",
+   "tier": "basis",
+   "title": "Überschreiben in BlueJ",
+   "min": 12,
+   "afb": "I",
+   "vh": [
+    3
+   ],
+   "pc": true,
+   "produkt": true,
+   "x": {
+    "e": "Machen Sie Kunde abstrakt. Schreiben Sie `berechneRabattProzent()` in beide Unterklassen und `berechnePreis` in Kunde.",
+    "s": "Machen Sie Kunde abstrakt, ergänzen Sie `berechnePreis` und die abstrakte Methode und überschreiben Sie `berechneRabattProzent()` in beiden Unterklassen.",
+    "f": "Implementieren Sie die abstrakte Oberklasse und die Überschreibungen."
+   },
+   "items": [
+    {
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Klasse Privatkunde:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "@Override",
+       "ok": "@Override verwendet",
+       "bad": "@Override vor der Methode"
+      },
+      {
+       "re": "public\\s+double\\s+berechneRabattProzent\\s*\\(\\s*\\)",
+       "ok": "gleicher Methodenkopf",
+       "bad": "public double berechneRabattProzent()"
+      },
+      {
+       "re": "if\\s*\\(\\s*ersteBestellung\\s*\\)",
+       "ok": "Regel für die erste Bestellung",
+       "bad": "if (ersteBestellung)"
+      }
+     ]
+    },
+    {
+     "id": "d",
+     "type": "check",
+     "q": "In BlueJ getestet:",
+     "list": [
+      "new Kunde(…) geht nicht mehr (abstrakt)",
+      "Privatkunde mit true: berechnePreis(680) liefert 646.0"
+     ]
+    }
+   ],
+   "hints": [
+    "Kunde: public abstract class Kunde und public abstract double berechneRabattProzent();"
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        super(kundennr, name, ort);\n        this.ersteBestellung = ersteBestellung;\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        if (ersteBestellung)\n        {\n            return 5;\n        }\n        return 0;\n    }\n}",
+     "title": "Privatkunde.java"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "nr": "4",
+   "tier": "standard",
+   "title": "Preise berechnen",
+   "min": 6,
+   "afb": "II",
+   "vh": [
+    1
+   ],
+   "x": {
+    "e": "Listenpreis 340 Euro. Was zahlt jeder?",
+    "s": "Die Schulung „Excel Grundlagen“ kostet 340 €. Berechnen Sie `berechnePreis(340.0)`.",
+    "f": "Bestimmen Sie die Rückgabewerte für den Listenpreis 340 €."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "trace",
+     "head": [
+      "Kunde",
+      "Rabatt %",
+      "berechnePreis(340.0)"
+     ],
+     "rows": [
+      [
+       "Firmenkunde 601",
+       "3.0",
+       "329.8"
+      ],
+      [
+       "Privatkunde 602 (erste Bestellung)",
+       "5.0",
+       "323.0"
+      ],
+      [
+       "Privatkunde 603",
+       "0.0",
+       "340.0"
+      ]
+     ]
+    }
+   ],
+   "hints": [
+    "340 · 97 / 100 = 329,8"
+   ],
+   "solution": [
+    {
+     "t": "p",
+     "x": "329.8 · 323.0 · 340.0"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "nr": "5",
+   "tier": "standard",
+   "title": "Fehlersuche",
+   "min": 6,
+   "afb": "II",
+   "vh": [
+    4
+   ],
+   "x": {
+    "e": "Klicken Sie die falschen Zeilen an.",
+    "s": "Klicken Sie die Zeilen mit Fehlern an.",
+    "f": "Identifizieren Sie die drei Fehler."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "bugs",
+     "lines": [
+      "public abstract class Kunde",
+      "{",
+      "    public abstract double berechneRabattProzent() { return 0; }",
+      "}",
+      "public class Firmenkunde extends Kunde",
+      "{",
+      "    @Override",
+      "    public int berechneRabattProzent() { return 3; }",
+      "}",
+      "Kunde k = new Kunde(600, \"Kiosk\", \"Köln\");"
+     ],
+     "errors": {
+      "3": "abstrakte Methode hat keinen Rumpf: …();",
+      "8": "Rückgabetyp muss gleich sein: double",
+      "10": "von einer abstrakten Klasse gibt es keine Objekte"
+     }
+    },
+    {
+     "id": "b",
+     "type": "open",
+     "lbl": null,
+     "q": "Notieren Sie die Korrekturen.",
+     "core": false
+    }
+   ],
+   "hints": [
+    "Abstrakte Methoden enden mit Semikolon.",
+    "Überschreiben heißt: gleicher Kopf."
+   ],
+   "solution": [
+    {
+     "t": "ul",
+     "items": [
+      "Zeile 3: `public abstract double berechneRabattProzent();`",
+      "Zeile 8: `public double …`",
+      "Zeile 10: `new Firmenkunde(…)` oder `new Privatkunde(…)`"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "nr": "6",
+   "tier": "standard",
+   "title": "Die gemischte Kundenliste",
+   "min": 10,
+   "afb": "II",
+   "vh": [
+    3
+   ],
+   "pc": true,
+   "produkt": true,
+   "x": {
+    "e": "Schreiben Sie KundenTest mit einer ArrayList<Kunde>. Zeigen Sie für jeden Kunden den Preis der Schulung (680 Euro).",
+    "s": "Schreiben Sie `KundenTest` mit einer `ArrayList<Kunde>`, die Firmen- und Privatkunden enthält. Geben Sie für jeden Kunden die Daten und den Preis der Schulung Kassensystem (680 €) aus.",
+    "f": "Verarbeiten Sie eine heterogene Kundenliste polymorph."
+   },
+   "items": [
+    {
+     "id": "c",
+     "type": "code",
+     "q": "Ihre Klasse KundenTest:",
+     "starter": "",
+     "checks": [
+      {
+       "re": "ArrayList\\s*<\\s*Kunde\\s*>",
+       "ok": "Liste vom Typ Kunde",
+       "bad": "ArrayList<Kunde> kunden"
+      },
+      {
+       "re": "for\\s*\\(\\s*Kunde\\s+\\w+\\s*:",
+       "ok": "for-each über Kunde",
+       "bad": "for (Kunde k : kunden)"
+      },
+      {
+       "re": "berechnePreis\\s*\\(\\s*680",
+       "ok": "Preis für 680",
+       "bad": "k.berechnePreis(680.0)"
+      }
+     ],
+     "out": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"
+    }
+   ],
+   "hints": [
+    "In eine ArrayList<Kunde> passen Firmen- und Privatkunden."
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "import java.util.ArrayList;\n\npublic class KundenTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\"));\n        kunden.add(new Privatkunde(602, \"Lena Hoffmann\", \"Köln\", true));\n        kunden.add(new Privatkunde(603, \"Tim Weber\", \"Bonn\", false));\n        for (Kunde k : kunden)\n        {\n            k.anzeigen();\n            System.out.println(\"   Schulung Kassensystem: \" + k.berechnePreis(680.0) + \" Euro\");\n        }\n    }\n}",
+     "title": "KundenTest.java"
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "nr": "7",
+   "tier": "experte",
+   "title": "Warum abstrakt?",
+   "min": 6,
+   "afb": "III",
+   "vh": [
+    5
+   ],
+   "x": {
+    "e": "Was wäre, wenn Kunde nicht abstrakt wäre?",
+    "s": "Beurteilen Sie: Was wäre anders, wenn Kunde nicht abstrakt wäre und berechneRabattProzent() 0 zurückgäbe?",
+    "f": "Bewerten Sie den Einsatz der abstrakten Methode."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "open",
+     "lbl": null,
+     "q": "Ihre Beurteilung:"
+    }
+   ],
+   "hints": [
+    "Was passiert, wenn jemand eine neue Kundenart anlegt und die Methode vergisst?"
+   ],
+   "solution": [
+    {
+     "t": "p",
+     "x": "Dann könnte man „allgemeine“ Kunden ohne Kundenart anlegen, und eine neue Unterklasse, die das Überschreiben vergisst, bekäme stillschweigend 0 % Rabatt. Die abstrakte Methode zwingt jede Unterklasse, eine Regel festzulegen."
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "nr": "8",
+   "tier": "experte",
+   "title": "Schulkunden mit eigenem Rabatt",
+   "min": 8,
+   "afb": "III",
+   "vh": [
+    3
+   ],
+   "pc": true,
+   "x": {
+    "e": "Schulen bekommen 10 %. Schreiben Sie die Klasse Schulkunde. Fügen Sie eine Schule in die Liste ein.",
+    "s": "Schulen bekommen 10 % Bildungsrabatt. Schreiben Sie die Unterklasse `Schulkunde` mit überschriebener Methode und nehmen Sie eine Schule in die Kundenliste auf.",
+    "f": "Erweitern Sie die Hierarchie um Schulkunde (10 %) – ohne andere Klassen zu ändern."
+   },
+   "items": [
+    {
+     "id": "a",
+     "type": "open",
+     "lbl": null,
+     "q": "Ihr Code und Ihre Beobachtung (welche Klassen mussten Sie ändern?):"
+    }
+   ],
+   "hints": [
+    "Nur eine neue Klasse und eine Zeile im Test."
+   ],
+   "solution": [
+    {
+     "t": "code",
+     "code": "public class Schulkunde extends Kunde\n{\n    public Schulkunde(int kundennr, String name, String ort)\n    {\n        super(kundennr, name, ort);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        return 10;\n    }\n}"
+    },
+    {
+     "t": "p",
+     "x": "Kunde und KundenTest-Schleife bleiben unverändert – die Schleife kann die neue Kundenart sofort verarbeiten (680 € → 612.0 €)."
+    }
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mc",
+   "q": "Was bedeutet Überschreiben?",
+   "opts": [
+    "Eine Unterklasse schreibt eine geerbte Methode mit gleichem Kopf neu.",
+    "Eine Methode wird gelöscht.",
+    "Ein Attribut wird geändert.",
+    "Eine Klasse wird umbenannt."
+   ],
+   "a": [
+    0
+   ],
+   "expl": "Gleicher Kopf, eigener Rumpf."
+  },
+  {
+   "type": "mc",
+   "q": "Was gilt für eine abstrakte Klasse?",
+   "opts": [
+    "Man kann keine Objekte von ihr erzeugen.",
+    "Sie hat keine Attribute.",
+    "Sie hat keine Methoden.",
+    "Sie kann nicht vererbt werden."
+   ],
+   "a": [
+    0
+   ],
+   "expl": "Nicht instanziierbar."
+  },
+  {
+   "type": "mc",
+   "q": "`k.berechnePreis(680.0)` liefert für Firmenkunden 659.6 und für Privatkunden 646.0. Wie heißt das?",
+   "opts": [
+    "Polymorphie",
+    "Kapselung",
+    "Assoziation",
+    "Überladen"
+   ],
+   "a": [
+    0
+   ],
+   "expl": "Das Objekt entscheidet."
+  },
+  {
+   "type": "mc",
+   "q": "Wie ruft man in anzeigen() die Version der Oberklasse auf?",
+   "opts": [
+    "super.anzeigen();",
+    "this.anzeigen();",
+    "Kunde.anzeigen();",
+    "anzeigen(super);"
+   ],
+   "a": [
+    0
+   ],
+   "expl": "super."
+  }
+ ],
+ "reflexion": {
+  "q": "Was müssen Sie ändern, wenn wheresoft eine neue Kundenart bekommt?",
+  "a": "Nur eine neue Unterklasse mit eigener Rabattregel schreiben. Die Oberklasse und die Liste funktionieren unverändert weiter."
+ },
+ "eigen": true,
+ "bild": {
+  "id": "IMG-12.1-E18-01",
+  "alt": "Zwei unterschiedliche Rechenmaschinen (eine mit Firmengebäude-, eine mit Wohnhaus-Symbol) haben denselben großen Knopf, zeigen aber unterschiedlich große Prozent-Geschenke.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2) mit Akzenten in Dunkelblau #2B3A8F, klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Ort: das helle Büro der wheresoft GmbH, eines kleinen Softwarehauses. Personen jugendlich bis jung erwachsen, divers, freundlich. Motiv: Zwei unterschiedliche Rechenmaschinen (eine mit Firmengebäude-, eine mit Wohnhaus-Symbol) haben denselben großen Knopf, zeigen aber unterschiedlich große Prozent-Geschenke. Über ihnen schwebt eine nur gestrichelt gezeichnete, durchsichtige Vorlage-Maschine (abstrakte Klasse). Kein Text, keine Buchstaben, keine Ziffern, keine Logos im Bild.",
+  "format": "16:9, mindestens 1600 × 900 Pixel"
+ }
+};

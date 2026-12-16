@@ -1,6 +1,6 @@
 /* ==========================================================
    Lernplattform Wirtschaftsinformatik – Anwendung
-   Eine Seite, Navigation über die Adresse (#12.1-M08, #karte, #test …).
+   Eine Seite, Navigation über die Adresse (#12.1-E08, #karte, #test …).
    ========================================================== */
 (function () {
   "use strict";
@@ -9,6 +9,7 @@
   var app = document.getElementById("app");
   var P = window.PLAN || null, MS = window.MiniSQL || null, NAME = CFG.name || "ByteBach";
   var KEY = "wi-plattform-v1";
+  if (!window.QR) window.QR = { svg: function () { return ""; } }; /* Lernpakete ohne QR-Modul (Kürzung A) */
 
   /* ---------------- Zustand ---------------- */
   var S = loadState();
@@ -225,7 +226,7 @@
     if (P) h += '<button class="tile" data-act="plan"><b>🧭 Reihenplan</b><span>Lernsituationen, Doppelstunden und Wochen als Sequenzdiagramm</span></button>';
     if (MS) h += '<a class="tile" href="#sql"><b>🗄️ SQL-Labor</b><span>Die Datenbank wheresoft mit Testdaten im Browser</span></a>';
     if (teacher() || CFG.mode === "github") h += '<a class="tile" href="#test"><b>📝 Überprüfung erstellen</b><span>Test per Klick mit Punkten, Erwartungshorizont und Notenschlüssel</span></a>';
-    if (window.DOWNLOADS) h += '<a class="tile" href="#downloads"><b>⬇ Arbeitsblätter</b><span>Alle Blätter als Word-Datei zum Herunterladen</span></a>';
+    if (Object.keys(window.DOWNLOADS || {}).length) h += '<a class="tile" href="#downloads"><b>⬇ Arbeitsblätter</b><span>Alle Blätter als Word-Datei zum Herunterladen</span></a>';
     h += '<a class="tile" href="#wiederholen"><b>🔁 Wiederholen</b><span>Kernsätze, Merkkästen und Code des Tages nach Themen – ohne Lernsituation</span></a>';
     h += '<a class="tile" href="#glossar"><b>📖 Glossar</b><span>Alle Fachbegriffe einfach erklärt</span></a>';
     if (teacher()) h += '<a class="tile" href="#bilder"><b>🖼️ Bildaufträge</b><span>Prompts für Illustrationen mit Bild-ID</span></a>';
@@ -1337,7 +1338,7 @@
   function blitz(id, sh) {
     var meta = sheetMeta(id); if (meta.art === "–") return [];
     var out = [], r = rng(hash(id + "blitz"));
-    if (MS && window.SQL_START && /^12\.2-(M(0[89]|1\d)|S2)/.test(id)) {
+    if (MS && window.SQL_START && /^12\.2-(E(0[89]|1\d)|S2)/.test(id)) {
       var sqls = [];
       (sh.aufgaben || []).forEach(function (t) { (t.items || []).forEach(function (it) { if (it.type === "sql" && it.solution) sqls.push(it.solution); }); });
       shuffle(sqls, r).some(function (sol) {
@@ -1472,7 +1473,7 @@
     }
     return out + esc(code.slice(last));
   }
-  function baseScript(id) { return id === "12.2-M07" ? "" : (window.SQL_START || ""); }
+  function baseScript(id) { return id === "12.2-E07" ? "" : (window.SQL_START || ""); }
   function freshDb(script) { return script ? MS.DB.fromScript(script) : new MS.DB(); }
   function cellHtml(v) { return v === null ? '<span class="null">NULL</span>' : esc(MS.fmt(v)); }
   function resultHtml(r) {
@@ -1615,7 +1616,7 @@
   ACT.runsql = function (el) {
     var box = el.closest(".code"), code = box.querySelector("pre").innerText, id = currentSheet(), out = box.nextElementSibling;
     if (!out || !out.classList.contains("sqlout")) { out = document.createElement("div"); out.className = "sqlout"; box.after(out); }
-    out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-M07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
+    out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-E07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
   };
   ACT.sqlrun = function (el) {
     var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);
@@ -1904,9 +1905,9 @@
     document.title = "Bildaufträge";
     var list = allPrompts();
     var h = topbar([["Karte", "#karte"], ["Bildaufträge", "#bilder"]]) + "<main><div class=\"page-head\"><h1>Bildaufträge</h1>" + pid("BILDER") + "</div>";
-    h += '<p class="lead">Jeder Prompt hat eine feste Bild-ID. Lassen Sie das Bild von einer Bild-KI erzeugen und speichern Sie es unter genau diesem Namen im Ordner <code>img/</code>, zum Beispiel <code>img/IMG-12.1-M08-01.png</code>. Die Plattform setzt es dann automatisch an die richtige Stelle. Erlaubt sind .png, .jpg und .webp.</p>';
+    h += '<p class="lead">Jeder Prompt hat eine feste Bild-ID. Lassen Sie das Bild von einer Bild-KI erzeugen und speichern Sie es unter genau diesem Namen im Ordner <code>img/</code>, zum Beispiel <code>img/IMG-12.1-E08-01.png</code>. Die Plattform setzt es dann automatisch an die richtige Stelle. Erlaubt sind .png, .jpg und .webp.</p>';
     h += '<div class="actions"><a class="btn primary" href="downloads/Bildauftraege.docx" download>⬇ Liste als Word-Datei</a><button class="btn" data-act="copyallprompts">Alle Prompts kopieren</button></div>';
-    h += '<div class="box tipp"><span class="bt">So kommen die Bilder in die Plattform</span><ol><li>Liste herunterladen und die Prompts in einem Bildwerkzeug Ihrer Wahl verwenden.</li><li>Jedes Bild unter seiner ID speichern, zum Beispiel <code>IMG-12.2-M09-01.png</code>.</li><li>Die Bilder mit ihren IDs zurückgeben (an Claude oder direkt in den Ordner <code>img/</code> hochladen). Die Plattform setzt sie automatisch an die richtige Stelle.</li></ol></div>';
+    h += '<div class="box tipp"><span class="bt">So kommen die Bilder in die Plattform</span><ol><li>Liste herunterladen und die Prompts in einem Bildwerkzeug Ihrer Wahl verwenden.</li><li>Jedes Bild unter seiner ID speichern, zum Beispiel <code>IMG-12.2-E09-01.png</code>.</li><li>Die Bilder mit ihren IDs zurückgeben (an Claude oder direkt in den Ordner <code>img/</code> hochladen). Die Plattform setzt sie automatisch an die richtige Stelle.</li></ol></div>';
     h += '<p class="tier-note">' + list.length + " Bildaufträge, davon " + list.filter(function (p) { return window.IMAGES && window.IMAGES[p.b.id]; }).length + " schon mit Bild.</p>";
     list.forEach(function (p) {
       h += '<section class="block"><div class="block-head"><h2 class="mono" style="font-size:18px">' + esc(p.b.id) + '</h2><span class="tier-note">' + esc(p.sheet) + " · " + esc(p.where) + '</span><span class="spacer"></span><a class="btn small" href="#' + p.sheet + '">zum Blatt</a></div>';
@@ -2406,7 +2407,7 @@
     return '<div class="empf"><b>🧭 Ihre Empfehlung:</b> Nach Ihrer Selbsteinschätzung passt <b>' + NIV[n] + "</b>." + (S.p.n === n ? " Sie arbeiten schon auf diesem Niveau." : ' <button class="btn small" data-act="pref" data-k="n" data-v="' + n + '">' + NIV[n] + " übernehmen</button> <span class=\"tier-note\">Sie dürfen auch bei " + NIV[S.p.n] + " bleiben.</span>") + "</div>";
   }
   function arbeitsform(id) {
-    var code = /^12\.1-M(0[3-9]|1\d|20)|^12\.1-S|^12\.2-M(0[7-9]|1\d)|^12\.2-S2/.test(id);
+    var code = /^12\.1-E(0[3-9]|1\d|20)|^12\.1-S|^12\.2-E(0[7-9]|1\d)|^12\.2-S2/.test(id);
     var h = '<div class="box pa"><span class="bt">👥 Arbeitsform: Partnerarbeit mit Rollen</span>';
     h += code ? "<p><b>Fahrer/in</b> tippt und schreibt. <b>Lotse/Lotsin</b> liest mit, denkt voraus und prüft jede Zeile. Nach jeder Aufgabe tauschen Sie die Rollen.</p>"
       : "<p><b>Erklärer/in</b> erklärt den eigenen Lösungsweg. <b>Prüfer/in</b> vergleicht mit der Information und fragt nach. Nach jeder Aufgabe tauschen Sie die Rollen.</p>";
@@ -3056,7 +3057,7 @@
       return '<div class="box pa"><span class="bt">👥 Arbeitsform: Abnahme im Rollenspiel</span><p><b>Entwickler/in</b> stellt das Produkt vor, testet und erklärt. <b>Auftraggeber/in</b> prüft mit der Checkliste, fragt nach und hakt ab, was überzeugt. Nach jedem Abschnitt tauschen Sie die Rollen.</p>' +
         '<p class="tier-note" style="margin:0">Die Abnahme ist keine Klassenarbeit und gibt keine Note. Sie zeigt, was schon sitzt und was Sie bis zur Übergabe noch nacharbeiten.</p></div>';
     }
-    var code = /^12\.1-(M(0[3-9]|1\d|2\d)|A)|^12\.2-(M(0[7-9]|1\d)|A[67])/.test(id);
+    var code = /^12\.1-(E(0[3-9]|1\d|2\d)|A)|^12\.2-(E(0[7-9]|1\d)|A[67])/.test(id);
     var h = '<div class="box pa"><span class="bt">👥 Arbeitsform: Partnerarbeit mit Rollen</span>';
     h += code ? "<p><b>Fahrer/in</b> tippt und schreibt. <b>Lotse/Lotsin</b> liest mit, denkt voraus und prüft jede Zeile. Nach jeder Aufgabe tauschen Sie die Rollen.</p>"
       : "<p><b>Erklärer/in</b> erklärt den eigenen Lösungsweg. <b>Prüfer/in</b> vergleicht mit der Information und fragt nach. Nach jeder Aufgabe tauschen Sie die Rollen.</p>";
@@ -3613,7 +3614,7 @@
     if (meta.art === "A") return fold("Abnahme im Rollenspiel", "Entwickler/in stellt vor · Auftraggeber/in prüft mit der Checkliste · Rollen tauschen",
       "<p><b>Entwickler/in</b> stellt das Produkt vor, testet und erklärt. <b>Auftraggeber/in</b> prüft mit der Checkliste, fragt nach und hakt ab, was überzeugt. Nach jedem Abschnitt tauschen Sie die Rollen.</p>" +
       '<p class="tier-note" style="margin:0">Die Abnahme ist keine Klassenarbeit und gibt keine Note. Sie zeigt, was schon sitzt und was Sie bis zur Übergabe noch nacharbeiten.</p>');
-    var code = /^12\.1-(M(0[3-9]|1\d|2\d)|A)|^12\.2-(M(0[7-9]|1\d)|A[67])/.test(id);
+    var code = /^12\.1-(E(0[3-9]|1\d|2\d)|A)|^12\.2-(E(0[7-9]|1\d)|A[67])/.test(id);
     var body = code ? "<p><b>Fahrer/in</b> tippt und schreibt. <b>Lotse/Lotsin</b> liest mit, denkt voraus und prüft jede Zeile. Nach jeder Aufgabe tauschen Sie die Rollen.</p>"
       : "<p><b>Erklärer/in</b> erklärt den eigenen Lösungsweg. <b>Prüfer/in</b> vergleicht mit der Information und fragt nach. Nach jeder Aufgabe tauschen Sie die Rollen.</p>";
     body += '<p class="tier-note" style="margin:0">' + ES("Wenn Sie nicht weiterkommen: 1. Tipp in der Aufgabe · 2. Partner/in · 3. Nachbarteam · 4. Lehrkraft. Fehlermeldungen sind normal. Lesen Sie die Zeilennummer. Prüfen Sie zuerst: große und kleine Buchstaben, Semikolon, Klammern.", "Wenn Sie nicht weiterkommen: 1. Tipp in der Aufgabe · 2. Partner/in · 3. Nachbarteam · 4. Lehrkraft. Fehlermeldungen gehören dazu: Lesen Sie die Zeilennummer und prüfen Sie zuerst Groß- und Kleinschreibung, Semikolon und Klammern.") + "</p>";
@@ -3714,7 +3715,7 @@
   }
 
   /* ---------- Rollen in der Partnerarbeit (Schülerkasten und Regiekarte gleich) ---------- */
-  function isCodeSheet(id) { return /^12\.1-(M(0[3-9]|1\d|2\d)|A)|^12\.2-(M(0[7-9]|1\d)|A[67])/.test(id); }
+  function isCodeSheet(id) { return /^12\.1-(E(0[3-9]|1\d|2\d)|A)|^12\.2-(E(0[7-9]|1\d)|A[67])/.test(id); }
   function rollenPaar(id) { return sheetMeta(id).art === "A" ? "Entwickler/in – Auftraggeber/in" : isCodeSheet(id) ? "Fahrer/in – Lotse/Lotsin" : "Erklärer/in – Prüfer/in"; }
 
   /* ---------- UML-Klassendiagramm als Grafik (SVG) ----------

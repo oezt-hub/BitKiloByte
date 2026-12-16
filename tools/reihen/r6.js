@@ -14,14 +14,14 @@ module.exports = function () {
     problem: ["Wie baut man die Datenbank und stellt ihr Fragen?", "Wie legt man die Datenbank mit SQL an, pflegt ihre Daten und beantwortet Fragen der Abteilungen?", "Wie wird ein Datenmodell mit SQL implementiert, gepflegt und abgefragt?"],
     auftrag: ["Sie bauen die Datenbank, füllen sie, fragen sie ab und testen sie.", "Implementieren Sie die Datenbank mit SQL, pflegen Sie die Daten, beantworten Sie Fachfragen mit Abfragen und weisen Sie die Funktionsfähigkeit mit Testfällen nach.", "Implementieren, befüllen und testen Sie die Datenbank mit DDL-, DML- und DQL-Anweisungen."],
     fertig: [
-      { id: "12.2-M07", t: "Datenbank und Tabellen sind mit allen Schlüsseln angelegt." },
-      { id: "12.2-M08", t: "Daten werden eingefügt, geändert und gelöscht – die Schlüssel schützen." },
-      { id: "12.2-M09", t: "Abfragen beantworten die Fragen der Abteilungen." },
-      { id: "12.2-M10", t: "Ergebnisse sind sortiert und gezielt gesucht." },
+      { id: "12.2-E07", t: "Datenbank und Tabellen sind mit allen Schlüsseln angelegt." },
+      { id: "12.2-E08", t: "Daten werden eingefügt, geändert und gelöscht – die Schlüssel schützen." },
+      { id: "12.2-E09", t: "Abfragen beantworten die Fragen der Abteilungen." },
+      { id: "12.2-E10", t: "Ergebnisse sind sortiert und gezielt gesucht." },
       { id: "12.2-A6", t: "Herr Okafor hat die Datenbank mit Testfällen abgenommen." }]
   };
   const blatt = {};
-  blatt["12.2-M07"] = {
+  blatt["12.2-E07"] = {
     tls: ["Jetzt wird gebaut. Sie öffnen das SQL-Labor. Herr Okafor sagt: „Erst die Datenbank, dann die Tabellen. Und vergessen Sie die Schlüssel nicht.“",
       "Jetzt wird gebaut: Sie öffnen das SQL-Labor im Browser. „Zuerst legen wir die Datenbank selbst an, dann die Tabellen – genau nach dem Relationenmodell“, sagt Herr Okafor. „Und denken Sie an die Schlüssel. Sie sind später unsere Versicherung gegen falsche Daten.“",
       "Das Relationenmodell wird mit DDL-Anweisungen (CREATE DATABASE, CREATE TABLE) einschließlich Primär- und Fremdschlüsseln implementiert."],
@@ -30,7 +30,7 @@ module.exports = function () {
     weg: ["Wir schreiben CREATE-Befehle im SQL-Labor.", "Wir schreiben `CREATE DATABASE` und `CREATE TABLE` mit Datentypen, Primär- und Fremdschlüsseln – in der richtigen Reihenfolge."],
     kern: ["CREATE TABLE legt eine Tabelle an. Schlüssel nicht vergessen.", "Mit CREATE TABLE legt man Tabellen mit Datentypen an; PRIMARY KEY und FOREIGN KEY sichern die Beziehungen. Tabellen, auf die verwiesen wird, kommen zuerst.", "DDL-Anweisungen definieren das Schema; Integritätsbedingungen (PRIMARY KEY, FOREIGN KEY) sichern Entitäts- und referenzielle Integrität."]
   };
-  blatt["12.2-M08"] = {
+  blatt["12.2-E08"] = {
     tls: ["Die Tabellen sind leer. Heute füllen Sie sie. Ein neuer Kunde kommt dazu. Ein Kunde zieht um. Eine Rechnung wird storniert.",
       "Die Tabellen stehen, sind aber noch leer. Heute kommt Leben hinein: Ein neuer Kunde wird erfasst, ein anderer zieht um, eine Rechnung wird storniert. Herr Okafor warnt: „Ein UPDATE ohne WHERE – und alle Kunden wohnen plötzlich in Bonn.“",
       "Die Tabellen werden mit DML-Anweisungen (INSERT, UPDATE, DELETE) befüllt und gepflegt; dabei wirken die Integritätsbedingungen."],
@@ -40,7 +40,7 @@ module.exports = function () {
     weg: ["Wir benutzen INSERT, UPDATE und DELETE.", "Wir nutzen INSERT, UPDATE und DELETE – UPDATE und DELETE immer mit WHERE – und beobachten, wie die Schlüssel Fehler verhindern."],
     kern: ["INSERT fügt ein, UPDATE ändert, DELETE löscht. Immer mit WHERE.", "INSERT fügt Zeilen ein, UPDATE ändert und DELETE löscht sie; ohne WHERE betreffen UPDATE und DELETE alle Zeilen. Schlüssel lehnen doppelte oder verwaiste Einträge ab.", "DML-Anweisungen verändern den Datenbestand; WHERE begrenzt die betroffenen Tupel, Integritätsbedingungen verhindern inkonsistente Zustände."]
   };
-  blatt["12.2-M09"] = {
+  blatt["12.2-E09"] = {
     tls: ["Die Datenbank ist gefüllt. Jetzt kommen Fragen. Der Vertrieb fragt: „Welche Kunden sitzen in Köln?“ Die Buchhaltung fragt: „Welche Rechnungen sind offen?“ Heute schreiben Sie Abfragen.",
       "Die Datenbank ist gefüllt – und die Abteilungen haben Fragen: Der Vertrieb möchte wissen, welche Kunden in Köln sitzen. Die Buchhaltung braucht alle offenen Rechnungen. Der Einkauf sucht Artikel unter 200 Euro. Heute beantworten Sie solche Fragen mit **Abfragen**.",
       "Fachliche Informationsbedarfe werden in SELECT-Abfragen mit Projektion und Selektion übersetzt."],
@@ -50,7 +50,7 @@ module.exports = function () {
     weg: ["Wir schreiben SELECT … FROM … WHERE.", "Wir wählen Spalten aus (Projektion: SELECT) und Zeilen (Selektion: WHERE, auch mit AND und OR)."],
     kern: ["SELECT wählt Spalten, WHERE wählt Zeilen.", "SELECT wählt Spalten aus (Projektion), WHERE wählt Zeilen aus (Selektion); AND und OR verknüpfen Bedingungen.", "Projektion und Selektion sind die Grundoperationen der Abfrage; logische Operatoren verknüpfen Selektionsbedingungen."]
   };
-  blatt["12.2-M10"] = {
+  blatt["12.2-E10"] = {
     tls: ["Die Abfragen klappen. Aber der Vertrieb will die Liste sortiert. Und er sucht alle Kunden, deren Name mit „B“ anfängt. Heute sortieren und suchen Sie.",
       "Die Abfragen funktionieren – doch die Abteilungen werden anspruchsvoller: Der Vertrieb möchte die Artikel nach Preis sortiert, sucht alle Kunden, deren Firmenname mit „B“ beginnt, und braucht eine Liste aller Orte ohne Doppelte. Heute sortieren Sie und suchen gezielt.",
       "Abfrageergebnisse sind zu sortieren, Duplikate zu entfernen und Datensätze über Muster, Bereiche und Wertlisten zu selektieren."],

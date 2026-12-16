@@ -1,6 +1,6 @@
 import asyncio, sys, subprocess, base64
 from playwright.async_api import async_playwright
-BASE="http://localhost:8045"; CMID="43"; ZIP=sys.argv[1] if len(sys.argv)>1 else "/tmp/upd/WI-12.1-M05.zip"; TAG=sys.argv[2] if len(sys.argv)>2 else "u"
+BASE="http://localhost:8045"; CMID="43"; ZIP=sys.argv[1] if len(sys.argv)>1 else "/tmp/upd/WI-12.1-E05.zip"; TAG=sys.argv[2] if len(sys.argv)>2 else "u"
 def db(sql): return subprocess.run(["psql","-h","localhost","-U","moodle","-d","moodle45","-At","-c",sql],capture_output=True,text=True,env={"PGPASSWORD":"moodle","PATH":"/usr/bin:/bin"}).stdout.strip()
 async def login(b, user):
     ctx=await b.new_context(viewport={"width":1536,"height":900},locale="de-DE"); pg=await ctx.new_page()

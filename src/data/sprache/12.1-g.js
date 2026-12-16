@@ -1,7 +1,7 @@
 /* Sprachfassungen für die übrigen Aufgaben von M08 und M09: [einfach, fachlich]. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M08": {
+  "12.1-E08": {
     A1: ["Hier sehen Sie einen Methodenkopf und einen Aufruf.",
          "Gegeben sind ein Methodenkopf (Signatur) und ein Methodenaufruf."],
     A3: ["Die Methode rechnet den Nettobetrag aus Menge und Einzelpreis aus. Ergänzen Sie die fünf Lücken.",
@@ -17,7 +17,7 @@ Object.assign(window.SPRACHE, {
     "M1.5": ["Die Zeile `berechneBrutto(100.0);` allein ist für Java kein Fehler. Aber das Ergebnis wird nirgends gespeichert. Es geht verloren.",
              "Die Anweisung `berechneBrutto(100.0);` ist syntaktisch zulässig; der Rückgabewert wird jedoch weder zugewiesen noch weiterverwendet und geht verloren."]
   },
-  "12.1-M09": {
+  "12.1-E09": {
     A2: ["Ergänzen Sie die sieben Lücken.",
          "Vervollständigen Sie die sieben Lücken."],
     A3: ["Schreiben Sie die Methoden aus dem Informationsteil in Ihre Klasse `Rechnung`. Löschen Sie die alte main-Methode aus der Klasse `Rechnung`. Erzeugen Sie mit Rechtsklick ein Objekt mit den Werten `1001`, `\"Bäckerei Sonnenschein\"`, `150.0`.",

@@ -147,7 +147,7 @@ function phase(t) {
   if (has("mc") || has("match") || has("parsons") || /welche|zuordn|wähl|ordnen/i.test(ti)) return 2;
   return 3;
 }
-function isCodeSheet(id) { return /^12\.1-(M(0[3-9]|1\d|2\d)|A)|^12\.2-(M(0[7-9]|1\d)|A[67])/.test(id); }
+function isCodeSheet(id) { return /^12\.1-(E(0[3-9]|1\d|2\d)|A)|^12\.2-(E(0[7-9]|1\d)|A[67])/.test(id); }
 function rollenPaar(id) { return C.blaetter[id].art === "A" ? "Entwickler/in – Auftraggeber/in" : isCodeSheet(id) ? "Fahrer/in – Lotse/Lotsin" : "Erklärer/in – Prüfer/in"; }
 
 /* ---------- Material der Lernsituationen ---------- */
@@ -309,11 +309,11 @@ function werkstatt(pw) {
 function sheetDoc(id) {
   const sh = prepare(id), meta = C.blaetter[id], ro = reiheOf[id], d = DK.blatt[id] || {}, ls = DK.haupt[ro.r.id] || {};
   SH = sh; ANHANG = [];
-  const nDS = ro.r.blaetter.filter(b => b !== "12.1-M14").length;
+  const nDS = ro.r.blaetter.filter(b => b !== "12.1-E14").length;
   const C_ = [];
   // Kopf
   C_.push(new Paragraph({ children: [new TextRun({ text: id + " · " + meta.titel, bold: true, font: FONT, size: 34 })], spacing: { after: 40 } }));
-  C_.push(P_((ro.r.optional ? (/^Wenn Zeit bleibt/.test(ro.r.titel) ? "" : "Wenn Zeit bleibt: ") : "Reihe " + ro.r.nr + ": ") + ro.r.titel + " · " + ({ K: "Kern", V: "Vertiefung", A: "Abnahme" }[meta.art] || "") + (id === "12.1-M14" ? " · nach Bedarf, wenn Zeit bleibt" : ro.k ? " · Doppelstunde " + Math.min(ro.k, nDS) + " von " + nDS : ""), { size: 20, color: "4B5563", after: 200 }));
+  C_.push(P_((ro.r.optional ? (/^Wenn Zeit bleibt/.test(ro.r.titel) ? "" : "Wenn Zeit bleibt: ") : "Reihe " + ro.r.nr + ": ") + ro.r.titel + " · " + ({ K: "Kern", V: "Vertiefung", A: "Abnahme" }[meta.art] || "") + (id === "12.1-E14" ? " · nach Bedarf, wenn Zeit bleibt" : ro.k ? " · Doppelstunde " + Math.min(ro.k, nDS) + " von " + nDS : ""), { size: 20, color: "4B5563", after: 200 }));
   // Einstieg
   C_.push(H2("Einstieg: Situation und Problem"));
   if (ls.titel) { if (ro.k === 1) C_.push(...hauptVoll(id, ro, ls)); else C_.push(...hauptKurz(id, ro, ls)); }

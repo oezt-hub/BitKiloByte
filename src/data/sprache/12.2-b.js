@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.2-M06": {
+  "12.2-E06": {
     S: ["Die Schulungsabteilung hat ihre Termine und Buchungen bisher in einer Liste. Die Abteilung wird größer. Die Liste wird unübersichtlich. Ihr Auftrag: Planen Sie die Schulungsverwaltung als Datenbank. Vom Problem über das ER-Modell bis zu den gefüllten Tabellen.",
         "Die Schulungsabteilung verwaltet Termine und Buchungen in einer zunehmend unübersichtlichen Liste. Sie entwerfen die Schulungsverwaltung als relationale Datenbank – von der Anforderungsanalyse über das ER-Modell und das Relationenmodell bis zu den befüllten Tabellen."],
     Z: ["Am Ende der Stunde haben Sie den ganzen Weg des Datenbankentwurfs einmal allein geschafft und Ihr Ergebnis mit den Normalformen geprüft.",
@@ -19,7 +19,7 @@ Object.assign(window.SPRACHE, {
     A7: ["Zu jedem Raum sollen jetzt drei Dinge gespeichert werden: die Raumnummer, der Name und die Anzahl der Plätze. In einem Raum gibt es viele Termine. Ein Termin ist in genau einem Raum. Was ändert sich am Relationenmodell? Schreiben Sie die neue und die geänderte Tabelle auf.",
          "Räume sollen mit Raumnummer, Name und Anzahl der Plätze erfasst werden; zwischen Raum und Termin besteht eine 1:n-Beziehung. Geben Sie die Auswirkungen auf das Relationenmodell an und notieren Sie die neue sowie die geänderte Relation."]
   },
-  "12.2-M07": {
+  "12.2-E07": {
     S: ["Das Relationenmodell der wheresoft GmbH ist fertig geplant und geprüft. Jetzt bauen Sie die Datenbank wirklich. Dafür gibt es eine eigene Sprache. Fast jedes Datenbanksystem versteht sie: SQL. Heute legen Sie die vier Tabellen der Rechnungsverwaltung an.",
         "Das Relationenmodell ist entworfen und normalisiert. Nun wird das physische Schema implementiert. Dazu dient die standardisierte Datenbanksprache SQL, genauer ihr Teil zur Datendefinition (DDL). Sie legen die vier Tabellen der Rechnungsverwaltung an."],
     Z: ["Am Ende der Stunde können Sie mit der SQL-Anweisung CREATE TABLE aus einem Relationenmodell Tabellen bauen. Dabei legen Sie Datentypen, Primärschlüssel und Fremdschlüssel fest.",
@@ -45,7 +45,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Führen Sie die Anweisung für die Tabelle kunde noch einmal aus. Schreiben Sie die Meldung des Werkzeugs auf. Erklären Sie die Meldung.",
          "Führen Sie die CREATE-TABLE-Anweisung für kunde erneut aus. Dokumentieren und erklären Sie die Fehlermeldung des Systems."]
   },
-  "12.2-M08": {
+  "12.2-E08": {
     S: ["Die Datenbank der wheresoft GmbH läuft. In der Buchhaltung ändert sich ständig etwas: Ein neuer Kunde kommt dazu. Die Bäckerei Sonnenschein zieht um. Eine Rechnung wird storniert. Für diese drei Fälle gibt es drei SQL-Anweisungen.",
         "Die Datenbank ist in Betrieb; der Datenbestand muss laufend gepflegt werden: Neukunden erfassen, Adressänderungen der Bäckerei Sonnenschein übernehmen, Rechnungen stornieren. Dafür stellt SQL drei Anweisungen der Datenmanipulation (DML) bereit."],
     Z: ["Am Ende der Stunde können Sie Datensätze mit INSERT einfügen, mit UPDATE ändern und mit DELETE löschen. Sie können erklären, warum die Bedingung hinter WHERE dabei so wichtig ist.",
@@ -69,7 +69,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Ein Kollege wollte nur den Preis von Artikel 9 auf 0 setzen. Er hat getippt: `UPDATE artikel SET preis = 0;`",
          "Ein Kollege wollte ausschließlich den Preis von Artikel 9 auf 0 setzen und führte `UPDATE artikel SET preis = 0;` aus."]
   },
-  "12.2-M09": {
+  "12.2-E09": {
     S: ["Die Geschäftsführung hat Fragen: Welche Kunden sitzen in Köln? Welche Rechnungen sind noch offen? Welche Artikel kosten mehr als 300 Euro? Niemand will dafür alle Tabellen mit der Hand durchsuchen. Die Datenbank beantwortet solche Fragen in Sekunden. Dafür müssen Sie die Frage in SQL stellen.",
         "Die Geschäftsführung benötigt Auswertungen: Welche Kunden sitzen in Köln? Welche Rechnungen sind noch offen? Welche Artikel kosten mehr als 300 Euro? Statt manueller Suche formulieren Sie Abfragen in SQL, die das DBMS in Sekunden beantwortet."],
     Z: ["Am Ende der Stunde können Sie mit SELECT bestimmte Spalten und bestimmte Zeilen einer Tabelle abfragen und Bedingungen mit AND und OR verbinden.",

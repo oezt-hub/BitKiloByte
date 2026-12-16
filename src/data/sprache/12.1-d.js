@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M07": {
+  "12.1-E07": {
     S: ["Das Terminal der wheresoft GmbH soll ein Menü für die Rechnungen zeigen. Das Menü braucht man an vielen Stellen im Programm. Niemand will dieselben sechs Zeilen immer wieder tippen.",
         "Das Terminal der Rechnungsverwaltung benötigt ein Menü, das an mehreren Stellen des Programms ausgegeben wird. Die sechs Ausgabezeilen sollen nicht redundant im Code stehen, sondern in einer wiederverwendbaren Methode."],
     Z: ["Am Ende der Stunde können Sie eigene Methoden ohne Parameter schreiben, sie aufrufen und verfolgen, in welcher Reihenfolge das Programm die Methoden ausführt.",
@@ -29,7 +29,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Erweitern Sie die Klasse Terminal. Nach dem Menü liest das Programm mit dem Scanner eine ganze Zahl ein. Dann gibt es den Satz „Sie haben Punkt 2 gewählt.“ aus. Statt der 2 steht dort die eingetippte Zahl. Auf die Auswahl reagiert das Programm noch nicht. Das lernen Sie auf Blatt M10.",
          "Erweitern Sie die Klasse Terminal: Nach der Menüausgabe wird mit dem Scanner eine ganze Zahl eingelesen und der Satz „Sie haben Punkt 2 gewählt.“ mit dem eingelesenen Wert ausgegeben. Eine Fallunterscheidung nach der Auswahl folgt auf Blatt M10."]
   },
-  "12.1-M12b": {
+  "12.1-E12b": {
     S: ["Kunden der wheresoft GmbH können in Raten zahlen. Für die Bäckerei Sonnenschein soll das Programm einen Ratenplan ausgeben: „Rate 1 von 6“, „Rate 2 von 6“ bis „Rate 6 von 6“. Das geht mit der while-Schleife. Aber Startwert, Bedingung und Veränderung stehen an drei Stellen im Code. Wer die Veränderung vergisst, baut eine Endlosschleife. Die for-Schleife hat alle drei Teile an einer Stelle.",
         "Für die Bäckerei Sonnenschein soll ein Ratenplan von „Rate 1 von 6“ bis „Rate 6 von 6“ ausgegeben werden. Mit while sind Initialisierung, Bedingung und Inkrement über den Code verteilt; ein fehlendes Inkrement führt zur Endlosschleife. Die Zählschleife for bündelt alle drei Bestandteile im Schleifenkopf."],
     Z: ["Am Ende der Stunde können Sie eine for-Schleife lesen und schreiben, eine while-Schleife in eine for-Schleife umbauen und Fehler in for-Schleifen mit BlueJ finden.",
@@ -55,7 +55,7 @@ Object.assign(window.SPRACHE, {
     A7: ["Erweitern Sie das Beispiel aus Abschnitt 5. Das Programm gibt für jeden Monat den Preis aus. Am Ende gibt es die Summe aus. So soll die Ausgabe aussehen:",
          "Erweitern Sie das Beispiel aus Abschnitt 5 um die monatliche Preisausgabe und eine abschließende Summe (Akkumulation in der Schleife). Erwartete Ausgabe:"]
   },
-  "12.1-M14": {
+  "12.1-E14": {
     S: ["Ein neuer Kollege versteht nicht, was beim Aufruf r1.anzeigen() alles passiert. Das Klassendiagramm zeigt ihm nur, welche Klassen es gibt. Es zeigt nicht, in welcher Reihenfolge die Objekte miteinander sprechen. Dafür gibt es ein zweites Diagramm.",
         "Ein neuer Kollege kann den Ablauf des Aufrufs r1.anzeigen() nicht nachvollziehen. Das Klassendiagramm beschreibt nur die statische Struktur. Die zeitliche Abfolge der Botschaften zwischen Objekten stellt das Sequenzdiagramm dar."],
     Z: ["Am Ende der Stunde können Sie ein Sequenzdiagramm lesen, es zu einem Programmstück ergänzen und daraus Java-Code schreiben.",
@@ -73,7 +73,7 @@ Object.assign(window.SPRACHE, {
     A5: ["Die Methode anzeigen() der Klasse Rechnung ist jetzt größer (Blatt M13, Aufgabe 6). Sie ruft nacheinander auf: getFirma() und getOrt() am Kunden. Danach ruft sie ihre eigene Methode berechneRabattbetrag() auf. Diese ruft getRabattProzent() am Kunden auf. Zeichnen Sie das Sequenzdiagramm für den Aufruf `r1.anzeigen();` aus der main-Methode. Ruft ein Objekt eine eigene Methode auf, zeichnen Sie einen Pfeil zurück zur selben Lebenslinie.",
          "Die Methode anzeigen() (M13, Aufgabe 6) ruft nacheinander getFirma() und getOrt() am Kunden sowie die eigene Methode berechneRabattbetrag() auf, die wiederum getRabattProzent() am Kunden aufruft. Modellieren Sie das Sequenzdiagramm für `r1.anzeigen();` aus der main-Methode. Selbstaufrufe werden als Nachricht dargestellt, die zur eigenen Lebenslinie zurückführt."]
   },
-  "12.1-M16": {
+  "12.1-E16": {
     S: ["Die wheresoft GmbH hat ihre Artikel in einer Liste. Im Alltag kommen immer dieselben Fragen: „Was kostet der Artikel mit der Nummer 4?“, „Welche Artikel bekommen wir vom Lieferanten Technikgroßhandel Nord?“ und „Zum Jahreswechsel steigen alle Preise um 10 Prozent.“ Das Programm muss also in der Liste suchen und die Liste ändern können.",
         "Die Artikel werden in einer ArrayList verwaltet. Wiederkehrende Anforderungen sind die Suche nach einem Artikel („Was kostet der Artikel mit der Nummer 4?“), die Filterung nach Lieferant („Welche Artikel bekommen wir vom Lieferanten Technikgroßhandel Nord?“) und die Aktualisierung aller Elemente („Zum Jahreswechsel steigen alle Preise um 10 Prozent.“)."],
     Z: ["Am Ende der Stunde können Sie in einer ArrayList ein Objekt suchen, Objekte nach einem Merkmal auswählen und alle Objekte einer Liste ändern.",

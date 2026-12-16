@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M11": {
+  "12.1-E11": {
     S: ["Die Geschäftsführung ändert den Rabatt. Ab 5000 Euro gibt es 5 Prozent. Ab 1000 Euro gibt es 3 Prozent. Darunter gibt es keinen Rabatt. Außerdem soll das Menü endlich auf die Auswahl reagieren. Zwei Wege (dann und sonst) reichen dafür nicht mehr.",
         "Die Geschäftsführung führt eine Rabattstaffel ein: 5 Prozent ab 5000 Euro, 3 Prozent ab 1000 Euro, darunter kein Rabatt. Zudem soll das Menü der Rechnungsverwaltung die Auswahl auswerten. Eine zweiseitige Auswahl genügt dafür nicht; erforderlich ist eine mehrseitige Auswahl."],
     Z: ["Am Ende der Stunde können Sie Entscheidungen mit mehr als zwei Wegen programmieren und Bedingungen mit „und“ und „oder“ verbinden.",
@@ -27,7 +27,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Eine Menüauswahl gilt nur, wenn sie zwischen 1 und 5 liegt. 1 und 5 gehören dazu.",
          "Eine Menüauswahl ist genau dann gültig, wenn sie im geschlossenen Intervall von 1 bis 5 liegt."]
   },
-  "12.1-M15": {
+  "12.1-E15": {
     S: ["Eine echte Rechnung hat mehrere Positionen. Zum Beispiel: zwei Schulungstage, ein Kassensystem, zwölf Monate Wartung. Wie viele Positionen es sind, weiß vorher niemand. Mit Attributen wie position1, position2 und position3 kommt man nicht weit. Die Rechnung braucht eine Liste, die mitwächst.",
         "Eine Rechnung besteht aus beliebig vielen Positionen, etwa zwei Schulungstagen, einem Kassensystem und zwölf Monaten Wartung. Einzelattribute wie position1, position2 und position3 begrenzen die Anzahl starr. Benötigt wird eine dynamische Objektsammlung."],
     Z: ["Am Ende der Stunde können Sie Objekte in einer ArrayList sammeln, mit der for-each-Schleife jedes Objekt der Liste ansehen und eine 1..*-Verbindung im Klassendiagramm zeichnen.",
@@ -51,7 +51,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Ein Mitschüler sagt: Wir nehmen statt der ArrayList drei Attribute position1, position2 und position3. Nennen Sie zwei Nachteile.",
          "Ein Mitschüler schlägt vor, die ArrayList durch die drei Attribute position1, position2 und position3 zu ersetzen. Nennen Sie zwei Nachteile dieses Entwurfs."]
   },
-  "12.1-M01": {
+  "12.1-E01": {
     S: ["Die wheresoft GmbH ist eine kleine Software-Firma. Die Buchhaltung schreibt jede Rechnung einzeln in einem Textprogramm. Die Geschäftsführung will ein eigenes Java-Programm für die Rechnungen. Sie arbeiten im Team mit. Heute bauen Sie den ersten Teil: den Bauplan für eine Rechnung.",
         "Die wheresoft GmbH, ein kleines Softwarehaus, erstellt Rechnungen bislang manuell in einer Textverarbeitung. Die Geschäftsführung beauftragt das Entwicklungsteam mit einer Java-Anwendung zur Rechnungsverwaltung. Erster Baustein ist die Modellierung der Klasse Rechnung."],
     Z: ["Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und in BlueJ das Gerüst einer Klasse anlegen.",
@@ -77,7 +77,7 @@ Object.assign(window.SPRACHE, {
     A7: ["Vor jeder Rechnung schreibt die wheresoft GmbH ein Angebot. Ein Angebot hat: die Angebotsnummer, den Firmennamen des Kunden, die Angebotssumme in Euro und die Information, ob der Kunde schon angenommen hat. Man kann ein Angebot anzeigen. Der Kunde kann es annehmen. Man kann die Angebotssumme abfragen.",
          "Jeder Rechnung geht ein Angebot voraus. Es umfasst Angebotsnummer, Firmenname des Kunden, Angebotssumme in Euro und den Annahmestatus. Ein Angebot kann angezeigt und vom Kunden angenommen werden; die Angebotssumme ist abfragbar."]
   },
-  "12.1-M02": {
+  "12.1-E02": {
     S: ["Das Gerüst der Klasse Rechnung ist fertig. Aber die Klasse weiß noch nichts über eine Rechnung. Die Buchhaltung sagt Ihnen, was gespeichert werden muss: die Rechnungsnummer, der Empfänger, der Rechnungsbetrag und ob die Rechnung schon bezahlt ist.",
         "Das Grundgerüst der Klasse Rechnung ist implementiert, besitzt aber noch keine Attribute. Die Buchhaltung definiert die zu speichernden Daten: Rechnungsnummer, Empfänger, Rechnungsbetrag und Zahlungsstatus."],
     Z: ["Am Ende der Stunde können Sie Attribute mit dem richtigen Datentyp anlegen und ihnen einen Startwert geben.",

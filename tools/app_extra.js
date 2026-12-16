@@ -204,7 +204,7 @@
     }
     return out + esc(code.slice(last));
   }
-  function baseScript(id) { return id === "12.2-M07" ? "" : (window.SQL_START || ""); }
+  function baseScript(id) { return id === "12.2-E07" ? "" : (window.SQL_START || ""); }
   function freshDb(script) { return script ? MS.DB.fromScript(script) : new MS.DB(); }
   function cellHtml(v) { return v === null ? '<span class="null">NULL</span>' : esc(MS.fmt(v)); }
   function resultHtml(r) {
@@ -347,7 +347,7 @@
   ACT.runsql = function (el) {
     var box = el.closest(".code"), code = box.querySelector("pre").innerText, id = currentSheet(), out = box.nextElementSibling;
     if (!out || !out.classList.contains("sqlout")) { out = document.createElement("div"); out.className = "sqlout"; box.after(out); }
-    out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-M07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
+    out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-E07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
   };
   ACT.sqlrun = function (el) {
     var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);

@@ -81,49 +81,49 @@ window.CONTENT["12.2-Uebersicht"] = {
 ],
 "rows": [
 [
-"12.2-M01",
+"12.2-E01",
 "Von der Liste zur Datenbank: Redundanz, Tabellen, Schlüssel",
 "Info- und Arbeitsblatt",
 "K",
 "1"
 ],
 [
-"12.2-M02",
+"12.2-E02",
 "Das ER-Modell: Entitätstypen, Attribute, Beziehungen",
 "Info- und Arbeitsblatt",
 "K",
 "2"
 ],
 [
-"12.2-M03",
+"12.2-E03",
 "Kardinalitäten: 1:1, 1:n und n:m",
 "Info- und Arbeitsblatt",
 "K",
 "3"
 ],
 [
-"12.2-M04",
+"12.2-E04",
 "Vom ER-Modell zum Relationenmodell",
 "Info- und Arbeitsblatt",
 "K",
 "4"
 ],
 [
-"12.2-M05",
+"12.2-E05",
 "Normalisierung bis zur dritten Normalform",
 "Info- und Arbeitsblatt",
 "K",
 "5"
 ],
 [
-"12.2-M06",
+"12.2-E06",
 "Modellieren und normalisieren üben: die Schulungsverwaltung",
 "Übungsblatt (Fallstudie)",
 "V",
 "Reserve"
 ],
 [
-"12.2-M07",
+"12.2-E07",
 "Tabellen anlegen mit CREATE TABLE",
 "Info- und Arbeitsblatt",
 "K",
@@ -137,49 +137,49 @@ window.CONTENT["12.2-Uebersicht"] = {
 "7"
 ],
 [
-"12.2-M08",
+"12.2-E08",
 "Daten einfügen, ändern und löschen",
 "Info- und Arbeitsblatt",
 "K",
 "8"
 ],
 [
-"12.2-M09",
+"12.2-E09",
 "Abfragen mit SELECT: Projektion und Selektion",
 "Info- und Arbeitsblatt",
 "K",
 "9"
 ],
 [
-"12.2-M10",
+"12.2-E10",
 "Sortieren und gezielt suchen",
 "Info- und Arbeitsblatt",
 "V",
 "10 (mit R)"
 ],
 [
-"12.2-M11",
+"12.2-E11",
 "Aggregatfunktionen",
 "Info- und Arbeitsblatt",
 "K",
 "11"
 ],
 [
-"12.2-M12",
+"12.2-E12",
 "Gruppieren mit GROUP BY",
 "Info- und Arbeitsblatt",
 "K",
 "12"
 ],
 [
-"12.2-M13",
+"12.2-E13",
 "Tabellen verbinden mit INNER JOIN",
 "Info- und Arbeitsblatt",
 "K",
 "13"
 ],
 [
-"12.2-M14",
+"12.2-E14",
 "Auch ohne Partner: der LEFT JOIN",
 "Info- und Arbeitsblatt",
 "K",

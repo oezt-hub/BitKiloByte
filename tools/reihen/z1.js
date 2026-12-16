@@ -16,7 +16,7 @@ module.exports = function (H) {
   const UML18 = umlN([{ name: "Kunde", abstract: true, attrs: AK, meths: ["+ anzeigen() : void", "+ berechneRabattProzent() : double {abstract}", "+ berechnePreis(listenpreis : double) : double"] }, { name: "Firmenkunde", attrs: ["- ustId : String"], meths: ["+ berechneRabattProzent() : double", "+ anzeigen() : void"] }, { name: "Privatkunde", attrs: ["- ersteBestellung : boolean"], meths: ["+ berechneRabattProzent() : double"] }], [{ a: 1, b: 0, type: "inherit" }, { a: 2, b: 0, type: "inherit" }], "Abstrakte Oberklasse (Name kursiv): Jede Unterklasse muss berechneRabattProzent() selbst festlegen.");
   const sheets = {}, blatt = {};
 
-  sheets["12.1-M17"] = [{
+  sheets["12.1-E17"] = [{
     situation: "Zwei Kundenklassen – zweimal derselbe Code.",
     ziel: { e: "Am Ende der Stunde gibt es eine Oberklasse Kunde. Firmenkunde und Privatkunde erben von ihr.", s: "Am Ende der Stunde können Sie gemeinsamen Code in eine Oberklasse auslagern, Unterklassen mit extends bilden und den Konstruktor der Oberklasse mit super aufrufen.", f: "Am Ende der Stunde können Sie Generalisierung und Spezialisierung modellieren und mit extends, super und protected implementieren." },
     ichkann: ["Ich kann gemeinsame Attribute und Methoden in einer [[Oberklasse]] zusammenfassen.", "Ich kann eine [[Unterklasse]] mit `extends` schreiben und `super(…)` aufrufen.", "Ich kann [[Vererbung]] im Klassendiagramm darstellen."],
@@ -68,7 +68,7 @@ module.exports = function (H) {
     ablaufK(true, "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Aufgabe 6 vorstellen, Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
     "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Rechnung extends Kunde).", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-kunden“." })];
 
-  sheets["12.1-M18"] = [{
+  sheets["12.1-E18"] = [{
     situation: "Jede Kundenart bekommt einen anderen Rabatt.",
     ziel: { e: "Am Ende der Stunde berechnet jede Kundenart ihren eigenen Rabatt – mit derselben Methode.", s: "Am Ende der Stunde können Sie Methoden in Unterklassen überschreiben, eine abstrakte Oberklasse verwenden und Objekte verschiedener Unterklassen gemeinsam in einer Liste verarbeiten.", f: "Am Ende der Stunde können Sie Methoden überschreiben, abstrakte Klassen und Methoden einsetzen und Polymorphie bei der Verarbeitung heterogener Objektsammlungen erläutern." },
     ichkann: ["Ich kann eine geerbte Methode [[Überschreiben|überschreiben]] (@Override).", "Ich kann erklären, was eine [[abstrakte Klasse]] ist.", "Ich kann erklären, warum `k.berechnePreis(680)` je nach Objekt etwas anderes liefert."],
@@ -134,10 +134,10 @@ module.exports = function (H) {
     problem: ["Wie schreibt man gemeinsamen Code nur einmal?", "Wie schreibt man Code, den mehrere Kundenarten gemeinsam haben, nur einmal – und erlaubt trotzdem eigene Regeln?", "Wie werden Gemeinsamkeiten generalisiert und Besonderheiten spezialisiert?"],
     auftrag: ["Sie bauen eine Oberklasse Kunde und zwei Unterklassen. Dann bekommt jede Kundenart ihren Rabatt.", "Entwickeln Sie die Oberklasse Kunde mit den Unterklassen Firmenkunde und Privatkunde und lassen Sie jede Kundenart ihren Rabatt selbst berechnen.", "Implementieren Sie eine Vererbungshierarchie mit abstrakter Oberklasse und überschriebener Rabattmethode."],
     fertig: [
-      { id: "12.1-M17", t: "Firmenkunde und Privatkunde erben von Kunde." },
-      { id: "12.1-M18", t: "Jede Kundenart berechnet ihren Rabatt selbst; eine Liste verarbeitet alle." }]
+      { id: "12.1-E17", t: "Firmenkunde und Privatkunde erben von Kunde." },
+      { id: "12.1-E18", t: "Jede Kundenart berechnet ihren Rabatt selbst; eine Liste verarbeitet alle." }]
   };
-  blatt["12.1-M17"] = {
+  blatt["12.1-E17"] = {
     tls: ["Frau Seidel will, dass bei jedem Kunden zuerst die Kundennummer steht. Ein Kollege ändert Firmenkunde. Privatkunde vergisst er. Jetzt sehen die Anzeigen verschieden aus. Heute fassen Sie das Gemeinsame zusammen.", "Frau Seidel möchte, dass in der Anzeige zuerst die Kundennummer steht. Ein Kollege ändert die Klasse Firmenkunde – und vergisst Privatkunde. Seitdem sehen die Anzeigen unterschiedlich aus. Heute fassen Sie das Gemeinsame in einer **Oberklasse** zusammen.", "Eine Formatänderung wurde nur in einer von zwei redundanten Klassen umgesetzt. Heute wird der gemeinsame Teil generalisiert."],
     erkunden: ["Markieren Sie im Material: Was ist in beiden Klassen gleich?", "Welche Zeilen sind in beiden Klassen gleich, welche verschieden?", "Identifizieren Sie gemeinsame und spezifische Merkmale beider Klassen."],
     frage: ["Wie schreibt man Gleiches nur einmal?", "Wie kann man Code, den zwei Klassen gemeinsam haben, nur einmal schreiben?", "Wie wird gemeinsamer Code in einer Oberklasse generalisiert?"],
@@ -148,7 +148,7 @@ module.exports = function (H) {
     praes: "A6",
     cdt: { code: "private Kunde kunde;", q: "Ist das Vererbung oder Assoziation?", a: "Assoziation: Die Klasse hat ein Attribut vom Typ Kunde (hat-ein), sie erbt nicht von Kunde." }
   };
-  blatt["12.1-M18"] = {
+  blatt["12.1-E18"] = {
     tls: ["Jetzt kommen die Rabatte. Firmen bekommen 3 %. Privatleute bekommen bei der ersten Bestellung 5 %. Frau Seidel will alle Kunden in einer Liste haben und für jeden den Preis sehen.", "Jetzt geht es um die Rabatte: Firmenkunden erhalten 3 %, Privatkunden bei ihrer ersten Bestellung 5 %. Frau Seidel möchte alle Kunden in **einer** Liste führen und für jeden mit derselben Methode den Preis einer Schulung abfragen – egal, welche Kundenart es ist.", "Kundenartspezifische Rabattregeln sollen über eine einheitliche Schnittstelle abgefragt werden, sodass eine gemischte Kundenliste einheitlich verarbeitet werden kann."],
     erkunden: ["Wie viel zahlt jeder Kunde für die Schulung für 680 Euro?", "Welche Preise ergeben sich für die Schulung über 680 € bei den drei Testkunden?", "Ermitteln Sie die Sollpreise für die drei Testkunden."],
     frage: ["Wie bekommt jede Kundenart ihren eigenen Rabatt?", "Wie berechnet jede Kundenart ihren Rabatt selbst – über dieselbe Methode?", "Wie wird kundenartspezifisches Verhalten über eine gemeinsame Schnittstelle umgesetzt?"],

@@ -44,7 +44,7 @@ Jede Reihe ist eine vollständige Handlung: Die erste Doppelstunde informiert un
 
 ## Bilder einfügen
 
-Unter „Bildaufträge“ (Lehrkraft-Modus) gibt es die Liste aller Bildaufträge (`downloads/Bildauftraege.docx`). Das erzeugte Bild unter seiner Bild-ID in den Ordner `img/` legen, zum Beispiel `img/IMG-12.2-M09-01.png`, und neu bauen.
+Unter „Bildaufträge“ (Lehrkraft-Modus) gibt es die Liste aller Bildaufträge (`downloads/Bildauftraege.docx`). Das erzeugte Bild unter seiner Bild-ID in den Ordner `img/` legen, zum Beispiel `img/IMG-12.2-E09-01.png`, und neu bauen.
 
 ## Aufbau und Änderungen
 

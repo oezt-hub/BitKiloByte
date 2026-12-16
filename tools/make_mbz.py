@@ -6,7 +6,7 @@ in seinen eigenen Tests wiederherstellt). Ein Abschnitt je Reihe, darin ein Lern
 
 Aufruf:
   python3 tools/make_mbz.py --name "ByteBach Probe" --out dist/ByteBach-Probe.mbz \
-      --abschnitt "Reihe 1: Rechnungen als Objekte" 12.1-M01 12.1-M02 … [--abschnitt "…" …]
+      --abschnitt "Reihe 1: Rechnungen als Objekte" 12.1-E01 12.1-E02 … [--abschnitt "…" …]
 Die Pakete kommen aus dist/moodle/WI-<Blatt>.zip (vorher: python3 build.py --moodle …).
 Optionen: --im-fenster (Lernpaket in der Moodle-Seite statt im eigenen Fenster), --sichtbar (Pakete sichtbar statt verborgen)
 Standard: eigenes Fenster nach Klick auf „Betreten“ (Klick des Nutzers, daher kein Pop-up-Blocker), alle Pakete verborgen.

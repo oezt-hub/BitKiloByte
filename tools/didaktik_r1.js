@@ -29,15 +29,15 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
       "Entwickeln Sie die Klasse Rechnung Schritt für Schritt: Bauplan (UML), Attribute, Anzeige, Eingabe über die Tastatur und Objekte. Zum Schluss übergeben Sie die Klasse mit einem Testprogramm an Herrn Brandt.",
       "Modellieren und implementieren Sie die Klasse Rechnung (UML-Klassendiagramm, Attribute, Programmstart und Ausgabe, Eingabe zur Laufzeit, Konstruktor) und übergeben Sie sie mit einem Testprogramm zur Abnahme."],
     fertig: [
-      { id: "12.1-M01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ." },
-      { id: "12.1-M02", t: "Die Klasse speichert Nummer, Kunde, Nettobetrag und ob bezahlt ist." },
-      { id: "12.1-M03", t: "Ein Programm zeigt eine Rechnung mit Netto und Brutto an." },
-      { id: "12.1-M04", t: "Herr Brandt kann den Nettobetrag selbst eintippen." },
-      { id: "12.1-M05", t: "Mehrere Rechnungen sind eigene Objekte mit eigenen Werten." },
+      { id: "12.1-E01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ." },
+      { id: "12.1-E02", t: "Die Klasse speichert Nummer, Kunde, Nettobetrag und ob bezahlt ist." },
+      { id: "12.1-E03", t: "Ein Programm zeigt eine Rechnung mit Netto und Brutto an." },
+      { id: "12.1-E04", t: "Herr Brandt kann den Nettobetrag selbst eintippen." },
+      { id: "12.1-E05", t: "Mehrere Rechnungen sind eigene Objekte mit eigenen Werten." },
       { id: "12.1-A1", t: "Herr Brandt hat die Klasse abgenommen und das Abnahmeprotokoll unterschrieben." }]
   };
 
-  R.blatt["12.1-M01"] = {
+  R.blatt["12.1-E01"] = {
     tls: ["Heute ist Montag. Sie sitzen in der Entwicklung bei Frau Petersen. Sie legt Ihnen drei Rechnungen hin. Die Rechnungen gingen an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. Frau Petersen sagt: „Ein Programm kann nicht jede Rechnung einzeln kennen. Es braucht eine Vorlage. Nach dieser Vorlage sind alle Rechnungen gebaut. So eine Vorlage nennen wir Bauplan.“ Sie zeichnen den Bauplan heute zuerst auf. Danach legen Sie ihn in BlueJ an. Das ist Ihr erster Schritt zur Klasse Rechnung.",
       "Montagmorgen in der Entwicklung: Frau Petersen legt Ihnen drei Rechnungen aus dem letzten Monat auf den Tisch – an die Bäckerei Sonnenschein, an Zweirad Kettenblatt und an das Blumenhaus Tulpe. „Ein Programm kann nicht jede einzelne Rechnung kennen“, erklärt sie. „Es braucht eine Vorlage, nach der alle Rechnungen aufgebaut sind. Bevor wir eine Zeile Code schreiben, zeichnen wir diesen Bauplan so auf, dass ihn alle im Team lesen können.“ Ihre Aufgabe für heute: Sie finden heraus, was alle Rechnungen gemeinsam haben, halten den Bauplan in einem UML-Klassendiagramm fest und legen die Klasse in BlueJ an.",
       "Zu Beginn der Woche legt Ihnen Frau Petersen drei Rechnungen des Vormonats vor (Bäckerei Sonnenschein, Zweirad Kettenblatt, Blumenhaus Tulpe). Sie erläutert, dass ein Programm nicht jede einzelne Rechnung kennen kann, sondern eine allgemeine Vorlage benötigt, nach der alle Rechnungen strukturiert sind. Diese Vorlage ist vor der Implementierung als UML-Klassendiagramm zu modellieren, damit sie im Team einheitlich verstanden wird. Ihr Arbeitsauftrag: gemeinsame Merkmale und Fähigkeiten aller Rechnungen bestimmen, im Klassendiagramm modellieren und die Klasse in BlueJ anlegen."],
@@ -49,7 +49,7 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
       "Vergleichen Sie die drei Rechnungen: Welche Angaben stehen auf allen drei? Und welche Werte sind jeweils verschieden?",
       "Vergleichen Sie die drei Belege: Welche Merkmale sind allen gemeinsam, und worin unterscheiden sich ihre Werte?"]
   };
-  R.blatt["12.1-M02"] = {
+  R.blatt["12.1-E02"] = {
     tls: ["Frau Petersen findet Ihr Klassendiagramm gut. Jetzt soll es genau werden. Herr Brandt hat eine Notiz geschrieben. Darin steht, was die Klasse speichern muss. Für den Computer gibt es verschiedene Arten von Werten: ganze Zahlen, Kommazahlen, Text und ja oder nein. Mit Zahlen kann der Computer rechnen. Mit Text kann er nicht rechnen. Sie wählen für jede Angabe die passende Art. Diese Art heißt **Datentyp**. Ist der Datentyp falsch, rechnet das Programm später nicht richtig.",
       "Ihr Klassendiagramm kommt bei Frau Petersen gut an. „Jetzt wird es genau“, sagt sie und leitet Ihnen eine Notiz von Herrn Brandt weiter. Darin steht, welche Angaben die Klasse speichern muss und wie diese Angaben aussehen. Für den Computer ist das ein wichtiger Unterschied: Mit einer ganzen Zahl oder einer Kommazahl kann er rechnen, mit einem Text nicht, und manche Angaben kennen nur „ja“ oder „nein“. Wählen Sie für jede Angabe den passenden **Datentyp** und legen Sie die Attribute in der Klasse an – sonst rechnet das Programm später falsch oder gar nicht.",
       "Frau Petersen bestätigt Ihren Entwurf und leitet Ihnen eine Notiz von Herrn Brandt weiter, die die zu speichernden Angaben samt Beispielwerten aufführt. Für die Implementierung ist jedem Attribut ein geeigneter **Datentyp** zuzuordnen: Ganzzahlen und Gleitkommazahlen erlauben Berechnungen, Zeichenketten speichern Text, Wahrheitswerte bilden zweiwertige Zustände ab. Eine unpassende Wahl führt bei späteren Berechnungen zu Fehlern. Ihr Auftrag: die Attribute mit Datentyp und Sichtbarkeit in der Klasse Rechnung deklarieren."],
@@ -58,7 +58,7 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
       "Ordnen Sie die vier Angaben: Mit welchen muss das Programm rechnen? Welche sind Text? Welche kennen nur zwei Zustände?",
       "Klassifizieren Sie die vier Angaben: Welche sind numerisch (ganzzahlig oder mit Nachkommastellen), welche textuell, welche zweiwertig?"]
   };
-  R.blatt["12.1-M03"] = {
+  R.blatt["12.1-E03"] = {
     tls: ["Die Klasse speichert jetzt alle Angaben. Aber Herr Brandt sieht nichts davon. Er kommt in die Entwicklung und fragt: „Wo ist denn meine Rechnung?“ Er hat aufgemalt, wie die Anzeige aussehen soll. Das Brutto ist ihm besonders wichtig. Dort hat er bisher die meisten Fehler gemacht. Ein Java-Programm braucht einen festen Startpunkt. Von dort aus soll es die Rechnung anzeigen. Das Brutto soll das Programm selbst ausrechnen.",
       "Die Klasse kann jetzt alle Angaben speichern – nur sieht Herr Brandt davon nichts. „Und wo ist meine Rechnung?“, fragt er, als er in die Entwicklung kommt. Er hat skizziert, wie die Anzeige aussehen soll. Am wichtigsten ist ihm der Bruttobetrag, denn genau dort sind bisher die meisten Fehler passiert. Damit ein Java-Programm überhaupt startet, braucht es einen festen Startpunkt. Von dort aus soll das Programm die Rechnung im Terminal anzeigen und den Bruttobetrag selbst ausrechnen.",
       "Die Attribute sind implementiert, eine Ausgabe fehlt jedoch. Herr Brandt legt eine Skizze der gewünschten Bildschirmanzeige vor; besonderen Wert legt er auf den automatisch berechneten Bruttobetrag, da hier bislang die meisten Fehler entstanden. Für die Ausführung benötigt das Programm einen definierten Einstiegspunkt, die main-Methode. Ihr Auftrag: ein ausführbares Programm schreiben, das die Rechnung im Terminal ausgibt und den Bruttobetrag berechnet."],
@@ -67,7 +67,7 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
       "Welche Zeile der Anzeige muss das Programm selbst berechnen? Wie rechnen Sie diesen Wert von Hand aus?",
       "Welcher Wert der Ausgabe ist zu berechnen, und nach welcher Formel?"]
   };
-  R.blatt["12.1-M04"] = {
+  R.blatt["12.1-E04"] = {
     tls: ["Herr Brandt testet das Programm. Er ist zufrieden. Aber dann kommt die nächste Rechnung. Er schreibt eine E-Mail: Für jede neue Rechnung muss jemand den Betrag im Code ändern. Das geht so nicht. Herr Brandt will das Programm starten und den Betrag selbst eintippen. Dann will er sofort das Brutto sehen. Ein Programm kann Eingaben von der Tastatur lesen. Dafür braucht es ein Werkzeug. Java bringt dieses Werkzeug schon mit. Die Zeilen dafür müssen Sie nicht auswendig können. Sie sollen aber verstehen, was jede Zeile macht.",
       "Herr Brandt hat das Programm getestet und ist zufrieden – bis zur nächsten Rechnung. In einer E-Mail beschwert er sich: Für jeden neuen Betrag muss jemand aus der Entwicklung den Code ändern. Er möchte das Programm einfach starten, den Nettobetrag eintippen und sofort das Brutto sehen. Damit ein Programm während des Laufens etwas von der Tastatur lesen kann, braucht es ein Werkzeug, das Java schon mitbringt. Die Zeilen dafür müssen Sie nicht auswendig können, aber Sie sollten verstehen, was jede Zeile tut.",
       "Herr Brandt bemängelt per E-Mail, dass der Nettobetrag fest im Quelltext steht und für jede Rechnung eine Codeänderung nötig ist. Gefordert ist eine Eingabe zur Laufzeit: Der Nettobetrag soll über die Tastatur erfasst und der Bruttobetrag unmittelbar ausgegeben werden. Java stellt dafür die Klasse Scanner bereit. Ihr Auftrag: die Eingabe mit dem Scanner umsetzen und die Funktion der benötigten Anweisungen erläutern."],
@@ -80,7 +80,7 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
       "Welche Zeile müsste man bisher für jede neue Rechnung ändern? Was ist daran für Herrn Brandt unpraktisch?",
       "Welche Anweisung legt den Wert fest, und welche Nachteile hat das im Betrieb?"]
   };
-  R.blatt["12.1-M05"] = {
+  R.blatt["12.1-E05"] = {
     tls: ["Herr Brandt kann jetzt Beträge eintippen. Aber das Programm kennt immer nur eine einzige Rechnung. Im November hat wheresoft 23 Rechnungen geschrieben. Jede Rechnung hat eine eigene Nummer, einen eigenen Kunden und einen eigenen Betrag. Frau Petersen zeigt Ihnen einen Teil der Liste. Sie sagt: „Aus dem Bauplan sollen jetzt echte Rechnungen werden. Jede Rechnung bekommt gleich am Anfang ihre Werte. Dann kann man nichts vergessen.“ Heute erzeugen Sie mehrere Rechnungen nach demselben Bauplan.",
       "Herr Brandt kann jetzt Beträge eintippen, doch das Programm kennt immer nur eine einzige Rechnung. Im November hat die wheresoft GmbH 23 Rechnungen geschrieben – jede mit eigener Nummer, eigenem Kunden und eigenem Betrag. Frau Petersen zeigt Ihnen einen Auszug aus der Liste. „Aus unserem Bauplan sollen jetzt echte Rechnungen entstehen“, sagt sie, „und zwar gleich mit ihren Werten. Dann kann niemand mehr vergessen, eine Nummer oder einen Betrag einzutragen.“ Sie erzeugen heute mehrere Rechnungen nach demselben Bauplan.",
       "Die Eingabe funktioniert, das Programm verwaltet jedoch nur eine einzelne Rechnung. Im November wurden 23 Rechnungen mit jeweils eigenen Werten erstellt. Frau Petersen fordert, aus der Klasse beliebig viele Objekte zu erzeugen und dabei alle Attributwerte bereits bei der Erzeugung zu setzen, damit keine Rechnung unvollständig bleibt. Ihr Auftrag: einen Konstruktor implementieren und mehrere Rechnungsobjekte erzeugen."],
@@ -105,21 +105,21 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
 /* Reihe 1 neu: Fehler der Stunde, Kernsatz, Präsentationsaufgabe und Code des Tages passend zu den Aufgaben (Namen: nummer, kunde, netto, bezahlt) */
 (function (R) {
   function set(id, o) { R.blatt[id] = Object.assign(R.blatt[id] || {}, o); }
-  set("12.1-M01", { praes: "A3",
+  set("12.1-E01", { praes: "A3",
     fehler: { x: "So hat ein Teammitglied das Klassendiagramm gezeichnet:", code: "", uml: { name: "Rechnung", attrs: ["- 1001", "- Bäckerei Sonnenschein", "- Brutto Betrag"], meths: [] }, q: "Was ist an den Attributen falsch? Nennen Sie zwei Fehler.", a: "Im Diagramm stehen Werte einer einzelnen Rechnung (1001, Bäckerei Sonnenschein) statt der Attributnamen nummer und kunde. „Brutto Betrag“ enthält ein Leerzeichen und wird außerdem berechnet – es gehört nicht in den Bauplan. Richtig: nummer, kunde, netto, bezahlt." },
     kern: ["Die Klasse Rechnung ist der Bauplan. Jede einzelne Rechnung ist ein Objekt nach diesem Plan.", "Die Klasse Rechnung ist der Bauplan mit den Attributen nummer, kunde, netto und bezahlt. Jede einzelne Rechnung ist ein Objekt nach diesem Bauplan.", "Eine Klasse modelliert die gemeinsame Struktur (Attribute) und das Verhalten (Methoden) gleichartiger Objekte; das UML-Klassendiagramm dokumentiert sie implementierungsunabhängig."] });
-  set("12.1-M02", { praes: "A5",
+  set("12.1-E02", { praes: "A5",
     fehler: { x: "Diese Attribute hat jemand in die Klasse Rechnung geschrieben:", code: "private int nummer = 1001;\nprivate string kunde = \"Bäckerei Sonnenschein\";\nprivate int netto = 238,50;\nprivate boolean bezahlt = \"nein\";", q: "Drei Zeilen meldet BlueJ als Fehler. Welche, und warum?", a: "`string` muss großgeschrieben werden (`String`). `238,50` ist keine Zahl im Code: Kommazahlen schreibt man mit Punkt, und der Nettobetrag braucht `double`. `bezahlt` ist ein boolean und kennt nur `true` oder `false`, keinen Text." },
     kern: ["Jede Angabe ist ein Attribut: private, Datentyp, Name.", "Jede Angabe wird ein Attribut aus Sichtbarkeit, Datentyp und Name: `private int nummer`, `private String kunde`, `private double netto`, `private boolean bezahlt`.", "Attribute werden mit Sichtbarkeit, Datentyp und Bezeichner deklariert; der Datentyp legt Wertebereich und zulässige Operationen fest."],
     cdt: { code: "public class Rechnung\n{\n}", q: "Wie muss die Datei heißen? Was fehlt der Klasse noch?", a: "Die Datei heißt `Rechnung.java`. Die Klasse ist ein leerer Bauplan: Es fehlen die Attribute nummer, kunde, netto und bezahlt." } });
-  set("12.1-M03", { praes: "A6",
+  set("12.1-E03", { praes: "A6",
     kern: ["Das Programm startet in `main`. `println` zeigt Text und Werte an.", "Ein Programm startet in der main-Methode. `println` gibt aus: Text in Anführungszeichen, Variablen ohne. Den Bruttobetrag rechnet das Programm selbst: `netto * 1.19`.", "Die main-Methode ist der Einstiegspunkt; Ausgaben erfolgen über System.out.println, Berechnungen über Variablen und Ausdrücke, deren Auswertungsreihenfolge Klammern steuern."],
     cdt: { code: "private int nummer;\nprivate String kunde;\nprivate double netto;\nprivate boolean bezahlt;", q: "Erklären Sie jede Zeile: Sichtbarkeit, Datentyp, Name. Welche Werte stehen im Objektinspektor, wenn nichts zugewiesen ist?", a: "Alle Attribute sind `private`. nummer ist eine ganze Zahl (int), kunde ein Text (String), netto eine Kommazahl (double), bezahlt ja/nein (boolean). Startwerte ohne Zuweisung: 0, null, 0.0, false." } });
-  set("12.1-M04", { praes: "A5",
+  set("12.1-E04", { praes: "A5",
     fehler: { x: "BlueJ meldet bei diesem Programm „cannot find symbol – class Scanner“:", code: "public class Rechnung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        double netto = sc.nextDouble();\n    }\n}", q: "Was fehlt?", a: "Ganz oben fehlt `import java.util.Scanner;`. Ohne diese Zeile kennt Java die Klasse Scanner nicht." },
     kern: ["Der Scanner liest Eingaben: nextInt für ganze Zahlen, nextDouble für Kommazahlen, nextLine für Text.", "Eingaben laufen nach dem EVA-Prinzip. Der Scanner braucht import, ein Scanner-Objekt und die passende Methode: nextInt, nextDouble oder nextLine.", "Benutzereingaben werden zur Laufzeit über ein Scanner-Objekt auf System.in eingelesen; die Methode richtet sich nach dem Datentyp (nextInt, nextDouble, nextLine)."],
     cdt: { code: "double netto = 200.0;\ndouble brutto = netto * 1.19;\nSystem.out.println(\"Brutto: \" + brutto + \" Euro\");", q: "Was wird ausgegeben? Erklären Sie den Rechenweg.", a: "Ausgabe: `Brutto: 238.0 Euro`. 200.0 · 1.19 = 238.0; danach werden Text, Wert und „ Euro“ aneinandergehängt." } });
-  set("12.1-M05", { praes: "A6",
+  set("12.1-E05", { praes: "A6",
     fehler: { x: "Mit diesem Konstruktor bleiben alle Rechnungen leer:", code: "public void Rechnung(int nummer, String kunde, double netto)\n{\n    nummer = nummer;\n    kunde = kunde;\n    netto = netto;\n}", q: "Finden Sie die zwei Fehler.", a: "Ein Konstruktor hat keinen Rückgabetyp; mit `void` ist es eine gewöhnliche Methode. Außerdem fehlt `this`: `nummer = nummer;` weist den Parameter sich selbst zu. Richtig: `this.nummer = nummer;`." },
     kern: ["Ein Konstruktor füllt eine neue Rechnung. `new` erzeugt sie.", "Der Konstruktor heißt wie die Klasse, hat keinen Rückgabetyp und setzt die Attribute. `new Rechnung(…)` erzeugt ein Objekt; `this.netto` meint das Attribut des Objekts.", "Ein parametrisierter Konstruktor initialisiert den Zustand eines Objekts bei der Instanziierung mit new; this referenziert das aktuelle Objekt."],
     cdt: { code: "Scanner sc = new Scanner(System.in);\nSystem.out.println(\"Nettobetrag in Euro:\");\ndouble netto = sc.nextDouble();", q: "Was passiert in jeder Zeile?", a: "1: Ein Scanner wird erzeugt, der die Tastatur liest. 2: Eine Aufforderung erscheint. 3: Die eingetippte Kommazahl wird gelesen und in `netto` gespeichert." } });
@@ -127,5 +127,5 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
 })(window.DIDAKTIK_R);
 /* Namen aus Reihe 1 auch im Fehler der Stunde von Reihe 2 */
 (function (R) {
-  R.blatt["12.1-M09"] = Object.assign(R.blatt["12.1-M09"] || {}, { fehler: { x: "Dieser Getter lässt sich nicht übersetzen:", code: "public void getNetto()\n{\n    return netto;\n}", q: "Was ist falsch, und wie lautet die richtige Zeile?", a: "Ein Getter liefert einen Wert, also darf der Rückgabetyp nicht `void` sein. Richtig: `public double getNetto()`." } });
+  R.blatt["12.1-E09"] = Object.assign(R.blatt["12.1-E09"] || {}, { fehler: { x: "Dieser Getter lässt sich nicht übersetzen:", code: "public void getNetto()\n{\n    return netto;\n}", q: "Was ist falsch, und wie lautet die richtige Zeile?", a: "Ein Getter liefert einen Wert, also darf der Rückgabetyp nicht `void` sein. Richtig: `public double getNetto()`." } });
 })(window.DIDAKTIK_R);

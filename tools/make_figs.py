@@ -340,17 +340,17 @@ def aggregat():
 SCHEMA = schema()
 FIGS = {
     "12.2-D": [{"after": 0, "pos": "start", "key": "schema", "cap": "Relationenmodell der Datenbank wheresoft. Im SQL-Labor können Sie mit genau diesen Tabellen arbeiten.", "svg": SCHEMA}],
-    "12.2-M04": [{"after": 99, "pos": "end", "key": "schema", "cap": "Das Ergebnis aller Regeln: das Relationenmodell der wheresoft GmbH.", "svg": SCHEMA}],
-    "12.2-M07": [{"after": 0, "pos": "end", "key": "schema", "cap": "Diese vier Tabellen legen Sie heute mit CREATE TABLE an.", "svg": SCHEMA}],
-    "12.2-M01": [{"after": 1, "pos": "end", "key": "redundanz", "cap": "Aus der Liste mit Redundanz werden zwei Tabellen, die über die kundennr verbunden sind.", "svg": redundanz()}],
-    "12.2-M05": [{"after": 0, "pos": "end", "key": "nf", "cap": "Die Normalformen als Treppe: Jede Stufe setzt die vorige voraus.", "svg": normalformen()}],
-    "12.2-M09": [{"after": 2, "pos": "end", "key": "projsel", "cap": "Projektion wählt Spalten, Selektion wählt Zeilen. Gezeigt mit den echten Daten der Tabelle kunde.", "svg": projektion_selektion()}],
-    "12.2-M11": [{"after": 1, "pos": "end", "key": "aggr", "cap": "Aggregatfunktionen über die Spalte preis der Tabelle artikel (Startdaten).", "svg": aggregat()}],
-    "12.2-M12": [{"after": 0, "pos": "end", "key": "groupby", "cap": "GROUP BY bildet Stapel. Jede Aggregatfunktion rechnet je Stapel.", "svg": group_by()}],
-    "12.2-M13": [{"after": 0, "pos": "end", "key": "innerjoin", "cap": "Jede Rechnung findet über die kundennr ihren Kunden. Kunden ohne Rechnung fallen heraus.", "svg": join(False)}],
-    "12.2-M14": [{"after": 1, "pos": "end", "key": "leftjoin", "cap": "Beim LEFT JOIN bleiben alle Kunden im Ergebnis. Wo kein Partner existiert, steht NULL.", "svg": join(True)}],
-    "12.1-M15": [{"after": 0, "pos": "end", "key": "arraylist", "cap": "Eine ArrayList sammelt Objekte. Jedes Element hat einen Index, die Liste wächst mit add().", "svg": arraylist()}],
-    "12.1-M19": [{"after": 1, "pos": "end", "key": "trycatch", "cap": "Tritt im try-Block eine Ausnahme auf, springt das Programm in den catch-Block und läuft danach weiter.", "svg": trycatch()}],
+    "12.2-E04": [{"after": 99, "pos": "end", "key": "schema", "cap": "Das Ergebnis aller Regeln: das Relationenmodell der wheresoft GmbH.", "svg": SCHEMA}],
+    "12.2-E07": [{"after": 0, "pos": "end", "key": "schema", "cap": "Diese vier Tabellen legen Sie heute mit CREATE TABLE an.", "svg": SCHEMA}],
+    "12.2-E01": [{"after": 1, "pos": "end", "key": "redundanz", "cap": "Aus der Liste mit Redundanz werden zwei Tabellen, die über die kundennr verbunden sind.", "svg": redundanz()}],
+    "12.2-E05": [{"after": 0, "pos": "end", "key": "nf", "cap": "Die Normalformen als Treppe: Jede Stufe setzt die vorige voraus.", "svg": normalformen()}],
+    "12.2-E09": [{"after": 2, "pos": "end", "key": "projsel", "cap": "Projektion wählt Spalten, Selektion wählt Zeilen. Gezeigt mit den echten Daten der Tabelle kunde.", "svg": projektion_selektion()}],
+    "12.2-E11": [{"after": 1, "pos": "end", "key": "aggr", "cap": "Aggregatfunktionen über die Spalte preis der Tabelle artikel (Startdaten).", "svg": aggregat()}],
+    "12.2-E12": [{"after": 0, "pos": "end", "key": "groupby", "cap": "GROUP BY bildet Stapel. Jede Aggregatfunktion rechnet je Stapel.", "svg": group_by()}],
+    "12.2-E13": [{"after": 0, "pos": "end", "key": "innerjoin", "cap": "Jede Rechnung findet über die kundennr ihren Kunden. Kunden ohne Rechnung fallen heraus.", "svg": join(False)}],
+    "12.2-E14": [{"after": 1, "pos": "end", "key": "leftjoin", "cap": "Beim LEFT JOIN bleiben alle Kunden im Ergebnis. Wo kein Partner existiert, steht NULL.", "svg": join(True)}],
+    "12.1-E15": [{"after": 0, "pos": "end", "key": "arraylist", "cap": "Eine ArrayList sammelt Objekte. Jedes Element hat einen Index, die Liste wächst mit add().", "svg": arraylist()}],
+    "12.1-E19": [{"after": 1, "pos": "end", "key": "trycatch", "cap": "Tritt im try-Block eine Ausnahme auf, springt das Programm in den catch-Block und läuft danach weiter.", "svg": trycatch()}],
 }
 OUT.write_text("/* Zusätzliche Abbildungen (erzeugt von tools/make_figs.py). after = Nummer des Informationsabschnitts (ab 0). */\n"
                "window.FIGS_COMMON = " + json.dumps({"schema": SCHEMA}, ensure_ascii=False) + ";\n"

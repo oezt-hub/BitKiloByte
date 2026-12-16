@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 6 (Datenbank bauen und pflegen). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.2-M07": {
+  "12.2-E07": {
     tls: ["Jetzt wird gebaut. Sie öffnen das SQL-Labor. Das Relationenmodell liegt neben Ihnen. Herr Okafor sagt: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es nicht gibt, darf gar nicht erst hinein.“", "Jetzt wird gebaut: Sie öffnen das SQL-Labor im Browser, das Relationenmodell liegt neben Ihnen. Herr Okafor stellt eine Bedingung: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es gar nicht gibt, darf nicht hineinkommen – egal, wer gerade tippt.“"],
     frage: ["Das Relationenmodell steht auf Papier. Wie wird daraus eine echte Datenbank? Sie soll falsche Einträge gar nicht erst annehmen.",
       "Das Relationenmodell steht auf Papier. Wie entsteht daraus eine echte Datenbank, die falsche Einträge – etwa eine Rechnung für einen Kunden, den es nicht gibt – gar nicht erst annimmt?"],
@@ -22,7 +22,7 @@ module.exports = {
         "Ihre Idee heißt **CREATE TABLE**: `CREATE TABLE kunde (kundennr INT PRIMARY KEY, firma VARCHAR(50), …);`. Jede Spalte bekommt einen **Datentyp**, der **PRIMARY KEY** macht jede Zeile eindeutig, und `FOREIGN KEY (kundennr) REFERENCES kunde(kundennr)` sorgt dafür, dass nur Verweise auf echte Kunden möglich sind."]
     }
   },
-  "12.2-M08": {
+  "12.2-E08": {
     tls: ["Die Tabellen sind leer. Heute füllen Sie sie. Ein neuer Kunde kommt dazu. Ein Kunde zieht um. Eine Rechnung wird storniert. Herr Okafor sagt: „Vorsicht! In der Datenbank gibt es keine Rückgängig-Taste.“", "Die Tabellen stehen, sind aber noch leer. Heute kommt Leben hinein: Ein neuer Kunde wird erfasst, ein anderer zieht um, eine Rechnung wird storniert. Herr Okafor mahnt zur Vorsicht: „In der Datenbank gibt es keine Rückgängig-Taste.“"],
     frage: ["Ein neuer Kunde, ein Umzug, ein Storno: Wie tragen wir Daten ein? Wie ändern und löschen wir sie – ohne aus Versehen zu viel zu treffen?",
       "Ein neuer Kunde, ein Umzug, ein Storno: Wie tragen wir Daten ein, ändern und löschen sie – ohne aus Versehen zu viel zu treffen?"],
@@ -44,7 +44,7 @@ module.exports = {
         "Ihre Idee heißt **Datenmanipulation** (DML): `INSERT INTO kunde VALUES (…)` fügt ein, `UPDATE kunde SET ort = 'Bonn' WHERE kundennr = 101` ändert, `DELETE FROM rechnung WHERE rechnungsnr = 1009` löscht. Ohne `WHERE` trifft UPDATE oder DELETE **alle** Zeilen."]
     }
   },
-  "12.2-M09": {
+  "12.2-E09": {
     tls: ["Die Datenbank ist gefüllt. Jetzt kommen Fragen. Der Vertrieb fragt: „Welche Kunden sitzen in Köln?“ Die Buchhaltung fragt: „Welche Rechnungen sind offen?“ Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will nur sehen, was sie braucht.", "Die Datenbank ist gefüllt – und die Abteilungen haben Fragen: Der Vertrieb möchte wissen, welche Kunden in Köln sitzen. Die Buchhaltung braucht alle offenen Rechnungen. Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will genau das sehen, was sie braucht – nicht mehr."],
     frage: ["Der Vertrieb braucht die Kunden in Köln. Die Buchhaltung braucht die offenen Rechnungen. Wie holen wir genau die Spalten und Zeilen, die jemand braucht?",
       "Der Vertrieb braucht die Kölner Kunden, die Buchhaltung die offenen Rechnungen, der Einkauf die günstigen Artikel. Wie holen wir aus der Datenbank genau die Spalten und Zeilen, die jemand braucht?"],
@@ -66,7 +66,7 @@ module.exports = {
         "Ihre Idee heißt **Abfrage**: `SELECT` wählt die Spalten (**Projektion**), `FROM` die Tabelle, `WHERE` die Zeilen (**Selektion**). Mehrere Bedingungen verbindet man mit `AND` und `OR`, zum Beispiel `WHERE ort = 'Köln' OR ort = 'Bonn'`."]
     }
   },
-  "12.2-M10": {
+  "12.2-E10": {
     frage: ["Der Vertrieb will die Artikel nach Preis sortiert. Er sucht alle Kunden mit „B“ am Anfang. Und jeden Ort nur einmal. Wie sagen wir das der Datenbank?",
       "Der Vertrieb will die Artikel nach Preis sortiert, alle Kunden mit „B“ am Anfang und jeden Ort nur einmal. Wie sagen wir der Datenbank, in welcher Reihenfolge und nach welchem Muster sie suchen soll?"],
     pw: {

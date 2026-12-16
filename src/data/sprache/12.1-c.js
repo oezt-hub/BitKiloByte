@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M03": {
+  "12.1-E03": {
     S: ["Die Klasse Rechnung hat jetzt Attribute. Aber es passiert noch nichts. Ein Bauplan allein macht nichts. Die Buchhaltung will endlich etwas sehen. Ihr erstes Programm zeigt einen Rechnungskopf im Terminalfenster. Es rechnet auch den Bruttobetrag aus.",
         "Die Klasse Rechnung verfügt über Attribute, ein ausführbares Programm existiert jedoch noch nicht. Ziel ist ein erstes Programm mit main-Methode, das einen Rechnungskopf im Terminal ausgibt und den Bruttobetrag berechnet."],
     Z: ["Am Ende der Stunde können Sie ein Java-Programm mit der main-Methode starten, Texte und Variablen ausgeben und in einer Wertetabelle aufschreiben, was nacheinander passiert.",
@@ -31,7 +31,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Ein Kunde bezahlt eine Rechnung über 1190.0 Euro sofort. Dafür darf er 2 Prozent Skonto abziehen. Schreiben Sie die Klasse Skontorechner. Das Programm rechnet den Skontobetrag aus. Es rechnet auch aus, wie viel der Kunde zahlen muss. Es gibt beide Werte mit einem Text aus.",
          "Ein Kunde begleicht eine Rechnung über 1190.0 Euro sofort und darf 2 Prozent Skonto abziehen. Implementieren Sie die Klasse Skontorechner, die Skontobetrag und Zahlbetrag berechnet und beide mit erläuterndem Text ausgibt."]
   },
-  "12.1-M04": {
+  "12.1-E04": {
     S: ["Ihr erstes Programm rechnet immer mit denselben Zahlen. Die Buchhaltung will den Empfänger und den Nettobetrag aber selbst eintippen. Dafür soll sie den Programmcode nicht ändern müssen.",
         "Das bisherige Programm arbeitet mit fest codierten Werten. Die Buchhaltung soll Empfänger und Nettobetrag zur Laufzeit über die Tastatur eingeben können, ohne den Quelltext zu ändern."],
     Z: ["Am Ende der Stunde können Sie Texte, ganze Zahlen und Kommazahlen über die Tastatur einlesen und im Programm weiterverwenden.",
@@ -59,7 +59,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Starten Sie Ihr Programm aus Aufgabe 7. Tippen Sie bei der Menge das Wort zwölf ein.",
          "Führen Sie das Programm aus Aufgabe 7 aus und geben Sie für die Menge die Zeichenkette zwölf ein."]
   },
-  "12.1-M05": {
+  "12.1-E05": {
     S: ["Die Klasse Rechnung ist bis jetzt nur ein Bauplan. Die wheresoft GmbH hat aber echte Rechnungen: Nummer 1001 an die Bäckerei Sonnenschein über 150,00 Euro. Nummer 1002 an Zweirad Kettenblatt über 89,50 Euro. Aus dem Bauplan sollen jetzt einzelne Rechnungen werden.",
         "Die Klasse Rechnung liegt als Bauplan vor. Aus ihr sollen nun konkrete Instanzen erzeugt werden: Rechnung 1001 an die Bäckerei Sonnenschein über 150,00 Euro und Rechnung 1002 an Zweirad Kettenblatt über 89,50 Euro."],
     Z: ["Am Ende der Stunde können Sie einen Konstruktor schreiben und damit Objekte erzeugen – mit der Maus in BlueJ und im Programmcode.",
@@ -87,7 +87,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Jemand hat den Konstruktor so geschrieben. Die Parameter heißen genau wie die Attribute.",
          "Analysieren Sie folgende Konstruktorimplementierung, deren Parameter dieselben Bezeichner wie die Attribute tragen."]
   },
-  "12.1-M06": {
+  "12.1-E06": {
     S: ["Die Buchhaltung testet Ihre Eingabeprogramme. Sie meldet zwei Probleme. Erstens: „Das Programm überspringt einfach den Empfänger!“ Zweitens: „Wenn ich 12.5 eintippe, stürzt alles ab!“ Sie finden heraus, woran das liegt.",
         "Beim Test der Eingabeprogramme meldet die Buchhaltung zwei Fehlerbilder: „Das Programm überspringt einfach den Empfänger!“ und „Wenn ich 12.5 eintippe, stürzt alles ab!“ Sie analysieren die Ursachen und beheben sie."],
     Z: ["Am Ende der Stunde können Sie den Scanner sicher benutzen: ihn importieren, Text und Zahlen einlesen, den Fehler nach nextInt() vermeiden, Kommazahlen richtig eintippen und den Scanner schließen.",

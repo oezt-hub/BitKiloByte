@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 4 (Kunden, Rechnungen, Rechnungsbuch). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.1-M13": {
+  "12.1-E13": {
     tls: ["Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal. Einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen. Geändert wurde aber nur eine Zeile. Frau Krüger sagt: „So etwas darf nicht mehr passieren.“",
       "Frau Krüger zeigt auf ihre Liste: „Zweirad Kettenblatt steht hier zweimal – einmal mit Dortmund, einmal mit Bochum. Was stimmt denn nun?“ Der Kunde ist umgezogen, geändert wurde aber nur eine Zeile. „So etwas darf uns nicht mehr passieren“, sagt Frau Krüger."],
     frage: ["Zweirad Kettenblatt steht mit jeder Rechnung neu in der Liste. Mal mit Dortmund, mal mit Bochum. Wie weiß jede Rechnung, zu welchem Kunden sie gehört – ohne die Kundendaten mehrfach zu speichern?",
@@ -23,7 +23,7 @@ module.exports = {
         "Ihre Idee „jeden Kunden einmal, die Rechnung zeigt nur auf ihn“ heißt **Assoziation**: Eine Klasse kennt eine andere. Die Rechnung bekommt ein Attribut vom Typ `Kunde` (`private Kunde kunde;`). Ändert sich der Ort, ändert man ihn einmal im Kunden-Objekt – alle Rechnungen sehen die Änderung. Im Klassendiagramm zeichnet man eine Linie zwischen den Klassen."]
     }
   },
-  "12.1-M21": {
+  "12.1-E21": {
     tls: ["Frau Krüger möchte drei Dinge wissen: Wie viel schuldet Zweirad Kettenblatt insgesamt? Welcher Betrag ist der höchste? Wie viele Rechnungen liegen über 500 Euro? Der Kunde hat vier offene Rechnungen. Mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“",
       "Frau Krüger möchte wissen, wie viel Zweirad Kettenblatt insgesamt schuldet, welcher Betrag der höchste ist und wie viele Rechnungen über 500 Euro liegen. Der Kunde hat vier offene Rechnungen – mit Ihrem bisherigen Wissen bräuchten Sie vier Variablen. Frau Krüger lacht: „Und bei 100 Rechnungen dann 100 Variablen?“"],
     frage: ["Frau Krüger will die Summe, den höchsten Betrag und die Anzahl über 500 Euro wissen. Wie speichern wir viele Beträge so, dass das Programm mit allen rechnen kann?",
@@ -46,7 +46,7 @@ module.exports = {
         "Ihre Idee „nummerierte Fächer, eins nach dem anderen durchgehen“ heißt **Array**: `double[] betraege = {462.32, 308.21, 129.50, 899.00};`. Jedes Fach hat einen **Index**, beginnend bei 0. Mit `for (int i = 0; i < betraege.length; i++)` geht das Programm alle Fächer durch und berechnet Summe, Maximum und Anzahl."]
     }
   },
-  "12.1-M15": {
+  "12.1-E15": {
     tls: ["Jeden Tag kommen neue Rechnungen dazu. Ein Array hat eine feste Länge. Es ist schnell voll. „Ich weiß heute doch nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. „Und wie viel noch offen ist, will ich auch wissen.“",
       "Jeden Tag kommen neue Rechnungen hinzu – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Rechnungen wir im Dezember schreiben“, sagt Frau Krüger. „Und ausrechnen, wie viel noch offen ist, möchte ich auch.“"],
     frage: ["Niemand weiß vorher, wie viele Rechnungen es werden. Wie speichert das Rechnungsbuch beliebig viele Rechnungen? Und wie rechnet es mit allen?",
@@ -69,7 +69,7 @@ module.exports = {
         "Ihre Idee „eine Liste, die mitwächst“ heißt in Java **ArrayList**: `ArrayList<Rechnung> rechnungen = new ArrayList<Rechnung>();`. Mit `add(r)` kommt eine Rechnung hinzu, `size()` sagt, wie viele es sind. Mit `for (Rechnung r : rechnungen)` geht das Programm alle durch – und addiert nur die offenen."]
     }
   },
-  "12.1-M16": {
+  "12.1-E16": {
     frage: ["Auf dem Kontoauszug stehen RE 1032 und RE 1099. Wie findet das Rechnungsbuch eine Rechnung über ihre Nummer? Und was passiert, wenn es die Nummer nicht gibt?",
       "Auf dem Kontoauszug stehen RE 1032 und RE 1099. Wie findet das Rechnungsbuch eine Rechnung über ihre Nummer – und was soll passieren, wenn es die Nummer gar nicht gibt?"],
     pw: {
@@ -90,7 +90,7 @@ module.exports = {
         "Ihre Idee „eine nach der anderen ansehen, bis die Nummer passt“ heißt **lineare Suche**: `for (Rechnung r : rechnungen) { if (r.getNummer() == nummer) return r; }` und nach der Schleife `return null;`. `null` heißt „kein Objekt“. Wer das Ergebnis benutzt, prüft zuerst `if (r != null)` – sonst stürzt das Programm ab."]
     }
   },
-  "12.1-M14": {
+  "12.1-E14": {
     tls: ["Frau Neumann ist neu im Entwicklungsteam. Sie soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei `rb.bezahlen(1032)`?“, fragt sie. Den ganzen Code wollen Sie ihr nicht vorlesen. Sie soll den Ablauf auf einen Blick sehen.",
       "Frau Neumann ist neu im Entwicklungsteam und soll das Rechnungsbuch weiterentwickeln. „Was passiert eigentlich alles bei `rb.bezahlen(1032)`?“, fragt sie. Den ganzen Code wollen Sie ihr nicht vorlesen – sie soll den Ablauf auf einen Blick sehen."],
     frage: ["Frau Neumann fragt: Was passiert alles bei `rb.bezahlen(1032)`? Wie zeigen wir ihr den Ablauf zwischen den Objekten auf einen Blick?",

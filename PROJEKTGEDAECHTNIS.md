@@ -68,7 +68,7 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - `quellen/` – Original-Word-Materialien, Klausurvorlage, Schullogo.
 
 **Daten (window-Globale):** `COURSE` (course.js), `PLAN` (plan.js), `DIDAKTIK` (didaktik.js: Lernsituationen, Code des Tages, Fehler der Stunde, Kernsätze, Problem-Werkstatt `pw`, `tls`), `CONTENT[<Blatt>]` (Blatt-Inhalte), `LEHRKRAFT[<Blatt>]` (.lk.js), `ERGAENZUNG`, `VX` (vereinfachte Sprache, `data/sprache/vx.js`), `FIGS`, `KUEBEN` (Mehr üben, ueben.js), Klausurpool.
-- **VX-Pfade** überschreiben Texte der Sprachfassung „vereinfacht“; Präfix `erg.` bezieht sich auf `ERGAENZUNG[id]` (nicht bei den `eigen`-Blättern 12.1-M11/M12).
+- **VX-Pfade** überschreiben Texte der Sprachfassung „vereinfacht“; Präfix `erg.` bezieht sich auf `ERGAENZUNG[id]` (nicht bei den `eigen`-Blättern 12.1-E11/M12).
 
 **Erzeugungskette** (am 15.12. geprüft: erzeugt `src/data` exakt neu, also sind die Generatorquellen aktuell):
 1. `node tools/make_r1.js` – Reihe 1
@@ -110,7 +110,7 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 
 `pruefung/` (Pfade in den Skripten zeigen auf `/home/claude/plattform` bzw. `/tmp/…`; bei Bedarf anpassen):
 - `qa_all.py` – alle Blätter in 4 Profilen: Pflichtzeit, Wortzahl, Fehler.
-- `pw_all.py` – Problem-Werkstatt (bekannter Fehlalarm: 12.2-M05 „Brücke fehlt im Plenum“).
+- `pw_all.py` – Problem-Werkstatt (bekannter Fehlalarm: 12.2-E05 „Brücke fehlt im Plenum“).
 - `crawl_lehrer.py` – alle Seiten: JS-Fehler, verdächtige Texte, Links, Bilder, doppelte IDs.
 - `crawl_klick2.py <URL> lehrer <ausgabe.json>` – klickt jeden Knopf auf allen Seiten (6 Arbeiter, ca. 15 Min.). „nicht klickbar“ bei Kopfzeilen-Knöpfen ist ein Fehlalarm.
 - `linkcheck.py` – alle internen Sprungziele und Downloads.
@@ -132,7 +132,7 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 ## 10. Offene Punkte – hier geht es weiter
 
 **Didaktischer Umbau nach der Erfahrung mit Reihe 1 (Gespräch vom 14./15.12.2026):**
-- **Befund:** Kein einziger Schüler hat in Reihe 1 („Objekte und Konstruktoren“, vermutlich 12.1-M05, Aufgabe A6 „Das Testprogramm für Herrn Brandt“ – bestätigen lassen) die Endlösung geschafft, auch nicht mit Basis, vereinfachter Sprache, kompaktem Umfang und 45 Minuten. Die Infoteile verstehen sie einzeln („ah, okay“), scheitern aber am Zusammensetzen eines Programms: Wo kommt was hin? Sie vergaßen die `import`-Anweisung, wussten nicht, wo der Scanner hingehört, und sahen nicht, dass die eingegebene Variable beim Erzeugen des Objekts als Argument in den Konstruktor gehört (statt des festen Werts „Bäckerei …“ aus dem Infoblock). Erst nach direktem Zeigen nannte ein Schüler „das von der Eingabe“.
+- **Befund:** Kein einziger Schüler hat in Reihe 1 („Objekte und Konstruktoren“, vermutlich 12.1-E05, Aufgabe A6 „Das Testprogramm für Herrn Brandt“ – bestätigen lassen) die Endlösung geschafft, auch nicht mit Basis, vereinfachter Sprache, kompaktem Umfang und 45 Minuten. Die Infoteile verstehen sie einzeln („ah, okay“), scheitern aber am Zusammensetzen eines Programms: Wo kommt was hin? Sie vergaßen die `import`-Anweisung, wussten nicht, wo der Scanner hingehört, und sahen nicht, dass die eingegebene Variable beim Erzeugen des Objekts als Argument in den Konstruktor gehört (statt des festen Werts „Bäckerei …“ aus dem Infoblock). Erst nach direktem Zeigen nannte ein Schüler „das von der Eingabe“.
 - **Analyse-Hinweis:** A6 ist auf Niveau „standard“ angelegt, aber als Präsentationsaufgabe (`praes: "A6"` in didaktik.js) für alle Niveaus Pflicht, also auch für Basis mit kompakt und 45 Minuten. Grundsätzlich gilt: Die Präsentationsaufgabe eines Blatts landet immer im Pflichtpfad. Das ist beim Umbau mitzudenken.
 - **Neuer Maßstab:** Das absolute Minimum laut Bildungsplan wird das Minimum (Basis); eine kleine Schippe mehr ist Standard. Ziel: Pro Stunde mindestens das Minimum erreichen.
 - **Zeit:** Die 45-Minuten-Fassung enthält nur noch das absolute Minimum. Die 90-Minuten-Fassung enthält etwa so viel wie bisher in 60 Minuten passte; die Schüler brauchen mehr Zeit und mehr Möglichkeiten, mit dem Code auszuprobieren.
@@ -155,7 +155,7 @@ Stand: 15.12.2026. Dieses Dokument hält alles fest, was man braucht, um ByteBac
 - **Getestete Moodle-Version:** nur Moodle 4.5 lokal (4.1 ließ sich mit PHP 8.3 nicht installieren). Die LOGINEO-Version ist unbekannt; die Probe mit Reihe 1 lief dort.
 - **Arbeitsumgebung:** Für die Shell ist auf diesem Konto der Netzzugang aus (keine Installationen per pip/npm/git). Das lokale Test-Moodle (PHP, PostgreSQL, Moodle-Quelle) existierte nur in der Arbeitsumgebung des alten Chats. In einem neuen Chat ist es ohne Netzfreigabe nicht wieder aufzubauen; dann Moodle-Verhalten mit `pruefung/stud_all.py` (nachgebildete SCORM-Schnittstelle) prüfen und echte Moodle-Schritte von der Lehrkraft testen lassen.
 - **Große Bildschirme:** Ab 1650 px Breite vergrößert `html { zoom }` die Seite (`--zf` 1,1 bis 1,55). `getBoundingClientRect` liefert dann Gerätepixel; feste Positionen (z. B. Anleitung) müssen durch den Zoom geteilt werden.
-- **Änderungswünsche:** Im Lehrkraft-Modus trägt jede Stelle eine ID (z. B. `12.1-M05-A6`, `12.1-M05-I1`). Die Lehrkraft kann Änderungen so genau benennen.
+- **Änderungswünsche:** Im Lehrkraft-Modus trägt jede Stelle eine ID (z. B. `12.1-E05-A6`, `12.1-E05-I1`). Die Lehrkraft kann Änderungen so genau benennen.
 - **Bilder:** Alle Bildaufträge aus `Bildprompts_neue_Blaetter.md` sind eingebaut (`src/img/IMG-…webp`); es gibt keine offenen Bildplatzhalter.
 - **Drag and Drop:** Im Sprachchat (14./15.12.) habe ich zugesagt, dass Drag and Drop geht, auch in den Moodle-Paketen. Eine Klick-Variante für Tablets ist nicht nötig. Die Lehrkraft wollte die Idee weiter ausführen; bisher genannt: Bausteine wie „main-Methode“ und „Klassendefinition“ in ein Feld in die richtige Reihenfolge ziehen, um die Lösung zumindest minimal zusammenzusetzen.
 - **Ton und Rolle:** Die Lehrkraft schätzt ehrliche, sachliche Rückmeldung (auch Kritik am eigenen Anspruch) in freundlichem, respektvollem Ton.

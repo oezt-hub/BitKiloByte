@@ -3,8 +3,8 @@
 const fs = require("fs"), path = require("path");
 const OUT = path.join(__dirname, "..", "src", "data");
 global.window = {};
-require("../src/data/auto/12.2-M06.js");
-const M06 = JSON.parse(JSON.stringify(window.CONTENT["12.2-M06"]));
+require("../src/data/auto/12.2-E06.js");
+const M06 = JSON.parse(JSON.stringify(window.CONTENT["12.2-E06"]));
 
 const ABLAUF = [{ k: "E", l: "Code des Tages", m: 5 }, { k: "I", l: "Ablauf der Abnahme", m: 10 }, { k: "A", l: "Abnahme im Rollenspiel", m: 55 }, { k: "V", l: "Übergabe im Plenum", m: 12 }, { k: "R", l: "Mängelliste und Reflexion", m: 8 }];
 function lk(ziel, stolper, extra) {

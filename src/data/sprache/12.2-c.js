@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.2-M10": {
+  "12.2-E10": {
     S: ["Die Geschäftsführung ist begeistert. Sie will noch mehr: die Artikel nach Preis sortiert. Alle Kunden, deren Name mit B anfängt. Alle Artikel in einem bestimmten Preisbereich. Für solche Wünsche hat SQL fünf nützliche Zusätze.",
         "Die Geschäftsführung erweitert ihre Anforderungen: nach Preis sortierte Artikellisten, Kunden mit dem Anfangsbuchstaben B und Artikel innerhalb einer Preisspanne. SQL bietet hierfür ORDER BY, DISTINCT, LIKE, BETWEEN und IN."],
     Z: ["Am Ende der Stunde können Sie Ergebnisse sortieren, doppelte Zeilen weglassen und mit Mustern, Bereichen und Listen suchen.",
@@ -25,7 +25,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Mit `NOT` drehen Sie eine Bedingung um. Schreiben Sie eine Abfrage: Sie zeigt alle Kunden, die nicht aus Köln oder Bonn kommen. Zeilen:",
          "`NOT` negiert eine Bedingung. Formulieren Sie eine Abfrage, die alle Kunden außerhalb von Köln und Bonn liefert. Zeilen:"]
   },
-  "12.2-M11": {
+  "12.2-E11": {
     S: ["Für den Monatsbericht braucht die Geschäftsführung Kennzahlen: Wie viele Kunden haben wir? Was kostet unser teuerster Artikel? Wie viele Rechnungen sind noch offen? Gefragt sind keine Listen. Gefragt sind einzelne Zahlen.",
         "Für den Monatsbericht benötigt die Geschäftsführung Kennzahlen statt Listen: Anzahl der Kunden, Preis des teuersten Artikels, Anzahl offener Rechnungen. Solche Werte liefern Aggregatfunktionen."],
     Z: ["Am Ende der Stunde können Sie mit COUNT, SUM, AVG, MIN und MAX Kennzahlen aus einer Tabelle ausrechnen.",
@@ -47,7 +47,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Hinter SELECT dürfen Sie rechnen. Rechnen Sie den Bruttopreis des teuersten Artikels aus: Preis mal 1.19. Runden Sie auf zwei Stellen. Ergebnis:",
          "In der SELECT-Klausel sind arithmetische Ausdrücke zulässig. Berechnen Sie den Bruttopreis des teuersten Artikels (Preis mal 1.19), gerundet auf zwei Nachkommastellen. Ergebnis:"]
   },
-  "12.2-M12": {
+  "12.2-E12": {
     S: ["Die Geschäftsführung findet die Kennzahlen gut. Jetzt will sie die Zahlen genauer sehen: Wie viele Artikel gibt es in jeder Kategorie? Wie viele Rechnungen hat jeder Kunde? Wie viel wurde von jedem Artikel verkauft? Für jede Gruppe eine eigene Abfrage? Das wäre viel zu viel Arbeit.",
         "Die Geschäftsführung wünscht die Kennzahlen differenziert: Artikel je Kategorie, Rechnungen je Kunde, Absatzmenge je Artikel. Statt einer Abfrage pro Gruppe wird die Relation mit GROUP BY partitioniert und je Gruppe aggregiert."],
     Z: ["Am Ende der Stunde können Sie Zeilen mit GROUP BY zu Gruppen zusammenfassen und für jede Gruppe Kennzahlen ausrechnen.",
@@ -71,7 +71,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Welche Kategorien haben einen Durchschnittspreis von mehr als 200 Euro?",
          "Ermitteln Sie die Kategorien mit einem Durchschnittspreis über 200 Euro."]
   },
-  "12.2-M13": {
+  "12.2-E13": {
     S: ["Die Buchhaltung braucht eine Liste aller offenen Rechnungen mit dem Namen der Firma. In der Tabelle rechnung steht aber nur die Kundennummer. Der Name steht in der Tabelle kunde. Die Daten sind sauber getrennt. Für die Liste müssen sie wieder zusammenkommen.",
         "Die Buchhaltung benötigt alle offenen Rechnungen mit Firmennamen. Die Relation rechnung enthält nur den Fremdschlüssel kundennr; der Firmenname steht in kunde. Die durch Normalisierung getrennten Daten werden für die Auswertung per Join zusammengeführt."],
     Z: ["Am Ende der Stunde können Sie zwei und drei Tabellen mit INNER JOIN verbinden. Die Bedingung für die Verbindung bilden Sie aus Fremdschlüssel und Primärschlüssel.",
@@ -97,7 +97,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Verbinden Sie JOIN und GROUP BY: Zeigen Sie für jede Rechnungsnummer den Rechnungsbetrag. Welche Rechnung hat den höchsten Betrag?",
          "Kombinieren Sie JOIN und GROUP BY zur Ermittlung des Rechnungsbetrags je Rechnungsnummer. Bestimmen Sie die Rechnung mit dem höchsten Betrag."]
   },
-  "12.2-M14": {
+  "12.2-E14": {
     S: ["Der Vertrieb plant Werbung für Kunden, die noch nie etwas gekauft haben. Die Abfrage mit INNER JOIN zeigt aber nur Kunden, zu denen es eine Rechnung gibt. Die anderen fehlen ganz. Der Einkauf hat die gleiche Frage: Welche Artikel wurden noch nie verkauft?",
         "Der Vertrieb plant eine Werbeaktion für Kunden ohne bisherigen Kauf. Ein INNER JOIN liefert jedoch nur Kunden mit mindestens einer Rechnung. Analog fragt der Einkauf nach Artikeln ohne Verkauf. Benötigt wird ein äußerer Verbund."],
     Z: ["Am Ende der Stunde können Sie mit LEFT JOIN auch die Zeilen zeigen, die keinen Partner in der anderen Tabelle haben. Diese Zeilen finden Sie gezielt mit IS NULL.",

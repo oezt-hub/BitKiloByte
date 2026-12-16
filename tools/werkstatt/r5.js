@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 5 (Von der Liste zur Datenbank). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.2-M01": {
+  "12.2-E01": {
     tls: ["Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Sonnenschein“, sagt er. In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und wie verhindern wir, dass so etwas wieder passiert?",
       "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Sonnenschein an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und vor allem: Wie verhindern wir, dass so etwas noch einmal passiert?"],
     frage: ["In der Liste widersprechen sich die Daten der Bäckerei. Wie speichern wir die Daten so, dass jede Angabe nur einmal vorkommt?",
@@ -23,7 +23,7 @@ module.exports = {
         "Ihre Idee „aufteilen, jede Angabe nur einmal, die Rechnung merkt sich nur die Kundennummer“: Doppelt gespeicherte Daten heißen **Redundanz** und führen zu Widersprüchen (**Inkonsistenz**). Die Lösung sind **Tabellen** (Relationen): Jede Zeile wird über einen **Primärschlüssel** eindeutig erkannt, ein **Fremdschlüssel** verweist auf eine Zeile einer anderen Tabelle."]
     }
   },
-  "12.2-M02": {
+  "12.2-E02": {
     tls: ["Die Liste ist zerlegt. Aber wie hängen die Teile zusammen? Herr Okafor will: Das ganze Team versteht den Aufbau, bevor jemand eine Tabelle anlegt. „Ich will auf einem Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“",
       "Die Liste ist zerlegt – aber wie hängen die Teile zusammen? Herr Okafor möchte, dass das ganze Team den Aufbau versteht, bevor irgendjemand eine Tabelle anlegt: „Ich will auf einem einzigen Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“"],
     frage: ["Bevor gebaut wird, soll das Team den Aufbau verstehen. Wie zeigen wir auf einen Blick: Welche Dinge speichern wir? Welche Angaben haben sie? Wie hängen sie zusammen?",
@@ -46,7 +46,7 @@ module.exports = {
         "Ihre Idee „Kästen, Angaben, Linien mit 1 und viele“ heißt **ER-Diagramm** (Entity-Relationship). Rechteck = **Entitätstyp** (Kunde, Rechnung), Oval = **Attribut**, Raute = **Beziehung**, an der Linie die **Kardinalität**: 1 Kunde – n Rechnungen (1:n). Der Schlüssel wird unterstrichen."]
     }
   },
-  "12.2-M03": {
+  "12.2-E03": {
     frage: ["Auf einer Rechnung stehen mehrere Artikel. Ein Artikel steht auf vielen Rechnungen. Wie zeigt das der Plan? Und wo steht, wie viele Stück verkauft wurden?",
       "Auf einer Rechnung stehen mehrere Artikel, und ein Artikel steht auf vielen Rechnungen. Wie bilden wir das im Plan ab – und wo hält der Plan fest, wie viele Stück verkauft wurden?"],
     pw: {
@@ -67,7 +67,7 @@ module.exports = {
         "Ihre Idee „viele zu viele, die Menge an die Verbindung“ heißt **n:m-Beziehung** mit **Beziehungsattribut**: Eine Rechnung enthält n Artikel, ein Artikel steht auf m Rechnungen. Die Menge hängt von beiden ab und steht deshalb an der Raute."]
     }
   },
-  "12.2-M04": {
+  "12.2-E04": {
     tls: ["Das ER-Modell ist fertig. Aber ein Datenbanksystem kennt keine Rauten und Ovale. Es kennt nur Tabellen. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Jede Linie im Bild soll auch in den Tabellen erhalten bleiben.“",
       "Das ER-Modell ist fertig – doch ein Datenbanksystem kennt keine Rauten und Ovale, sondern nur **Tabellen**. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Und zwar so, dass jede Linie im Bild auch in den Tabellen erhalten bleibt.“"],
     frage: ["Eine Datenbank kennt nur Tabellen. Wie werden aus der Zeichnung Tabellen? Und kein Zusammenhang darf verloren gehen.",
@@ -90,7 +90,7 @@ module.exports = {
         "Ihre Idee wird zu drei Regeln: 1. Jeder **Entitätstyp** wird eine Tabelle. 2. Bei **1:n** wandert der Primärschlüssel der 1-Seite als **Fremdschlüssel** in die n-Seite (kundennr in rechnung). 3. Eine **n:m**-Beziehung wird eine eigene Tabelle (rechnungsposition) mit **zusammengesetztem Primärschlüssel** aus beiden Fremdschlüsseln – das Beziehungsattribut menge kommt mit hinein."]
     }
   },
-  "12.2-M05": {
+  "12.2-E05": {
     tls: ["Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben. „Dann sieht man alles auf einen Blick“, sagt er. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“",
       "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben – „damit man alles auf einen Blick sieht“. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“"],
     frage: ["Die Tabelle des Praktikanten sieht übersichtlich aus. Aber taugt sie für die Datenbank? Wie prüft man eine Tabelle Schritt für Schritt? Und wie macht man sie besser?",

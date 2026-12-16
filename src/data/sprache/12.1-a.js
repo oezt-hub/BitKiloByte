@@ -1,7 +1,7 @@
 /* Sprachfassungen: [einfach, fachlich]. Die Standardfassung ist der Originaltext des Blatts. */
 window.SPRACHE = window.SPRACHE || {};
 Object.assign(window.SPRACHE, {
-  "12.1-M10": {
+  "12.1-E10": {
     S: ["Die wheresoft GmbH will treue Kunden belohnen. Ist eine Rechnung 1000 Euro oder höher, gibt es 3 Prozent Rabatt. Bis jetzt laufen Ihre Programme immer gleich ab: eine Zeile nach der anderen. Jetzt muss das Programm zum ersten Mal entscheiden: Rabatt oder kein Rabatt?",
         "Die wheresoft GmbH gewährt ab einem Rechnungsbetrag von 1000 Euro 3 Prozent Treuerabatt. Bisherige Programme bestehen ausschließlich aus Sequenzen. Die Rabattregel erfordert erstmals eine Auswahlstruktur, deren Verzweigung von einer Bedingung abhängt."],
     Z: ["Am Ende der Stunde können Sie mit if und else eine Entscheidung programmieren und Texte richtig vergleichen.",
@@ -29,7 +29,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Ergänzen Sie in der Klasse Rechnung die Methode pruefeZahlung(). Sie gibt nichts zurück. Ist die Rechnung noch nicht bezahlt, erscheint „Zahlungserinnerung an Bäckerei Sonnenschein“. Dort steht immer der Name des Empfängers. Ist die Rechnung bezahlt, erscheint „Rechnung ist bezahlt.“. Tipp: Ein Attribut vom Typ boolean können Sie direkt als Bedingung nehmen. Sie können es auch mit `== false` vergleichen.",
          "Implementieren Sie in der Klasse Rechnung die Methode pruefeZahlung() ohne Rückgabewert (void). Bei unbezahlter Rechnung gibt sie „Zahlungserinnerung an Bäckerei Sonnenschein“ mit dem jeweiligen Empfänger aus, andernfalls „Rechnung ist bezahlt.“. Hinweis: Ein boolean-Attribut ist selbst ein boolescher Ausdruck und kann direkt als Bedingung oder mit `== false` verwendet werden."]
   },
-  "12.1-M12": {
+  "12.1-E12": {
     S: ["Die Buchhaltung braucht eine Liste mit den Rechnungsnummern 1001 bis 1005. Fünf Zeilen kann man noch selbst tippen. Im nächsten Monat sind es aber 300 Rechnungen. Und das Menü soll immer wieder kommen, bis jemand „Beenden“ wählt. Das Programm muss also Anweisungen wiederholen können.",
         "Die Buchhaltung benötigt eine Auflistung der Rechnungsnummern 1001 bis 1005; im Folgemonat sind es 300 Rechnungen. Zudem soll das Menü wiederholt angezeigt werden, bis „Beenden“ gewählt wird. Beides erfordert eine Wiederholungsstruktur statt einer fest codierten Sequenz."],
     Z: ["Am Ende der Stunde können Sie mit der while-Schleife etwas wiederholen lassen und in einer Wertetabelle aufschreiben, was dabei passiert.",
@@ -55,7 +55,7 @@ Object.assign(window.SPRACHE, {
     A8: ["Die wheresoft GmbH legt 10000 Euro an. Jedes Jahr gibt es 3 Prozent Zinsen. Die Zinsen kommen mit auf das Konto. Schreiben Sie ein Programm: Nach wie vielen Jahren sind mehr als 12000 Euro auf dem Konto? Geben Sie nur die Zahl der Jahre aus.",
          "Ein Kapital von 10000 Euro wird mit 3 Prozent p. a. verzinst; die Zinsen werden kapitalisiert. Entwickeln Sie ein Programm, das die Anzahl der Jahre ermittelt, nach denen das Kapital 12000 Euro übersteigt, und ausschließlich diese Anzahl ausgibt."]
   },
-  "12.1-M13": {
+  "12.1-E13": {
     S: ["Bis jetzt kennt eine Rechnung ihren Empfänger nur als Text. Die Buchhaltung braucht aber mehr: den Ort für den Versand und den Rabatt des Kunden. Diese Daten gehören zum Kunden, nicht zur Rechnung. Deshalb soll die Rechnung ihren Kunden „kennen“. Sie fragt ihn nach seinen Daten.",
         "Bisher speichert die Klasse Rechnung den Empfänger als String. Versandort und vereinbarter Rabatt sind jedoch Eigenschaften des Kunden. Sie gehören daher in eine eigene Klasse Kunde, zu der die Rechnung eine Assoziation erhält und deren Daten sie per Botschaft abfragt."],
     Z: ["Am Ende der Stunde können Sie zwei Klassen über ein Attribut verbinden, die Verbindung im Klassendiagramm zeichnen und ein Objekt ein anderes Objekt etwas fragen lassen.",

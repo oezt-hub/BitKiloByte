@@ -1,5 +1,5 @@
 /* Zieht alle Texte eines Blatts heraus, die für die vereinfachte Sprache überarbeitet werden sollen.
-   Aufruf: node tools/vx_extract.js 12.1-M07 [--all]   → JSON-Liste { p: Pfad, s: Standardtext, e: bisherige einfache Fassung }
+   Aufruf: node tools/vx_extract.js 12.1-E07 [--all]   → JSON-Liste { p: Pfad, s: Standardtext, e: bisherige einfache Fassung }
    Ohne --all: nur Texte, die Basis- und Standard-Lernende sehen (Experten-Aufgaben und Lösungen bleiben in Standardsprache).
    Pfade beziehen sich auf window.CONTENT[id] (vor dem Aufbereiten in der Plattform). */
 const fs = require("fs"), path = require("path");

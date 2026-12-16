@@ -1,6 +1,6 @@
 /* Problem-Werkstatt, Reihe 7 (Kennzahlen für die Geschäftsführung). Texte als [vereinfacht, standard]. */
 module.exports = {
-  "12.2-M11": {
+  "12.2-E11": {
     tls: ["Frau Lindner will keine langen Listen. Sie will Zahlen: „Wie viele Kunden haben wir? Was kostet unser teuerster Artikel? Wie viele Rechnungen sind offen?“", "Frau Lindner legt ihre Notiz auf den Tisch: „Ich brauche keine Listen, ich brauche Zahlen.“ Wie viele Kunden hat wheresoft? Was kostet der teuerste Artikel, was der günstigste? Wie viele Rechnungen sind offen? Bisher liefert jede Abfrage nur lange Listen."],
     frage: ["Frau Lindner will Zahlen statt Listen: Wie viele Kunden? Wie viele offene Rechnungen? Welcher Artikel ist am teuersten? Wie wird aus vielen Zeilen eine einzige Zahl?",
       "Frau Lindner will keine langen Listen, sondern Zahlen: wie viele Kunden, wie viele offene Rechnungen, welcher Artikel ist am teuersten. Wie bekommen wir aus vielen Zeilen eine einzige Kennzahl?"],
@@ -22,7 +22,7 @@ module.exports = {
         "Ihre Idee heißt **Aggregatfunktion**: `SELECT COUNT(*) FROM kunde;` zählt, `SUM`, `AVG`, `MAX` und `MIN` rechnen über eine Spalte. Mit `WHERE` wählt man vorher aus, welche Zeilen mitzählen: `SELECT COUNT(*) FROM rechnung WHERE status = 'offen';`"]
     }
   },
-  "12.2-M12": {
+  "12.2-E12": {
     tls: ["Die Kennzahlen gefallen Frau Lindner. Aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Und: „Ich will nur die Kunden sehen, die mehr als zwei Rechnungen haben.“",
       "Die Kennzahlen gefallen Frau Lindner – aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Und dann noch: „Zeigen Sie mir nur die Kunden, die mehr als zwei Rechnungen haben.“"],
     frage: ["Frau Lindner will eine Zahl je Kunde: Wie viele Rechnungen hat jeder? Wie rechnen wir für jeden Kunden getrennt – in einer Abfrage?",
@@ -45,7 +45,7 @@ module.exports = {
         "Ihre Idee heißt **Gruppierung**: `SELECT kundennr, COUNT(*) FROM rechnung GROUP BY kundennr;` bildet einen Stapel je Kunde und zählt je Stapel. `WHERE` filtert vorher einzelne Zeilen, `HAVING` filtert danach ganze Gruppen: `HAVING COUNT(*) > 2`."]
     }
   },
-  "12.2-M13": {
+  "12.2-E13": {
     tls: ["Frau Lindner schaut auf die offenen Rechnungen. Da steht nur „Kunde 104“. „Wer ist das?“, fragt sie. „Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde. Die Rechnung steht in der Tabelle rechnung.",
       "Frau Lindner schaut auf die Liste der offenen Rechnungen und stutzt: Dort steht nur „Kunde 104“. „Wer ist das? Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde, die Rechnung in der Tabelle rechnung."],
     frage: ["Rechnungsnummer und Firmenname stehen in zwei Tabellen. Wie kommt beides in ein Ergebnis? Und zu jeder Rechnung genau der richtige Kunde?",
@@ -68,7 +68,7 @@ module.exports = {
         "Ihre Idee heißt **INNER JOIN**: `SELECT rechnung.rechnungsnr, kunde.firma FROM rechnung INNER JOIN kunde ON rechnung.kundennr = kunde.kundennr;`. Die Bedingung nach `ON` verbindet **Fremdschlüssel** und **Primärschlüssel**; Zeilen ohne passenden Partner fallen heraus. Mit einem zweiten JOIN kommen auch Positionen und Artikel dazu."]
     }
   },
-  "12.2-M14": {
+  "12.2-E14": {
     tls: ["Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben. Und Frau Lindner will wissen: Welche Artikel verkauft niemand? Aber der INNER JOIN zeigt nur Kunden mit Rechnung. Genau die Gesuchten fehlen.",
       "Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben – und Frau Lindner will wissen, welche Artikel Ladenhüter sind. Doch der INNER JOIN zeigt nur Kunden mit Rechnung; genau die Gesuchten fehlen."],
     frage: ["Gesucht sind Kunden ohne Rechnung. Aber der INNER JOIN zeigt nur Kunden mit Rechnung. Wie finden wir die Kunden ohne Partner in der anderen Tabelle?",

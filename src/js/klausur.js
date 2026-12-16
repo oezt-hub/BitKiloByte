@@ -6,16 +6,16 @@
   "use strict";
   var ZIEL = { I: 0.30, II: 0.45, III: 0.25 }, MIN_PRO_PKT = 1.35, PUNKTE = 100, DAUER = 135;
   var BLOECKE = [
-    { id: "J1", titel: "Klassen, Objekte und Datentypen", s: ["12.1-M01", "12.1-M02", "12.1-M05"] },
-    { id: "J2", titel: "Java-Programme: Ausgabe und Eingabe", s: ["12.1-M03", "12.1-M04"] },
-    { id: "J3", titel: "Methoden und Datenkapselung", s: ["12.1-M07", "12.1-M08", "12.1-M09"] },
-    { id: "J4", titel: "Kontrollstrukturen", s: ["12.1-M10", "12.1-M11", "12.1-M12", "12.1-M12b"] },
-    { id: "J5", titel: "Listen von Rechnungen: Arrays und ArrayList", s: ["12.1-M13", "12.1-M21", "12.1-M15", "12.1-M16", "12.1-M14"] },
-    { id: "J6", titel: "Vererbung", s: ["12.1-M17", "12.1-M18"] },
-    { id: "J7", titel: "Robuste Programme und Oberflächen", s: ["12.1-M19", "12.1-M20"] },
-    { id: "D1", titel: "Datenbankentwurf", s: ["12.2-M01", "12.2-M02", "12.2-M03", "12.2-M04", "12.2-M05"] },
-    { id: "D2", titel: "SQL: anlegen, pflegen, abfragen", s: ["12.2-M07", "12.2-M08", "12.2-M09", "12.2-M10"] },
-    { id: "D3", titel: "SQL: Kennzahlen und Verknüpfungen", s: ["12.2-M11", "12.2-M12", "12.2-M13", "12.2-M14"] }];
+    { id: "J1", titel: "Klassen, Objekte und Datentypen", s: ["12.1-E01", "12.1-E02", "12.1-E05"] },
+    { id: "J2", titel: "Java-Programme: Ausgabe und Eingabe", s: ["12.1-E03", "12.1-E04"] },
+    { id: "J3", titel: "Methoden und Datenkapselung", s: ["12.1-E07", "12.1-E08", "12.1-E09"] },
+    { id: "J4", titel: "Kontrollstrukturen", s: ["12.1-E10", "12.1-E11", "12.1-E12", "12.1-E12b"] },
+    { id: "J5", titel: "Listen von Rechnungen: Arrays und ArrayList", s: ["12.1-E13", "12.1-E21", "12.1-E15", "12.1-E16", "12.1-E14"] },
+    { id: "J6", titel: "Vererbung", s: ["12.1-E17", "12.1-E18"] },
+    { id: "J7", titel: "Robuste Programme und Oberflächen", s: ["12.1-E19", "12.1-E20"] },
+    { id: "D1", titel: "Datenbankentwurf", s: ["12.2-E01", "12.2-E02", "12.2-E03", "12.2-E04", "12.2-E05"] },
+    { id: "D2", titel: "SQL: anlegen, pflegen, abfragen", s: ["12.2-E07", "12.2-E08", "12.2-E09", "12.2-E10"] },
+    { id: "D3", titel: "SQL: Kennzahlen und Verknüpfungen", s: ["12.2-E11", "12.2-E12", "12.2-E13", "12.2-E14"] }];
   function blockOf(sid) { for (var i = 0; i < BLOECKE.length; i++) if (BLOECKE[i].s.indexOf(sid) >= 0) return BLOECKE[i]; return null; }
   var st = { sel: {}, nr: 1, datum: "", seed: 0, k: null };
   try { var sv = JSON.parse(localStorage.getItem("bb-klausur") || "null"); if (sv) { st.sel = sv.sel || {}; st.nr = sv.nr || 1; st.datum = sv.datum || ""; } } catch (e) { /* */ }
