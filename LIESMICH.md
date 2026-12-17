@@ -39,10 +39,13 @@ Jede Reihe ist eine vollständige Handlung: Die erste Doppelstunde informiert un
 
 ## Auf GitHub Pages veröffentlichen
 
-1. Auf github.com ein Repository anlegen (oder das bestehende verwenden).
-2. Den **Inhalt** dieses Ordners hochladen (nicht den Ordner selbst): „Add file“ → „Upload files“. Bestehende Dateien werden ersetzt.
-3. Unter **Settings → Pages**: „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
-4. Nach ein bis zwei Minuten ist das Portal unter `https://IHR-NAME.github.io/REPOSITORY/` erreichbar.
+Das Repo `oezt-hub/BitKiloByte` ist so eingerichtet: **Settings → Pages**, „Deploy from a branch“, Branch `main`, Ordner `/ (root)`. Deshalb liegt die gebaute Lehrerversion (`index.html`, `config.js`, `css/`, `data/`, `img/`, `js/`, `README.md`, `.nojekyll`) ganz oben im Repo, die Quelle daneben in `src/`, `tools/` usw.
+
+Nach jeder Änderung an der Quelle:
+
+1. `python3 build.py --moodle --ohne-zentrale` baut `dist/github` und die Moodle-Pakete.
+2. `python3 tools/pages_sync.py` legt `dist/github` in die oberste Ebene des Repos (ersetzt nur die gebauten Dateien, nie die Quelle).
+3. Beides zusammen committen. Nach dem Zusammenführen in `main` ist der neue Stand nach ein bis zwei Minuten unter dem bisherigen Pages-Link erreichbar.
 
 **Wichtig:** Diese Fassung enthält den Lehrkraft-Modus. Ein öffentliches Repository ist für alle lesbar, also auch die Hinweise im Lehrkraft-Modus. Für Lernende gibt es die Schülerversion als Moodle-Kurssicherung.
 
