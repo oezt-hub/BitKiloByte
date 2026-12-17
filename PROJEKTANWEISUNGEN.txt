@@ -1,0 +1,12 @@
+Projekt ByteBach: Lernplattform für Wirtschaftsinformatik (Grundkurs, Jahrgang 12, Klassen WG12a und WG12b, Berufskolleg Bachstraße, NRW; 12.1 Java mit BlueJ, 12.2 Datenbanken und SQL). Rahmenhandlung: Die Lernenden sind Auszubildende bei der erfundenen wheresoft GmbH.
+
+- Sprich mich mit du an. Material für Lernende immer in der Sie-Form.
+- Ton: freundlich, wertschätzend, objektiv, sachlich und respektvoll. Sag offen, wenn etwas nicht funktioniert.
+- Keine Qualitätseinbußen: gründlich arbeiten und alles selbst testen.
+- Wenn ich „erst fragen“ oder „auf mein Go warten“ sage: erst Vorschlag, dann auf mein Go warten.
+- Nur erfundene Daten. Im Material kein Bezug auf eine mündliche Prüfung.
+- Zielgeräte sind Laptops und PCs (15–17 Zoll). Nicht für Smartphones oder Tablets optimieren.
+- Einklappen statt löschen.
+- Moodle ist LOGINEO NRW. Alles muss ohne Admin-Rechte gehen. Jede Klasse hat einen eigenen Kurs.
+- Maßgeblich ist PROJEKTGEDAECHTNIS.md im Projektwissen. Der Quellcode liegt als ByteBach-Quellcode-Zip vor: In einem Chat, in dem gebaut wird, zuerst nach /home/claude/plattform entpacken und Abschnitt 10 des Projektgedächtnisses lesen.
+- Am Ende jeder Arbeitssitzung mit Änderungen: Projektgedächtnis aktualisieren und ein neues Quellcode-Zip liefern.

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteBach – Wirtschaftsinformatik</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='%23fff' stroke='%232b3a8f' stroke-width='2.2'/%3E%3Crect x='3' y='3' width='26' height='8' rx='2' fill='%23cfe3ff' stroke='%232b3a8f' stroke-width='2.2'/%3E%3Cpath d='M5 21c4-4 7 4 11 0s7 4 11 0' fill='none' stroke='%237aa6d9' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='7' r='1.8' fill='%23d6293e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2b3a8f">
+</head>
+<body>
+<noscript>Bitte JavaScript aktivieren, um die Lernplattform zu nutzen.</noscript>
+<div id="app"></div>
+<!-- CONFIG -->
+<script src="config.js"></script>
+<script src="img/bilder.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/sql.js"></script>
+<script src="data/course.js"></script>
+<script src="data/plan.js"></script>
+<script src="data/didaktik.js"></script>
+<script src="data/sql_start.js"></script>
+<script src="data/figs.js"></script>
+<script src="data/klausurpool.js"></script>
+<script src="data/ueben.js"></script>
+<script src="data/ergaenzung.js"></script>
+<script src="data/klausur_vorlage.js"></script>
+<script src="data/jlbasis.js"></script>
+<script src="data/karten.js"></script>
+<script src="js/klausur.js"></script>
+<script src="downloads/liste.js"></script>
+<!-- DATA -->
+<script src="data/sprache/12.1-a.js"></script>
+<script src="data/sprache/12.1-b.js"></script>
+<script src="data/sprache/12.1-c.js"></script>
+<script src="data/sprache/12.1-d.js"></script>
+<script src="data/sprache/12.1-e.js"></script>
+<script src="data/sprache/12.1-f.js"></script>
+<script src="data/sprache/12.1-g.js"></script>
+<script src="data/sprache/12.2-a.js"></script>
+<script src="data/sprache/12.2-b.js"></script>
+<script src="data/sprache/12.2-c.js"></script>
+<script src="data/sprache/12.2-d.js"></script>
+<script src="data/auto/12.1-E01.js"></script>
+<script src="data/auto/12.1-E01.lk.js"></script>
+<script src="data/auto/12.1-E02.js"></script>
+<script src="data/auto/12.1-E02.lk.js"></script>
+<script src="data/auto/12.1-E03.js"></script>
+<script src="data/auto/12.1-E03.lk.js"></script>
+<script src="data/auto/12.1-E04.js"></script>
+<script src="data/auto/12.1-E04.lk.js"></script>
+<script src="data/auto/12.1-E05.js"></script>
+<script src="data/auto/12.1-E05.lk.js"></script>
+<script src="data/auto/12.1-E06.js"></script>
+<script src="data/auto/12.1-E06.lk.js"></script>
+<script src="data/auto/12.1-E07.js"></script>
+<script src="data/auto/12.1-E07.lk.js"></script>
+<script src="data/12.1-E08.js"></script>
+<script src="data/12.1-E08.lk.js"></script>
+<script src="data/12.1-E09.js"></script>
+<script src="data/12.1-E09.lk.js"></script>
+<script src="data/auto/12.1-S1.js"></script>
+<script src="data/auto/12.1-S1.lk.js"></script>
+<script src="data/auto/12.1-E10.js"></script>
+<script src="data/auto/12.1-E10.lk.js"></script>
+<script src="data/auto/12.1-E11.js"></script>
+<script src="data/auto/12.1-E11.lk.js"></script>
+<script src="data/auto/12.1-E12.js"></script>
+<script src="data/auto/12.1-E12.lk.js"></script>
+<script src="data/auto/12.1-E12b.js"></script>
+<script src="data/auto/12.1-E12b.lk.js"></script>
+<script src="data/auto/12.1-E13.js"></script>
+<script src="data/auto/12.1-E13.lk.js"></script>
+<script src="data/auto/12.1-E14.js"></script>
+<script src="data/auto/12.1-E14.lk.js"></script>
+<script src="data/auto/12.1-E15.js"></script>
+<script src="data/auto/12.1-E15.lk.js"></script>
+<script src="data/auto/12.1-E16.js"></script>
+<script src="data/auto/12.1-E16.lk.js"></script>
+<script src="data/auto/12.1-S2.js"></script>
+<script src="data/auto/12.1-S2.lk.js"></script>
+<script src="data/auto/12.1-E17.js"></script>
+<script src="data/auto/12.1-E17.lk.js"></script>
+<script src="data/auto/12.1-E18.js"></script>
+<script src="data/auto/12.1-E18.lk.js"></script>
+<script src="data/auto/12.1-E19.js"></script>
+<script src="data/auto/12.1-E19.lk.js"></script>
+<script src="data/auto/12.1-E20.js"></script>
+<script src="data/auto/12.1-E20.lk.js"></script>
+<script src="data/auto/12.1-R.js"></script>
+<script src="data/auto/12.1-R.lk.js"></script>
+<script src="data/auto/12.1-P.js"></script>
+<script src="data/auto/12.1-P.lk.js"></script>
+<script src="data/auto/12.2-E01.js"></script>
+<script src="data/auto/12.2-E01.lk.js"></script>
+<script src="data/auto/12.2-E02.js"></script>
+<script src="data/auto/12.2-E02.lk.js"></script>
+<script src="data/auto/12.2-E03.js"></script>
+<script src="data/auto/12.2-E03.lk.js"></script>
+<script src="data/auto/12.2-E04.js"></script>
+<script src="data/auto/12.2-E04.lk.js"></script>
+<script src="data/auto/12.2-E05.js"></script>
+<script src="data/auto/12.2-E05.lk.js"></script>
+<script src="data/auto/12.2-E06.js"></script>
+<script src="data/auto/12.2-E06.lk.js"></script>
+<script src="data/auto/12.2-E07.js"></script>
+<script src="data/auto/12.2-E07.lk.js"></script>
+<script src="data/auto/12.2-S1.js"></script>
+<script src="data/auto/12.2-S1.lk.js"></script>
+<script src="data/auto/12.2-E08.js"></script>
+<script src="data/auto/12.2-E08.lk.js"></script>
+<script src="data/auto/12.2-E09.js"></script>
+<script src="data/auto/12.2-E09.lk.js"></script>
+<script src="data/auto/12.2-E10.js"></script>
+<script src="data/auto/12.2-E10.lk.js"></script>
+<script src="data/auto/12.2-E11.js"></script>
+<script src="data/auto/12.2-E11.lk.js"></script>
+<script src="data/auto/12.2-E12.js"></script>
+<script src="data/auto/12.2-E12.lk.js"></script>
+<script src="data/auto/12.2-E13.js"></script>
+<script src="data/auto/12.2-E13.lk.js"></script>
+<script src="data/auto/12.2-E14.js"></script>
+<script src="data/auto/12.2-E14.lk.js"></script>
+<script src="data/auto/12.2-S2.js"></script>
+<script src="data/auto/12.2-S2.lk.js"></script>
+<script src="data/auto/12.2-D.js"></script>
+<script src="data/auto/12.2-D.lk.js"></script>
+<script src="data/auto/12.2-R.js"></script>
+<script src="data/auto/12.2-R.lk.js"></script>
+<script src="data/auto/12.2-P.js"></script>
+<script src="data/auto/12.2-P.lk.js"></script>
+<!-- /DATA -->
+<script src="js/java.js"></script>
+<script src="js/javalab.js"></script>
+<script src="js/javablocks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
