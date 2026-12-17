@@ -1535,3 +1535,35 @@ details.karten[open] > summary::before { content: "▾"; }
 .btn.kk-no { background: #fff; color: var(--bad); border-color: var(--bad); }
 .pw-reset { margin-top: 10px; display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
 .pw-reset .btn.warn { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+
+/* Java-Blöcke kompakter, Bausteine bleiben beim Scrollen sichtbar, Hinweis nie verdeckt (17.12.) */
+.jb { padding: 8px; }
+.jb-bar { margin-bottom: 6px; }
+.jb-hint.jb-hint-bad { color: #8f1d1d; font-weight: 600; }
+.jb-cols { grid-template-columns: minmax(250px, 41%) 1fr; gap: 10px; }
+.jb-pals { position: sticky; top: calc(var(--jb-top, 150px) + 8px); max-height: calc(100vh / var(--zf, 1) - var(--jb-top, 150px) - 24px); padding: 6px; }
+.jb-grp + .jb-grp { margin-top: 6px; }
+.jb-gt { margin: 0 2px 3px; font-size: 11px; }
+.jb-ws { padding: 6px 8px 8px; }
+.jb-blk { font-size: 12.5px; line-height: 1.32; }
+.jb-s { padding: 2px 26px 2px 8px; margin: 2px 0; border-width: 1.5px; border-left-width: 6px; }
+.jb-c { margin: 2px 0; }
+.jb-c > .jb-head { padding: 3px 26px 3px 8px; }
+.jb-c > .jb-body { border-left-width: 12px; padding: 2px 4px 3px 8px; min-height: 18px; }
+.jb-c > .jb-foot { padding: 0 8px; font-size: 12px; line-height: 1.25; }
+.jb-pals .jb-c > .jb-body { min-height: 5px; padding: 0; }
+.jb-pals .jb-c > .jb-body .jb-mini { display: none; }
+.jb-pals .jb-c > .jb-foot { font-size: 10px; line-height: 1.05; }
+.jb-pals .jb-c > .jb-head { padding-top: 2px; padding-bottom: 2px; }
+.jb-mini { font-size: 11px; line-height: 1; }
+.jb-cm { font-weight: 400; font-style: italic; opacity: .85; white-space: nowrap; font-size: 11.5px; }
+.jb-gap { min-height: 19px; min-width: 46px; }
+.jb-val { padding: 1px 9px; font-size: 12.5px; }
+.jb-x { top: 2px; width: 18px; height: 18px; line-height: 18px; font-size: 13px; }
+.jb-slot { height: 4px; }
+.jb-slot.jb-empty { min-height: 24px; padding: 4px 8px; }
+.jb-root > .jb-slot.jb-empty { min-height: 80px; }
+.jb-picking .jb-slot.jb-ok, .jb-ws .jb-slot.jb-ok { height: 10px; }
+.jb-slot.jb-hot, .jb-slot.jb-ok:hover, .jb-slot.jb-ok:focus-visible { height: 22px !important; }
+.jb-ghost { max-height: 150px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+.jb-why { position: fixed; z-index: 10001; max-width: 320px; }
