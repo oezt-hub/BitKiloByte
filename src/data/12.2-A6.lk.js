@@ -1,7 +1,7 @@
 /* 12.2-A6 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.2-A6"] = {
- "ziel": "Die Lernenden formulieren SQL-Anweisungen zu Testfällen (DDL, DML, Abfragen), prüfen sie automatisch gegen den Datenbestand und erklären sie im Rahmen der Abnahme durch den Auftraggeber.",
+ "ziel": "Die Lernenden weisen mit SQL-Testfällen nach, dass die Schulungsdatenbank angelegt, gepflegt und abgefragt werden kann, und erklären Schlüssel und WHERE-Bedingungen im Rahmen der Abnahme.",
  "ablauf": [
   {
    "l": "Code des Tages",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-A6"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
- "stolpersteine": "WHERE bei UPDATE/DELETE vergessen. Löschreihenfolge bei Fremdschlüsseln. Texte ohne Anführungszeichen. ORDER BY vor WHERE.",
+ "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Schulungsdatenbank). Keine Installation nötig.",
+ "stolpersteine": "DELETE bei buchung mit nur einer Schlüsselspalte. ORDER BY vor WHERE. OR-Bedingung verkürzt. Texte ohne Anführungszeichen (Raumnummer '1.05').",
  "qa": []
 };

@@ -593,57 +593,53 @@ window.DIDAKTIK = {
    ]
   },
   "12.2-R6": {
-   "titel": "Datenbank bauen und pflegen",
-   "auftraggeber": "Datenbankentwicklung (Herr Okafor)",
-   "produkt": "Datenbank wheresoft: angelegt, gefüllt, abfragbar und mit Testfällen geprüft",
+   "titel": "Die Schulungsdatenbank",
+   "auftraggeber": "Personalentwicklung (Frau Demir)",
+   "produkt": "Schulungsdatenbank: angelegt, gepflegt, abfragbar und mit Testfällen geprüft",
    "kurz": [
-    "Der Plan steht. Jetzt bauen Sie die Datenbank wirklich und testen sie.",
-    "Ziel der Reihe: Die Datenbank wheresoft ist mit SQL angelegt, gefüllt, gepflegt und beantwortet die Fragen der Fachabteilungen – nachgewiesen mit Testfällen.",
-    "Ziel der Reihe ist die Implementierung des Entwurfs mit SQL (DDL, DML, DQL) und der Nachweis der Funktionsfähigkeit durch Testfälle."
+    "Frau Demir plant die Schulungen bei wheresoft. Der Plan für ihre Datenbank steht. Sie bauen die Datenbank mit SQL, pflegen die Daten und beantworten ihre Fragen.",
+    "Frau Demir aus der Personalentwicklung organisiert die Schulungen der wheresoft GmbH. Der Entwurf ihrer Datenbank ist abgenommen. Ziel der Reihe: die Schulungsdatenbank mit SQL anlegen, die Daten pflegen, Fragen mit Abfragen beantworten und alles mit Testfällen nachweisen."
    ],
    "lage": [
-    "Herr Okafor hat Ihren Entwurf abgenommen. Jetzt bauen Sie die Datenbank. Dafür gibt es eine eigene Sprache: **SQL**. Sie arbeiten im SQL-Labor im Browser.\n\nZuerst legen Sie die Tabellen an. Dann tragen Sie Kunden, Artikel und Rechnungen ein. Kunden ziehen um, Rechnungen werden storniert. Und die Abteilungen haben Fragen: „Welche Kunden sitzen in Köln?“ „Welche Rechnungen sind offen?“\n\nVor der Übergabe will Herr Okafor Testfälle sehen. Zu jedem Testfall gibt es einen SQL-Befehl. Nur wenn alle Tests klappen, geht die Datenbank in Betrieb.",
-    "Herr Okafor hat den Entwurf abgenommen – jetzt wird die Datenbank wirklich gebaut. Dafür verwenden Sie die Datenbanksprache **SQL**, die Sie direkt im SQL-Labor im Browser ausführen.\n\nZuerst legen Sie Datenbank und Tabellen mit allen Schlüsseln an. Dann pflegen Sie die Daten: neue Kunden und Rechnungen erfassen, Umzüge eintragen, Stornos löschen. Gleichzeitig kommen die ersten Fragen aus den Abteilungen: Welche Kunden sitzen in Köln? Welche Rechnungen sind noch offen? Welche Artikel kosten unter 200 Euro – sortiert nach Preis?\n\nBevor die Datenbank in Betrieb geht, verlangt Herr Okafor **Testfälle**: Für jede Anforderung formulieren Sie eine SQL-Anweisung, deren Ergebnis zeigt, dass die Datenbank korrekt arbeitet.",
-    "Der abgenommene Entwurf ist mit SQL zu implementieren (CREATE), mit Daten zu befüllen und zu pflegen (INSERT, UPDATE, DELETE) sowie für Fachabfragen zu nutzen (SELECT mit Projektion, Selektion, Sortierung und Mustersuche). Die Übergabe setzt einen Nachweis durch SQL-Testfälle voraus."
+    "Frau Demir aus der Personalentwicklung plant die Schulungen bei wheresoft: Kurse wie „Datenschutz im Büro“ oder „SQL für Einsteiger“, die Räume dafür und wer welchen Kurs bucht. Bisher führt sie eine Liste. Herr Okafor hat für sie eine Datenbank geplant: vier Tabellen – raum, teilnehmer, kurs und buchung.\n\nJetzt wird gebaut. Dafür gibt es eine eigene Sprache: **SQL**. Sie arbeiten im SQL-Labor im Browser. Zuerst legen Sie die Tabellen an. Dann kommen neue Anmeldungen, ein Kurs zieht in einen anderen Raum, jemand sagt ab. Und Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei?“ „Welche Kurse sind im Februar?“\n\nVor dem Start will Herr Okafor **Testfälle** sehen.",
+    "Frau Demir aus der Personalentwicklung organisiert die Schulungen der wheresoft GmbH – Kurse wie „Datenschutz im Büro“ oder „SQL für Einsteiger“, die Schulungsräume und die Buchungen der Mitarbeitenden. Bisher führt sie dafür eine Liste. Herr Okafor hat ihr eine relationale Datenbank mit den Tabellen raum, teilnehmer, kurs und buchung entworfen.\n\nJetzt wird die Datenbank mit **SQL** umgesetzt – direkt im SQL-Labor im Browser. Zuerst entstehen die Tabellen mit allen Schlüsseln. Danach ist der Alltag zu bewältigen: neue Anmeldungen, Raumwechsel, Stornierungen. Gleichzeitig hat Frau Demir Fragen an ihre Daten: Wer aus dem Vertrieb nimmt teil? Welche Kurse finden im Februar statt? Welcher Kurs hat noch keinen Raum?\n\nBevor die Datenbank in Betrieb geht, verlangt Herr Okafor **Testfälle**, die jede Anforderung mit einer SQL-Anweisung nachweisen."
    ],
    "material": [
     {
      "typ": "mail",
-     "von": "David Okafor, Datenbankentwicklung",
+     "von": "Frau Demir, Personalentwicklung",
      "an": "Sie",
-     "betreff": "Jetzt wird gebaut",
+     "betreff": "Unsere Schulungsdatenbank",
      "text": [
-      "Hallo,\n\nIhr Entwurf ist gut. Jetzt bauen wir:\n\n1. Datenbank und vier Tabellen mit allen Schlüsseln anlegen.\n2. Daten eintragen, ändern und löschen.\n3. Fragen der Abteilungen mit SELECT beantworten.\n4. Ergebnisse sortieren und nach Mustern suchen.\n5. Für jede Anforderung einen Testfall in SQL schreiben.\n\nDavid Okafor",
-      "Hallo,\n\nIhr Entwurf ist abgenommen. Die nächsten Schritte:\n\n1. Datenbank wheresoft und die vier Tabellen mit Primär- und Fremdschlüsseln anlegen.\n2. Daten erfassen, ändern und löschen – die Schlüssel müssen dabei Fehler verhindern.\n3. Die Fragen der Fachabteilungen mit SELECT beantworten.\n4. Ergebnisse sortieren, Doppelte ausblenden und nach Mustern suchen.\n5. Für jede Anforderung einen Testfall in SQL formulieren – erst dann geht die Datenbank in Betrieb.\n\nViele Grüße\nDavid Okafor"
+      "Hallo,\n\ndas brauche ich:\n\n1. Die vier Tabellen sind mit allen Schlüsseln angelegt.\n2. Ich kann Anmeldungen eintragen, Kurse ändern und Absagen löschen.\n3. Ich bekomme Antworten auf meine Fragen, zum Beispiel: Wer aus dem Vertrieb ist dabei?\n4. Der Schulungsplan ist nach Datum sortiert, und ich finde Kurse auch mit einem Teil des Titels.\n5. Herr Okafor bekommt Testfälle für alles.\n\nViele Grüße\nFrau Demir",
+      "Hallo,\n\nfür die Schulungsdatenbank brauche ich Folgendes:\n\n1. Die Tabellen raum, teilnehmer, kurs und buchung sind mit Primär- und Fremdschlüsseln angelegt.\n2. Anmeldungen, Raumwechsel und Stornierungen lassen sich eintragen – ohne versehentlich andere Daten zu treffen.\n3. Meine Fragen lassen sich mit Abfragen beantworten, z. B. welche Mitarbeitenden aus dem Vertrieb teilnehmen.\n4. Der Schulungsplan ist nach Beginn sortiert; Kurse finde ich auch über einen Teil des Titels oder einen Zeitraum.\n5. Für jede Anforderung gibt es einen Testfall in SQL.\n\nViele Grüße\nFrau Demir"
      ]
     }
    ],
    "problem": [
     "Wie baut man die Datenbank und stellt ihr Fragen?",
-    "Wie legt man die Datenbank mit SQL an, pflegt ihre Daten und beantwortet Fragen der Abteilungen?",
-    "Wie wird ein Datenmodell mit SQL implementiert, gepflegt und abgefragt?"
+    "Wie setzt man den Entwurf mit SQL um, pflegt die Daten sicher und beantwortet Fragen der Fachabteilung mit Abfragen?"
    ],
    "auftrag": [
-    "Sie bauen die Datenbank, füllen sie, fragen sie ab und testen sie.",
-    "Implementieren Sie die Datenbank mit SQL, pflegen Sie die Daten, beantworten Sie Fachfragen mit Abfragen und weisen Sie die Funktionsfähigkeit mit Testfällen nach.",
-    "Implementieren, befüllen und testen Sie die Datenbank mit DDL-, DML- und DQL-Anweisungen."
+    "Sie bauen die Schulungsdatenbank in vier Schritten: Tabellen anlegen, Daten pflegen, abfragen, sortieren und suchen. Dann prüft Herr Okafor sie mit Testfällen.",
+    "Setzen Sie die Schulungsdatenbank in vier Schritten um: CREATE TABLE mit Schlüsseln, Datenpflege mit INSERT/UPDATE/DELETE, Abfragen mit SELECT und WHERE, Sortieren und Suchen mit ORDER BY, LIKE und BETWEEN. In der Abnahme weisen Sie die Funktionsfähigkeit mit Testfällen nach."
    ],
    "fertig": [
     {
      "id": "12.2-E07",
-     "t": "Datenbank und Tabellen sind mit allen Schlüsseln angelegt."
+     "t": "Die vier Tabellen sind mit allen Schlüsseln angelegt."
     },
     {
      "id": "12.2-E08",
-     "t": "Daten werden eingefügt, geändert und gelöscht – die Schlüssel schützen."
+     "t": "Anmeldungen, Änderungen und Absagen lassen sich eintragen."
     },
     {
      "id": "12.2-E09",
-     "t": "Abfragen beantworten die Fragen der Abteilungen."
+     "t": "Abfragen beantworten Frau Demirs Fragen."
     },
     {
      "id": "12.2-E10",
-     "t": "Ergebnisse sind sortiert und gezielt gesucht."
+     "t": "Der Schulungsplan ist sortiert; Kurse lassen sich gezielt suchen."
     },
     {
      "id": "12.2-A6",
@@ -4296,469 +4292,522 @@ window.DIDAKTIK = {
   },
   "12.2-E07": {
    "tls": [
-    "Jetzt wird gebaut. Sie öffnen das SQL-Labor. Das Relationenmodell liegt neben Ihnen. Herr Okafor sagt: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es nicht gibt, darf gar nicht erst hinein.“",
-    "Jetzt wird gebaut: Sie öffnen das SQL-Labor im Browser, das Relationenmodell liegt neben Ihnen. Herr Okafor stellt eine Bedingung: „Die Datenbank muss falsche Daten selbst abweisen. Eine Rechnung für einen Kunden, den es gar nicht gibt, darf nicht hineinkommen – egal, wer gerade tippt.“"
+    "Herr Okafor zeigt das Relationenmodell der Schulungsdatenbank: „Der Plan steht. Aber die Datenbank ist noch leer.“ Heute legen Sie die Tabellen mit SQL an.",
+    "Herr Okafor legt das abgenommene Relationenmodell der Schulungsdatenbank auf den Tisch: „Der Plan steht – aber die Datenbank ist noch leer. Und sie soll falsche Daten später selbst abweisen.“ Heute setzen Sie das Modell mit SQL um: Tabellen, Datentypen, Primär- und Fremdschlüssel."
    ],
    "frage": [
-    "Das Relationenmodell steht auf Papier. Wie wird daraus eine echte Datenbank? Sie soll falsche Einträge gar nicht erst annehmen.",
-    "Das Relationenmodell steht auf Papier. Wie entsteht daraus eine echte Datenbank, die falsche Einträge – etwa eine Rechnung für einen Kunden, den es nicht gibt – gar nicht erst annimmt?"
+    "Wie legt man die Tabellen mit SQL an?",
+    "Wie setzt man ein Relationenmodell mit CREATE TABLE samt Schlüsseln um?"
+   ],
+   "ideen": [
+    "erst die Tabellen ohne Fremdschlüssel",
+    "für jede Spalte einen Typ festlegen",
+    "Schlüssel gleich mit anlegen"
    ],
    "weg": [
-    "Wir schreiben CREATE-Befehle im SQL-Labor.",
-    "Wir schreiben `CREATE DATABASE` und `CREATE TABLE` mit Datentypen, Primär- und Fremdschlüsseln – in der richtigen Reihenfolge."
+    "Wir schreiben CREATE TABLE im SQL-Labor.",
+    "Wir schreiben CREATE TABLE mit Datentypen, PRIMARY KEY, NOT NULL und FOREIGN KEY – in der richtigen Reihenfolge."
    ],
+   "fehler": {
+    "x": "Das SQL-Labor meldet einen Fehler:",
+    "code": "CREATE TABLE raum (\n  raumnr VARCHAR(5) PRIMARY KEY\n  bezeichnung VARCHAR(40) NOT NULL,\n  plaetze INTEGER\n);",
+    "q": "Was fehlt?",
+    "a": "Nach PRIMARY KEY in Zeile 2 fehlt das Komma. Spalten werden durch Kommas getrennt."
+   },
    "kern": [
-    "CREATE TABLE legt eine Tabelle an. Schlüssel nicht vergessen.",
-    "Mit CREATE TABLE legt man Tabellen mit Datentypen an; PRIMARY KEY und FOREIGN KEY sichern die Beziehungen. Tabellen, auf die verwiesen wird, kommen zuerst.",
-    "DDL-Anweisungen definieren das Schema; Integritätsbedingungen (PRIMARY KEY, FOREIGN KEY) sichern Entitäts- und referenzielle Integrität."
+    "Mit CREATE TABLE legt man eine Tabelle an: Spalten, Datentypen und Schlüssel.",
+    "CREATE TABLE legt Struktur, Datentypen und Integritätsbedingungen fest: PRIMARY KEY, NOT NULL und FOREIGN KEY … REFERENCES."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A4",
+    "3": "A7"
+   },
+   "material": [],
    "erkunden": [
-    "Schauen Sie auf das Relationenmodell. Welche Tabelle muss zuerst angelegt werden? Warum?",
-    "In welcher Reihenfolge müssen die vier Tabellen angelegt werden? Begründen Sie mit den Fremdschlüsseln.",
-    "Leiten Sie aus den Fremdschlüsselbeziehungen die Reihenfolge der Tabellenerstellung ab."
+    "Schauen Sie aufs Relationenmodell. Welche Tabelle hat keinen Fremdschlüssel?",
+    "Welche Tabellen haben Fremdschlüssel, und was folgt daraus für die Reihenfolge?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "In welcher Reihenfolge legt man die Tabellen an? Jeder Fremdschlüssel soll auf eine Tabelle zeigen, die es schon gibt.",
-      "In welcher Reihenfolge müssen die Tabellen angelegt werden, damit jeder Fremdschlüssel auf eine Tabelle zeigt, die es schon gibt?"
+      "Herr Okafor will, dass die Datenbank falsche Daten selbst abweist. Zum Beispiel eine Buchung für einen Kurs, den es nicht gibt. Wie geht das?",
+      "Die Datenbank soll falsche Daten selbst abweisen – etwa eine Buchung für einen Kurs, den es nicht gibt. Wie kann das gelingen?"
      ],
      "opts": [
-      "rechnungsposition, rechnung, kunde, artikel",
-      "zuerst kunde und artikel, dann rechnung, dann rechnungsposition",
-      "egal, die Datenbank sortiert selbst",
-      "rechnung zuerst"
+      "Gar nicht, man muss eben aufpassen.",
+      [
+       "Beim Anlegen der Tabellen sagt man der Datenbank, welche Spalte auf welche Tabelle zeigt.",
+       "Beim Anlegen der Tabellen legt man fest, welche Spalte auf welche Tabelle verweist."
+      ],
+      "Man schreibt eine Warnung in die Tabelle.",
+      "Man löscht falsche Daten jeden Abend."
      ],
      "ok": 1,
      "fb": [
-      "Ein Fremdschlüssel zeigt auf eine andere Tabelle. Die muss es schon geben. Also: zuerst kunde und artikel. Dann rechnung (zeigt auf kunde). Zuletzt rechnungsposition (zeigt auf rechnung und artikel).",
-      "Ein Fremdschlüssel verweist auf eine andere Tabelle – die muss es schon geben. Also zuerst kunde und artikel, dann rechnung (verweist auf kunde), zuletzt rechnungsposition (verweist auf rechnung und artikel)."
+      "Wenn die Datenbank die Verbindungen kennt, kann sie prüfen, ob es den Kurs gibt.",
+      "Kennt die Datenbank die Verbindungen zwischen den Tabellen, kann sie bei jeder Eingabe prüfen, ob der Kurs existiert."
      ]
     },
     "start": [
-     "Ich würde …, damit …",
-     "Für jede Tabelle …"
+     "Ich würde zuerst …, weil …",
+     "Die Tabelle … braucht …"
     ],
     "anstoss": [
      [
-      "Was muss die Datenbank über jede Spalte wissen? Den Namen? Die Art der Werte?",
-      "Was muss die Datenbank über jede Spalte wissen – nur den Namen oder auch die Art der Werte?"
+      "Im Relationenmodell sind manche Spalten unterstrichen, andere haben einen Pfeil. Was sagen die?",
+      "Was bedeuten Unterstreichung und Pfeil im Relationenmodell – und wie könnte die Datenbank das erfahren?"
      ],
      [
-      "Wie erfährt die Datenbank: kundennr in rechnung muss auf einen echten Kunden zeigen?",
-      "Wie erfährt die Datenbank, dass kundennr in rechnung auf einen echten Kunden zeigen muss?"
+      "Kann man eine Buchung für Kurs 301 eintragen, wenn es Kurs 301 noch gar nicht gibt?",
+      "Was müsste existieren, bevor eine Buchung für Kurs 301 sinnvoll ist?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die Tabellen in der Tabellenkalkulation anlegen.",
+      "x": "Alles in eine Tabelle schreiben.",
       "k": [
-       "Dort prüft niemand die Schlüssel. Eine Rechnung für Kunde 999 wäre möglich.",
-       "Dort prüft niemand die Schlüssel – eine Rechnung für Kunde 999 wäre möglich."
+       "Dann sind die Probleme aus der Liste wieder da.",
+       "Dann kehren Redundanz und Widersprüche zurück."
       ]
      },
      {
       "x": [
-       "Jede Tabelle mit einem Befehl anlegen: Spalten mit Datentyp, dazu Primär- und Fremdschlüssel. In der richtigen Reihenfolge.",
-       "Jede Tabelle mit einem Befehl anlegen: Spalten mit Datentyp, dazu Primär- und Fremdschlüssel – in der richtigen Reihenfolge."
+       "Die Tabellen nach dem Plan anlegen. Dabei Schlüssel festlegen. Die Tabellen ohne Pfeil zuerst.",
+       "Die Tabellen nach dem Relationenmodell anlegen, Schlüssel gleich mit festlegen und mit den Tabellen ohne Fremdschlüssel beginnen."
       ],
       "k": [
-       "Das ist die Idee der Stunde: SQL mit `CREATE DATABASE` und `CREATE TABLE … PRIMARY KEY … FOREIGN KEY … REFERENCES …`.",
-       "Das ist die Idee der Stunde: **SQL-DDL** mit `CREATE DATABASE` und `CREATE TABLE … PRIMARY KEY … FOREIGN KEY … REFERENCES …`."
+       "Das ist die Idee der Lerneinheit: **CREATE TABLE** mit **PRIMARY KEY** und **FOREIGN KEY**.",
+       "Das ist die Idee der Lerneinheit: **CREATE TABLE** mit **PRIMARY KEY**, **NOT NULL** und **FOREIGN KEY … REFERENCES**."
       ]
      },
      {
-      "x": "Erst Daten eintragen, die Schlüssel später ergänzen.",
+      "x": "Erst Daten eintippen, Tabellen später.",
       "k": [
-       "Dann können vorher schon falsche Daten hineinkommen.",
-       "Dann können vorher schon falsche Daten hineinrutschen."
+       "Ohne Tabelle gibt es keinen Ort für die Daten.",
+       "Ohne Tabelle hat die Datenbank keinen Ort, an dem sie Daten speichern könnte."
       ]
      },
      {
-      "x": "Alle Spalten als Text anlegen. Das passt immer.",
+      "x": "Die Buchungen zuerst anlegen, weil sie am wichtigsten sind.",
       "k": [
-       "Dann kann die Datenbank nicht rechnen. Und sie prüft nicht, ob ein Preis eine Zahl ist.",
-       "Dann kann die Datenbank weder rechnen noch prüfen, ob ein Preis eine Zahl ist."
+       "buchung zeigt auf kurs und teilnehmer. Die müssen vorher da sein.",
+       "buchung verweist auf kurs und teilnehmer – diese Tabellen müssen vorher existieren."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Ihre Idee heißt **CREATE TABLE**: `CREATE TABLE kunde (kundennr INT PRIMARY KEY, firma VARCHAR(50), …);`. Jede Spalte bekommt einen **Datentyp**. Der **PRIMARY KEY** macht jede Zeile eindeutig. `FOREIGN KEY (kundennr) REFERENCES kunde(kundennr)` sorgt dafür: Es gibt nur Verweise auf echte Kunden.",
-     "Ihre Idee heißt **CREATE TABLE**: `CREATE TABLE kunde (kundennr INT PRIMARY KEY, firma VARCHAR(50), …);`. Jede Spalte bekommt einen **Datentyp**, der **PRIMARY KEY** macht jede Zeile eindeutig, und `FOREIGN KEY (kundennr) REFERENCES kunde(kundennr)` sorgt dafür, dass nur Verweise auf echte Kunden möglich sind."
+     "Tabellen legt man in **SQL** mit **CREATE TABLE** an. Jede Spalte bekommt einen **Datentyp**. **PRIMARY KEY** macht eine Spalte eindeutig, **FOREIGN KEY … REFERENCES** verbindet zwei Tabellen.",
+     "In **SQL** legt man Tabellen mit **CREATE TABLE** an. Jede Spalte erhält einen **Datentyp**; **PRIMARY KEY** sichert die Eindeutigkeit, **NOT NULL** verlangt einen Wert und **FOREIGN KEY … REFERENCES** sorgt dafür, dass nur auf vorhandene Datensätze verwiesen wird."
     ]
    },
    "cdt": {
-    "code": "kunde (kundennr, firma, ort)\nrechnung (rechnungsnr, datum, ↑kundennr)",
-    "q": "Welche Tabelle muss zuerst angelegt werden? Warum?",
-    "a": "Zuerst kunde. Der Fremdschlüssel in rechnung verweist auf kunde; die Tabelle muss also schon existieren."
+    "code": "kurs (kursnr, titel, kategorie, beginn, tage, kosten, ↑raumnr)",
+    "q": "Was bedeuten Unterstreichung und Pfeil?",
+    "a": "kursnr ist der Primärschlüssel (unterstrichen), raumnr ein Fremdschlüssel auf die Tabelle raum (↑)."
    }
   },
   "12.2-E08": {
    "tls": [
-    "Die Tabellen sind leer. Heute füllen Sie sie. Ein neuer Kunde kommt dazu. Ein Kunde zieht um. Eine Rechnung wird storniert. Herr Okafor sagt: „Vorsicht! In der Datenbank gibt es keine Rückgängig-Taste.“",
-    "Die Tabellen stehen, sind aber noch leer. Heute kommt Leben hinein: Ein neuer Kunde wird erfasst, ein anderer zieht um, eine Rechnung wird storniert. Herr Okafor mahnt zur Vorsicht: „In der Datenbank gibt es keine Rückgängig-Taste.“"
+    "Die Tabellen stehen. Jetzt kommt der Alltag: Jana Krause meldet sich an, ein Kurs zieht um, Paul Richter sagt ab. Heute pflegen Sie die Daten.",
+    "Die Tabellen stehen und sind gefüllt – jetzt kommt der Alltag: Jana Krause meldet sich neu an, ein Kurs zieht in einen größeren Raum, Paul Richter storniert. Heute pflegen Sie die Daten mit INSERT, UPDATE und DELETE – und zwar so, dass nichts Falsches mitgeändert wird."
    ],
    "frage": [
-    "Ein neuer Kunde, ein Umzug, ein Storno: Wie tragen wir Daten ein? Wie ändern und löschen wir sie – ohne aus Versehen zu viel zu treffen?",
-    "Ein neuer Kunde, ein Umzug, ein Storno: Wie tragen wir Daten ein, ändern und löschen sie – ohne aus Versehen zu viel zu treffen?"
+    "Wie ändert man Daten, ohne etwas kaputtzumachen?",
+    "Wie pflegt man Datensätze gezielt, ohne versehentlich andere zu treffen?"
+   ],
+   "ideen": [
+    "neue Zeile anhängen",
+    "nur bestimmte Zeilen ändern",
+    "vorher schauen, welche Zeilen betroffen sind"
    ],
    "weg": [
-    "Wir benutzen INSERT, UPDATE und DELETE.",
-    "Wir nutzen INSERT, UPDATE und DELETE – UPDATE und DELETE immer mit WHERE – und beobachten, wie die Schlüssel Fehler verhindern."
+    "Wir nutzen INSERT, UPDATE und DELETE – immer mit WHERE.",
+    "Wir nutzen INSERT INTO, UPDATE … SET … WHERE und DELETE FROM … WHERE und prüfen die Bedingung vorher."
    ],
+   "fehler": {
+    "x": "So wollte ein Teammitglied Paul Richters Absage eintragen:",
+    "code": "DELETE FROM buchung\nWHERE kursnr = 307;",
+    "q": "Was geht schief?",
+    "a": "Es werden alle Buchungen für Kurs 307 gelöscht – auch die von Murat Aydın. Richtig: WHERE kursnr = 307 AND teilnehmernr = 204."
+   },
    "kern": [
-    "INSERT fügt ein, UPDATE ändert, DELETE löscht. Immer mit WHERE.",
-    "INSERT fügt Zeilen ein, UPDATE ändert und DELETE löscht sie; ohne WHERE betreffen UPDATE und DELETE alle Zeilen. Schlüssel lehnen doppelte oder verwaiste Einträge ab.",
-    "DML-Anweisungen verändern den Datenbestand; WHERE begrenzt die betroffenen Tupel, Integritätsbedingungen verhindern inkonsistente Zustände."
+    "INSERT fügt ein, UPDATE ändert, DELETE löscht. WHERE bestimmt, welche Zeilen betroffen sind.",
+    "INSERT INTO fügt Datensätze ein, UPDATE … SET ändert und DELETE FROM löscht – jeweils begrenzt durch die WHERE-Bedingung. Primär- und Fremdschlüssel verhindern fehlerhafte Daten."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A5",
+    "3": "A7"
+   },
    "material": [
     {
      "typ": "notiz",
-     "von": "Herrn Okafor",
+     "von": "Frau Demir",
      "text": [
-      "**Heute zu tun:**\n– Neukunde: 108, Reisebüro Fernweh, 48143 Münster\n– Die Bäckerei Schmitz (101) ist nach 53111 Bonn gezogen\n– Rechnung 1009 wurde storniert",
-      "**Aufträge für heute:**\n– Neukunde erfassen: 108, Reisebüro Fernweh, 48143 Münster\n– Umzug nachtragen: Bäckerei Schmitz (101) nach 53111 Bonn – diesmal an einer einzigen Stelle\n– Storno: Rechnung 1009 mit ihrer Position löschen"
+      "**Heute zu erledigen:**\n– Jana Krause (Personal) anmelden\n– Kurs 306 in Raum 2.14\n– Software-Kurse 10 % teurer\n– Absage Kevin Neumann, Kurs 305",
+      "**Änderungen für heute:**\n– Neue Teilnehmerin Jana Krause (Personal), Buchung für Kurs 306\n– Kurs 306 zieht in den Schulungsraum 2.14\n– Alle Software-Kurse werden um 10 % teurer\n– Kevin Neumann storniert Kurs 305"
      ]
     }
    ],
    "erkunden": [
-    "Welcher Auftrag fügt etwas hinzu? Welcher ändert, welcher löscht?",
-    "Welcher Auftrag fügt Daten hinzu, welcher ändert, welcher löscht? Wo kann man aus Versehen zu viel ändern?",
-    "Klassifizieren Sie die Aufträge und benennen Sie Risiken."
+    "Was kommt dazu, was ändert sich, was fällt weg?",
+    "Ordnen Sie Frau Demirs Notiz: Was wird eingefügt, was geändert, was gelöscht?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Ein Kollege will den Umzug der Bäckerei eintragen. Er sagt der Datenbank nur: „Setze den Ort auf Bonn.“ Was passiert?",
-      "Ein Kollege will den Umzug der Bäckerei eintragen und sagt der Datenbank nur: „Setze den Ort auf Bonn.“ Was passiert?"
+      "Paul Richter sagt Kurs 307 ab. Ein Kollege löscht „alles mit Kurs 307“. Was passiert?",
+      "Paul Richter storniert Kurs 307. Ein Kollege löscht „alle Buchungen mit Kurs 307“. Was passiert?"
      ],
      "opts": [
-      "Nur die Bäckerei wohnt jetzt in Bonn.",
+      "Nur Paul Richters Buchung ist weg.",
       [
-       "Alle Kunden wohnen jetzt in Bonn. Es fehlte, welcher Kunde gemeint ist.",
-       "Alle Kunden wohnen jetzt in Bonn – es fehlte, welcher Kunde gemeint ist."
+       "Auch Murat Aydıns Buchung ist weg.",
+       "Auch die Buchung von Murat Aydın verschwindet."
       ],
-      "Nichts.",
-      "Die Datenbank fragt nach."
+      "Der Kurs 307 ist weg.",
+      "Nichts, die Datenbank fragt nach."
      ],
      "ok": 1,
      "fb": [
-      "Sagt man nicht, welche Zeile gemeint ist, ändert die Datenbank alle Zeilen. Beim Ändern und Löschen muss man immer genau sagen, welche Zeilen betroffen sind.",
-      "Ohne Angabe, welche Zeile gemeint ist, ändert die Datenbank alle Zeilen. Bei jedem Ändern und Löschen muss man genau sagen, welche Zeilen betroffen sind."
+      "Für Kurs 307 gibt es zwei Buchungen. „Alles mit Kurs 307“ trifft beide.",
+      "Für Kurs 307 gibt es zwei Buchungen – eine Bedingung nur auf kursnr trifft beide."
      ]
     },
     "start": [
-     "Ich würde …, damit …",
-     "Beim Ändern muss man …"
+     "Ich würde genau sagen, …",
+     "Gelöscht werden darf nur …"
     ],
     "anstoss": [
      [
-      "Wie schreibt man einen Brief, damit er genau bei einer Person ankommt?",
-      "Wie adressiert man einen Brief, damit er genau bei einer einzigen Person ankommt?"
+      "Was macht eine Buchung eindeutig? Schauen Sie auf den Primärschlüssel.",
+      "Welche Angaben machen genau eine Buchung eindeutig?"
      ],
      [
-      "Woran erkennt die Datenbank eindeutig die Bäckerei Schmitz?",
-      "Woran erkennt die Datenbank eindeutig die Bäckerei Schmitz?"
+      "Wie würden Sie vorher prüfen, welche Zeilen betroffen sind?",
+      "Wie könnte man vor dem Löschen kontrollieren, welche Zeilen getroffen werden?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die Daten direkt in der Tabellenansicht überschreiben.",
+      "x": "Die Tabelle buchung neu anlegen und alles neu eintippen.",
       "k": [
-       "Geht bei einer Zeile. Bei vielen Änderungen ist es langsam, und man kann sich verklicken.",
-       "Geht bei einer Zeile – bei vielen Änderungen ist es langsam, und man kann sich verklicken."
+       "Viel Arbeit – und dabei passieren neue Fehler.",
+       "Aufwendig und fehleranfällig."
       ]
      },
      {
       "x": [
-       "Drei Befehle: neue Zeilen einfügen, bestimmte Zeilen ändern, bestimmte Zeilen löschen. Beim Ändern und Löschen immer genau sagen, welche – zum Beispiel über die Kundennummer.",
-       "Drei verschiedene Befehle: neue Zeilen einfügen, bestimmte Zeilen ändern, bestimmte Zeilen löschen – beim Ändern und Löschen immer genau angeben, welche (zum Beispiel über die Kundennummer)."
+       "Genau sagen, welche Zeile gemeint ist: Kurs 307 und Teilnehmer 204. Nur diese löschen.",
+       "Mit einer genauen Bedingung festlegen, welche Zeile gemeint ist – Kurs 307 und Teilnehmer 204 – und nur diese löschen."
       ],
       "k": [
-       "Das ist die Idee der Stunde: **INSERT INTO**, **UPDATE … SET … WHERE** und **DELETE FROM … WHERE**. Das `WHERE` begrenzt die Zeilen.",
-       "Das ist die Idee der Stunde: **INSERT INTO**, **UPDATE … SET … WHERE** und **DELETE FROM … WHERE**. Das `WHERE` begrenzt die betroffenen Zeilen."
+       "Das ist die Idee der Lerneinheit: **DELETE … WHERE** mit einer genauen Bedingung. Genauso gibt es **INSERT** und **UPDATE**.",
+       "Das ist die Idee der Lerneinheit: **DELETE FROM … WHERE** mit einer eindeutigen Bedingung; dazu kommen **INSERT INTO** und **UPDATE … SET … WHERE**."
       ]
      },
      {
-      "x": "Bei einer Änderung die ganze Tabelle löschen und neu anlegen.",
+      "x": "Die Buchung stehen lassen und „storniert“ dazuschreiben.",
       "k": [
-       "Viel zu riskant. Dabei gehen leicht Daten verloren.",
-       "Viel zu riskant – dabei gehen leicht Daten verloren."
+       "Dafür bräuchte die Tabelle eine eigene Spalte. Die gibt es nicht.",
+       "Dafür bräuchte buchung eine Statusspalte – im Modell ist sie nicht vorgesehen."
       ]
      },
      {
-      "x": "Beim Storno nur die Rechnung löschen. Ihre Positionen bleiben stehen.",
+      "x": "Paul Richter ganz löschen.",
       "k": [
-       "Dann zeigen Positionen auf eine Rechnung, die es nicht mehr gibt. Ist die Prüfung der Fremdschlüssel an, lehnt die Datenbank das ab. Darum: erst die Positionen, dann die Rechnung.",
-       "Dann zeigen Positionen auf eine Rechnung, die es nicht mehr gibt. Ist die Fremdschlüsselprüfung eingeschaltet, lehnt die Datenbank das sogar ab. Darum: erst die Positionen, dann die Rechnung löschen."
+       "Dann fehlen auch seine anderen Buchungen und er selbst.",
+       "Dann verschwinden auch seine übrigen Buchungen und seine Stammdaten."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "`INSERT INTO kunde VALUES (…)` fügt ein. `UPDATE kunde SET ort = 'Bonn' WHERE kundennr = 101` ändert. `DELETE FROM rechnung WHERE rechnungsnr = 1009` löscht. Ohne `WHERE` trifft UPDATE oder DELETE **alle** Zeilen.",
-     "Ihre Idee heißt **Datenmanipulation** (DML): `INSERT INTO kunde VALUES (…)` fügt ein, `UPDATE kunde SET ort = 'Bonn' WHERE kundennr = 101` ändert, `DELETE FROM rechnung WHERE rechnungsnr = 1009` löscht. Ohne `WHERE` trifft UPDATE oder DELETE **alle** Zeilen."
+     "Daten pflegt man mit drei Befehlen: **INSERT** fügt ein, **UPDATE** ändert, **DELETE** löscht. **WHERE** sagt genau, welche Zeilen gemeint sind.",
+     "Datensätze pflegt man mit **INSERT INTO** (einfügen), **UPDATE … SET** (ändern) und **DELETE FROM** (löschen). Die **WHERE**-Bedingung legt fest, welche Zeilen betroffen sind – ohne sie trifft es alle."
     ]
    },
    "cdt": {
-    "code": "CREATE TABLE kunde (\n  kundennr INTEGER PRIMARY KEY,\n  firma VARCHAR(60),\n  ort VARCHAR(40)\n);",
-    "q": "Erklären Sie jede Zeile.",
-    "a": "Tabelle kunde wird angelegt. `kundennr` ist eine ganze Zahl und Primärschlüssel, `firma` und `ort` sind Texte mit höchstens 60 bzw. 40 Zeichen."
+    "code": "CREATE TABLE raum (\n  raumnr VARCHAR(5) PRIMARY KEY,\n  bezeichnung VARCHAR(40) NOT NULL,\n  plaetze INTEGER\n);",
+    "q": "Was passiert, wenn man einen Raum ohne Bezeichnung einfügen will?",
+    "a": "Die Datenbank lehnt ihn ab: bezeichnung ist NOT NULL, also ein Pflichtfeld."
    }
   },
   "12.2-E09": {
    "tls": [
-    "Die Datenbank ist gefüllt. Jetzt kommen Fragen. Der Vertrieb fragt: „Welche Kunden sitzen in Köln?“ Die Buchhaltung fragt: „Welche Rechnungen sind offen?“ Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will nur sehen, was sie braucht.",
-    "Die Datenbank ist gefüllt – und die Abteilungen haben Fragen: Der Vertrieb möchte wissen, welche Kunden in Köln sitzen. Die Buchhaltung braucht alle offenen Rechnungen. Der Einkauf sucht Artikel unter 200 Euro. Jede Abteilung will genau das sehen, was sie braucht – nicht mehr."
+    "Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei? Welche Kurse dauern lange?“ Heute stellen Sie der Datenbank Fragen mit SELECT.",
+    "Die Daten sind gepflegt – jetzt kommen Frau Demirs Fragen: „Wer aus dem Vertrieb ist als Teilnehmer erfasst? Welche Kurse dauern mindestens zwei Tage? Welche Kommunikationskurse sind günstig?“ Heute beantworten Sie solche Fragen mit SELECT: Spalten auswählen und Zeilen filtern."
    ],
    "frage": [
-    "Der Vertrieb braucht die Kunden in Köln. Die Buchhaltung braucht die offenen Rechnungen. Wie holen wir genau die Spalten und Zeilen, die jemand braucht?",
-    "Der Vertrieb braucht die Kölner Kunden, die Buchhaltung die offenen Rechnungen, der Einkauf die günstigen Artikel. Wie holen wir aus der Datenbank genau die Spalten und Zeilen, die jemand braucht?"
+    "Wie stellt man der Datenbank eine Frage?",
+    "Wie formuliert man eine Abfrage, die genau die gewünschten Spalten und Zeilen liefert?"
+   ],
+   "ideen": [
+    "nur die nötigen Spalten zeigen",
+    "nur passende Zeilen zeigen",
+    "zwei Bedingungen verbinden"
    ],
    "weg": [
     "Wir schreiben SELECT … FROM … WHERE.",
-    "Wir wählen Spalten aus (Projektion: SELECT) und Zeilen (Selektion: WHERE, auch mit AND und OR)."
+    "Wir formulieren Abfragen mit SELECT (Projektion), FROM und WHERE (Selektion) und verknüpfen Bedingungen mit AND und OR."
    ],
+   "fehler": {
+    "x": "Diese Abfrage liefert zu viel:",
+    "code": "SELECT titel\nFROM kurs\nWHERE kategorie = 'Recht' OR 'Sicherheit';",
+    "q": "Was ist falsch?",
+    "a": "Nach OR steht keine vollständige Bedingung. Richtig: WHERE kategorie = 'Recht' OR kategorie = 'Sicherheit'."
+   },
    "kern": [
     "SELECT wählt Spalten, WHERE wählt Zeilen.",
-    "SELECT wählt Spalten aus (Projektion), WHERE wählt Zeilen aus (Selektion); AND und OR verknüpfen Bedingungen.",
-    "Projektion und Selektion sind die Grundoperationen der Abfrage; logische Operatoren verknüpfen Selektionsbedingungen."
+    "Eine Abfrage wählt mit SELECT Spalten aus (Projektion) und mit WHERE Zeilen (Selektion); AND verlangt beide Bedingungen, OR mindestens eine."
    ],
-   "material": [
-    {
-     "typ": "notiz",
-     "von": "den Abteilungen",
-     "text": [
-      "– Vertrieb: Welche Kunden sitzen in Köln?\n– Buchhaltung: Welche Rechnungen sind offen?\n– Einkauf: Welche Artikel kosten höchstens 200 Euro?",
-      "– Vertrieb: Firma und PLZ aller Kunden in Köln\n– Buchhaltung: Nummer und Datum aller offenen Rechnungen\n– Einkauf: Bezeichnung und Preis aller Artikel bis 200 Euro"
-     ]
-    }
-   ],
+   "praes": {
+    "1": "A2",
+    "2": "A5",
+    "3": "A7"
+   },
+   "material": [],
    "erkunden": [
-    "Welche Spalten braucht jede Abteilung? Welche Zeilen?",
-    "Welche Spalten und welche Zeilen braucht jede Abteilung?",
-    "Bestimmen Sie für jede Frage Projektion und Selektion."
+    "Welche Tabelle, welche Spalten und welche Zeilen brauchen Sie für Frau Demirs erste Frage?",
+    "Zerlegen Sie Frau Demirs Fragen: Welche Tabelle, welche Spalten, welche Bedingung?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Der Vertrieb bekommt die ganze Kundentabelle: alle Spalten, alle Orte. Was ist das Problem?",
-      "Der Vertrieb bekommt die komplette Kundentabelle mit allen Spalten und allen Orten. Was ist das Problem?"
+      "Frau Demir fragt: „Wer aus dem Vertrieb ist dabei?“ Ein Kollege druckt die ganze Tabelle aus. Was ist das Problem?",
+      "Auf Frau Demirs Frage „Wer aus dem Vertrieb ist dabei?“ druckt ein Kollege die komplette Tabelle teilnehmer aus. Was ist das Problem?"
      ],
      "opts": [
-      "Keins.",
+      "Keins, da steht doch alles drin.",
       [
-       "Er muss sich die Kunden in Köln und die nötigen Spalten selbst heraussuchen.",
-       "Er muss sich die Kölner Kunden und die nötigen Spalten selbst heraussuchen."
+       "Sie muss selbst suchen. Bei vielen Zeilen dauert das und man übersieht etwas.",
+       "Sie muss selbst suchen – bei vielen Datensätzen ist das langsam und fehleranfällig."
       ],
-      "Die Tabelle ist falsch.",
-      "Der Vertrieb darf keine Kunden sehen."
+      "Die Tabelle ist geheim.",
+      "Der Drucker ist zu langsam."
      ],
      "ok": 1,
      "fb": [
-      "Wer alles bekommt, muss selbst suchen. Besser: Die Datenbank gibt nur die gewünschten Spalten (Firma, PLZ). Und nur die passenden Zeilen (Ort = Köln).",
-      "Wer alles bekommt, muss selbst suchen. Besser: Die Datenbank liefert nur die gewünschten Spalten (Firma, PLZ) und nur die passenden Zeilen (Ort = Köln)."
+      "Die Datenbank kann das Suchen übernehmen – schneller und ohne etwas zu übersehen.",
+      "Das Suchen und Auswählen kann die Datenbank übernehmen – schneller und zuverlässiger."
      ]
     },
     "start": [
-     "Ich würde der Datenbank sagen: …",
-     "Man müsste festlegen, welche … und welche …"
+     "Die Datenbank soll mir nur … zeigen.",
+     "Ich brauche die Spalten … und nur die Zeilen, in denen …"
     ],
     "anstoss": [
      [
-      "Im Online-Shop filtern Sie. Was wählen Sie aus: welche Angaben man sieht? Oder welche Produkte?",
-      "Wenn Sie im Online-Shop filtern: Wählen Sie aus, welche Angaben angezeigt werden, oder welche Produkte?"
+      "Was brauchen Sie: alle Spalten oder nur einige? Alle Zeilen oder nur einige?",
+      "Welche Spalten und welche Zeilen braucht Frau Demir wirklich?"
      ],
      [
-      "Welche Spalten braucht der Vertrieb? Und welche Zeilen?",
-      "Welche Spalten braucht der Vertrieb – und welche Zeilen?"
+      "Wie würden Sie es mit einem Textmarker auf dem Ausdruck machen?",
+      "Wie würden Sie mit einem Textmarker auf dem Ausdruck vorgehen?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die ganze Tabelle exportieren und in der Tabellenkalkulation filtern.",
+      "x": "Die ganze Tabelle zeigen und selbst suchen.",
       "k": [
-       "Geht, ist aber umständlich. Und die Daten sind sofort alt, wenn sich etwas ändert.",
-       "Geht, aber umständlich – und die Daten sind sofort veraltet, wenn sich in der Datenbank etwas ändert."
+       "Geht bei 10 Zeilen, nicht bei 1000.",
+       "Das funktioniert bei wenigen Zeilen, nicht bei großen Datenbeständen."
       ]
      },
      {
       "x": [
-       "Der Datenbank sagen: diese Spalten will ich. Und diese Bedingung müssen die Zeilen erfüllen.",
-       "Der Datenbank sagen, welche Spalten man will und welche Bedingung die Zeilen erfüllen müssen."
+       "Der Datenbank sagen: nur Vor- und Nachname, nur Zeilen mit Abteilung Vertrieb.",
+       "Der Datenbank sagen, welche Spalten (Vor- und Nachname) und welche Zeilen (Abteilung Vertrieb) gewünscht sind."
       ],
       "k": [
-       "Das ist die Idee der Stunde: `SELECT firma, plz FROM kunde WHERE ort = 'Köln';` – Spalten auswählen (**Projektion**) und Zeilen auswählen (**Selektion**).",
-       "Das ist die Idee der Stunde: `SELECT firma, plz FROM kunde WHERE ort = 'Köln';` – **Projektion** (Spalten) und **Selektion** (Zeilen)."
+       "Das ist die Idee der Lerneinheit: **SELECT** wählt Spalten (**Projektion**), **WHERE** wählt Zeilen (**Selektion**).",
+       "Das ist die Idee der Lerneinheit: **SELECT** wählt Spalten aus (**Projektion**), **WHERE** filtert Zeilen (**Selektion**)."
       ]
      },
      {
-      "x": "Für jede Abteilung eine eigene Kopie der Tabelle anlegen.",
+      "x": "Eine neue Tabelle nur für den Vertrieb anlegen.",
       "k": [
-       "Dann gibt es wieder Doppelungen. Und Widersprüche, sobald sich etwas ändert.",
-       "Dann gibt es wieder Doppelungen – und Widersprüche, sobald sich etwas ändert."
+       "Dann stehen die Daten doppelt da – Redundanz.",
+       "Das erzeugt Redundanz – die Daten stünden doppelt."
       ]
      },
      {
-      "x": "Die Zeilen von Hand abschreiben.",
+      "x": "Die anderen Abteilungen löschen.",
       "k": [
-       "Langsam und fehleranfällig. Genau das soll die Datenbank übernehmen.",
-       "Langsam und fehleranfällig – genau das soll die Datenbank übernehmen."
+       "Dann sind die Daten weg.",
+       "Dann gehen Daten verloren."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Ihre Idee heißt **Abfrage**. `SELECT` wählt die Spalten (**Projektion**). `FROM` nennt die Tabelle. `WHERE` wählt die Zeilen (**Selektion**). Mehrere Bedingungen verbindet man mit `AND` und `OR`: `WHERE ort = 'Köln' OR ort = 'Bonn'`.",
-     "Ihre Idee heißt **Abfrage**: `SELECT` wählt die Spalten (**Projektion**), `FROM` die Tabelle, `WHERE` die Zeilen (**Selektion**). Mehrere Bedingungen verbindet man mit `AND` und `OR`, zum Beispiel `WHERE ort = 'Köln' OR ort = 'Bonn'`."
+     "Fragen an die Datenbank heißen **Abfragen**: **SELECT** sagt, welche Spalten, **FROM** welche Tabelle, **WHERE** welche Zeilen.",
+     "Fragen an die Datenbank formuliert man als **Abfrage**: SELECT (Spalten, **Projektion**) – FROM (Tabelle) – WHERE (Bedingung, **Selektion**). Bedingungen lassen sich mit AND und OR verknüpfen."
     ]
    },
    "cdt": {
-    "code": "INSERT INTO kunde VALUES (108, 'Kiosk Ecke', 'Hamm');",
-    "q": "Was bewirkt der Befehl?",
-    "a": "Ein neuer Datensatz wird in die Tabelle kunde eingefügt: Kundennummer 108, Firma Kiosk Ecke, Ort Hamm."
+    "code": "UPDATE kurs\nSET kosten = kosten * 1.1\nWHERE kategorie = 'Software';",
+    "q": "Wie viele Zeilen ändert die Anweisung, und was steht danach bei Kurs 305?",
+    "a": "2 Zeilen (301 und 305). Kurs 305 kostet danach 264,00 Euro."
    }
   },
   "12.2-E10": {
    "tls": [
-    "Die Abfragen klappen. Aber der Vertrieb will die Liste sortiert. Und er sucht alle Kunden, deren Name mit „B“ anfängt. Heute sortieren und suchen Sie.",
-    "Die Abfragen funktionieren – doch die Abteilungen werden anspruchsvoller: Der Vertrieb möchte die Artikel nach Preis sortiert, sucht alle Kunden, deren Firmenname mit „B“ beginnt, und braucht eine Liste aller Orte ohne Doppelte. Heute sortieren Sie und suchen gezielt.",
-    "Abfrageergebnisse sind zu sortieren, Duplikate zu entfernen und Datensätze über Muster, Bereiche und Wertlisten zu selektieren."
+    "Frau Demir will den Schulungsplan nach Datum sortiert. Und sie sucht einen Kurs mit „für“ im Titel. Heute sortieren und suchen Sie gezielt.",
+    "Frau Demir möchte den Schulungsplan nach Beginn sortiert aushängen. Außerdem sucht sie einen Kurs, von dem sie nur noch weiß, dass „für“ im Titel steht – und sie will wissen, für welche Kurse noch kein Raum feststeht. Heute sortieren Sie Ergebnisse und suchen nach Mustern, Bereichen und leeren Feldern."
    ],
    "frage": [
-    "Der Vertrieb will die Artikel nach Preis sortiert. Er sucht alle Kunden mit „B“ am Anfang. Und jeden Ort nur einmal. Wie sagen wir das der Datenbank?",
-    "Der Vertrieb will die Artikel nach Preis sortiert, alle Kunden mit „B“ am Anfang und jeden Ort nur einmal. Wie sagen wir der Datenbank, in welcher Reihenfolge und nach welchem Muster sie suchen soll?"
+    "Wie sortiert man und sucht nach Teilen eines Wortes?",
+    "Wie sortiert man Ergebnisse und sucht nach Mustern, Bereichen und fehlenden Werten?"
+   ],
+   "ideen": [
+    "nach Datum ordnen",
+    "nur einen Teil des Titels suchen",
+    "einen Zeitraum angeben"
    ],
    "weg": [
-    "Wir benutzen ORDER BY, DISTINCT, LIKE, BETWEEN und IN.",
-    "Wir sortieren mit ORDER BY, blenden Doppelte mit DISTINCT aus und suchen mit LIKE, BETWEEN und IN."
+    "Wir nutzen ORDER BY, LIKE, BETWEEN und IS NULL.",
+    "Wir nutzen ORDER BY, LIKE mit % und _, BETWEEN, DISTINCT und IS NULL."
    ],
+   "fehler": {
+    "x": "Diese Abfrage findet nichts:",
+    "code": "SELECT titel\nFROM kurs\nWHERE raumnr = NULL;",
+    "q": "Warum?",
+    "a": "Ein Vergleich mit = NULL ist nie wahr. Leere Felder fragt man mit IS NULL ab: WHERE raumnr IS NULL."
+   },
    "kern": [
-    "ORDER BY sortiert, LIKE sucht nach Mustern.",
-    "ORDER BY sortiert (ASC/DESC), DISTINCT entfernt Doppelte, LIKE sucht nach Mustern mit % und _, BETWEEN und IN wählen Bereiche und Listen.",
-    "Sortierung, Duplikatelimination und mustergestützte Selektion erweitern die Grundabfrage."
+    "ORDER BY sortiert, LIKE sucht Muster, BETWEEN sucht Bereiche, IS NULL findet leere Felder.",
+    "ORDER BY sortiert (ASC/DESC), LIKE sucht mit % und _ nach Mustern, BETWEEN wählt Bereiche einschließlich der Grenzen, DISTINCT blendet Doppelte aus, IS NULL findet fehlende Werte."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A4",
+    "3": "A7"
+   },
+   "material": [],
    "erkunden": [
-    "Was soll sortiert werden? Wonach soll gesucht werden?",
-    "Welche Wünsche betreffen die Reihenfolge, welche das Suchen nach Mustern oder Bereichen?",
-    "Ordnen Sie die Wünsche den Abfragekonstrukten zu."
+    "Welche Frage braucht eine Sortierung, welche eine Suche?",
+    "Welche von Frau Demirs Fragen lässt sich mit = nicht beantworten? Warum?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "`SELECT ort FROM kunde;` gibt eine Liste zurück. Köln kommt darin mehrmals vor. Die Orte stehen durcheinander. Was stört den Vertrieb?",
-      "Die Abfrage `SELECT ort FROM kunde;` liefert eine Liste, in der Köln mehrmals vorkommt und die Orte durcheinanderstehen. Was stört den Vertrieb daran?"
+      "Frau Demir weiß nur: Im Titel kommt „für“ vor. Ein Kollege schreibt WHERE titel = 'für'. Was kommt heraus?",
+      "Frau Demir erinnert sich nur, dass „für“ im Kurstitel vorkommt. Ein Kollege schreibt WHERE titel = 'für'. Was liefert die Abfrage?"
      ],
      "opts": [
-      "Nichts.",
+      "Alle Kurse mit „für“ im Titel.",
       [
-       "Orte stehen mehrmals da. Und sie sind nicht geordnet.",
-       "Orte stehen mehrfach da und ungeordnet."
+       "Nichts. Kein Titel heißt genau „für“.",
+       "Keine Zeile – kein Titel lautet exakt „für“."
       ],
-      "Es fehlen Spalten.",
-      "Die Orte sind falsch geschrieben."
+      "Einen Fehler.",
+      "Alle Kurse."
      ],
      "ok": 1,
      "fb": [
-      "Jeder Kunde liefert seinen Ort. Darum kommt Köln mehrmals vor. Die Reihenfolge ist zufällig. Der Vertrieb will jeden Ort einmal, nach dem Alphabet.",
-      "Jeder Kunde liefert seinen Ort – Köln kommt also mehrfach vor, und die Reihenfolge ist zufällig. Der Vertrieb will jeden Ort einmal, alphabetisch."
+      "Mit = muss der Titel genau „für“ heißen. Gesucht ist aber ein Teil des Titels.",
+      "Das Gleichheitszeichen vergleicht exakt. Gesucht ist ein Muster – ein Teil des Titels."
      ]
     },
     "start": [
-     "Ich würde der Datenbank sagen: …",
-     "Man müsste …, sodass …"
+     "Ich brauche eine Suche, die …",
+     "Der Plan soll …"
     ],
     "anstoss": [
      [
-      "Wie finden Sie im Telefonbuch alle Namen, die mit „B“ anfangen?",
-      "Wie suchen Sie im Telefonbuch alle Namen, die mit „B“ anfangen?"
+      "Wie suchen Sie im Handy nach einem Kontakt, wenn Sie nur einen Teil des Namens wissen?",
+      "Wie funktioniert die Suche im Handy, wenn Sie nur einen Teil eines Namens kennen?"
      ],
      [
-      "Was ist der Unterschied: „Preis zwischen 100 und 200“ und „Preis genau 100 oder genau 200“?",
-      "Was ist der Unterschied zwischen „Preis zwischen 100 und 200“ und „Preis genau 100 oder genau 200“?"
+      "In welcher Reihenfolge stehen die Kurse in der Tabelle? Ist das die Reihenfolge, die Frau Demir braucht?",
+      "Nach welchem Merkmal sind die Kurse in der Tabelle geordnet – und wonach sollte der Plan geordnet sein?"
      ]
     ],
     "ideen": [
      {
-      "x": "Das Ergebnis in die Tabellenkalkulation kopieren und dort sortieren.",
+      "x": "Alle Titel anzeigen und selbst lesen.",
       "k": [
-       "Geht. Aber bei jeder neuen Abfrage wieder. Die Datenbank kann das selbst.",
-       "Geht, aber bei jeder neuen Abfrage wieder – die Datenbank kann das selbst."
+       "Klappt bei wenigen Kursen, nicht bei vielen.",
+       "Bei großen Datenbeständen nicht praktikabel."
       ]
      },
      {
       "x": [
-       "Der Datenbank sagen: Sortiere nach Preis. Zeige jeden Ort nur einmal. Suche nach einem Muster wie „fängt mit B an“.",
-       "Der Datenbank sagen: sortiere nach Preis, zeige jeden Ort nur einmal, suche nach einem Muster wie „fängt mit B an“."
+       "Nach einem Muster suchen: „irgendwas, dann für, dann irgendwas“. Und den Plan nach Datum ordnen.",
+       "Nach einem Muster suchen („beliebig – für – beliebig“) und den Plan nach dem Beginn ordnen."
       ],
       "k": [
-       "Das ist die Idee der Stunde: `ORDER BY preis`, `SELECT DISTINCT ort`, `WHERE firma LIKE 'B%'`. Dazu kommen `BETWEEN` und `IN`.",
-       "Das ist die Idee der Stunde: `ORDER BY preis`, `SELECT DISTINCT ort`, `WHERE firma LIKE 'B%'` – dazu `BETWEEN` und `IN`."
+       "Das ist die Idee der Lerneinheit: **LIKE '%für%'** und **ORDER BY beginn**.",
+       "Das ist die Idee der Lerneinheit: **LIKE** mit Platzhaltern (`'%für%'`) und **ORDER BY**."
       ]
      },
      {
-      "x": "Für die Suche alle Firmennamen einzeln mit = vergleichen.",
+      "x": "Den Kurs umbenennen, damit er genau „für“ heißt.",
       "k": [
-       "Man müsste alle Namen kennen. Bei neuen Kunden ändert man die Abfrage.",
-       "Man müsste alle Namen kennen – und bei neuen Kunden die Abfrage ändern."
+       "Dann stimmt der Titel nicht mehr.",
+       "Damit würden die Daten verfälscht."
       ]
      },
      {
-      "x": "Die Tabelle dauerhaft nach Preis sortiert speichern.",
+      "x": "Die Kurse von Hand nach Datum in die Tabelle eintragen.",
       "k": [
-       "Eine Tabelle hat keine feste Reihenfolge. Sortiert wird bei der Abfrage.",
-       "Eine Tabelle hat keine feste Reihenfolge – sortiert wird bei der Abfrage."
+       "Eine Datenbank speichert ohne feste Reihenfolge. Sortiert wird bei der Abfrage.",
+       "Eine Datenbank garantiert keine Speicherreihenfolge – sortiert wird bei der Abfrage."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Ihre Wünsche heißen in SQL: `ORDER BY preis ASC` oder `DESC` sortiert. `SELECT DISTINCT ort` zeigt Doppelte nur einmal. `LIKE 'B%'` sucht nach einem Muster (% = beliebig viele Zeichen, _ = genau eins). `BETWEEN 100 AND 200` wählt einen Bereich. `IN ('Köln', 'Bonn')` wählt aus einer Liste.",
-     "Ihre Wünsche heißen in SQL: `ORDER BY preis ASC/DESC` sortiert, `SELECT DISTINCT ort` blendet Doppelte aus, `LIKE 'B%'` sucht nach einem Muster (% = beliebig viele Zeichen, _ = genau eins), `BETWEEN 100 AND 200` wählt einen Bereich, `IN ('Köln', 'Bonn')` eine Liste."
+     "**ORDER BY** sortiert das Ergebnis. **LIKE** sucht Muster: % steht für beliebig viele Zeichen, _ für genau eins. Dazu kommen **BETWEEN** für Bereiche und **IS NULL** für leere Felder.",
+     "**ORDER BY** sortiert das Ergebnis auf- oder absteigend. **LIKE** sucht nach Mustern (% beliebig viele Zeichen, _ genau ein Zeichen). **BETWEEN** wählt Bereiche, **DISTINCT** blendet Doppelte aus, **IS NULL** findet fehlende Werte."
     ]
    },
    "cdt": {
-    "code": "SELECT firma FROM kunde WHERE ort = 'Köln';",
-    "q": "Was liefert die Abfrage? Wo sind Projektion und Selektion?",
-    "a": "Die Firmennamen aller Kunden aus Köln. Projektion: nur die Spalte firma. Selektion: nur Zeilen mit ort = 'Köln'."
+    "code": "SELECT vorname, nachname\nFROM teilnehmer\nWHERE abteilung = 'Vertrieb' OR abteilung = 'Support';",
+    "q": "Wie viele Zeilen liefert die Abfrage?",
+    "a": "4 Zeilen: Sabine Krüger, Lena Vogt (Vertrieb), Murat Aydın, Paul Richter (Support)."
    }
   },
   "12.2-A6": {
    "tls": [
-    "Heute ist Abnahme. Herr Okafor will Testfälle sehen. Zu jeder Anforderung schreiben Sie einen SQL-Befehl. Stimmt das Ergebnis, ist der Test bestanden.",
-    "Heute ist Abnahme: Bevor die Datenbank in Betrieb geht, will Herr Okafor sehen, dass sie funktioniert. Zu jeder Anforderung formulieren Sie einen Testfall als SQL-Anweisung und prüfen das Ergebnis. Danach erklären Sie ihm Ihre Anweisungen und beantworten seine Rückfragen.",
-    "Abnahme: Die Funktionsfähigkeit der Datenbank wird über SQL-Testfälle nachgewiesen und erläutert."
+    "Abnahme: Herr Okafor will Testfälle sehen. Zu jeder Anforderung schreiben Sie einen SQL-Befehl und zeigen, dass er klappt.",
+    "Abnahme: Bevor die Schulungsdatenbank in Betrieb geht, verlangt Herr Okafor Testfälle. Für jede Anforderung von Frau Demir formulieren Sie eine SQL-Anweisung, führen sie aus und erklären, warum das Ergebnis die Anforderung belegt."
    ],
    "frage": [
-    "Funktioniert die Datenbank?",
-    "Besteht die Datenbank alle Testfälle?",
-    "Erfüllt die Datenbank die vereinbarten Anforderungen?"
+    "Wie zeige ich, dass die Datenbank funktioniert?",
+    "Wie weist man mit Testfällen nach, dass eine Datenbank alle Anforderungen erfüllt?"
    ],
    "ideen": [
-    "für jede Anforderung eine SQL-Anweisung",
-    "Ergebnis mit dem Datenblatt vergleichen"
+    "jede Anforderung einmal ausprobieren",
+    "vorher sagen, was herauskommen soll"
    ],
    "weg": [
-    "Wir schreiben Testfälle in SQL.",
-    "Wir schreiben zu jedem Testfall den SQL-Befehl und prüfen das Ergebnis."
+    "Wir schreiben zu jeder Anforderung einen Testfall.",
+    "Wir formulieren zu jeder Anforderung einen Testfall, führen ihn aus und vergleichen mit dem erwarteten Ergebnis."
    ],
    "fehler": {
-    "x": "Ein Testfall:",
-    "code": "UPDATE kunde SET ort = 'Bonn';",
-    "q": "Was passiert?",
-    "a": "Ohne WHERE bekommen alle Kunden den Ort Bonn. Richtig: UPDATE kunde SET ort = 'Bonn' WHERE kundennr = 101;"
+    "x": "Ein Testfall für „Absage eintragen“:",
+    "code": "DELETE FROM buchung\nWHERE teilnehmernr = 207;",
+    "q": "Warum ist der Testfall zu ungenau?",
+    "a": "Er löscht alle Buchungen von Tobias Wagner, nicht nur die für einen Kurs. Es fehlt kursnr in der Bedingung."
    },
    "kern": [
-    "Jede Anforderung lässt sich mit einer SQL-Anweisung testen. Bei UPDATE und DELETE gehört immer ein WHERE dazu.",
-    "Testfälle werden als SQL-Anweisungen formuliert; ändernde Anweisungen brauchen eine präzise WHERE-Bedingung."
+    "Ein Testfall zeigt mit einem SQL-Befehl, dass eine Anforderung erfüllt ist.",
+    "Ein Testfall verbindet Anforderung, SQL-Anweisung und erwartetes Ergebnis – erst wenn alle Testfälle bestehen, wird die Datenbank übergeben."
    ],
-   "praes": "A3",
-   "cdt": {
-    "code": "SELECT bezeichnung, preis FROM artikel ORDER BY preis DESC;",
-    "q": "Was liefert die Abfrage, in welcher Reihenfolge?",
-    "a": "Bezeichnung und Preis aller Artikel, vom teuersten zum billigsten."
-   }
+   "praes": {
+    "1": "A3",
+    "2": "A4",
+    "3": "A6"
+   },
+   "material": [],
+   "erkunden": [
+    "Welche Anforderungen aus Frau Demirs Mail kennen Sie?",
+    "Ordnen Sie jeder Anforderung aus Frau Demirs Mail einen SQL-Befehl zu."
+   ]
   },
   "12.2-E11": {
    "tls": [

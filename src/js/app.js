@@ -151,7 +151,7 @@
     if (teacher()) h += '<span class="teacher-flag">Lehrkraft</span>';
     if (!(CFG.mode === "scorm" && CFG.sheet)) {
       if (P) h += '<button class="iconbtn" data-act="plan" title="Reihenplan öffnen">🧭 <span class="hide-sm">Plan</span></button>';
-      if (MS) h += '<a class="iconbtn" href="#sql" title="SQL-Labor: die Datenbank wheresoft im Browser">🗄️ <span class="hide-sm">SQL</span></a>';
+      if (MS) h += '<a class="iconbtn" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
       h += '<a class="iconbtn" href="#karte" title="Zur Übersichtskarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
@@ -165,6 +165,7 @@
     var q = "";
     if (h.indexOf("?") >= 0) { q = h.slice(h.indexOf("?") + 1); h = h.slice(0, h.indexOf("?")); }
     if (CFG.mode === "scorm" && CFG.sheet) {
+      if (h === "sql" && scormLab()) return renderSqlLab();
       var anchor = h.indexOf(CFG.sheet + "-") === 0 ? h : null;
       return renderSheet(CFG.sheet, anchor);
     }
@@ -1557,10 +1558,32 @@
   }
 
   /* ---------- SQL-Labor ---------- */
-  var LABKEY = "bytebach-sql-labor", LAB = null;
+  var LABKEY0 = "bytebach-sql-labor", LABKEY = LABKEY0, LAB = null, LAB_K = null, LAB_SEL = null;
+  /* Datenbanken des SQL-Labors: wheresoft (Startskript) und je Reihe eine eigene Beispieldatenbank (window.SQL_DBS) */
+  var LAB_DBINFO = {
+    "": { n: "Datenbank wheresoft (Kunden, Artikel, Rechnungen)", t: "die Datenbank wheresoft", first: "SELECT * FROM kunde;" },
+    "12.2-R6": { n: "Schulungsdatenbank (Reihe 6)", t: "die Schulungsdatenbank", first: "SELECT * FROM kurs;",
+      rel: [{ n: "raum", a: ["raumnr", "bezeichnung", "plaetze"], pk: ["raumnr"] }, { n: "teilnehmer", a: ["teilnehmernr", "vorname", "nachname", "abteilung"], pk: ["teilnehmernr"] }, { n: "kurs", a: ["kursnr", "titel", "kategorie", "beginn", "tage", "kosten", "raumnr"], pk: ["kursnr"], fk: ["raumnr"] }, { n: "buchung", a: ["kursnr", "teilnehmernr", "gebucht_am"], pk: ["kursnr", "teilnehmernr"], fk: ["kursnr", "teilnehmernr"] }] },
+    "12.2-R7": { n: "Servicedatenbank (Reihe 7)", t: "die Servicedatenbank", first: "SELECT * FROM ticket;" } };
+  function labRidOf(id) { var rid = null; if (!id) return null; (C.halbjahre || []).forEach(function (ku) { (ku.reihen || []).forEach(function (r) { if ((r.blaetter || []).indexOf(id) >= 0) rid = r.id; }); }); return rid; }
+  function labKeys() {
+    var d = window.SQL_DBS || {};
+    if (CFG.mode === "scorm" && CFG.sheet) { var r = labRidOf(CFG.sheet); return [r && d[r] ? r : ""]; }
+    return Object.keys(LAB_DBINFO).filter(function (k) { return !k || d[k]; });
+  }
+  function labK() {
+    var d = window.SQL_DBS || {};
+    if (LAB_SEL != null && (!LAB_SEL || d[LAB_SEL])) return LAB_SEL;
+    var rid = labRidOf(currentSheet() || LAB_LAST); return rid && d[rid] ? rid : "";
+  }
+  var LAB_LAST = null; /* zuletzt geöffnete Lerneinheit: Das Labor startet mit deren Datenbank */
+  window.addEventListener("hashchange", function (e) { var m = String(e.oldURL || "").match(/#.*?(1[23]\.[12]-[A-Z]\d*b?)/); if (m && D[m[1]]) { LAB_LAST = m[1]; LAB_SEL = null; } });
+  function labScript(k) { return k ? (window.SQL_DBS || {})[k] : (window.SQL_START || ""); }
   function labHist() { try { return JSON.parse(localStorage.getItem(LABKEY)) || []; } catch (e) { return []; } }
   function labDb() {
-    if (!LAB) { LAB = MS.DB.fromScript(startScript(currentSheet()) || ""); labHist().forEach(function (s) { try { LAB.exec(s); } catch (e) { /* */ } }); }
+    var k = labK(); LABKEY = LABKEY0 + (k ? "-" + k : "");
+    if (LAB && LAB_K !== k) LAB = null;
+    if (!LAB) { LAB_K = k; LAB = MS.DB.fromScript(labScript(k) || ""); labHist().forEach(function (s) { try { LAB.exec(s); } catch (e) { /* */ } }); }
     return LAB;
   }
   var LAB_BSP = [
@@ -1577,6 +1600,17 @@
     ["Preise anheben", "UPDATE artikel\nSET preis = preis * 1.05\nWHERE kategorie = 'Hardware';"],
     ["Fremdschlüssel prüfen lassen", "PRAGMA foreign_keys = ON;\nINSERT INTO rechnung VALUES (1011, '2027-04-01', 'offen', 999);"]
   ];
+  var LAB_BSPS = { "12.2-R6": [
+    ["Alle Kurse", "SELECT * FROM kurs;"],
+    ["Projektion und Selektion", "SELECT vorname, nachname\nFROM teilnehmer\nWHERE abteilung = 'Vertrieb';"],
+    ["Sortieren", "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC;"],
+    ["Muster mit LIKE", "SELECT titel FROM kurs WHERE titel LIKE '%für%';"],
+    ["Zeitraum mit BETWEEN", "SELECT titel, beginn\nFROM kurs\nWHERE beginn BETWEEN '2027-02-01' AND '2027-02-28';"],
+    ["Ohne Raum: IS NULL", "SELECT titel FROM kurs WHERE raumnr IS NULL;"],
+    ["Neue Teilnehmerin", "INSERT INTO teilnehmer (teilnehmernr, vorname, nachname, abteilung)\nVALUES (211, 'Jana', 'Krause', 'Personal');"],
+    ["Kurs verlegen", "UPDATE kurs\nSET raumnr = '3.01'\nWHERE kursnr = 303;"],
+    ["Buchung stornieren", "DELETE FROM buchung\nWHERE kursnr = 307 AND teilnehmernr = 204;"],
+    ["Fremdschlüssel prüfen lassen", "PRAGMA foreign_keys = ON;\nINSERT INTO buchung VALUES (399, 201, '2026-12-15');"]] };
   function schemaHtml(db) {
     return db.order.map(function (k) {
       var t = db.tables[k], fkCols = {};
@@ -1585,25 +1619,30 @@
         t.cols.map(function (c, i) { return "<li" + (t.pk.indexOf(i) >= 0 ? ' class="pk"' : "") + ">" + (t.pk.indexOf(i) >= 0 ? "🔑 " : fkCols[i] ? "↗ " : "") + esc(c.name) + ' <span class="ty">' + esc(c.type) + "</span>" + (fkCols[i] ? ' <span class="ty">→ ' + esc(fkCols[i]) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>";
     }).join("");
   }
+  function scormLab() { return !!(MS && CFG.mode === "scorm" && CFG.sheet && CFG.sheet.indexOf("12.2-") === 0); }
   function renderSqlLab() {
     document.title = "SQL-Labor – " + NAME;
     if (!MS) { app.innerHTML = topbar([["Karte", "#karte"], ["SQL-Labor", "#sql"]]) + "<main><p>Das SQL-Modul ist nicht geladen.</p></main>"; return; }
-    var db = labDb(), last = (S.lab && S.lab.code) || "SELECT * FROM kunde;";
-    var h = topbar([["Karte", "#karte"], ["SQL-Labor", "#sql"]]) + "<main>";
-    h += '<div class="page-head"><h1>SQL-Labor: die Datenbank wheresoft</h1>' + pid("SQL") + "</div>";
+    var db = labDb(), lk = LAB_K, info = LAB_DBINFO[lk] || LAB_DBINFO[""], bsp = LAB_BSPS[lk] || LAB_BSP, last = (S.lab && S.lab.k === lk && S.lab.code) || info.first;
+    var h = topbar(scormLab() ? [[CFG.sheet, "#" + CFG.sheet], ["SQL-Labor", "#sql"]] : [["Karte", "#karte"], ["SQL-Labor", "#sql"]]) + "<main>";
+    h += '<div class="page-head"><h1>SQL-Labor: ' + esc(info.t) + "</h1>" + pid("SQL") + "</div>";
+    var ks = labKeys();
+    if (ks.length > 1) h += '<p class="no-print"><label class="tier-note" for="labdb">Datenbank: </label><select class="ans" id="labdb" style="width:auto;max-width:100%">' + ks.map(function (k) { return '<option value="' + esc(k) + '"' + (k === lk ? " selected" : "") + ">" + esc(LAB_DBINFO[k].n) + "</option>"; }).join("") + "</select></p>";
     h += '<p class="lead">Eine echte SQL-Datenbank direkt im Browser. Sie verhält sich wie SQLite und enthält genau die Daten vom Datenblatt. Probieren Sie alles aus: Mit „Zurücksetzen“ ist der Startzustand sofort wieder da.</p>';
     h += '<div class="lab"><div class="lab-main"><div class="code sqlbox"><div class="ttl">SQL-Anweisung <span class="tier-note">Strg + Enter führt aus</span></div><textarea class="ans code-in sql-in" id="labin" spellcheck="false" rows="7">' + esc(last) + "</textarea></div>";
     h += '<div class="actions"><button class="btn primary" data-act="labrun">▶ Ausführen</button><button class="btn" data-act="labreset">↺ Datenbank zurücksetzen</button>';
-    h += '<select class="ans" id="labbsp" style="width:auto;max-width:100%"><option value="">Beispiel laden …</option>' + LAB_BSP.map(function (b, i) { return '<option value="' + i + '">' + esc(b[0]) + "</option>"; }).join("") + "</select></div>";
+    h += '<select class="ans" id="labbsp" style="width:auto;max-width:100%"><option value="">Beispiel laden …</option>' + bsp.map(function (b, i) { return '<option value="' + i + '">' + esc(b[0]) + "</option>"; }).join("") + "</select></div>";
     h += '<div id="labout" class="sqlout"></div>';
     h += '<p class="tier-note">Fremdschlüsselprüfung: ' + (db.fk ? "eingeschaltet" : "ausgeschaltet (Standard bei SQLite, einschalten mit <code>PRAGMA foreign_keys = ON;</code>)") + ". Änderungen bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p></div>";
     h += '<aside class="lab-side"><h3 style="margin-top:0">Tabellen</h3>' + schemaHtml(db) + "</aside></div>";
-    h += '<section class="block"><div class="block-head"><h2>Relationenmodell</h2><span class="spacer"></span>' + pid("SQL-MODELL") + "</div>" + figHtml("SQL", "schema", window.FIGS_COMMON && FIGS_COMMON.schema, "Relationenmodell der Datenbank wheresoft: Primärschlüssel unterstrichen, Pfeile zeigen vom Fremdschlüssel zum Primärschlüssel.") + "</section>";
+    h += '<section class="block"><div class="block-head"><h2>Relationenmodell</h2><span class="spacer"></span>' + pid("SQL-MODELL") + "</div>" + (info.rel ? relSchema({ t: "rel", title: "Relationenmodell: " + info.n.replace(/ \(.*\)$/, ""), tabs: info.rel }) : figHtml("SQL", "schema", window.FIGS_COMMON && FIGS_COMMON.schema, "Relationenmodell der Datenbank wheresoft: Primärschlüssel unterstrichen, Pfeile zeigen vom Fremdschlüssel zum Primärschlüssel.")) + "</section>";
     app.innerHTML = h + "</main>";
     var ta = document.getElementById("labin");
     ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ACT.labrun(); } });
-    ta.addEventListener("input", function () { S.lab = { code: ta.value }; save(); });
-    document.getElementById("labbsp").addEventListener("change", function (e) { var b = LAB_BSP[+e.target.value]; if (!b) return; ta.value = b[1]; S.lab = { code: b[1] }; save(); ACT.labrun(); e.target.value = ""; });
+    ta.addEventListener("input", function () { S.lab = { code: ta.value, k: lk }; save(); });
+    document.getElementById("labbsp").addEventListener("change", function (e) { var b = bsp[+e.target.value]; if (!b) return; ta.value = b[1]; S.lab = { code: b[1], k: lk }; save(); ACT.labrun(); e.target.value = ""; });
+    var dsel = document.getElementById("labdb");
+    if (dsel) dsel.addEventListener("change", function () { LAB_SEL = dsel.value; LAB = null; renderSqlLab(); });
   }
   ACT.labrun = function () {
     var ta = document.getElementById("labin"), out = document.getElementById("labout"), db = labDb(), sql = ta.value;
@@ -1616,7 +1655,7 @@
     document.querySelector(".lab-side").innerHTML = '<h3 style="margin-top:0">Tabellen</h3>' + schemaHtml(db);
   };
   ACT.labreset = function () { try { localStorage.removeItem(LABKEY); } catch (e) { /* */ } LAB = null; renderSqlLab(); toast("Datenbank auf den Startzustand gesetzt"); };
-  ACT.labtable = function (el) { var ta = document.getElementById("labin"); ta.value = "SELECT * FROM " + el.dataset.t + ";"; S.lab = { code: ta.value }; save(); ACT.labrun(); };
+  ACT.labtable = function (el) { var ta = document.getElementById("labin"); ta.value = "SELECT * FROM " + el.dataset.t + ";"; S.lab = { code: ta.value, k: LAB_K }; save(); ACT.labrun(); };
   ACT.runsql = function (el) {
     var box = el.closest(".code"), code = box.querySelector("pre").innerText, id = currentSheet(), out = box.nextElementSibling;
     if (!out || !out.classList.contains("sqlout")) { out = document.createElement("div"); out.className = "sqlout"; box.after(out); }
@@ -2120,8 +2159,12 @@
     if (window.SCORM && SCORM.active() && SCORM.studentName()) h += '<span class="hello">Hallo, ' + esc(SCORM.studentName()) + "</span>";
     if (!solo) h += kursSeg();
     if (teacher()) h += solo ? '<span class="teacher-flag">Lehrkraft</span>' : lkMenu();
+    /* Moodle-Paket einer 12.2-Lerneinheit: Das SQL-Labor mit der Datenbank dieser Reihe ist erreichbar. */
+    if (scormLab()) h += location.hash.replace(/^#\/?/, "") === "sql"
+      ? '<a class="iconbtn" href="#' + esc(CFG.sheet) + '" title="Zurück zur Lerneinheit">📄 <span class="hide-sm">Zur Lerneinheit</span></a>'
+      : '<a class="iconbtn" href="#sql" title="SQL-Labor: die Datenbank dieser Reihe im Browser ausprobieren">🗄️ <span class="hide-sm">SQL-Labor</span></a>';
     if (!solo) {
-      if (MS) h += '<a class="iconbtn hide-xs" href="#sql" title="SQL-Labor: die Datenbank wheresoft im Browser">🗄️ <span class="hide-sm">SQL</span></a>';
+      if (MS) h += '<a class="iconbtn hide-xs" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
       h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
@@ -2762,6 +2805,7 @@
     if (h.indexOf("?") >= 0) { q = h.slice(h.indexOf("?") + 1); h = h.slice(0, h.indexOf("?")); }
     hideSegPop();
     if (CFG.mode === "scorm" && CFG.sheet) {
+      if (h === "sql" && scormLab()) return renderSqlLab();
       var anchor = h.indexOf(CFG.sheet + "-") === 0 ? h : null;
       return renderSheet(CFG.sheet, anchor);
     }

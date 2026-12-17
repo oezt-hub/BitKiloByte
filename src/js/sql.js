@@ -455,7 +455,7 @@
       var t = this.tables[name.toLowerCase()];
       if (!t) {
         var s = suggest(name, this.order.map(function (k) { return this.tables[k].name; }, this));
-        throw new SQLError("no such table: " + name, "Die Tabelle „" + name + "“ gibt es nicht." + (s ? " Meinten Sie „" + s + "“?" : "") + " Vorhanden: " + this.order.map(function (k) { return this.tables[k].name; }, this).join(", ") + ".");
+        throw new SQLError("no such table: " + name, "Die Tabelle „" + name + "“ gibt es nicht." + (s ? " Meinten Sie „" + s + "“?" : "") + (this.order.length ? " Vorhanden: " + this.order.map(function (k) { return this.tables[k].name; }, this).join(", ") + "." : " Die Datenbank hat noch keine Tabellen – legen Sie sie zuerst mit CREATE TABLE an."));
       }
       return t;
     },
