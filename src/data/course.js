@@ -33,7 +33,7 @@ window.COURSE = {
       ] },
     { id: "12.2", titel: "12.2 – Datenbankentwurf und SQL", werkzeug: "SQL-Datenbank wheresoft",
       reihen: [
-        { id: "12.2-R5", nr: 5, kurz: "R5", klasse: "VonDerListeZurDatenbank", titel: "Von der Liste zur Datenbank", farbe: "tuerkis",
+        { id: "12.2-R5", nr: 5, kurz: "R5", klasse: "FuhrparkDatenbank", titel: "Die Fuhrpark-Datenbank", farbe: "tuerkis",
           attribute: ["redundanz: doppelt", "konsistenz: widerspruchsfrei", "erModell: Entwurf", "kardinalitaet: 1:n | n:m", "normalform: 3NF"],
           blaetter: ["12.2-E01", "12.2-E02", "12.2-E03", "12.2-E04", "12.2-E05", "12.2-A5"] },
         { id: "12.2-R6", nr: 6, kurz: "R6", klasse: "DatenbankBauenUndPflegen", titel: "Datenbank bauen und pflegen", farbe: "orange", erbtVon: "12.2-R5",
@@ -73,7 +73,7 @@ window.COURSE = {
     "12.1-A3": { titel: "Abnahme: Der Versandkostenrechner", art: "A", ds: "", kw: "", fn: "abnahme3" },
     "12.1-A4": { titel: "Abnahme: Die Lagerverwaltung", art: "A", ds: "", kw: "", fn: "abnahme4" },
 
-    "12.2-E01": { titel: "Von der Liste zur Datenbank: Redundanz und Konsistenz", art: "K", ds: "1", kw: "KW 7", fn: "listeZurDatenbank" },
+    "12.2-E01": { titel: "Vom Fahrtenbuch zur Datenbank: Redundanz und Konsistenz", art: "K", ds: "1", kw: "KW 7", fn: "listeZurDatenbank" },
     "12.2-E02": { titel: "Das ER-Modell: Entitätstypen, Attribute, Beziehungen", art: "K", ds: "2", kw: "KW 8", fn: "erModellieren" },
     "12.2-E03": { titel: "Kardinalitäten: 1:1, 1:n und n:m", art: "K", ds: "3", kw: "KW 9", fn: "kardinalitaetBestimmen" },
     "12.2-E04": { titel: "Vom ER-Modell zum Relationenmodell", art: "K", ds: "4", kw: "KW 10", fn: "relationenBilden" },

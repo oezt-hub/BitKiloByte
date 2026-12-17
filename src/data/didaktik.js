@@ -456,91 +456,127 @@ window.DIDAKTIK = {
    ]
   },
   "12.2-R5": {
-   "titel": "Von der Liste zur Datenbank",
-   "auftraggeber": "Datenbankentwicklung (Herr Okafor)",
-   "produkt": "Datenbankentwurf: ER-Modell und Relationenmodell in 3. Normalform",
+   "titel": "Die Fuhrpark-Datenbank",
+   "auftraggeber": "Verwaltung, Fuhrpark (Herr Schröder)",
+   "produkt": "Entwurf der Fuhrpark-Datenbank: ER-Modell und Tabellen in der 3. Normalform",
    "kurz": [
-    "Die Rechnungsliste der Buchhaltung ist voller Fehler. Sie planen eine Datenbank ohne doppelte Daten.",
-    "Ziel der Reihe: ein Datenbankentwurf für Kunden, Rechnungen und Artikel – ohne Doppelungen und Widersprüche, vom ER-Modell bis zu den Tabellen.",
-    "Ziel der Reihe ist ein redundanzfreier Datenbankentwurf (ER-Modell, Relationenmodell, 3NF) für das Rechnungswesen."
+    "Herr Schröder führt das Fahrtenbuch der Firmenwagen als lange Liste. Die Auswertung stimmt nicht. Sie planen eine Datenbank für den Fuhrpark.",
+    "Herr Schröder aus der Verwaltung führt das Fahrtenbuch der Firmenfahrzeuge als Tabellenkalkulation – und seine Auswertung zählt plötzlich vier statt drei Fahrzeuge. Ziel der Reihe: ein sauberer Entwurf der Fuhrpark-Datenbank, vom ER-Modell bis zu Tabellen in der 3. Normalform."
    ],
    "lage": [
-    "Die Buchhaltung von wheresoft hat alle Rechnungen in **einer großen Liste** in der Tabellenkalkulation. In jeder Zeile stehen die Rechnung, der Kunde mit Ort und ein Artikel. Kauft ein Kunde viel, steht er oft in der Liste.\n\nLetzte Woche ist die Bäckerei Schmitz umgezogen. Eine Kollegin hat den neuen Ort eingetragen. Aber nicht in allen Zeilen. Jetzt steht der Kunde mit zwei Orten in der Liste. Welcher stimmt? Und Frau Lindner, die Chefin, fragt: „Wie viel Umsatz macht die Bäckerei?“ Das kann niemand schnell sagen.\n\nHerr Okafor arbeitet in der Datenbankentwicklung. Er sagt: „So geht das nicht weiter. Wir planen eine **Datenbank**. Jede Angabe soll nur einmal gespeichert werden.“ Sie planen mit ihm. Zum Schluss machen Sie allein einen Entwurf für die Schulungsabteilung. Herr Okafor prüft ihn.",
-    "Die Buchhaltung der wheresoft GmbH führt alle Rechnungen in **einer einzigen großen Liste** in der Tabellenkalkulation. Jede Zeile enthält eine Rechnung, den Kunden mit Ort und einen Artikel – wer viel kauft, steht entsprechend oft darin.\n\nLetzte Woche ist die Bäckerei Schmitz umgezogen. Eine Kollegin hat den neuen Ort eingetragen, aber nicht in allen Zeilen. Seitdem steht derselbe Kunde mit zwei verschiedenen Orten in der Liste. Als Frau Lindner, die Geschäftsführerin, wissen will, wie viel Umsatz die Bäckerei im Quartal gebracht hat, kann das niemand verlässlich beantworten.\n\nHerr Okafor aus der Datenbankentwicklung zieht die Konsequenz: „Wir planen eine **Datenbank**, in der jede Angabe genau einmal gespeichert ist.“ Gemeinsam mit ihm entwerfen Sie Schritt für Schritt das Modell für Kunden, Rechnungen und Artikel. Zum Abschluss erstellen Sie selbstständig einen Entwurf für die Schulungsabteilung, den Herr Okafor abnimmt.",
-    "Die Rechnungsdaten werden in einer redundanten Gesamtliste geführt; eine unvollständig nachgetragene Adressänderung hat zu Inkonsistenzen geführt, Auswertungen sind unzuverlässig.\n\nDie Datenbankentwicklung (Herr Okafor) beauftragt einen redundanzfreien Entwurf: Analyse der Liste, konzeptionelles ER-Modell, Überführung in das Relationenmodell und Prüfung der Normalformen. Abschließend ist für die Schulungsabteilung eigenständig ein Entwurf zu erstellen und abzunehmen."
+    "Die wheresoft GmbH hat drei Firmenfahrzeuge: einen VW ID.3, einen Škoda Octavia und einen Ford Transit. Der Vertrieb fährt damit zu Kunden, der Support liefert Kassen aus. Herr Schröder aus der Verwaltung kümmert sich um den Fuhrpark. Jede Fahrt trägt er in ein Fahrtenbuch ein. In jeder Zeile stehen Datum, Fahrzeug mit Kennzeichen und Modell, Name und Abteilung und die Kilometer.\n\nIm November will er wissen, wie viel jedes Fahrzeug gefahren ist. Die Auswertung zeigt vier Fahrzeuge. Der Transporter steht dreimal anders in der Liste: „Ford Transit“, „Ford Transit Custom“ und „K-WS12“ ohne Leerzeichen.\n\nHerr Okafor aus der Datenbankentwicklung sagt: „Wir bauen eine **Datenbank**. Vorher planen wir sie sauber. Dann steht jedes Fahrzeug nur einmal drin.“",
+    "Die wheresoft GmbH unterhält drei Firmenfahrzeuge: einen VW ID.3, einen Škoda Octavia und einen Ford Transit. Der Vertrieb fährt damit zu Kundenterminen, der Support liefert Kassensysteme aus. Herr Schröder aus der Verwaltung betreut den Fuhrpark und führt das **Fahrtenbuch** als Tabellenkalkulation: Jede Zeile enthält Datum, Fahrzeug mit Kennzeichen und Modell, Fahrerin oder Fahrer mit Abteilung, Kilometer und Zweck.\n\nFür die Novemberabrechnung wertet er die Kilometer je Fahrzeug aus – und erhält vier Fahrzeuge. Der Transporter steht in drei Schreibweisen in der Liste. Hinzu kommen neue Wünsche: Wer darf welches Fahrzeug fahren? Wann war welches Fahrzeug in der Werkstatt?\n\nHerr Okafor aus der Datenbankentwicklung schlägt vor, eine **relationale Datenbank** zu entwerfen: „Erst der Plan, dann die Tabellen. Jede Angabe steht genau einmal drin.“"
    ],
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Ausschnitt aus der Rechnungsliste der Buchhaltung",
+     "titel": "Fahrtenbuch November 2026 (Auszug)",
      "head": [
-      "**rechnungsnr**",
-      "**kundennr**",
-      "**firma**",
-      "**ort**",
-      "**artikel**",
-      "**menge**"
+      "**fahrtnr**",
+      "**datum**",
+      "**fahrzeugnr**",
+      "**kennzeichen**",
+      "**modell**",
+      "**persnr**",
+      "**name**",
+      "**abteilung**",
+      "**km**",
+      "**zweck**"
      ],
      "rows": [
       [
-       "1001",
-       "101",
-       "Bäckerei Schmitz",
-       "Köln",
-       "Kassensystem Start",
-       "1"
+       "501",
+       "04.11.2026",
+       "1",
+       "K-WS 101",
+       "VW ID.3",
+       "201",
+       "Sabine Krüger",
+       "Vertrieb",
+       "46",
+       "Kundentermin Bäckerei Hoffmann"
       ],
       [
-       "1001",
-       "101",
-       "Bäckerei Schmitz",
-       "Köln",
-       "Schulung (1 Tag)",
-       "2"
+       "502",
+       "05.11.2026",
+       "3",
+       "K-WS 12",
+       "Ford Transit",
+       "202",
+       "Murat Aydın",
+       "Support",
+       "112",
+       "Kassen ausliefern"
       ],
       [
-       "1003",
-       "101",
-       "Bäckerei Schmitz",
-       "Bonn ✗",
-       "Wartungsvertrag (1 Monat)",
-       "12"
+       "503",
+       "11.11.2026",
+       "1",
+       "K-WS 101",
+       "VW ID.3",
+       "203",
+       "Lena Vogt",
+       "Vertrieb",
+       "38",
+       "Messe Köln"
+      ],
+      [
+       "504",
+       "18.11.2026",
+       "3",
+       "K-WS 12",
+       "Ford Transit Custom",
+       "202",
+       "Murat Aydın",
+       "Support",
+       "95",
+       "Kassen ausliefern"
+      ],
+      [
+       "505",
+       "19.11.2026",
+       "3",
+       "K-WS12",
+       "Ford Transit",
+       "204",
+       "Paul Richter",
+       "Support",
+       "60",
+       "Installation Elektro Arslan"
       ]
      ]
     },
     {
      "typ": "mail",
-     "von": "David Okafor, Datenbankentwicklung",
+     "von": "Herr Schröder, Verwaltung",
      "an": "Sie",
-     "betreff": "Unsere neue Datenbank – der Entwurf",
+     "betreff": "Fuhrpark – was die Datenbank können soll",
      "text": [
-      "Hallo,\n\nwir planen eine Datenbank für Kunden, Rechnungen und Artikel. Das soll der Entwurf können:\n\n1. Jede Angabe steht nur einmal drin. Ein Umzug wird nur an einer Stelle geändert.\n2. Wir zeichnen zuerst ein ER-Modell: Was gibt es? Wie hängt es zusammen?\n3. Auch Rechnungen mit vielen Artikeln sind im Modell.\n4. Aus dem Modell machen wir Tabellen mit Schlüsseln.\n5. Die Tabellen bestehen die Prüfung der drei Normalformen.\n\nZum Schluss machen Sie allein einen Entwurf für die Schulungsabteilung.\n\nDavid Okafor",
-      "Hallo,\n\nfür unsere neue Datenbank (Kunden, Rechnungen, Artikel) gelten folgende Anforderungen an den Entwurf:\n\n1. Jede Angabe wird genau einmal gespeichert; eine Adressänderung erfolgt an einer einzigen Stelle.\n2. Zuerst entsteht ein ER-Modell: Welche Dinge gibt es, welche Eigenschaften haben sie, wie hängen sie zusammen?\n3. Das Modell bildet auch ab, dass eine Rechnung viele Artikel enthalten kann – und ein Artikel auf vielen Rechnungen steht.\n4. Aus dem ER-Modell wird das Relationenmodell mit Primär- und Fremdschlüsseln.\n5. Alle Tabellen erfüllen die dritte Normalform.\n\nZum Abschluss erstellen Sie selbstständig einen Entwurf für die Schulungsabteilung, den ich abnehme.\n\nViele Grüße\nDavid Okafor"
+      "Hallo,\n\ndas brauche ich:\n\n1. Jedes Fahrzeug und jede Person steht nur einmal drin.\n2. Ich sehe auf einen Blick, wer welche Fahrten gemacht hat.\n3. Ich weiß, wer welches Fahrzeug fahren darf – und seit wann.\n4. Jedes Fahrzeug hat eine Tankkarte.\n5. Die Werkstattaufträge kommen auch in die Datenbank.\n\nViele Grüße\nHerr Schröder",
+      "Hallo,\n\nfür den Fuhrpark brauche ich Folgendes:\n\n1. Fahrzeuge und Mitarbeiter werden nur einmal gespeichert; Schreibfehler wie beim Transporter dürfen nicht mehr passieren.\n2. Zu jeder Fahrt ist klar, wer mit welchem Fahrzeug gefahren ist.\n3. Ich kann festhalten, wer welches Fahrzeug fahren darf und seit wann.\n4. Jedes Fahrzeug hat genau eine Tankkarte.\n5. Die Aufträge der Kfz-Service Brandt GmbH sollen ebenfalls in die Datenbank – ohne doppelte Angaben.\n\nViele Grüße\nHerr Schröder"
      ]
     }
    ],
    "problem": [
-    "Wie speichert man Daten ohne Doppelungen?",
-    "Wie plant man eine Datenbank, in der jede Angabe nur einmal steht und sich nichts widerspricht?",
-    "Wie wird ein redundanzfreies, konsistentes Datenmodell systematisch entworfen?"
+    "Wie plant man eine Datenbank, in der jede Angabe nur einmal steht?",
+    "Wie entwirft man eine Datenbank so, dass jede Angabe genau einmal gespeichert ist und sich die Daten nicht widersprechen können?"
    ],
    "auftrag": [
-    "Sie planen die Datenbank in fünf Schritten: Liste zerlegen, ER-Modell, viele Artikel, Tabellen, Normalformen. Dann machen Sie allein einen Entwurf.",
-    "Entwerfen Sie die Datenbank in fünf Schritten: Redundanz erkennen, ER-Modell, n:m-Beziehungen, Relationenmodell und Normalisierung. Zum Abschluss entwerfen Sie selbstständig die Schulungsdatenbank.",
-    "Erstellen Sie systematisch ein ER-Modell, überführen Sie es in ein normalisiertes Relationenmodell und weisen Sie Ihre Entwurfskompetenz an einem neuen Anwendungsfall nach."
+    "Sie planen die Fuhrpark-Datenbank in fünf Schritten: Liste zerlegen, ER-Diagramm zeichnen, Kardinalitäten bestimmen, Tabellen festlegen, normalisieren. Danach entwerfen Sie allein eine Datenbank für Frau Demir.",
+    "Entwerfen Sie die Fuhrpark-Datenbank in fünf Schritten: Redundanz erkennen und Liste zerlegen, ER-Modell erstellen, Kardinalitäten 1:1, 1:n, n:m bestimmen, Relationenmodell ableiten, bis zur 3. Normalform normalisieren. In der Abnahme entwerfen Sie eigenständig die Schulungsdatenbank für Frau Demir."
    ],
    "fertig": [
     {
      "id": "12.2-E01",
-     "t": "Die Liste ist in Tabellen zerlegt; Redundanz und ihre Folgen sind erklärt."
+     "t": "Die Probleme des Fahrtenbuchs sind benannt; die Liste ist in Tabellen zerlegt."
     },
     {
      "id": "12.2-E02",
-     "t": "Ein ER-Diagramm zeigt Kunde und Rechnung mit 1:n."
+     "t": "Mitarbeiter, Fahrt und Fahrzeug stehen im ER-Diagramm."
     },
     {
      "id": "12.2-E03",
-     "t": "Das ER-Modell enthält Rechnung und Artikel mit n:m und der Menge."
+     "t": "Alle Beziehungen haben die richtige Kardinalität, auch „darf fahren“."
     },
     {
      "id": "12.2-E04",
@@ -548,11 +584,11 @@ window.DIDAKTIK = {
     },
     {
      "id": "12.2-E05",
-     "t": "Alle Tabellen sind in der dritten Normalform."
+     "t": "Die Werkstattliste ist in der 3. Normalform."
     },
     {
      "id": "12.2-A5",
-     "t": "Herr Okafor hat Ihren Entwurf für die Schulungsabteilung abgenommen."
+     "t": "Frau Demir hat den Entwurf der Schulungsdatenbank abgenommen."
     }
    ]
   },
@@ -3520,652 +3556,743 @@ window.DIDAKTIK = {
   },
   "12.2-E01": {
    "tls": [
-    "Herr Okafor zeigt Ihnen die Liste der Buchhaltung. „Schauen Sie mal auf die Bäckerei Schmitz“, sagt er. In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und wie verhindern wir, dass so etwas wieder passiert?",
-    "Herr Okafor legt Ihnen einen Ausdruck der Rechnungsliste hin: „Schauen Sie sich die Bäckerei Schmitz an.“ In zwei Zeilen steht Köln, in der dritten Bonn. Welche Angabe stimmt? Und vor allem: Wie verhindern wir, dass so etwas noch einmal passiert?"
+    "Herr Schröder zeigt seine Auswertung: „Wir haben drei Fahrzeuge. Warum stehen hier vier?“ Der Transporter steht dreimal anders in der Liste. Heute finden Sie heraus, warum – und wie man es besser macht.",
+    "Herr Schröder legt seine Novemberauswertung vor: „Wir haben drei Fahrzeuge – warum stehen hier vier?“ Der Transporter ist im Fahrtenbuch in drei Schreibweisen eingetragen. Heute untersuchen Sie, wie doppelt gespeicherte Angaben zu Widersprüchen führen, und zerlegen die Liste in Tabellen."
    ],
    "frage": [
-    "In der Liste widersprechen sich die Daten der Bäckerei. Wie speichern wir die Daten so, dass jede Angabe nur einmal vorkommt?",
-    "In der Rechnungsliste widersprechen sich die Daten der Bäckerei. Wie speichern wir die Daten so, dass jede Angabe nur einmal vorkommt und sich nichts mehr widersprechen kann?"
+    "Warum stimmt die Auswertung nicht?",
+    "Warum führen mehrfach gespeicherte Angaben zu Widersprüchen – und wie vermeidet man sie?"
+   ],
+   "ideen": [
+    "jedes Fahrzeug nur einmal aufschreiben",
+    "eine Nummer für jedes Fahrzeug",
+    "eine Liste für Fahrzeuge, eine für Fahrten"
    ],
    "weg": [
-    "Wir suchen doppelte Daten und teilen die Liste in Tabellen.",
-    "Wir finden Redundanz und ihre Folgen (Anomalien) und zerlegen die Liste in Tabellen, die über Schlüssel verbunden sind."
+    "Wir finden die doppelten Angaben und verteilen die Liste auf drei Tabellen.",
+    "Wir benennen Redundanz und Anomalien und zerlegen das Fahrtenbuch in die Tabellen fahrt, fahrzeug und mitarbeiter mit Schlüsseln."
    ],
+   "fehler": {
+    "x": "Ein Teammitglied schlägt vor, das Fahrtenbuch so zu lassen und nur besser aufzupassen:",
+    "code": "fahrt (fahrtnr, datum, kennzeichen, modell, name, abteilung, km)",
+    "q": "Warum löst das das Problem nicht?",
+    "a": "Kennzeichen, Modell, Name und Abteilung stehen weiter bei jeder Fahrt. Jede Änderung muss an vielen Stellen gemacht werden – vergisst man eine, widersprechen sich die Daten wieder (Änderungsanomalie)."
+   },
    "kern": [
-    "Doppelte Daten führen zu Widersprüchen. Darum teilt man die Liste in Tabellen.",
-    "Redundanz (doppelte Daten) führt bei Änderungen zu Inkonsistenz. Zerlegt man die Liste in Tabellen mit Primär- und Fremdschlüsseln, steht jede Angabe nur einmal.",
-    "Redundanz verursacht Anomalien und Inkonsistenzen; die Zerlegung in über Schlüssel verknüpfte Relationen beseitigt sie."
+    "Steht eine Angabe mehrfach da, können sich die Daten widersprechen. Darum steht jede Angabe nur einmal in einer eigenen Tabelle.",
+    "Redundanz (mehrfach gespeicherte Angaben) führt zu Anomalien und Inkonsistenz. Eine Datenbank verteilt die Angaben auf Tabellen und verbindet sie über Schlüssel."
    ],
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A7"
+   },
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Rechnungsliste (Ausschnitt): die Zeilen der Bäckerei Schmitz",
+     "titel": "Auswertung November",
      "head": [
-      "**rechnungsnr**",
-      "**firma**",
-      "**ort**",
-      "**artikel**"
+      "**Fahrzeug laut Liste**",
+      "**km im November**"
      ],
      "rows": [
       [
-       "1001",
-       "Bäckerei Schmitz",
-       "Köln",
-       "Kassensystem Start"
+       "K-WS 101 · VW ID.3",
+       "84"
       ],
       [
-       "1001",
-       "Bäckerei Schmitz",
-       "Köln",
-       "Schulung (1 Tag)"
+       "K-WS 12 · Ford Transit",
+       "112"
       ],
       [
-       "1003",
-       "Bäckerei Schmitz",
-       "Bonn",
-       "Wartungsvertrag (1 Monat)"
+       "K-WS 12 · Ford Transit Custom",
+       "95"
+      ],
+      [
+       "K-WS12 · Ford Transit",
+       "60"
       ]
      ]
     }
    ],
    "erkunden": [
-    "Wie oft steht die Bäckerei in der Liste? Wie oft müsste man den Ort beim Umzug ändern?",
-    "Wie oft stehen Firma und Ort der Bäckerei in der Liste? An wie vielen Stellen müsste man einen Umzug nachtragen?",
-    "Bestimmen Sie den Umfang der Redundanz und den Änderungsaufwand bei einem Umzug."
+    "Suchen Sie im Fahrtenbuch: Welche Angaben stehen mehrmals da? Wo passen sie nicht zusammen?",
+    "Welche Angaben stehen im Fahrtenbuch mehrfach, und an welchen Stellen widersprechen sie sich?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Die Bäckerei Schmitz steht dreimal in der Liste. Sie zieht nach Bonn. An wie vielen Stellen muss man den Ort ändern?",
-      "Die Bäckerei Schmitz steht dreimal in der Liste und zieht nach Bonn. An wie vielen Stellen muss der Ort geändert werden?"
+      "Herr Schröder hat drei Fahrzeuge. Seine Auswertung zeigt aber vier. Woran liegt das?",
+      "Die wheresoft GmbH hat drei Fahrzeuge, Herrn Schröders Auswertung zählt aber vier. Woran liegt das?"
      ],
      "opts": [
-      "an einer",
-      "an drei",
-      "an keiner",
-      "an zehn"
+      "Die Tabellenkalkulation rechnet falsch.",
+      [
+       "Der Transporter steht in verschiedenen Schreibweisen in der Liste. Jede Schreibweise zählt als eigenes Fahrzeug.",
+       "Der Transporter ist in verschiedenen Schreibweisen eingetragen – jede Schreibweise zählt als eigenes Fahrzeug."
+      ],
+      "Es wurde heimlich ein Fahrzeug gekauft.",
+      "Ein Fahrzeug fährt doppelt so viel."
      ],
      "ok": 1,
      "fb": [
-      "Dreimal gespeichert heißt: dreimal ändern. Vergisst man eine Zeile, widersprechen sich die Daten. Genau das ist passiert.",
-      "Dreimal gespeichert heißt: dreimal ändern. Vergisst man eine Zeile, widersprechen sich die Daten – genau das ist passiert."
+      "Die Fahrzeugdaten werden bei jeder Fahrt neu abgetippt. Dabei entstehen verschiedene Schreibweisen. Für die Auswertung sind das verschiedene Fahrzeuge.",
+      "Die Fahrzeugdaten werden bei jeder Fahrt neu eingetragen. Dabei entstehen abweichende Schreibweisen – und für die Auswertung sind das verschiedene Fahrzeuge."
      ]
     },
     "start": [
      "Ich würde …, damit …",
-     "Man müsste … aufteilen, sodass …"
+     "Jedes Fahrzeug …, und jede Fahrt …"
     ],
     "anstoss": [
      [
-      "Wie oft steht in Ihrem Handy die Nummer Ihrer besten Freundin? Einmal? Oder bei jeder Nachricht neu?",
-      "Wie oft ist in Ihrem Handy die Nummer Ihrer besten Freundin gespeichert – einmal oder bei jeder Nachricht neu?"
+      "In Ihrem Handy steht jeder Kontakt einmal. Im Chat steht nur, von wem eine Nachricht kommt.",
+      "In Ihrem Handy ist jeder Kontakt genau einmal gespeichert. Ein Chat speichert nur, von wem eine Nachricht kommt – nicht jedes Mal die ganze Adresse."
      ],
      [
-      "Welche Angaben gehören eigentlich zum Kunden? Welche zur Rechnung? Welche zum Artikel?",
-      "Welche Angaben in der Liste gehören eigentlich zum Kunden, welche zur Rechnung, welche zum Artikel?"
+      "Was muss eine Fahrt über das Fahrzeug wissen: alle Daten oder nur, welches es war?",
+      "Was muss eine Fahrt über das Fahrzeug speichern – alle Daten oder nur, welches Fahrzeug gemeint ist?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die Liste behalten und bei Änderungen besser aufpassen.",
+      "x": "Bei jeder Fahrt besser aufpassen und die Fahrzeugdaten richtig abtippen.",
       "k": [
-       "Das Problem bleibt: Jede Angabe steht mehrmals da. Jede Änderung muss man mehrmals machen.",
-       "Das Problem bleibt: Jede Angabe steht mehrfach da, jede Änderung muss mehrfach gemacht werden."
+       "Das Problem bleibt: Bei jeder Fahrt kann man sich wieder vertippen.",
+       "Das Problem bleibt: Bei jeder neuen Fahrt kann wieder eine abweichende Schreibweise entstehen."
       ]
      },
      {
       "x": [
-       "Die Liste aufteilen: Kunden, Rechnungen und Artikel bekommen je eine eigene Tabelle. Jeder Kunde steht nur einmal da. Die Rechnung merkt sich nur seine Nummer.",
-       "Die Liste aufteilen: Kunden, Rechnungen und Artikel bekommen je eine eigene Tabelle. Jeder Kunde steht nur einmal da, die Rechnung merkt sich nur seine Nummer."
+       "Jedes Fahrzeug nur einmal in einer eigenen Liste mit Nummer speichern. Bei der Fahrt steht nur noch die Nummer.",
+       "Jedes Fahrzeug nur einmal mit einer Nummer in einer eigenen Liste speichern; bei der Fahrt steht nur noch diese Nummer."
       ],
       "k": [
-       "Das ist die Idee der Stunde: **Tabellen** mit **Primärschlüssel** (zum Beispiel kundennr) und **Fremdschlüssel** (kundennr in der Tabelle rechnung).",
-       "Das ist die Idee der Stunde: **Tabellen** mit **Primärschlüssel** (zum Beispiel kundennr) und **Fremdschlüssel** (kundennr in der Tabelle rechnung). So steht jede Angabe nur einmal."
+       "Das ist die Idee der Lerneinheit: Die Liste wird in **Tabellen** zerlegt. Die Fahrt merkt sich nur die **fahrzeugnr**. Kennzeichen und Modell stehen nur einmal in der Tabelle fahrzeug.",
+       "Das ist die Idee der Lerneinheit: Die Liste wird in **Tabellen** zerlegt. Die Fahrt speichert nur die **fahrzeugnr**; Kennzeichen und Modell stehen genau einmal in der Tabelle fahrzeug."
       ]
      },
      {
-      "x": "Für jeden Kunden eine eigene Datei anlegen.",
+      "x": "Das Kennzeichen ganz weglassen.",
       "k": [
-       "Dann liegen die Rechnungen in vielen Dateien. Auswertungen über alle Kunden werden schwer.",
-       "Dann sind die Rechnungen auf viele Dateien verteilt – Auswertungen über alle Kunden werden schwierig."
+       "Dann weiß niemand mehr, welches Fahrzeug gefahren ist.",
+       "Dann ist nicht mehr nachvollziehbar, welches Fahrzeug gefahren ist."
       ]
      },
      {
-      "x": "Die alten Zeilen löschen und nur die neueste behalten.",
+      "x": "Für jedes Fahrzeug eine eigene Datei mit allen Fahrten.",
       "k": [
-       "Dann gehen Rechnungen verloren. Die Buchhaltung braucht aber alle.",
-       "Dann gehen Rechnungen verloren – die Buchhaltung braucht aber alle."
+       "Dann stehen die Personen wieder in jeder Datei. Und eine Auswertung über alle Fahrzeuge wird schwer.",
+       "Dann stehen die Personendaten wieder mehrfach, und eine Auswertung über alle Fahrzeuge wird aufwendig."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Doppelt gespeicherte Daten heißen **Redundanz**. Sie führen zu Widersprüchen (**Inkonsistenz**). Die Lösung sind **Tabellen**: Jede Zeile hat einen **Primärschlüssel**, der sie eindeutig macht. Ein **Fremdschlüssel** zeigt auf eine Zeile in einer anderen Tabelle.",
-     "Ihre Idee „aufteilen, jede Angabe nur einmal, die Rechnung merkt sich nur die Kundennummer“: Doppelt gespeicherte Daten heißen **Redundanz** und führen zu Widersprüchen (**Inkonsistenz**). Die Lösung sind **Tabellen** (Relationen): Jede Zeile wird über einen **Primärschlüssel** eindeutig erkannt, ein **Fremdschlüssel** verweist auf eine Zeile einer anderen Tabelle."
+     "„Jedes Fahrzeug einmal, die Fahrt merkt sich nur die Nummer“ ist der Kern einer **Datenbank**. Die Angaben stehen in **Tabellen**. Jede Zeile hat einen **Primärschlüssel**, zum Beispiel die fahrzeugnr. Doppelt gespeicherte Angaben heißen **Redundanz**. Sie führen zu Widersprüchen.",
+     "Ihre Idee „jedes Fahrzeug einmal, die Fahrt merkt sich nur die Nummer“ ist der Kern einer **relationalen Datenbank**: Die Angaben stehen in **Tabellen**, jede Zeile wird durch einen **Primärschlüssel** (z. B. fahrzeugnr) eindeutig. Mehrfach gespeicherte Angaben heißen **Redundanz** – sie führen zu Anomalien und Widersprüchen (Inkonsistenz)."
     ]
    },
    "cdt": {
-    "code": "public class Kunde\n{\n    private int kundennr;\n    private String firma;\n    private String ort;\n}",
-    "q": "Welche Daten speichert diese Klasse? Welches Attribut identifiziert einen Kunden eindeutig?",
-    "a": "Kundennummer, Firma und Ort. Eindeutig ist die Kundennummer – in der Datenbank heißt das später Primärschlüssel."
+    "code": "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, l1);\nArtikel a2 = new Artikel(2004, \"Handscanner\", 12, l1);\nl1.setOrt(\"Gütersloh\");",
+    "q": "Wie viele Stellen ändern sich durch setOrt? Was hat das mit dem Fahrtenbuch zu tun?",
+    "a": "Nur eine – das Lieferant-Objekt l1. Beide Artikel verweisen darauf. Genau das will auch die Datenbank: Jede Angabe steht einmal, andere verweisen darauf."
    }
   },
   "12.2-E02": {
    "tls": [
-    "Die Liste ist zerlegt. Aber wie hängen die Teile zusammen? Herr Okafor will: Das ganze Team versteht den Aufbau, bevor jemand eine Tabelle anlegt. „Ich will auf einem Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“",
-    "Die Liste ist zerlegt – aber wie hängen die Teile zusammen? Herr Okafor möchte, dass das ganze Team den Aufbau versteht, bevor irgendjemand eine Tabelle anlegt: „Ich will auf einem einzigen Blatt sehen, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen.“"
+    "Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Der Plan heißt ER-Diagramm. Heute zeichnen Sie Mitarbeiter, Fahrt und Fahrzeug.",
+    "Das Fahrtenbuch ist in Tabellen zerlegt – doch wie hängen sie zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. Dieser Plan heißt **ER-Diagramm**. Heute modellieren Sie Mitarbeiter, Fahrt und Fahrzeug und bestimmen die Kardinalität 1:n."
    ],
    "frage": [
-    "Bevor gebaut wird, soll das Team den Aufbau verstehen. Wie zeigen wir auf einen Blick: Welche Dinge speichern wir? Welche Angaben haben sie? Wie hängen sie zusammen?",
-    "Bevor gebaut wird, soll das ganze Team den Aufbau der Datenbank auf einen Blick verstehen. Wie stellen wir dar, welche Dinge wir speichern, welche Angaben sie haben und wie sie zusammenhängen?"
+    "Wie zeichnet man den Plan einer Datenbank?",
+    "Wie stellt man dar, welche Daten es gibt und wie sie zusammenhängen?"
+   ],
+   "ideen": [
+    "Kästchen für die Dinge",
+    "Linien zwischen den Kästchen",
+    "an die Linie schreiben, wie viele"
    ],
    "weg": [
-    "Wir zeichnen ein ER-Diagramm mit Rechtecken, Ovalen und einer Raute.",
+    "Wir zeichnen ein ER-Diagramm mit Rechtecken, Ellipsen und einer Raute.",
     "Wir zeichnen ein ER-Diagramm in vier Schritten und bestimmen die Kardinalität mit zwei Fragen."
    ],
+   "fehler": {
+    "x": "So hat ein Teammitglied die Kardinalität eingetragen:",
+    "code": "Mitarbeiter  n ── unternimmt ── 1  Fahrt",
+    "q": "Was ist falsch?",
+    "a": "Die Kardinalitäten sind vertauscht. Ein Mitarbeiter unternimmt viele Fahrten – das n gehört zu Fahrt. Jede Fahrt hat genau einen Mitarbeiter – die 1 gehört zu Mitarbeiter."
+   },
    "kern": [
     "Ein ER-Diagramm zeigt Dinge, Eigenschaften und Beziehungen.",
-    "Das ER-Diagramm zeigt Entitätstypen (Rechteck), Attribute (Oval) und Beziehungen (Raute) mit Kardinalitäten wie 1:n.",
-    "Das ER-Modell beschreibt Entitätstypen, Attribute, Beziehungstypen und Kardinalitäten implementierungsunabhängig."
+    "Das ER-Diagramm zeigt Entitätstypen (Rechteck), Attribute (Ellipse) und Beziehungen (Raute) mit Kardinalitäten wie 1:n."
    ],
+   "praes": {
+    "1": "A3",
+    "2": "A4",
+    "3": "A6"
+   },
    "material": [
     {
      "typ": "notiz",
      "von": "Herrn Okafor",
      "text": [
-      "**Was wir wissen:**\n– Ein Kunde hat Kundennummer, Firma, PLZ und Ort.\n– Eine Rechnung hat Rechnungsnummer, Datum und Status.\n– Ein Kunde kann viele Rechnungen bekommen.\n– Jede Rechnung geht an genau einen Kunden.",
-      "**Fachliche Regeln:**\n– Ein Kunde wird beschrieben durch Kundennummer, Firma, PLZ und Ort.\n– Eine Rechnung hat Rechnungsnummer, Datum und Status.\n– Ein Kunde kann beliebig viele Rechnungen erhalten.\n– Jede Rechnung ist genau einem Kunden zugeordnet."
+      "**Was wir wissen:**\n– Ein Mitarbeiter hat persnr, Name und Abteilung.\n– Eine Fahrt hat fahrtnr, Datum, km und Zweck.\n– Ein Mitarbeiter unternimmt viele Fahrten.\n– Jede Fahrt unternimmt genau ein Mitarbeiter.",
+      "**Fachliche Regeln:**\n– Ein Mitarbeiter wird durch persnr, Name und Abteilung beschrieben.\n– Eine Fahrt hat fahrtnr, Datum, Kilometer und Zweck.\n– Ein Mitarbeiter kann beliebig viele Fahrten unternehmen.\n– Jede Fahrt wird von genau einem Mitarbeiter unternommen."
      ]
     }
    ],
    "erkunden": [
     "Welche Wörter in der Notiz sind „Dinge“? Welche sind Eigenschaften?",
-    "Welche Begriffe der Notiz beschreiben Dinge, welche ihre Eigenschaften, welche eine Beziehung?",
-    "Identifizieren Sie Entitätstypen, Attribute und Beziehungen in der Notiz."
+    "Welche Begriffe der Notiz beschreiben Dinge, welche ihre Eigenschaften, welche eine Beziehung?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Lesen Sie Herrn Okafors Notiz. Wie viele Rechnungen kann ein Kunde haben? Und wie viele Kunden hat eine Rechnung?",
-      "Lesen Sie Herrn Okafors Notiz. Wie viele Rechnungen kann ein Kunde haben – und wie viele Kunden eine Rechnung?"
+      "Herr Okafor will erst einen Plan zeichnen. Ein Kollege sagt: „Wir legen einfach los.“ Was ist das Risiko?",
+      "Herr Okafor möchte die Datenbank zuerst als Plan zeichnen. Ein Kollege will sofort Tabellen anlegen. Was ist das Risiko?"
      ],
      "opts": [
-      "Ein Kunde genau eine Rechnung, eine Rechnung genau einen Kunden.",
-      "Ein Kunde beliebig viele Rechnungen, eine Rechnung genau einen Kunden.",
-      "Ein Kunde keine Rechnung, eine Rechnung viele Kunden.",
-      "Beides beliebig viele."
+      "Es gibt keins. Tabellen kann man jederzeit ändern.",
+      [
+       "Man merkt erst spät, dass etwas fehlt oder falsch zusammenhängt. Dann sind schon Daten drin.",
+       "Fehler im Aufbau fallen erst auf, wenn schon Daten gespeichert sind – dann wird das Ändern aufwendig."
+      ],
+      "Ohne Plan ist die Datenbank langsamer.",
+      "Ohne Plan darf man keine Datenbank anlegen."
      ],
      "ok": 1,
      "fb": [
-      "Ein Kunde kann viele Rechnungen bekommen. Aber jede Rechnung gehört zu genau einem Kunden. Genau das muss der Plan zeigen.",
-      "Ein Kunde kann viele Rechnungen bekommen, aber jede Rechnung gehört zu genau einem Kunden. Diese „wie viele zu wie vielen“-Frage muss der Plan zeigen."
+      "Wie beim Hausbau: Ein Fehler im Plan kostet einen Radiergummi. Ein Fehler im fertigen Haus kostet viel mehr.",
+      "Wie beim Hausbau: Ein Fehler im Plan kostet einen Radiergummi, ein Fehler im fertigen Haus eine Baustelle."
      ]
     },
     "start": [
-     "Ich würde …, damit …",
-     "Man könnte zeichnen: …"
+     "Ich würde zuerst …, dann …",
+     "Auf dem Plan steht …"
     ],
     "anstoss": [
      [
-      "Wie zeichnet man einen Stammbaum oder ein Organigramm? Mit Kästen und Linien?",
-      "Wie zeichnet man einen Stammbaum oder ein Organigramm – womit stellt man Personen dar, womit ihre Verbindungen?"
+      "In 12.1 haben Sie vor dem Programmieren ein Klassendiagramm gezeichnet. Was stand darauf?",
+      "In 12.1 stand vor dem Programmieren das Klassendiagramm. Welche Bausteine hatte es?"
      ],
      [
-      "Welche Wörter in der Notiz sind „Dinge“? Welche beschreiben die Dinge? Welche verbinden sie?",
-      "Welche Wörter in der Notiz sind „Dinge“, welche beschreiben sie, und welche verbinden sie miteinander?"
+      "Welche Nomen und welche Verben kommen in Herrn Okafors Notiz vor?",
+      "Achten Sie in Herrn Okafors Notiz auf Nomen und Verben."
      ]
     ],
     "ideen": [
      {
-      "x": "Alles in einem langen Text beschreiben.",
+      "x": "Eine Liste aller Spalten untereinander schreiben.",
       "k": [
-       "Geht. Aber niemand sieht auf einen Blick, wie die Teile zusammenhängen.",
-       "Geht, aber niemand sieht auf einen Blick, wie die Teile zusammenhängen."
+       "Dann sieht man nicht, was zusammengehört und wie die Dinge verbunden sind.",
+       "Eine Spaltenliste zeigt weder, was zusammengehört, noch wie die Dinge verbunden sind."
       ]
      },
      {
       "x": [
-       "Eine Zeichnung: Kästen für die Dinge, daran ihre Angaben, Linien für die Zusammenhänge. An die Linie schreibt man „1“ und „viele“.",
-       "Eine Zeichnung: Kästen für die Dinge, daran ihre Angaben, Linien für die Zusammenhänge – mit „1“ und „viele“ an der Linie."
+       "Die Dinge als Kästen zeichnen, ihre Eigenschaften daran schreiben und die Kästen mit Linien verbinden.",
+       "Die Dinge als Kästen zeichnen, ihre Eigenschaften anhängen und die Kästen mit beschrifteten Linien verbinden."
       ],
       "k": [
-       "Das ist die Idee der Stunde: das **ER-Diagramm**. Rechtecke = **Entitätstypen**, Ovale = **Attribute**, Raute = **Beziehung**, dazu 1:n.",
-       "Das ist die Idee der Stunde: das **ER-Diagramm**. Rechtecke = **Entitätstypen**, Ovale = **Attribute**, Raute = **Beziehung**, dazu die **Kardinalität** 1:n."
+       "Das ist die Idee der Lerneinheit: ein **ER-Diagramm**. Rechtecke für Entitätstypen, Ellipsen für Attribute, Rauten für Beziehungen.",
+       "Das ist die Idee der Lerneinheit: ein **ER-Diagramm** mit Rechtecken (Entitätstypen), Ellipsen (Attribute) und Rauten (Beziehungen) samt Kardinalitäten."
       ]
      },
      {
-      "x": "Gleich die Tabellen in der Datenbank anlegen und ausprobieren.",
+      "x": "Gleich ein paar Beispieldaten eintippen.",
       "k": [
-       "Fehler im Aufbau merkt man dann erst spät. Dann muss man Tabellen wieder umbauen.",
-       "Fehler im Aufbau merkt man dann erst spät – und muss Tabellen wieder umbauen."
+       "Beispieldaten helfen beim Prüfen. Einen Plan ersetzen sie nicht.",
+       "Beispieldaten helfen beim Prüfen, ersetzen aber keinen Plan."
       ]
      },
      {
-      "x": "Eine einzige Tabelle mit allen Spalten aufmalen.",
+      "x": "Den Plan als Fließtext schreiben.",
       "k": [
-       "Das wäre wieder die alte Liste mit allen Doppelungen.",
-       "Das wäre wieder die alte Liste mit allen Doppelungen."
+       "Ein Text ist schwer zu überblicken. Ein Bild zeigt die Zusammenhänge schneller.",
+       "Ein Fließtext ist schwer zu überblicken; eine Grafik zeigt Zusammenhänge auf einen Blick."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Kästen, Angaben, Linien mit 1 und viele“ heißt **ER-Diagramm**. Rechteck = **Entitätstyp** (Kunde, Rechnung). Oval = **Attribut**. Raute = **Beziehung**. An der Linie steht die **Kardinalität**: 1 Kunde – n Rechnungen (1:n). Der Schlüssel wird unterstrichen.",
-     "Ihre Idee „Kästen, Angaben, Linien mit 1 und viele“ heißt **ER-Diagramm** (Entity-Relationship). Rechteck = **Entitätstyp** (Kunde, Rechnung), Oval = **Attribut**, Raute = **Beziehung**, an der Linie die **Kardinalität**: 1 Kunde – n Rechnungen (1:n). Der Schlüssel wird unterstrichen."
+     "„Kästen für Dinge, Linien für Beziehungen“ heißt **ER-Diagramm**. Ein **Entitätstyp** ist ein Rechteck, ein **Attribut** eine Ellipse, eine **Beziehung** eine Raute. An die Linien schreibt man, wie viele: die **Kardinalität**, zum Beispiel 1 und n.",
+     "Ihre Idee „Kästen für die Dinge, Linien für die Beziehungen“ heißt **ER-Diagramm** (Entity-Relationship). **Entitätstypen** sind Rechtecke, **Attribute** Ellipsen, **Beziehungen** Rauten. An den Linienenden steht die **Kardinalität**, etwa 1 und n."
     ]
    },
    "cdt": {
-    "code": "rechnungsnr | firma                 | ort\n1001        | Bäckerei Schmitz | Köln\n1003        | Bäckerei Schmitz | Bonn",
-    "q": "Was ist hier das Problem? Nennen Sie die Fachbegriffe.",
-    "a": "Derselbe Kunde steht zweimal da (Redundanz), und die Orte widersprechen sich (Inkonsistenz)."
+    "code": "public class Artikel\n{\n    private int nummer;\n    private String bezeichnung;\n    private Lieferant lieferant;\n}",
+    "q": "Was davon wäre im ER-Diagramm ein Entitätstyp, was ein Attribut, was eine Beziehung?",
+    "a": "Artikel (und Lieferant) sind Entitätstypen, nummer und bezeichnung Attribute. Das Attribut lieferant ist die Beziehung zwischen Artikel und Lieferant."
    }
   },
   "12.2-E03": {
    "tls": [
-    "Herr Okafor zeigt auf Rechnung 1001. Darauf stehen zwei Artikel. Und den Barcode-Scanner gibt es auf vielen Rechnungen. „Wie zeichnen wir das?“, fragt er. Heute lernen Sie die Beziehung n:m kennen.",
-    "Herr Okafor zeigt auf Rechnung 1001: Kassensystem und Schulung stehen darauf. Gleichzeitig taucht der Barcode-Scanner auf vielen verschiedenen Rechnungen auf. „Wie bilden wir das im Modell ab – und wo speichern wir, wie viele Stück verkauft wurden?“ Heute vervollständigen Sie das ER-Modell der wheresoft GmbH.",
-    "Rechnung und Artikel stehen in einer n:m-Beziehung; die Menge ist ein Attribut der Beziehung. Heute wird das ER-Modell vervollständigt."
+    "Herr Schröder fragt: „Wer darf eigentlich welches Fahrzeug fahren?“ Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Heute lernen Sie die Beziehung n:m kennen.",
+    "„Wer darf eigentlich welches Fahrzeug fahren – und seit wann?“, fragt Herr Schröder. Sabine Krüger darf zwei Fahrzeuge fahren, den Transporter dürfen zwei Personen fahren. Mit 1:n lässt sich das nicht darstellen. Heute unterscheiden Sie 1:1, 1:n und n:m und lernen das Beziehungsattribut kennen."
    ],
    "frage": [
-    "Auf einer Rechnung stehen mehrere Artikel. Ein Artikel steht auf vielen Rechnungen. Wie zeigt das der Plan? Und wo steht, wie viele Stück verkauft wurden?",
-    "Auf einer Rechnung stehen mehrere Artikel, und ein Artikel steht auf vielen Rechnungen. Wie bilden wir das im Plan ab – und wo hält der Plan fest, wie viele Stück verkauft wurden?"
+    "Wie zeichnet man „viele zu viele“?",
+    "Wie modelliert man eine Beziehung, bei der in beide Richtungen „viele“ gilt – und wohin gehört eine Angabe, die von beiden abhängt?"
+   ],
+   "ideen": [
+    "in beide Richtungen „viele“",
+    "das Datum gehört zu beiden zusammen",
+    "eine eigene Liste der Berechtigungen"
    ],
    "weg": [
-    "Wir lernen 1:1, 1:n und n:m und schreiben die Menge an die Beziehung.",
-    "Wir unterscheiden 1:1, 1:n und n:m, setzen die Menge als Attribut an die Beziehung und vervollständigen das ER-Modell."
+    "Wir bestimmen die Kardinalität mit zwei Fragen und hängen „seit“ an die Raute.",
+    "Wir unterscheiden 1:1, 1:n und n:m mit zwei Fragen, zeichnen das Gesamtmodell des Fuhrparks und modellieren „seit“ als Beziehungsattribut."
    ],
+   "fehler": {
+    "x": "So hat ein Teammitglied „seit“ modelliert:",
+    "code": "Mitarbeiter (persnr, name, abteilung, seit)",
+    "q": "Warum passt „seit“ hier nicht?",
+    "a": "Sabine Krüger darf zwei Fahrzeuge fahren – eventuell seit verschiedenen Tagen. Beim Mitarbeiter ist aber nur ein Datum möglich. „seit“ hängt von Mitarbeiter **und** Fahrzeug ab und gehört an die Beziehung."
+   },
    "kern": [
-    "Rechnung und Artikel: viele zu viele (n:m). Die Menge gehört zur Beziehung.",
-    "Zwischen Rechnung und Artikel besteht eine n:m-Beziehung. Die Menge ist ein Attribut der Beziehung, weil sie weder nur zur Rechnung noch nur zum Artikel gehört.",
-    "n:m-Beziehungen verknüpfen beliebig viele Entitäten beider Seiten; Attribute, die von beiden abhängen, sind Beziehungsattribute."
+    "Es gibt 1:1, 1:n und n:m. Zwei Fragen zeigen, welche es ist.",
+    "Die Kardinalität (1:1, 1:n, n:m) ergibt sich aus zwei Fragen in beide Richtungen. Angaben, die von beiden Seiten abhängen, sind Beziehungsattribute."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A3",
+    "3": "A6"
+   },
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Rechnungspositionen (Auszug)",
+     "titel": "Fahrberechtigungen (von Hand notiert)",
      "head": [
-      "**rechnungsnr**",
-      "**artikel**",
-      "**menge**"
+      "**Mitarbeiter**",
+      "**darf fahren**",
+      "**seit**"
      ],
      "rows": [
       [
-       "1001",
-       "Kassensystem Start",
-       "1"
+       "Sabine Krüger",
+       "VW ID.3",
+       "01.03.2025"
       ],
       [
-       "1001",
-       "Schulung (1 Tag)",
-       "2"
+       "Sabine Krüger",
+       "Škoda Octavia",
+       "01.03.2025"
       ],
       [
-       "1002",
-       "Barcode-Scanner",
-       "3"
+       "Murat Aydın",
+       "Ford Transit",
+       "15.06.2024"
       ],
       [
-       "1004",
-       "Barcode-Scanner",
-       "1"
+       "Lena Vogt",
+       "VW ID.3",
+       "01.09.2026"
       ],
       [
-       "1006",
-       "Barcode-Scanner",
-       "2"
+       "Paul Richter",
+       "Ford Transit",
+       "10.10.2026"
       ]
      ]
     }
    ],
    "erkunden": [
-    "Kann eine Rechnung mehrere Artikel haben? Kann ein Artikel auf mehreren Rechnungen stehen?",
-    "Kann eine Rechnung mehrere Artikel haben, kann ein Artikel auf mehreren Rechnungen stehen? Und wozu gehört die Menge – zur Rechnung, zum Artikel oder zu beidem?",
-    "Bestimmen Sie die Kardinalität zwischen Rechnung und Artikel und ordnen Sie das Attribut menge zu."
+    "Wie viele Fahrzeuge darf eine Person fahren? Wie viele Personen ein Fahrzeug?",
+    "Bestimmen Sie für Mitarbeiter und Fahrzeug beide Richtungen: Wie viele … je …? Wohin gehört das Datum „seit“?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Rechnung 1002 enthält 3 Barcode-Scanner. Wozu gehört die Angabe „3 Stück“?",
-      "Rechnung 1002 enthält 3 Barcode-Scanner. Wozu gehört die Angabe „3 Stück“?"
+      "Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Passt das in 1:n?",
+      "Sabine Krüger darf zwei Fahrzeuge fahren, und den Transporter dürfen zwei Personen fahren. Lässt sich das als 1:n darstellen?"
      ],
      "opts": [
-      "nur zum Artikel Barcode-Scanner",
-      "nur zur Rechnung 1002",
-      "zur Verbindung von Rechnung 1002 und Barcode-Scanner",
-      "zum Kunden"
+      "Ja, mit dem n beim Fahrzeug.",
+      "Ja, mit dem n beim Mitarbeiter.",
+      [
+       "Nein. In beide Richtungen gibt es „viele“.",
+       "Nein – in beide Richtungen gilt „viele“."
+      ],
+      "Nein, das lässt sich gar nicht speichern."
      ],
      "ok": 2,
      "fb": [
-      "Die 3 gilt nur für den Scanner auf genau dieser Rechnung. Auf Rechnung 1004 ist es 1 Stück. Die Menge gehört also zu beiden zusammen.",
-      "Die 3 gilt nur für den Scanner auf genau dieser Rechnung – auf Rechnung 1004 ist es 1 Stück. Die Menge gehört also zu beiden zusammen."
+      "Bei 1:n ist eine Seite immer „genau eins“. Hier ist es in beide Richtungen „viele“.",
+      "Bei 1:n ist eine Seite immer „genau eins“. Hier gilt in beide Richtungen „viele“ – das ist eine neue Art von Beziehung."
      ]
     },
     "start": [
-     "Ich würde …, damit …",
-     "Die Menge gehört …, weil …"
+     "Ich würde …, weil …",
+     "In beide Richtungen …"
     ],
     "anstoss": [
      [
-      "Ein Stundenplan: Eine Klasse hat viele Lehrkräfte. Eine Lehrkraft hat viele Klassen. Wo steht, welches Fach?",
-      "Denken Sie an einen Stundenplan: Eine Klasse hat viele Lehrkräfte, eine Lehrkraft viele Klassen. Wo steht dann, welches Fach unterrichtet wird?"
+      "Denken Sie an Schüler und Kurse in der Schule. Wie viele in jede Richtung?",
+      "Denken Sie an Lernende und Kurse: Wie viele Kurse hat eine Person, wie viele Personen ein Kurs?"
      ],
      [
-      "Wie viele Artikel kann eine Rechnung haben? Auf wie vielen Rechnungen kann ein Artikel stehen?",
-      "Wie viele Artikel kann eine Rechnung haben – und auf wie vielen Rechnungen kann ein Artikel stehen?"
+      "Das Datum „seit“: Gehört es zur Person, zum Fahrzeug – oder zu beiden zusammen?",
+      "Wovon hängt das Datum „seit“ ab – von der Person, vom Fahrzeug oder von beiden zusammen?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die Menge als Angabe des Artikels speichern.",
+      "x": "Zwei 1:n-Beziehungen zeichnen, eine in jede Richtung.",
       "k": [
-       "Dann hätte der Scanner überall dieselbe Menge. Auf 1002 sind es aber 3, auf 1004 nur 1.",
-       "Dann hätte der Barcode-Scanner überall dieselbe Menge – auf 1002 sind es aber 3, auf 1004 nur 1."
+       "Dann steht dieselbe Information zweimal da. Das ist schon wieder Redundanz.",
+       "Dann wäre dieselbe Information doppelt modelliert – wieder Redundanz."
       ]
      },
      {
       "x": [
-       "Rechnung und Artikel als „viele zu viele“ verbinden. Die Menge kommt an diese Verbindung.",
-       "Die Verbindung zwischen Rechnung und Artikel als „viele zu viele“ zeichnen und die Menge an diese Verbindung schreiben."
+       "Eine Beziehung mit „viele“ auf beiden Seiten. Das Datum hängt an der Beziehung.",
+       "Eine Beziehung mit „viele“ auf beiden Seiten zeichnen und das Datum an die Beziehung hängen."
       ],
       "k": [
-       "Das ist die Idee der Stunde: eine **n:m-Beziehung** mit dem **Beziehungsattribut** menge.",
-       "Das ist die Idee der Stunde: eine **n:m-Beziehung** mit dem **Beziehungsattribut** menge."
+       "Das ist die Idee der Lerneinheit: eine **n:m-Beziehung** mit dem **Beziehungsattribut** „seit“.",
+       "Das ist die Idee der Lerneinheit: eine **n:m-Beziehung** mit dem **Beziehungsattribut** „seit“."
       ]
      },
      {
-      "x": "In der Rechnung Spalten artikel1, artikel2, artikel3 vorsehen.",
+      "x": "Beim Mitarbeiter eine Spalte „darf fahren“ mit allen Fahrzeugen.",
       "k": [
-       "Was ist bei vier Artikeln? Und viele Felder bleiben leer.",
-       "Und bei vier Artikeln? Außerdem bleiben viele Felder leer."
+       "Dann stehen mehrere Werte in einem Feld. Damit kann eine Datenbank nicht arbeiten.",
+       "Dann stünden mehrere Werte in einem Feld – damit kann eine Datenbank weder suchen noch zählen."
       ]
      },
      {
-      "x": "Die Menge als Angabe der Rechnung speichern.",
+      "x": "„seit“ beim Fahrzeug speichern.",
       "k": [
-       "Eine Rechnung hat mehrere Artikel mit verschiedenen Mengen. Eine Zahl reicht nicht.",
-       "Eine Rechnung hat mehrere Artikel mit verschiedenen Mengen – eine einzige Zahl reicht nicht."
+       "Murat Aydın und Paul Richter dürfen den Transporter seit verschiedenen Tagen fahren. Beim Fahrzeug passt nur ein Datum.",
+       "Für den Transporter gelten bei Murat Aydın und Paul Richter verschiedene Daten – beim Fahrzeug ist aber nur eines möglich."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "„Viele zu viele, die Menge an die Verbindung“ heißt **n:m-Beziehung** mit **Beziehungsattribut**. Eine Rechnung enthält n Artikel. Ein Artikel steht auf m Rechnungen. Die Menge hängt von beiden ab. Darum steht sie an der Raute.",
-     "Ihre Idee „viele zu viele, die Menge an die Verbindung“ heißt **n:m-Beziehung** mit **Beziehungsattribut**: Eine Rechnung enthält n Artikel, ein Artikel steht auf m Rechnungen. Die Menge hängt von beiden ab und steht deshalb an der Raute."
+     "„Viele auf beiden Seiten“ heißt **n:m**. Es gibt drei Arten: **1:1**, **1:n** und **n:m**. Eine Angabe, die zu beiden Seiten zusammen gehört, ist ein **Beziehungsattribut**. Man zeichnet es an die Raute.",
+     "Ihre Idee „viele auf beiden Seiten“ heißt **n:m-Beziehung**. Zusammen mit **1:1** und **1:n** gibt es drei Grundformen der Kardinalität. Eine Angabe, die von beiden Seiten gemeinsam abhängt, ist ein **Beziehungsattribut** und wird an die Raute gezeichnet."
     ]
    },
    "cdt": {
-    "code": "Kunde (1) ─── erhält ─── (n) Rechnung",
-    "q": "Lesen Sie die Kardinalität in beide Richtungen.",
-    "a": "Ein Kunde erhält viele Rechnungen. Eine Rechnung geht an genau einen Kunden."
+    "code": "ArrayList<Artikel> liste = new ArrayList<Artikel>();\nliste.add(a1);\nliste.add(a2);",
+    "q": "Ein Lager hat viele Artikel. Welche Kardinalität hätte Lager – Artikel, wenn jeder Artikel in genau einem Lager liegt?",
+    "a": "1:n – ein Lager hat viele Artikel, jeder Artikel liegt in genau einem Lager. In Java steht dafür die ArrayList im Lager."
    }
   },
   "12.2-E04": {
    "tls": [
-    "Das ER-Modell ist fertig. Aber ein Datenbanksystem kennt keine Rauten und Ovale. Es kennt nur Tabellen. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Jede Linie im Bild soll auch in den Tabellen erhalten bleiben.“",
-    "Das ER-Modell ist fertig – doch ein Datenbanksystem kennt keine Rauten und Ovale, sondern nur **Tabellen**. „Wie wird aus unserer Zeichnung eine Datenbank?“, fragt Herr Okafor. „Und zwar so, dass jede Linie im Bild auch in den Tabellen erhalten bleibt.“"
+    "Das ER-Modell ist fertig. Aber die Datenbank kennt keine Rauten, nur Tabellen. Herr Okafor fragt: „Wo kommt ‚seit‘ hin?“ Heute machen Sie aus dem Plan Tabellen.",
+    "Das ER-Modell des Fuhrparks steht. Eine Datenbank speichert aber keine Rechtecke und Rauten, sondern nur Tabellen. „Wo landet eigentlich ‚seit‘?“, fragt Herr Okafor. Heute überführen Sie das ER-Modell mit drei Regeln in ein Relationenmodell."
    ],
    "frage": [
-    "Eine Datenbank kennt nur Tabellen. Wie werden aus der Zeichnung Tabellen? Und kein Zusammenhang darf verloren gehen.",
-    "Ein Datenbanksystem kennt nur Tabellen. Wie wird aus Rechtecken, Ovalen und Rauten ein Satz von Tabellen – ohne dass ein Zusammenhang verloren geht?"
+    "Wie wird aus dem ER-Modell eine Tabelle?",
+    "Nach welchen Regeln wird ein ER-Modell in Tabellen mit Primär- und Fremdschlüsseln überführt?"
+   ],
+   "ideen": [
+    "jedes Rechteck eine Tabelle",
+    "die Nummer der anderen Tabelle mitspeichern",
+    "für „darf fahren“ eine eigene Tabelle"
    ],
    "weg": [
-    "Wir benutzen drei Regeln.",
-    "Wir wenden drei Regeln an: Entitätstyp → Tabelle, 1:n → Fremdschlüssel auf der n-Seite, n:m → eigene Tabelle."
+    "Wir wenden drei Regeln an: Entitätstyp, 1:n, n:m.",
+    "Wir wenden drei Regeln an (Entitätstyp → Tabelle, 1:n → Fremdschlüssel auf der n-Seite, n:m → eigene Tabelle) und schlagen über Fremdschlüssel nach."
    ],
+   "fehler": {
+    "x": "So hat ein Teammitglied die Beziehung Fahrt – Fahrzeug umgesetzt:",
+    "code": "fahrzeug (fahrzeugnr, kennzeichen, modell, ↑fahrtnr)",
+    "q": "Was ist falsch?",
+    "a": "Der Fremdschlüssel steht auf der 1-Seite. Ein Fahrzeug hat viele Fahrten – in eine Spalte passt nur eine fahrtnr. Richtig: fahrzeugnr als Fremdschlüssel in fahrt."
+   },
    "kern": [
-    "Jedes Ding wird eine Tabelle. Bei 1:n kommt ein Fremdschlüssel dazu. n:m wird eine eigene Tabelle.",
-    "Regel 1: Jeder Entitätstyp wird eine Tabelle. Regel 2: Bei 1:n wandert der Primärschlüssel der 1-Seite als Fremdschlüssel zur n-Seite. Regel 3: Eine n:m-Beziehung wird eine eigene Tabelle mit zusammengesetztem Schlüssel.",
-    "Abbildungsregeln: Entitätstypen werden Relationen; 1:n über Fremdschlüssel auf der n-Seite; n:m über eine Zwischenrelation mit zusammengesetztem Primärschlüssel."
+    "Jeder Entitätstyp wird eine Tabelle. Bei 1:n geht der Fremdschlüssel zu den Vielen. n:m bekommt eine eigene Tabelle.",
+    "Drei Regeln: Entitätstyp → Tabelle mit Primärschlüssel; 1:n → Fremdschlüssel auf der n-Seite; n:m → eigene Tabelle mit beiden Schlüsseln und den Beziehungsattributen."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A3",
+    "3": "A6"
+   },
+   "material": [],
    "erkunden": [
-    "Was wird aus einem Rechteck? Was wird aus der Raute zwischen Rechnung und Artikel?",
-    "Überlegen Sie: Was wird aus einem Entitätstyp, was aus einer 1:n-, was aus einer n:m-Beziehung?",
-    "Formulieren Sie Hypothesen zur Abbildung von Entitätstypen sowie 1:n- und n:m-Beziehungen."
+    "Welche Teile hat das ER-Modell? Was davon könnte eine Tabelle werden?",
+    "Welche Elemente enthält das ER-Modell, und wie könnten sie in Tabellen abgebildet werden?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "Rechnung und Artikel sind n:m verbunden. Ein Kollege schreibt die artikelnr in die Tabelle rechnung. Was passiert bei Rechnung 1001 mit drei Artikeln?",
-      "Rechnung und Artikel stehen in einer n:m-Beziehung. Ein Kollege speichert die artikelnr in der Tabelle rechnung. Was passiert bei Rechnung 1001 mit drei Artikeln?"
+      "Die Datenbank kennt nur Tabellen. Wohin kommt das Datum „seit“ aus der Raute „darf fahren“?",
+      "Eine Datenbank speichert nur Tabellen. Wohin kommt das Beziehungsattribut „seit“ aus der Raute „darf fahren“?"
      ],
      "opts": [
-      "Alles passt in eine Zeile.",
+      "In die Tabelle mitarbeiter.",
+      "In die Tabelle fahrzeug.",
       [
-       "Es passt nur ein Artikel pro Rechnung. Oder die Rechnung steht dreimal da.",
-       "Es passt nur ein Artikel pro Rechnung – oder die Rechnung steht dreimal da."
+       "In eine eigene Tabelle für die Beziehung.",
+       "In eine eigene Tabelle für die Beziehung."
       ],
-      "Der Artikel wird gelöscht.",
-      "Die Datenbank erweitert die Spalte selbst."
+      "Es fällt weg."
      ],
-     "ok": 1,
+     "ok": 2,
      "fb": [
-      "In ein Feld passt nur ein Wert. Für drei Artikel braucht man drei Zeilen. Dann steht die Rechnung wieder mehrmals da. Für n:m reicht ein Fremdschlüssel nicht.",
-      "In ein Feld passt nur ein Wert. Für drei Artikel bräuchte man drei Zeilen – dann stünde die Rechnung wieder mehrfach da. Für n:m reicht ein Fremdschlüssel nicht."
+      "„seit“ hängt von Mitarbeiter und Fahrzeug zusammen ab. Es braucht eine eigene Tabelle mit beiden Nummern.",
+      "„seit“ hängt von Mitarbeiter und Fahrzeug gemeinsam ab. Dafür braucht es eine eigene Tabelle, in der beide Nummern stehen."
      ]
     },
     "start": [
-     "Ich würde …, damit …",
-     "Aus jedem … wird …"
+     "Aus jedem … wird …",
+     "Die Fahrt merkt sich …"
     ],
     "anstoss": [
      [
-      "Bei 1:n: Wo merkt man sich die Verbindung besser? Beim einen Kunden oder bei jeder seiner Rechnungen?",
-      "Bei 1:n: Wo merkt man sich die Verbindung besser – beim einen Kunden oder bei jeder seiner Rechnungen?"
+      "In E01 hat die Fahrt die fahrzeugnr bekommen. Warum gerade die Fahrt und nicht das Fahrzeug?",
+      "In E01 hat die Tabelle fahrt die fahrzeugnr erhalten. Warum die Fahrt – und nicht umgekehrt?"
      ],
      [
-      "Die Verbindung hat selbst eine Angabe: die Menge. Wo könnte sie wohnen?",
-      "Wenn eine Verbindung selbst eine Angabe hat (die Menge): Wo könnte sie „wohnen“?"
+      "Wie viele Fahrzeugnummern passen in eine Spalte einer Zeile?",
+      "Wie viele Werte passen in ein Feld einer Zeile?"
      ]
     ],
     "ideen": [
      {
-      "x": "Alles wieder in eine Tabelle schreiben.",
+      "x": "Alles in eine große Tabelle.",
       "k": [
-       "Dann sind die Doppelungen zurück. Genau die wollten wir loswerden.",
-       "Dann ist die Redundanz zurück – genau die wollten wir loswerden."
+       "Das ist wieder das Fahrtenbuch – mit allen Problemen.",
+       "Das wäre wieder das Fahrtenbuch – mit Redundanz und Anomalien."
       ]
      },
      {
       "x": [
-       "Aus jedem Rechteck eine Tabelle machen. Bei 1:n die Nummer der 1-Seite in die n-Seite schreiben. Für n:m eine eigene Tabelle dazwischen anlegen.",
-       "Aus jedem Rechteck eine Tabelle machen; bei 1:n die Nummer der 1-Seite in die n-Seite schreiben; für n:m eine eigene Tabelle dazwischen anlegen."
+       "Jedes Rechteck wird eine Tabelle. Die Nummer der anderen Seite kommt dorthin, wo es viele gibt. Für n:m gibt es eine eigene Tabelle.",
+       "Jedes Rechteck wird eine Tabelle; die Nummer der anderen Seite kommt auf die Seite mit „viele“; für n:m entsteht eine eigene Tabelle."
       ],
       "k": [
-       "Das ist die Idee der Stunde: die drei **Abbildungsregeln** ins **Relationenmodell**, mit **Fremdschlüsseln** und der Zwischentabelle rechnungsposition.",
-       "Das ist die Idee der Stunde: die drei **Abbildungsregeln** ins **Relationenmodell**, mit **Fremdschlüsseln** und der Zwischentabelle rechnungsposition."
+       "Das ist die Idee der Lerneinheit: die **drei Regeln** vom ER-Modell zum **Relationenmodell**.",
+       "Das ist die Idee der Lerneinheit: die **drei Regeln** vom ER-Modell zum **Relationenmodell**."
       ]
      },
      {
-      "x": "Bei 1:n die Rechnungsnummern beim Kunden speichern.",
+      "x": "Beim Fahrzeug eine Spalte mit allen Fahrtnummern.",
       "k": [
-       "Ein Kunde hat viele Rechnungen. Mehrere Nummern passen nicht in ein Feld. Der Fremdschlüssel gehört auf die n-Seite.",
-       "Ein Kunde hat viele Rechnungen – mehrere Nummern passen nicht in ein Feld. Der Fremdschlüssel gehört auf die n-Seite."
+       "Dann stehen viele Werte in einem Feld. Das klappt nicht.",
+       "Dann stünden viele Werte in einem Feld – das widerspricht dem Tabellenprinzip."
       ]
      },
      {
-      "x": "Für jede Beziehung immer eine eigene Tabelle.",
+      "x": "Die Rauten als eigene Spalten speichern.",
       "k": [
-       "Bei 1:n ist das nicht nötig. Ein Fremdschlüssel reicht. Eigene Tabellen braucht man für n:m.",
-       "Bei 1:n ist das unnötig – ein Fremdschlüssel reicht. Eigene Tabellen braucht man für n:m."
+       "Eine Raute ist keine Angabe, sondern eine Verbindung. Verbunden wird über Nummern.",
+       "Eine Raute ist keine Angabe, sondern eine Verbindung – umgesetzt wird sie über Schlüssel."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Aus Ihrer Idee werden drei Regeln: 1. Jeder **Entitätstyp** wird eine Tabelle. 2. Bei **1:n** kommt der Schlüssel der 1-Seite als **Fremdschlüssel** in die n-Seite (kundennr in rechnung). 3. Eine **n:m**-Beziehung wird eine eigene Tabelle (rechnungsposition). Ihr Schlüssel besteht aus beiden Fremdschlüsseln. Die Menge kommt mit hinein.",
-     "Ihre Idee wird zu drei Regeln: 1. Jeder **Entitätstyp** wird eine Tabelle. 2. Bei **1:n** wandert der Primärschlüssel der 1-Seite als **Fremdschlüssel** in die n-Seite (kundennr in rechnung). 3. Eine **n:m**-Beziehung wird eine eigene Tabelle (rechnungsposition) mit **zusammengesetztem Primärschlüssel** aus beiden Fremdschlüsseln – das Beziehungsattribut menge kommt mit hinein."
+     "Die Tabellenschreibweise heißt **Relationenmodell**. Drei Regeln: Jeder Entitätstyp wird eine Tabelle. Bei 1:n kommt der **Fremdschlüssel** auf die n-Seite. Bei n:m gibt es eine eigene Tabelle mit beiden Schlüsseln.",
+     "Ihre Regeln heißen in der Fachsprache: Überführung in das **Relationenmodell**. (1) Entitätstyp → Tabelle mit Primärschlüssel. (2) 1:n → **Fremdschlüssel** auf der n-Seite. (3) n:m → eigene Tabelle mit beiden Schlüsseln als zusammengesetztem Primärschlüssel und den Beziehungsattributen."
     ]
    },
    "cdt": {
-    "code": "Rechnung (n) ─── enthält ─── (m) Artikel\nBeziehungsattribut: menge",
-    "q": "Warum ist die Menge ein Attribut der Beziehung?",
-    "a": "Die Menge hängt davon ab, welcher Artikel auf welcher Rechnung steht. Sie gehört weder nur zur Rechnung noch nur zum Artikel."
+    "code": "Artikel a = lager.suche(2004);\nSystem.out.println(a.getLieferant().getOrt());",
+    "q": "Über welchen Weg kommt das Programm an den Ort des Lieferanten?",
+    "a": "suche liefert den Artikel, getLieferant() den verknüpften Lieferanten, getOrt() dessen Ort. In der Datenbank geht das genauso über den Fremdschlüssel."
    }
   },
   "12.2-E05": {
    "tls": [
-    "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben. „Dann sieht man alles auf einen Blick“, sagt er. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“",
-    "Ein Praktikant hat alle Rechnungsdaten in eine einzige große Tabelle geschrieben – „damit man alles auf einen Blick sieht“. In der Spalte artikel stehen ganze Sätze. Herr Okafor schüttelt den Kopf: „So kommt mir keine Tabelle in die Datenbank. Wir prüfen sie Schritt für Schritt.“"
+    "Die Werkstatt schickt alle Aufträge in einer Liste. Der Ölwechsel steht zweimal mit Preis drin. Jetzt wird er teurer. Heute bringen Sie die Liste Schritt für Schritt in Ordnung.",
+    "Die Kfz-Service Brandt GmbH schickt alle Werkstattaufträge in einer einzigen Liste – mehrere Leistungen in einem Feld, Preise und Fahrzeugdaten mehrfach. Ausgerechnet jetzt wird der Ölwechsel teurer. Heute normalisieren Sie die Liste schrittweise bis zur 3. Normalform."
    ],
    "frage": [
-    "Die Tabelle des Praktikanten sieht übersichtlich aus. Aber taugt sie für die Datenbank? Wie prüft man eine Tabelle Schritt für Schritt? Und wie macht man sie besser?",
-    "Die Tabelle des Praktikanten sieht übersichtlich aus – aber taugt sie für die Datenbank? Wie prüft man eine Tabelle Schritt für Schritt, und wie bringt man sie in Ordnung?"
+    "Wie bringt man die Liste Schritt für Schritt in Ordnung?",
+    "Wie prüft man eine Tabelle systematisch und zerlegt sie, bis keine vermeidbare Redundanz mehr bleibt?"
+   ],
+   "ideen": [
+    "eine Zeile pro Leistung",
+    "Preise nur einmal speichern",
+    "Fahrzeugdaten wieder in die Tabelle fahrzeug"
    ],
    "weg": [
-    "Wir prüfen die Tabelle mit drei Normalformen.",
-    "Wir prüfen die Tabelle Stufe für Stufe: 1NF (ein Wert pro Feld), 2NF (alles hängt vom ganzen Schlüssel ab), 3NF (nichts hängt von einem Nichtschlüssel ab)."
+    "Wir gehen drei Prüffragen durch: 1., 2. und 3. Normalform.",
+    "Wir prüfen mit den Fragen der 1., 2. und 3. Normalform und zerlegen die Liste in auftrag, leistung, auftragsposition und fahrzeug."
    ],
+   "fehler": {
+    "x": "So hat ein Teammitglied die Positionen gespeichert:",
+    "code": "leistung (leistungsnr, bezeichnung, preis, menge)",
+    "q": "Was ist falsch?",
+    "a": "Die Menge hängt nicht nur von der Leistung ab, sondern auch vom Auftrag (Wie oft in **diesem** Auftrag?). Sie gehört in auftragsposition (↑auftragsnr, ↑leistungsnr, menge)."
+   },
    "kern": [
-    "1NF: ein Wert pro Feld. 2NF: alles hängt vom ganzen Schlüssel ab. 3NF: nichts hängt von einem Nichtschlüssel ab.",
-    "Normalisierung beseitigt Redundanz: 1NF verlangt atomare Werte, 2NF volle Abhängigkeit vom Schlüssel, 3NF keine transitiven Abhängigkeiten.",
-    "Die Normalformen 1NF bis 3NF sichern atomare Attribute, volle funktionale Abhängigkeit vom Primärschlüssel und das Fehlen transitiver Abhängigkeiten."
+    "1. NF: ein Wert pro Feld. 2. NF: alles hängt vom ganzen Schlüssel ab. 3. NF: nichts hängt von einem anderen Nicht-Schlüssel ab.",
+    "Normalisierung: 1. NF – atomare Werte; 2. NF – volle Abhängigkeit vom Primärschlüssel; 3. NF – keine transitiven Abhängigkeiten."
    ],
+   "praes": {
+    "1": "A2",
+    "2": "A4",
+    "3": "A7"
+   },
    "material": [
     {
      "typ": "tabelle",
-     "titel": "Die Tabelle des Praktikanten (Ausschnitt)",
+     "titel": "Werkstattliste der Kfz-Service Brandt GmbH",
      "head": [
-      "**rechnungsnr**",
-      "**firma**",
-      "**ort**",
-      "**artikel**"
+      "**auftragsnr**",
+      "**datum**",
+      "**fahrzeugnr**",
+      "**kennzeichen**",
+      "**modell**",
+      "**leistungen**"
      ],
      "rows": [
       [
-       "1001",
-       "Bäckerei Schmitz",
-       "Köln",
-       "3 Kassensystem Start 350.00 (1 Stück), 4 Schulung (1 Tag) 680.00 (2 Stück)"
+       "7001",
+       "12.11.2026",
+       "3",
+       "K-WS 12",
+       "Ford Transit",
+       "L1 Ölwechsel 89.00 (1×), L5 Wischerblatt tauschen 12.50 (2×)"
       ],
       [
-       "1002",
-       "Zweirad Brenner",
-       "Dortmund",
-       "6 Barcode-Scanner 129.50 (3 Stück)"
+       "7002",
+       "20.11.2026",
+       "1",
+       "K-WS 101",
+       "VW ID.3",
+       "L2 Inspektion 240.00 (1×)"
+      ],
+      [
+       "7003",
+       "02.12.2026",
+       "3",
+       "K-WS 12",
+       "Ford Transit",
+       "L4 Reifenwechsel 60.00 (1×), L1 Ölwechsel 89.00 (1×)"
       ]
      ]
     }
    ],
    "erkunden": [
-    "Was steht alles in der Spalte artikel? Kann man damit rechnen?",
-    "Wie viele Angaben stecken in einem Feld der Spalte artikel? Welche Probleme entstehen beim Sortieren oder Rechnen?",
-    "Analysieren Sie die Atomarität der Spalte artikel und ihre Folgen."
+    "Was ist an der Werkstattliste anders als an einer guten Tabelle?",
+    "Welche Felder enthalten mehrere Werte, welche Angaben stehen mehrfach in der Liste?"
    ],
    "pw": {
     "stolper": {
      "q": [
-      "In der Spalte artikel steht: „3 Kassensystem Start 350.00 (1 Stück), 4 Schulung (1 Tag) 680.00 (2 Stück)“. Herr Okafor will wissen: Wie viele Schulungstage wurden verkauft? Was ist das Problem?",
-      "In der Spalte artikel steht „3 Kassensystem Start 350.00 (1 Stück), 4 Schulung (1 Tag) 680.00 (2 Stück)“. Herr Okafor will wissen, wie viele Schulungstage insgesamt verkauft wurden. Was ist das Problem?"
+      "Der Ölwechsel wird teurer. In der Werkstattliste steht er zweimal mit Preis. Was kann passieren?",
+      "Der Ölwechsel wird teurer und steht in der Werkstattliste zweimal mit Preis. Was kann passieren?"
      ],
      "opts": [
-      "Keins. Man zählt die Zahlen in Klammern.",
+      "Nichts, man ändert einfach beide.",
       [
-       "In einem Feld stecken viele Angaben. Die Datenbank kann die Menge nicht einzeln auswerten.",
-       "In einem Feld stecken mehrere Angaben – die Datenbank kann die Menge nicht einzeln auswerten."
+       "Ändert man nur eine Stelle, hat der Ölwechsel zwei Preise.",
+       "Wird nur eine Stelle geändert, hat der Ölwechsel zwei verschiedene Preise."
       ],
-      "Die Preise sind falsch.",
-      "Die Tabelle hat zu wenige Zeilen."
+      "Die Liste rechnet den Preis selbst um.",
+      "Der alte Preis gilt weiter."
      ],
      "ok": 1,
      "fb": [
-      "Ein Feld mit vielen Angaben kann man nicht sortieren, filtern oder zusammenzählen. Jede Angabe braucht ihr eigenes Feld.",
-      "Ein Feld mit vielen Angaben kann man weder sortieren noch filtern noch zusammenzählen. Jede Angabe braucht ihr eigenes Feld."
+      "Das ist eine Änderungsanomalie. Die Daten widersprechen sich, wie beim Transporter im Fahrtenbuch.",
+      "Das ist eine Änderungsanomalie – die Daten widersprechen sich, genau wie beim Transporter im Fahrtenbuch."
      ]
     },
     "start": [
-     "Ich würde zuerst prüfen, ob …",
-     "Man müsste …, damit …"
+     "Zuerst würde ich …, dann …",
+     "Jede Leistung …"
     ],
     "anstoss": [
      [
-      "Welche Angaben hängen nur vom Kunden ab? Stehen sie trotzdem bei jeder Rechnung?",
-      "Welche Angaben in der Tabelle hängen nur vom Kunden ab – und stehen trotzdem bei jeder Rechnung?"
+      "Was ist an dem Feld „leistungen“ anders als an den anderen Feldern?",
+      "Wodurch unterscheidet sich das Feld „leistungen“ von den übrigen Feldern?"
      ],
      [
-      "Was müsste man ändern, wenn der Preis der Schulung sich ändert?",
-      "Was müsste man alles ändern, wenn sich der Preis der Schulung ändert?"
+      "Hängt der Preis vom Auftrag ab oder von der Leistung?",
+      "Wovon hängt der Preis ab – vom Auftrag oder von der Leistung?"
      ]
     ],
     "ideen": [
      {
-      "x": "Die Tabelle lassen und bei Auswertungen von Hand zählen.",
+      "x": "Den Preis immer mit dem Taschenrechner nachprüfen.",
       "k": [
-       "Dann rechnet wieder ein Mensch. Und die Doppelungen bleiben.",
-       "Dann rechnet wieder ein Mensch – und die Doppelungen bleiben."
+       "Das verhindert keinen Widerspruch. Die Angabe steht weiter doppelt da.",
+       "Das beseitigt die Redundanz nicht – die Angabe steht weiter doppelt da."
       ]
      },
      {
       "x": [
-       "In drei Schritten prüfen: Steht in jedem Feld nur ein Wert? Hängt jede Spalte vom ganzen Schlüssel ab? Hängt eine Spalte nur an einer anderen Spalte, die kein Schlüssel ist? Dann passend aufteilen.",
-       "In drei Schritten prüfen: Steht in jedem Feld nur ein Wert? Hängt jede Spalte vom ganzen Schlüssel ab? Hängt eine Spalte nur von einer anderen Nicht-Schlüssel-Spalte ab? Dann passend aufteilen."
+       "Erst jede Leistung in eine eigene Zeile. Dann alles, was nur zur Leistung gehört, in eine eigene Tabelle. Dann das Gleiche für Auftrag und Fahrzeug.",
+       "Erst jede Leistung auf eine eigene Zeile; dann alles, was nur von der Leistung abhängt, auslagern; danach dasselbe für Auftrag und Fahrzeug."
       ],
       "k": [
-       "Das ist die Idee der Stunde: die **Normalformen** 1NF, 2NF und 3NF als Prüfschritte.",
-       "Das ist die Idee der Stunde: die **Normalformen** 1NF, 2NF und 3NF als Prüfschritte."
+       "Das ist die Idee der Lerneinheit: **Normalisieren** in drei Schritten – 1., 2. und 3. **Normalform**.",
+       "Das ist die Idee der Lerneinheit: **Normalisierung** in drei Schritten – 1., 2. und 3. **Normalform**."
       ]
      },
      {
-      "x": "Die Spalte artikel einfach löschen.",
+      "x": "Die Liste nach Leistungen sortieren.",
       "k": [
-       "Dann fehlen die Artikel ganz. Die Rechnung hätte keinen Inhalt mehr.",
-       "Dann fehlen die Artikel ganz – die Rechnung hätte keinen Inhalt mehr."
+       "Sortieren ändert nichts an doppelten Angaben.",
+       "Die Reihenfolge ändert nichts an der Redundanz."
       ]
      },
      {
-      "x": "Für jeden Artikel eine neue Spalte anlegen: artikel1, artikel2 …",
+      "x": "Die Leistungen weglassen.",
       "k": [
-       "Wie viele Spalten braucht man? Viele bleiben leer. Auswertungen werden umständlich.",
-       "Wie viele Spalten braucht man? Viele bleiben leer, und Auswertungen werden umständlich."
+       "Dann weiß niemand, was die Werkstatt gemacht hat und was es kostet.",
+       "Dann sind Leistungen und Kosten nicht mehr nachvollziehbar."
       ]
      }
     ],
     "passt": 1,
     "bruecke": [
-     "Ihre Prüfschritte heißen **Normalformen**. **1NF**: In jedem Feld steht genau ein Wert. **2NF**: Jede Spalte hängt vom ganzen Schlüssel ab. **3NF**: Keine Spalte hängt nur an einer anderen Spalte, die kein Schlüssel ist (zum Beispiel der Ort an der PLZ). Verstößt eine Tabelle dagegen, teilt man sie auf.",
-     "Ihre Prüfschritte heißen **Normalformen**: **1NF** – jedes Feld enthält genau einen Wert (atomar). **2NF** – jede Nichtschlüsselspalte hängt vom ganzen Schlüssel ab, nicht nur von einem Teil. **3NF** – keine Nichtschlüsselspalte hängt von einer anderen Nichtschlüsselspalte ab (zum Beispiel der Ort von der PLZ). Wer gegen eine Regel verstößt, teilt die Tabelle auf."
+     "Schritt für Schritt aufräumen heißt **Normalisieren**. **1. NF:** ein Wert pro Feld. **2. NF:** alles hängt vom ganzen Schlüssel ab. **3. NF:** nichts hängt von einem anderen Nicht-Schlüssel ab.",
+     "Ihr schrittweises Vorgehen heißt **Normalisierung**: **1. NF** – atomare Werte; **2. NF** – jedes Attribut hängt vom ganzen Primärschlüssel ab; **3. NF** – kein Attribut hängt von einem anderen Nicht-Schlüssel-Attribut ab."
     ]
    },
    "cdt": {
-    "code": "rechnung (rechnungsnr, datum, ↑kundennr)",
-    "q": "Was ist Primärschlüssel, was Fremdschlüssel? Woher kommt der Fremdschlüssel?",
-    "a": "Primärschlüssel: `rechnungsnr` (unterstrichen). Fremdschlüssel: `kundennr` (Pfeil); er verweist auf die Tabelle kunde (Regel: bei 1:n wandert der Schlüssel zur n-Seite)."
+    "code": "fahrt (fahrtnr, datum, km, zweck, ↑persnr, ↑fahrzeugnr)",
+    "q": "Welche Regel steckt hinter den zwei Fremdschlüsseln?",
+    "a": "Regel 2: Mitarbeiter – Fahrt und Fahrzeug – Fahrt sind 1:n. Der Fremdschlüssel geht jeweils zu den Vielen, also in fahrt."
    }
   },
   "12.2-A5": {
    "tls": [
-    "Heute ist Abnahme. Die Schulungsabteilung braucht eine Datenbank. Sie bekommen die Beschreibung und machen den Entwurf allein. Herr Okafor prüft ihn mit seiner Liste.",
-    "Heute ist Abnahme: Frau Demir aus der Schulungsabteilung braucht eine Datenbank für Schulungen, Termine und Teilnehmende. Sie erhalten ihre Beschreibung und erstellen den Entwurf selbstständig – vom ER-Modell bis zu den Tabellen in der dritten Normalform. Herr Okafor prüft ihn mit seiner Checkliste und stellt Rückfragen.",
-    "Abnahme: Für die Schulungsverwaltung ist eigenständig ein vollständiger Datenbankentwurf (ER-Modell, Relationenmodell, 3NF) zu erstellen und gegenüber dem Auftraggeber zu begründen."
+    "Abnahme: Frau Demir aus der Personalentwicklung plant die Schulungen in einer Liste. Sie entwerfen allein eine Datenbank dafür und erklären ihr, warum sie besser ist.",
+    "Abnahme: Frau Demir aus der Personalentwicklung verwaltet die Schulungen bisher in einer Liste – mit allen bekannten Problemen. Sie entwerfen eigenständig die Schulungsdatenbank, vom ER-Modell bis zur 3. Normalform, und begründen ihr gegenüber Redundanzfreiheit und Konsistenz. In Reihe 6 wird diese Datenbank gebaut."
    ],
    "frage": [
-    "Schaffen Sie den Entwurf allein?",
-    "Schaffen Sie den ganzen Entwurf allein aus einer Situationsbeschreibung?",
-    "Lässt sich der Entwurfsprozess eigenständig anwenden?"
+    "Wie entwerfe ich allein eine Datenbank?",
+    "Wie gehe ich beim Datenbankentwurf eigenständig von der Liste bis zur 3. Normalform vor?"
    ],
    "ideen": [
-    "in fünf Schritten vorgehen wie gelernt",
+    "in den Schritten der Reihe vorgehen",
     "mit der Checkliste prüfen"
    ],
    "weg": [
-    "Wir planen in fünf Schritten und prüfen mit der Checkliste.",
-    "Wir gehen die fünf Schritte des Entwurfs und prüfen das Ergebnis mit der Checkliste."
+    "Wir gehen die Schritte der Reihe durch und prüfen mit der Checkliste.",
+    "Wir analysieren die Liste, erstellen das ER-Modell, leiten das Relationenmodell ab und prüfen es mit der Checkliste."
    ],
    "fehler": {
     "x": "Ein Entwurf:",
-    "code": "kunde (kundennr, firma, terminnr, teilnehmerzahl)",
-    "q": "Was ist hier falsch?",
-    "a": "Die Beziehung Kunde–Termin ist n:m. Sie braucht eine eigene Tabelle buchung (↑terminnr, ↑kundennr, teilnehmerzahl). In kunde könnte nur ein Termin stehen."
+    "code": "kurs (kursnr, titel, beginn, tage, raumnr, teilnehmernr)",
+    "q": "Was stimmt nicht?",
+    "a": "Teilnehmer – Kurs ist n:m. Mit teilnehmernr in kurs kann ein Kurs nur einen Teilnehmer haben. Die Buchungen brauchen eine eigene Tabelle buchung (↑kursnr, ↑teilnehmernr, gebucht_am)."
    },
    "kern": [
-    "Ein guter Entwurf speichert jede Angabe nur einmal. So können sich die Daten nicht widersprechen.",
-    "Ein normalisierter Entwurf ist redundanzfrei; deshalb bleiben die Daten auch nach Änderungen konsistent."
+    "Ein guter Entwurf speichert jede Angabe einmal.",
+    "Ein Datenbankentwurf ist gut, wenn jede Angabe genau einmal gespeichert ist (redundanzfrei) und die Tabellen über Schlüssel widerspruchsfrei verbunden sind (konsistent)."
    ],
-   "praes": "A4",
-   "cdt": {
-    "code": "position (rechnungsnr, artikelnr, menge, bezeichnung)",
-    "q": "Ist die Tabelle in der 2. Normalform? Begründen Sie.",
-    "a": "Nein. `bezeichnung` hängt nur von `artikelnr` ab, also nur von einem Teil des Schlüssels. Sie gehört in die Tabelle artikel."
-   }
+   "praes": {
+    "1": "A3",
+    "2": "A4",
+    "3": "A6"
+   },
+   "material": [],
+   "erkunden": [
+    "Was ist an Frau Demirs Liste schlecht?",
+    "Welche Probleme der Liste kennen Sie schon aus dem Fahrtenbuch und der Werkstattliste?"
+   ]
   },
   "12.2-E07": {
    "tls": [

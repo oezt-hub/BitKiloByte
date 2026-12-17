@@ -5126,8 +5126,9 @@
       [[A, r.ca], [B, r.cb]].forEach(function (pc) {
         if (!pc[1]) return;
         var p = boxHit(pc[0], mx, my), dx = mx - p[0], dy = my - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
-        var lx = p[0] + ux * 16 - uy * 14, ly = p[1] + uy * 16 + ux * 14;
-        if (Math.abs(uy) > 0.8) { lx = p[0] + 16; ly = p[1] + uy * 16; }
+        var px = -uy, py = ux; if (py > 0 || (py === 0 && px < 0)) { px = -px; py = -py; } // Beschriftung immer oberhalb bzw. rechts der Linie
+        var lx = p[0] + ux * 18 + px * 15, ly = p[1] + uy * 18 + py * 15;
+        if (Math.abs(uy) > 0.8) { lx = p[0] + 18; ly = p[1] + uy * 18; }
         top += svgT(lx, ly, pc[1], "card");
       });
       (r.attrs || []).forEach(function (a, i) { var ay = my + 66 + i * 44, nm = a.replace(/\*$/, ""), rx = Math.max(42, nm.length * 5.6 + 18); s += '<line x1="' + mx + '" y1="' + (my + dh) + '" x2="' + mx + '" y2="' + (ay - 19) + '"/>'; top += '<ellipse cx="' + mx + '" cy="' + ay + '" rx="' + rx + '" ry="19"/>' + svgT(mx, ay, nm); });
@@ -5167,7 +5168,9 @@
       ["", "1", "n", "m"].map(function (o) { return '<option value="' + o + '"' + (o === (v || "") ? " selected" : "") + ">" + (o || "?") + "</option>"; }).join("") + "</select>";
   }
   function erHtml(id, t, it, k) {
-    var st = erState(id, k, it), E = {}, h = it.h || 320, lines = "", over = "";
+    var st = erState(id, k, it), E = {}, h = it.h || 320, lines = "", over = "", vl = 0;
+    (it.verbs || []).concat(st.rels.map(function (r) { return r.v || ""; })).forEach(function (v) { vl = Math.max(vl, String(v).length); });
+    var dw = Math.round(Math.max(118, vl * 7.4 + (it.verbs && !it.fest ? 66 : 44)));
     it.ents.forEach(function (e) { E[e.id] = e; });
     st.rels.forEach(function (r, i) {
       var A = E[r.a], B = E[r.b]; if (!A || !B) return;
@@ -5175,18 +5178,45 @@
       lines += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '" vector-effect="non-scaling-stroke"/>';
       var verb = it.fest || r.fix || !it.verbs ? '<span class="er-verb">' + esc(r.v || "") + "</span>" :
         '<select class="er-sel er-v" data-erk="' + esc(k) + '" data-i="' + i + '" data-f="v" aria-label="Verb der Beziehung"><option value="">Verb?</option>' + it.verbs.map(function (o) { return '<option' + (o === r.v ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
-      over += '<div class="er-rel" data-i="' + i + '" style="left:' + mx + "%;top:" + my + '%"><svg class="er-dia" viewBox="0 0 160 64" preserveAspectRatio="none"><polygon points="80,2 158,32 80,62 2,32"/></svg>' + verb +
+      over += '<div class="er-rel" data-i="' + i + '" data-a="' + esc(r.a) + '" data-b="' + esc(r.b) + '" style="left:' + mx + "%;top:" + my + "%;width:" + dw + 'px"><svg class="er-dia" viewBox="0 0 160 64" preserveAspectRatio="none"><polygon points="80,2 158,32 80,62 2,32"/></svg>' + verb +
         (it.fest || r.fix ? "" : '<button class="er-x" data-act="erdel" data-erk="' + esc(k) + '" data-i="' + i + '" title="Beziehung löschen" aria-label="Beziehung löschen">×</button>') + "</div>";
       over += erCardSel(k, i, "ca", r.ca, A.x + (B.x - A.x) * ct, A.y + (B.y - A.y) * ct) + erCardSel(k, i, "cb", r.cb, B.x + (A.x - B.x) * ct, B.y + (A.y - B.y) * ct);
     });
     var ents = it.ents.map(function (e) {
       var sel = erSel && erSel.k === k && erSel.e === e.id;
-      return '<div class="er-ent' + (sel ? " picked" : "") + (it.fest ? " fest" : "") + '" style="left:' + e.x + "%;top:" + e.y + '%"' + (it.fest ? "" : ' data-act="erent" data-erk="' + esc(k) + '" data-e="' + esc(e.id) + '" role="button" tabindex="0"') + "><b>" + esc(e.name) + "</b>" +
+      return '<div class="er-ent' + (sel ? " picked" : "") + (it.fest ? " fest" : "") + '" data-eid="' + esc(e.id) + '" style="left:' + e.x + "%;top:" + e.y + '%"' + (it.fest ? "" : ' data-act="erent" data-erk="' + esc(k) + '" data-e="' + esc(e.id) + '" role="button" tabindex="0"') + "><b>" + esc(e.name) + "</b>" +
         (e.attrs && e.attrs.length ? '<span class="er-attrs">' + e.attrs.map(function (a) { var pk = /\*$/.test(a); a = a.replace(/\*$/, ""); return pk ? "<u>" + esc(a) + "</u>" : esc(a); }).join(", ") + "</span>" : "") + "</div>";
     }).join("");
     return '<div class="er-task" data-erk="' + esc(k) + '"><div class="er-canvas" style="height:' + h + 'px"><svg class="er-lines" viewBox="0 0 100 100" preserveAspectRatio="none">' + lines + "</svg>" + ents + over + "</div>" +
       '<div class="tier-note">' + esc(it.hilfe || (it.fest ? "Wählen Sie an jedem Ende der Beziehung die Kardinalität: 1, n oder m." : "Beziehung anlegen: erst einen Entitätstyp anklicken, dann den zweiten. Danach " + (it.verbs ? "das Verb und " : "") + "an beiden Enden die Kardinalität wählen. × löscht eine Beziehung.")) + "</div></div>";
   }
+  /* Nach dem Zeichnen: Rauten zwischen die Kanten der Rechtecke, Kardinalitäten direkt neben die Rechtecke (in Pixeln) */
+  function erLayout(task) {
+    var cv = task.querySelector(".er-canvas"); if (!cv) return;
+    var R = cv.getBoundingClientRect(); if (!R.width) return;
+    var B = {};
+    cv.querySelectorAll(".er-ent").forEach(function (e) { var r = e.getBoundingClientRect(); B[e.dataset.eid] = { x: r.left - R.left + r.width / 2, y: r.top - R.top + r.height / 2, w: r.width + 6, h: r.height + 6 }; });
+    var svg = cv.querySelector(".er-lines"); if (svg) { svg.setAttribute("viewBox", "0 0 " + R.width + " " + R.height); svg.setAttribute("preserveAspectRatio", "none"); }
+    var ls = svg ? svg.querySelectorAll("line") : [];
+    cv.querySelectorAll(".er-rel").forEach(function (d, n) {
+      var A = B[d.dataset.a], Bb = B[d.dataset.b], i = d.dataset.i; if (!A || !Bb) return;
+      var pa = boxHit(A, Bb.x, Bb.y), pb = boxHit(Bb, A.x, A.y), mx = (pa[0] + pb[0]) / 2, my = (pa[1] + pb[1]) / 2;
+      d.style.left = mx + "px"; d.style.top = my + "px";
+      if (ls[n]) { ls[n].setAttribute("x1", A.x); ls[n].setAttribute("y1", A.y); ls[n].setAttribute("x2", Bb.x); ls[n].setAttribute("y2", Bb.y); }
+      var dx = Bb.x - A.x, dy = Bb.y - A.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, px = -uy, py = ux;
+      if (py > 0 || (py === 0 && px < 0)) { px = -px; py = -py; }
+      [["ca", pa, 1], ["cb", pb, -1]].forEach(function (c) {
+        var se = cv.querySelector('select.er-card[data-i="' + i + '"][data-f="' + c[0] + '"]'); if (!se) return;
+        var vert = Math.abs(uy) > 0.75, x = c[1][0] + ux * c[2] * (vert ? 22 : 30) + px * (vert ? 34 : 20), y = c[1][1] + uy * c[2] * (vert ? 22 : 30) + py * (vert ? 34 : 20);
+        se.style.left = x + "px"; se.style.top = y + "px";
+      });
+    });
+  }
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.classList.contains("er-task")) erLayout(n); else n.querySelectorAll && n.querySelectorAll(".er-task").forEach(erLayout); }); });
+  }).observe(app, { childList: true, subtree: true });
+  window.addEventListener("resize", function () { document.querySelectorAll(".er-task").forEach(erLayout); });
+  document.addEventListener("toggle", function (e) { if (e.target.querySelectorAll) e.target.querySelectorAll(".er-task").forEach(erLayout); }, true);
   ACT.erent = function (el) {
     var id = currentSheet(), k = el.dataset.erk, e = el.dataset.e, ti = itemOf(id, k); if (!ti) return;
     if (!erSel || erSel.k !== k) { erSel = { k: k, e: e }; document.querySelectorAll(".er-ent.picked").forEach(function (x) { x.classList.remove("picked"); }); el.classList.add("picked"); return; }
@@ -5230,7 +5260,7 @@
   /* ---- Aufgabe: Tabellen aufteilen (Normalisierung) ---- */
   function nfState(id, k, it) {
     var v = SB(id).a[k]; if (v && v.t) return v;
-    var n = it.names ? it.names.length : (it.n || it.want.length), t = [];
+    var n = it.names ? it.names.length : (it.tabs || it.want.length), t = [];
     for (var i = 0; i < n; i++) t.push({ n: it.names ? it.names[i] : "", a: [], pk: [], fk: [] });
     return { t: t, act: 0 };
   }
@@ -5284,7 +5314,11 @@
     if (it.names) want.forEach(function (w, j) { tabs.forEach(function (x) { if (x.tb.n === w.name) { wj[j] = x; ti[x.i] = j; } }); });
     else {
       var pairs = [];
-      tabs.forEach(function (x) { want.forEach(function (w, j) { var ov = x.tb.a.filter(function (a) { return w.attrs.indexOf(a) >= 0; }).length; if (ov) pairs.push([ov * 10 - (x.tb.a.length + w.attrs.length - 2 * ov), x, j]); }); });
+      var nn = function (v) { return String(v || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]/g, ""); };
+      tabs.forEach(function (x) { want.forEach(function (w, j) {
+        var ov = x.tb.a.filter(function (a) { return w.attrs.indexOf(a) >= 0; }).length, a1 = nn(x.tb.n), b1 = nn(w.name);
+        var nb = a1 && b1 && (a1 === b1 || (a1.length > 3 && b1.indexOf(a1) === 0) || (b1.length > 3 && a1.indexOf(b1) === 0)) ? 1000 : 0;
+        if (ov || nb) pairs.push([nb + ov * 10 - (x.tb.a.length + w.attrs.length - 2 * ov), x, j]); }); });
       pairs.sort(function (p, q) { return q[0] - p[0]; });
       pairs.forEach(function (p) { if (ti[p[1].i] == null && wj[p[2]] == null) { ti[p[1].i] = p[2]; wj[p[2]] = p[1]; } });
     }
