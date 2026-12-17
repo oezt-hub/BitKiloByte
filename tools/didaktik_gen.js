@@ -553,59 +553,57 @@ window.DIDAKTIK_G = {
    ]
   },
   "12.2-R7": {
-   "titel": "Kennzahlen für die Geschäftsführung",
-   "auftraggeber": "Geschäftsführung (Frau Lindner)",
-   "produkt": "Monatsbericht: geprüfte Abfragen mit Kennzahlen",
+   "titel": "Der Service-Monatsbericht",
+   "auftraggeber": "Kundenservice (Herr Kaya) für die Geschäftsführung",
+   "produkt": "Service-Monatsbericht November: geprüfte Abfragen mit Kennzahlen und Listen",
    "kurz": [
-    "Die Chefin will jeden Monat Zahlen. Sie schreiben Abfragen für den Monatsbericht.",
-    "Ziel der Reihe: ein Monatsbericht für Frau Lindner – Kennzahlen, Umsätze je Kunde und Listen, die Tabellen verbinden.",
-    "Ziel der Reihe ist ein Monatsbericht aus aggregierenden, gruppierenden und verbindenden Abfragen."
+    "Herr Kaya leitet den Kundenservice. Die Geschäftsführung will jeden Monat einen Bericht mit Zahlen. Sie schreiben die Abfragen dafür.",
+    "Herr Kaya leitet den Kundenservice der wheresoft GmbH. Die Geschäftsführung erwartet jeden Monat einen Service-Monatsbericht. Ziel der Reihe: die Kennzahlen und Listen des Berichts mit SQL-Abfragen ermitteln und mit Testfällen absichern."
    ],
    "lage": [
-    "Frau Lindner ist die Geschäftsführerin von wheresoft. Jeden Monat will sie wissen, wie es der Firma geht. Bisher hat ihr jemand die Zahlen mit dem Taschenrechner zusammengesucht. Das dauert einen ganzen Tag. Und manchmal sind die Zahlen falsch.\n\nJetzt gibt es die Datenbank. Frau Lindner fragt: „Wie viele Kunden haben wir? Wie viel Umsatz macht jeder Kunde? Welche Rechnungen sind offen – mit dem Namen des Kunden? Und wer hat noch nie bei uns gekauft?“\n\nSie schreiben für jede Frage eine Abfrage. Zusammen ergeben sie den **Monatsbericht**. Am Ende prüft Frau Lindner, ob die Zahlen stimmen.",
-    "Frau Lindner, die Geschäftsführerin der wheresoft GmbH, möchte jeden Monat wissen, wie es dem Unternehmen geht. Bisher hat eine Kollegin die Zahlen aus der alten Liste mit dem Taschenrechner zusammengesucht – das dauerte einen ganzen Tag und war fehleranfällig.\n\nMit der neuen Datenbank soll das schneller und zuverlässiger gehen. Frau Lindner hat ihre Fragen notiert: Wie viele Kunden und Rechnungen haben wir? Was kostet unser teuerster Artikel? Welchen Umsatz macht jeder Kunde? Welche Rechnungen sind offen – mit dem Firmennamen statt nur der Kundennummer? Und welche Kunden haben noch nie etwas gekauft?\n\nFür jede Frage schreiben Sie eine Abfrage. Zusammen bilden sie den **Monatsbericht**, den Frau Lindner zum Abschluss der Reihe prüft.",
-    "Die Geschäftsführung benötigt monatlich verdichtete Kennzahlen, die bislang manuell und fehleranfällig ermittelt werden. Gefordert sind Abfragen mit Aggregatfunktionen, Gruppierungen sowie Inner und Left Joins, die zu einem Monatsbericht zusammengeführt und abgenommen werden."
+    "Herr Kaya leitet den Kundenservice bei wheresoft. Wenn ein Kunde ein Problem hat – die Kasse hängt, der Drucker druckt nicht –, wird daraus ein **Ticket**. Jedes Ticket gehört zu einem Kunden. Meist kümmert sich ein Mitarbeiter darum.\n\nJeden Monat will die Geschäftsführung einen **Service-Monatsbericht**: Wie viele Tickets gab es? Wie lange hat die Bearbeitung gedauert? Welche Kunden melden sich oft? Wer im Team hat wie viel zu tun? Bisher zählt Herr Kaya das mit Strichlisten. Das dauert lange, und manchmal stimmt es nicht.\n\nDie Tickets stehen schon in einer Datenbank. Sie schreiben die Abfragen für den Bericht über den November. Am Ende prüft Herr Kaya Ihre Zahlen.",
+    "Herr Kaya leitet den Kundenservice der wheresoft GmbH. Jede Kundenanfrage – vom hängenden Kassensystem bis zum Netzwerkproblem – wird als **Ticket** erfasst, einem Kunden zugeordnet und meist einer Mitarbeiterin oder einem Mitarbeiter zur Bearbeitung übergeben.\n\nDie Geschäftsführung erwartet jeden Monat einen **Service-Monatsbericht**: Wie viele Tickets sind eingegangen, wie lange dauerte die Bearbeitung, welche Kunden melden sich besonders häufig, wie ist das Team ausgelastet – und wer fehlt in der Statistik? Bislang ermittelt Herr Kaya diese Zahlen mit Strichlisten; das ist zeitaufwendig und fehleranfällig.\n\nDie Servicedatenbank ist bereits gefüllt. Sie formulieren die Abfragen für den Bericht über den November und weisen in der Abnahme mit Testfällen nach, dass alle Zahlen stimmen."
    ],
    "material": [
     {
-     "typ": "notiz",
-     "von": "Frau Lindner",
+     "typ": "mail",
+     "von": "Herr Kaya, Kundenservice",
+     "an": "Sie",
+     "betreff": "Service-Monatsbericht November",
      "text": [
-      "**Meine Fragen für den Monatsbericht:**\n1. Wie viele Kunden, wie viele Rechnungen?\n2. Teuerster und günstigster Artikel?\n3. Wie viele Rechnungen je Kunde?\n4. Offene Rechnungen – mit Firmenname!\n5. Welche Kunden haben noch nie gekauft?",
-      "**Fragen für den Monatsbericht:**\n1. Anzahl der Kunden und Rechnungen\n2. Teuerster und günstigster Artikel, Durchschnittspreis\n3. Anzahl der Rechnungen je Kunde\n4. Offene Rechnungen mit Firmenname und Ort\n5. Kunden ohne Rechnung (für eine Werbeaktion)"
+      "Hallo,\n\nfür den Bericht an die Geschäftsführung brauche ich:\n\n1. Die Kennzahlen: Wie viele Tickets? Wie viele Minuten? Kürzestes und längstes Ticket?\n2. Die Zahlen je Kategorie, je Kunde und je Mitarbeiter.\n3. Listen mit Firmennamen statt Kundennummern.\n4. Auch die Kunden ohne Ticket und die Tickets ohne Bearbeiter.\n5. Testfälle, damit ich die Zahlen prüfen kann.\n\nViele Grüße\nHerr Kaya",
+      "Hallo,\n\nfür den Service-Monatsbericht an die Geschäftsführung benötige ich:\n\n1. Kennzahlen des Monats: Anzahl der Tickets, gesamte und durchschnittliche Bearbeitungszeit, kürzestes und längstes Ticket.\n2. Aufschlüsselungen je Kategorie, je Kunde und je Mitarbeiter – mit der Möglichkeit, Gruppen zu filtern.\n3. Listen mit Firmennamen und Namen der Bearbeiter statt Nummern.\n4. Vollständigkeit: Auch Kunden ohne Ticket und noch nicht zugeordnete Tickets müssen sichtbar sein.\n5. Für jede Zahl einen Testfall, damit ich sie nachprüfen kann.\n\nViele Grüße\nHerr Kaya"
      ]
     }
    ],
    "problem": [
-    "Wie bekommt man Zahlen statt langer Listen?",
-    "Wie verdichtet man Daten zu Kennzahlen und verbindet Tabellen für den Monatsbericht?",
-    "Wie werden Daten aggregiert, gruppiert und über mehrere Relationen verknüpft?"
+    "Wie macht man aus vielen Tickets wenige, richtige Zahlen?",
+    "Wie verdichtet man Daten zu Kennzahlen, schlüsselt sie auf und verbindet Tabellen so, dass der Bericht vollständig und richtig ist?"
    ],
    "auftrag": [
-    "Sie schreiben Abfragen für jede Frage von Frau Lindner.",
-    "Entwickeln Sie für jede Frage von Frau Lindner eine Abfrage – mit Aggregatfunktionen, GROUP BY, INNER JOIN und LEFT JOIN – und übergeben Sie den geprüften Monatsbericht.",
-    "Implementieren Sie die Berichtsabfragen (Aggregation, Gruppierung, Joins) und weisen Sie ihre Korrektheit nach."
+    "Sie schreiben den Bericht in vier Schritten: Kennzahlen, Zahlen je Gruppe, Listen mit Namen, Listen mit allen Kunden. Dann prüft Herr Kaya ihn.",
+    "Erstellen Sie den Bericht in vier Schritten: Kennzahlen mit Aggregatfunktionen, Aufschlüsselungen mit GROUP BY und HAVING, Listen mit INNER JOIN, vollständige Listen mit LEFT JOIN und IS NULL. In der Abnahme weisen Sie die Richtigkeit mit Testfällen nach."
    ],
    "fertig": [
     {
      "id": "12.2-E11",
-     "t": "Kennzahlen wie Anzahl, Summe und Durchschnitt stehen."
+     "t": "Die Kennzahlen des Monats stehen."
     },
     {
      "id": "12.2-E12",
-     "t": "Kennzahlen je Kunde und je Kategorie stehen."
+     "t": "Die Zahlen sind je Kategorie, Kunde und Mitarbeiter aufgeschlüsselt."
     },
     {
      "id": "12.2-E13",
-     "t": "Offene Rechnungen werden mit Firmenname angezeigt."
+     "t": "Die Listen zeigen Firmen und Bearbeiter mit Namen."
     },
     {
      "id": "12.2-E14",
-     "t": "Kunden ohne Rechnung werden gefunden."
+     "t": "Auch Kunden ohne Ticket und Tickets ohne Bearbeiter sind im Bericht."
     },
     {
      "id": "12.2-A7",
-     "t": "Frau Lindner hat den Monatsbericht abgenommen."
+     "t": "Herr Kaya hat den Monatsbericht mit Testfällen abgenommen."
     }
    ]
   }
@@ -2185,115 +2183,223 @@ window.DIDAKTIK_G = {
    }
   },
   "12.2-E11": {
+   "neu": true,
    "tls": [
-    "Frau Lindner will keine langen Listen. Sie will Zahlen. „Wie viele Kunden haben wir? Was kostet unser teuerster Artikel?“ Heute rechnet die Datenbank für Sie.",
-    "Frau Lindner legt ihre Notiz auf den Tisch: „Ich brauche keine Listen, ich brauche Zahlen.“ Wie viele Kunden hat wheresoft? Was kostet der teuerste Artikel, was der günstigste? Wie viele Rechnungen sind offen? Heute lassen Sie die Datenbank selbst zählen und rechnen.",
-    "Für den Monatsbericht sind Kennzahlen über Aggregatfunktionen zu ermitteln."
+    "Herr Kaya braucht für den Bericht Zahlen: „Wie viele Tickets hatten wir? Wie lange hat das gedauert?“ Heute machen Sie aus vielen Zeilen eine Zahl.",
+    "Die Geschäftsführung will keine langen Listen, sondern Kennzahlen: „Wie viele Tickets gab es im November? Wie viele Minuten hat das Team gebraucht? Was war das kürzeste und das längste Ticket?“ Heute ermitteln Sie solche Kennzahlen mit Aggregatfunktionen."
    ],
+   "material": [],
    "erkunden": [
-    "Welche Fragen von Frau Lindner kann man mit einer einzigen Zahl beantworten?",
-    "Welche Fragen lassen sich mit einer einzelnen Zahl beantworten? Muss man dafür zählen, addieren oder vergleichen?",
-    "Ordnen Sie den Fragen geeignete Aggregatfunktionen zu."
+    "Schauen Sie ins Datenblatt: Wie viele Tickets gibt es? Wie lange hat das längste gedauert?",
+    "Ermitteln Sie zwei Kennzahlen von Hand aus dem Datenblatt. Wie lange brauchen Sie dafür?"
    ],
    "frage": [
-    "Wie rechnet die Datenbank Zahlen aus?",
-    "Wie bekommt man aus vielen Zeilen eine einzige Kennzahl?",
-    "Wie werden Daten zu Kennzahlen aggregiert?"
+    "Wie macht die Datenbank aus vielen Zeilen eine Zahl?",
+    "Wie ermittelt man Kennzahlen wie Anzahl, Summe, Durchschnitt, Minimum und Maximum mit SQL?"
    ],
    "weg": [
-    "Wir benutzen COUNT, SUM, AVG, MIN und MAX.",
-    "Wir nutzen die Aggregatfunktionen COUNT, SUM, AVG, MIN und MAX – auch zusammen mit WHERE."
+    "Wir nutzen COUNT, SUM, AVG, MIN und MAX.",
+    "Wir nutzen die Aggregatfunktionen COUNT, SUM, AVG, MIN und MAX, benennen Ergebnisse mit AS und wählen Zeilen vorher mit WHERE aus."
    ],
+   "ideen": [
+    "zählen",
+    "zusammenrechnen",
+    "den kleinsten und größten Wert suchen"
+   ],
+   "fehler": {
+    "x": "Diese Abfrage soll die offenen Tickets zählen:",
+    "code": "SELECT SUM(*)\nFROM ticket\nWHERE status = 'offen';",
+    "q": "Was ist falsch?",
+    "a": "SUM addiert die Werte einer Spalte. Zum Zählen von Zeilen braucht man COUNT(*)."
+   },
    "kern": [
-    "COUNT zählt, SUM addiert, AVG bildet den Durchschnitt.",
-    "Aggregatfunktionen verdichten viele Zeilen zu einem Wert: COUNT zählt, SUM summiert, AVG mittelt, MIN und MAX finden Extremwerte. WHERE wählt vorher die Zeilen aus.",
-    "Aggregatfunktionen fassen eine Tupelmenge zu einem Skalar zusammen; die Selektion erfolgt vor der Aggregation."
-   ]
+    "Aggregatfunktionen machen aus vielen Zeilen einen Wert: COUNT zählt, SUM addiert, AVG bildet den Durchschnitt, MIN und MAX finden den kleinsten und größten Wert.",
+    "Aggregatfunktionen verdichten viele Zeilen zu einem Wert: COUNT, SUM, AVG, MIN und MAX. WHERE legt vorher fest, welche Zeilen einfließen; COUNT(spalte) überspringt NULL."
+   ],
+   "praes": {
+    "1": "A2",
+    "2": "A5",
+    "3": "A7"
+   },
+   "cdt": {
+    "code": "SELECT COUNT(*), COUNT(mitarbeiternr)\nFROM ticket;",
+    "q": "Warum liefert die Abfrage 16 und 14?",
+    "a": "COUNT(*) zählt alle 16 Zeilen. COUNT(mitarbeiternr) überspringt die zwei Tickets ohne Bearbeiter (NULL)."
+   }
   },
   "12.2-E12": {
+   "neu": true,
    "tls": [
-    "Frau Lindner will mehr wissen. „Wie viele Rechnungen hat jeder Kunde?“ Eine Zahl für alle reicht nicht. Sie braucht eine Zahl je Kunde. Heute bilden Sie Gruppen.",
-    "Die Kennzahlen gefallen Frau Lindner – aber eine Zahl für alle reicht ihr nicht: „Wie viele Rechnungen hat **jeder** Kunde? Wie viele Artikel haben wir je Kategorie?“ Heute bilden Sie Gruppen und berechnen die Kennzahlen je Gruppe.",
-    "Kennzahlen sind je Kunde bzw. je Kategorie zu ermitteln; dafür werden Gruppierungen und Gruppenfilter benötigt."
+    "Die Geschäftsführung fragt: „In welcher Kategorie gibt es die meisten Tickets? Welche Kunden melden sich oft?“ Eine Zahl reicht nicht. Heute rechnen Sie für jede Gruppe.",
+    "Eine Gesamtzahl reicht der Geschäftsführung nicht: „In welcher Kategorie entstehen die meisten Tickets? Welche Kunden melden sich besonders häufig? Wie ist das Team ausgelastet?“ Heute schlüsseln Sie die Kennzahlen mit GROUP BY auf und filtern Gruppen mit HAVING."
    ],
+   "material": [],
    "erkunden": [
-    "Bilden Sie von Hand Stapel: Welche Rechnungen gehören zu Kunde 101?",
-    "Sortieren Sie die Rechnungen gedanklich in Stapel je Kunde. Wie viele liegen auf jedem Stapel?",
-    "Partitionieren Sie die Rechnungen nach Kunde und zählen Sie je Partition."
+    "Sortieren Sie die Tickets im Datenblatt gedanklich nach Kategorie. Wie viele sind es je Kategorie?",
+    "Zählen Sie die Tickets je Kategorie von Hand aus. Wie gehen Sie vor?"
    ],
    "frage": [
-    "Wie bekommt man eine Zahl je Kunde?",
-    "Wie berechnet man Kennzahlen getrennt für jeden Kunden oder jede Kategorie?",
-    "Wie werden Aggregationen je Gruppe berechnet und gefiltert?"
+    "Wie bekommt man eine Zahl für jede Gruppe?",
+    "Wie ermittelt man Kennzahlen je Gruppe und wählt nur bestimmte Gruppen aus?"
    ],
    "weg": [
-    "Wir benutzen GROUP BY und HAVING.",
-    "Wir bilden Gruppen mit GROUP BY, rechnen je Gruppe und filtern Gruppen mit HAVING."
+    "Wir nutzen GROUP BY und HAVING.",
+    "Wir gruppieren mit GROUP BY, berechnen Aggregatfunktionen je Gruppe, sortieren Gruppen und filtern sie mit HAVING."
    ],
+   "ideen": [
+    "Stapel bilden",
+    "für jeden Stapel zählen",
+    "nur große Stapel behalten"
+   ],
+   "fehler": {
+    "x": "Diese Abfrage meldet einen Fehler:",
+    "code": "SELECT kundennr, COUNT(*)\nFROM ticket\nWHERE COUNT(*) >= 3\nGROUP BY kundennr;",
+    "q": "Was ist falsch?",
+    "a": "Aggregatfunktionen gehören nicht ins WHERE. Bedingungen auf Gruppen stehen nach GROUP BY im HAVING: … GROUP BY kundennr HAVING COUNT(*) >= 3;"
+   },
    "kern": [
-    "GROUP BY bildet Gruppen. HAVING filtert Gruppen.",
-    "GROUP BY bildet Stapel gleicher Werte; jede Aggregatfunktion rechnet je Stapel. WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach.",
-    "Gruppierung partitioniert die Tupel; HAVING selektiert auf aggregierter Ebene, WHERE auf Tupelebene."
-   ]
+    "GROUP BY bildet Gruppen mit gleichem Wert, die Funktion rechnet für jede Gruppe. HAVING filtert Gruppen, WHERE filtert Zeilen.",
+    "GROUP BY fasst Zeilen mit gleichem Wert zu Gruppen zusammen; Aggregatfunktionen werden je Gruppe berechnet. WHERE filtert Zeilen vor, HAVING Gruppen nach dem Gruppieren."
+   ],
+   "praes": {
+    "1": "A2",
+    "2": "A6",
+    "3": "A7"
+   },
+   "cdt": {
+    "code": "SELECT kategorie, COUNT(*) AS anzahl\nFROM ticket\nGROUP BY kategorie;",
+    "q": "Was passiert, wenn GROUP BY fehlt?",
+    "a": "Dann gibt es nur eine Gruppe: Die Abfrage liefert eine einzige Zeile mit 16 – die Aufschlüsselung je Kategorie fehlt."
+   }
   },
   "12.2-E13": {
+   "neu": true,
    "tls": [
-    "Frau Lindner schaut auf die offenen Rechnungen. Da steht nur „Kunde 104“. „Wer ist das denn?“, fragt sie. Der Name steht in einer anderen Tabelle. Heute verbinden Sie zwei Tabellen.",
-    "Frau Lindner schaut auf die Liste der offenen Rechnungen und stutzt: Dort steht nur „Kunde 104“. „Wer ist das? Ich will den Firmennamen sehen!“ Der Name steht aber in der Tabelle kunde, die Rechnung in der Tabelle rechnung. Heute verbinden Sie Tabellen – und berechnen sogar Rechnungsbeträge aus drei Tabellen.",
-    "Für den Bericht sind Daten aus mehreren Relationen über ihre Schlüsselbeziehungen zu verknüpfen (INNER JOIN)."
+    "Herr Kaya liest den Entwurf: „Kunde 503, Mitarbeiter 11 – wer ist das?“ Im Bericht sollen Namen stehen. Heute verbinden Sie Tabellen.",
+    "Herr Kaya liest den ersten Entwurf und runzelt die Stirn: „Kunde 503, Mitarbeiter 11 – damit kann die Geschäftsführung nichts anfangen.“ Die Namen stehen in anderen Tabellen. Heute verbinden Sie die Tabellen mit INNER JOIN, damit der Bericht Namen statt Nummern zeigt."
    ],
+   "material": [],
    "erkunden": [
-    "In welcher Tabelle steht der Name zu Kunde 104? Über welche Spalte findet man ihn?",
-    "In welchen Tabellen stehen Rechnungsnummer und Firmenname? Über welche Spalte gehören sie zusammen?",
-    "Identifizieren Sie die Verbindungsbedingung zwischen rechnung und kunde."
+    "Suchen Sie zu Ticket 1011 im Datenblatt die Firma. Welche Spalte hilft Ihnen?",
+    "Ermitteln Sie zu Ticket 1011 Firma und Bearbeiter. Über welche Spalten finden Sie sie?"
    ],
    "frage": [
-    "Wie verbindet man zwei Tabellen?",
-    "Wie zeigt man Daten aus zwei oder drei Tabellen in einem Ergebnis?",
-    "Wie werden Relationen über Schlüsselbeziehungen verknüpft?"
+    "Wie bekommt man Namen aus einer anderen Tabelle dazu?",
+    "Wie verbindet man Tabellen über Schlüssel, damit Abfragen Daten aus mehreren Tabellen zeigen?"
    ],
    "weg": [
-    "Wir benutzen INNER JOIN mit ON.",
-    "Wir verbinden Tabellen mit INNER JOIN … ON über Fremdschlüssel und Primärschlüssel – auch drei Tabellen."
+    "Wir nutzen INNER JOIN … ON.",
+    "Wir verbinden Tabellen mit INNER JOIN … ON über Fremd- und Primärschlüssel, nutzen Kurznamen und werten verbundene Daten mit WHERE und GROUP BY aus."
    ],
+   "ideen": [
+    "Nummer nachschlagen",
+    "zwei Tabellen nebeneinanderlegen",
+    "passende Zeilen zusammensetzen"
+   ],
+   "fehler": {
+    "x": "Diese Abfrage liefert falsche Firmennamen:",
+    "code": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.ticketnr = k.kundennr;",
+    "q": "Was ist falsch?",
+    "a": "Verbunden wird über den falschen Schlüssel. Der Fremdschlüssel in ticket heißt kundennr: ON t.kundennr = k.kundennr."
+   },
    "kern": [
-    "INNER JOIN verbindet Tabellen über den Schlüssel.",
-    "INNER JOIN verbindet Zeilen zweier Tabellen, deren Schlüssel übereinstimmen (ON fremdschlüssel = primärschlüssel); Zeilen ohne Partner fallen heraus.",
-    "Der Inner Join liefert die Tupelpaare, die die Verbundbedingung erfüllen; nicht passende Tupel entfallen."
-   ]
+    "INNER JOIN verbindet zwei Tabellen. Nach ON steht: Fremdschlüssel = Primärschlüssel. Es erscheinen nur Zeilen mit Partner.",
+    "INNER JOIN … ON verbindet Tabellen über die Gleichheit von Fremd- und Primärschlüssel und liefert nur Zeilen mit passendem Partner in beiden Tabellen."
+   ],
+   "praes": {
+    "1": "A2",
+    "2": "A5",
+    "3": "A7"
+   },
+   "cdt": {
+    "code": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr;",
+    "q": "Wofür stehen t und k?",
+    "a": "t und k sind Kurznamen (Aliase) für ticket und kunde. Sie sparen Schreibarbeit und machen gleichnamige Spalten eindeutig."
+   }
   },
   "12.2-E14": {
+   "neu": true,
    "tls": [
-    "Der Vertrieb plant eine Werbeaktion. Sie ist für Kunden, die noch nie gekauft haben. Aber der INNER JOIN zeigt diese Kunden gar nicht. Heute finden Sie sie.",
-    "Der Vertrieb plant eine Werbeaktion für Kunden, die noch nie etwas gekauft haben – und Frau Lindner will wissen, welche Artikel Ladenhüter sind. Doch der INNER JOIN zeigt nur Kunden mit Rechnung; genau die Gesuchten fehlen. Heute lernen Sie eine Verbindung kennen, die niemanden verliert.",
-    "Gesucht sind Datensätze ohne Verbundpartner (Kunden ohne Rechnung, Artikel ohne Verkauf); dies erfordert einen Outer Join."
+    "Herr Kaya fragt: „Welche Kunden haben sich nie gemeldet? Wer im Team hat noch nichts zu tun?“ Der INNER JOIN zeigt das nicht. Heute lernen Sie den LEFT JOIN.",
+    "Die Geschäftsführung will auch wissen, wer in der Statistik fehlt: „Welche Kunden haben sich im November gar nicht gemeldet? Wer im Team hat noch kein Ticket? Welche Tickets sind niemandem zugeordnet?“ Der INNER JOIN verschweigt genau diese Fälle. Heute nutzen Sie LEFT JOIN und IS NULL."
    ],
+   "material": [],
    "erkunden": [
-    "Welche Kunden fehlen im Ergebnis des INNER JOIN? Warum?",
-    "Welche Kunden tauchen im INNER JOIN nicht auf, und warum?",
-    "Analysieren Sie, welche Tupel der Inner Join verwirft."
+    "Welche Kundennummer aus kunde kommt in ticket nie vor?",
+    "Vergleichen Sie kunde und ticket im Datenblatt: Welche Kunden und welche Mitarbeiter haben keinen Partner?"
    ],
    "frage": [
-    "Wie findet man Kunden ohne Rechnung?",
-    "Wie zeigt man auch die Kunden, die keine Rechnung haben?",
-    "Wie werden Tupel ohne Verbundpartner ermittelt?"
+    "Wie zeigt man auch Zeilen ohne Partner?",
+    "Wie verbindet man Tabellen so, dass auch Datensätze ohne Partner erhalten bleiben und gefunden werden können?"
    ],
    "weg": [
-    "Wir benutzen LEFT JOIN und IS NULL.",
-    "Wir verbinden mit LEFT JOIN, sodass alle Kunden bleiben, und finden die ohne Partner mit IS NULL."
+    "Wir nutzen LEFT JOIN und IS NULL.",
+    "Wir nutzen LEFT JOIN, prüfen fehlende Partner mit IS NULL und zählen mit COUNT(spalte) auch Gruppen mit 0."
    ],
+   "ideen": [
+    "alle Kunden behalten",
+    "leere Stellen markieren",
+    "nach leeren Stellen suchen"
+   ],
+   "fehler": {
+    "x": "Diese Abfrage soll die Kunden ohne Ticket finden, liefert aber nichts:",
+    "code": "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr = NULL;",
+    "q": "Was ist falsch?",
+    "a": "Ein Vergleich mit = NULL ist nie wahr. Richtig ist WHERE t.ticketnr IS NULL."
+   },
    "kern": [
-    "LEFT JOIN behält alle Zeilen der linken Tabelle.",
-    "Beim LEFT JOIN bleiben alle Zeilen der linken Tabelle erhalten; fehlt ein Partner, steht NULL. Mit WHERE … IS NULL findet man die Zeilen ohne Partner.",
-    "Der Left Outer Join erhält alle Tupel der linken Relation; fehlende Partner werden mit NULL aufgefüllt und über IS NULL selektierbar."
-   ]
+    "LEFT JOIN behält alle Zeilen der linken Tabelle. Fehlt der Partner, steht NULL. Mit IS NULL findet man diese Zeilen.",
+    "LEFT JOIN liefert alle Zeilen der linken Tabelle und füllt fehlende Partner mit NULL auf. IS NULL findet Datensätze ohne Partner; COUNT(spalte) zählt dabei korrekt 0."
+   ],
+   "praes": {
+    "1": "A2",
+    "2": "A6",
+    "3": "A7"
+   },
+   "cdt": {
+    "code": "SELECT k.firma, COUNT(t.ticketnr)\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nGROUP BY k.firma;",
+    "q": "Was steht bei Optik Brenner – und warum?",
+    "a": "0. Optik Brenner hat kein Ticket; der LEFT JOIN füllt ticketnr mit NULL auf, und COUNT(t.ticketnr) zählt NULL nicht."
+   }
   },
   "12.2-A7": {
+   "neu": true,
    "tls": [
-    "Heute ist Abnahme. Frau Lindner prüft den Monatsbericht. Stimmen die Zahlen? Sie erklären ihr jede Abfrage.",
-    "Heute ist Abnahme: Frau Lindner prüft den Monatsbericht. Sie vergleicht Ihre Zahlen mit Stichproben, fragt nach, wie jede Kennzahl entsteht, und hat zum Schluss noch einen zusätzlichen Wunsch.",
-    "Abnahme des Monatsberichts: Korrektheitsnachweis, Erläuterung der Abfragen und Umsetzung eines Änderungswunsches."
-   ]
+    "Abnahme: Herr Kaya prüft den Bericht. Er hat die Zahlen von Hand nachgerechnet. Zu jeder Zahl zeigen Sie eine Abfrage.",
+    "Abnahme: Bevor der Service-Monatsbericht an die Geschäftsführung geht, prüft Herr Kaya jede Zahl. Er hat die Werte für November von Hand nachgerechnet. Sie weisen mit Testfällen nach, dass Ihre Abfragen genau diese Werte liefern, und beantworten seine Rückfragen."
+   ],
+   "material": [],
+   "erkunden": [
+    "Welche Punkte aus Herrn Kayas Mail kennen Sie schon?",
+    "Ordnen Sie jeder Anforderung aus Herrn Kayas Mail eine Abfrageart zu (Aggregat, GROUP BY, INNER JOIN, LEFT JOIN)."
+   ],
+   "frage": [
+    "Wie zeige ich, dass die Zahlen im Bericht stimmen?",
+    "Wie weist man mit Testfällen nach, dass alle Kennzahlen und Listen eines Berichts korrekt und vollständig sind?"
+   ],
+   "weg": [
+    "Wir schreiben zu jeder Anforderung eine Abfrage und vergleichen mit Herrn Kayas Zahlen.",
+    "Wir formulieren zu jeder Anforderung einen Testfall, führen ihn aus und vergleichen mit dem erwarteten Ergebnis."
+   ],
+   "ideen": [
+    "jede Zahl mit einer Abfrage belegen",
+    "vorher sagen, was herauskommen soll"
+   ],
+   "fehler": {
+    "x": "Ein Testfall für „Tickets je Firma“:",
+    "code": "SELECT k.firma, COUNT(*)\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr\nGROUP BY k.firma;",
+    "q": "Warum ist der Bericht damit unvollständig?",
+    "a": "Optik Brenner ohne Ticket fehlt. Für alle Firmen: FROM kunde k LEFT JOIN ticket t … und COUNT(t.ticketnr)."
+   },
+   "kern": [
+    "Ein Testfall zeigt mit einer Abfrage, dass eine Zahl im Bericht stimmt.",
+    "Ein Testfall verbindet Anforderung, Abfrage und erwartetes Ergebnis – erst wenn alle Testfälle bestehen, geht der Bericht an die Geschäftsführung."
+   ],
+   "praes": {
+    "1": "A3",
+    "2": "A4",
+    "3": "A6"
+   }
   }
  }
 };

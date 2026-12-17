@@ -85,11 +85,11 @@ window.PLAN = {
     "12.2-E09": { a: "Wer aus dem Vertrieb macht eine Schulung?", b: "SELECT mit Projektion und Selektion", vh: [2, 3], k: ["D8"] },
     "12.2-E10": { a: "Sortiert und nach Muster", b: "ORDER BY, LIKE, BETWEEN, DISTINCT, IS NULL", vh: [3], k: ["D8"] },
     "12.2-A6": { a: "Herr Okafor nimmt die Schulungsdatenbank mit Testfällen ab", b: "Testfälle in SQL formuliert", vh: [4, 5], k: ["D6", "D7", "D8"] },
-    "12.2-E11": { a: "Kennzahlen für den Monatsbericht", b: "COUNT, SUM, AVG, MIN, MAX", vh: [1, 3], k: ["D9"] },
-    "12.2-E12": { a: "Zahlen je Kunde", b: "GROUP BY", vh: [3], k: ["D9"] },
-    "12.2-E13": { a: "Offene Rechnungen mit Firmennamen", b: "INNER JOIN", vh: [3], k: ["D10"] },
-    "12.2-E14": { a: "Kunden ohne Rechnung", b: "LEFT JOIN und IS NULL", vh: [3, 4], k: ["D10"] },
-    "12.2-A7": { a: "Die Geschäftsführung nimmt den Monatsbericht ab", b: "Geprüfte Abfragen für den Bericht", vh: [4, 5], k: ["D8", "D9", "D10"] }
+    "12.2-E11": { a: "Die Kennzahlen des Monats", b: "COUNT, SUM, AVG, MIN, MAX", vh: [1, 3], k: ["D9"] },
+    "12.2-E12": { a: "Tickets je Kategorie, Kunde und Mitarbeiter", b: "GROUP BY und HAVING", vh: [3], k: ["D9"] },
+    "12.2-E13": { a: "Ticketlisten mit Firmen und Bearbeitern", b: "INNER JOIN", vh: [3], k: ["D10"] },
+    "12.2-E14": { a: "Kunden ohne Ticket, Tickets ohne Bearbeiter", b: "LEFT JOIN und IS NULL", vh: [3, 4], k: ["D10"] },
+    "12.2-A7": { a: "Herr Kaya nimmt den Service-Monatsbericht ab", b: "Geprüfte Abfragen für den Bericht", vh: [4, 5], k: ["D8", "D9", "D10"] }
   },
 
   kompetenzen: {

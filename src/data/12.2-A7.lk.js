@@ -1,7 +1,7 @@
 /* 12.2-A7 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.2-A7"] = {
- "ziel": "Die Lernenden erstellen die Abfragen des Monatsberichts (Aggregation, Gruppierung, INNER und LEFT JOIN), prüfen sie automatisch und erklären sie adressatengerecht.",
+ "ziel": "Die Lernenden weisen mit SQL-Testfällen nach, dass Kennzahlen, Aufschlüsselungen und Listen des Service-Monatsberichts stimmen, und erläutern WHERE/HAVING, INNER/LEFT JOIN und NULL im Rahmen der Abnahme.",
  "ablauf": [
   {
    "l": "Code des Tages",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-A7"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
- "stolpersteine": "GROUP BY ohne die Gruppenspalte im SELECT. Verbindungsbedingung fehlt (Kreuzprodukt). IS NULL wird als = NULL geschrieben.",
+ "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "stolpersteine": "Aggregatfunktion im WHERE. ORDER BY auf die falsche Spalte. INNER JOIN, wo LEFT JOIN nötig ist. = NULL statt IS NULL. COUNT(*) beim Zählen mit 0.",
  "qa": []
 };

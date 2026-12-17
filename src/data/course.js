@@ -39,8 +39,8 @@ window.COURSE = {
         { id: "12.2-R6", nr: 6, kurz: "R6", klasse: "SchulungsDatenbank", titel: "Die Schulungsdatenbank", farbe: "orange", erbtVon: "12.2-R5",
           attribute: ["create: Datenbank | Tabelle", "dml: INSERT | UPDATE | DELETE", "select: Spalten", "where: Bedingung"],
           blaetter: ["12.2-E07", "12.2-E08", "12.2-E09", "12.2-E10", "12.2-A6"] },
-        { id: "12.2-R7", nr: 7, kurz: "R7", klasse: "KennzahlenFuerDieGeschaeftsfuehrung", titel: "Kennzahlen für die Geschäftsführung", farbe: "gelb", erbtVon: "12.2-R6",
-          attribute: ["aggregat: COUNT | SUM | AVG", "groupBy: Gruppen", "join: verbinden"],
+        { id: "12.2-R7", nr: 7, kurz: "R7", klasse: "ServiceMonatsbericht", titel: "Der Service-Monatsbericht", farbe: "gelb", erbtVon: "12.2-R6",
+          attribute: ["aggregat: COUNT | SUM | AVG | MIN | MAX", "groupBy: Gruppen | HAVING", "join: INNER | LEFT"],
           blaetter: ["12.2-E11", "12.2-E12", "12.2-E13", "12.2-E14", "12.2-A7"] }
       ] }
   ],
@@ -82,13 +82,13 @@ window.COURSE = {
     "12.2-E08": { titel: "Daten einfügen, ändern und löschen", art: "K", ds: "8", kw: "KW 16", fn: "datenPflegen" },
     "12.2-E09": { titel: "Abfragen mit SELECT: Projektion und Selektion", art: "K", ds: "9", kw: "KW 17", fn: "abfragen" },
     "12.2-E10": { titel: "Sortieren und gezielt suchen", art: "K", ds: "10", kw: "KW 18", fn: "sortierenUndSuchen" },
-    "12.2-E11": { titel: "Aggregatfunktionen", art: "K", ds: "11", kw: "KW 19", fn: "zusammenfassen" },
-    "12.2-E12": { titel: "Gruppieren mit GROUP BY", art: "K", ds: "12", kw: "KW 20", fn: "gruppieren" },
+    "12.2-E11": { titel: "Kennzahlen mit Aggregatfunktionen", art: "K", ds: "11", kw: "KW 19", fn: "zusammenfassen" },
+    "12.2-E12": { titel: "Gruppieren mit GROUP BY und HAVING", art: "K", ds: "12", kw: "KW 20", fn: "gruppieren" },
     "12.2-E13": { titel: "Tabellen verbinden mit INNER JOIN", art: "K", ds: "13", kw: "KW 21", fn: "verbinden" },
     "12.2-E14": { titel: "Auch ohne Partner: der LEFT JOIN", art: "K", ds: "14", kw: "KW 22", fn: "linksVerbinden" },
     "12.2-A5": { titel: "Abnahme: Die Schulungsdatenbank entwerfen", art: "A", ds: "", kw: "", fn: "abnahme5" },
     "12.2-A6": { titel: "Abnahme: Testfälle für die Schulungsdatenbank", art: "A", ds: "", kw: "", fn: "abnahme6" },
-    "12.2-A7": { titel: "Abnahme: Der Monatsbericht", art: "A", ds: "", kw: "", fn: "abnahme7" }
+    "12.2-A7": { titel: "Abnahme: Der Service-Monatsbericht", art: "A", ds: "", kw: "", fn: "abnahme7" }
   },
 
   /* Glossar für Fachbegriffe ([[Begriff]] im Text). Einfache Erklärung für die Sprachstufe „einfach“. */

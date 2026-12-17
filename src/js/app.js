@@ -1564,7 +1564,8 @@
     "": { n: "Datenbank wheresoft (Kunden, Artikel, Rechnungen)", t: "die Datenbank wheresoft", first: "SELECT * FROM kunde;" },
     "12.2-R6": { n: "Schulungsdatenbank (Reihe 6)", t: "die Schulungsdatenbank", first: "SELECT * FROM kurs;",
       rel: [{ n: "raum", a: ["raumnr", "bezeichnung", "plaetze"], pk: ["raumnr"] }, { n: "teilnehmer", a: ["teilnehmernr", "vorname", "nachname", "abteilung"], pk: ["teilnehmernr"] }, { n: "kurs", a: ["kursnr", "titel", "kategorie", "beginn", "tage", "kosten", "raumnr"], pk: ["kursnr"], fk: ["raumnr"] }, { n: "buchung", a: ["kursnr", "teilnehmernr", "gebucht_am"], pk: ["kursnr", "teilnehmernr"], fk: ["kursnr", "teilnehmernr"] }] },
-    "12.2-R7": { n: "Servicedatenbank (Reihe 7)", t: "die Servicedatenbank", first: "SELECT * FROM ticket;" } };
+    "12.2-R7": { n: "Servicedatenbank (Reihe 7)", t: "die Servicedatenbank", first: "SELECT * FROM ticket;",
+      rel: [{ n: "kunde", a: ["kundennr", "firma", "ort"], pk: ["kundennr"] }, { n: "mitarbeiter", a: ["mitarbeiternr", "vorname", "nachname", "team"], pk: ["mitarbeiternr"] }, { n: "ticket", a: ["ticketnr", "eingang", "kategorie", "status", "dauer_min", "kundennr", "mitarbeiternr"], pk: ["ticketnr"], fk: ["kundennr", "mitarbeiternr"] }] } };
   function labRidOf(id) { var rid = null; if (!id) return null; (C.halbjahre || []).forEach(function (ku) { (ku.reihen || []).forEach(function (r) { if ((r.blaetter || []).indexOf(id) >= 0) rid = r.id; }); }); return rid; }
   function labKeys() {
     var d = window.SQL_DBS || {};
@@ -1610,7 +1611,17 @@
     ["Neue Teilnehmerin", "INSERT INTO teilnehmer (teilnehmernr, vorname, nachname, abteilung)\nVALUES (211, 'Jana', 'Krause', 'Personal');"],
     ["Kurs verlegen", "UPDATE kurs\nSET raumnr = '3.01'\nWHERE kursnr = 303;"],
     ["Buchung stornieren", "DELETE FROM buchung\nWHERE kursnr = 307 AND teilnehmernr = 204;"],
-    ["Fremdschlüssel prüfen lassen", "PRAGMA foreign_keys = ON;\nINSERT INTO buchung VALUES (399, 201, '2026-12-15');"]] };
+    ["Fremdschlüssel prüfen lassen", "PRAGMA foreign_keys = ON;\nINSERT INTO buchung VALUES (399, 201, '2026-12-15');"]],
+    "12.2-R7": [
+    ["Alle Tickets", "SELECT * FROM ticket;"],
+    ["Zählen mit COUNT", "SELECT COUNT(*) AS anzahl\nFROM ticket\nWHERE status = 'offen';"],
+    ["Summe, Durchschnitt, Minimum, Maximum", "SELECT SUM(dauer_min) AS minuten, AVG(dauer_min) AS schnitt,\n       MIN(dauer_min) AS kuerzestes, MAX(dauer_min) AS laengstes\nFROM ticket;"],
+    ["Gruppieren mit GROUP BY", "SELECT kategorie, COUNT(*) AS anzahl\nFROM ticket\nGROUP BY kategorie\nORDER BY anzahl DESC;"],
+    ["Gruppen filtern mit HAVING", "SELECT kundennr, COUNT(*) AS anzahl\nFROM ticket\nGROUP BY kundennr\nHAVING COUNT(*) >= 3;"],
+    ["Tabellen verbinden: INNER JOIN", "SELECT t.ticketnr, k.firma, t.status\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr;"],
+    ["Drei Tabellen verbinden", "SELECT t.ticketnr, k.firma, m.nachname\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr\nINNER JOIN mitarbeiter m ON t.mitarbeiternr = m.mitarbeiternr;"],
+    ["Auch ohne Partner: LEFT JOIN", "SELECT k.firma, t.ticketnr\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr;"],
+    ["Kunden ohne Ticket", "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr IS NULL;"]] };
   function schemaHtml(db) {
     return db.order.map(function (k) {
       var t = db.tables[k], fkCols = {};
@@ -4613,6 +4624,8 @@
       ch.forEach(function (i) { if (it.a.indexOf(i) < 0 && it.why[i]) fb.push(it.why[i]); });
     } else if ((it.type === "field" || it.type === "predict") && it.fb) {
       var m = fbFrom(it.fb, a); if (m) fb.push(m);
+    } else if (it.type === "sql" && it.fb) { /* typische Fehler in SQL-Aufgaben: [[Muster, Hinweis], …] auf den eingegebenen Text */
+      var taF = el.querySelector("textarea"), m3 = fbFrom(it.fb, taF ? taF.value : a); if (m3) fb.push(m3);
     } else if (it.type === "gaps" && it.fb) {
       (a || []).forEach(function (v, i) { var ok = it.gaps[i] && it.gaps[i].some(function (x) { return same(v, x); }); if (!ok && it.fb[i]) { var m2 = fbFrom(it.fb[i], v); if (m2) fb.push(m2); } });
     } else if (it.type === "bugs") {
