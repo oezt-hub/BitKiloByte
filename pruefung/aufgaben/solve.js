@@ -4,7 +4,7 @@ async (arg) => {
   const C = window.CONTENT[sid], out = [];
   document.querySelectorAll('details').forEach(d => d.open = true);
   const fire = (el) => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-  const codeOf = (blocks) => (blocks || []).filter(b => b.t === 'code').map(b => b.code).join('\n\n');
+  const codeOf = (blocks) => { const c = (blocks || []).filter(b => b.t === 'code'); const v = c.filter(b => /vollständig/.test(b.title || '')); return (v.length ? v : c).map(b => b.code).join('\n\n'); };
   for (const t of C.aufgaben) {
     let el = document.getElementById(sid + '-' + t.id);
     if (!el) { out.push(t.id + ': –'); continue; }
@@ -52,16 +52,50 @@ async (arg) => {
       } else if (it.type === 'predict') {
         const ta = itEl.querySelector('textarea'); ta.value = mode === 'wrong' ? it.lines.slice(0, 1).join('\n') + '\n' + it.lines[0] : it.lines.join('\n'); fire(ta);
       } else if (it.type === 'field') {
-        const inp = itEl.querySelector('input,textarea'); inp.value = mode === 'wrong' ? 'falsch' : (it.accept || [''])[0]; fire(inp);
+        const inp = itEl.querySelector('input,textarea'); inp.value = mode === 'wrong' ? 'falsch' : (it.num != null ? String(it.num) : (it.accept || [''])[0]); fire(inp);
       } else if (it.type === 'trace') {
         itEl.querySelectorAll('input').forEach(x => { x.value = mode === 'wrong' ? '0' : it.rows[+x.dataset.r][+x.dataset.c]; fire(x); });
       } else if (it.type === 'bugs') {
         const keys = Object.keys(it.errors).map(g => +g.split('|')[0]);
         for (const n of (mode === 'wrong' ? [2] : keys)) { const ln = itEl.querySelector('.bugline[data-l="' + n + '"]'); ln && ln.click(); await sleep(10); }
       } else if (it.type === 'mc') {
-        const lab = itEl.querySelectorAll('input')[mode === 'wrong' ? (it.a[0] === 0 ? 1 : 0) : it.a[0]]; lab && lab.click();
+        const ins = itEl.querySelectorAll('input');
+        if (mode === 'wrong') { const lab = ins[it.a[0] === 0 ? 1 : 0]; lab && lab.click(); }
+        else for (const i of it.a) { ins[i] && ins[i].click(); }
+      } else if (it.type === 'er') {
+        const k = t.id + '.' + it.id, q = s => document.querySelector('.er-task[data-erk="' + k + '"] ' + s);
+        const wants = mode === 'wrong' ? [Object.assign({}, it.want[0], { ca: it.want[0].cb === '1' ? 'n' : '1', cb: it.want[0].ca })] : it.want;
+        for (const w of wants) {
+          if (!it.fest) { q('.er-ent[data-e="' + w.a + '"]').click(); await sleep(15); q('.er-ent[data-e="' + w.b + '"]').click(); await sleep(25); }
+          const rels = [...document.querySelectorAll('.er-task[data-erk="' + k + '"] .er-rel')];
+          // Index der Beziehung: Reihenfolge im Zustand = Reihenfolge der Rauten
+          const st = (window.__bbState ? null : null);
+          let idx = -1; rels.forEach((r, i) => { const sels = document.querySelectorAll('.er-task[data-erk="' + k + '"] select.er-card[data-i="' + i + '"]'); if (idx < 0 && sels.length) {} });
+          // Wir finden die Beziehung über die Kartenwahl-Selects: alle Rauten nacheinander prüfen, die noch leer sind
+          for (let i = 0; i < rels.length; i++) { const sa = q('select.er-card[data-i="' + i + '"][data-f="ca"]'); if (sa && !sa.value) { idx = i; break; } }
+          if (idx < 0) { out.push(t.id + ' er: keine freie Beziehung'); continue; }
+          const set = (f, v) => { const se = q('select[data-i="' + idx + '"][data-f="' + f + '"]'); if (se) { se.value = v; se.dispatchEvent(new Event('change', { bubbles: true })); } };
+          // Richtung: Die erste angeklickte Entität ist a
+          set('ca', w.ca); set('cb', w.cb); if (w.verb) set('v', w.verb);
+          await sleep(10);
+        }
+      } else if (it.type === 'nf') {
+        const k = t.id + '.' + it.id, q = s => document.querySelector('.nf[data-nfk="' + k + '"] ' + s), qa = s => [...document.querySelectorAll('.nf[data-nfk="' + k + '"] ' + s)];
+        const wants = mode === 'wrong' ? [{ name: it.want[0].name, attrs: it.attrs, pk: [], fk: [] }] : it.want;
+        for (let j = 0; j < wants.length; j++) {
+          const w = wants[j];
+          let ti = it.names ? it.names.indexOf(w.name) : j;
+          while (qa('.nf-tab').length <= ti) { const pl = q('[data-act=nftab]'); if (!pl) break; pl.click(); await sleep(15); }
+          const tab = qa('.nf-tab')[ti]; tab.click(); await sleep(15);
+          if (!it.names) { const inp = qa('.nf-tab')[ti].querySelector('.nf-name'); if (inp) { inp.value = w.name; inp.dispatchEvent(new Event('input', { bubbles: true })); } }
+          for (const a of w.attrs) { const b = q('.nf-attr[data-a="' + a + '"]'); b.click(); await sleep(10); }
+          for (const a of (w.pk || [])) { const b = q('.nf-tab[data-ti="' + ti + '"] [data-act=nfpk][data-a="' + a + '"]'); b && b.click(); await sleep(10); }
+          for (const a of (w.fk || [])) { const b = q('.nf-tab[data-ti="' + ti + '"] [data-act=nffk][data-a="' + a + '"]'); b && b.click(); await sleep(10); }
+        }
       } else if (it.type === 'code') {
         const ta = itEl.querySelector('textarea'); ta.value = mode === 'wrong' ? 'public anzeigen()\n{\n}' : codeOf(t.solution); fire(ta);
+      } else if (it.type === 'sql') {
+        const ta = itEl.querySelector('textarea'); ta.value = mode === 'wrong' ? 'SELECT * FROM raum;' : it.solution; fire(ta);
       } else if (it.type === 'open') {
         const ta = itEl.querySelector('textarea'); if (ta) { ta.value = 'Meine Antwort mit genug Text dafür.'; fire(ta); }
       } else if (it.type === 'check') {
