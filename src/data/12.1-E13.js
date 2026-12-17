@@ -505,7 +505,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Lieferant und Artikel in BlueJ",
+   "title": "Die Klasse Artikel in BlueJ",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -514,9 +514,9 @@ window.CONTENT["12.1-E13"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick einen Lieferanten und einen Artikel. Rufen Sie `anzeigen()` auf.",
-    "s": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an und schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf.",
-    "f": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an und schreiben Sie die Klassen `Lieferant` und `Artikel` aus der Information. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf."
+    "e": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Die Klasse `Lieferant` ist fertig: Kopieren Sie sie aus der Information. Schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick einen Lieferanten und einen Artikel. Rufen Sie `anzeigen()` auf.",
+    "s": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Übernehmen Sie die fertige Klasse `Lieferant` aus der Information (kopieren und einfügen) und schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf.",
+    "f": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Übernehmen Sie die fertige Klasse `Lieferant` aus der Information (kopieren und einfügen) und schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf."
    },
    "items": [
     {
@@ -559,7 +559,8 @@ window.CONTENT["12.1-E13"] = {
        "getLieferant\\s*\\(\\s*\\)\\s*\\.\\s*getFirma",
        "Innerhalb der Klasse Artikel reicht `lieferant.getFirma()`."
       ]
-     ]
+     ],
+     "solution": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        this.lieferant = lieferant;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public String getBezeichnung()\n    {\n        return bezeichnung;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public Lieferant getLieferant()\n    {\n        return lieferant;\n    }\n\n    public boolean istKnapp()\n    {\n        return bestand < 5;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück | \" + lieferant.getFirma());\n    }\n}"
     },
     {
      "id": "d",
@@ -573,7 +574,7 @@ window.CONTENT["12.1-E13"] = {
     }
    ],
    "tips": [
-    "Erst `Lieferant.java` schreiben und übersetzen, dann `Artikel.java`. Beim Erzeugen des Artikels geben Sie als vierten Wert das Lieferant-Objekt an.",
+    "Erst die fertige Klasse `Lieferant` einfügen und übersetzen, dann `Artikel` schreiben. Beim Erzeugen des Artikels geben Sie als vierten Wert das Lieferant-Objekt an.",
     [
      {
       "t": "p",

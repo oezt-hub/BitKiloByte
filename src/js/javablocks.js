@@ -17,6 +17,10 @@
   var GAP = "\u27e6\u27e7"; // ⟦⟧
   function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function hl(s) { return window.JLAB && window.JLAB.hl ? window.JLAB.hl(s) : esc(s); }
+  // Ab 1650 px Breite vergrößert die Seite mit html { zoom }. Maus und getBoundingClientRect zählen in Bildschirm-Pixeln,
+  // left/top eines festen Elements werden dagegen mit dem Zoom malgenommen – deshalb hier zurückrechnen.
+  function zf() { var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 && isFinite(z) ? z : 1; }
+  function topInset() { var tb = document.querySelector(".topbar"); var r = tb && tb.getBoundingClientRect(); return r && r.bottom > 0 && r.bottom < window.innerHeight / 2 ? r.bottom : 0; }
 
   /* ---------- Zerlegen ---------- */
   // Zeichenklassen: c = Code, s = String/Zeichen, m = Kommentar
@@ -110,6 +114,35 @@
     return { "import": "imp", "class": "cls", "method": "met", "main": "main", "wrap": "ctl", "else": "ctl", "field": "fld", "val": "val" }[k] || "st";
   }
 
+  /* ---------- Kurzkommentar nach der öffnenden Klammer (Wunsch der Lehrkraft, 17.12.) ---------- */
+  var MODS = /^(public|private|protected|static|final|abstract|synchronized)$/;
+  function commentOf(b) {
+    var t = String(b.t || "").split(GAP).join("x"), m;
+    if (b.k === "class") { m = /\b(class|interface)\s+([A-Z]\w*)/.exec(t); return m ? (m[1] === "interface" ? "Das Interface " : "Die Klasse ") + m[2] : ""; }
+    if (b.k === "main") return "Die Hauptmethode";
+    if (b.k === "method") {
+      var head = t.split("(")[0].trim().split(/\s+/), name = head[head.length - 1], typ = head.filter(function (w) { return !MODS.test(w); }).slice(0, -1).join(" ");
+      var params = (/\(([^)]*)\)/.exec(t) || ["", ""])[1].trim();
+      if (!typ) return "Der Konstruktor";
+      if (/^(get|is)[A-Z]/.test(name) && !params && typ !== "void") return "Eine Getter-Methode";
+      if (/^set[A-Z]/.test(name) && typ === "void") return "Eine Setter-Methode";
+      return "Die Methode " + name + "()";
+    }
+    if (b.k === "else") return /^else\s+if\b/.test(t) ? "Sonst, wenn …" : "Sonst";
+    if (b.k === "wrap") {
+      if (/^if\b/.test(t)) return "Wenn …";
+      if (/^for\s*\([^;]*:/.test(t)) return "Für jedes Element";
+      if (/^for\b/.test(t)) return "Zählschleife";
+      if (/^while\b/.test(t)) return "Solange …";
+      if (/^do\b/.test(t)) return "Mindestens einmal";
+      if (/^switch\b/.test(t)) return "Fallunterscheidung";
+      if (/^try\b/.test(t)) return "Versuchen";
+      if (/^catch\b/.test(t)) return "Fehler abfangen";
+      if (/^finally\b/.test(t)) return "Zum Schluss";
+    }
+    return "";
+  }
+
   /* ---------- Bausteine aus der Musterlösung ---------- */
   var FIRMEN = ['"Bäckerei Schmitz"', '"Café Morgenrot"', '"Autohaus Ruhrblick GmbH"', '"Blumenhaus Thelen"'];
   function rng(seed) { var h = 2166136261; for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
@@ -118,6 +151,8 @@
     if (!code || /⟦|___|…/.test(code)) return null;
     var tree = parseTree(code); if (!tree.length) return null;
     var rootCtx = rootCtxOf(tree), blocks = [], n = 0, bad = false, inMainAll = true;
+    // Wunsch der Lehrkraft (17.12.): nie zwei Klassen auf einmal aus Blöcken bauen – zu viele Teile
+    if (tree.filter(function (nd) { return nd.kids && /\b(class|interface)\s+[A-Z]/.test(nd.t); }).length > 1) return null;
     function walk(list, ctx, inMain) {
       list.forEach(function (node) {
         var k = kindOf(node, ctx); if (!k) { bad = true; return; }
@@ -181,7 +216,7 @@
         // Leerzeilen wie in BlueJ: zwischen Klassen und Methoden, nach den import-Zeilen und nach den Attributen
         if (i && (b.k === "class" || b.k === "method" || b.k === "main" || (prevK === "import" && b.k !== "import") || (prevK === "field" && b.k !== "field"))) lines.push("");
         lines.push(pad + txt);
-        if (b.c) { lines.push(pad + "{"); out(nd.kids, ind + 1); lines.push(pad + "}" + (b.foot ? " " + b.foot : "")); }
+        if (b.c) { var cm = commentOf(b); lines.push(pad + "{" + (cm ? "   // " + cm : "")); out(nd.kids, ind + 1); lines.push(pad + "}" + (b.foot ? " " + b.foot : "")); }
       });
     })(nodes, 0);
     return lines.join("\n");
@@ -302,7 +337,7 @@
       var inner = "";
       if (nd) inner = this.listHtml(nd.kids, nd.u);
       else inner = '<div class="jb-mini">…</div>';
-      return '<div class="jb-blk jb-c jb-' + col + (inPal ? " jb-pal" : "") + '"' + attrs + '><div class="jb-head"><code>' + body + '</code> <b class="jb-br">{</b>' + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block mit Inhalt zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + '</div><div class="jb-body"' + (nd ? ' data-path="' + nd.u + '"' : "") + ">" + inner + '</div><div class="jb-foot"><b class="jb-br">}</b>' + (b.foot ? " <code>" + hl(b.foot) + "</code>" : "") + "</div></div>";
+      return '<div class="jb-blk jb-c jb-' + col + (inPal ? " jb-pal" : "") + '"' + attrs + '><div class="jb-head"><code>' + body + '</code> <b class="jb-br">{</b>' + (commentOf(b) ? ' <span class="jb-cm">// ' + esc(commentOf(b)) + "</span>" : "") + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block mit Inhalt zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + '</div><div class="jb-body"' + (nd ? ' data-path="' + nd.u + '"' : "") + ">" + inner + '</div><div class="jb-foot"><b class="jb-br">}</b>' + (b.foot ? " <code>" + hl(b.foot) + "</code>" : "") + "</div></div>";
     },
     listHtml: function (list, path) {
       var self = this, h = '<button class="jb-slot" data-path="' + (path || "") + '" data-i="0" tabindex="-1" aria-label="hier einfügen"></button>';
@@ -325,10 +360,11 @@
         (pal.v.length ? '<div class="jb-grp"><div class="jb-gt">Werte für die Lücken</div><div class="jb-vals">' + shuf(pal.v).map(function (b) { return '<span class="jb-val jb-pal" data-v="' + b.id + '" tabindex="0" role="button">' + hl(b.t) + "</span>"; }).join("") + "</div></div>" : "") +
         (!pal.s.length && !pal.a.length ? '<div class="jb-done">✓ Alle Blöcke liegen im Programm.</div>' : "");
       this.el.innerHTML = '<div class="jb' + (this.manual ? " jb-man" : "") + '">' +
-        '<div class="jb-bar"><span class="jb-count">' + placed + " von " + total + ' Blöcken eingesetzt</span><span class="jb-sp"></span><span class="jb-hint">Ziehen oder anklicken: erst den Block, dann die Stelle</span><button class="btn small" data-jb="reset" title="Alle Blöcke zurücklegen">↺ Neu beginnen</button></div>' +
+        '<div class="jb-bar"><span class="jb-count">' + placed + " von " + total + ' Blöcken eingesetzt</span><span class="jb-sp"></span><span class="jb-hint">Tipp: Block anklicken, dann die Stelle anklicken – ohne Ziehen und Scrollen</span><button class="btn small" data-jb="reset" title="Alle Blöcke zurücklegen">↺ Neu beginnen</button></div>' +
         (this.manual ? '<div class="jb-mannote">✏️ Der Code wurde von Hand geändert und passt nicht mehr zu den Blöcken. Arbeiten Sie im Code weiter – oder beginnen Sie die Blöcke neu (Ihr Code wird dann ersetzt).</div>' : "") +
         '<div class="jb-cols"><div class="jb-pals" aria-label="Bausteine">' + palH + '</div><div class="jb-ws" aria-label="Ihr Programm"><div class="jb-wt">Ihr Programm</div><div class="jb-body jb-root" data-path="">' + (this.manual ? "" : this.listHtml(this.nodes, "")) + "</div></div></div>" +
-        '<div class="jb-why" hidden></div></div>';
+        "</div>";
+      this.el.style.setProperty("--jb-top", Math.round(topInset() / zf()) + "px"); // Bausteine kleben unter der Kopfzeile
       if (snapU) { var se = this.el.querySelector(snapG !== undefined ? '.jb-gap[data-u="' + snapU + '"][data-gi="' + snapG + '"]' : '.jb-blk[data-u="' + snapU + '"]'); if (se) { se.classList.add("jb-snap"); setTimeout(function () { se.classList.remove("jb-snap"); }, 500); } }
       if (this.pick) this.showTargets(this.pick);
     },
@@ -351,11 +387,20 @@
       this.el.querySelectorAll(".jb-ok, .jb-hot, .jb-picked, .jb-drag").forEach(function (x) { x.classList.remove("jb-ok", "jb-hot", "jb-picked", "jb-drag"); });
       this.why(null);
     },
-    why: function (txt, x, y) {
-      var w = this.el.querySelector(".jb-why"); if (!w) return;
-      if (!txt) { w.hidden = true; return; }
-      var r = this.el.getBoundingClientRect(); w.textContent = "🚫 " + txt; w.hidden = false;
-      w.style.left = Math.min(r.width - 260, Math.max(0, x - r.left + 14)) + "px"; w.style.top = (y - r.top + 16) + "px";
+    // Warum passt der Block hier nicht? Steht über dem gezogenen Block (avoid) bzw. über der Stelle – nie darunter verdeckt
+    why: function (txt, x, y, avoid) {
+      var w = document.getElementById("jb-why");
+      if (!txt) { if (w) w.hidden = true; var bar = this.el.querySelector(".jb-hint"); if (bar && bar.dataset.t) { bar.textContent = bar.dataset.t; bar.classList.remove("jb-hint-bad"); } return; }
+      if (!w) { w = document.createElement("div"); w.id = "jb-why"; w.className = "jb-why"; w.setAttribute("role", "status"); document.body.appendChild(w); }
+      w.textContent = "🚫 " + txt; w.hidden = false;
+      // zusätzlich fest oben in der Leiste der Blöcke
+      var hint = this.el.querySelector(".jb-hint"); if (hint) { if (!hint.dataset.t) hint.dataset.t = hint.textContent; hint.textContent = "🚫 " + txt; hint.classList.add("jb-hint-bad"); }
+      var z = zf(), ww = w.offsetWidth * z, wh = w.offsetHeight * z, top0 = topInset() + 6, vw = window.innerWidth, vh = window.innerHeight;
+      var a = avoid || { left: x - 10, right: x + 10, top: y - 10, bottom: y + 10 };
+      var left = Math.max(8, Math.min(vw - ww - 8, a.left)), top = a.top - wh - 10;
+      if (top < top0) top = a.bottom + 10;                                   // oben kein Platz: unter den Block
+      if (top + wh > vh - 8) { top = Math.max(top0, Math.min(vh - wh - 8, y - wh / 2)); left = a.right + 12 + ww < vw ? a.right + 12 : Math.max(8, a.left - ww - 12); } // daneben
+      w.style.left = (left / z) + "px"; w.style.top = (top / z) + "px";
     },
     drop: function (p, tgt) {
       if (!tgt) return;
@@ -399,7 +444,7 @@
         if (self.pick) {
           var tgt = t.closest(".jb-slot.jb-ok, .jb-gap.jb-ok");
           if (tgt) { var p = self.pick; self.pick = null; self.clearTargets(); self.drop(p, tgt); return; }
-          if (t.closest(".jb-slot")) { var s = t.closest(".jb-slot"); var a = self.accepts(self.pick.b, s.dataset.path, +s.dataset.i, self.pick.u); if (!a.ok && a.why) { var r = s.getBoundingClientRect(); self.why(a.why, r.left + 20, r.top); setTimeout(function () { self.why(null); }, 2600); } return; }
+          if (t.closest(".jb-slot")) { var s = t.closest(".jb-slot"); var a = self.accepts(self.pick.b, s.dataset.path, +s.dataset.i, self.pick.u); if (!a.ok && a.why) { var r = s.getBoundingClientRect(); self.why(a.why, r.left + 20, r.top, { left: r.left + 20, right: r.left + 40, top: r.top, bottom: r.bottom }); setTimeout(function () { self.why(null); }, 2600); } return; }
         }
         var p2 = picked(t), q = self.pick;
         if (p2) {
@@ -428,19 +473,48 @@
           drag.on = true; self.pick = null; self.clearTargets();
           var src = drag.p.el, r = src.getBoundingClientRect();
           drag.ox = e.clientX - r.left; drag.oy = e.clientY - r.top;
-          var g = src.cloneNode(true); g.classList.add("jb-ghost"); g.style.width = Math.min(r.width, 640) + "px"; document.body.appendChild(g); drag.g = g;
+          var g = src.cloneNode(true); g.classList.add("jb-ghost"); g.style.width = (Math.min(r.width, 520) / zf()) + "px"; document.body.appendChild(g); drag.g = g;
+          drag.ox = Math.min(drag.ox, 40); drag.oy = Math.min(drag.oy, 16); // Geist hängt dicht an der Maus, auch bei großen Klammer-Blöcken
           var dp = { b: drag.p.b, u: drag.p.u, v: drag.p.v, fromU: drag.p.fromU, fromGi: drag.p.fromGi }; drag.dp = dp;
           self.showTargets(dp); src.classList.add("jb-drag");
         }
         e.preventDefault();
-        drag.g.style.left = (e.clientX - drag.ox) + "px"; drag.g.style.top = (e.clientY - drag.oy) + "px";
-        var hot = self.nearest(e.clientX, e.clientY, drag.dp);
-        if (hot !== drag.hot) { if (drag.hot) drag.hot.classList.remove("jb-hot"); if (hot) hot.classList.add("jb-hot"); drag.hot = hot; }
-        self.why(hot ? null : self.reasonAt(e.clientX, e.clientY, drag.dp), e.clientX, e.clientY);
+        drag.x = e.clientX; drag.y = e.clientY;
+        track();
+        // Mitscrollen: Maus nahe am oberen oder unteren Rand → die Seite (bzw. der Bausteine-Kasten) rollt von selbst
+        if (!drag.raf) drag.raf = requestAnimationFrame(autoScroll);
       }, { passive: false });
+      function track() {
+        if (!drag || !drag.on) return;
+        var z = zf();
+        drag.g.style.left = ((drag.x - drag.ox) / z) + "px"; drag.g.style.top = ((drag.y - drag.oy) / z) + "px";
+        var hot = self.nearest(drag.x, drag.y, drag.dp);
+        if (hot !== drag.hot) { if (drag.hot) drag.hot.classList.remove("jb-hot"); if (hot) hot.classList.add("jb-hot"); drag.hot = hot; }
+        self.why(hot ? null : self.reasonAt(drag.x, drag.y, drag.dp), drag.x, drag.y, drag.g.getBoundingClientRect());
+      }
+      function speed(d, zone) { return d >= zone ? 0 : Math.ceil(4 + 22 * (1 - Math.max(d, 0) / zone)); }
+      function autoScroll() {
+        if (!drag || !drag.on) { if (drag) drag.raf = 0; return; }
+        drag.raf = 0;
+        var y = drag.y, x = drag.x, moved = false, zone = 70, top = topInset();
+        // erst der Bausteine-Kasten, wenn die Maus darin am Rand ist
+        var pal = self.el.querySelector(".jb-pals"), pr = pal && pal.getBoundingClientRect();
+        if (pr && x >= pr.left && x <= pr.right && y >= pr.top && y <= pr.bottom && pal.scrollHeight > pal.clientHeight + 2) {
+          var up = speed(y - pr.top, 40), dn = speed(pr.bottom - y, 40);
+          if (up && pal.scrollTop > 0) { pal.scrollTop -= up; moved = true; } else if (dn && pal.scrollTop + pal.clientHeight < pal.scrollHeight) { pal.scrollTop += dn; moved = true; }
+        }
+        if (!moved) {
+          var su = speed(y - top, zone), sd = speed(window.innerHeight - y, zone), se = document.scrollingElement || document.documentElement;
+          if (su && se.scrollTop > 0) { window.scrollBy(0, -su); moved = true; }
+          else if (sd && se.scrollTop + window.innerHeight < se.scrollHeight - 1) { window.scrollBy(0, sd); moved = true; }
+        }
+        if (moved) track();
+        drag.raf = requestAnimationFrame(autoScroll);
+      }
       document.addEventListener("pointerup", function (e) {
         if (!drag) return;
         var d = drag; drag = null;
+        if (d.raf) cancelAnimationFrame(d.raf);
         if (!d.on) return;
         self.justDragged = true; setTimeout(function () { self.justDragged = false; }, 0);
         if (d.g) d.g.remove();

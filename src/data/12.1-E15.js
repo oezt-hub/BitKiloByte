@@ -369,9 +369,9 @@ window.CONTENT["12.1-E15"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `Lager` aus der Information. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt drei Artikel hinzu und zeigt alles an.",
-    "s": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",
-    "f": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Ändern Sie `LagerTest`: Es legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."
+    "e": "Schreiben Sie die Klasse `Lager` aus der Information. Zum Testen ist `LagerTest` fertig: Kopieren Sie es aus der Information und starten Sie main.",
+    "s": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Zum Testen übernehmen Sie die fertige Klasse `LagerTest` aus der Information (kopieren und einfügen) und starten main: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",
+    "f": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Zum Testen übernehmen Sie die fertige Klasse `LagerTest` aus der Information (kopieren und einfügen) und starten main: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."
    },
    "items": [
     {
@@ -419,7 +419,8 @@ window.CONTENT["12.1-E15"] = {
        "\\.bestand\\b",
        "bestand ist im Artikel privat. Fragen Sie mit dem Getter: a.getBestand()."
       ]
-     ]
+     ],
+     "solution": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = new ArrayList<Artikel>();\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public int getAnzahl()\n    {\n        return artikelListe.size();\n    }\n\n    public void alleAnzeigen()\n    {\n        for (Artikel a : artikelListe)\n        {\n            a.anzeigen();\n        }\n    }\n\n    public int gesamtBestand()\n    {\n        int summe = 0;\n        for (Artikel a : artikelListe)\n        {\n            summe = summe + a.getBestand();\n        }\n        return summe;\n    }\n}"
     },
     {
      "id": "d",
