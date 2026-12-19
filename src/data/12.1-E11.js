@@ -540,13 +540,29 @@ window.CONTENT["12.1-E11"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "2 kg → 4.5",
-      "10 kg → 7.5",
-      "31.5 kg → 12.0",
-      "40 kg → 45.0"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "2 kg → 4.5",
+       "code": "System.out.println(new Sendung(\"Test\", 2).berechneKosten());",
+       "expect": "4.5"
+      },
+      {
+       "t": "10 kg → 7.5",
+       "code": "System.out.println(new Sendung(\"Test\", 10).berechneKosten());",
+       "expect": "7.5"
+      },
+      {
+       "t": "31.5 kg → 12.0",
+       "code": "System.out.println(new Sendung(\"Test\", 31.5).berechneKosten());",
+       "expect": "12.0"
+      },
+      {
+       "t": "40 kg → 45.0",
+       "code": "System.out.println(new Sendung(\"Test\", 40).berechneKosten());",
+       "expect": "45.0"
+      }
      ]
     }
    ],

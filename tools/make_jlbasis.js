@@ -47,7 +47,9 @@ function apply(state, code) {
   const sp = L.splitClasses(code), next = Object.assign({}, state), changed = [];
   const imp = sp.imports.length ? sp.imports.join("\n") + "\n" : "";
   if (sp.classes.length && (blank(sp.rest) || isMethods(sp.rest.trim()))) {
-    sp.classes.forEach((c) => { next[c.name] = imp + c.code.trim() + "\n"; changed.push(c.name); });
+    // Version 12: Attribute und Methoden der bisherigen Fassung behalten, die in der neuen fehlen (Lernende erweitern ihre Klasse)
+    sp.classes.forEach((c) => { const nc = imp + c.code.trim() + "\n"; next[c.name] = state[c.name] ? L.mergeClass(state[c.name], nc) : nc; changed.push(c.name); });
+    if (!compiles(next, changed)) sp.classes.forEach((c) => { next[c.name] = imp + c.code.trim() + "\n"; });
   }
   const rest = sp.classes.length ? sp.rest.trim() : code.trim();
   if (rest && isMethods(rest) && L.methodNames(rest).length) {

@@ -362,11 +362,19 @@ window.CONTENT["12.1-E17"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Vererbungspfeile von Firmenkunde und Privatkunde zu Kunde sichtbar",
-      "Privatkunde erzeugt und anzeigen() aufgerufen"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Ein Privatkunde ist ein Kunde (`extends Kunde`).",
+       "code": "Kunde k = new Privatkunde(602, \"Lea Muster\", \"Essen\", true);",
+       "compile": true
+      },
+      {
+       "t": "`anzeigen()` (geerbt von Kunde) zeigt: 602 Lea Muster, Essen",
+       "code": "new Privatkunde(602, \"Lea Muster\", \"Essen\", true).anzeigen();",
+       "expect": "602 Lea Muster, Essen"
+      }
      ]
     }
    ],

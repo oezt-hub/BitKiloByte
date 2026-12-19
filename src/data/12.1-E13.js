@@ -564,12 +564,25 @@ window.CONTENT["12.1-E13"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Lieferant 71 Scantec GmbH, Bielefeld erzeugt",
-      "Artikel 2001 Barcode-Scanner, 8 Stück, mit diesem Lieferanten erzeugt",
-      "anzeigen() zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Artikel 2001 Barcode-Scanner, 8 Stück, mit Lieferant 71 Scantec GmbH lässt sich erzeugen.",
+       "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nArtikel a = new Artikel(2001, \"Barcode-Scanner\", 8, l);",
+       "objs": {
+        "a": {
+         "artikelnr": 2001,
+         "bezeichnung": "Barcode-Scanner",
+         "bestand": 8
+        }
+       }
+      },
+      {
+       "t": "`anzeigen()` zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH",
+       "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nnew Artikel(2001, \"Barcode-Scanner\", 8, l).anzeigen();",
+       "expect": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
+      }
      ]
     }
    ],

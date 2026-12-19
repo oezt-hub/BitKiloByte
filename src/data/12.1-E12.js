@@ -474,12 +474,40 @@ window.CONTENT["12.1-E12"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "Testlauf in BlueJ:",
-     "list": [
-      "0 kg wird abgelehnt und neu abgefragt",
-      "3 kg ergibt 7.5 Euro",
-      "0 im Menü beendet das Programm"
+     "type": "probe",
+     "q": "ByteBach spielt den Testlauf mit Ihrem Programm durch:",
+     "tests": [
+      {
+       "t": "Testlauf 1, Thelen, 0, 3, 0: 0 kg wird abgelehnt und neu abgefragt.",
+       "main": "VersandMenue",
+       "input": [
+        "1",
+        "Thelen",
+        "0",
+        "3",
+        "0"
+       ],
+       "re": "[Üü]ber 0|größer|mehr als 0"
+      },
+      {
+       "t": "3 kg ergibt 7.5 Euro.",
+       "main": "VersandMenue",
+       "input": [
+        "1",
+        "Thelen",
+        "3",
+        "0"
+       ],
+       "re": "7[.,]5"
+      },
+      {
+       "t": "0 im Menü beendet das Programm.",
+       "main": "VersandMenue",
+       "input": [
+        "0"
+       ],
+       "re": "\\S"
+      }
      ]
     }
    ],

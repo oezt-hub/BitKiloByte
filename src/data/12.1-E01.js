@@ -496,11 +496,13 @@ window.CONTENT["12.1-E01"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Projekt wheresoft-rechnung angelegt und gespeichert",
-      "Klasse ohne Fehler übersetzt"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Die Klasse `Rechnung` wird ohne Fehler übersetzt.",
+       "compile": true
+      }
      ]
     }
    ],

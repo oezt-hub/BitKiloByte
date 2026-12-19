@@ -1686,3 +1686,38 @@ section.block.kk-sec { border-style: dashed; margin-bottom: 34px; box-shadow: 0 
 .toc a.pbtn.ph-X .n { background: #fff; border: 0; }
 .toc a.pbtn.ph-X .n::before { content: ""; width: 13px; height: 9px; border: 2px solid var(--b); border-radius: 2px; background: #fff; box-shadow: 3px -3px 0 -1px #fff, 3px -3px 0 1px var(--b); }
 .kk-intro { margin-top: 0; }
+
+/* ---------- Version 12, Paket 3: Code-Fenster ---------- */
+textarea.code-in.cw-hidden { display: none; }
+.jl.cw { margin: 6px 0 10px; }
+.jl-tabrow { display: flex; align-items: flex-end; gap: 8px; background: #f5f7fb; padding-right: 8px; flex-wrap: wrap; }
+.jl-tabrow .jl-tabs { flex: 1; }
+.jl-vw { display: inline-flex; margin: 4px 0; }
+.jl-vw button { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border: 1.5px solid #b9c3d6; background: #fff; color: #3b4658; cursor: pointer; }
+.jl-vw button:first-child { border-radius: 8px 0 0 8px; }
+.jl-vw button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+.jl-vw button[aria-pressed="true"] { background: #2f3b52; color: #fff; border-color: #2f3b52; }
+.jl-vw button:hover:not([aria-pressed="true"]) { background: #eef2f9; }
+.jl-bks { background: #fff; padding: 8px; }
+.jl-bks .jb-view .jb-ws { min-height: 0; }
+.jb-blk.jb-ro { cursor: default; }
+.jl-objv { border-top: 1px solid var(--line); background: #fbfcfe; padding: 10px 12px 12px; }
+.jl-obt { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.jl-obt b { font-size: 14px; }
+.jl-obs { display: flex; flex-wrap: wrap; gap: 12px; }
+.jl-ob { border: 1.5px solid #2f3b52; border-radius: 4px; background: #fff; min-width: 170px; box-shadow: 2px 2px 0 rgba(47, 59, 82, .12); font: 13px/1.5 var(--mono); }
+.jl-obh { padding: 4px 10px; border-bottom: 1.5px solid #2f3b52; background: #eef3fb; font-weight: 700; text-align: center; }
+.jl-obh u { text-underline-offset: 3px; }
+.jl-obf { padding: 5px 10px 7px; }
+.jl-oref { color: #2b78e4; }
+.jl-obmore > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+@media print { .jl.cw { display: none !important; } textarea.code-in.cw-hidden { display: block !important; } }
+/* Testläufe (probe) */
+.item.probe .probe-list { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 6px; }
+.item.probe .probe-list li { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: #fff; }
+.item.probe .probe-list li .pi { font-weight: 700; width: 1.2em; text-align: center; color: var(--ink-3); }
+.item.probe .probe-list li.ok { border-color: #8fd1a6; background: #effaf2; }
+.item.probe .probe-list li.ok .pi { color: #1e9a52; }
+.item.probe .probe-list li.bad { border-color: #f0a8a3; background: #fdf1f0; }
+.item.probe .probe-list li.bad .pi { color: #c0392b; }
+.item.probe .probe-got { display: block; font-size: 13px; color: #8a2a22; margin-top: 2px; }

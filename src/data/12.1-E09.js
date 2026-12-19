@@ -598,12 +598,19 @@ window.CONTENT["12.1-E09"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "Konto „Blumenhaus Thelen“, 120 erzeugt",
-      "einloesen(300) zeigt „Abgelehnt“, Punkte bleiben 120",
-      "einloesen(100) klappt, danach 20 Punkte"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Blumenhaus Thelen (120 Punkte): `einloesen(300)` meldet „Abgelehnt“, die Punkte bleiben 120.",
+       "code": "Bonuskonto k = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk.einloesen(300);\nSystem.out.println(k.getPunkte());",
+       "re": "Abgelehnt[\\s\\S]*^120$"
+      },
+      {
+       "t": "`einloesen(100)` klappt, danach hat das Konto 20 Punkte.",
+       "code": "Bonuskonto k = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk.einloesen(100);\nSystem.out.println(k.getPunkte());",
+       "expect": "20"
+      }
      ]
     }
    ],

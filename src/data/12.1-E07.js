@@ -601,11 +601,24 @@ window.CONTENT["12.1-E07"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Konto „Zweirad Brenner“, 340 per Rechtsklick erzeugt",
-      "anzeigen() am Objekt aufgerufen, Ausgabe stimmt"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Das Konto „Zweirad Brenner“ mit 340 Punkten lässt sich erzeugen.",
+       "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);",
+       "objs": {
+        "k": {
+         "kunde": "Zweirad Brenner",
+         "punkte": 340
+        }
+       }
+      },
+      {
+       "t": "`anzeigen()` zeigt: Zweirad Brenner: 340 Punkte",
+       "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.anzeigen();",
+       "expect": "Zweirad Brenner: 340 Punkte"
+      }
      ]
     }
    ],

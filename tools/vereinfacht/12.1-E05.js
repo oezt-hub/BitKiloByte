@@ -7,8 +7,6 @@ module.exports = {
   "aufgaben.0.hints.0": "Alle drei Wörter stehen in der Information fett gedruckt.",
   "aufgaben.1.hints.0": "Die Werte in der Klammer kommen der Reihe nach in die Parameter.",
   "aufgaben.1.hints.1": "`bezahlt` steht nicht in der Klammer. Was macht der Konstruktor damit?",
-  "aufgaben.2.items.1.list.0": "Rechnung 1001 und 1002 mit Rechtsklick erzeugt",
-  "aufgaben.2.items.1.list.1": "im Objektinspektor geprüft: Jede hat ihre eigenen Werte. Beide sind nicht bezahlt.",
   "aufgaben.2.hints.0": "Der Konstruktor steht unter den Attributen. Er steht vor main.",
   "aufgaben.2.hints.1": "Text steht beim Erzeugen in Anführungszeichen: \"Bäckerei Schmitz\".",
   "aufgaben.4.hints.0": "Zeile 3 ändert nur das Objekt `r2`.",

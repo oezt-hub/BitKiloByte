@@ -424,12 +424,24 @@ window.CONTENT["12.1-E15"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "LagerTest zeigt alle drei Artikel an",
-      "Anzahl: 3",
-      "Bestand: 51 Stück"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`LagerTest` zeigt alle drei Artikel an.",
+       "main": "LagerTest",
+       "re": "2001[^\\n]*\\n[^\\n]*2002[^\\n]*\\n[^\\n]*2003"
+      },
+      {
+       "t": "Artikel: 3",
+       "main": "LagerTest",
+       "re": "Artikel: 3$"
+      },
+      {
+       "t": "Bestand: 51 Stück",
+       "main": "LagerTest",
+       "re": "Bestand: 51 Stück$"
+      }
      ]
     }
    ],

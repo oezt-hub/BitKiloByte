@@ -1801,7 +1801,11 @@
       fr.scopes.push({ v: D(), t: D() });
       try {
         for (var i = 0; i < b.body.length; i++) { var r = yield* this.exec(b.body[i], fr); if (r) return r; }
-      } finally { fr.scopes.pop(); }
+      } finally {
+        // Version 12: Variablen von main am Ende merken (für die Objektansicht nach dem Ausführen)
+        if (fr.keepMain && fr.scopes.length === 2) this.kept = fr.scopes[1];
+        fr.scopes.pop();
+      }
     },
     *sub(s, fr) { if (s.k === "block") return yield* this.block(s, fr); fr.scopes.push({ v: D(), t: D() }); try { return yield* this.exec(s, fr); } finally { fr.scopes.pop(); } },
     setLocal: function (fr, n, v) { for (var i = fr.scopes.length - 1; i >= 0; i--) if (n in fr.scopes[i].v) { fr.scopes[i].v[n] = v; return; } fr.scopes[fr.scopes.length - 1].v[n] = v; },
@@ -2192,6 +2196,7 @@
       if (this.stack.length > 900) throw this.exc("StackOverflowError", null, "Zu viele verschachtelte Aufrufe. Ruft sich eine Methode immer wieder selbst auf (Rekursion ohne Ende)?");
       var c = this.cl[m.cls];
       var fr = { cls: m.cls, name: m.name, m: m, file: c.file, line: m.line, scopes: [{ v: D(), t: D() }], self: self, rt: m.rt };
+      if (!this.stack.length && m.name === "main" && m.mods && m.mods.static) fr.keepMain = true;
       var mc = this;
       m.params.forEach(function (p, i) {
         var v;

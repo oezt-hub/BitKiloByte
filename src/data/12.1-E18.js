@@ -333,11 +333,19 @@ window.CONTENT["12.1-E18"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "new Kunde(…) geht nicht mehr (abstrakt)",
-      "Privatkunde mit true: berechnePreis(680) liefert 646.0"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`new Kunde(…)` geht nicht mehr – Kunde ist abstrakt.",
+       "code": "Kunde k = new Kunde(601, \"Test\", \"Essen\");",
+       "compileFail": true
+      },
+      {
+       "t": "Privatkunde mit erster Bestellung: `berechnePreis(680)` liefert 646.0",
+       "code": "System.out.println(new Privatkunde(602, \"Lea Muster\", \"Essen\", true).berechnePreis(680));",
+       "expect": "646.0"
+      }
      ]
     }
    ],

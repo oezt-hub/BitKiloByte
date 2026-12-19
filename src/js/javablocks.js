@@ -540,7 +540,27 @@
     }
   };
 
+  /* ---------- Version 12: vorgegebene Klassen als Blöcke nur zum Lesen ---------- */
+  function viewHtml(code) {
+    if (!code || !code.trim() || /⟦|___/.test(code)) return null;
+    var tree; try { tree = parseTree(code); } catch (e) { return null; }
+    if (!tree.length) return null;
+    var bad = false;
+    function one(node, ctx) {
+      var k = kindOf(node, ctx); if (!k) k = node.kids ? "wrap" : "stmt";
+      var col = colorOf(k, node.t), b = { k: k, t: node.t };
+      if (!node.kids) return '<div class="jb-blk jb-s jb-ro jb-' + col + '"><code>' + hl(node.t) + "</code></div>";
+      var cm = commentOf(b);
+      return '<div class="jb-blk jb-c jb-ro jb-' + col + '"><div class="jb-head"><code>' + hl(node.t) + '</code> <b class="jb-br">{</b>' + (cm ? ' <span class="jb-cm">// ' + esc(cm) + "</span>" : "") +
+        '</div><div class="jb-body">' + node.kids.map(function (x) { return one(x, bodyCtx(k)); }).join("") + '</div><div class="jb-foot"><b class="jb-br">}</b>' + (node.foot ? " <code>" + hl(node.foot) + "</code>" : "") + "</div></div>";
+    }
+    var ctx = rootCtxOf(tree), h = tree.map(function (n) { return one(n, ctx); }).join("");
+    if (bad) return null;
+    return '<div class="jb jb-view"><div class="jb-bar"><span class="jb-count">Vorgegeben – nur zum Lesen</span></div><div class="jb-ws"><div class="jb-body jb-root">' + h + "</div></div></div>";
+  }
+
   window.JBLK = {
+    viewHtml: viewHtml, viewable: function (code) { return !!viewHtml(code); },
     derive: derive, parseTree: parseTree, gen: gen, fromCode: fromCode,
     mount: function (el, model, opts) { var i = new Inst(el, model, opts); el.__jblk = i; return i; }
   };

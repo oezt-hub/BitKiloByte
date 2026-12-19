@@ -404,11 +404,19 @@ window.CONTENT["12.1-E12b"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "druckeEtiketten(4) druckt vier Zeilen",
-      "Die letzte Zeile heißt „Paket 4 von 4 …“"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`druckeEtiketten(4)` druckt vier Zeilen.",
+       "code": "new Sendung(\"Blumenhaus Thelen\", 3, \"S\").druckeEtiketten(4);",
+       "lines": 4
+      },
+      {
+       "t": "Die letzte Zeile heißt „Paket 4 von 4 …“",
+       "code": "new Sendung(\"Blumenhaus Thelen\", 3, \"S\").druckeEtiketten(4);",
+       "re": "Paket 4 von 4[^\\n]*$"
+      }
      ]
     }
    ],

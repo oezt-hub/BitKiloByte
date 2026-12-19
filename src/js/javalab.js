@@ -32,6 +32,7 @@
     this.cur = Math.max(0, Math.min(opts.active || 0, this.files.length - 1));
     while (this.files[this.cur] && this.files[this.cur].hidden && this.cur < this.files.length - 1) this.cur++;
     this.bp = {}; this.bench = []; this.benchM = null; this.benchKey = null; this.run = null; this.dbg = false; this.inspect = null;
+    this.views = this.o.views || {};
     this.render();
   }
   Lab.prototype = {
@@ -47,25 +48,121 @@
       if (this.built) {
         // nur Reiter und Editor tauschen – Terminal, Debugger und Werkbank bleiben erhalten
         this.root.querySelector(".jl-tabs").innerHTML = tabsHtml;
-        this.ta.value = f.code; this.ta.readOnly = !!f.ro || !!(this.run && this.dbg); this.ta.scrollTop = 0; this.ta.scrollLeft = 0;
-        this.paint(); return;
+        var same = this._shown === f, foc = document.activeElement === this.ta, ss = this.ta.selectionStart, se = this.ta.selectionEnd, stp = this.ta.scrollTop;
+        if (this.ta.value !== f.code) this.ta.value = f.code;
+        this.ta.readOnly = !!f.ro || !!(this.run && this.dbg);
+        if (same) { this.ta.scrollTop = stp; if (foc) { this.ta.selectionStart = ss; this.ta.selectionEnd = se; } } else { this.ta.scrollTop = 0; this.ta.scrollLeft = 0; }
+        this._shown = f;
+        this.paint(); this.applyView(); return;
       }
       var h = '<div class="jl-bar">' +
         '<button class="btn small primary" data-jl="run" title="Übersetzen und main ausführen (Strg + Enter)">▶ Ausführen</button>' +
-        '<button class="btn small" data-jl="debug" title="Das Programm Zeile für Zeile ausführen und dabei Variablen beobachten">👣 Schritt für Schritt</button>' +
+        (this.o.debug !== false ? '<button class="btn small" data-jl="debug" title="Das Programm Zeile für Zeile ausführen und dabei Variablen beobachten">' + esc(this.o.debugLabel || "👣 Schritt für Schritt") + "</button>" : "") +
         '<span class="jl-dbgbtns" hidden><button class="btn small" data-jl="over" title="Nächste Zeile (Methoden werden ganz ausgeführt)">⤵ Nächste Zeile</button><button class="btn small" data-jl="into" title="In die aufgerufene Methode hineingehen">↘ Hinein</button><button class="btn small" data-jl="out" title="Bis zum Ende der aktuellen Methode">↗ Heraus</button><button class="btn small" data-jl="cont" title="Weiter bis zum nächsten Haltepunkt">⏭ Weiter</button></span>' +
         '<button class="btn small" data-jl="stop" hidden>⏹ Stopp</button>' +
         (this.o.bench !== false ? '<button class="btn small" data-jl="bench" title="Objekte erzeugen und Methoden aufrufen wie in BlueJ">🧪 Objekt-Werkbank</button>' : "") +
         '<span class="jl-sp"></span><span class="jl-status" aria-live="polite"></span></div>';
-      h += '<div class="jl-tabs">' + tabsHtml + "</div>";
+      h += '<div class="jl-tabrow"><div class="jl-tabs">' + tabsHtml + '</div><span class="jl-vw" role="group" aria-label="Ansicht" hidden><button data-jl="vw" data-v="b" title="Das Programm als Blöcke">🧩 Blöcke</button><button data-jl="vw" data-v="c" title="Das Programm als Java-Code">⌨️ Code</button></span></div>';
       h += '<div class="jl-main"><div class="jl-left"><div class="jl-ed"><div class="jl-gut"><div class="jl-gin"></div></div><div class="jl-area"><div class="jl-hlw"><pre class="jl-hl"></pre></div><div class="jl-marks"></div><textarea class="jl-ta" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"' + (f.ro ? " readonly" : "") + "></textarea></div></div>" +
-        '<div class="jl-msg" hidden></div></div><div class="jl-side" hidden></div></div>' +
-        '<div class="jl-term"><div class="jl-th"><b>Terminal</b><span class="jl-sp"></span><button class="jl-clr" data-jl="clear" title="Terminal leeren">leeren</button></div><pre class="jl-out"></pre>' +
+        '<div class="jl-bks" style="display:none"></div><div class="jl-msg" hidden></div></div><div class="jl-side" hidden></div></div>' +
+        '<div class="jl-term"' + (this.o.termLazy ? " hidden" : "") + '><div class="jl-th"><b>Terminal</b><span class="jl-sp"></span><button class="jl-clr" data-jl="clear" title="Terminal leeren">leeren</button></div><pre class="jl-out"></pre>' +
         '<div class="jl-inrow" hidden><span>⌨️ Eingabe:</span><input class="jl-in" autocomplete="off" spellcheck="false" placeholder="tippen und Enter drücken"><button class="btn small" data-jl="send">⏎</button></div></div>' +
-        '<div class="jl-benchw" hidden></div><div class="jl-dlgw" hidden></div>';
+        '<div class="jl-objv" hidden></div><div class="jl-benchw" hidden></div><div class="jl-dlgw" hidden></div>';
       this.root.classList.add("jl"); this.root.innerHTML = h;
-      this.ta = this.root.querySelector(".jl-ta"); this.ta.value = f.code;
-      this.built = true; this.wire(); this.paint(); this.renderBench();
+      this.ta = this.root.querySelector(".jl-ta"); this.ta.value = f.code; this._shown = f;
+      this.built = true; this.wire(); this.paint(); this.renderBench(); this.applyView();
+    },
+    // ---- Version 12: Ansicht je Reiter (Blöcke oder Code) ----
+    viewOf: function (i) {
+      var f = this.files[i]; if (!f || !this.o.canBlocks || !this.o.canBlocks(i, f)) return "c";
+      return this.views[i] || (i ? this.views[0] : null) || this.o.defaultView || "c";
+    },
+    applyView: function () {
+      var vw = this.root.querySelector(".jl-vw"), ed = this.root.querySelector(".jl-ed"), bks = this.root.querySelector(".jl-bks");
+      if (!vw || !ed || !bks) return;
+      var f = this.files[this.cur], can = !!(f && this.o.canBlocks && this.o.canBlocks(this.cur, f));
+      var v = this.viewOf(this.cur); if (this.run && this.dbg) v = "c";
+      vw.hidden = !can;
+      vw.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"); });
+      this.root.classList.toggle("jl-isblk", v === "b");
+      if (v !== "b") { ed.style.display = ""; bks.style.display = "none"; return; }
+      ed.style.display = "none"; bks.style.display = "";
+      var el = bks.querySelector('[data-bk="' + this.cur + '"]');
+      if (!el) { el = document.createElement("div"); el.setAttribute("data-bk", this.cur); bks.appendChild(el); }
+      Array.prototype.forEach.call(bks.children, function (c) { c.hidden = c !== el; });
+      if (this.o.blocks) this.o.blocks(this.cur, el, f.code, f);
+    },
+    a_vw: function (b) {
+      this.sync();
+      var v = b.dataset.v; this.views[this.cur] = v;
+      if (this.o.onView) this.o.onView(this.cur, v);
+      if (v === "c") { this.ta.value = this.files[this.cur].code; this.paint(); }
+      this.applyView();
+    },
+    // Code eines Reiters von außen setzen (Blöcke, Antwortfeld); silent: kein onChange
+    setCode: function (i, code, silent) {
+      var f = this.files[i]; if (!f) return;
+      if (f.code === code) return;
+      f.code = code; this.cKey = null;
+      if (i === this.cur && this.ta) { this.ta.value = code; this.paint(); }
+      this.dirty();
+      if (silent) { if (i === this.cur && this.viewOf(i) === "b") this.applyView(); }
+      else if (this.o.onChange) this.o.onChange(f.name, code, f);
+    },
+    // vorgegebene Klassen neu laden (z. B. nach Änderungen in früheren Aufgaben)
+    refreshFiles: function () {
+      if (!this.o.refresh) return;
+      var nf = this.o.refresh(this), self = this, changed = false; if (!nf) return;
+      // eigene Datei: Name und Einpacken können sich ändern (z. B. erst leer, dann eine ganze Klasse)
+      var f0 = nf[0], o0 = this.files[0];
+      if (f0 && o0 && !f0.ro && (o0.name !== f0.name || JSON.stringify(o0.wrap || null) !== JSON.stringify(f0.wrap || null))) { o0.name = f0.name; o0.wrap = f0.wrap || null; changed = true; }
+      var keep = {}; nf.forEach(function (x) { if (x.ro) keep[x.name] = 1; });
+      var before = this.files.length;
+      this.files = this.files.filter(function (f, i) { return i === 0 || !f.ro || keep[f.name]; });
+      if (this.files.length !== before) { changed = true; if (this.cur >= this.files.length) this.cur = 0; }
+      nf.forEach(function (x) {
+        if (!x.ro) return;
+        var f = self.files.filter(function (y) { return y.name === x.name; })[0];
+        if (f) { if (f.ro && f.code !== x.code) { f.code = x.code; f.hidden = !!x.hidden; changed = true; } }
+        else { self.files.push({ name: x.name, code: x.code, ro: true, hidden: !!x.hidden, note: x.note || "", wrap: null }); changed = true; }
+      });
+      if (changed) { this.cKey = null; this.render(); }
+    },
+    // ---- Version 12: Objektansicht nach dem Programmende (UML-Objektdiagramm) ----
+    objView: function () {
+      var w = this.root.querySelector(".jl-objv"); if (!w) return;
+      var m = this.runM, kept = m && m.kept; w.hidden = true; w.innerHTML = "";
+      if (!this.o.objView || !kept) return;
+      var objs = [], names = [], self = this;
+      function user(v) { return v && typeof v === "object" && !J.isS(v) && !v.arr && v.cls && m.cl[v.cls] && !m.cl[v.cls].pad; }
+      function add(v, name) {
+        if (!v || typeof v !== "object" || J.isS(v) || objs.length >= 16) return;
+        if (v.arr) { v.a.forEach(function (x, i) { add(x, name + "[" + i + "]"); }); return; }
+        if (v.cls === "ArrayList") { v.list.forEach(function (x, i) { add(x, name + ".get(" + i + ")"); }); return; }
+        if (!user(v) || objs.indexOf(v) >= 0) return;
+        objs.push(v); names.push(name);
+      }
+      Object.keys(kept.v).forEach(function (k) { add(kept.v[k], k); });
+      for (var i = 0; i < objs.length && i < 16; i++) J.fieldsOf(m, objs[i]).forEach(function (f) { add(f.v, names[i] + "." + f.name); });
+      if (!objs.length) return;
+      function val(v, t) {
+        if (v && typeof v === "object" && !J.isS(v)) {
+          var k = objs.indexOf(v); if (k >= 0) return '<span class="jl-oref">→ ' + esc(names[k]) + "</span>";
+          if (v.arr && v.a.length <= 12 && v.a.every(function (x) { return x === null || typeof x !== "object" || J.isS(x); })) return esc("{" + v.a.map(function (x) { return J.show(m, x, v.t.slice(0, -2)); }).join(", ") + "}");
+          return esc(J.show(m, v, t));
+        }
+        return esc(J.show(m, v, t));
+      }
+      var cards = objs.map(function (o, i) {
+        var fs = J.fieldsOf(m, o);
+        return '<div class="jl-ob"><div class="jl-obh"><u>' + esc(names[i]) + " : " + esc(o.cls) + "</u></div><div class=\"jl-obf\">" +
+          (fs.length ? fs.map(function (f) { return "<div>" + esc(f.name) + " = " + val(f.v, f.t) + "</div>"; }).join("") : '<div class="jl-dim">keine Attribute</div>') + "</div></div>";
+      });
+      var lists = Object.keys(kept.v).filter(function (k) { var v = kept.v[k]; return v && (v.cls === "ArrayList" || v.arr) && (v.list || v.a || []).some(user); });
+      w.innerHTML = '<div class="jl-obt"><b>Objekte nach dem Programmende</b><span class="jl-dim">So sieht jedes Objekt aus, das Ihr Programm erzeugt hat: oben Name : Klasse, darunter die Attribute mit ihren Werten.' +
+        (lists.length ? " Objekte aus Listen heißen nach ihrem Platz, z. B. " + esc(lists[0]) + ".get(0)." : "") + "</span></div>" +
+        (objs.length > 6 ? '<details class="jl-obmore" open><summary>' + objs.length + " Objekte</summary>" : "") + '<div class="jl-obs">' + cards.join("") + "</div>" + (objs.length > 6 ? "</details>" : "");
+      w.hidden = false;
     },
     wire: function () {
       var self = this, ta = this.ta;
@@ -240,11 +337,19 @@
     a_debug: function () { this.start(true); },
     start: function (dbg) {
       if (this.run) this.a_stop(true);
+      this.refreshFiles();
+      var term = this.root.querySelector(".jl-term"); if (term) term.hidden = false;
+      var ov = this.root.querySelector(".jl-objv"); if (ov) { ov.hidden = true; ov.innerHTML = ""; }
       this.clearMarks(); this.msg(null);
       var r = this.compile();
       if (!r.ok) { this.showErrors(r); return; }
       var main = this.pickMain(r.prog);
       if (!main) {
+        if (this.o.bench === false) {
+          this.msg(this.o.noMainHtml || "<b>✓ Übersetzt – ohne Fehler.</b> Ausgeführt wird immer die Methode <code>main</code>. Hier gibt es keine main-Methode, deshalb läuft noch nichts." + this.warnHtml(r), "ok");
+          if (this.o.termLazy) { var tm = this.root.querySelector(".jl-term"); if (tm && !this.root.querySelector(".jl-out").textContent) tm.hidden = true; }
+          this.status("Übersetzt"); return;
+        }
         this.msg("<b>✓ Übersetzt.</b> Es gibt keine Klasse mit <code>public static void main(String[] args)</code>. Zum Ausprobieren öffnen Sie die 🧪 Objekt-Werkbank: Dort erzeugen Sie Objekte und rufen Methoden auf." + this.warnHtml(r), "ok");
         this.openBench(true); this.status("Übersetzt"); return;
       }
@@ -318,7 +423,10 @@
     finish: function (note) {
       if (note) this.out(note + "\n", "sys");
       this.root.querySelector(".jl-inrow").hidden = true;
+      var wasDbg = this.dbg;
       this.run = null; this.dbg = false; this.ui(false); this.clearMarks("cur");
+      if (note) this.objView();
+      if (wasDbg) this.applyView();
       this.status(note ? "beendet" : "abgebrochen");
       if (this.o.onRun) this.o.onRun(this.root.querySelector(".jl-out").textContent);
     },
@@ -333,7 +441,9 @@
       if (this.timer) clearTimeout(this.timer);
       if (this.run) { this.run.stop(); this.run = null; if (silent !== true) this.out("⏹ gestoppt\n", "sys"); }
       this.root.querySelector(".jl-inrow").hidden = true; this.closeDialog();
+      var wasDbg = this.dbg;
       this.dbg = false; this.ui(false); this.clearMarks("cur"); this.status("gestoppt");
+      if (wasDbg) this.applyView();
     },
     a_over: function () { this.step("over"); }, a_into: function () { this.step("into"); }, a_out: function () { this.step("out"); },
     a_cont: function () { if (!this.run) return; this.msg(null); this.pump("run"); },
@@ -346,6 +456,7 @@
     },
     showDebug: function () {
       var run = this.run; if (!run) return;
+      if (this.root.classList.contains("jl-isblk")) this.applyView();
       var m = run.m, st = m.stack, top = st[st.length - 1], self = this;
       if (top) {
         var pos = this.mapLine(top.file, top.line);
@@ -592,6 +703,44 @@
     }
     return names;
   }
+  // ---- Version 12: Mitglieder einer Klasse (Attribute, Methoden, Konstruktoren) auf oberster Ebene ----
+  function members(code) {
+    var mk = mask(code), open = mk.indexOf("{"), close = open < 0 ? -1 : closeOf(mk, open), out = [];
+    if (open < 0 || close < 0) return { list: out, open: open, close: close };
+    var i = open + 1, d = 0, start = i;
+    for (; i < close; i++) {
+      var ch = mk[i];
+      if (ch === "{") d++;
+      else if (ch === "}") { d--; if (d === 0) { out.push({ s: start, e: i + 1 }); start = i + 1; } }
+      else if (ch === ";" && d === 0) { out.push({ s: start, e: i + 1 }); start = i + 1; }
+    }
+    out.forEach(function (r) {
+      var m = mk.slice(r.s, r.e), mm = /(\w+)\s*\([^)]*\)\s*(?:throws[^{]*)?\{/.exec(m), head = m.split(/[{=;]/)[0];
+      if (mm && !/=/.test(head)) { r.kind = "m"; r.name = mm[1]; }
+      else { var fm = /(\w+)\s*(?:=|;)/.exec(m.replace(/^\s*@\w+/, "")); r.kind = "f"; r.name = fm ? fm[1] : ""; r.isField = /\S/.test(m) && !!fm; }
+      r.text = code.slice(r.s, r.e);
+    });
+    return { list: out.filter(function (r) { return r.name && (r.kind === "m" || r.isField); }), open: open, close: close };
+  }
+  // Neue Fassung einer Klasse übernehmen, aber Attribute und Methoden der alten Fassung behalten,
+  // die in der neuen fehlen (so wie Lernende ihre Klasse in BlueJ Schritt für Schritt erweitern).
+  function mergeClass(oldCode, newCode) {
+    var o = members(oldCode), n = members(newCode); if (n.open < 0 || o.open < 0) return newCode;
+    var have = {}; n.list.forEach(function (r) { have[r.kind + ":" + r.name] = 1; });
+    var miss = o.list.filter(function (r) { return !have[r.kind + ":" + r.name]; });
+    if (!miss.length) return newCode;
+    var fields = miss.filter(function (r) { return r.kind === "f"; }), meths = miss.filter(function (r) { return r.kind === "m"; });
+    var code = newCode;
+    if (meths.length) {
+      var cut = members(code).close;
+      code = code.slice(0, cut).replace(/\s+$/, "") + "\n" + meths.map(function (r) { return "\n" + r.text.replace(/^\s*\n/, "").replace(/\s+$/, ""); }).join("\n") + "\n}" + code.slice(cut + 1);
+    }
+    if (fields.length) {
+      var nn = members(code), lastF = nn.list.filter(function (r) { return r.kind === "f"; }).pop(), at = lastF ? lastF.e : nn.open + 1;
+      code = code.slice(0, at) + fields.map(function (r) { return "\n" + r.text.replace(/^\s*\n/, "").replace(/\s+$/, ""); }).join("") + (lastF ? "" : "\n") + code.slice(at);
+    }
+    return code;
+  }
   // Methoden-Stück in eine Klasse einsetzen; gleichnamige Methoden werden ersetzt
   // Einrückung nach Klammertiefe neu setzen (4 Leerzeichen je Ebene, wie in BlueJ)
   function reindent(code, base) {
@@ -640,7 +789,7 @@
 
   window.JLAB = {
     mount: function (el, opts) { var lab = new Lab(el, opts || {}); el.__jlab = lab; return lab; },
-    hl: hl, mask: mask, removeMethod: removeMethod, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
+    hl: hl, mask: mask, removeMethod: removeMethod, members: members, mergeClass: mergeClass, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
     // ohne Oberfläche übersetzen (z. B. um zu prüfen, ob ein Beispiel lauffähig ist)
     compileFiles: function (files) {
       var o = { files: files.map(function (f) { return { name: f.name, code: f.code || "", wrap: f.wrap || null }; }) };

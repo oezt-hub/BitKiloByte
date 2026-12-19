@@ -406,11 +406,50 @@ window.CONTENT["12.1-E05"] = {
     },
     {
      "id": "d",
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Rechnung 1001 (Bäckerei Schmitz, 1030.0 Euro) lässt sich erzeugen.",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
+       "objs": {
+        "r1": {
+         "nummer": 1001,
+         "kunde": "Bäckerei Schmitz",
+         "netto": 1030
+        }
+       }
+      },
+      {
+       "t": "Rechnung 1002 (Zweirad Brenner, 637.5 Euro) hat ihre eigenen Werte.",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);",
+       "objs": {
+        "r1": {
+         "nummer": 1001
+        },
+        "r2": {
+         "nummer": 1002,
+         "kunde": "Zweirad Brenner",
+         "netto": 637.5
+        }
+       }
+      },
+      {
+       "t": "Eine neue Rechnung ist noch nicht bezahlt (`bezahlt` ist `false`).",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
+       "objs": {
+        "r1": {
+         "bezahlt": false
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "e",
      "type": "check",
-     "q": "In BlueJ erledigt:",
+     "q": "Außerdem erledigt:",
      "list": [
-      "Rechnung 1001 und 1002 per Rechtsklick erzeugt",
-      "im Objektinspektor: jede hat ihre eigenen Werte, beide sind nicht bezahlt",
       "Klassendiagramm um den Konstruktor ergänzt"
      ]
     }

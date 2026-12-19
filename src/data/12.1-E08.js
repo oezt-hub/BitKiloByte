@@ -553,12 +553,23 @@ window.CONTENT["12.1-E08"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Konto „Zweirad Brenner“, 340 erzeugt",
-      "gutschreiben(200) aufgerufen",
-      "berechneWert() zeigt 54.0"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`gutschreiben(200)` erhöht 340 auf 540 Punkte.",
+       "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.gutschreiben(200);",
+       "objs": {
+        "k": {
+         "punkte": 540
+        }
+       }
+      },
+      {
+       "t": "`berechneWert()` liefert danach 54.0",
+       "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.gutschreiben(200);\nSystem.out.println(k.berechneWert());",
+       "expect": "54.0"
+      }
      ]
     }
    ],
