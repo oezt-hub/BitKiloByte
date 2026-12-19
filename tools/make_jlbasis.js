@@ -13,8 +13,10 @@ require(path.join(ROOT, "src/js/javalab.js"));
 require(path.join(ROOT, "src/data/course.js"));
 const J = window.JAVA, L = window.JLAB;
 
-const isFull = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(c) && !/⟦|___|…/.test(c);
-const isMethods = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(c) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(c) && !/⟦|___|…/.test(c);
+// Lückenzeichen zählen nur im Code selbst, nicht in Kommentaren oder Texten (wie jlHasGap in app.js)
+const hasGap = (c) => /⟦|___|…/.test(String(c).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ""));
+const isFull = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(c) && !hasGap(c);
+const isMethods = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(c) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(c) && !hasGap(c);
 const blank = (c) => !c.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "").trim();
 
 function pieces(sheet) {

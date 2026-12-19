@@ -2,6 +2,9 @@
    Ein kleiner Java-Übersetzer und -Interpreter für den Umfang von 12.1:
    Klassen, Attribute, Konstruktoren, Methoden, Datentypen, Verzweigungen, Schleifen,
    Arrays, ArrayList, Scanner, Vererbung, abstrakte Klassen, try/catch, JOptionPane.
+   Version 12 (19.12.2026): kleine Fenster mit Swing (JFrame, JLabel, JTextField, JButton, JComboBox, JPanel,
+   GridLayout, FlowLayout) und Ereignissteuerung mit ActionListener. Das Fenster zeichnet die Oberfläche (io.gui),
+   Klicks laufen über JAVA.fire(maschine, knopf) als eigener Ablauf („AWT-EventQueue-0“).
    - JAVA.compile(dateien)  -> { ok, errors, prog }   (Fehlermeldungen wie javac/BlueJ plus deutsche Erklärung)
    - JAVA.machine(prog, io) -> Maschine, die Schritt für Schritt läuft (Debugger, Objekt-Werkbank)
    Keine Netzverbindung, kein eval: alles läuft in dieser Datei. */
@@ -640,6 +643,23 @@
       f: { YES_OPTION: "int", NO_OPTION: "int", CANCEL_OPTION: "int", OK_OPTION: "int", CLOSED_OPTION: "int", DEFAULT_OPTION: "int", YES_NO_OPTION: "int", YES_NO_CANCEL_OPTION: "int",
         OK_CANCEL_OPTION: "int", ERROR_MESSAGE: "int", INFORMATION_MESSAGE: "int", WARNING_MESSAGE: "int", QUESTION_MESSAGE: "int", PLAIN_MESSAGE: "int" } },
     "Thread": { sup: "Object", m: ["static sleep(long):void throws InterruptedException"] },
+    /* ---- Version 12: Fenster (Swing) und Ereignisse ---- */
+    "Component": { sup: "Object", imp: "java.awt", m: ["setVisible(boolean):void", "isVisible():boolean", "setEnabled(boolean):void", "isEnabled():boolean", "setSize(int,int):void", "setPreferredSize(Object):void"] },
+    "Container": { sup: "Component", imp: "java.awt", m: ["add(Component):Component", "remove(Component):void", "removeAll():void", "setLayout(LayoutManager):void", "getComponentCount():int"] },
+    "LayoutManager": { sup: "Object", imp: "java.awt", iface: true, m: [] },
+    "GridLayout": { sup: "LayoutManager", imp: "java.awt", ctors: ["()", "(int,int)", "(int,int,int,int)"], m: [] },
+    "FlowLayout": { sup: "LayoutManager", imp: "java.awt", ctors: ["()"], m: [] },
+    "JComponent": { sup: "Container", imp: "javax.swing", m: ["setToolTipText(String):void"] },
+    "JFrame": { sup: "Container", imp: "javax.swing", ctors: ["()", "(String)"], m: ["setTitle(String):void", "getTitle():String", "setDefaultCloseOperation(int):void", "setLocationRelativeTo(Component):void",
+      "setLocation(int,int):void", "pack():void", "dispose():void", "setResizable(boolean):void", "getContentPane():Container"], f: { EXIT_ON_CLOSE: "int", DISPOSE_ON_CLOSE: "int", HIDE_ON_CLOSE: "int", DO_NOTHING_ON_CLOSE: "int" } },
+    "JPanel": { sup: "JComponent", imp: "javax.swing", ctors: ["()", "(LayoutManager)"], m: [] },
+    "JLabel": { sup: "JComponent", imp: "javax.swing", ctors: ["()", "(String)"], m: ["setText(String):void", "getText():String"] },
+    "JTextField": { sup: "JComponent", imp: "javax.swing", ctors: ["()", "(int)", "(String)", "(String,int)"], m: ["setText(String):void", "getText():String", "setEditable(boolean):void", "isEditable():boolean", "requestFocus():void", "addActionListener(ActionListener):void"] },
+    "JButton": { sup: "JComponent", imp: "javax.swing", ctors: ["()", "(String)"], m: ["setText(String):void", "getText():String", "addActionListener(ActionListener):void", "setActionCommand(String):void", "getActionCommand():String"] },
+    "JComboBox": { sup: "JComponent", imp: "javax.swing", gen: ["E"], ctors: ["()", "(Object[])"], m: ["addItem(E):void", "getSelectedItem():Object", "getSelectedIndex():int", "setSelectedIndex(int):void",
+      "setSelectedItem(Object):void", "getItemCount():int", "getItemAt(int):E", "removeAllItems():void", "addActionListener(ActionListener):void"] },
+    "ActionListener": { sup: "Object", imp: "java.awt.event", iface: true, abs: ["actionPerformed(ActionEvent):void"], m: ["actionPerformed(ActionEvent):void"] },
+    "ActionEvent": { sup: "Object", imp: "java.awt.event", m: ["getSource():Object", "getActionCommand():String"] },
     "Throwable": { sup: "Object", ctors: ["()", "(String)"], m: ["getMessage():String", "toString():String", "printStackTrace():void"], pkg: "java.lang" }
   });
   var EXC = [["Exception", "Throwable"], ["RuntimeException", "Exception"], ["ArithmeticException", "RuntimeException"], ["NullPointerException", "RuntimeException"],
@@ -650,6 +670,7 @@
     ["IOException", "Exception", "java.io"], ["ConcurrentModificationException", "RuntimeException", "java.util"], ["ArrayStoreException", "RuntimeException"], ["IllegalFormatException", "IllegalArgumentException", "java.util"], ["IllegalFormatConversionException", "IllegalFormatException", "java.util"], ["MissingFormatArgumentException", "IllegalFormatException", "java.util"], ["UnknownFormatConversionException", "IllegalFormatException", "java.util"], ["InterruptedException", "Exception"], ["Error", "Throwable"], ["StackOverflowError", "Error"], ["OutOfMemoryError", "Error"]];
   EXC.forEach(function (x) { LIB[x[0]] = { sup: x[1], ctors: ["()", "(String)"], m: [], imp: x[2] && x[2] !== "java.lang" ? x[2] : null, pkg: x[2] || "java.lang", exc: true }; });
   LIB.Throwable.exc = true;
+  var GUI = D({ Component: 1, Container: 1, JComponent: 1, JFrame: 1, JPanel: 1, JLabel: 1, JTextField: 1, JButton: 1, JComboBox: 1, GridLayout: 1, FlowLayout: 1 });
   ["Integer", "Double", "Long", "Boolean", "Character"].forEach(function (k) { LIB[k].box = true; });
 
   function sig(s, cls) {
@@ -774,11 +795,11 @@
         self.importsOf[u.file] = u.imports.map(function (i) { return i.name; });
         u.imports.forEach(function (i) {
           var parts = i.name.split("."), last = parts.pop(), pk = parts.join(".");
-          var okPk = /^(java\.util|java\.io|javax\.swing|java\.lang|java\.awt|java\.math|java\.text)$/.test(pk) || /^(java\.util|javax\.swing|java\.io|java\.lang)$/.test(i.name.replace(/\.\*$/, ""));
+          var okPk = /^(java\.util|java\.io|javax\.swing|java\.lang|java\.awt|java\.awt\.event|java\.math|java\.text)$/.test(pk) || /^(java\.util|javax\.swing|java\.io|java\.lang|java\.awt|java\.awt\.event)$/.test(i.name.replace(/\.\*$/, ""));
           if (i.name === "java.swing.JOptionPane" || pk === "java.swing") self.err(i, "package java.swing does not exist", "Das Paket heißt javax.swing (mit x): import javax.swing.JOptionPane;", u.file);
           else if (/^Java\./.test(i.name) || /^java\.Util/.test(i.name)) self.err(i, "package " + pk + " does not exist", "Paketnamen schreibt man klein: import java.util.Scanner;", u.file);
           else if (!okPk) self.err(i, "package " + pk + " does not exist", "Dieses Paket gibt es nicht. Prüfen Sie die Schreibweise, z. B. import java.util.Scanner;", u.file);
-          else if (last !== "*" && LIB[last] === undefined && !/^(java\.util\.(List|Map|HashMap|Collections)|java\.io\..*|java\.awt\..*|java\.text\..*|java\.math\..*)$/.test(i.name)) self.err(i, "cannot find symbol\n  symbol:   class " + last + "\n  location: package " + pk, "Die Klasse „" + last + "“ gibt es im Paket " + pk + " nicht. Prüfen Sie Groß- und Kleinschreibung (z. B. Scanner, ArrayList).", u.file);
+          else if (last !== "*" && LIB[last] === undefined && !/^(java\.util\.(List|Map|HashMap|Collections)|java\.io\..*|java\.awt\.(?!event\.)\w+|java\.awt\.event\.(MouseListener|KeyListener|MouseEvent|KeyEvent|WindowAdapter|WindowEvent)|java\.text\..*|java\.math\..*)$/.test(i.name)) self.err(i, "cannot find symbol\n  symbol:   class " + last + "\n  location: package " + pk, "Die Klasse „" + last + "“ gibt es im Paket " + pk + " nicht. Prüfen Sie Groß- und Kleinschreibung (z. B. Scanner, ArrayList).", u.file);
         });
         u.classes.forEach(function (c) {
           if (self.classes[c.name] || (LIB[c.name] && !/^(Rechnung)$/.test(c.name) && (LIB[c.name].lib && ["String", "Object", "System", "Math", "Scanner", "ArrayList", "Integer", "Double"].indexOf(c.name) >= 0))) {
@@ -812,6 +833,23 @@
         });
         for (var i = 1; i < c.ctors.length; i++) for (var j = 0; j < i; j++) if (c.ctors[i].ptypes.join(",") === c.ctors[j].ptypes.join(",")) self.err(c.ctors[i], "constructor " + c.name + "(" + c.ctors[i].ptypes.join(",") + ") is already defined in class " + c.name, "Diesen Konstruktor gibt es schon mit denselben Parametertypen.");
       });
+      // 2b. implements: nur bekannte Interfaces (Version 12)
+      Object.keys(this.classes).forEach(function (n) {
+        var c = self.classes[n]; self.cur = c; if (c.iface) return;
+        (c.impls || []).forEach(function (i) {
+          if (self.classes[i]) { if (!self.classes[i].iface) self.err(c, "interface expected here", "Mit implements bindet man ein Interface ein. " + i + " ist eine Klasse – dafür schreibt man extends."); return; }
+          var L = LIB[i];
+          if (!L) { var sg = suggest(i, Object.keys(LIB).filter(function (k) { return LIB[k].iface; }).concat(Object.keys(self.classes))); self.err(c, "cannot find symbol\n  symbol: class " + i, "Das Interface „" + i + "“ gibt es nicht." + (sg ? " Meinten Sie „" + sg + "“?" : " Prüfen Sie die Schreibweise.")); return; }
+          if (!L.iface) { self.err(c, "interface expected here", "Mit implements bindet man ein Interface ein. " + i + " ist eine Klasse."); return; }
+          if (!self.imported(i, c.file)) self.err(c, "cannot find symbol\n  symbol: class " + i, "Für „" + i + "“ fehlt ganz oben in der Datei: import " + L.imp + "." + i + ";");
+          (L.abs || []).forEach(function (sx) {
+            var g = sig(sx, i);
+            (c.methodMap[g.name] || []).forEach(function (m) {
+              if (m.params.length === g.ptypes.length && !m.mods.public) self.err(m, g.name + "(" + g.ptypes.join(",") + ") in " + c.name + " cannot implement " + g.name + "(" + g.ptypes.join(",") + ") in " + i + "\n  attempting to assign weaker access privileges; was public", "Die Methode " + g.name + " muss public sein: public void " + g.name + "(" + g.ptypes.join(", ") + " e)");
+            });
+          });
+        });
+      });
       // 3. Vererbung: abstrakte Methoden, @Override
       Object.keys(this.classes).forEach(function (n) {
         var c = self.classes[n]; self.cur = c;
@@ -822,7 +860,7 @@
         });
         if (!c.abstract) {
           var miss = self.missingAbstract(c);
-          if (miss) self.err(c, c.name + " is not abstract and does not override abstract method " + miss.name + "(" + miss.ptypes.join(",") + ") in " + miss.cls, "Die Klasse " + c.name + " erbt die abstrakte Methode " + miss.name + "() von " + miss.cls + " und muss sie überschreiben (gleicher Name, gleiche Parameter).");
+          if (miss) self.err(c, c.name + " is not abstract and does not override abstract method " + miss.name + "(" + miss.ptypes.join(",") + ") in " + miss.cls, miss.lib ? "Wer " + miss.cls + " mit implements einbindet, braucht die Methode public void " + miss.name + "(" + miss.ptypes.join(", ") + (miss.ptypes.length === 1 && miss.ptypes[0] === "ActionEvent" ? " e" : "") + ") – genau so geschrieben. Dort steht, was beim Klick passiert." : "Die Klasse " + c.name + " erbt die abstrakte Methode " + miss.name + "() von " + miss.cls + " und muss sie überschreiben (gleicher Name, gleiche Parameter).");
         }
       });
       // 4. Rümpfe prüfen
@@ -867,7 +905,10 @@
         if (!k || seen[k.name]) return; seen[k.name] = 1;
         k.methods.forEach(function (m) { if (m.mods.abstract) abs.push(m); });
         if (k.sup) collect(self.classes[k.sup], seen);
-        (k.impls || []).forEach(function (i) { collect(self.classes[i], seen); });
+        (k.impls || []).forEach(function (i) {
+          if (self.classes[i]) { collect(self.classes[i], seen); return; }
+          var L = LIB[i]; if (L && L.abs && !seen[i]) { seen[i] = 1; L.abs.forEach(function (sx) { var g = sig(sx, i); abs.push({ name: g.name, ptypes: g.ptypes, cls: i, lib: true }); }); }
+        });
       }
       collect(c, {});
       for (var i = 0; i < abs.length; i++) if (!impl[abs[i].name + "(" + abs[i].ptypes.join(",") + ")"]) return abs[i];
@@ -1515,7 +1556,7 @@
       if (!pick) {
         var c0 = cands[0], ps = c0.ptypes.map(function (p) { return self.subst(p, recvT); });
         var de3 = cands.length === 1 ? "Die Methode " + e.name + " erwartet (" + deArg(ps) + "), bekommt aber (" + deArg(ats) + ")." : "Keine Variante von " + e.name + " passt zu (" + deArg(ats) + "). Möglich: " + cands.map(function (m) { return e.name + "(" + m.ptypes.map(function (p) { return self.subst(p, recvT); }).join(", ") + ")"; }).join(", ") + ".";
-        if (cands.length === 1 && ps.length === ats.length) { for (var i = 0; i < ats.length; i++) if (!this.assignable(ats[i], ps[i], 2, consts[i])) { de3 += " Das " + (i + 1) + ". Argument ist " + ats[i] + ", erwartet wird " + ps[i] + "."; if (ats[i] === "String" && isNumT(ps[i])) de3 += " Steht eine Zahl in Anführungszeichen?"; break; } }
+        if (cands.length === 1 && ps.length === ats.length) { for (var i = 0; i < ats.length; i++) if (!this.assignable(ats[i], ps[i], 2, consts[i])) { de3 += " Das " + (i + 1) + ". Argument ist " + ats[i] + ", erwartet wird " + ps[i] + "."; if (ats[i] === "String" && isNumT(ps[i])) de3 += " Steht eine Zahl in Anführungszeichen?"; if (ps[i] === "ActionListener" && this.classes[baseOf(ats[i])]) de3 = "Das Objekt " + (e.args[i] && e.args[i].k === "this" ? "this" : "") + " soll auf Klicks hören. Dafür braucht die Klasse " + baseOf(ats[i]) + " im Kopf implements ActionListener und die Methode public void actionPerformed(ActionEvent e)."; break; } }
         else if (cands.length === 1) de3 += ps.length > ats.length ? " Es fehlen Argumente in den Klammern." : " Es sind zu viele Argumente.";
         this.err(e, "method " + e.name + " in " + (cands[0].lib ? "class " : "class ") + (cands[0].cls || where) + " cannot be applied to given types;\n  required: " + (ps.join(",") || "no arguments") + "\n  found:    " + (ats.join(",") || "no arguments"), de3);
         return "?";
@@ -2247,6 +2288,81 @@
       return yield* this.lib(m, recv, args, ats, e);
     },
     *ctorCallEv(e, fr) { return; },
+    /* ---- Version 12: Fenster ---- */
+    guiNew: function (o, cn, args) {
+      var g = o.g = { kind: cn, text: "", items: [], sel: -1, kids: [], ls: [], vis: cn !== "JFrame", en: true, edit: true, cols: 0, title: "", w: 0, h: 0, lay: null, parent: null };
+      if (cn === "JFrame" && args.length) g.title = args[0] === null ? "" : sv(args[0]);
+      if (cn === "JLabel" || cn === "JButton") g.text = args.length && args[0] !== null ? sv(args[0]) : "";
+      if (cn === "JTextField") { if (args.length && isS(args[0])) g.text = sv(args[0]); if (args.length && typeof args[args.length - 1] === "number") g.cols = args[args.length - 1]; }
+      if (cn === "JComboBox" && args.length && args[0] && args[0].arr) { g.items = args[0].a.slice(); g.sel = g.items.length ? 0 : -1; }
+      if (cn === "JPanel" && args.length) g.lay = args[0];
+      if (cn === "GridLayout") {
+        if (args.length >= 2 && args[0] === 0 && args[1] === 0) throw this.exc("IllegalArgumentException", "rows and cols cannot both be zero", "Bei new GridLayout(zeilen, spalten) dürfen nicht beide Zahlen 0 sein.");
+        o.lay = { k: "grid", rows: args.length ? args[0] : 1, cols: args.length ? args[1] : 0, hg: args[2] || 0, vg: args[3] || 0 }; delete o.g;
+      }
+      if (cn === "FlowLayout") { o.lay = { k: "flow" }; delete o.g; }
+      this.guiObjs = this.guiObjs || D(); if (o.g) this.guiObjs[o.id] = o;
+    },
+    // Fensterzustand auch für eigene Klassen, die von JFrame oder JPanel erben
+    gst: function (r) {
+      if (r.g) return r.g;
+      var kind = null; this.clsChain(r.cls).some(function (c) { if (GUI[c] && LIB[c]) { kind = c; return true; } return false; });
+      this.guiNew(r, kind || "JPanel", r.msg !== undefined && r.msg !== null ? [r.msg] : []);
+      return r.g;
+    },
+    frameOf: function (r) { var g = 0; while (r && r.g && r.g.parent && g++ < 50) r = r.g.parent; return r; },
+    guiUp: function (r) { if (this.io.gui) { var f = this.frameOf(r); if (f && f.g && f.g.kind === "JFrame") this.io.gui(f, this); } },
+    gui: function (m, r, a) {
+      if (m.cls === "ActionEvent") { if (m.name === "getSource") return r.src; if (m.name === "getActionCommand") return mkS(r.cmd || ""); }
+      var g = this.gst(r), n = m.name, self = this;
+      switch (n) {
+        case "setVisible":
+          g.vis = !!a[0];
+          if (g.kind === "JFrame") { this.frames = this.frames || []; var ix = this.frames.indexOf(r); if (g.vis && ix < 0) this.frames.push(r); if (!g.vis && ix >= 0) this.frames.splice(ix, 1); if (this.io.gui) this.io.gui(r, this); return; }
+          this.guiUp(r); return;
+        case "isVisible": return g.vis;
+        case "setEnabled": g.en = !!a[0]; this.guiUp(r); return;
+        case "isEnabled": return g.en;
+        case "setSize": g.w = a[0]; g.h = a[1]; this.guiUp(r); return;
+        case "setPreferredSize": case "setToolTipText": case "setLocationRelativeTo": case "setLocation": case "setResizable": case "requestFocus": return;
+        case "pack": g.packed = true; this.guiUp(r); return;
+        case "add": {
+          var c = a[0]; this.nn(c);
+          var cg = this.gst(c);
+          if (cg.kind === "JFrame") throw this.exc("IllegalArgumentException", "adding a window to a container", "Ein JFrame ist selbst ein Fenster und kann nicht in ein anderes Fenster gelegt werden.");
+          for (var p = r; p; p = p.g && p.g.parent) if (p === c) throw this.exc("IllegalArgumentException", "adding container's parent to itself", "Ein Bereich kann nicht in sich selbst gelegt werden.");
+          if (cg.parent) { var pk = cg.parent.g.kids, j = pk.indexOf(c); if (j >= 0) pk.splice(j, 1); }
+          g.kids.push(c); cg.parent = r; this.guiUp(r); return c;
+        }
+        case "remove": { var k = g.kids.indexOf(a[0]); if (k >= 0) { g.kids.splice(k, 1); a[0].g.parent = null; } this.guiUp(r); return; }
+        case "removeAll": g.kids.forEach(function (x) { x.g.parent = null; }); g.kids = []; this.guiUp(r); return;
+        case "getComponentCount": return g.kids.length;
+        case "setLayout": g.lay = a[0]; this.guiUp(r); return;
+        case "getContentPane": return r;
+        case "setTitle": g.title = a[0] === null ? "" : sv(a[0]); this.guiUp(r); return;
+        case "getTitle": return mkS(g.title);
+        case "setDefaultCloseOperation": g.close = a[0]; return;
+        case "dispose": g.vis = false; if (this.frames) { var fi = this.frames.indexOf(r); if (fi >= 0) this.frames.splice(fi, 1); } if (this.io.gui) this.io.gui(r, this); return;
+        case "setText": g.text = a[0] === null ? "" : sv(a[0]); this.guiUp(r); return;
+        case "getText": return mkS(g.text);
+        case "setEditable": g.edit = !!a[0]; this.guiUp(r); return;
+        case "isEditable": return g.edit;
+        case "addActionListener": if (a[0] !== null) g.ls.push(a[0]); return;
+        case "setActionCommand": g.cmd = a[0] === null ? null : sv(a[0]); return;
+        case "getActionCommand": return mkS(g.cmd || g.text);
+        case "addItem": g.items.push(a[0]); if (g.sel < 0) g.sel = 0; this.guiUp(r); return;
+        case "getSelectedItem": return g.sel >= 0 ? g.items[g.sel] : null;
+        case "getSelectedIndex": return g.sel;
+        case "setSelectedIndex":
+          if (a[0] < -1 || a[0] >= g.items.length) throw this.exc("IllegalArgumentException", "setSelectedIndex: " + a[0] + " out of bounds", "Die Auswahlliste hat " + g.items.length + " Einträge mit den Nummern 0 bis " + (g.items.length - 1) + ".");
+          g.sel = a[0]; this.guiUp(r); return;
+        case "setSelectedItem": { var si = -1; g.items.forEach(function (x, i) { if (si < 0 && (x === a[0] || (isS(x) && isS(a[0]) && sv(x) === sv(a[0])))) si = i; }); if (si >= 0) g.sel = si; this.guiUp(r); return; }
+        case "getItemCount": return g.items.length;
+        case "getItemAt": return a[0] >= 0 && a[0] < g.items.length ? g.items[a[0]] : null;
+        case "removeAllItems": g.items = []; g.sel = -1; this.guiUp(r); return;
+      }
+      throw new Error("Nicht unterstützt: " + m.cls + "." + n);
+    },
     libStatic: function (cn, n) {
       switch (cn + "." + n) {
         case "System.out": return this.sysout || (this.sysout = { cls: "PrintStream", which: "out", id: this.ids++ });
@@ -2260,6 +2376,8 @@
       var J = { YES_OPTION: 0, NO_OPTION: 1, CANCEL_OPTION: 2, OK_OPTION: 0, CLOSED_OPTION: -1, DEFAULT_OPTION: -1, YES_NO_OPTION: 0, YES_NO_CANCEL_OPTION: 1, OK_CANCEL_OPTION: 2,
         ERROR_MESSAGE: 0, INFORMATION_MESSAGE: 1, WARNING_MESSAGE: 2, QUESTION_MESSAGE: 3, PLAIN_MESSAGE: -1 };
       if (cn === "JOptionPane" && n in J) return J[n];
+      var F = { EXIT_ON_CLOSE: 3, DISPOSE_ON_CLOSE: 2, HIDE_ON_CLOSE: 1, DO_NOTHING_ON_CLOSE: 0 };
+      if (cn === "JFrame" && n in F) return F[n];
       return null;
     },
     libNew: function (cn, args, t, sg) {
@@ -2268,6 +2386,7 @@
       else if (cn === "Scanner") { if (isS(args[0])) { o.own = true; o.buf = sv(args[0]); o.pos = 0; } }
       else if (cn === "Random") { o.seed = args.length ? args[0] : null; o.s = args.length ? (args[0] ^ 0x5DEECE66D) : null; }
       else if (LIB[cn] && LIB[cn].exc || cn === "Throwable") { o.msg = args.length ? args[0] : null; o.trace = this.trace(); }
+      else if (GUI[cn]) this.guiNew(o, cn, args);
       this.track(o); return o;
     },
     rnd: function (o) {
@@ -2408,6 +2527,8 @@
           break;
         }
         case "JOptionPane": return yield* this.dialog(m, a, ats);
+        case "Component": case "Container": case "JComponent": case "JFrame": case "JPanel": case "JLabel": case "JTextField": case "JButton": case "JComboBox": case "ActionEvent":
+          return this.gui(m, r, a);
         case "Class": return mkS(r.n);
         case "Object": case "Throwable": default: {
           if (m.name === "toString") return mkS(yield* this.str(r, "Object"));
@@ -2565,9 +2686,9 @@
     stop: function () { try { this.g.return(); } catch (e) { } this.state = "stopped"; },
     fail: function (e) {
       if (e instanceof JThrow) {
-        if (e.obj.cls === "__exit") { this.state = "done"; return "done"; }
+        if (e.obj.cls === "__exit") { this.state = "done"; this.m.exited = true; return "done"; }
         this.state = "error"; this.exc = e.obj;
-        this.text = "Exception in thread \"main\" " + this.m.stackText(e.obj);
+        this.text = "Exception in thread \"" + (this.opts.thread || "main") + "\" " + this.m.stackText(e.obj);
         this.hint = e.obj.hint || "";
         var top = (e.obj.trace || [])[0]; this.errLine = top ? top.line : 0; this.errFile = top ? top.file : "";
         this.m.stack.length = 0;
@@ -2696,7 +2817,36 @@
     return out;
   }
 
-  var API = { compile: compile, machine: machine, runMain: runMain, pad: pad, show: show, fieldsOf: fieldsOf, objName: objName, fmtD: fmtD, sv: sv, isS: isS, LIB: LIB, version: "1.0" };
+  // Version 12: Klick auf einen Knopf (oder Auswahl in einer Liste) als eigener Ablauf
+  function fire(m, comp, opts) {
+    var ls = comp && comp.g ? comp.g.ls.slice() : [];
+    var ev = { cls: "ActionEvent", id: m.ids++, f: D(), src: comp, cmd: comp && comp.g ? (comp.g.kind === "JComboBox" ? "comboBoxChanged" : comp.g.cmd || comp.g.text) : "" };
+    m.stack.length = 0;
+    var gen = (function* () {
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i], mm = m.vfind(l.cls, { name: "actionPerformed", ptypes: ["ActionEvent"] });
+        if (mm) yield* m.invoke(mm, l, [ev], l.cls, ["ActionEvent"]);
+      }
+    })();
+    return new Run(m, gen, Object.assign({ thread: "AWT-EventQueue-0", limit: m.steps + 3000000 }, opts || {}));
+  }
+  // Fensterteile für Tests und Anzeige: nach Attributname (in eigenen Objekten) oder nach Aufschrift
+  function guiFind(m, name) {
+    var hit = null;
+    for (var i = m.objs.length - 1; i >= 0 && !hit; i--) {
+      var o = m.objs[i]; if (!o || !o.f) continue;
+      Object.keys(o.f).forEach(function (k) { if (!hit && k.split(".").pop() === name && o.f[k] && o.f[k].g) hit = o.f[k]; });
+    }
+    return hit;
+  }
+  function guiAll(m) {
+    var out = [];
+    function walk(o) { if (!o || !o.g) return; out.push(o); o.g.kids.forEach(walk); }
+    (m.frames || []).forEach(walk);
+    return out;
+  }
+  function guiByText(m, text) { return guiAll(m).filter(function (o) { return o.g.kind === "JButton" && o.g.text === text; })[0] || null; }
+  var API = { compile: compile, machine: machine, runMain: runMain, pad: pad, fire: fire, guiFind: guiFind, guiAll: guiAll, guiByText: guiByText, show: show, fieldsOf: fieldsOf, objName: objName, fmtD: fmtD, sv: sv, isS: isS, LIB: LIB, version: "1.0" };
   if (typeof window !== "undefined") window.JAVA = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })();

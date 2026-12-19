@@ -67,7 +67,7 @@
         '<div class="jl-bks" style="display:none"></div><div class="jl-msg" hidden></div></div><div class="jl-side" hidden></div></div>' +
         '<div class="jl-term"' + (this.o.termLazy ? " hidden" : "") + '><div class="jl-th"><b>Terminal</b><span class="jl-sp"></span><button class="jl-clr" data-jl="clear" title="Terminal leeren">leeren</button></div><pre class="jl-out"></pre>' +
         '<div class="jl-inrow" hidden><span>⌨️ Eingabe:</span><input class="jl-in" autocomplete="off" spellcheck="false" placeholder="tippen und Enter drücken"><button class="btn small" data-jl="send">⏎</button></div></div>' +
-        '<div class="jl-objv" hidden></div><div class="jl-benchw" hidden></div><div class="jl-dlgw" hidden></div>';
+        '<div class="jl-winw" hidden></div><div class="jl-objv" hidden></div><div class="jl-benchw" hidden></div><div class="jl-dlgw" hidden></div>';
       this.root.classList.add("jl"); this.root.innerHTML = h;
       this.ta = this.root.querySelector(".jl-ta"); this.ta.value = f.code; this._shown = f;
       this.built = true; this.wire(); this.paint(); this.renderBench(); this.applyView();
@@ -338,6 +338,7 @@
     a_debug: function () { this.start(true); },
     start: function (dbg) {
       if (this.run) this.a_stop(true);
+      this.guiClose(true);
       this.refreshFiles();
       var term = this.root.querySelector(".jl-term"); if (term) term.hidden = false;
       var ov = this.root.querySelector(".jl-objv"); if (ov) { ov.hidden = true; ov.innerHTML = ""; }
@@ -356,7 +357,7 @@
       }
       this.msg(r.warnings.length ? this.warnHtml(r) : null);
       var self = this;
-      var m = J.machine(r.prog, { out: function (s, k) { self.out(s, k); } });
+      var m = J.machine(r.prog, { out: function (s, k) { self.out(s, k); }, gui: function (f, mm) { self.guiDraw(mm); } });
       this.run = J.runMain(m, main, { breakpoints: this.bpMap(r) });
       this.runM = m; this.dbg = dbg; this.mainName = main; this.outRun = 0; this.outWarned = false;
       this.out("", "sys"); var o = this.root.querySelector(".jl-out"); if (o.textContent) this.out("\n", "sys");
@@ -417,7 +418,7 @@
         this.out(run.text + "\n", "err");
         var pos = this.mapLine(run.errFile, run.errLine);
         if (pos.line) { this.showFile(pos.file); this.setMark(pos.file, pos.line, "err", run.hint || "Hier bricht das Programm mit einer Ausnahme ab."); this.scrollTo(pos.line); }
-        this.msg('<b>❌ Ausnahme beim Ausführen</b>' + (pos.line ? " in " + esc(pos.file) + ", Zeile " + pos.line : "") + ':<pre class="jl-jmsg">' + esc(run.text.split("\n")[0].replace('Exception in thread "main" ', "")) + "</pre>" + (run.hint ? '<div class="jl-de">💡 ' + esc(run.hint) + "</div>" : ""), "bad");
+        this.msg('<b>❌ Ausnahme beim Ausführen</b>' + (pos.line ? " in " + esc(pos.file) + ", Zeile " + pos.line : "") + ':<pre class="jl-jmsg">' + esc(run.text.split("\n")[0].replace(/^Exception in thread "[^"]*" /, "")) + "</pre>" + (run.hint ? '<div class="jl-de">💡 ' + esc(run.hint) + "</div>" : ""), "bad");
         this.finish(null);
       }
     },
@@ -440,7 +441,10 @@
     },
     a_stop: function (silent) {
       if (this.timer) clearTimeout(this.timer);
+      var hadWin = this.guiOpen();
       if (this.run) { this.run.stop(); this.run = null; if (silent !== true) this.out("⏹ gestoppt\n", "sys"); }
+      else if (hadWin && silent !== true) this.out("⏹ Fenster geschlossen, Programm beendet\n", "sys");
+      this.guiClose(true);
       this.root.querySelector(".jl-inrow").hidden = true; this.closeDialog();
       var wasDbg = this.dbg;
       this.dbg = false; this.ui(false); this.clearMarks("cur"); this.status("gestoppt");
@@ -780,6 +784,105 @@
     });
     return best;
   }
+  /* ---------- Version 12: Fenster (Swing) und Klicks ----------
+     Das Programm meldet jede Änderung über io.gui; gezeichnet wird das ganze Fenster neu (Fokus und Cursor bleiben).
+     Nach main bleibt das Fenster offen. Ein Klick startet actionPerformed als eigenen Ablauf (JAVA.fire). */
+  function wTxt(v) { return v === null || v === undefined ? "null" : J.isS(v) ? J.sv(v) : typeof v === "object" ? (v.cls || "Objekt") : String(v); }
+  Lab.prototype.guiOpen = function () { var m = this.guiM; return !!(m && (m.frames || []).some(function (f) { return f.g && f.g.vis; })); };
+  Lab.prototype.guiClose = function (silent) {
+    var w = this.root.querySelector(".jl-winw"); if (w) { w.hidden = true; w.innerHTML = ""; }
+    if (this.guiM) { (this.guiM.frames || []).forEach(function (f) { if (f.g) f.g.vis = false; }); this.guiM.frames = []; }
+    this.guiM = null; this.root.classList.remove("jl-haswin");
+    if (!this.run) this.ui(false);
+  };
+  Lab.prototype.guiDraw = function (m) {
+    var w = this.root.querySelector(".jl-winw"); if (!w) return;
+    this.guiM = m;
+    var frames = (m.frames || []).filter(function (f) { return f.g && f.g.vis; }), self = this;
+    if (!frames.length) { w.hidden = true; w.innerHTML = ""; this.root.classList.remove("jl-haswin"); return; }
+    var ae = document.activeElement, foc = ae && w.contains(ae) && ae.dataset ? ae.dataset.oid : null, ss = null, se = null;
+    if (foc && ae.tagName === "INPUT") { ss = ae.selectionStart; se = ae.selectionEnd; }
+    w.hidden = false; this.root.classList.add("jl-haswin");
+    w.innerHTML = frames.map(function (f) { return self.guiFrame(f); }).join("");
+    if (foc) { var el = w.querySelector('[data-oid="' + foc + '"]'); if (el) { el.focus(); if (ss !== null && el.setSelectionRange) try { el.setSelectionRange(ss, se); } catch (e) { /* */ } } }
+    if (!this.guiWired) {
+      this.guiWired = true;
+      w.addEventListener("input", function (e) { var el = e.target.closest(".jw-f"); if (!el || !self.guiM) return; var o = self.guiM.guiObjs && self.guiM.guiObjs[el.dataset.oid]; if (o) o.g.text = el.value; });
+      w.addEventListener("change", function (e) {
+        var el = e.target.closest(".jw-c"); if (!el || !self.guiM) return; var o = self.guiM.guiObjs && self.guiM.guiObjs[el.dataset.oid]; if (!o) return;
+        o.g.sel = el.selectedIndex; if (o.g.ls.length) self.guiFire(o);
+      });
+      w.addEventListener("keydown", function (e) {
+        // Enter im Textfeld löst wie in Java die ActionListener des Feldes aus
+        var el = e.target.closest(".jw-f"); if (!el || e.key !== "Enter" || !self.guiM) return; var o = self.guiM.guiObjs && self.guiM.guiObjs[el.dataset.oid];
+        if (o && o.g.ls.length) { e.preventDefault(); o.g.text = el.value; self.guiFire(o); }
+      });
+    }
+  };
+  Lab.prototype.guiFrame = function (f) {
+    var g = f.g, W = g.w > 0 ? Math.min(g.w, 960) : 0, H = g.h > 0 ? g.h : 0;
+    return '<div class="jw" style="' + (W && !g.packed ? "width:" + W + "px" : "") + '"><div class="jw-t"><span class="jw-ic" aria-hidden="true">☕</span><span class="jw-tt">' + esc(g.title) + '</span><span class="jw-sp"></span>' +
+      '<span class="jw-bt" aria-hidden="true">–</span><span class="jw-bt" aria-hidden="true">☐</span><button class="jw-x" data-jl="wclose" data-oid="' + f.id + '" title="Fenster schließen">✕</button></div>' +
+      '<div class="jw-body"' + (H && !g.packed ? ' style="height:' + Math.max(40, H - 34) + 'px"' : "") + ">" + this.guiBox(f) + "</div></div>";
+  };
+  Lab.prototype.guiBox = function (c) {
+    var g = c.g, self = this, lay = g.lay && g.lay.lay ? g.lay.lay : null;
+    var kids = g.kids.filter(function (k) { return k.g && k.g.vis; });
+    var kind = lay ? lay.k : g.kind === "JFrame" ? "border" : "flow";
+    if (kind === "border") {
+      // ohne setLayout legt ein JFrame jeden Teil in die Mitte: sichtbar bleibt nur der zuletzt hinzugefügte (wie in Java)
+      var last = kids[kids.length - 1];
+      return '<div class="jw-lay jw-border">' + (last ? this.guiComp(last, true) : "") + "</div>";
+    }
+    if (kind === "grid") {
+      var n = Math.max(1, kids.length), rows = lay.rows > 0 ? lay.rows : Math.ceil(n / Math.max(1, lay.cols)), cols = lay.rows > 0 ? Math.ceil(n / lay.rows) : lay.cols;
+      return '<div class="jw-lay jw-grid" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr));grid-template-rows:repeat(' + rows + ',minmax(0,1fr));gap:' + (lay.vg || 0) + "px " + (lay.hg || 0) + 'px">' +
+        kids.map(function (k) { return self.guiComp(k, true); }).join("") + "</div>";
+    }
+    return '<div class="jw-lay jw-flow">' + kids.map(function (k) { return self.guiComp(k, false); }).join("") + "</div>";
+  };
+  Lab.prototype.guiComp = function (o, fill) {
+    var g = o.g, id = o.id, dis = g.en ? "" : " disabled";
+    switch (g.kind) {
+      case "JLabel": return '<span class="jw-l' + (fill ? " fill" : "") + '" data-oid="' + id + '">' + (g.text ? esc(g.text) : "") + "</span>";
+      case "JTextField": return '<input class="jw-f' + (fill ? " fill" : "") + '" data-oid="' + id + '" value="' + esc(g.text) + '"' + (g.edit ? "" : " readonly") + dis + (!fill ? ' style="width:' + (g.cols > 0 ? g.cols * 11 + 12 : 40) + 'px"' : "") + ' autocomplete="off" spellcheck="false">';
+      case "JButton": return '<button class="jw-b' + (fill ? " fill" : "") + '" data-jl="wclick" data-oid="' + id + '"' + dis + ">" + esc(g.text || " ") + "</button>";
+      case "JComboBox": return '<select class="jw-c' + (fill ? " fill" : "") + '" data-oid="' + id + '"' + dis + ">" + g.items.map(function (x, i) { return "<option" + (i === g.sel ? " selected" : "") + ">" + esc(wTxt(x)) + "</option>"; }).join("") + "</select>";
+      default: return '<div class="jw-p' + (fill ? " fill" : "") + '" data-oid="' + id + '">' + this.guiBox(o) + "</div>";
+    }
+  };
+  Lab.prototype.guiFire = function (o) {
+    if (this.run) { this.status("Das Programm ist noch beschäftigt – einen Moment."); return; }
+    var m = this.guiM; if (!m || !o) return;
+    this.clearMarks("err"); this.msg(null);
+    this.run = J.fire(m, o); this.runM = m; this.dbg = false; this.outRun = 0; this.outWarned = false;
+    this.ui(true); this.status("reagiert auf den Klick …");
+    this.pump("run");
+  };
+  Lab.prototype.a_wclick = function (b) { var m = this.guiM; if (!m || !m.guiObjs) return; var o = m.guiObjs[b.dataset.oid]; if (o && o.g.en) this.guiFire(o); };
+  Lab.prototype.a_wclose = function () {
+    var m = this.guiM; if (!m) return;
+    if (this.run) { this.run.stop(); this.run = null; }
+    this.out("✕ Fenster geschlossen – das Programm ist beendet.\n", "sys");
+    this.guiClose(true); this.closeDialog(); this.root.querySelector(".jl-inrow").hidden = true; this.ui(false); this.status("beendet");
+  };
+  // Nach main oder nach einem Klick: Fenster offen? Dann wartet das Programm auf den nächsten Klick.
+  var origFinish = Lab.prototype.finish;
+  Lab.prototype.finish = function (note) {
+    var m = this.runM, open = m && !m.exited && this.guiOpen(), ev = this.run && this.run.opts && this.run.opts.thread === "AWT-EventQueue-0";
+    if (m && m.exited && this.guiM) { this.guiClose(true); return origFinish.call(this, note); }
+    if (!open) return origFinish.call(this, ev && note ? "✓ Programm beendet." : note);
+    var wasMain = !ev && note;
+    origFinish.call(this, null);
+    if (wasMain) this.out("✓ main ist fertig. Das Fenster bleibt offen und wartet auf Ihre Klicks.\n", "sys");
+    this.ui(false); this.status("Fenster offen – wartet auf Klicks");
+    if (this.o.onRun) this.o.onRun(this.root.querySelector(".jl-out").textContent);
+  };
+  var origUi = Lab.prototype.ui;
+  Lab.prototype.ui = function (running) {
+    origUi.call(this, running);
+    var st = this.root.querySelector('[data-jl="stop"]'); if (st && !running && this.guiOpen()) st.hidden = false;
+  };
   function alertIn(w, t) { var p = w.querySelector(".jl-form .jl-dim"); if (p) { p.textContent = "⚠️ " + t; p.style.color = "#b42318"; } }
   // Eingaben bei wartender Direkteingabe weiterreichen
   var origPump = Lab.prototype.pump;

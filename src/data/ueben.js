@@ -171,9 +171,18 @@
     return { x: "Die Benutzerin tippt **" + e[0] + "** ein.", blocks: [code("try\n{\n    int menge = sc.nextInt();\n    System.out.println(\"Menge: \" + menge);\n}\ncatch (Exception ex)\n{\n    System.out.println(\"Bitte eine Zahl eingeben!\");\n}\nSystem.out.println(\"Weiter\");")],
       items: [pred("p", [e[1] ? "Menge: " + e[0] : "Bitte eine Zahl eingeben!", "Weiter"])] };
   });
-  def(["12.1-E20"], "Ereignisse im Fenster", function (R) {
-    var o = shuffle(R, ["actionPerformed", "main", "println", "toString"]);
-    return { items: [mc("m", "", "Welche Methode wird aufgerufen, wenn jemand auf den Button „Berechnen“ klickt?", o, o.indexOf("actionPerformed"))] };
+  def(["12.1-E20"], "Was liefert das Fenster?", function (R) {
+    var e = pick(R, [["3", "Text"], ["drei", "Text"], ["Abbrechen", "null"]]), o = shuffle(R, ["Text (String)", "eine ganze Zahl (int)", "null", "eine Kommazahl (double)"]);
+    var ok = e[1] === "Text" ? "Text (String)" : "null";
+    return { x: e[0] === "Abbrechen" ? "Die Kollegin klickt im Eingabefenster auf **Abbrechen**." : "Die Kollegin tippt im Eingabefenster **" + e[0] + "** ein und klickt auf OK.",
+      blocks: [code("String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");")], items: [mc("m", "", "Was steht danach in `eingabe`?", o, o.indexOf(ok))] };
+  });
+  def(["12.1-E22"], "Ereignisse im Fenster", function (R) {
+    var k = pick(R, [["buchenKnopf", "Buchen"], ["leerenKnopf", "Leeren"]]), o = shuffle(R, ["actionPerformed(e)", "main(args)", "println(text)", "toString()"]);
+    var g = shuffle(R, ["`e.getSource() == " + k[0] + "`", "`e.getSource() == \"" + k[1] + "\"`", "`" + k[0] + ".getText() == e`", "`e == " + k[0] + "`"]);
+    return { x: "Die Klasse ist mit `" + k[0] + ".addActionListener(this);` als Zuhörer angemeldet. Eine Kollegin klickt auf „" + k[1] + "“.",
+      items: [mc("m", "a", "Welche Methode ruft Java jetzt auf?", o, o.indexOf("actionPerformed(e)")),
+        mc("n", "b", "Mit welcher Bedingung erkennt die Methode, dass es „" + k[1] + "“ war?", g, g.indexOf("`e.getSource() == " + k[0] + "`"))] };
   });
 
   def(["12.1-E01"], "Klasse und Datei", function (R) {
@@ -312,7 +321,7 @@
   /* ---------- Code erklären ---------- */
   var ERK = { "12.1-E01": "12.1-E02", "12.1-E02": "12.1-E03", "12.1-E03": "12.1-E04", "12.1-E04": "12.1-E05", "12.1-E05": "12.1-A1", "12.1-A1": "12.1-A1",
     "12.1-E07": "12.1-E08", "12.1-E08": "12.1-E09", "12.1-E09": "12.1-A2", "12.1-A2": "12.1-A2", "12.1-E10": "12.1-E11", "12.1-E11": "12.1-E12", "12.1-E12": "12.1-E12b", "12.1-E12b": "12.1-A3", "12.1-A3": "12.1-A3",
-    "12.1-E13": "12.1-E14", "12.1-E21": "12.1-E15", "12.1-E15": "12.1-E16", "12.1-E16": "12.1-A4", "12.1-A4": "12.1-E17", "12.1-E14": "12.1-E14", "12.1-E17": "12.1-E18", "12.1-E18": "12.1-E18", "12.1-E19": "12.1-E19", "12.1-E20": "12.1-E20",
+    "12.1-E13": "12.1-E14", "12.1-E21": "12.1-E15", "12.1-E15": "12.1-E16", "12.1-E16": "12.1-A4", "12.1-A4": "12.1-E17", "12.1-E14": "12.1-E14", "12.1-E17": "12.1-E18", "12.1-E18": "12.1-E18", "12.1-E19": "12.1-E19", "12.1-E20": "12.1-E22", "12.1-E22": "12.1-E22",
     "12.2-E01": "12.2-E02", "12.2-E02": "12.2-E03", "12.2-E03": "12.2-E04", "12.2-E04": "12.2-E05", "12.2-E05": "12.2-A5", "12.2-A5": "12.2-E07", "12.2-E07": "12.2-E08", "12.2-E08": "12.2-E11", "12.2-E09": "12.2-E10", "12.2-E10": "12.2-A6", "12.2-A6": "12.2-E09",
     "12.2-E11": "12.2-E12", "12.2-E12": "12.2-E13", "12.2-E13": "12.2-E14", "12.2-E14": "12.2-A7", "12.2-A7": "12.2-A7" };
   function erklaeren(id, nr) {

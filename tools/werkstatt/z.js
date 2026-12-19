@@ -87,5 +87,26 @@ module.exports = {
       bruecke: ["„Auswählen statt tippen, Meldung im Fenster“ heißt in Java **Dialogfenster** mit `JOptionPane`. `showInputDialog(…)` fragt eine Eingabe ab. Mit einem Array von Kursen wird daraus eine Auswahlliste. `showMessageDialog(…)` zeigt das Ergebnis.",
         "Ihre Idee „auswählen statt tippen, Meldung im Fenster“ heißt in Java **Dialogfenster** mit `JOptionPane`: `showInputDialog(…)` fragt eine Eingabe ab – mit einem Array von Kursen sogar als Auswahlliste – und `showMessageDialog(…)` zeigt das Ergebnis. Die Teilnehmerzahl sichern Sie weiter mit try-catch ab."]
     }
+  },
+  "12.1-E22": {
+    frage: ["Frau Demirs Team bucht mit Fenstern. Aber nach jeder Buchung ist das Programm zu Ende. Wie bleibt ein Fenster offen und reagiert erst, wenn jemand auf „Buchen“ klickt?",
+      "Frau Demirs Team bucht mit Dialogfenstern – doch nach jeder Buchung ist das Programm beendet. Wie bleibt ein Fenster offen und reagiert genau dann, wenn jemand auf „Buchen“ oder „Leeren“ klickt?"],
+    pw: {
+      stolper: { q: ["Eine Kollegin bucht mit dem Programm aus E20. Dann ruft der nächste Kunde an. Was muss sie tun?", "Eine Kollegin hat gerade mit dem Programm aus E20 gebucht, da ruft der nächste Kunde an. Was muss sie tun?"],
+        opts: ["Nichts. Das Programm fragt von selbst weiter.", ["Das Programm neu starten und alle Fenster wieder der Reihe nach durchklicken.", "Das Programm neu starten und alle Dialoge wieder in derselben Reihenfolge durchklicken."], "Im letzten Fenster auf „OK“ klicken, dann geht es weiter.", "Den Computer neu starten."], ok: 1,
+        fb: ["Bei Dialogfenstern bestimmt das Programm die Reihenfolge. Nach der letzten Meldung ist main fertig. Für jede Buchung beginnt alles von vorn.",
+          "Bei Dialogfenstern bestimmt das Programm die Reihenfolge, und nach der letzten Meldung ist main fertig. Für jede weitere Buchung beginnt alles von vorn."] },
+      start: ["Das Fenster soll …, und wenn jemand klickt, …", "Ich würde ein Fenster bauen, das …, und bei einem Klick auf … soll …"],
+      anstoss: [["Wer bestimmt in einer App auf Ihrem Handy, was als Nächstes passiert: die App oder Sie?", "Wer bestimmt in einer App auf Ihrem Handy, was als Nächstes passiert – die App oder Sie?"],
+        ["Woher weiß das Programm, dass jemand geklickt hat? Muss es ständig nachschauen? Oder kann es Bescheid bekommen?", "Woher weiß das Programm, dass jemand geklickt hat – muss es ständig nachschauen, oder kann es Bescheid bekommen?"]],
+      ideen: [
+        { x: "Die Dialoge aus E20 in eine Schleife packen, damit sie immer wieder kommen.", k: ["Dann bucht man mehrmals. Aber die Reihenfolge bleibt fest. Und man kann vor dem Abschicken nichts mehr ändern.", "Dann lässt sich mehrmals buchen – aber die Reihenfolge bleibt fest, und vor dem Abschicken kann man nichts mehr korrigieren."] },
+        { x: ["Ein Fenster mit Liste, Feld und zwei Knöpfen bauen. Bei einem Klick wird das Programm benachrichtigt und rechnet.", "Ein Fenster mit Auswahlliste, Eingabefeld und den Schaltflächen „Buchen“ und „Leeren“ bauen. Bei einem Klick wird das Programm benachrichtigt und reagiert."], k: ["Das ist die Idee der Stunde: **Ereignissteuerung**. Das Fenster bleibt offen. Ein Klick ist ein Ereignis, und Java ruft dann eine Methode auf.", "Das ist die Idee der Stunde: **Ereignissteuerung**. Das Fenster bleibt offen; jeder Klick ist ein Ereignis, auf das das Programm mit einer Methode reagiert."] },
+        { x: "Das Programm fragt jede Sekunde nach, ob jemand geklickt hat.", k: ["Das geht, ist aber umständlich. Java kann das besser: Es sagt dem Programm Bescheid, wenn geklickt wurde.", "Das ginge, wäre aber umständlich und verschwendet Rechenzeit. Java meldet einen Klick von selbst – man muss nur zuhören."] },
+        { x: "Alles im Terminal lassen und nach jeder Buchung fragen: „Noch eine? (j/n)“", k: ["Dann bucht man mehrmals. Aber das Team wollte ja weg vom Terminal.", "Damit sind mehrere Buchungen möglich – aber das Team wollte ja gerade weg vom Terminal."] }],
+      passt: 1,
+      bruecke: ["„Benachrichtigt werden, wenn jemand klickt“ heißt in Java **Ereignissteuerung**. Die Klasse wird mit `implements ActionListener` zum Zuhörer. `buchenKnopf.addActionListener(this)` meldet sie an. Bei jedem Klick ruft Java `actionPerformed(e)` auf. `e.getSource()` verrät, welcher Knopf es war.",
+        "Ihre Idee „benachrichtigt werden, wenn jemand klickt“ heißt in Java **Ereignissteuerung**: Mit `implements ActionListener` wird die Klasse zum Zuhörer, `buchenKnopf.addActionListener(this)` meldet sie an, und bei jedem Klick ruft Java `actionPerformed(e)` auf. Mit `e.getSource()` finden Sie heraus, welche Schaltfläche es war. Tippfehler fangen Sie weiter mit try-catch ab."]
+    }
   }
 };

@@ -725,7 +725,9 @@
 
   /* ---------- Paket 3: Testläufe statt Häkchenlisten „In BlueJ erledigt“ (Aufgabentyp probe) ----------
      { type: "probe", q, tests: [{ t: Text, code: Anweisungen für main | main: Klasse, input: [Zeilen],
-       expect: Ausgabe | re: Muster | lines: Anzahl Zeilen | objs: { var: { attr: Wert } } | compile: true | compileFail: true }] } */
+       expect: Ausgabe | re: Muster | lines: Anzahl Zeilen | objs: { var: { attr: Wert } } | compile: true | compileFail: true }] }
+     Paket 6 (Fenster): fenster: [{ feld: Attributname, text } | { wahl: Attributname, index } | { klick: Aufschrift }, …],
+       zeigt: { Attributname: Muster } prüft danach die Texte im Fenster; antworten: Antworten für Dialogfenster während der Klicks */
   var probeDet = {};
   function renderItem(id, t, it) {
     if (it.type === "probe") return probeHtml(id, t, it);
@@ -761,8 +763,9 @@
     if (!main) return { ok: false, why: "Es gibt keine main-Methode zum Starten." };
     var out = "", m = JAVA.machine(r.prog, { out: function (s2, kd) { if (kd !== "in" && kd !== "sys") out += s2; }, headless: true, answers: (ts.answers || []).slice() });
     var run = JAVA.runMain(m, main, {}), st = run.runAll((ts.input || []).slice(), 3000000);
+    if (st === "error") return { ok: false, why: (run.text || "Fehler beim Ausführen").split("\n")[0].replace(/^Exception in thread "[^"]*" /, "") };
+    if (ts.fenster || ts.zeigt) { var fw = probeFenster(m, ts); if (fw) return fw; }
     var got = out.replace(/\r/g, "").replace(/\s+$/, "");
-    if (st === "error") return { ok: false, why: (run.text || "Fehler beim Ausführen").split("\n")[0].replace('Exception in thread "main" ', "") };
     if (ts.expect !== undefined && got.trim() !== String(ts.expect).trim()) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.re && !new RegExp(ts.re, "m").test(got)) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.lines !== undefined && got.trim().split("\n").filter(function (x) { return x.trim(); }).length !== ts.lines) return { ok: false, why: got.trim().split("\n").filter(function (x) { return x.trim(); }).length + " Zeilen statt " + ts.lines };
@@ -784,12 +787,45 @@
     }
     return { ok: true };
   }
+  // Paket 6: Klicks im Fenster nachspielen
+  function probeFenster(m, ts) {
+    if (!(m.frames || []).some(function (f) { return f.g && f.g.vis; })) return { ok: false, why: "Es öffnet sich kein Fenster. Fehlt fenster.setVisible(true)?" };
+    var steps = ts.fenster || [];
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      if (s.klick) {
+        var b = JAVA.guiByText(m, s.klick); if (!b) return { ok: false, why: "Im Fenster gibt es keine Schaltfläche „" + s.klick + "“." };
+        if (!b.g.ls.length) return { ok: false, why: "Ein Klick auf „" + s.klick + "“ bewirkt nichts. Fehlt addActionListener(this)?" };
+        var r = JAVA.fire(m, b); m.io.answers = (s.antworten || ts.antworten || []).slice();
+        var st = r.runAll([], 3000000);
+        if (st === "error") return { ok: false, why: "Nach dem Klick auf „" + s.klick + "“: " + (r.text || "Fehler").split("\n")[0].replace(/^Exception in thread "[^"]*" /, "") };
+        if (st !== "done") return { ok: false, why: "Nach dem Klick auf „" + s.klick + "“ wird das Programm nicht fertig." };
+        continue;
+      }
+      var nm = s.feld || s.wahl, o = JAVA.guiFind(m, nm);
+      if (!o) return { ok: false, why: "Im Fenster fehlt " + nm + "." };
+      if (s.feld) o.g.text = String(s.text);
+      else o.g.sel = s.index;
+    }
+    var z = ts.zeigt || {}, bad = null;
+    Object.keys(z).some(function (nm) {
+      var o = JAVA.guiFind(m, nm); if (!o) { bad = "Im Fenster fehlt " + nm + "."; return true; }
+      var txt = o.g.kind === "JComboBox" ? (o.g.sel >= 0 ? String(probeVal(m, o.g.items[o.g.sel])) : "") : o.g.text;
+      if (!new RegExp(z[nm]).test(txt)) { bad = nm + " zeigt „" + txt + "“."; return true; }
+      return false;
+    });
+    return bad ? { ok: false, why: bad } : null;
+  }
   function probeRun(id, t, it) {
     var codeIt = (t.items || []).filter(function (x) { return x.type === "code"; })[0]; if (!codeIt) return [];
     var k = aKey(t, codeIt), code = SB(id).a[k] || "";
     if (!code.trim()) return it.tests.map(function () { return { ok: false, why: "Noch kein Code." }; });
     // Code-Stück (nur Methoden): in die Klasse einsetzen, wie sie im Code-Fenster steht
-    if (!jlIsFull(code) && jlIsMethods(code.trim())) { var pf = cwPrefill(id, t, codeIt, k, true); if (pf) code = JLAB.mergeInto(pf.fresh, code); }
+    if (!jlIsFull(code) && jlIsMethods(code.trim())) {
+      var pf = cwPrefill(id, t, codeIt, k, true);
+      if (pf) code = JLAB.mergeInto(pf.fresh, code);
+      else if (codeIt.starter && jlIsFull(codeIt.starter)) code = JLAB.mergeInto(codeIt.starter, code); // E22: nur die Methode geschrieben, die Vorlage ist die ganze Klasse
+    }
     return it.tests.map(function (ts) { try { return probeOne(id, t, codeIt, k, code, ts); } catch (e) { if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
   }
   function codeCheckExtra(id, t, items) {
@@ -891,6 +927,7 @@
             h += '<p class="bj-sub">So testen Sie in BlueJ:</p><ol class="bj-tests">' + a.tests.map(function (ts) {
               var li = "<li>" + fmt(ts.t);
               if (ts.code) li += '<div class="bj-how">In der Direkteingabe (Ansicht → Direkteingabe) oder in main einer Testklasse:</div>' + codeBlock(ts.code);
+              else if (ts.klick) li += '<div class="bj-how">main starten, dann im Fenster: ' + fmt(ts.klick) + "</div>";
               else if (ts.main) li += '<div class="bj-how">Rechtsklick auf <code>' + esc(ts.main) + "</code> → <code>void main(String[] args)</code>" + (ts.input.length ? ". Eingaben im Terminal: " + ts.input.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join(", ") : "") + "</div>";
               else li += '<div class="bj-how">Übersetzen: Unten steht „Klasse übersetzt – keine Syntaxfehler“.</div>';
               return li + "</li>";

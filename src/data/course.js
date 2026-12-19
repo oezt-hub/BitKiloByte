@@ -28,8 +28,8 @@ window.COURSE = {
           attribute: ["oberklasse: Gemeinsames", "unterklasse: Besonderes"],
           blaetter: ["12.1-E17", "12.1-E18"] },
         { id: "12.1-Z2", nr: 6, kurz: "Z2", optional: true, klasse: "EingabefehlerUndFenster", titel: "Wenn Zeit bleibt: Eingabefehler und Fenster", farbe: "grau", erbtVon: "12.1-R4",
-          attribute: ["ausnahme: try | catch", "dialogfenster: GUI"],
-          blaetter: ["12.1-E19", "12.1-E20"] }
+          attribute: ["ausnahme: try | catch", "dialogfenster: GUI", "ereignis: actionPerformed"],
+          blaetter: ["12.1-E19", "12.1-E20", "12.1-E22"] }
       ] },
     { id: "12.2", titel: "12.2 – Datenbankentwurf und SQL", werkzeug: "SQL-Datenbank wheresoft",
       reihen: [
@@ -68,6 +68,7 @@ window.COURSE = {
     "12.1-E19": { titel: "Eingabefehler abfangen mit try und catch", art: "V", ds: "Reserve", kw: "", fn: "fehlerAbfangen" },
     "12.1-E20": { titel: "Grafische Oberfläche: Dialogfenster und Auswahlliste", art: "V", ds: "Reserve", kw: "", fn: "fensterBauen" },
     "12.1-E21": { titel: "Arrays: viele Werte in einer Variablen", art: "K", ds: "", kw: "", fn: "arraysNutzen" },
+    "12.1-E22": { titel: "Ein Fenster mit Schaltflächen: Ereignissteuerung", art: "V", ds: "Reserve", kw: "", fn: "aufKlicksReagieren" },
     "12.1-A1": { titel: "Abnahme: Die Klasse Rechnung", art: "A", ds: "", kw: "", fn: "abnahme1" },
     "12.1-A2": { titel: "Abnahme: Das Bonuskonto", art: "A", ds: "", kw: "", fn: "abnahme2" },
     "12.1-A3": { titel: "Abnahme: Der Versandkostenrechner", art: "A", ds: "", kw: "", fn: "abnahme3" },
@@ -140,6 +141,9 @@ window.COURSE = {
     "Ausnahme": "Ein Fehler zur Laufzeit (Exception), zum Beispiel eine ungültige Eingabe.",
     "try-catch": "Code im try-Block wird versucht. Tritt eine Ausnahme auf, springt das Programm in den catch-Block.",
     "GUI": "Grafische Benutzeroberfläche mit Fenstern, Feldern und Schaltflächen.",
+    "Ereignis": "Etwas, das die Person am Bildschirm auslöst, zum Beispiel ein Klick auf eine Schaltfläche. Das Programm reagiert darauf mit einer Methode (in Java: actionPerformed).",
+    "Ereignissteuerung": "Das Programm wartet, bis ein Ereignis eintritt, und reagiert dann. Die Reihenfolge bestimmt die Person am Bildschirm, nicht das Programm.",
+    "ActionListener": "Ein Zuhörer für Klicks. Eine Klasse mit implements ActionListener braucht die Methode public void actionPerformed(ActionEvent e). Mit addActionListener(this) wird sie bei einer Schaltfläche angemeldet.",
     "Redundanz": "Dieselbe Information ist mehrfach gespeichert.",
     "Konsistenz": "Die gespeicherten Daten widersprechen sich nicht.",
     "Inkonsistenz": "Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Orte für denselben Kunden.",

@@ -321,16 +321,16 @@ window.DIDAKTIK_G = {
   "12.1-Z2": {
    "titel": "Eine Schulungsbuchung, die nicht abstürzt",
    "auftraggeber": "Schulungen (Frau Demir)",
-   "produkt": "Robuste Schulungsbuchung mit Fenstern",
+   "produkt": "Robuste Schulungsbuchung mit einem Buchungsfenster",
    "kurz": [
-    "Die Schulungsbuchung stürzt bei Tippfehlern ab. Sie machen sie robust und bauen Fenster.",
-    "Ziel der Reihe: eine Schulungsbuchung, die Tippfehler abfängt statt abzustürzen und über Fenster mit Auswahlliste bedient wird.",
-    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit Ausnahmebehandlung und grafischen Dialogen."
+    "Die Schulungsbuchung stürzt bei Tippfehlern ab. Sie machen sie robust und bauen ein Fenster, das auf Klicks reagiert.",
+    "Ziel der Reihe: eine Schulungsbuchung, die Tippfehler abfängt statt abzustürzen und über ein Fenster mit Auswahlliste und Schaltflächen bedient wird.",
+    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit Ausnahmebehandlung, grafischen Dialogen und einer ereignisgesteuerten Oberfläche."
    ],
    "lage": [
-    "Frau Demir leitet die Schulungen bei wheresoft. Ihr Team nimmt Buchungen am Telefon an und tippt sie in ein kleines Programm. Das Programm fragt: „Wie viele Teilnehmende?“\n\nGestern hat eine Kollegin „drei“ statt 3 eingetippt. Das Programm ist abgestürzt. Die Buchung war weg. Der Kunde musste warten.\n\nFrau Demir wünscht sich: Das Programm soll bei Tippfehlern nicht abstürzen. Und es soll Fenster haben, wie andere Programme auch.",
-    "Frau Demir leitet den Bereich Schulungen. Ihr Team nimmt Anmeldungen telefonisch entgegen und erfasst sie in einem kleinen Java-Programm, das im Terminal nach Schulung und Teilnehmerzahl fragt.\n\nGestern hat eine Kollegin bei der Teilnehmerzahl „drei“ statt 3 eingetippt – das Programm ist abgestürzt, die Eingaben waren verloren, und der Kunde am Telefon musste warten.\n\nFrau Demir wünscht sich zweierlei: Das Programm soll Tippfehler abfangen, statt abzustürzen, und es soll mit Fenstern und einer Auswahlliste bedient werden können.",
-    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Ausnahmebehandlung mit erneuter Abfrage sowie eine Bedienung über Dialogfenster."
+    "Frau Demir leitet die Schulungen bei wheresoft. Ihr Team nimmt Buchungen am Telefon an und tippt sie in ein kleines Programm. Das Programm fragt: „Wie viele Teilnehmende?“\n\nGestern hat eine Kollegin „drei“ statt 3 eingetippt. Das Programm ist abgestürzt. Die Buchung war weg. Der Kunde musste warten.\n\nFrau Demir wünscht sich: Das Programm soll bei Tippfehlern nicht abstürzen. Und es soll Fenster haben, wie andere Programme auch. Am liebsten ein Fenster, das offen bleibt, mit einem Knopf zum Buchen.",
+    "Frau Demir leitet den Bereich Schulungen. Ihr Team nimmt Anmeldungen telefonisch entgegen und erfasst sie in einem kleinen Java-Programm, das im Terminal nach Schulung und Teilnehmerzahl fragt.\n\nGestern hat eine Kollegin bei der Teilnehmerzahl „drei“ statt 3 eingetippt – das Programm ist abgestürzt, die Eingaben waren verloren, und der Kunde am Telefon musste warten.\n\nFrau Demir wünscht sich zweierlei: Das Programm soll Tippfehler abfangen, statt abzustürzen, und es soll mit Fenstern und einer Auswahlliste bedient werden können – am besten in einem Buchungsfenster, das offen bleibt und auf Klicks reagiert.",
+    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Ausnahmebehandlung mit erneuter Abfrage, eine Bedienung über Dialogfenster und schließlich eine ereignisgesteuerte Oberfläche."
    ],
    "material": [
     {
@@ -340,14 +340,14 @@ window.DIDAKTIK_G = {
     }
    ],
    "problem": [
-    "Wie stürzt ein Programm bei Tippfehlern nicht ab?",
-    "Wie reagiert ein Programm auf Tippfehler, ohne abzustürzen – und wie bekommt es Fenster?",
-    "Wie werden Laufzeitfehler behandelt und grafische Dialoge eingesetzt?"
+    "Wie stürzt ein Programm bei Tippfehlern nicht ab? Und wie reagiert es auf Klicks?",
+    "Wie reagiert ein Programm auf Tippfehler, ohne abzustürzen – und wie bekommt es ein Fenster, das auf Klicks reagiert?",
+    "Wie werden Laufzeitfehler behandelt und grafische, ereignisgesteuerte Oberflächen umgesetzt?"
    ],
    "auftrag": [
-    "Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster.",
-    "Machen Sie die Buchung mit try/catch robust und bauen Sie anschließend eine Fensterversion mit Auswahlliste.",
-    "Implementieren Sie Ausnahmebehandlung und eine dialogbasierte Benutzeroberfläche."
+    "Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster und zum Schluss ein Fenster mit Schaltflächen.",
+    "Machen Sie die Buchung mit try/catch robust, bauen Sie eine Fensterversion mit Auswahlliste und zum Schluss ein Buchungsfenster, das auf Klicks reagiert.",
+    "Implementieren Sie Ausnahmebehandlung, eine dialogbasierte und abschließend eine ereignisgesteuerte Benutzeroberfläche."
    ],
    "fertig": [
     {
@@ -357,6 +357,10 @@ window.DIDAKTIK_G = {
     {
      "id": "12.1-E20",
      "t": "Die Buchung läuft über Fenster mit Auswahlliste."
+    },
+    {
+     "id": "12.1-E22",
+     "t": "Das Buchungsfenster reagiert auf Klicks und meldet falsche Eingaben verständlich."
     }
    ]
   },
@@ -2399,6 +2403,59 @@ window.DIDAKTIK_G = {
     "1": "A3",
     "2": "A4",
     "3": "A6"
+   }
+  },
+  "12.1-E22": {
+   "tls": [
+    "Frau Demirs Team bucht jetzt mit Fenstern. Aber nach jeder Buchung ist das Programm zu Ende. Für die nächste Buchung muss man es neu starten. „Kann nicht alles in einem Fenster stehen, das offen bleibt? Mit einem Knopf zum Buchen?“ Heute bauen Sie so ein Fenster.",
+    "Frau Demirs Team bucht jetzt mit Dialogfenstern – doch nach jeder Buchung ist das Programm beendet, und die Fenster kommen immer in derselben Reihenfolge. „Kann nicht alles in einem Fenster stehen, das offen bleibt – mit einer Schaltfläche zum Buchen und einer zum Leeren?“ Heute bauen Sie ein Fenster, das auf Klicks reagiert.",
+    "Die Dialogfolge soll durch ein dauerhaft geöffnetes Fenster ersetzt werden, das auf Benutzeraktionen reagiert."
+   ],
+   "material": [
+    {
+     "typ": "notiz",
+     "von": "Frau Demir",
+     "text": [
+      "**So soll das Buchungsfenster sein:**\n– Schulung aus einer Liste wählen\n– Teilnehmende eintippen\n– „Buchen“ zeigt den Gesamtpreis\n– „Leeren“ macht alles wieder leer\n– Das Fenster bleibt offen für die nächste Buchung.",
+      "**Anforderungen an das Buchungsfenster:**\n– Schulung aus einer Auswahlliste wählen\n– Teilnehmerzahl in ein Feld eintippen\n– Schaltfläche „Buchen“: Gesamtpreis anzeigen, Tippfehler verständlich melden\n– Schaltfläche „Leeren“: alle Eingaben zurücksetzen\n– Das Fenster bleibt für die nächste Buchung geöffnet."
+     ]
+    }
+   ],
+   "erkunden": [
+    "Was soll passieren, wenn man auf „Buchen“ klickt? Und bei „Leeren“?",
+    "Beschreiben Sie für jede Schaltfläche, was nach dem Klick passieren soll.",
+    "Spezifizieren Sie die Reaktion auf jede Benutzeraktion."
+   ],
+   "frage": [
+    "Wie merkt das Programm, dass jemand auf „Buchen“ klickt?",
+    "Wie erfährt ein Programm, dass jemand auf eine Schaltfläche klickt – und wie reagiert es darauf?",
+    "Wie wird Ereignissteuerung umgesetzt?"
+   ],
+   "weg": [
+    "Wir melden einen Zuhörer an: den ActionListener.",
+    "Wir melden das Fenster mit `addActionListener(this)` als Zuhörer an. Bei jedem Klick ruft Java `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war."
+   ],
+   "ideen": [
+    "auf den Klick warten",
+    "für jeden Knopf eine eigene Methode",
+    "nachschauen, welcher Knopf es war"
+   ],
+   "fehler": {
+    "x": "Ein Klick auf „Buchen“ bewirkt nichts. Java meldet keinen Fehler:",
+    "code": "if (e.getSource() == \"Buchen\")\n{\n    buchenGeklickt();\n}",
+    "q": "Warum?",
+    "a": "`e.getSource()` liefert die Schaltfläche selbst, nicht ihre Aufschrift. Ein JButton-Objekt ist nie dasselbe wie der Text „Buchen“. Richtig: `if (e.getSource() == buchenKnopf)`."
+   },
+   "kern": [
+    "Ein Klick ist ein Ereignis. Java ruft dann actionPerformed auf.",
+    "Ein Klick löst ein Ereignis aus: Java ruft beim angemeldeten ActionListener `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war. Das Programm wartet und reagiert – die Reihenfolge bestimmt die Person am Bildschirm.",
+    "Ereignisgesteuerte Programme registrieren Listener; die Laufzeitumgebung ruft deren Behandlungsmethoden bei jedem Ereignis auf."
+   ],
+   "praes": "A5",
+   "cdt": {
+    "code": "String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\nint teilnehmer = Integer.parseInt(eingabe);",
+    "q": "Was liefert showInputDialog, und warum steht danach parseInt?",
+    "a": "showInputDialog liefert immer einen Text (oder null bei „Abbrechen“). `Integer.parseInt` macht daraus eine ganze Zahl – bei „zwei“ gibt es eine NumberFormatException."
    }
   }
  }

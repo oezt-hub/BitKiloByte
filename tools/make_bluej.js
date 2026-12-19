@@ -24,7 +24,8 @@ const VERGLEICH = [
   ["Terminal unter dem Code", "eigenes Terminal-Fenster"],
   ["🧩 Blöcke", "gibt es in BlueJ nicht"],
   ["Fehlermeldung mit deutscher Erklärung und Zeilennummer", "englische Meldung unten im Editor (Übersetzer am Ende dieser Seite)"],
-  ["Dialogfenster (JOptionPane) erscheinen im Browser", "eigenes Fenster, manchmal hinter BlueJ: dann in der Taskleiste suchen"]
+  ["Dialogfenster (JOptionPane) erscheinen im Browser", "eigenes Fenster, manchmal hinter BlueJ: dann in der Taskleiste suchen"],
+  ["Java-Fenster (JFrame) erscheint unter dem Terminal", "eigenes Fenster neben BlueJ; vor dem nächsten Start mit ✕ schließen"]
 ];
 const GRUNDLAGEN = [
   { titel: "Ein Projekt anlegen", schritte: [
@@ -85,7 +86,8 @@ const REIHE = {
     "Eine abstrakte Klasse bietet beim Rechtsklick kein `new` an."] },
   "12.1-Z2": { projekt: "wheresoft-buchung", tipps: [
     "E19: main von `Buchung` starten und erst „drei“, dann 3 eingeben.",
-    "E20: Das Dialogfenster von JOptionPane erscheint manchmal hinter BlueJ. Suchen Sie es dann in der Taskleiste."] }
+    "E20: Das Dialogfenster von JOptionPane erscheint manchmal hinter BlueJ. Suchen Sie es dann in der Taskleiste.",
+    "E22: Rechtsklick auf `Schulungsbuchung` → `void main(String[] args)`. Das Buchungsfenster öffnet sich als eigenes Fenster neben BlueJ. Schließen Sie es mit ✕, bevor Sie neu übersetzen und starten. Ausgaben mit `System.out.println` erscheinen im BlueJ-Terminal."] }
 };
 
 // Aufgabentexte sprechen vom Code-Fenster in ByteBach: für BlueJ umformulieren, Sätze zu ByteBach-Knöpfen weglassen
@@ -95,6 +97,16 @@ function fuerBlueJ(x) {
     .replace(/Klicken Sie (?:dann )?auf \*\*🔍 Code prüfen\*\*\./g, "Übersetzen Sie.")
     .split(/(?<=[.!?])\s+/)
     .filter((z) => !/Code prüfen|Ausführen|Ausprobieren|Reiter|ByteBach|Probelauf|unter dem Code|Objektansicht|Objektkarte/i.test(z)).join(" ").trim();
+}
+
+// Version 12: Fenster-Tests (E22) als Klickanleitung für BlueJ
+function fensterSchritte(ts, codeItem) {
+  if (!ts.fenster) return "";
+  const src = (codeItem && (codeItem.starter || "")) || "", m = /String\[\]\s+\w+\s*=\s*\{([^}]*)\}/.exec(src);
+  const liste = m ? m[1].split(",").map((x) => x.trim().replace(/^"|"$/g, "")) : [];
+  return ts.fenster.map((s) => s.klick ? "auf „" + s.klick + "“ klicken"
+    : s.wahl ? "in der Liste „" + (liste[s.index] || "Eintrag " + (s.index + 1)) + "“ wählen"
+    : "ins Eingabefeld `" + s.text + "` tippen").join(", ");
 }
 
 global.window = global;
@@ -116,7 +128,7 @@ C.halbjahre.forEach((h) => h.reihen.forEach((r) => {
       if (!code.length) return;
       const tests = [];
       (t.items || []).filter((it) => it.type === "probe").forEach((p) => p.tests.forEach((ts) => {
-        tests.push({ t: ts.t, code: ts.code || "", main: ts.main || "", input: ts.input || [] });
+        tests.push({ t: ts.t, code: ts.code || "", main: ts.main || "", input: ts.input || [], klick: fensterSchritte(ts, code[0]) });
       }));
       code.forEach((c) => {
         if (!c.run || !c.run.test) return;

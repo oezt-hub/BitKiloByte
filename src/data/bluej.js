@@ -40,6 +40,10 @@ window.BLUEJ = {
   [
    "Dialogfenster (JOptionPane) erscheinen im Browser",
    "eigenes Fenster, manchmal hinter BlueJ: dann in der Taskleiste suchen"
+  ],
+  [
+   "Java-Fenster (JFrame) erscheint unter dem Terminal",
+   "eigenes Fenster neben BlueJ; vor dem nächsten Start mit ✕ schließen"
   ]
  ],
  "grundlagen": [
@@ -132,7 +136,8 @@ window.BLUEJ = {
          "t": "Die Klasse `Rechnung` wird ohne Fehler übersetzt.",
          "code": "",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -288,19 +293,22 @@ window.BLUEJ = {
          "t": "Rechnung 1001 (Bäckerei Schmitz, 1030.0 Euro) lässt sich erzeugen.",
          "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Rechnung 1002 (Zweirad Brenner, 637.5 Euro) hat ihre eigenen Werte.",
          "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Eine neue Rechnung ist noch nicht bezahlt (`bezahlt` ist `false`).",
          "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -375,13 +383,15 @@ window.BLUEJ = {
          "t": "Das Konto „Zweirad Brenner“ mit 340 Punkten lässt sich erzeugen.",
          "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`anzeigen()` zeigt: Zweirad Brenner: 340 Punkte",
          "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.anzeigen();",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -438,13 +448,15 @@ window.BLUEJ = {
          "t": "`gutschreiben(200)` erhöht 340 auf 540 Punkte.",
          "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.gutschreiben(200);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`berechneWert()` liefert danach 54.0",
          "code": "Bonuskonto k = new Bonuskonto(\"Zweirad Brenner\", 340);\nk.gutschreiben(200);\nSystem.out.println(k.berechneWert());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -509,13 +521,15 @@ window.BLUEJ = {
          "t": "Blumenhaus Thelen (120 Punkte): `einloesen(300)` meldet „Abgelehnt“, die Punkte bleiben 120.",
          "code": "Bonuskonto k = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk.einloesen(300);\nSystem.out.println(k.getPunkte());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`einloesen(100)` klappt, danach hat das Konto 20 Punkte.",
          "code": "Bonuskonto k = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk.einloesen(100);\nSystem.out.println(k.getPunkte());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -611,19 +625,22 @@ window.BLUEJ = {
          "t": "1.5 kg → 4.5",
          "code": "System.out.println(new Sendung(\"Test\", 1.5).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "2.0 kg → 4.5",
          "code": "System.out.println(new Sendung(\"Test\", 2.0).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "2.1 kg → 7.5",
          "code": "System.out.println(new Sendung(\"Test\", 2.1).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -680,25 +697,29 @@ window.BLUEJ = {
          "t": "2 kg → 4.5",
          "code": "System.out.println(new Sendung(\"Test\", 2).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "10 kg → 7.5",
          "code": "System.out.println(new Sendung(\"Test\", 10).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "31.5 kg → 12.0",
          "code": "System.out.println(new Sendung(\"Test\", 31.5).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "40 kg → 45.0",
          "code": "System.out.println(new Sendung(\"Test\", 40).berechneKosten());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -761,7 +782,8 @@ window.BLUEJ = {
           "0",
           "3",
           "0"
-         ]
+         ],
+         "klick": ""
         },
         {
          "t": "3 kg ergibt 7.5 Euro.",
@@ -772,7 +794,8 @@ window.BLUEJ = {
           "Thelen",
           "3",
           "0"
-         ]
+         ],
+         "klick": ""
         },
         {
          "t": "0 im Menü beendet das Programm.",
@@ -780,7 +803,8 @@ window.BLUEJ = {
          "main": "VersandMenue",
          "input": [
           "0"
-         ]
+         ],
+         "klick": ""
         }
        ],
        "out": ""
@@ -845,13 +869,15 @@ window.BLUEJ = {
          "t": "`druckeEtiketten(4)` druckt vier Zeilen.",
          "code": "new Sendung(\"Blumenhaus Thelen\", 3, \"S\").druckeEtiketten(4);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Die letzte Zeile heißt „Paket 4 von 4 …“",
          "code": "new Sendung(\"Blumenhaus Thelen\", 3, \"S\").druckeEtiketten(4);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -958,13 +984,15 @@ window.BLUEJ = {
          "t": "Artikel 2001 Barcode-Scanner, 8 Stück, mit Lieferant 71 Scantec GmbH lässt sich erzeugen.",
          "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nArtikel a = new Artikel(2001, \"Barcode-Scanner\", 8, l);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`anzeigen()` zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH",
          "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nnew Artikel(2001, \"Barcode-Scanner\", 8, l).anzeigen();",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -1079,19 +1107,22 @@ window.BLUEJ = {
          "t": "`LagerTest` zeigt alle drei Artikel an.",
          "code": "",
          "main": "LagerTest",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Artikel: 3",
          "code": "",
          "main": "LagerTest",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Bestand: 51 Stück",
          "code": "",
          "main": "LagerTest",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -1164,19 +1195,22 @@ window.BLUEJ = {
          "t": "`auslagern(2001, 5)`: Der Bestand von 2001 ist danach 3.",
          "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2001, 5);\nSystem.out.println(lager.suche(2001).getBestand());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`gesamtBestand()` liefert danach 46.",
          "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2001, 5);\nSystem.out.println(lager.gesamtBestand());",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`auslagern(2099, 1)` meldet: Artikel 2099 nicht gefunden.",
          "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2099, 1);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -1315,13 +1349,15 @@ window.BLUEJ = {
          "t": "Ein Privatkunde ist ein Kunde (`extends Kunde`).",
          "code": "Kunde k = new Privatkunde(602, \"Lea Muster\", \"Essen\", true);",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "`anzeigen()` (geerbt von Kunde) zeigt: 602 Lea Muster, Essen",
          "code": "new Privatkunde(602, \"Lea Muster\", \"Essen\", true).anzeigen();",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -1386,13 +1422,15 @@ window.BLUEJ = {
          "t": "`new Kunde(…)` geht nicht mehr – Kunde ist abstrakt.",
          "code": "Kunde k = new Kunde(601, \"Test\", \"Essen\");",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         },
         {
          "t": "Privatkunde mit erster Bestellung: `berechnePreis(680)` liefert 646.0",
          "code": "System.out.println(new Privatkunde(602, \"Lea Muster\", \"Essen\", true).berechnePreis(680));",
          "main": "",
-         "input": []
+         "input": [],
+         "klick": ""
         }
        ],
        "out": ""
@@ -1438,7 +1476,8 @@ window.BLUEJ = {
    "projekt": "wheresoft-buchung",
    "tipps": [
     "E19: main von `Buchung` starten und erst „drei“, dann 3 eingeben.",
-    "E20: Das Dialogfenster von JOptionPane erscheint manchmal hinter BlueJ. Suchen Sie es dann in der Taskleiste."
+    "E20: Das Dialogfenster von JOptionPane erscheint manchmal hinter BlueJ. Suchen Sie es dann in der Taskleiste.",
+    "E22: Rechtsklick auf `Schulungsbuchung` → `void main(String[] args)`. Das Buchungsfenster öffnet sich als eigenes Fenster neben BlueJ. Schließen Sie es mit ✕, bevor Sie neu übersetzen und starten. Ausgaben mit `System.out.println` erscheinen im BlueJ-Terminal."
    ],
    "einheiten": [
     {
@@ -1517,6 +1556,127 @@ window.BLUEJ = {
       {
        "name": "BuchungsFenster",
        "code": "import javax.swing.JOptionPane;\npublic class BuchungsFenster\n{\n    public static void main(String[] args)\n    {\n        String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n        double[] preise = {340.0, 680.0, 190.0};\n        String kurs = (String) JOptionPane.showInputDialog(null, \"Welche Schulung?\", \"Schulungsbuchung\",\n                JOptionPane.QUESTION_MESSAGE, null, kurse, kurse[0]);\n        if (kurs == null)\n        {\n            return;   // Abbrechen gedrückt\n        }\n        int nr = 0;\n        for (int i = 0; i < kurse.length; i++)\n        {\n            if (kurse[i].equals(kurs))\n            {\n                nr = i;\n            }\n        }\n        String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\n        try\n        {\n            int teilnehmer = Integer.parseInt(eingabe);\n            JOptionPane.showMessageDialog(null, kurs + \": \" + teilnehmer + \" Personen, \" + teilnehmer * preise[nr] + \" Euro\");\n        }\n        catch (NumberFormatException e)\n        {\n            JOptionPane.showMessageDialog(null, \"Bitte eine ganze Zahl eingeben.\");\n        }\n    }\n}\n"
+      }
+     ]
+    },
+    {
+     "id": "12.1-E22",
+     "titel": "Ein Fenster mit Schaltflächen: Ereignissteuerung",
+     "start": [
+      {
+       "name": "Begruessung",
+       "code": "import javax.swing.JOptionPane;\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.showInputDialog(\"Ihr Name?\");\n        JOptionPane.showMessageDialog(null, \"Willkommen bei wheresoft, \" + name + \"!\");\n    }\n}\n"
+      },
+      {
+       "name": "Buchung",
+       "code": "import java.util.Scanner;\npublic class Buchung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int teilnehmer = 0;\n        boolean ok = false;\n        do\n        {\n            System.out.println(\"Wie viele Teilnehmende?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                teilnehmer = Integer.parseInt(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n            }\n        }\n        while (!ok);\n        double preis = 0;\n        ok = false;\n        do\n        {\n            System.out.println(\"Preis pro Person?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                preis = Double.parseDouble(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n            }\n        }\n        while (!ok);\n        System.out.println(\"Gesamtpreis: \" + teilnehmer * preis + \" Euro\");\n    }\n}\n"
+      },
+      {
+       "name": "BuchungsFenster",
+       "code": "import javax.swing.JOptionPane;\npublic class BuchungsFenster\n{\n    public static void main(String[] args)\n    {\n        String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n        double[] preise = {340.0, 680.0, 190.0};\n        String kurs = (String) JOptionPane.showInputDialog(null, \"Welche Schulung?\", \"Schulungsbuchung\",\n                JOptionPane.QUESTION_MESSAGE, null, kurse, kurse[0]);\n        if (kurs == null)\n        {\n            return;   // Abbrechen gedrückt\n        }\n        int nr = 0;\n        for (int i = 0; i < kurse.length; i++)\n        {\n            if (kurse[i].equals(kurs))\n            {\n                nr = i;\n            }\n        }\n        String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\n        try\n        {\n            int teilnehmer = Integer.parseInt(eingabe);\n            JOptionPane.showMessageDialog(null, kurs + \": \" + teilnehmer + \" Personen, \" + teilnehmer * preise[nr] + \" Euro\");\n        }\n        catch (NumberFormatException e)\n        {\n            JOptionPane.showMessageDialog(null, \"Bitte eine ganze Zahl eingeben.\");\n        }\n    }\n}\n"
+      }
+     ],
+     "aufgaben": [
+      {
+       "nr": "3",
+       "titel": "Der Leeren-Knopf",
+       "tier": "basis",
+       "x": "Im Code-Fenster steht das Buchungsfenster. „Buchen“ funktioniert schon, „Leeren“ noch nicht. Schreiben Sie die Methode `leerenGeklickt()`: Sie leert das Eingabefeld und die Meldung und wählt wieder den ersten Kurs.",
+       "tests": [
+        {
+         "t": "Nach „Leeren“ ist das Eingabefeld leer.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "ins Eingabefeld `5` tippen, auf „Buchen“ klicken, auf „Leeren“ klicken"
+        },
+        {
+         "t": "Nach „Leeren“ ist auch die Meldung leer.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "ins Eingabefeld `5` tippen, auf „Buchen“ klicken, auf „Leeren“ klicken"
+        },
+        {
+         "t": "Nach „Leeren“ ist wieder „Excel Grundlagen“ gewählt.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "in der Liste „Datenschutz kompakt“ wählen, auf „Leeren“ klicken"
+        }
+       ],
+       "out": ""
+      },
+      {
+       "nr": "5",
+       "titel": "Der Buchen-Knopf",
+       "tier": "standard",
+       "x": "Schreiben Sie die Methode `buchenGeklickt()`: Sie holt die Nummer des gewählten Kurses, wandelt die Teilnehmerzahl in eine Zahl um, berechnet den Gesamtpreis und zeigt ihn in `meldung` an. Bei einem Tippfehler erscheint ein verständlicher Hinweis. Testen Sie mit Kassensystem Start und 2 Teilnehmenden – und einmal mit „zwei“.",
+       "tests": [
+        {
+         "t": "Kassensystem Start, 2 Teilnehmende: Die Meldung zeigt 1360.0 Euro.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "in der Liste „Kassensystem Start“ wählen, ins Eingabefeld `2` tippen, auf „Buchen“ klicken"
+        },
+        {
+         "t": "Excel Grundlagen, 3 Teilnehmende: Die Meldung zeigt 1020.0 Euro.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "in der Liste „Excel Grundlagen“ wählen, ins Eingabefeld `3` tippen, auf „Buchen“ klicken"
+        },
+        {
+         "t": "Bei „zwei“ stürzt nichts ab, und die Meldung bittet um eine Zahl.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "ins Eingabefeld `zwei` tippen, auf „Buchen“ klicken"
+        }
+       ],
+       "out": ""
+      },
+      {
+       "nr": "7",
+       "titel": "Die Tagessumme",
+       "tier": "experte",
+       "x": "Frau Demir möchte sehen, wie viel heute schon gebucht wurde. Ergänzen Sie im Fenster eine fünfte Zeile „Heute gebucht:“ mit einem JLabel `summeAnzeige` und ein Attribut `tagessumme`. Jede gültige Buchung erhöht die Summe. Begründen Sie: Warum muss `tagessumme` ein Attribut sein und keine lokale Variable?",
+       "tests": [
+        {
+         "t": "2 × Kassensystem Start, dann 1 × Datenschutz kompakt: „Heute gebucht“ zeigt 1550.0 Euro.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "in der Liste „Kassensystem Start“ wählen, ins Eingabefeld `2` tippen, auf „Buchen“ klicken, in der Liste „Datenschutz kompakt“ wählen, ins Eingabefeld `1` tippen, auf „Buchen“ klicken"
+        },
+        {
+         "t": "Eine falsche Eingabe ändert die Tagessumme nicht.",
+         "code": "",
+         "main": "",
+         "input": [],
+         "klick": "in der Liste „Kassensystem Start“ wählen, ins Eingabefeld `2` tippen, auf „Buchen“ klicken, ins Eingabefeld `zwei` tippen, auf „Buchen“ klicken"
+        }
+       ],
+       "out": ""
+      }
+     ],
+     "ende": [
+      {
+       "name": "Begruessung",
+       "code": "import javax.swing.JOptionPane;\npublic class Begruessung\n{\n    public static void main(String[] args)\n    {\n        String name = JOptionPane.showInputDialog(\"Ihr Name?\");\n        JOptionPane.showMessageDialog(null, \"Willkommen bei wheresoft, \" + name + \"!\");\n    }\n}\n"
+      },
+      {
+       "name": "Buchung",
+       "code": "import java.util.Scanner;\npublic class Buchung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int teilnehmer = 0;\n        boolean ok = false;\n        do\n        {\n            System.out.println(\"Wie viele Teilnehmende?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                teilnehmer = Integer.parseInt(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine ganze Zahl eingeben, zum Beispiel 3.\");\n            }\n        }\n        while (!ok);\n        double preis = 0;\n        ok = false;\n        do\n        {\n            System.out.println(\"Preis pro Person?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                preis = Double.parseDouble(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine Zahl mit Punkt eingeben, zum Beispiel 340.0\");\n            }\n        }\n        while (!ok);\n        System.out.println(\"Gesamtpreis: \" + teilnehmer * preis + \" Euro\");\n    }\n}\n"
+      },
+      {
+       "name": "BuchungsFenster",
+       "code": "import javax.swing.JOptionPane;\npublic class BuchungsFenster\n{\n    public static void main(String[] args)\n    {\n        String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n        double[] preise = {340.0, 680.0, 190.0};\n        String kurs = (String) JOptionPane.showInputDialog(null, \"Welche Schulung?\", \"Schulungsbuchung\",\n                JOptionPane.QUESTION_MESSAGE, null, kurse, kurse[0]);\n        if (kurs == null)\n        {\n            return;   // Abbrechen gedrückt\n        }\n        int nr = 0;\n        for (int i = 0; i < kurse.length; i++)\n        {\n            if (kurse[i].equals(kurs))\n            {\n                nr = i;\n            }\n        }\n        String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\n        try\n        {\n            int teilnehmer = Integer.parseInt(eingabe);\n            JOptionPane.showMessageDialog(null, kurs + \": \" + teilnehmer + \" Personen, \" + teilnehmer * preise[nr] + \" Euro\");\n        }\n        catch (NumberFormatException e)\n        {\n            JOptionPane.showMessageDialog(null, \"Bitte eine ganze Zahl eingeben.\");\n        }\n    }\n}\n"
+      },
+      {
+       "name": "Schulungsbuchung",
+       "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nimport java.awt.event.ActionEvent;\nimport java.awt.event.ActionListener;\npublic class Schulungsbuchung implements ActionListener\n{\n    private JFrame fenster;\n    private JComboBox<String> kursAuswahl;\n    private JTextField anzahlFeld;\n    private JButton buchenKnopf;\n    private JButton leerenKnopf;\n    private JLabel meldung;\n    private JLabel summeAnzeige;\n    private double tagessumme = 0;\n\n    private String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n    private double[] preise = {340.0, 680.0, 190.0};\n\n    public Schulungsbuchung()\n    {\n        fenster = new JFrame(\"Schulungsbuchung\");\n        fenster.setSize(460, 220);\n        fenster.setLayout(new GridLayout(5, 2, 8, 8));\n        fenster.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n\n        kursAuswahl = new JComboBox<String>(kurse);\n        anzahlFeld = new JTextField();\n        buchenKnopf = new JButton(\"Buchen\");\n        leerenKnopf = new JButton(\"Leeren\");\n        meldung = new JLabel(\"\");\n        summeAnzeige = new JLabel(\"0.0 Euro\");\n\n        fenster.add(new JLabel(\"Schulung:\"));\n        fenster.add(kursAuswahl);\n        fenster.add(new JLabel(\"Teilnehmende:\"));\n        fenster.add(anzahlFeld);\n        fenster.add(buchenKnopf);\n        fenster.add(leerenKnopf);\n        fenster.add(new JLabel(\"Meldung:\"));\n        fenster.add(meldung);\n        fenster.add(new JLabel(\"Heute gebucht:\"));\n        fenster.add(summeAnzeige);\n\n        buchenKnopf.addActionListener(this);\n        leerenKnopf.addActionListener(this);\n        fenster.setVisible(true);\n    }\n\n    public void actionPerformed(ActionEvent e)\n    {\n        if (e.getSource() == buchenKnopf)\n        {\n            buchenGeklickt();\n        }\n        if (e.getSource() == leerenKnopf)\n        {\n            leerenGeklickt();\n        }\n    }\n\n    private void buchenGeklickt()\n    {\n        int nr = kursAuswahl.getSelectedIndex();\n        try\n        {\n            int teilnehmer = Integer.parseInt(anzahlFeld.getText());\n            double gesamt = teilnehmer * preise[nr];\n            meldung.setText(\"Gebucht: \" + gesamt + \" Euro\");\n            tagessumme = tagessumme + gesamt;\n            summeAnzeige.setText(tagessumme + \" Euro\");\n        }\n        catch (NumberFormatException ex)\n        {\n            meldung.setText(\"Bitte eine ganze Zahl eingeben.\");\n        }\n    }\n\n    private void leerenGeklickt()\n    {\n        anzahlFeld.setText(\"\");\n        meldung.setText(\"\");\n        kursAuswahl.setSelectedIndex(0);\n    }\n\n    public static void main(String[] args)\n    {\n        new Schulungsbuchung();\n    }\n}\n"
       }
      ]
     }
