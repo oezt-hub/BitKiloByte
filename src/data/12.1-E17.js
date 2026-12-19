@@ -323,7 +323,7 @@ window.CONTENT["12.1-E17"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Oberklasse in BlueJ",
+   "title": "Die Unterklasse Privatkunde",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -332,9 +332,9 @@ window.CONTENT["12.1-E17"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie das Projekt `wheresoft-kunden` an. Schreiben Sie Kunde, Firmenkunde und Privatkunde aus der Information.",
-    "s": "Legen Sie das Projekt `wheresoft-kunden` an und schreiben Sie die Klassen Kunde, Firmenkunde und Privatkunde. BlueJ zeigt den Vererbungspfeil im Klassenfenster an.",
-    "f": "Implementieren Sie die Klassenhierarchie im Projekt `wheresoft-kunden`."
+    "e": "Kunde und Firmenkunde stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Klasse Privatkunde. Klicken Sie dann auf **🔍 Code prüfen**.",
+    "s": "Die Klassen Kunde und Firmenkunde aus der Information stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Unterklasse Privatkunde und klicken Sie auf **🔍 Code prüfen**.",
+    "f": "Ergänzen Sie die Klassenhierarchie um die Unterklasse Privatkunde."
    },
    "items": [
     {

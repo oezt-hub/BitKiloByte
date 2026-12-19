@@ -16,9 +16,9 @@ window.DIDAKTIK = {
     "Die manuelle Fakturierung ist fehleranfällig. Ziel der Reihe ist eine Java-Klasse Rechnung, die Rechnungsdaten speichert, ausgibt und den Bruttobetrag berechnet."
    ],
    "lage": [
-    "Sie machen eine Ausbildung bei der wheresoft GmbH in Köln. Ihr Beruf heißt Kauffrau oder Kaufmann für Digitalisierungsmanagement. Die wheresoft GmbH hat 18 Mitarbeiterinnen und Mitarbeiter. Sie macht Programme für Kassen und Lager. Ihre Kunden sind kleine Firmen, zum Beispiel Bäckereien und Fahrradläden. wheresoft verkauft auch Geräte, Schulungen und Wartung.\n\nHerr Brandt arbeitet in der Buchhaltung. Er schreibt alle Rechnungen. Er tippt jede Rechnung in ein Textprogramm. Den Betrag mit Steuer rechnet er mit dem Taschenrechner aus. Diesen Betrag nennt man **Brutto**. Im letzten Monat gab es Fehler: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig bezahlt. Herr Brandt musste ihn um mehr Geld bitten. Das war ihm sehr unangenehm.\n\nDie Chefin, Frau Lindner, hat entschieden: wheresoft baut ein eigenes Rechnungsprogramm in Java. Der erste Baustein ist eine Klasse für Rechnungen. Ihre Ausbilderin Frau Petersen gibt Ihnen diesen Auftrag. Sie arbeiten mit dem Programm BlueJ. Am Ende prüft Herr Brandt Ihre Arbeit. Das nennt man **Abnahme**.",
-    "Sie sind seit zwei Wochen Auszubildende bzw. Auszubildender zur Kauffrau oder zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH in Köln. Das Unternehmen hat 18 Beschäftigte und entwickelt Kassen- und Lagersoftware für kleine Betriebe in NRW, etwa Bäckereien, Fahrradläden und Getränkemärkte. Dazu verkauft es Geräte, Schulungen und Wartungsverträge.\n\nAlle Rechnungen schreibt bisher Herr Brandt aus der Buchhaltung. Er tippt sie in eine Textverarbeitung und rechnet den **Bruttobetrag**, also den Betrag mit 19 % Umsatzsteuer, mit dem Taschenrechner aus. Im letzten Monat ging das mehrfach schief: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig überwiesen, und Herr Brandt musste nachfordern – für ihn eine unangenehme Situation.\n\nDie Geschäftsführerin, Frau Lindner, hat entschieden, dass wheresoft ein eigenes Rechnungsprogramm in Java bekommt. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, überträgt Ihnen den ersten Baustein: die Klasse Rechnung. Sie arbeiten mit der Entwicklungsumgebung BlueJ. Am Ende der Reihe nimmt Herr Brandt die Klasse ab, das heißt, er prüft, ob alles so funktioniert wie vereinbart.",
-    "Sie befinden sich im ersten Ausbildungsjahr zur Kauffrau bzw. zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH, einem Softwarehaus mit 18 Beschäftigten in Köln. Das Unternehmen entwickelt Kassen- und Warenwirtschaftslösungen für kleine Betriebe in NRW und vertreibt ergänzend Hardware, Schulungen und Wartungsverträge.\n\nDie Fakturierung erfolgt bislang manuell: Herr Brandt aus der Buchhaltung erstellt jede Rechnung in einer Textverarbeitung und ermittelt den **Bruttobetrag** (Nettobetrag zuzüglich 19 % Umsatzsteuer) mit dem Taschenrechner. Im Vormonat führte dies zu drei fehlerhaften Bruttobeträgen; bei Rechnung 1007 überwies der Kunde daraufhin 10 Euro zu wenig, sodass eine Nachforderung nötig wurde.\n\nDie Geschäftsführerin, Frau Lindner, hat die Entwicklung eines eigenen Rechnungsprogramms in Java beschlossen. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, beauftragt Sie mit dem ersten Baustein: der Modellierung und Implementierung der Klasse Rechnung in BlueJ. Zum Abschluss der Reihe nimmt Herr Brandt die Klasse als Auftraggeber ab."
+    "Sie machen eine Ausbildung bei der wheresoft GmbH in Köln. Ihr Beruf heißt Kauffrau oder Kaufmann für Digitalisierungsmanagement. Die wheresoft GmbH hat 18 Mitarbeiterinnen und Mitarbeiter. Sie macht Programme für Kassen und Lager. Ihre Kunden sind kleine Firmen, zum Beispiel Bäckereien und Fahrradläden. wheresoft verkauft auch Geräte, Schulungen und Wartung.\n\nHerr Brandt arbeitet in der Buchhaltung. Er schreibt alle Rechnungen. Er tippt jede Rechnung in ein Textprogramm. Den Betrag mit Steuer rechnet er mit dem Taschenrechner aus. Diesen Betrag nennt man **Brutto**. Im letzten Monat gab es Fehler: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig bezahlt. Herr Brandt musste ihn um mehr Geld bitten. Das war ihm sehr unangenehm.\n\nDie Chefin, Frau Lindner, hat entschieden: wheresoft baut ein eigenes Rechnungsprogramm in Java. Der erste Baustein ist eine Klasse für Rechnungen. Ihre Ausbilderin Frau Petersen gibt Ihnen diesen Auftrag. Sie programmieren direkt in ByteBach. Am Ende prüft Herr Brandt Ihre Arbeit. Das nennt man **Abnahme**.",
+    "Sie sind seit zwei Wochen Auszubildende bzw. Auszubildender zur Kauffrau oder zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH in Köln. Das Unternehmen hat 18 Beschäftigte und entwickelt Kassen- und Lagersoftware für kleine Betriebe in NRW, etwa Bäckereien, Fahrradläden und Getränkemärkte. Dazu verkauft es Geräte, Schulungen und Wartungsverträge.\n\nAlle Rechnungen schreibt bisher Herr Brandt aus der Buchhaltung. Er tippt sie in eine Textverarbeitung und rechnet den **Bruttobetrag**, also den Betrag mit 19 % Umsatzsteuer, mit dem Taschenrechner aus. Im letzten Monat ging das mehrfach schief: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig überwiesen, und Herr Brandt musste nachfordern – für ihn eine unangenehme Situation.\n\nDie Geschäftsführerin, Frau Lindner, hat entschieden, dass wheresoft ein eigenes Rechnungsprogramm in Java bekommt. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, überträgt Ihnen den ersten Baustein: die Klasse Rechnung. Sie programmieren direkt in ByteBach im Browser. Am Ende der Reihe nimmt Herr Brandt die Klasse ab, das heißt, er prüft, ob alles so funktioniert wie vereinbart.",
+    "Sie befinden sich im ersten Ausbildungsjahr zur Kauffrau bzw. zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH, einem Softwarehaus mit 18 Beschäftigten in Köln. Das Unternehmen entwickelt Kassen- und Warenwirtschaftslösungen für kleine Betriebe in NRW und vertreibt ergänzend Hardware, Schulungen und Wartungsverträge.\n\nDie Fakturierung erfolgt bislang manuell: Herr Brandt aus der Buchhaltung erstellt jede Rechnung in einer Textverarbeitung und ermittelt den **Bruttobetrag** (Nettobetrag zuzüglich 19 % Umsatzsteuer) mit dem Taschenrechner. Im Vormonat führte dies zu drei fehlerhaften Bruttobeträgen; bei Rechnung 1007 überwies der Kunde daraufhin 10 Euro zu wenig, sodass eine Nachforderung nötig wurde.\n\nDie Geschäftsführerin, Frau Lindner, hat die Entwicklung eines eigenen Rechnungsprogramms in Java beschlossen. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, beauftragt Sie mit dem ersten Baustein: der Modellierung und Implementierung der Klasse Rechnung in Java. Zum Abschluss der Reihe nimmt Herr Brandt die Klasse als Auftraggeber ab."
    ],
    "material": [
     {
@@ -72,7 +72,7 @@ window.DIDAKTIK = {
    "fertig": [
     {
      "id": "12.1-E01",
-     "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ."
+     "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code."
     },
     {
      "id": "12.1-E02",
@@ -105,8 +105,8 @@ window.DIDAKTIK = {
     "Im Bonusprogramm von wheresoft wurden Punkte falsch gebucht, ein Konto steht im Minus. Ziel der Reihe: eine Klasse Bonuskonto, die sich selbst anzeigt, Punkte bucht, ihren Wert berechnet und unzulässige Einlösungen ablehnt."
    ],
    "lage": [
-    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür legen Sie in BlueJ ein neues Projekt an. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
+    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür beginnen Sie in ByteBach ein neues Programm. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
    ],
    "material": [
     {
@@ -182,8 +182,8 @@ window.DIDAKTIK = {
     "Herr Nowak aus dem Versand berechnet Versandkosten bisher von Hand und macht dabei Fehler. Ziel der Reihe: ein Versandkostenrechner mit Preisstaffel, Versandarten, Menü mit Eingabeprüfung und Etikettendruck."
    ],
    "lage": [
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür legen Sie in BlueJ ein neues Projekt an. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür beginnen Sie in ByteBach ein neues Programm. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
    ],
    "material": [
     {
@@ -714,8 +714,8 @@ window.DIDAKTIK = {
     "Das Programm soll alle Rechnungen verwalten – heute drei, bald Hunderte. Wie beschreiben wir eine Rechnung so, dass die Beschreibung für alle passt?"
    ],
    "weg": [
-    "Wir zeichnen einen Bauplan (UML) und legen die Klasse in BlueJ an.",
-    "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in BlueJ an."
+    "Wir zeichnen einen Bauplan (UML) und legen die Klasse in ByteBach an.",
+    "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in ByteBach an."
    ],
    "fehler": {
     "x": "So hat ein Teammitglied das Klassendiagramm gezeichnet:",
@@ -887,7 +887,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "Diese Attribute hat jemand in die Klasse Rechnung geschrieben:",
     "code": "private int nummer = 1001;\nprivate string kunde = \"Bäckerei Schmitz\";\nprivate int netto = 238,50;\nprivate boolean bezahlt = \"nein\";",
-    "q": "Drei Zeilen meldet BlueJ als Fehler. Welche, und warum?",
+    "q": "Drei Zeilen meldet Java als Fehler. Welche, und warum?",
     "a": "`string` muss großgeschrieben werden (`String`). `238,50` ist keine Zahl im Code: Kommazahlen schreibt man mit Punkt, und der Nettobetrag braucht `double`. `bezahlt` ist ein boolean und kennt nur `true` oder `false`, keinen Text."
    },
    "kern": [
@@ -1073,10 +1073,10 @@ window.DIDAKTIK = {
       ]
      },
      {
-      "x": "Die Klasse in BlueJ anklicken, dann sieht man die Rechnung.",
+      "x": "Das Programm ausführen, dann sieht man die Rechnung in der Objektansicht.",
       "k": [
-       "Im Objektinspektor sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.",
-       "Im Objektinspektor sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."
+       "In der Objektansicht sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.",
+       "In der Objektansicht sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."
       ]
      },
      {
@@ -1095,7 +1095,7 @@ window.DIDAKTIK = {
    },
    "cdt": {
     "code": "private int nummer;\nprivate String kunde;\nprivate double netto;\nprivate boolean bezahlt;",
-    "q": "Erklären Sie jede Zeile: Sichtbarkeit, Datentyp, Name. Welche Werte stehen im Objektinspektor, wenn nichts zugewiesen ist?",
+    "q": "Erklären Sie jede Zeile: Sichtbarkeit, Datentyp, Name. Welche Werte zeigt die Objektansicht, wenn nichts zugewiesen ist?",
     "a": "Alle Attribute sind `private`. nummer ist eine ganze Zahl (int), kunde ein Text (String), netto eine Kommazahl (double), bezahlt ja/nein (boolean). Startwerte ohne Zuweisung: 0, null, 0.0, false."
    }
   },
@@ -1114,7 +1114,7 @@ window.DIDAKTIK = {
     "Wir lesen die Eingabe mit dem Scanner ein. Die vier Zeilen dafür übernehmen Sie aus der Vorlage, Sie müssen sie nicht auswendig können."
    ],
    "fehler": {
-    "x": "BlueJ meldet bei diesem Programm „cannot find symbol – class Scanner“:",
+    "x": "Java meldet bei diesem Programm „cannot find symbol – class Scanner“:",
     "code": "public class Rechnung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        double netto = sc.nextDouble();\n    }\n}",
     "q": "Was fehlt?",
     "a": "Ganz oben fehlt `import java.util.Scanner;`. Ohne diese Zeile kennt Java die Klasse Scanner nicht."
@@ -1292,8 +1292,8 @@ window.DIDAKTIK = {
    "pw": {
     "stolper": {
      "q": [
-      "Ein Kollege hat in BlueJ eine Rechnung angelegt. Im Objektinspektor steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?",
-      "Ein Kollege hat in BlueJ eine Rechnung angelegt. Der Objektinspektor zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"
+      "Ein Kollege hat eine Rechnung angelegt. In der Objektansicht steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?",
+      "Ein Kollege hat eine Rechnung angelegt. Die Objektansicht zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"
      ],
      "opts": [
       "Das Programm ist kaputt.",
@@ -1406,8 +1406,8 @@ window.DIDAKTIK = {
      "an": "Sie",
      "betreff": "Abnahme der Klasse Rechnung – heute",
      "text": [
-      "Hallo,\n\nheute komme ich zur Abnahme. Ich teste diese Punkte:\n\n1. Ich lege eine Rechnung an. Im Objektinspektor schaue ich nach: Stimmen alle Werte? Ist die Rechnung noch nicht bezahlt?\n2. Ich tippe 100 Euro netto ein. Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte schreiben Sie auch eine kurze Anleitung für die Buchhaltung.\n\nGruß\nThomas Brandt",
-      "Hallo,\n\nwie vereinbart komme ich heute zur Abnahme. Ich teste Folgendes:\n\n1. Ich lege eine Rechnung an und schaue im Objektinspektor nach, ob alle Werte stimmen und die Rechnung noch nicht bezahlt ist.\n2. Ich gebe 100 Euro netto ein. Als Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte bereiten Sie außerdem eine kurze Anleitung vor, damit wir in der Buchhaltung wissen, wie wir das Programm benutzen.\n\nGruß\nThomas Brandt"
+      "Hallo,\n\nheute komme ich zur Abnahme. Ich teste diese Punkte:\n\n1. Ich lege eine Rechnung an. In der Objektansicht schaue ich nach: Stimmen alle Werte? Ist die Rechnung noch nicht bezahlt?\n2. Ich tippe 100 Euro netto ein. Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte schreiben Sie auch eine kurze Anleitung für die Buchhaltung.\n\nGruß\nThomas Brandt",
+      "Hallo,\n\nwie vereinbart komme ich heute zur Abnahme. Ich teste Folgendes:\n\n1. Ich lege eine Rechnung an und schaue in der Objektansicht nach, ob alle Werte stimmen und die Rechnung noch nicht bezahlt ist.\n2. Ich gebe 100 Euro netto ein. Als Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte bereiten Sie außerdem eine kurze Anleitung vor, damit wir in der Buchhaltung wissen, wie wir das Programm benutzen.\n\nGruß\nThomas Brandt"
      ]
     }
    ],
@@ -1443,7 +1443,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "So hat ein Teammitglied die Konten ausgegeben:",
     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Café Morgenrot\", 120);\n        anzeigen();\n    }\n}",
-    "q": "BlueJ meldet „cannot find symbol – method anzeigen()“. Warum?",
+    "q": "Java meldet „cannot find symbol – method anzeigen()“. Warum?",
     "a": "anzeigen() ist eine Methode der Klasse Bonuskonto. In BonusTest muss man sagen, welches Objekt sich anzeigen soll: `k1.anzeigen();`."
    },
    "kern": [
@@ -1560,8 +1560,8 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "Diese Methode lässt sich nicht übersetzen:",
     "code": "public void berechneWert()\n{\n    return punkte / 10.0;\n}",
-    "q": "Was meldet BlueJ, und wie lautet die richtige Zeile?",
-    "a": "BlueJ meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
+    "q": "Was meldet Java, und wie lautet die richtige Zeile?",
+    "a": "Java meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
    },
    "kern": [
     "Parameter bringen Werte in die Methode. Mit return liefert eine Methode ein Ergebnis.",
@@ -1723,7 +1723,7 @@ window.DIDAKTIK = {
        "Jeder kann den Punktestand so beliebig überschreiben – ohne Buchung und ohne Prüfung."
       ],
       "0 ist zu wenig, es müssten 120 sein.",
-      "BlueJ verbietet Zuweisungen in main."
+      "Java verbietet Zuweisungen in main."
      ],
      "ok": 1,
      "fb": [
@@ -2427,7 +2427,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "So hat ein Teammitglied den Artikel erzeugt:",
     "code": "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");",
-    "q": "BlueJ meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
+    "q": "Java meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
     "a": "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`."
    },
    "kern": [
@@ -3217,7 +3217,7 @@ window.DIDAKTIK = {
     "Wir überschreiben `berechneRabattProzent()` in jeder Unterklasse und machen Kunde abstrakt."
    ],
    "fehler": {
-    "x": "BlueJ meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
+    "x": "Java meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
     "code": "public class Firmenkunde extends Kunde\n{\n    public double berechneRabatt()\n    {\n        return 3;\n    }\n}",
     "q": "Was ist falsch?",
     "a": "Der Methodenname stimmt nicht mit der abstrakten Methode überein (berechneRabatt statt berechneRabattProzent). Die abstrakte Methode ist also nicht überschrieben."
@@ -3442,7 +3442,7 @@ window.DIDAKTIK = {
     "Wir nutzen die Klasse `JOptionPane` für Eingabe-, Auswahl- und Meldungsfenster."
    ],
    "fehler": {
-    "x": "BlueJ meldet „incompatible types: String cannot be converted to int“:",
+    "x": "Java meldet „incompatible types: String cannot be converted to int“:",
     "code": "int teilnehmer = JOptionPane.showInputDialog(\"Wie viele?\");",
     "q": "Warum?",
     "a": "showInputDialog liefert immer Text. Richtig: `String eingabe = JOptionPane.showInputDialog(\"Wie viele?\"); int teilnehmer = Integer.parseInt(eingabe);` – mit try/catch."

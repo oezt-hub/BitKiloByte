@@ -141,6 +141,9 @@ def build_github(all_sheets):
             if f:
                 shutil.copy(f, dst / "data" / f.name)
                 files.append(f.name)
+    if (SRC / "data" / "bluej.js").exists():  # BlueJ-Ecke (Version 12): nur Lehrerversion und eigenes Moodle-Paket
+        shutil.copy(SRC / "data" / "bluej.js", dst / "data" / "bluej.js")
+        files.append("bluej.js")
     write_index(dst, files, "ByteBach – Wirtschaftsinformatik")
     write_config(dst, {"name": "ByteBach", "mode": "github", "lehrkraft": True, "loesungen": True, "baseUrl": "", "sheet": None, "version": VERSION})
     (dst / ".nojekyll").write_text("")
@@ -228,6 +231,25 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
         zp = out / f"WI-{s}.zip"
         zip_scorm(folder, zp, ident, title)
         made.append(zp)
+    # BlueJ-Ecke (Version 12): eigenes Paket, in Moodle verborgen anlegen; nur wenn Java-Lerneinheiten dabei sind
+    if any(s.startswith("12.1") for s in all_sheets) and (SRC / "data" / "bluej.js").exists():
+        folder = tmp / "bluej"
+        folder.mkdir(parents=True)
+        copy_common(folder, ImgIds([]), downloads=set())
+        shutil.copy(SRC / "data" / "bluej.js", folder / "data" / "bluej.js")
+        for f in NUR_LEHRKRAFT_DATA:
+            (folder / "data" / f).unlink(missing_ok=True)
+        for f in NUR_LEHRKRAFT_JS:
+            (folder / "js" / f).unlink(missing_ok=True)
+        (folder / "data" / "sprache").mkdir(exist_ok=True)
+        (folder / "data" / "sprache" / "vx.js").write_text("window.VX = {};\n", encoding="utf-8")
+        (folder / "data" / "sprache" / "sprache.js").write_text("window.SPRACHE = {};\n", encoding="utf-8")
+        title = "12.1 BlueJ-Ecke"
+        write_index(folder, ["bluej.js"], title, solo="12.1-bluej")
+        write_config(folder, {"name": "ByteBach", "mode": "scorm", "lehrkraft": False, "loesungen": loesungen, "baseUrl": base_url, "sheet": "bluej", "version": VERSION, "tour": False})
+        zp = out / "WI-12.1-BlueJ-Ecke.zip"
+        zip_scorm(folder, zp, "WI-12-1-BlueJ", title)
+        made.append(zp)
     if not zentrale:
         shutil.rmtree(tmp)
         return made
@@ -242,6 +264,9 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
             if f:
                 shutil.copy(f, folder / "data" / f.name)
                 files.append(f.name)
+    if (SRC / "data" / "bluej.js").exists():
+        shutil.copy(SRC / "data" / "bluej.js", folder / "data" / "bluej.js")
+        files.append("bluej.js")
     write_index(folder, files, "Lehrkraft-Zentrale Wirtschaftsinformatik")
     write_config(folder, {"name": "ByteBach", "mode": "scorm", "lehrkraft": True, "lehrkraftStart": True, "loesungen": True, "baseUrl": base_url, "sheet": None, "version": VERSION})
     zp = out / "WI-Lehrkraft-Zentrale.zip"

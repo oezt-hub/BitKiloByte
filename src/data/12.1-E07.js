@@ -161,7 +161,7 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ: Objekt per Rechtsklick auf `Bonuskonto` erzeugen, dann **Rechtsklick auf das rote Objekt** → `void anzeigen()`. Die Ausgabe erscheint im Terminal."
+     "x": "In ByteBach: Klicken Sie beim Beispiel auf **▶ Ausprobieren** und dann auf **▶ Ausführen**. Die Ausgabe erscheint im Terminal unter dem Code."
     }
    ]
   },
@@ -543,7 +543,7 @@ window.CONTENT["12.1-E07"] = {
    "id": "A4",
    "nr": "4",
    "tier": "basis",
-   "title": "Die Klasse Bonuskonto in BlueJ",
+   "title": "Die Klasse Bonuskonto schreiben",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -552,9 +552,9 @@ window.CONTENT["12.1-E07"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie in BlueJ das Projekt `wheresoft-bonus` an. Schreiben Sie die Klasse `Bonuskonto` mit Attributen, Konstruktor und `anzeigen()`. Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` auf.",
-    "s": "Legen Sie das Projekt `wheresoft-bonus` an und schreiben Sie die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` am Objekt auf.",
-    "f": "Legen Sie das Projekt `wheresoft-bonus` an und schreiben Sie die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Erzeugen Sie ein Konto per Rechtsklick und rufen Sie `anzeigen()` am Objekt auf."
+    "e": "Schreiben Sie im Code-Fenster die Klasse `Bonuskonto` mit Attributen, Konstruktor und `anzeigen()`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach erzeugt ein Konto und ruft `anzeigen()` auf.",
+    "s": "Schreiben Sie im Code-Fenster die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Mit **🔍 Code prüfen** erzeugt ByteBach ein Konto und ruft `anzeigen()` am Objekt auf.",
+    "f": "Schreiben Sie im Code-Fenster die Klasse `Bonuskonto` aus der Information (Attribute, Konstruktor, `anzeigen()`). Mit **🔍 Code prüfen** erzeugt ByteBach ein Konto und ruft `anzeigen()` am Objekt auf."
    },
    "items": [
     {

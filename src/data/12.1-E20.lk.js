@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E20"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
- "stolpersteine": "Fenster erscheint hinter BlueJ – in der Taskleiste suchen. int direkt aus showInputDialog. null bei Abbrechen nicht behandelt. Strings mit == verglichen.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "stolpersteine": "int direkt aus showInputDialog. null bei Abbrechen nicht behandelt. Strings mit == verglichen.",
  "qa": []
 };

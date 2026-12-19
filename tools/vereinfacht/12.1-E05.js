@@ -1,7 +1,7 @@
 module.exports = {
   "ichkann.2": "Ich kann erklären: Zwei Objekte haben jeweils ihre eigenen Werte.",
   "info.1.blocks.1.items.2": "Die **Parameter** in der Klammer bringen die Werte mit.",
-  "info.3.blocks.0.x": "Rechtsklick auf die Klasse → `new Rechnung(int nummer, String kunde, double netto)`. Tragen Sie die Werte ein. Text steht in Anführungszeichen. Klicken Sie auf OK. Unten erscheint das Objekt in Rot. Mit Doppelklick öffnen Sie den Objektinspektor.",
+  "info.3.blocks.0.x": "In ByteBach: Erzeugen Sie die Objekte in main. Klicken Sie auf **▶ Ausführen**. Unter dem Code erscheint jedes Objekt als Karte mit seinen Werten. In Aufgabe 3 probieren Sie das aus.",
   "info.3.blocks.1.items.0": "Häufige Fehler: `new` vergessen. Werte in der falschen Reihenfolge. `void` vor dem Konstruktor. `this` vergessen.",
   "aufgaben.0.items.2.q": "Die Methode, die beim Erzeugen die ersten Werte setzt, heißt …",
   "aufgaben.0.hints.0": "Alle drei Wörter stehen in der Information fett gedruckt.",

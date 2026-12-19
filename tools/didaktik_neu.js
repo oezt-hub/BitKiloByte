@@ -14,7 +14,7 @@ window.DIDAKTIK_NEU = {
       problem: ["Wie speichert ein Programm eine Rechnung?", "Wie speichert ein Programm eine Rechnung so, dass es sie anzeigen und mit ihr rechnen kann?"],
       auftrag: ["Sie bauen die Klasse Schritt für Schritt.", "Sie bauen die Klasse Rechnung Schritt für Schritt: Bauplan, Attribute, Ausgabe, Eingabe, Objekte."],
       fertig: [
-        { id: "12.1-E01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ." },
+        { id: "12.1-E01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code." },
         { id: "12.1-E02", t: "Die Klasse speichert Nummer, Kunde, Betrag und ob bezahlt ist." },
         { id: "12.1-E03", t: "Ein Programm zeigt den Rechnungskopf und den Bruttobetrag an." },
         { id: "12.1-E04", t: "Der Betrag lässt sich über die Tastatur eingeben." },
@@ -118,7 +118,7 @@ window.DIDAKTIK_NEU = {
         "Ihr erster Tag in der Entwicklung. Frau Petersen legt drei Rechnungen auf den Tisch und fragt: „Was haben alle Rechnungen gemeinsam?“ Genau das braucht das Programm als Bauplan, bevor jemand eine Zeile Code schreibt.",
         "Am ersten Tag legt Frau Petersen drei Rechnungen vor. Vor der Implementierung ist die gemeinsame Struktur als Bauplan zu modellieren."],
       frage: ["Was haben alle Rechnungen gemeinsam?", "Was haben alle Rechnungen gemeinsam, und wie schreibt man das als Bauplan auf?", "Wie modelliert man die gemeinsame Struktur aller Rechnungen?"],
-      weg: ["Wir zeichnen einen Bauplan (UML) und legen die Klasse in BlueJ an.", "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in BlueJ an."] },
+      weg: ["Wir zeichnen einen Bauplan (UML) und legen die Klasse in ByteBach an.", "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in ByteBach an."] },
     "12.1-E02": { tls: ["Die Klasse Rechnung ist leer. Herr Brandt aus der Buchhaltung sagt, was rein muss: Nummer, Kunde, Betrag, bezahlt ja oder nein.",
         "Die Klasse Rechnung ist noch leer. Herr Brandt aus der Buchhaltung sagt Ihnen, was sie speichern muss: die Rechnungsnummer, den Kunden, den Betrag und ob schon bezahlt ist.",
         "Die Klasse Rechnung enthält noch keine Attribute. Die Buchhaltung fordert Rechnungsnummer, Kunde, Betrag und Zahlungsstatus."],

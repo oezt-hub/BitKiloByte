@@ -41,11 +41,11 @@ window.CONTENT["12.1-E04"] = {
    "id": "b",
    "type": "mc",
    "lbl": "b",
-   "q": "Wie starten Sie in BlueJ die main-Methode?",
+   "q": "Wie starten Sie in ByteBach die main-Methode?",
    "opts": [
-    "Rechtsklick auf die Klasse → void main(String[] args)",
-    "Doppelklick auf die Klasse",
-    "Übersetzen"
+    "mit ▶ Ausführen im Code-Fenster",
+    "mit einem Doppelklick auf das Wort main",
+    "mit 🧩 Blöcke"
    ],
    "a": [
     0
@@ -57,7 +57,7 @@ window.CONTENT["12.1-E04"] = {
    "t": "ul",
    "items": [
     "a) `Netto: 200.0` in einer Zeile – print springt nicht in die nächste Zeile.",
-    "b) Rechtsklick auf die Klasse → void main(String[] args)."
+    "b) Mit ▶ Ausführen im Code-Fenster. ByteBach startet immer main."
    ]
   }
  ],
@@ -370,7 +370,7 @@ window.CONTENT["12.1-E04"] = {
     }
    ],
    "hints": [
-    "Starten mit Rechtsklick auf die Klasse → void main.",
+    "Starten Sie mit ▶ Ausführen.",
     "Tippen Sie die Zahl ins Terminal und drücken Sie Enter."
    ],
    "solution": [
@@ -606,7 +606,7 @@ window.CONTENT["12.1-E04"] = {
      "id": "a",
      "type": "field",
      "lbl": "a",
-     "q": "Wie heißt der Fehler, den BlueJ meldet?",
+     "q": "Wie heißt der Fehler, den Java meldet?",
      "kw": [
       [
        "inputmismatch"

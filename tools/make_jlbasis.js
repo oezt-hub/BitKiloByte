@@ -60,7 +60,11 @@ function apply(state, code) {
   return compiles(next, changed) ? next : null;
 }
 
-const OUT = {}, log = [];
+// Klassen, die nur zum Ausprobieren dienen (gehören nicht zum Projekt)
+const NUR_AUSPROBIEREN = /\bclass\s+(Rechentest|Probelauf)\b/;
+
+function computeStates() {
+const OUT = {}, ENDE = {}, log = [];
 window.COURSE.halbjahre.forEach((h) => h.reihen.forEach((r) => {
   if (!/^12\.1/.test(r.id)) return;
   let state = {};
@@ -73,13 +77,21 @@ window.COURSE.halbjahre.forEach((h) => h.reihen.forEach((r) => {
     let ok = 0, no = 0;
     pieces(sheet).forEach((p) => {
       if (!isFull(p.code) && !isMethods(p.code)) return;
+      if (NUR_AUSPROBIEREN.test(p.code)) return;
       const n = apply(state, p.code);
       if (n) { state = n; ok++; } else { no++; if (process.env.JLV) console.log("   verworfen (" + sid + "): " + JSON.stringify(p.code.slice(0, 90))); }
     });
+    ENDE[sid] = Object.keys(state).sort().map((n) => ({ name: n, code: state[n] }));
     log.push(sid + ": Stand vorher " + (OUT[sid] || []).map((x) => x.name).join(", ") + " | übernommen " + ok + ", verworfen " + no);
   });
 }));
+return { OUT, ENDE, log };
+}
+module.exports = { computeStates };
+if (require.main === module) {
+const { OUT, log } = computeStates();
 const txt = "/* Projektstand für das Java-Labor: Klassen, die zu Beginn der Lerneinheit fertig sind.\n   Erzeugt mit tools/make_jlbasis.js – nicht von Hand ändern. */\nwindow.JLBASIS = " + JSON.stringify(OUT, null, 1) + ";\n";
 fs.writeFileSync(path.join(ROOT, "src/data/jlbasis.js"), txt);
 console.log(log.join("\n"));
 console.log("src/data/jlbasis.js:", Math.round(txt.length / 1024), "KB");
+}

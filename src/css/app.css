@@ -1721,3 +1721,61 @@ textarea.code-in.cw-hidden { display: none; }
 .item.probe .probe-list li.bad { border-color: #f0a8a3; background: #fdf1f0; }
 .item.probe .probe-list li.bad .pi { color: #c0392b; }
 .item.probe .probe-got { display: block; font-size: 13px; color: #8a2a22; margin-top: 2px; }
+
+/* ---------- Version 12, Paket 3: BlueJ-Ecke ---------- */
+.bluej-ecke .bj-intro p { margin: 0; }
+.bj-sec { border: 1px solid var(--line, #d9dee7); border-radius: 12px; margin: 14px 0; background: #fff; }
+.bj-sec > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; font-size: 18px; list-style-position: inside; }
+.bj-sec > summary small { font-weight: 400; color: #5b6475; margin-left: 8px; font-size: 14px; }
+.bj-sec[open] > summary { border-bottom: 1px solid var(--line, #d9dee7); }
+.bj-body { padding: 4px 18px 16px; }
+.bj-body h3 { margin: 16px 0 6px; font-size: 16px; }
+.bj-tab td, .bj-tab th { padding: 6px 10px; vertical-align: top; }
+.bj-einheit { border-top: 1px dashed #d9dee7; padding-top: 6px; margin-top: 14px; }
+.bj-auf { margin: 10px 0 14px; padding-left: 12px; border-left: 3px solid #e3e7ef; }
+.bj-at { margin: 6px 0 4px; }
+.bj-sub { margin: 8px 0 4px; font-weight: 600; font-size: 14px; color: #3a4252; }
+.bj-tests li { margin: 4px 0 8px; }
+.bj-how { font-size: 13.5px; color: #5b6475; margin: 3px 0; }
+.bj-tests .code { margin: 4px 0; }
+.note .bjlink { display: inline-block; margin-left: 6px; }
+@media print { .bj-sec { break-inside: avoid-page; } .bj-sec:not([open]) .bj-body { display: block; } }
+
+/* ---------- Version 12, Paket 4: Zeilennummern, Fehler, Abweichungen, Farblegende, große Bausteine ---------- */
+.jb-ln { flex: none; align-self: flex-start; min-width: 1.9em; margin: 0 6px 0 -3px; padding: 0 3px 0 0; border-right: 1px solid rgba(0,0,0,.14); color: #8a94a6; font-family: var(--mono); font-size: 11px; line-height: inherit; text-align: right; white-space: pre; user-select: none; font-weight: 400; }
+.jb-c > .jb-head .jb-ln, .jb-c > .jb-foot .jb-ln { display: inline-block; color: rgba(255,255,255,.78); border-right-color: rgba(255,255,255,.35); vertical-align: top; }
+.jb-s.jb-multi { align-items: flex-start; }
+.jb-s.jb-multi code { white-space: pre-wrap; }
+.jb-pal.jb-multi { box-shadow: 3px 3px 0 -1px var(--bg), 3px 3px 0 0 var(--c); }
+.jb-err { outline: 3px solid #d0453c; outline-offset: 1px; border-radius: 9px; }
+.jb-c.jb-err > .jb-head, .jb-c.jb-err > .jb-foot { box-shadow: inset 0 0 0 2px #fff; }
+.jb-dev { outline: 2.5px dashed #b45309; outline-offset: 2px; border-radius: 9px; }
+.jb-err.jb-dev { outline-style: solid; outline-color: #d0453c; }
+.jb-flag { margin: 2px 0 4px 18px; padding: 3px 10px; border-radius: 8px; font-family: system-ui, sans-serif; font-size: 12.5px; line-height: 1.35; width: fit-content; max-width: 100%; }
+.jb-flag-err { background: #fdecea; border: 1px solid #e8a39d; color: #7a1d17; }
+.jb-flag-dev { background: #fff4e0; border: 1px dashed #d39b4a; color: #6b3d00; }
+.jb-note { background: #eef3ff; border: 1px solid #c9d6f5; border-radius: 9px; padding: 6px 12px; margin-bottom: 8px; font-size: 13.5px; }
+.jb-lv { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; flex: none; }
+.jb-lvl { font-size: 12px; color: #59657a; padding: 0 6px 0 8px; }
+.jb-lv button { border: 0; border-left: 1px solid var(--line); background: #fff; font: inherit; font-size: 12.5px; padding: 3px 10px; cursor: pointer; color: #2f3b52; }
+.jb-lv button[aria-pressed="true"] { background: #2f3b52; color: #fff; font-weight: 600; }
+.jb-lv button:hover:not([aria-pressed="true"]) { background: #eef1f6; }
+.jb-lv button:focus-visible, .jb-legb:focus-visible { outline: 3px solid #f2c94c; outline-offset: 1px; }
+.jb-legb { flex: none; }
+.jb-bar { flex-wrap: wrap; row-gap: 6px; }
+.jb-legend { position: absolute; z-index: 40; right: 10px; top: 42px; width: min(440px, calc(100% - 20px)); background: #fff; border: 1px solid #c9d1de; border-radius: 12px; box-shadow: 0 12px 30px rgba(20,30,60,.22); padding: 10px 12px 8px; font-family: system-ui, sans-serif; color: #26303f; }
+.jb-lh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+.jb-lx { border: 0; background: #eef1f6; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 13px; }
+.jb-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 60vh; overflow: auto; }
+.jb-legend li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: 13px; line-height: 1.38; }
+.jb-sw { display: inline-block; width: 22px; height: 16px; margin-top: 2px; border-radius: 4px; background: var(--bg); border: 2px solid var(--c); border-left-width: 6px; }
+.jb-sw.jb-swval { background: #ffd75e; border: 2px solid #d7a300; border-radius: 9px; }
+.jb-sw.jb-swln { border: 0; border-right: 1px solid rgba(0,0,0,.2); background: none; color: #8a94a6; font-family: var(--mono); font-size: 11px; text-align: right; padding-right: 4px; border-radius: 0; }
+.jb-sw.jb-swerr { background: #fff; border: 3px solid #d0453c; }
+.jb-sw.jb-swdev { background: #fff; border: 2.5px dashed #b45309; }
+.jb-lex { color: #5b6577; }
+.jb-lex code { font-size: 12px; background: #f3f5f9; padding: 0 4px; border-radius: 4px; }
+.jb-view { position: relative; }
+@media print { .jb-legend, .jb-lv, .jb-legb { display: none !important; } }
+/* Kerbe und Nase im Programm etwas nach rechts, damit die Zeilennummer frei bleibt */
+.jb-ws .jb-s::before, .jb-ws .jb-s::after, .jb-ws .jb-c > .jb-head::before, .jb-ws .jb-c > .jb-foot::after { left: 40px; }

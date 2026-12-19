@@ -67,8 +67,8 @@ window.CONTENT["12.1-E18"] = {
        "f": "Überschreiben: Neuimplementierung einer geerbten Methode mit identischer Signatur."
       },
       {
-       "e": "`@Override` zeigt: Hier wird überschrieben. BlueJ prüft dann, ob der Kopf stimmt.",
-       "s": "`@Override` macht das sichtbar; BlueJ meldet einen Fehler, wenn es gar keine passende Methode in der Oberklasse gibt.",
+       "e": "`@Override` zeigt: Hier wird überschrieben. Java prüft dann, ob der Kopf stimmt.",
+       "s": "`@Override` macht das sichtbar; Java meldet einen Fehler, wenn es gar keine passende Methode in der Oberklasse gibt.",
        "f": "`@Override` lässt den Compiler die Signatur prüfen."
       },
       {
@@ -294,7 +294,7 @@ window.CONTENT["12.1-E18"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Überschreiben in BlueJ",
+   "title": "Überschreiben programmieren",
    "min": 12,
    "afb": "I",
    "vh": [

@@ -1,7 +1,7 @@
 /* 12.1-E01 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E01"] = {
- "ziel": "Die Lernenden modellieren die Klasse Rechnung aus den Anforderungen des Auftraggebers im UML-Klassendiagramm und legen das Klassengerüst in BlueJ an.",
+ "ziel": "Die Lernenden modellieren die Klasse Rechnung aus den Anforderungen des Auftraggebers im UML-Klassendiagramm und legen das Klassengerüst im Code-Fenster von ByteBach an.",
  "ablauf": [
   {
    "l": "Einstieg",
@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E01"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer. Die Lernenden arbeiten die ganze Reihe im selben BlueJ-Projekt „wheresoft-rechnung“ (auf dem Netzlaufwerk oder USB-Stick speichern).",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit.",
  "stolpersteine": "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
  "qa": []
 };

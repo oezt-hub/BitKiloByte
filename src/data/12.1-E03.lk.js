@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E03"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "main außerhalb der Klasse. string/system klein. Komma in 1,19. Brutto-Text in Anführungszeichen statt Rechnung. In main Attribute benutzen ohne lokale Variable („non-static variable … static context“) – Tabelle Attribut/lokale Variable zeigen. `/ 100` statt `/ 100.0` beim Runden ergibt eine ganze Zahl.",
  "qa": []
 };

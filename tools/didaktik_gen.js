@@ -10,8 +10,8 @@ window.DIDAKTIK_G = {
     "Im Bonusprogramm von wheresoft wurden Punkte falsch gebucht, ein Konto steht im Minus. Ziel der Reihe: eine Klasse Bonuskonto, die sich selbst anzeigt, Punkte bucht, ihren Wert berechnet und unzulässige Einlösungen ablehnt."
    ],
    "lage": [
-    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür legen Sie in BlueJ ein neues Projekt an. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
+    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür beginnen Sie in ByteBach ein neues Programm. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
    ],
    "material": [
     {
@@ -87,8 +87,8 @@ window.DIDAKTIK_G = {
     "Herr Nowak aus dem Versand berechnet Versandkosten bisher von Hand und macht dabei Fehler. Ziel der Reihe: ein Versandkostenrechner mit Preisstaffel, Versandarten, Menü mit Eingabeprüfung und Etikettendruck."
    ],
    "lage": [
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür legen Sie in BlueJ ein neues Projekt an. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür beginnen Sie in ByteBach ein neues Programm. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
    ],
    "material": [
     {
@@ -635,7 +635,7 @@ window.DIDAKTIK_G = {
    "fehler": {
     "x": "So hat ein Teammitglied die Konten ausgegeben:",
     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Café Morgenrot\", 120);\n        anzeigen();\n    }\n}",
-    "q": "BlueJ meldet „cannot find symbol – method anzeigen()“. Warum?",
+    "q": "Java meldet „cannot find symbol – method anzeigen()“. Warum?",
     "a": "anzeigen() ist eine Methode der Klasse Bonuskonto. In BonusTest muss man sagen, welches Objekt sich anzeigen soll: `k1.anzeigen();`."
    },
    "kern": [
@@ -689,8 +689,8 @@ window.DIDAKTIK_G = {
    "fehler": {
     "x": "Diese Methode lässt sich nicht übersetzen:",
     "code": "public void berechneWert()\n{\n    return punkte / 10.0;\n}",
-    "q": "Was meldet BlueJ, und wie lautet die richtige Zeile?",
-    "a": "BlueJ meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
+    "q": "Was meldet Java, und wie lautet die richtige Zeile?",
+    "a": "Java meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
    },
    "kern": [
     "Parameter bringen Werte in die Methode. Mit return liefert eine Methode ein Ergebnis.",
@@ -1110,7 +1110,7 @@ window.DIDAKTIK_G = {
    "fehler": {
     "x": "So hat ein Teammitglied den Artikel erzeugt:",
     "code": "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");",
-    "q": "BlueJ meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
+    "q": "Java meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
     "a": "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`."
    },
    "kern": [
@@ -1465,7 +1465,7 @@ window.DIDAKTIK_G = {
     "jede Klasse rechnet selbst"
    ],
    "fehler": {
-    "x": "BlueJ meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
+    "x": "Java meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
     "code": "public class Firmenkunde extends Kunde\n{\n    public double berechneRabatt()\n    {\n        return 3;\n    }\n}",
     "q": "Was ist falsch?",
     "a": "Der Methodenname stimmt nicht mit der abstrakten Methode überein (berechneRabatt statt berechneRabattProzent). Die abstrakte Methode ist also nicht überschrieben."
@@ -1561,7 +1561,7 @@ window.DIDAKTIK_G = {
     "eine Meldung am Ende"
    ],
    "fehler": {
-    "x": "BlueJ meldet „incompatible types: String cannot be converted to int“:",
+    "x": "Java meldet „incompatible types: String cannot be converted to int“:",
     "code": "int teilnehmer = JOptionPane.showInputDialog(\"Wie viele?\");",
     "q": "Warum?",
     "a": "showInputDialog liefert immer Text. Richtig: `String eingabe = JOptionPane.showInputDialog(\"Wie viele?\"); int teilnehmer = Integer.parseInt(eingabe);` – mit try/catch."

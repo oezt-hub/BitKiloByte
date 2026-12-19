@@ -351,7 +351,7 @@ window.CONTENT["12.1-E12b"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Etiketten drucken in BlueJ",
+   "title": "Etiketten drucken",
    "min": 9,
    "afb": "I",
    "vh": [
@@ -360,9 +360,9 @@ window.CONTENT["12.1-E12b"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Ergänzen Sie in Sendung die Methode `druckeEtiketten(int anzahl)`. Testen Sie per Rechtsklick mit 4.",
-    "s": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)` und testen Sie per Rechtsklick mit 4 Paketen.",
-    "f": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)` und testen Sie per Rechtsklick mit 4 Paketen."
+    "e": "Ergänzen Sie in Sendung die Methode `druckeEtiketten(int anzahl)`. **🔍 Code prüfen** testet mit 4 Paketen.",
+    "s": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)`. **🔍 Code prüfen** testet mit 4 Paketen.",
+    "f": "Ergänzen Sie die Klasse Sendung um `druckeEtiketten(int anzahl)`. **🔍 Code prüfen** testet mit 4 Paketen."
    },
    "items": [
     {

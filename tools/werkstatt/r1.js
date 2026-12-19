@@ -59,7 +59,7 @@ module.exports = {
       ideen: [
         { x: "Das Brutto vorher mit dem Taschenrechner ausrechnen und ins Programm schreiben.", k: ["Dann rechnet wieder ein Mensch. Genau da passieren die Fehler. Das Programm soll rechnen: `netto * 1.19`.", "Dann rechnet wieder ein Mensch – genau dort passieren die Fehler. Das Programm soll selbst rechnen: `netto * 1.19`."] },
         { x: ["Dem Programm sagen, wo es anfängt. Dann gibt es Zeile für Zeile aus und rechnet das Brutto selbst.", "Dem Programm sagen, wo es anfangen soll, und es dann Zeile für Zeile ausgeben lassen – das Brutto rechnet es selbst."], k: ["Das ist die Idee der Stunde: Der Startpunkt heißt **main-Methode**. Die Ausgabe macht `System.out.println`.", "Das ist die Idee der Stunde: Der Startpunkt heißt **main-Methode**, die Ausgabe macht `System.out.println`, die Rechnung `netto * 1.19`."] },
-        { x: "Die Klasse in BlueJ anklicken, dann sieht man die Rechnung.", k: ["Im Objektinspektor sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.", "Im Objektinspektor sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."] },
+        { x: "Das Programm ausführen, dann sieht man die Rechnung in der Objektansicht.", k: ["In der Objektansicht sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.", "In der Objektansicht sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."] },
         { x: "Die Rechnung in Word schreiben und ausdrucken.", k: ["Dann braucht man kein Programm. Und Word rechnet das Brutto nicht.", "Dann wäre das Programm überflüssig – und Word rechnet das Brutto nicht von selbst."] }],
       passt: 1,
       bruecke: ["Der feste Startpunkt heißt **main-Methode**. Mit `System.out.println(…)` erscheint eine Zeile im **Terminal**. Das Brutto rechnet das Programm selbst: `netto * 1.19`.",
@@ -93,7 +93,7 @@ module.exports = {
     frage: ["Im November gab es 23 Rechnungen. Wie entstehen aus dem Bauplan viele echte Rechnungen – jede mit ihren eigenen Werten?",
       "Im November gab es 23 Rechnungen. Wie entstehen aus unserem Bauplan viele echte Rechnungen – jede mit ihren eigenen Werten, ohne dass etwas vergessen wird?"],
     pw: {
-      stolper: { q: ["Ein Kollege hat in BlueJ eine Rechnung angelegt. Im Objektinspektor steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?", "Ein Kollege hat in BlueJ eine Rechnung angelegt. Der Objektinspektor zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"],
+      stolper: { q: ["Ein Kollege hat eine Rechnung angelegt. In der Objektansicht steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?", "Ein Kollege hat eine Rechnung angelegt. Die Objektansicht zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"],
         opts: ["Das Programm ist kaputt.", ["Er hat die Werte nicht eingetragen. Die Rechnung ist leer.", "Er hat vergessen, die Werte einzutragen – die Rechnung ist leer."], "Die Rechnung wurde gelöscht.", "Der Bauplan ist falsch."], ok: 1,
         fb: ["Eine neue Rechnung ist am Anfang leer: 0, null, 0.0. Wer das Eintragen vergisst, hat eine leere Rechnung. Genau das darf nicht passieren.",
           "Eine neu angelegte Rechnung ist zunächst leer (0, null, 0.0). Wer das Eintragen vergisst, bekommt eine leere Rechnung – genau das darf in der Buchhaltung nicht passieren."] },

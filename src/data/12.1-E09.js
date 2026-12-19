@@ -221,9 +221,9 @@ window.CONTENT["12.1-E09"] = {
     1
    ],
    "x": {
-    "e": "Die Attribute sind private. Sortieren Sie die Zeilen aus BonusTest: Was geht, was meldet BlueJ als Fehler?",
-    "s": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet BlueJ als Fehler?",
-    "f": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet BlueJ als Fehler?"
+    "e": "Die Attribute sind private. Sortieren Sie die Zeilen aus BonusTest: Was geht, was meldet Java als Fehler?",
+    "s": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet Java als Fehler?",
+    "f": "Die Attribute von Bonuskonto sind `private`. Sortieren Sie die Anweisungen aus BonusTest: Welche sind erlaubt, welche meldet Java als Fehler?"
    },
    "items": [
     {
@@ -535,7 +535,7 @@ window.CONTENT["12.1-E09"] = {
    "id": "A4",
    "nr": "4",
    "tier": "basis",
-   "title": "Das Konto schützen in BlueJ",
+   "title": "Das Konto schützen",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -544,9 +544,9 @@ window.CONTENT["12.1-E09"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Machen Sie in Bonuskonto beide Attribute private. Ergänzen Sie `getPunkte()`, `getKunde()` und die Prüfung in `einloesen`. Testen Sie: Blumenhaus Thelen (120) will 300 einlösen.",
-    "s": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. Testen Sie in BlueJ den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden.",
-    "f": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. Testen Sie in BlueJ den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden."
+    "e": "Machen Sie in Bonuskonto beide Attribute private. Ergänzen Sie `getPunkte()`, `getKunde()` und die Prüfung in `einloesen`. Klicken Sie auf **🔍 Code prüfen**. ByteBach testet: Blumenhaus Thelen (120) will 300 einlösen.",
+    "s": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. **🔍 Code prüfen** testet den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden.",
+    "f": "Kapseln Sie die Klasse Bonuskonto: beide Attribute `private`, Getter `getPunkte()` und `getKunde()`, und `einloesen` mit Prüfung. **🔍 Code prüfen** testet den Fall Blumenhaus Thelen: 120 Punkte, 300 sollen eingelöst werden."
    },
    "items": [
     {

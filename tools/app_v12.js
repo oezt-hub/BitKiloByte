@@ -319,11 +319,11 @@
       var cut = code.lastIndexOf("}");
       code = code.slice(0, cut).replace(/\s+$/, "") + "\n\n    // ▼ Hier ergänzen: " + add.map(function (nm) { return /^[A-Z]/.test(nm) ? "Konstruktor " + nm : nm + "()"; }).join(", ") + "\n\n}\n";
     } else code += "\n";
-    var model = null;
-    try { model = JB_OK ? JBLK.derive(JLAB.mergeInto(st[host].code, sol), { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
+    var model = null, msrc = JLAB.mergeInto(st[host].code, sol);
+    try { model = JB_OK ? JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
     // Für die Blöcke: zu ändernde Methoden fehlen anfangs – sie werden aus Blöcken neu gebaut
     var bstart = code; had.forEach(function (nm) { bstart = JLAB.removeMethod(bstart.replace(new RegExp("\\n[ \\t]*// ▼ Hier ändern: " + nm + "[^\\n]*"), ""), nm); });
-    return { host: host, code: a || code, fresh: code, bstart: bstart, model: model };
+    return { host: host, code: a || code, fresh: code, bstart: bstart, model: model, msrc: msrc };
   }
   // Projektstand vor der Aufgabe ohne das Material dieser Lerneinheit (das Material zeigt oft schon die Lösung)
   function cwBaseState(id, ti, exceptKey) {
@@ -345,10 +345,42 @@
   function cwFiles(id, t, it, k, code) {
     var ctx = JSON.stringify([t.title, t.x, t.text, t.blocks, t.material, (t.items || []).map(function (x) { return [x.q, x.out]; })]);
     var own = jlClassNames(typeof it.solution === "string" ? it.solution : "");
-    return jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own);
+    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own);
+    // vorgegebenes Testprogramm (run.test): eigener Reiter mit main, damit ▶ Ausführen die Objekte zeigt
+    if (it.run && it.run.test) {
+      var cn = (/class\s+(\w+)/.exec(it.run.test) || [])[1] || "Probelauf";
+      if (!fs.files.some(function (f) { return f.name === cn + ".java"; })) fs.files.push({ name: cn + ".java", code: it.run.test, ro: true, note: "Testprogramm" });
+      fs.main = cn;
+    }
+    return fs;
   }
+  /* ---------- Paket 4: große Bausteine, Fehler an den Blöcken ----------
+     Was der Kern der Stunde ist, bleibt auch bei großen Bausteinen einzeln (fld Attribute, this Zuweisungen,
+     obj Objekte erzeugen, out Ausgaben). */
+  var JB_KERN = { "12.1-E01": ["fld"], "12.1-E02": ["fld"], "12.1-E03": ["out"], "12.1-E05": ["this", "obj"], "12.1-E13": ["fld", "obj"], "12.1-E15": ["obj"], "12.1-E20": ["out"] };
+  function jbLevel() { return S.p.jbg === "grob" || S.p.jbg === "einzeln" ? S.p.jbg : (S.p.n === 1 ? "grob" : "einzeln"); }
+  var jbModelsG = {};
+  function jbModelGrob(id, k, src) {
+    var key = id + "|" + k;
+    if (!(key in jbModelsG)) { try { jbModelsG[key] = src ? JBLK.derive(src, { seed: key + "|grob", grob: true, einzeln: JB_KERN[id] || [] }) : null; } catch (e) { jbModelsG[key] = null; } }
+    return jbModelsG[key];
+  }
+  function jbHostOf(lab) { var el = lab && lab.root && lab.root.querySelector('.jl-bks [data-bk="0"]'); return el && el.__jblk ? el.__jblk : null; }
+  function jbMarksToBlocks(lab, mk) {
+    var inst = jbHostOf(lab); if (!inst) return;
+    var e = mk && mk.err, f0 = lab.files && lab.files[0];
+    inst.markLine(e && f0 && e.file === f0.name ? e.line : 0, e ? e.info : "");
+  }
+  if (window.JBLK) { JBLK.levelUi = true; JBLK.level = "einzeln"; }
+  document.addEventListener("jb-level", function (e) {
+    var v = e.detail === "grob" ? "grob" : "einzeln";
+    S.p.jbg = v; save(); if (window.JBLK) JBLK.level = v;
+    Object.keys(cwLabs).forEach(function (k) { var L = cwLabs[k]; if (L && L.root && document.body.contains(L.root)) L.applyView(); else if (/^modal\|/.test(k)) delete cwLabs[k]; });
+    toast(v === "grob" ? "Große Bausteine: Zusammengehöriges ist ein Block." : "Einzelne Bausteine: jede Zeile ein Block.");
+  });
   var cwLabs = {};
   function cwMount(id, ta) {
+    if (window.JBLK) JBLK.level = jbLevel();
     var k = ta.dataset.k, t = findTask(id, k.split(".")[0]); if (!t) return;
     var it = (t.items || []).filter(function (x) { return aKey(t, x) === k; })[0]; if (!it || it.type !== "code") return;
     var pre = cwPrefill(id, t, it, k, true), a0 = ta.value, code;
@@ -357,6 +389,7 @@
     if (pre) { code = a0 ? upgrade(a0) : pre.fresh; if (a0 && code !== a0) { ta.value = code; SB(id).a[k] = code; save(); } }
     else code = a0 || it.starter || "";
     var fs = cwFiles(id, t, it, k, code), model = pre ? pre.model : (JB_OK ? jbModel(id, t, it) : null);
+    var modelG = model ? jbModelGrob(id, k, pre ? pre.msrc : jbSolution(t, it)) : null;
     var host = document.createElement("div"); host.className = "jl-host cw";
     ta.classList.add("cw-hidden"); ta.parentNode.insertBefore(host, ta.nextSibling);
     var lk = id + "|" + k, lab;
@@ -364,13 +397,26 @@
       files: fs.files, main: fs.main, active: 0,
       bench: teacher(), debug: teacher(), debugLabel: "👣 Zeile für Zeile ausführen", termLazy: true, objView: true,
       views: jbView[lk] ? { 0: jbView[lk] } : {},
+      onMarks: function (mk) { jbMarksToBlocks(lab, mk); },
       defaultView: model ? (jbBlocksFirst(id) ? "b" : "c") : "c",
       noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ausführen startet immer die Methode <code>main</code>. Hier gibt es noch keine. Ob Ihr Code richtig arbeitet, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe.", "Ausführen startet immer die Methode <code>main</code>; in diesem Programm gibt es noch keine. Ob Ihre Methoden richtig arbeiten, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe."),
       canBlocks: function (i, f) { return i === 0 ? !!model : !!(window.JBLK && JBLK.viewable && f.ro && JBLK.viewable(f.code)); },
       blocks: function (i, el, c, f) {
         if (i === 0) {
           var start = pre && c === pre.fresh && pre.bstart !== pre.fresh && !JBLK.fromCode(model, c) ? pre.bstart : c;
-          if (!el.__jblk) { el.classList.add("jb-host"); JBLK.mount(el, model, { code: start, onChange: function (nc) { el.__busy = true; lab.setCode(0, nc); el.__busy = false; } }); }
+          // große oder einzelne Bausteine (Paket 4); passt das Programm nicht zu den großen, bleibt es bei einzelnen
+          var useM = model, note = "";
+          if (jbLevel() === "grob" && modelG) {
+            if (!start.trim() || JBLK.fromCode(modelG, start)) useM = modelG;
+            else if (JBLK.fromCode(model, start)) note = "Ihr Programm besteht schon aus einzelnen Bausteinen. Große Bausteine gibt es nach ↺ Neu beginnen.";
+          }
+          if (!el.__jblk || el.__jblk.m !== useM || el.__jblk.o.note !== note) {
+            el.classList.add("jb-host"); el.__jblk = null; el.innerHTML = "";
+            JBLK.mount(el, useM, { code: start, levels: !!modelG, note: note,
+              onChange: function (nc) { el.__busy = true; lab.setCode(0, nc); el.__busy = false; },
+              onReset: function () { setTimeout(function () { lab.applyView(); }, 0); } });
+            if (lab) jbMarksToBlocks(lab, lab.marks || {});
+          }
           else if (!el.__busy && el.__jblk.code !== start) el.__jblk.setCode(start);
         } else el.innerHTML = JBLK.viewHtml(c) || "";
       },
@@ -392,6 +438,7 @@
   function fehlerHilfe() { return ""; } /* Version 12: Fehlerübersetzer für BlueJ nur noch in der BlueJ-Ecke */
   function jlEnhance() {
     var id = currentSheet(); if (!JL_OK || !jlIsJavaSheet(id)) return;
+    if (window.JBLK) JBLK.level = jbLevel();
     document.querySelectorAll("textarea.code-in[data-k]:not(.sql-in):not([data-jl])").forEach(function (ta) {
       ta.setAttribute("data-jl", "1"); ta.setAttribute("data-jb", "1");
       try { cwMount(id, ta); } catch (e) { ta.classList.remove("cw-hidden"); if (window.console) console.error(e); }
@@ -417,8 +464,10 @@
     var m = modal('<div class="jl-modal"><div class="jl-mh"><h3>☕ Ausprobieren: ' + esc(title) + '</h3><button class="btn small" data-act="closemodal">✕ Schließen</button></div><p class="tier-note">Ändern Sie den Code und probieren Sie aus. Ihre Lösungen in den Aufgaben bleiben davon unberührt.</p><div class="jl-host"></div></div>');
     m.classList.add("jl-back");
     var files = fs.files.map(function (f) { return Object.assign({}, f); });
-    return JLAB.mount(m.querySelector(".jl-host"), { files: files, main: fs.main, active: 0, bench: teacher(), debug: teacher(), debugLabel: "👣 Zeile für Zeile ausführen", objView: true,
+    var L = JLAB.mount(m.querySelector(".jl-host"), { files: files, main: fs.main, active: 0, bench: teacher(), debug: teacher(), debugLabel: "👣 Zeile für Zeile ausführen", objView: true,
       canBlocks: function (i, f) { return !!(window.JBLK && JBLK.viewable && JBLK.viewable(f.code)); }, blocks: function (i, el, c) { el.innerHTML = JBLK.viewHtml(c) || ""; } });
+    cwLabs["modal|" + Date.now()] = L; // Paket 4: Stufe der Bausteine auch hier umschalten
+    return L;
   }
 
   /* ---------- Paket 3: Testläufe statt Häkchenlisten „In BlueJ erledigt“ (Aufgabentyp probe) ----------
@@ -494,9 +543,14 @@
     var out = { lines: [], block: false, javac: false };
     if (!JL_OK || !jlIsJavaSheet(id)) return out;
     out.javac = true;
+    var fail = false;
     items.forEach(function (it) {
       jbFeedback(id, t, it).forEach(function (m) { out.lines.push('<span class="bad">✗</span> ' + esc(m)); out.block = true; });
       var r = jlCheckItem(id, t, it); if (r) { out.lines.push(r.line); if (!r.ok && r.block) out.block = true; }
+      // Paket 4: Übersetzungsfehler auch im Code-Fenster und am Block zeigen
+      var lab = cwLabs[id + "|" + aKey(t, it)];
+      if (lab && r && r.errLine && lab.files[0] && r.errFile === lab.files[0].name) lab.setMark(r.errFile, r.errLine, "err", r.errInfo);
+      if (regexFails(id, t, it)) fail = true;
     });
     (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) {
       var k = aKey(t, p), res = probeRun(id, t, p);
@@ -505,6 +559,100 @@
       var li = document.querySelector('[id="' + id + "-" + t.id + '"] .item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p);
       save();
     });
+    // Paket 4: Stimmt etwas nicht, fragen die Blöcke nach, die anders stehen als in der Musterlösung
+    items.forEach(function (it) {
+      var inst = jbHostOf(cwLabs[id + "|" + aKey(t, it)]); if (!inst) return;
+      var bad = fail || out.block, n = inst.markDev(bad ? 2 : 1);
+      if (n && inst.el.offsetParent && !bad) out.hint = true;
+      if (n && inst.el.offsetParent) out.lines.push('<span class="warn">?</span> ' + (n > 1 ? n + " Blöcke stehen" : "Ein Block steht") + (bad ? " an einer anderen Stelle" : " in einer anderen Methode") + " als in der Musterlösung (gestrichelt umrandet). Prüfen Sie, ob " + (n > 1 ? "sie" : "er") + " dort richtig " + (n > 1 ? "stehen" : "steht") + ".");
+    });
     return out;
+  }
+  function regexFails(id, t, it) {
+    var src = (SB(id).a[aKey(t, it)] || "").replace(/\/\/[^\n]*/g, ""), bad = false;
+    (it.checks || []).forEach(function (c) { var ok; try { ok = new RegExp(c.re, "m").test(src); } catch (e) { ok = true; } if (c.not) ok = !ok; if (!ok) bad = true; });
+    if ((src.match(/{/g) || []).length !== (src.match(/}/g) || []).length) bad = true;
+    return bad;
+  }
+  /* ---------- Paket 3: BlueJ-Ecke (Lehrerversion bei der Reihenübersicht, eigenes verborgenes Moodle-Paket) ---------- */
+  function bluejOk() { return !!window.BLUEJ; }
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    var q = "";
+    if (h.indexOf("?") >= 0) { q = h.slice(h.indexOf("?") + 1); h = h.slice(0, h.indexOf("?")); }
+    hideSegPop();
+    if (CFG.mode === "scorm" && CFG.sheet === "bluej") { renderBluej(); headerHeight(); return; }
+    if (CFG.mode === "scorm" && CFG.sheet) {
+      if (h === "sql" && scormLab()) return renderSqlLab();
+      var anchor = h.indexOf(CFG.sheet + "-") === 0 ? h : null;
+      return renderSheet(CFG.sheet, anchor);
+    }
+    var m = h.match(/^(1[23]\.[12]-[A-Z]\d*b?)(?:-(.+))?$/);
+    if (m && C.blaetter[m[1]]) return renderSheet(m[1], m[2] ? h : null);
+    if (h === "test") renderTestGen(new URLSearchParams(q));
+    else if (h === "klausur" && window.KLAUSUR) window.KLAUSUR.render(new URLSearchParams(q));
+    else if (h === "wheresoft") renderWheresoft();
+    else if (h === "bilder") renderImages();
+    else if (h === "einstellungen") renderSettings();
+    else if (h === "glossar") renderGlossary();
+    else if (h === "wiederholen") renderWiederholen(new URLSearchParams(q));
+    else if (h === "downloads") renderDownloads();
+    else if (h === "sql") renderSqlLab();
+    else if (h === "bluej" && bluejOk()) renderBluej();
+    else if (h === "plan") { renderMap(); bluejTile(); openPlan(null); }
+    else { renderMap(); bluejTile(); }
+    headerHeight();
+  }
+  function bluejTile() {
+    if (!bluejOk() || !(teacher() || CFG.mode === "github")) return;
+    var tiles = document.querySelector(".tiles");
+    if (tiles && !tiles.querySelector('[href="#bluej"]')) {
+      var a = document.createElement("a"); a.className = "tile"; a.href = "#bluej";
+      a.innerHTML = "<b>☕ BlueJ-Ecke</b><span>Alle Code-Aufgaben aus 12.1 zum Nachbauen in BlueJ: Anleitungen, Testfälle, Musterlösungen</span>";
+      tiles.appendChild(a);
+    }
+    var pk = document.getElementById("uml-12.1-R1"), note = pk && pk.parentNode.querySelector(".note");
+    if (note && !note.querySelector(".bjlink")) note.insertAdjacentHTML("beforeend", ' <a class="bjlink" href="#bluej">☕ BlueJ-Ecke: alle Aufgaben aus 12.1 in BlueJ →</a>');
+  }
+  function bjSteps(list) { return "<ol>" + list.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ol>"; }
+  function bjClasses(cls) { return cls.map(function (c) { return codeBlock(c.code.replace(/\s+$/, ""), null, c.name + ".java"); }).join(""); }
+  function renderBluej() {
+    var B = window.BLUEJ, solo = CFG.mode === "scorm" && CFG.sheet === "bluej", lsg = CFG.loesungen !== false;
+    document.title = "BlueJ-Ecke";
+    var h = topbar(solo ? [["BlueJ-Ecke", "#bluej"]] : [["Karte", "#karte"], ["BlueJ-Ecke", "#bluej"]]) + '<main class="bluej-ecke"><div class="page-head"><h1>☕ BlueJ-Ecke</h1></div>';
+    h += '<section class="block bj-intro"><p>ByteBach übersetzt, prüft und startet alle Programme aus 12.1 selbst. <b>BlueJ brauchen Sie dafür nicht.</b> Wer die Aufgaben zusätzlich in BlueJ lösen möchte, findet hier alles dafür: wie Code aus ByteBach nach BlueJ kommt, die wichtigsten Handgriffe in BlueJ, für jede Lerneinheit die Code-Aufgaben mit Testfällen' + (lsg ? " und den fertigen Code zum Vergleichen" : "") + ".</p></section>";
+    h += '<details class="bj-sec" open><summary>Von ByteBach nach BlueJ</summary><div class="bj-body">' + bjSteps(B.vonByteBach);
+    h += '<div class="tbl"><table class="bj-tab"><tr><th>In ByteBach</th><th>In BlueJ</th></tr>' + B.vergleich.map(function (r) { return "<tr><td>" + fmt(r[0]) + "</td><td>" + fmt(r[1]) + "</td></tr>"; }).join("") + "</table></div></div></details>";
+    h += '<details class="bj-sec"><summary>BlueJ-Grundlagen</summary><div class="bj-body">' + B.grundlagen.map(function (g) { return "<h3>" + esc(g.titel) + "</h3>" + bjSteps(g.schritte); }).join("") + "</div></details>";
+    B.reihen.forEach(function (r) {
+      h += '<details class="bj-sec bj-reihe" id="bluej-' + esc(r.kurz) + '"><summary>' + esc(r.titel) + (r.projekt ? ' <small>Projekt <code>' + esc(r.projekt) + "</code></small>" : "") + '</summary><div class="bj-body">';
+      if (r.tipps.length) h += '<div class="box bluej"><span class="bt">BlueJ-Tipps für diese Reihe</span><ul>' + r.tipps.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></div>";
+      r.einheiten.forEach(function (e) {
+        h += '<div class="bj-einheit"><h3>' + esc(e.id.split("-")[1]) + " · " + esc(e.titel) + "</h3>";
+        if (e.start.length) h += '<details class="more"><summary>Ausgangsstand: Diese Klassen gehören schon ins Projekt (' + e.start.length + ")</summary>" + bjClasses(e.start) + "</details>";
+        e.aufgaben.forEach(function (a) {
+          h += '<div class="bj-auf"><p class="bj-at"><b>Aufgabe ' + esc(a.nr) + ": " + esc(a.titel) + "</b>" + (a.tier ? ' <span class="tier-note">' + esc(a.tier === "basis" ? "Basis" : a.tier === "standard" ? "Standard" : "Experte") + "</span>" : "") + "</p>";
+          if (a.x) h += "<p>" + fmt(a.x) + "</p>";
+          if (a.tests.length) {
+            h += '<p class="bj-sub">So testen Sie in BlueJ:</p><ol class="bj-tests">' + a.tests.map(function (ts) {
+              var li = "<li>" + fmt(ts.t);
+              if (ts.code) li += '<div class="bj-how">In der Direkteingabe (Ansicht → Direkteingabe) oder in main einer Testklasse:</div>' + codeBlock(ts.code);
+              else if (ts.main) li += '<div class="bj-how">Rechtsklick auf <code>' + esc(ts.main) + "</code> → <code>void main(String[] args)</code>" + (ts.input.length ? ". Eingaben im Terminal: " + ts.input.map(function (x) { return "<code>" + esc(x) + "</code>"; }).join(", ") : "") + "</div>";
+              else li += '<div class="bj-how">Übersetzen: Unten steht „Klasse übersetzt – keine Syntaxfehler“.</div>';
+              return li + "</li>";
+            }).join("") + "</ol>";
+          }
+          if (a.out) h += '<p class="bj-sub">So soll das Terminal aussehen:</p><div class="terminal"><pre>' + esc(a.out) + "</pre></div>";
+          h += "</div>";
+        });
+        if (lsg && e.ende.length) h += '<details class="more"><summary>Musterlösung: alle Klassen am Ende der Lerneinheit (' + e.ende.length + ")</summary>" + bjClasses(e.ende) + "</details>";
+        h += "</div>";
+      });
+      h += "</div></details>";
+    });
+    h += '<details class="bj-sec"><summary>Fehlermeldungen aus BlueJ übersetzen</summary><div class="bj-body"><p>BlueJ meldet Fehler auf Englisch, unten im Editor oder im Terminal. Kopieren Sie die Meldung in das Feld. Fehler sind normal, auch Profis lesen jeden Tag Fehlermeldungen.</p>' +
+      '<textarea class="fehlerin" rows="3" placeholder="z. B. cannot find symbol – variable betrg" spellcheck="false"></textarea><div class="fehlerout"></div></div></details>';
+    app.innerHTML = h + "</main>";
+    if (solo) { var sm = document.querySelector(".topbar .brand small"); if (sm) sm.textContent = "BlueJ-Ecke"; if (window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed"); }
   }
   /* ==== v12 END ==== */

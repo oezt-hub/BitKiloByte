@@ -10,7 +10,7 @@ window.COURSE = {
   belohnung: { schwelle: 90, marken: [50, 75], namen: ["Auftrag erledigt", "Gute Arbeit", "Belohnung"] },
 
   halbjahre: [
-    { id: "12.1", titel: "12.1 – Objektorientierte Programmierung", werkzeug: "Java mit BlueJ",
+    { id: "12.1", titel: "12.1 – Objektorientierte Programmierung", werkzeug: "Java in ByteBach",
       reihen: [
         { id: "12.1-R1", nr: 1, kurz: "R1", klasse: "RechnungenAlsObjekte", titel: "Rechnungen als Objekte", farbe: "gelb",
           attribute: ["klasse: Bauplan", "objekt: Exemplar", "datentyp: int | double | String | boolean", "konstruktor: Startwerte"],
@@ -47,7 +47,7 @@ window.COURSE = {
 
   /* Alle Blätter laut Materialliste. fn = Methodenname auf der Karte, ds = geplante Doppelstunde, kw = Kalenderwoche laut Verlaufsplan */
   blaetter: {
-    "12.1-E01": { titel: "Vom UML-Klassendiagramm zur Klasse in BlueJ", art: "K", ds: "1", kw: "KW 36", fn: "klasseAnlegen" },
+    "12.1-E01": { titel: "Vom UML-Klassendiagramm zur Java-Klasse", art: "K", ds: "1", kw: "KW 36", fn: "klasseAnlegen" },
     "12.1-E02": { titel: "Attribute und Datentypen", art: "K", ds: "2", kw: "KW 37", fn: "attributeDeklarieren" },
     "12.1-E03": { titel: "Die main-Methode und die Ausgabe im Terminal", art: "K", ds: "3", kw: "KW 38", fn: "mainStarten" },
     "12.1-E04": { titel: "Eingabe über die Tastatur", art: "K", ds: "4", kw: "KW 39", fn: "eingabeLesen" },

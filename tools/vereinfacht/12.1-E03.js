@@ -1,7 +1,7 @@
 module.exports = {
-  "ichkann.0": "Ich kann die [[main-Methode]] schreiben. Dort startet das Programm. Ich kann sie in BlueJ starten.",
+  "ichkann.0": "Ich kann die [[main-Methode]] schreiben. Dort startet das Programm. Ich starte es mit ▶ Ausführen.",
   "ichkann.2": "Ich kann mit Variablen rechnen. Ich kann in einer [[Wertetabelle]] verfolgen, was passiert.",
-  "info.3.blocks.1.x": "So starten Sie in BlueJ: Rechtsklick auf die Klasse → `void main(String[] args)` → OK. Das Terminal geht auf.",
+  "info.3.blocks.1.x": "So starten Sie in ByteBach: Klicken Sie auf **▶ Ausführen**. Die Ausgabe erscheint im Terminal.",
   "aufgaben.0.hints.1": "Java schreibt 357.0: mit Punkt und einer Stelle nach dem Punkt.",
   "aufgaben.1.hints.0": "Zuerst den Wert festlegen. Dann rechnen. Dann ausgeben.",
   "aufgaben.2.hints.0": "Die main-Methode steht unter den Attributen. Sie steht noch vor der letzten Klammer der Klasse.",
@@ -14,7 +14,7 @@ module.exports = {
   "aufgaben.5.hints.0": "Legen Sie eine neue Variable an: `double ust = netto * 0.19;`",
   "aufgaben.5.hints.1": "So rundet man auf Cent: `double brutto = Math.round(netto * 1.19 * 100) / 100.0;`",
   "quiz.2.q": "Eine Variable in main hat noch keinen Wert. Welchen Startwert hat sie?",
-  "quiz.2.opts.0": "keinen – BlueJ meldet einen Fehler, wenn man sie benutzt",
+  "quiz.2.opts.0": "keinen – Java meldet einen Fehler, wenn man sie benutzt",
   "quiz.3.q": "Was bedeutet das `=` in `double brutto = netto * 1.19;`?",
-  "reflexion.q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten? Woran erkennen Sie ihn in der Meldung von BlueJ?"
+  "reflexion.q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten? Woran erkennen Sie ihn in der Fehlermeldung?"
 };

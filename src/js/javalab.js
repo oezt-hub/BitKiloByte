@@ -222,7 +222,7 @@
       this.root.querySelector(".jl-marks").style.transform = "translateY(" + (-st) + "px)";
     },
     marks: null,
-    setMark: function (file, line, kind) { this.marks = this.marks || {}; this.marks[kind] = { file: file, line: line }; this.drawMarks(); },
+    setMark: function (file, line, kind, info) { this.marks = this.marks || {}; this.marks[kind] = { file: file, line: line, info: info || "" }; this.drawMarks(); },
     clearMarks: function (kind) { if (!this.marks) return; if (kind) delete this.marks[kind]; else this.marks = {}; this.drawMarks(); },
     drawMarks: function () {
       var el = this.root.querySelector(".jl-marks"), f = this.files[this.cur], h = "";
@@ -230,6 +230,7 @@
       var mk = this.marks || {};
       Object.keys(mk).forEach(function (k) { var m = mk[k]; if (m.file === f.name && m.line > 0) h += '<div class="jl-mk ' + k + '" style="top:' + (PAD + (m.line - 1) * LH) + 'px"></div>'; });
       el.innerHTML = h;
+      if (this.o.onMarks) this.o.onMarks(mk); // Version 12, Paket 4: auch die Blöcke markieren
     },
     showFile: function (name) {
       for (var i = 0; i < this.files.length; i++) if (this.files[i].name === name) {
@@ -312,7 +313,7 @@
     showErrors: function (r) {
       var self = this, e = r.errors[0], pos = this.mapLine(e.file, e.line);
       var shown = this.showFile(pos.file);
-      this.setMark(pos.file, pos.line, "err"); if (shown) this.scrollTo(pos.line);
+      this.setMark(pos.file, pos.line, "err", e.de || e.msg.split("\n")[0]); if (shown) this.scrollTo(pos.line);
       var more = r.errors.slice(1, 6).map(function (x) { var p = self.mapLine(x.file, x.line); return "<li>" + esc(p.file) + ", Zeile " + p.line + ": <code>" + esc(x.msg.split("\n")[0]) + "</code> – " + esc(x.de) + "</li>"; }).join("");
       this.msg('<div class="jl-e1"><b>❌ Fehler beim Übersetzen</b> · ' + esc(pos.file) + ", Zeile " + pos.line + '</div><pre class="jl-jmsg">' + esc(e.msg) + "</pre>" + (e.de ? '<div class="jl-de">💡 ' + esc(e.de) + "</div>" : "") +
         (more ? '<details class="jl-more"><summary>Weitere Meldungen (' + (r.errors.length - 1) + ")</summary><ul>" + more + "</ul></details>" : ""), "bad");
@@ -415,7 +416,7 @@
       if (st === "error") {
         this.out(run.text + "\n", "err");
         var pos = this.mapLine(run.errFile, run.errLine);
-        if (pos.line) { this.showFile(pos.file); this.setMark(pos.file, pos.line, "err"); this.scrollTo(pos.line); }
+        if (pos.line) { this.showFile(pos.file); this.setMark(pos.file, pos.line, "err", run.hint || "Hier bricht das Programm mit einer Ausnahme ab."); this.scrollTo(pos.line); }
         this.msg('<b>❌ Ausnahme beim Ausführen</b>' + (pos.line ? " in " + esc(pos.file) + ", Zeile " + pos.line : "") + ':<pre class="jl-jmsg">' + esc(run.text.split("\n")[0].replace('Exception in thread "main" ', "")) + "</pre>" + (run.hint ? '<div class="jl-de">💡 ' + esc(run.hint) + "</div>" : ""), "bad");
         this.finish(null);
       }

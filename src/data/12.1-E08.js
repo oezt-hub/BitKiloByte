@@ -491,7 +491,7 @@ window.CONTENT["12.1-E08"] = {
    "id": "A4",
    "nr": "4",
    "tier": "basis",
-   "title": "Bonuskonto erweitern in BlueJ",
+   "title": "Bonuskonto erweitern",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -500,9 +500,9 @@ window.CONTENT["12.1-E08"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Ergänzen Sie in Bonuskonto `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ: Rechtsklick auf das Konto → gutschreiben, dann berechneWert.",
-    "s": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ per Rechtsklick: erst 200 Punkte gutschreiben, dann den Wert berechnen.",
-    "f": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Testen Sie in BlueJ per Rechtsklick: erst 200 Punkte gutschreiben, dann den Wert berechnen."
+    "e": "Ergänzen Sie in Bonuskonto `gutschreiben(int anzahl)` und `berechneWert()`. Klicken Sie dann auf **🔍 Code prüfen**: ByteBach schreibt 200 Punkte gut und berechnet den Wert.",
+    "s": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Mit **🔍 Code prüfen** testet ByteBach: erst 200 Punkte gutschreiben, dann den Wert berechnen.",
+    "f": "Ergänzen Sie die Klasse Bonuskonto um `gutschreiben(int anzahl)` und `berechneWert()`. Mit **🔍 Code prüfen** testet ByteBach: erst 200 Punkte gutschreiben, dann den Wert berechnen."
    },
    "items": [
     {

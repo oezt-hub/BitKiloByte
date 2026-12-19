@@ -418,7 +418,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Suchen und auslagern in BlueJ",
+   "title": "Suchen und auslagern",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -427,9 +427,9 @@ window.CONTENT["12.1-E16"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `suche` und `auslagern` in Ihr Lager. Testen Sie: auslagern(2001, 5), dann gesamtBestand(). Probieren Sie auch die Nummer 2099.",
-    "s": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099.",
-    "f": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099."
+    "e": "Schreiben Sie `suche` und `auslagern` in Ihr Lager. **🔍 Code prüfen** testet: auslagern(2001, 5), dann gesamtBestand() und die unbekannte Nummer 2099.",
+    "s": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. **🔍 Code prüfen** testet `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099.",
+    "f": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. **🔍 Code prüfen** testet `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099."
    },
    "items": [
     {

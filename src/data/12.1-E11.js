@@ -477,7 +477,7 @@ window.CONTENT["12.1-E11"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Preisstaffel in BlueJ",
+   "title": "Die Preisstaffel programmieren",
    "min": 8,
    "afb": "I",
    "vh": [
@@ -486,9 +486,9 @@ window.CONTENT["12.1-E11"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Bauen Sie die Preisstaffel in `berechneKosten()` ein. Testen Sie mit 2, 10, 31.5 und 40 kg.",
-    "s": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber.",
-    "f": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber."
+    "e": "Bauen Sie die Preisstaffel in `berechneKosten()` ein. **🔍 Code prüfen** testet mit 2, 10, 31.5 und 40 kg.",
+    "s": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. **🔍 Code prüfen** testet die Grenzwerte 2, 10, 31.5 und einen Wert darüber.",
+    "f": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. **🔍 Code prüfen** testet die Grenzwerte 2, 10, 31.5 und einen Wert darüber."
    },
    "items": [
     {

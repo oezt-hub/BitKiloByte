@@ -19,7 +19,7 @@ window.LEHRKRAFT["12.1-E10"] = {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Basis: Aufgaben 1–3 (Sortieren, Puzzle, BlueJ). Standard: 4–6. Experte: 7 und 8."
+   "x": "Basis: Aufgaben 1–3 (Sortieren, Puzzle, Klasse schreiben). Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E10"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-versand“ – darin entsteht die ganze Reihe. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klasse Sendung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information.",
  "stolpersteine": "< statt <= an der Grenze. else mit Bedingung. Semikolon nach if (…). = statt == in der Bedingung. =< statt <=.",
  "qa": []
 };

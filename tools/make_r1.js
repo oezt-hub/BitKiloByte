@@ -13,8 +13,8 @@ const UML5 = uml("Rechnung", ["- nummer : int", "- kunde : String", "- netto : d
 /* ===================== M01 ===================== */
 W("12.1-E01", {
   situation: "Frau Petersen legt Ihnen drei Rechnungen vor.",
-  ziel: { e: "Am Ende der Stunde können Sie einen Bauplan für Rechnungen zeichnen und die Klasse Rechnung in BlueJ anlegen.", s: "Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und die Klasse Rechnung als Grundgerüst in BlueJ anlegen.", f: "Am Ende der Stunde können Sie eine Klasse im UML-Klassendiagramm modellieren und das Klassengerüst in BlueJ implementieren." },
-  ichkann: ["Ich kann [[Klasse]], [[Objekt]] und [[Attribut]] an einer Rechnung erklären.", "Ich kann ein UML-Klassendiagramm lesen und zeichnen.", "Ich kann eine Klasse in BlueJ anlegen und übersetzen."],
+  ziel: { e: "Am Ende der Stunde können Sie einen Bauplan für Rechnungen zeichnen und die Klasse Rechnung in ByteBach anlegen.", s: "Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und die Klasse Rechnung als Grundgerüst in ByteBach anlegen.", f: "Am Ende der Stunde können Sie eine Klasse im UML-Klassendiagramm modellieren und das Klassengerüst in Java implementieren." },
+  ichkann: ["Ich kann [[Klasse]], [[Objekt]] und [[Attribut]] an einer Rechnung erklären.", "Ich kann ein UML-Klassendiagramm lesen und zeichnen.", "Ich kann eine Klasse im Code-Fenster anlegen und übersetzen."],
   begriffe: ["Klasse", "Objekt", "Attribut", "Methode"],
   einstieg: [
     mc("a", "a", L("Eine Architektin zeichnet einen Bauplan. Wie viele Häuser kann man nach einem Bauplan bauen?", "Eine Architektin zeichnet zuerst einen Bauplan. Wie viele Häuser lassen sich nach einem Bauplan bauen?", "Wie viele Gebäude lassen sich nach einem einzigen Bauplan errichten?"), ["nur ein einziges", "beliebig viele gleich aufgebaute", "gar keins, ein Plan ist nur Papier"], 1),
@@ -51,11 +51,11 @@ W("12.1-E01", {
       code("public class Rechnung\n{\n    // Die Attribute ergänzen Sie in der nächsten Stunde.\n}", "Rechnung.java"),
       ul([L("`public class` und dann der Name, genau wie im Diagramm.", "`public class` und danach der Klassenname, genau wie im Diagramm.", "Klassenkopf: `public class Rechnung` – identisch mit dem Klassennamen im Diagramm."),
         L("Alles, was zur Klasse gehört, steht zwischen `{` und `}`.", "Alles, was zur Klasse gehört, steht zwischen den geschweiften Klammern `{` und `}`.", "Der Klassenrumpf wird durch `{` und `}` begrenzt."),
-        L("Die Datei heißt wie die Klasse: `Rechnung.java`. Das macht BlueJ selbst.", "Die Datei heißt wie die Klasse: `Rechnung.java`. BlueJ legt sie automatisch richtig an.", "Eine öffentliche Klasse steht in einer gleichnamigen Datei (`Rechnung.java`)."),
+        L("Die Datei heißt wie die Klasse: `Rechnung.java`. Darum kümmert sich ByteBach selbst.", "Die Datei heißt wie die Klasse: `Rechnung.java`. In ByteBach müssen Sie sich darum nicht kümmern.", "Eine öffentliche Klasse steht in einer gleichnamigen Datei (`Rechnung.java`)."),
         L("Text hinter `//` ist ein Kommentar. Java liest ihn nicht.", "Text hinter `//` ist ein Kommentar. Java ignoriert ihn.", "`//` leitet einen Zeilenkommentar ein.")]),
       box("achtung", L("Java achtet auf große und kleine Buchstaben: `class` klein, `Rechnung` groß.", "Java unterscheidet Groß- und Kleinschreibung: `class` klein, `Rechnung` groß.", "Java ist case-sensitive: Schlüsselwörter klein (`class`), Klassennamen groß (`Rechnung`)."))]),
-    sec("So geht es in BlueJ", [
-      ol(["**Projekt → Neues Projekt**: Name `wheresoft-rechnung`. In diesem Projekt bauen Sie die ganze Reihe weiter.", "**Neue Klasse**: Name `Rechnung`, Art „Klasse“.", "Doppelklick auf die Klasse öffnet den Editor. Löschen Sie die Vorlage bis auf das Grundgerüst.", "**Übersetzen**: Unten steht „Klasse übersetzt – keine Syntaxfehler“.", "Speichern Sie das Projekt dort, wo Sie es nächste Stunde wiederfinden."])])],
+    sec("So geht es in ByteBach", [
+      ol(["Unter jeder Programmieraufgabe steht das **Code-Fenster**. Dort schreiben Sie Ihren Code.", "Mit **🧩 Blöcke** und **⌨️ Code** wechseln Sie zwischen Bausteinen und Text.", "**🔍 Code prüfen** übersetzt Ihren Code und testet ihn. Fehler meldet ByteBach mit Zeilennummer.", "**▶ Ausführen** startet ein Programm mit main. Die Ausgabe erscheint im Terminal, die Objekte darunter.", "Ihr Code wird automatisch gespeichert. In der nächsten Lerneinheit steht die Klasse Rechnung schon bereit."])])],
   aufgaben: [
     T("A1", 1, "basis", "Begriffe an den Rechnungen", 5, { vh: [1], x: L("Schauen Sie auf die drei Rechnungen oben. Was ist was?", "Schauen Sie auf die drei Rechnungen im Einstieg. Was ist was?", "Ordnen Sie die Begriffe den Beispielen aus den drei Rechnungen zu."), items: [
       mc("a", "a", "Rechnung als allgemeiner Bauplan für alle Rechnungen", ["Klasse", "Objekt", "Attribut", "Attributwert"], 0),
@@ -74,14 +74,14 @@ W("12.1-E01", {
       chk("a", "Mein Diagramm hat …", ["oben den Klassennamen, großgeschrieben", "in der Mitte vier Attribute, kleingeschrieben, ohne Leerzeichen", "vor jedem Attribut ein Minuszeichen", "unten einen (noch leeren) Teil für Methoden"])],
       hints: ["Nehmen Sie die vier Angaben aus Aufgabe 2.", "Namen ohne Umlaute und Leerzeichen: nummer, kunde, netto, bezahlt."],
       solution: [UML0] }),
-    T("A4", 4, "standard", "Die Klasse Rechnung in BlueJ", 8, { vh: [3], pc: true, produkt: true, x: L("Legen Sie in BlueJ das Projekt `wheresoft-rechnung` an. Legen Sie darin die Klasse `Rechnung` an. Löschen Sie die Vorlage bis auf das Grundgerüst. Übersetzen Sie.", "Legen Sie in BlueJ das Projekt `wheresoft-rechnung` und darin die Klasse `Rechnung` an. Löschen Sie die Vorlage bis auf das Grundgerüst und übersetzen Sie.", "Implementieren Sie das Klassengerüst `Rechnung` im neuen BlueJ-Projekt `wheresoft-rechnung` und übersetzen Sie es fehlerfrei."), items: [
-      codeIt("Ihr Grundgerüst (zum Prüfen hier einfügen):", "", [ck("public\\s+class\\s+Rechnung\\b", "Klassenkopf richtig", "Klassenkopf: public class Rechnung"), ck("\\{[\\s\\S]*\\}", "geschweifte Klammern vorhanden", "Die Klasse braucht { und }")]),
+    T("A4", 4, "standard", "Die Klasse Rechnung anlegen", 8, { vh: [3], pc: true, produkt: true, x: L("Schreiben Sie im Code-Fenster das Grundgerüst der Klasse `Rechnung`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach übersetzt die Klasse.", "Schreiben Sie im Code-Fenster das Grundgerüst der Klasse `Rechnung` und klicken Sie auf **🔍 Code prüfen**. ByteBach übersetzt die Klasse und meldet Fehler.", "Implementieren Sie das Klassengerüst `Rechnung` im Code-Fenster und übersetzen Sie es fehlerfrei mit **🔍 Code prüfen**."), items: [
+      codeIt("Ihr Grundgerüst:", "", [ck("public\\s+class\\s+Rechnung\\b", "Klassenkopf richtig", "Klassenkopf: public class Rechnung"), ck("\\{[\\s\\S]*\\}", "geschweifte Klammern vorhanden", "Die Klasse braucht { und }")]),
       Object.assign({ id: "d", type: "probe", q: "ByteBach testet Ihren Code:" }, { tests: [{"t": "Die Klasse `Rechnung` wird ohne Fehler übersetzt.", "compile": true}] })],
-      hints: ["Menü Projekt → Neues Projekt, dann „Neue Klasse“.", "Übrig bleiben nur zwei Zeilen und die schließende Klammer: public class Rechnung, {, }."],
+      hints: ["Das Grundgerüst steht in der Information unter „Vom Diagramm zum Java-Code“.", "Es sind nur drei Zeilen: public class Rechnung, {, }."],
       solution: [code("public class Rechnung\n{\n}")] }),
     T("A5", 5, "standard", "Fehlersuche im Grundgerüst", 6, { vh: [4], x: L("Ein Praktikant hat das Grundgerüst getippt. Klicken Sie die falschen Zeilen an.", "Ein Praktikant hat das Grundgerüst getippt. Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren Sie die fehlerhaften Zeilen."), items: [
       { id: "a", type: "bugs", lines: ["public Class Rechnung", "(", "    // Attribute folgen", "}"], errors: { "1": "class wird kleingeschrieben", "2": "geschweifte Klammer { statt runder" } },
-      mc("b", "b", "Die Datei heißt `Rechnungen.java`, die Klasse heißt `Rechnung`. Was passiert?", ["BlueJ meldet einen Fehler: Klassenname und Dateiname müssen gleich sein.", "Nichts, der Dateiname ist egal.", "Java benennt die Klasse automatisch um."], 0)],
+      mc("b", "b", "Die Datei heißt `Rechnungen.java`, die Klasse heißt `Rechnung`. Was passiert?", ["Java meldet einen Fehler: Klassenname und Dateiname müssen gleich sein.", "Nichts, der Dateiname ist egal.", "Java benennt die Klasse automatisch um."], 0)],
       hints: ["Vergleichen Sie jedes Zeichen mit dem Gerüst in der Information.", "Achten Sie auf Groß- und Kleinschreibung und auf die Art der Klammer."],
       solution: [p("Zeile 1: `class` klein. Zeile 2: `{` statt `(`. b) Klassenname und Dateiname müssen übereinstimmen.")] }),
     T("A6", 6, "standard", "Was gehört in den Bauplan?", 6, { vh: [2], x: L("Herr Brandt schlägt mehr Angaben vor. Entscheiden Sie für jede Angabe.", "Herr Brandt schlägt weitere Angaben vor. Entscheiden Sie für jede Angabe.", "Entscheiden Sie für jeden Vorschlag von Herrn Brandt, ob er als Attribut modelliert wird."), items: [
@@ -106,18 +106,18 @@ W("12.1-E01", {
     mq("Wie muss die Datei der Klasse Rechnung heißen?", ["rechnung.java", "Rechnung.java", "Rechnung.txt", "Klasse.java"], 1, "Dateiname = Klassenname mit .java."),
     mq("Warum ist der Bruttobetrag kein Attribut?", ["Er wird aus dem Nettobetrag berechnet.", "Er ist zu groß.", "Er ist Text.", "Er ändert sich nie."], 0, "Was sich berechnen lässt, wird nicht doppelt gespeichert.")],
   reflexion: { q: "Woran erkennen Sie in einer Beschreibung, was ein Attribut wird und was eine Methode?", a: "Substantive, die eine Eigenschaft jedes Objekts beschreiben, werden Attribute. Tätigkeiten (Verben) werden Methoden." }
-}, LK("Die Lernenden modellieren die Klasse Rechnung aus den Anforderungen des Auftraggebers im UML-Klassendiagramm und legen das Klassengerüst in BlueJ an.",
+}, LK("Die Lernenden modellieren die Klasse Rechnung aus den Anforderungen des Auftraggebers im UML-Klassendiagramm und legen das Klassengerüst im Code-Fenster von ByteBach an.",
   ablaufK(true, "Erste Stunde der Reihe: Gesamthandlung gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?",
     "Klasse – Objekt – Attribut an den Rechnungen. Klassendiagramm gemeinsam an der Tafel entwickeln.", "Aufgaben 1–6. Aufgabe 4 am Rechner: Projekt wheresoft-rechnung anlegen und speichern – darauf baut die Reihe auf.",
     "Aufgabe 3 vorstellen (Klassendiagramm), Aufgabe 6 begründen lassen, Fehler der Stunde (Werte statt Attribute im Diagramm), Kernsatz, Blitzcheck, Exit-Ticket."),
   "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
-  { vorbereitung: "BlueJ auf den Schulrechnern, Beamer. Die Lernenden arbeiten die ganze Reihe im selben BlueJ-Projekt „wheresoft-rechnung“ (auf dem Netzlaufwerk oder USB-Stick speichern)." }));
+  { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit." }));
 
 /* ===================== M02 ===================== */
 W("12.1-E02", {
   situation: "Herr Brandt schickt eine Notiz.",
-  ziel: { e: "Am Ende der Stunde können Sie für jede Angabe der Rechnung den passenden Datentyp wählen und die Attribute anlegen.", s: "Am Ende der Stunde können Sie die vier Attribute der Klasse Rechnung mit dem passenden Datentyp deklarieren, im Klassendiagramm ergänzen und im Objektinspektor prüfen.", f: "Am Ende der Stunde können Sie Attribute mit Sichtbarkeit, Datentyp und Bezeichner deklarieren, im Klassendiagramm notieren und ihre Standardwerte erläutern." },
-  ichkann: ["Ich kann für eine Angabe den passenden [[Datentyp]] wählen: int, double, String oder boolean.", "Ich kann ein [[Attribut]] mit private, Datentyp und Namen deklarieren und im Klassendiagramm notieren.", "Ich kann im Objektinspektor die Attributwerte eines Objekts ansehen."],
+  ziel: { e: "Am Ende der Stunde können Sie für jede Angabe der Rechnung den passenden Datentyp wählen und die Attribute anlegen.", s: "Am Ende der Stunde können Sie die vier Attribute der Klasse Rechnung mit dem passenden Datentyp deklarieren, im Klassendiagramm ergänzen und ihre Startwerte in der Objektansicht prüfen.", f: "Am Ende der Stunde können Sie Attribute mit Sichtbarkeit, Datentyp und Bezeichner deklarieren, im Klassendiagramm notieren und ihre Standardwerte erläutern." },
+  ichkann: ["Ich kann für eine Angabe den passenden [[Datentyp]] wählen: int, double, String oder boolean.", "Ich kann ein [[Attribut]] mit private, Datentyp und Namen deklarieren und im Klassendiagramm notieren.", "Ich kann nach dem Ausführen die Attributwerte eines Objekts in der Objektansicht ablesen."],
   begriffe: ["Datentyp", "Attribut", "Klasse", "Objekt"],
   einstieg: [
     fld("a", "a", "Wie heißen die drei Teile eines UML-Klassendiagramms?", { kw: [["name"], ["attribut"], ["methode"]], ph: "Klassenname, …" }),
@@ -141,11 +141,11 @@ W("12.1-E02", {
       UML2]),
     sec("Gute Namen für Attribute", [
       ul(["klein beginnen: `netto`, nicht `Netto`", "zusammengesetzte Namen mit großem Buchstaben in der Mitte: `rabattProzent`", "keine Leerzeichen, Umlaute oder Sonderzeichen", "sprechend: `netto` statt `x`"])]),
-    sec("Startwerte und der Objektinspektor", [
+    sec("Startwerte", [
       p(L("Bekommt ein Attribut keinen Wert, hat es einen **Standardwert**: `int` 0, `double` 0.0, `boolean` false, `String` null. `null` heißt: noch kein Text.",
         "Ein Attribut ohne Zuweisung hat einen **Standardwert**: `int` 0, `double` 0.0, `boolean` false, `String` null (noch kein Text).",
         "Attribute ohne explizite Initialisierung erhalten **Standardwerte**: `0`, `0.0`, `false` bzw. `null` bei Referenztypen.")),
-      box("tipp", "In BlueJ: Rechtsklick auf die Klasse → `new Rechnung()` → OK. Unten erscheint ein rotes Objekt. Doppelklick darauf öffnet den **Objektinspektor**: Dort sehen Sie jedes Attribut mit seinem Wert.")])],
+      box("tipp", "In ByteBach: Nach **▶ Ausführen** erscheint unter dem Code jedes Objekt als Karte, die **Objektansicht**. Dort sehen Sie jedes Attribut mit seinem Wert, auch die Startwerte.")])],
   aufgaben: [
     T("A1", 1, "basis", "Den passenden Datentyp wählen", 5, { vh: [2], x: L("Welcher Datentyp passt zu den Angaben aus der Notiz von Herrn Brandt?", "Welcher Datentyp passt zu den Angaben aus Herrn Brandts Notiz?", "Ordnen Sie jeder Angabe aus Herrn Brandts Notiz den geeigneten Datentyp zu."), items: [
       mc("a", "a", "Rechnungsnummer 1001", ["int", "double", "String", "boolean"], 0), mc("b", "b", "Kunde „Bäckerei Schmitz“", ["int", "double", "String", "boolean"], 2),
@@ -154,17 +154,17 @@ W("12.1-E02", {
     T("A2", 2, "basis", "Lückencode: die Attribute der Rechnung", 5, { vh: [3], produkt: true, x: L("Füllen Sie die Lücken.", "Ergänzen Sie die Lücken.", "Vervollständigen Sie die Deklarationen."), items: [
       { id: "a", type: "gaps", code: "public class Rechnung\n{\n    private ⟦⟧ nummer;\n    private ⟦⟧ kunde;\n    private double ⟦⟧;\n    ⟦⟧ boolean bezahlt;\n}", gaps: [["int"], ["String"], ["netto"], ["private"]] }],
       hints: ["Nehmen Sie die Datentypen aus Aufgabe 1.", "Jede Zeile beginnt mit private."], solution: [code(KLASSE_ATTR)] }),
-    T("A3", 3, "basis", "Die Attribute in BlueJ", 8, { vh: [3, 4], pc: true, produkt: true, x: L("Öffnen Sie Ihr Projekt `wheresoft-rechnung`. Schreiben Sie die vier Attribute in die Klasse `Rechnung`. Übersetzen Sie. Machen Sie dann mit Rechtsklick ein Objekt und öffnen Sie den Objektinspektor.", "Öffnen Sie Ihr Projekt `wheresoft-rechnung`. Ergänzen Sie in der Klasse `Rechnung` die vier Attribute und übersetzen Sie. Erzeugen Sie dann per Rechtsklick ein Objekt und öffnen Sie den Objektinspektor.", "Deklarieren Sie die vier Attribute in der Klasse `Rechnung`, übersetzen Sie und prüfen Sie die Standardwerte eines Objekts im Objektinspektor."), items: [
-      codeIt("Ihre Klasse (zum Prüfen hier einfügen):", "public class Rechnung\n{\n\n}", [
+    T("A3", 3, "basis", "Die Attribute programmieren", 8, { vh: [3, 4], pc: true, produkt: true, x: L("Schreiben Sie im Code-Fenster die vier Attribute in die Klasse `Rechnung`. Klicken Sie dann auf **▶ Ausführen**. Das vorgegebene Programm `Probelauf` erzeugt ein Objekt. Unter dem Code sehen Sie seine Werte.", "Ergänzen Sie im Code-Fenster die vier Attribute der Klasse `Rechnung`. Klicken Sie dann auf **▶ Ausführen**: Das vorgegebene Programm `Probelauf` erzeugt ein Objekt, und unter dem Code sehen Sie seine Attributwerte.", "Deklarieren Sie die vier Attribute in der Klasse `Rechnung` und prüfen Sie mit **▶ Ausführen** die Standardwerte eines Objekts in der Objektansicht."), items: [
+      codeIt("Ihre Klasse:", "public class Rechnung\n{\n\n}", [
         ck("private\\s+int\\s+nummer\\s*;", "nummer: int", "Es fehlt: private int nummer;"), ck("private\\s+String\\s+kunde\\s*;", "kunde: String", "Es fehlt: private String kunde;"),
-        ck("private\\s+double\\s+netto\\s*;", "netto: double", "Es fehlt: private double netto;"), ck("private\\s+boolean\\s+bezahlt\\s*;", "bezahlt: boolean", "Es fehlt: private boolean bezahlt;")]),
-      fld("b", "b", "Welchen Wert zeigt der Objektinspektor bei bezahlt, ohne dass Sie etwas eingetragen haben?", { accept: ["false"] })],
+        ck("private\\s+double\\s+netto\\s*;", "netto: double", "Es fehlt: private double netto;"), ck("private\\s+boolean\\s+bezahlt\\s*;", "bezahlt: boolean", "Es fehlt: private boolean bezahlt;")], { run: { test: "public class Probelauf\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung();\n    }\n}" } }),
+      fld("b", "b", "Welchen Wert zeigt die Objektansicht bei bezahlt, ohne dass Sie etwas eingetragen haben?", { accept: ["false"] })],
       hints: ["Die vier Zeilen stehen zwischen { und }.", "Ein boolean ohne Zuweisung ist false."], solution: [code(KLASSE_ATTR), p("b) false")] }),
     T("A4", 4, "standard", "Das Klassendiagramm ergänzen", 5, { vh: [3], produkt: true, x: L("Schreiben Sie in Ihr Klassendiagramm aus Stunde 1 die Datentypen dazu.", "Ergänzen Sie Ihr Klassendiagramm aus Stunde 1 um die Datentypen.", "Vervollständigen Sie Ihr Klassendiagramm um die Datentypen in UML-Notation."), items: [
       fld("a", "a", "Wie lautet die Zeile für den Nettobetrag im Klassendiagramm?", { accept: ["- netto : double", "-netto:double", "- netto: double", "-netto : double"], ph: "- …" }),
       chk("b", "Mein Diagramm hat …", ["vor jedem Attribut ein Minus", "hinter jedem Namen einen Doppelpunkt und den Datentyp"])],
       hints: ["Form: Minus, Name, Doppelpunkt, Datentyp."], solution: [UML2] }),
-    T("A5", 5, "standard", "Fehlersuche", 7, { vh: [4], x: L("Ein Praktikant hat die Klasse Rechnung geschrieben. BlueJ meldet Fehler. Klicken Sie die falschen Zeilen an.", "Ein Praktikant hat die Klasse Rechnung geschrieben. BlueJ meldet Fehler. Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren und korrigieren Sie die Fehler in der Klasse des Praktikanten."), items: [
+    T("A5", 5, "standard", "Fehlersuche", 7, { vh: [4], x: L("Ein Praktikant hat die Klasse Rechnung geschrieben. Java meldet Fehler. Klicken Sie die falschen Zeilen an.", "Ein Praktikant hat die Klasse Rechnung geschrieben. Java meldet Fehler. Klicken Sie die Zeilen mit Fehlern an.", "Identifizieren und korrigieren Sie die Fehler in der Klasse des Praktikanten."), items: [
       { id: "a", type: "bugs", lines: ["public class Rechnung", "{", "    private int nummer", "    private string kunde;", "    private double netto = 238,50;", "    private boolean bezahlt = \"nein\";", "}"], errors: { "3": "Semikolon fehlt", "4": "String großschreiben", "5": "Punkt statt Komma: 238.50", "6": "boolean ist true oder false, kein Text" } },
       opn("b", null, "Notieren Sie für jeden Fehler die Korrektur.", { core: false })],
       hints: ["Prüfen Sie jede Zeile: Semikolon? Großschreibung? Punkt oder Komma?", "Ein boolean kennt nur true und false."],
@@ -173,7 +173,7 @@ W("12.1-E02", {
       mc("a", "a", "Welche Zeile erfüllt diese Anforderung?", ["`private boolean bezahlt = false;`", "`private boolean bezahlt = true;`", "`private String bezahlt = \"nein\";`"], 0),
       fld("b", "b", "Welchen Wert hätte bezahlt ganz ohne Zuweisung?", { accept: ["false"] })],
       hints: ["false heißt „nicht bezahlt“."], solution: [p("a) `private boolean bezahlt = false;` b) Auch false – trotzdem macht die Zuweisung die Absicht für alle sichtbar.")] }),
-    T("A7", 7, "experte", "Java rechnet anders als gedacht", 8, { vh: [1], pc: true, x: L("Öffnen Sie in BlueJ unter **Ansicht** die **Direkteingabe**. Tippen Sie die Rechnungen ein. Schreiben Sie das Ergebnis auf.", "Öffnen Sie in BlueJ unter **Ansicht** die **Direkteingabe**. Tippen Sie die Ausdrücke ein und notieren Sie das Ergebnis.", "Werten Sie die Ausdrücke in der BlueJ-Direkteingabe (Menü **Ansicht**) aus und erklären Sie die Ergebnisse."), items: [
+    T("A7", 7, "experte", "Java rechnet anders als gedacht", 8, { vh: [1], pc: true, x: L("Überlegen Sie erst, was herauskommt. Starten Sie dann das Programm unten mit **▶ Ausprobieren** und **▶ Ausführen**. Tragen Sie die Ergebnisse ein.", "Überlegen Sie zuerst, was Java ausgibt. Starten Sie dann das Programm unten mit **▶ Ausprobieren** und **▶ Ausführen** und notieren Sie die Ergebnisse.", "Sagen Sie die Ergebnisse vorher, prüfen Sie sie mit **▶ Ausprobieren** und erklären Sie sie."), blocks: [code("public class Rechentest\n{\n    public static void main(String[] args)\n    {\n        System.out.println(7 / 2);\n        System.out.println(7.0 / 2);\n        System.out.println(\"Netto: \" + 100 + 19);\n    }\n}", "Rechentest.java")], items: [
       fld("a", "a", "`7 / 2`", { accept: ["3"] }), fld("b", "b", "`7.0 / 2`", { accept: ["3.5"] }),
       fld("c", "c", "`\"Netto: \" + 100 + 19`", { accept: ["Netto: 10019", "\"Netto: 10019\""] }),
       opn("d", "d", "Erklären Sie die Ergebnisse a und c.")],
@@ -187,8 +187,8 @@ W("12.1-E02", {
     mq("Wie steht der Nettobetrag im Klassendiagramm?", ["- netto : double", "double netto", "+ netto = 0.0", "netto (double)"], 0, "UML: Sichtbarkeit, Name, Doppelpunkt, Datentyp."),
     mq("Wie schreibt man 238,50 im Code?", ["238,50", "238.50", "\"238,50\"", "238_50"], 1, "Im Code mit Punkt.")],
   reflexion: { q: "Warum ist es wichtig, für den Nettobetrag double und nicht String zu wählen?", a: "Mit double kann das Programm rechnen, zum Beispiel den Bruttobetrag. Mit Text ginge das nicht." }
-}, LK("Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Attribute im Objektinspektor.",
-  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektinspektor am Beamer vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Projekt wheresoft-rechnung.", "Aufgabe 5 vorstellen, Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
+}, LK("Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Startwerte in der Objektansicht von ByteBach.",
+  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster.", "Aufgabe 5 vorstellen, Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
   "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus Stunde 1 nicht gefunden – Musterlösung von A4 bereithalten."));
 
 /* ===================== M03 ===================== */
@@ -196,7 +196,7 @@ const M03_PROG = "public class Rechnung\n{\n    private int nummer;\n    private
 W("12.1-E03", {
   situation: "Herr Brandt will seine Rechnung sehen.",
   ziel: { e: "Am Ende der Stunde können Sie ein Programm starten, das eine Rechnung anzeigt und das Brutto selbst ausrechnet.", s: "Am Ende der Stunde können Sie ein Java-Programm mit der main-Methode starten, eine Rechnung im Terminal ausgeben und den Bruttobetrag berechnen und auf Cent runden lassen.", f: "Am Ende der Stunde können Sie die main-Methode als Einstiegspunkt implementieren, Konsolenausgaben erzeugen, Berechnungen mit lokalen Variablen durchführen und von Attributen abgrenzen." },
-  ichkann: ["Ich kann die [[main-Methode]] als Startpunkt schreiben und in BlueJ starten.", "Ich kann Texte und Werte mit `System.out.println` ausgeben.", "Ich kann mit Variablen rechnen und den Ablauf in einer [[Wertetabelle]] verfolgen."],
+  ichkann: ["Ich kann die [[main-Methode]] als Startpunkt schreiben und mit ▶ Ausführen starten.", "Ich kann Texte und Werte mit `System.out.println` ausgeben.", "Ich kann mit Variablen rechnen und den Ablauf in einer [[Wertetabelle]] verfolgen."],
   begriffe: ["main-Methode", "Variable", "Wertetabelle", "Attribut"],
   einstieg: [
     mc("a", "a", "Welcher Datentyp passt zum Nettobetrag 200.0?", ["int", "double", "String", "boolean"], 1),
@@ -225,11 +225,11 @@ W("12.1-E03", {
         ["Startwert", "Standardwert 0, 0.0, false oder null", "keiner – muss vor der Benutzung einen Wert bekommen"],
         ["mit private?", "ja", "nein"]]),
       box("achtung", L("In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Stunde 5. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
-        "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet BlueJ: „non-static variable netto cannot be referenced from a static context“.",
+        "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
         "Die statische Methode `main` kann ohne Objekt nicht auf Attribute zugreifen („non-static variable … cannot be referenced from a static context“). Die gleichnamigen lokalen Variablen in main sind eigenständige Speicherplätze."))]),
     sec("Herrn Brandts Anzeige als Programm", [
       code(M03_PROG, "Rechnung.java", "Rechnung 1001 an Bäckerei Schmitz\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"),
-      box("tipp", "In BlueJ starten: Rechtsklick auf die Klasse → `void main(String[] args)` → OK. Das Terminal öffnet sich.")]),
+      box("tipp", "In ByteBach starten: Klicken Sie auf **▶ Ausführen**. ByteBach startet immer die Methode main. Die Ausgabe erscheint im Terminal unter dem Code.")]),
     sec("Auf Cent runden", [
       p(L("Bei 637,50 € netto rechnet Java 758.625. Eine Rechnung braucht aber Cent. So rundet man auf zwei Stellen:", "Bei 637,50 € netto rechnet Java 758.625 aus. Auf einer Rechnung braucht man aber ganze Cent. So rundet das Programm kaufmännisch auf zwei Nachkommastellen:", "Kaufmännisches Runden auf zwei Nachkommastellen:")),
       code("double brutto = Math.round(netto * 1.19 * 100) / 100.0;", null),
@@ -270,11 +270,11 @@ W("12.1-E03", {
       codeIt("Ihre Ergänzung:", "", [ck("\\*\\s*0\\.02", "2 % Skonto", "Skonto: brutto * 0.02")], { out: "Brutto: 1190.0 Euro\nSkonto: 23.8 Euro\nZahlbetrag: 1166.2 Euro" })],
       hints: ["double skonto = brutto * 0.02; double zahlbetrag = brutto - skonto;"], solution: [code("double skonto = brutto * 0.02;\ndouble zahlbetrag = brutto - skonto;\nSystem.out.println(\"Skonto: \" + skonto + \" Euro\");\nSystem.out.println(\"Zahlbetrag: \" + zahlbetrag + \" Euro\");")] })],
   quiz: [
-    mq("Wo startet ein Java-Programm?", ["in der main-Methode", "in der ersten Zeile der Datei", "beim ersten Attribut", "in BlueJ"], 0, "Startpunkt ist main."),
+    mq("Wo startet ein Java-Programm?", ["in der main-Methode", "in der ersten Zeile der Datei", "beim ersten Attribut", "im Terminal"], 0, "Startpunkt ist main."),
     mq("Was gibt `System.out.println(\"Netto: \" + 200.0);` aus?", ["Netto: 200.0", "Netto: 200", "\"Netto: \" + 200.0", "200.0"], 0, "Text und Wert werden aneinandergehängt."),
-    mq("Welchen Startwert hat eine lokale Variable in main, der man nichts zuweist?", ["keinen – BlueJ meldet einen Fehler, wenn man sie benutzt", "0", "null", "false"], 0, "Standardwerte gibt es nur bei Attributen."),
+    mq("Welchen Startwert hat eine lokale Variable in main, der man nichts zuweist?", ["keinen – Java meldet einen Fehler, wenn man sie benutzt", "0", "null", "false"], 0, "Standardwerte gibt es nur bei Attributen."),
     mq("Was bedeutet `=` in `double brutto = netto * 1.19;`?", ["Der Wert rechts wird links gespeichert.", "Beide Seiten sind gleich.", "Java prüft, ob es stimmt.", "Es ist ein Vergleich."], 0, "= ist eine Zuweisung.")],
-  reflexion: { q: "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Meldung von BlueJ?", a: "Individuell. Zum Beispiel: fehlendes Semikolon – BlueJ meldet „';' expected“ in dieser oder der Zeile davor." }
+  reflexion: { q: "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?", a: "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor." }
 }, LK("Die Lernenden implementieren die main-Methode, erzeugen die Rechnungsanzeige nach der Skizze des Auftraggebers, berechnen den Bruttobetrag mit lokalen Variablen und runden auf Cent.",
   ablaufK(false, "Skizze von Herrn Brandt: Welche Zeile muss das Programm rechnen? Von Hand nachrechnen.", "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am Beamer starten; Runden auf Cent zeigen.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im Projekt wheresoft-rechnung.", "Aufgabe 6 vorstellen (Runden), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
   "main außerhalb der Klasse. string/system klein. Komma in 1,19. Brutto-Text in Anführungszeichen statt Rechnung. In main Attribute benutzen ohne lokale Variable („non-static variable … static context“) – Tabelle Attribut/lokale Variable zeigen. `/ 100` statt `/ 100.0` beim Runden ergibt eine ganze Zahl."));
@@ -289,8 +289,8 @@ W("12.1-E04", {
   einstieg: [
     { id: "s1", type: "show", blocks: [code("System.out.print(\"Netto: \");\nSystem.out.println(200.0);")] },
     { id: "a", type: "predict", lbl: "a", q: "Was erscheint im Terminal?", lines: ["Netto: 200.0"] },
-    mc("b", "b", "Wie starten Sie in BlueJ die main-Methode?", ["Rechtsklick auf die Klasse → void main(String[] args)", "Doppelklick auf die Klasse", "Übersetzen"], 0)],
-  einstiegLsg: [ul(["a) `Netto: 200.0` in einer Zeile – print springt nicht in die nächste Zeile.", "b) Rechtsklick auf die Klasse → void main(String[] args)."])],
+    mc("b", "b", "Wie starten Sie in ByteBach die main-Methode?", ["mit ▶ Ausführen im Code-Fenster", "mit einem Doppelklick auf das Wort main", "mit 🧩 Blöcke"], 0)],
+  einstiegLsg: [ul(["a) `Netto: 200.0` in einer Zeile – print springt nicht in die nächste Zeile.", "b) Mit ▶ Ausführen im Code-Fenster. ByteBach startet immer main."])],
   info: [
     sec("Das EVA-Prinzip", [
       p(L("Fast jedes Programm arbeitet in drei Schritten:", "Fast jedes Programm arbeitet in drei Schritten:", "Programme folgen dem EVA-Prinzip:")),
@@ -317,7 +317,7 @@ W("12.1-E04", {
     T("A3", 3, "basis", "Das Programm testen", 8, { vh: [3, 4], pc: true, produkt: true, x: L("Schreiben Sie das Programm aus der Information in Ihre Klasse `Rechnung`. Testen Sie es mit den Beträgen von Herrn Brandt.", "Übernehmen Sie das Programm aus der Information in Ihre Klasse `Rechnung`. Testen Sie es mit den Beträgen von Herrn Brandt.", "Implementieren Sie das Programm aus der Information und testen Sie es mit den Testfällen."), items: [
       fld("a", "a", "Eingabe 100 → Brutto?", { num: 119 }), fld("b", "b", "Eingabe 350 → Brutto?", { num: 416.5 }),
       chk("c", "Erledigt:", ["Programm übersetzt und gestartet", "bei der Eingabe das Komma benutzt (zum Beispiel 350,5)"])],
-      hints: ["Starten mit Rechtsklick auf die Klasse → void main.", "Tippen Sie die Zahl ins Terminal und drücken Sie Enter."], solution: [p("a) 119.0 b) 416.5")] }),
+      hints: ["Starten Sie mit ▶ Ausführen.", "Tippen Sie die Zahl ins Terminal und drücken Sie Enter."], solution: [p("a) 119.0 b) 416.5")] }),
     T("A4", 4, "standard", "Zeilen sortieren", 5, { vh: [2], items: [{ id: "p", type: "parsons", q: L("Bringen Sie die Zeilen in die richtige Reihenfolge.", "Bringen Sie die Zeilen in die richtige Reihenfolge.", "Ordnen Sie die Anweisungen korrekt an."), lines: ["import java.util.Scanner;", "public class Rechnung", "{", "    public static void main(String[] args)", "    {", "        Scanner sc = new Scanner(System.in);", "        System.out.println(\"Nettobetrag in Euro:\");", "        double netto = sc.nextDouble();", "        System.out.println(\"Brutto: \" + (netto * 1.19) + \" Euro\");", "    }", "}"] }],
       hints: ["import steht vor der Klasse. Erst den Scanner erzeugen, dann auffordern, dann einlesen."], solution: [code("import java.util.Scanner;\npublic class Rechnung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag in Euro:\");\n        double netto = sc.nextDouble();\n        System.out.println(\"Brutto: \" + (netto * 1.19) + \" Euro\");\n    }\n}")] }),
     T("A5", 5, "standard", "Die ganze Rechnung eingeben", 12, { vh: [3], pc: true, produkt: true, x: L("Herr Brandt will auch die Nummer und den Kunden eintippen. Das Programm fragt nacheinander: Nummer, Kunde, Nettobetrag. Dann zeigt es die Rechnung wie in seiner Skizze.", "Herr Brandt möchte auch Rechnungsnummer und Kunde eintippen. Erweitern Sie Ihr Programm: Es fragt nacheinander nach Nummer, Kunde und Nettobetrag und zeigt dann die Rechnung wie in seiner Skizze.", "Erweitern Sie das Programm um die Eingabe von Rechnungsnummer und Kunde (Reihenfolge: Nummer, Kunde, Netto) und die vollständige Ausgabe."), items: [
@@ -335,7 +335,7 @@ W("12.1-E04", {
       codeIt("Ihr Programm:", "", [ck("nextLine[\\s\\S]*nextInt[\\s\\S]*nextDouble", "drei Eingaben in der richtigen Reihenfolge", "Lesen Sie Artikel, Menge und Einzelpreis ein.")], { out: "Artikel:\n> Barcode-Scanner\nMenge:\n> 3\nEinzelpreis:\n> 129,5\nBarcode-Scanner: 388.5 Euro netto, 462.32 Euro brutto" })],
       hints: ["Hier steht nextLine zuerst – die Stolperfalle tritt nicht auf."], solution: [code("System.out.println(\"Artikel:\");\nString artikel = sc.nextLine();\nSystem.out.println(\"Menge:\");\nint menge = sc.nextInt();\nSystem.out.println(\"Einzelpreis:\");\ndouble preis = sc.nextDouble();\ndouble positionNetto = menge * preis;\ndouble positionBrutto = Math.round(positionNetto * 1.19 * 100) / 100.0;\nSystem.out.println(artikel + \": \" + positionNetto + \" Euro netto, \" + positionBrutto + \" Euro brutto\");")] }),
     T("A8", 8, "experte", "Das Programm absichtlich zum Absturz bringen", 5, { vh: [4], pc: true, x: L("Starten Sie Ihr Programm. Tippen Sie beim Nettobetrag das Wort `zwölf` ein.", "Starten Sie Ihr Programm und tippen Sie beim Nettobetrag das Wort `zwölf` ein.", "Testen Sie das Programm mit der ungültigen Eingabe `zwölf`."), items: [
-      fld("a", "a", "Wie heißt der Fehler, den BlueJ meldet?", { kw: [["inputmismatch"]] }), opn("b", "b", "Warum stürzt das Programm ab? Was müsste es stattdessen tun?")],
+      fld("a", "a", "Wie heißt der Fehler, den Java meldet?", { kw: [["inputmismatch"]] }), opn("b", "b", "Warum stürzt das Programm ab? Was müsste es stattdessen tun?")],
       hints: ["Nutzen Sie den Übersetzer für Fehlermeldungen unter dem Codefeld."], solution: [p("a) InputMismatchException. b) nextDouble() erwartet eine Zahl. Das Programm sollte die falsche Eingabe abfangen und erneut fragen – das lernen Sie, wenn am Ende des Halbjahres Zeit bleibt.")] })],
   quiz: [
     mq("Was macht `import java.util.Scanner;`?", ["Es holt das Werkzeug Scanner ins Programm.", "Es liest eine Zahl ein.", "Es startet das Programm.", "Es gibt etwas aus."], 0, "import macht den Scanner bekannt."),
@@ -353,7 +353,7 @@ const M05_PROG = "import java.util.Scanner;\n\npublic class Rechnung\n{\n    pri
 const M05_OUT = "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Schmitz\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Brenner\nNetto: 200.0 Euro\nBrutto: 238.0 Euro";
 W("12.1-E05", {
   situation: "Aus dem Bauplan sollen echte Rechnungen werden.",
-  ziel: { e: "Am Ende der Stunde können Sie mehrere Rechnungen nach dem Bauplan erzeugen. Jede Rechnung bekommt gleich ihre eigenen Werte.", s: "Am Ende der Stunde können Sie einen Konstruktor schreiben und mehrere Rechnungen als Objekte mit eigenen Werten erzeugen – per Mausklick in BlueJ und im Programm.", f: "Am Ende der Stunde können Sie einen parametrisierten Konstruktor implementieren, im Klassendiagramm notieren und mehrere Objekte mit individuellen Attributwerten instanziieren." },
+  ziel: { e: "Am Ende der Stunde können Sie mehrere Rechnungen nach dem Bauplan erzeugen. Jede Rechnung bekommt gleich ihre eigenen Werte.", s: "Am Ende der Stunde können Sie einen Konstruktor schreiben und mehrere Rechnungen als Objekte mit eigenen Werten erzeugen und sie unter dem Code als Objektkarten vergleichen.", f: "Am Ende der Stunde können Sie einen parametrisierten Konstruktor implementieren, im Klassendiagramm notieren und mehrere Objekte mit individuellen Attributwerten instanziieren." },
   ichkann: ["Ich kann erklären, was ein [[Konstruktor]] macht.", "Ich kann Objekte mit `new` erzeugen.", "Ich kann erklären, warum zwei Objekte eigene Attributwerte haben."],
   begriffe: ["Konstruktor", "Objekt", "Klasse", "Attribut"],
   einstieg: [
@@ -375,14 +375,14 @@ W("12.1-E05", {
       p(L("Im Klassendiagramm steht der Konstruktor unten bei den Methoden:", "Im Klassendiagramm steht der Konstruktor im unteren Teil bei den Methoden, mit Plus (öffentlich):", "UML-Notation des Konstruktors im Methodenabschnitt (öffentlich: +):")),
       UML5,
       box("merke", L("Ein Konstruktor sorgt dafür, dass jede Rechnung gleich alle Werte hat. Niemand kann mehr eine Nummer oder einen Betrag vergessen.", "Ein Konstruktor sorgt dafür, dass jede Rechnung schon beim Erzeugen vollständig ist. Niemand kann mehr vergessen, eine Nummer oder einen Betrag einzutragen.", "Der Konstruktor garantiert einen gültigen Anfangszustand jedes Objekts.")),
-      box("achtung", L("Sobald Sie einen eigenen Konstruktor schreiben, gibt es `new Rechnung()` ohne Werte nicht mehr.", "Sobald es einen eigenen Konstruktor gibt, legt Java keinen **Standardkonstruktor** `new Rechnung()` mehr an. Beim Rechtsklick sehen Sie nur noch den neuen.", "Mit einem selbst definierten Konstruktor entfällt der implizite **Standardkonstruktor**."))]),
+      box("achtung", L("Sobald Sie einen eigenen Konstruktor schreiben, gibt es `new Rechnung()` ohne Werte nicht mehr.", "Sobald es einen eigenen Konstruktor gibt, legt Java keinen **Standardkonstruktor** `new Rechnung()` mehr an. Wer ihn trotzdem aufruft, bekommt einen Fehler.", "Mit einem selbst definierten Konstruktor entfällt der implizite **Standardkonstruktor**."))]),
     sec("Objekte erzeugen mit new", [
       code("Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\nSystem.out.println(r1.kunde + \": \" + r1.netto + \" Euro\");\nSystem.out.println(r2.kunde + \": \" + r2.netto + \" Euro\");", "in main", "Bäckerei Schmitz: 1030.0 Euro\nZweirad Brenner: 637.5 Euro"),
       ul([L("`new Rechnung(…)` macht ein neues Objekt und ruft den Konstruktor auf.", "`new Rechnung(…)` erzeugt ein Objekt und ruft den Konstruktor auf.", "`new` instanziiert ein Objekt und ruft den Konstruktor auf."),
         L("Die Werte stehen in derselben Reihenfolge wie die Parameter: Nummer, Kunde, Netto.", "Die Argumente stehen in derselben Reihenfolge wie die Parameter: Nummer, Kunde, Netto.", "Argumente werden positionsgleich an die Parameter übergeben."),
         L("Mit `r1.netto` liest man das Attribut von r1. Das geht hier, weil main in der Klasse Rechnung steht.", "Mit `r1.netto` liest man das Attribut eines bestimmten Objekts. Das geht hier, weil main in der Klasse Rechnung steht. Andere Klassen dürfen das wegen `private` nicht.", "Der Zugriff `r1.netto` ist nur innerhalb der Klasse zulässig (private); fremde Klassen benötigen dafür später Getter.")])]),
-    sec("Objekte in BlueJ per Mausklick", [
-      box("tipp", "Rechtsklick auf die Klasse → `new Rechnung(int nummer, String kunde, double netto)` → Werte eintragen (Text in Anführungszeichen) → OK. Das Objekt erscheint unten rot. Doppelklick öffnet den Objektinspektor."),
+    sec("Objekte sichtbar machen", [
+      box("tipp", "In ByteBach: Erzeugen Sie die Objekte in main und klicken Sie auf **▶ Ausführen**. Unter dem Code erscheint jedes Objekt als Karte mit seinen eigenen Attributwerten, aufgebaut wie im Klassendiagramm. In Aufgabe 3 probieren Sie das aus."),
       ul(["Häufige Fehler: `new` vergessen, Argumente in falscher Reihenfolge, `void` vor dem Konstruktor, `this` vergessen."])])],
   aufgaben: [
     T("A1", 1, "basis", "Begriffe zum Konstruktor", 4, { vh: [1], x: L("Ergänzen Sie die Sätze.", "Ergänzen Sie die Sätze.", "Vervollständigen Sie die Definitionen."), items: [
@@ -393,10 +393,10 @@ W("12.1-E05", {
       fld("a", "a", "`nummer` =", { num: 1003 }), fld("b", "b", "`kunde` =", { accept: ["Blumenhaus Thelen", "\"Blumenhaus Thelen\""] }),
       fld("c", "c", "`netto` =", { num: 708 }), fld("d", "d", "`bezahlt` =", { accept: ["false"] })],
       hints: ["Die Argumente kommen der Reihe nach in die Parameter.", "bezahlt steht nicht in der Klammer – was macht der Konstruktor damit?"], solution: [p("nummer 1003, kunde \"Blumenhaus Thelen\", netto 708.0, bezahlt false")] }),
-    T("A3", 3, "basis", "Der Konstruktor in BlueJ", 10, { vh: [3, 4], pc: true, produkt: true, x: L("Schreiben Sie den Konstruktor in Ihre Klasse `Rechnung`. Machen Sie mit Rechtsklick die Rechnungen 1001 und 1002 aus Herrn Brandts Liste. Vergleichen Sie im Objektinspektor.", "Ergänzen Sie Ihre Klasse `Rechnung` um den Konstruktor. Erzeugen Sie per Rechtsklick die Rechnungen 1001 und 1002 aus Herrn Brandts Liste und vergleichen Sie im Objektinspektor.", "Implementieren Sie den Konstruktor, instanziieren Sie die Rechnungen 1001 und 1002 interaktiv und vergleichen Sie ihren Zustand im Objektinspektor."), items: [
+    T("A3", 3, "basis", "Den Konstruktor schreiben", 10, { vh: [3, 4], pc: true, produkt: true, x: L("Schreiben Sie den Konstruktor in Ihre Klasse `Rechnung`. Klicken Sie auf **▶ Ausführen**. Das vorgegebene Programm `Probelauf` erzeugt die Rechnungen 1001 und 1002. Vergleichen Sie die beiden Objekte unter dem Code. **🔍 Code prüfen** testet Ihren Konstruktor.", "Ergänzen Sie Ihre Klasse `Rechnung` um den Konstruktor. Mit **▶ Ausführen** erzeugt das vorgegebene Programm `Probelauf` die Rechnungen 1001 und 1002 aus Herrn Brandts Liste. Vergleichen Sie die beiden Objektkarten unter dem Code. **🔍 Code prüfen** testet Ihren Konstruktor.", "Implementieren Sie den Konstruktor, instanziieren Sie mit **▶ Ausführen** die Rechnungen 1001 und 1002 und vergleichen Sie ihren Zustand in der Objektansicht."), items: [
       codeIt("Ihr Konstruktor:", "", [
         ck("public\\s+Rechnung\\s*\\(\\s*int\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)", "Konstruktorkopf richtig", "Kopf: public Rechnung(int nummer, String kunde, double netto)"),
-        ck("this\\.nummer\\s*=", "this.nummer gesetzt", "this.nummer = nummer;"), ck("this\\.bezahlt\\s*=\\s*false", "bezahlt = false", "this.bezahlt = false;")]),
+        ck("this\\.nummer\\s*=", "this.nummer gesetzt", "this.nummer = nummer;"), ck("this\\.bezahlt\\s*=\\s*false", "bezahlt = false", "this.bezahlt = false;")], { run: { test: "public class Probelauf\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\n    }\n}" } }),
       Object.assign({ id: "d", type: "probe", q: "ByteBach testet Ihren Code:" }, { tests: [{"t": "Rechnung 1001 (Bäckerei Schmitz, 1030.0 Euro) lässt sich erzeugen.", "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);", "objs": {"r1": {"nummer": 1001, "kunde": "Bäckerei Schmitz", "netto": 1030}}}, {"t": "Rechnung 1002 (Zweirad Brenner, 637.5 Euro) hat ihre eigenen Werte.", "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);", "objs": {"r1": {"nummer": 1001}, "r2": {"nummer": 1002, "kunde": "Zweirad Brenner", "netto": 637.5}}}, {"t": "Eine neue Rechnung ist noch nicht bezahlt (`bezahlt` ist `false`).", "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);", "objs": {"r1": {"bezahlt": false}}}] }),
       chk("e", "Außerdem erledigt:", ["Klassendiagramm um den Konstruktor ergänzt"])],
       hints: ["Der Konstruktor steht unter den Attributen und vor main.", "Text beim Erzeugen in Anführungszeichen: \"Bäckerei Schmitz\"."], solution: [code(M05_KON), UML5] }),
@@ -416,7 +416,7 @@ W("12.1-E05", {
       opn("a", "a", "Ihr zweiter Konstruktor:"), opn("b", "b", "Woran erkennt Java, welcher Konstruktor gemeint ist?")],
       hints: ["Zwei Konstruktoren dürfen gleich heißen, wenn ihre Parameter verschieden sind. Das nennt man **Überladen**."], solution: [code("public Rechnung(int nummer, String kunde)\n{\n    this.nummer = nummer;\n    this.kunde = kunde;\n    this.netto = 0.0;\n    this.bezahlt = false;\n}"), p("b) An der Anzahl, der Reihenfolge und den Datentypen der Argumente (Signatur). Mehrere Konstruktoren mit verschiedenen Parameterlisten nennt man **überladen**.")] }),
     T("A8", 8, "experte", "Was passiert ohne this?", 5, { vh: [5], x: L("Lesen Sie den Konstruktor.", "Untersuchen Sie diesen Konstruktor.", "Analysieren Sie den Konstruktor."), blocks: [code("public Rechnung(int nummer, String kunde, double netto)\n{\n    nummer = nummer;\n    kunde = kunde;\n    netto = netto;\n}")], items: [
-      opn("a", "a", "Welche Werte zeigt der Objektinspektor nach `new Rechnung(1001, \"Kiosk Ecke\", 50.0)`?"), opn("b", "b", "Erklären Sie, warum.")],
+      opn("a", "a", "Welche Werte hat das Objekt nach `new Rechnung(1001, \"Kiosk Ecke\", 50.0)`?"), opn("b", "b", "Erklären Sie, warum.")],
       hints: ["Ohne this meint Java mit nummer den Parameter, nicht das Attribut."], solution: [p("a) nummer 0, kunde null, netto 0.0, bezahlt false. b) Ohne this wird der Parameter sich selbst zugewiesen (er verdeckt das Attribut); die Attribute behalten ihre Standardwerte.")] })],
   quiz: [
     mq("Wie heißt der Konstruktor der Klasse Rechnung?", ["Rechnung", "new", "konstruktor", "main"], 0, "Gleicher Name wie die Klasse."),
@@ -425,6 +425,6 @@ W("12.1-E05", {
     mq("Wozu dient `this.netto = netto;`?", ["Der Parameter wird im Attribut gespeichert.", "netto wird verdoppelt.", "netto wird ausgegeben.", "Es ist ein Vergleich."], 0, "this.netto ist das Attribut.")],
   reflexion: { q: "Herr Brandt fragt: „Warum ist es mit dem Konstruktor sicherer als vorher?“ Antworten Sie ihm.", a: "Weil jede Rechnung schon beim Erzeugen alle Werte bekommt und automatisch als nicht bezahlt startet. Man kann nichts mehr vergessen." }
 }, LK("Die Lernenden implementieren den Konstruktor der Klasse Rechnung, notieren ihn im Klassendiagramm, erzeugen mehrere Objekte und schreiben das Testprogramm, das Herr Brandt bei der Abnahme nutzt.",
-  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objekte per Mausklick, Objektinspektor am Beamer.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Aufgabe 6 vorstellen, Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
-  "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen per Mausklick ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt."));
+  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Aufgabe 6 vorstellen, Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
+  "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt."));
 console.log("Reihe 1 geschrieben.");

@@ -3,14 +3,14 @@ window.CONTENT = window.CONTENT || {};
 window.CONTENT["12.1-E01"] = {
  "situation": "Frau Petersen legt Ihnen drei Rechnungen vor.",
  "ziel": {
-  "e": "Am Ende der Stunde können Sie einen Bauplan für Rechnungen zeichnen und die Klasse Rechnung in BlueJ anlegen.",
-  "s": "Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und die Klasse Rechnung als Grundgerüst in BlueJ anlegen.",
-  "f": "Am Ende der Stunde können Sie eine Klasse im UML-Klassendiagramm modellieren und das Klassengerüst in BlueJ implementieren."
+  "e": "Am Ende der Stunde können Sie einen Bauplan für Rechnungen zeichnen und die Klasse Rechnung in ByteBach anlegen.",
+  "s": "Am Ende der Stunde können Sie ein UML-Klassendiagramm lesen und zeichnen und die Klasse Rechnung als Grundgerüst in ByteBach anlegen.",
+  "f": "Am Ende der Stunde können Sie eine Klasse im UML-Klassendiagramm modellieren und das Klassengerüst in Java implementieren."
  },
  "ichkann": [
   "Ich kann [[Klasse]], [[Objekt]] und [[Attribut]] an einer Rechnung erklären.",
   "Ich kann ein UML-Klassendiagramm lesen und zeichnen.",
-  "Ich kann eine Klasse in BlueJ anlegen und übersetzen."
+  "Ich kann eine Klasse im Code-Fenster anlegen und übersetzen."
  ],
  "begriffe": [
   "Klasse",
@@ -202,8 +202,8 @@ window.CONTENT["12.1-E01"] = {
        "f": "Der Klassenrumpf wird durch `{` und `}` begrenzt."
       },
       {
-       "e": "Die Datei heißt wie die Klasse: `Rechnung.java`. Das macht BlueJ selbst.",
-       "s": "Die Datei heißt wie die Klasse: `Rechnung.java`. BlueJ legt sie automatisch richtig an.",
+       "e": "Die Datei heißt wie die Klasse: `Rechnung.java`. Darum kümmert sich ByteBach selbst.",
+       "s": "Die Datei heißt wie die Klasse: `Rechnung.java`. In ByteBach müssen Sie sich darum nicht kümmern.",
        "f": "Eine öffentliche Klasse steht in einer gleichnamigen Datei (`Rechnung.java`)."
       },
       {
@@ -225,16 +225,16 @@ window.CONTENT["12.1-E01"] = {
    ]
   },
   {
-   "title": "So geht es in BlueJ",
+   "title": "So geht es in ByteBach",
    "blocks": [
     {
      "t": "ol",
      "items": [
-      "**Projekt → Neues Projekt**: Name `wheresoft-rechnung`. In diesem Projekt bauen Sie die ganze Reihe weiter.",
-      "**Neue Klasse**: Name `Rechnung`, Art „Klasse“.",
-      "Doppelklick auf die Klasse öffnet den Editor. Löschen Sie die Vorlage bis auf das Grundgerüst.",
-      "**Übersetzen**: Unten steht „Klasse übersetzt – keine Syntaxfehler“.",
-      "Speichern Sie das Projekt dort, wo Sie es nächste Stunde wiederfinden."
+      "Unter jeder Programmieraufgabe steht das **Code-Fenster**. Dort schreiben Sie Ihren Code.",
+      "Mit **🧩 Blöcke** und **⌨️ Code** wechseln Sie zwischen Bausteinen und Text.",
+      "**🔍 Code prüfen** übersetzt Ihren Code und testet ihn. Fehler meldet ByteBach mit Zeilennummer.",
+      "**▶ Ausführen** startet ein Programm mit main. Die Ausgabe erscheint im Terminal, die Objekte darunter.",
+      "Ihr Code wird automatisch gespeichert. In der nächsten Lerneinheit steht die Klasse Rechnung schon bereit."
      ]
     }
    ]
@@ -462,7 +462,7 @@ window.CONTENT["12.1-E01"] = {
    "id": "A4",
    "nr": "4",
    "tier": "standard",
-   "title": "Die Klasse Rechnung in BlueJ",
+   "title": "Die Klasse Rechnung anlegen",
    "min": 8,
    "afb": "II",
    "vh": [
@@ -471,15 +471,15 @@ window.CONTENT["12.1-E01"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie in BlueJ das Projekt `wheresoft-rechnung` an. Legen Sie darin die Klasse `Rechnung` an. Löschen Sie die Vorlage bis auf das Grundgerüst. Übersetzen Sie.",
-    "s": "Legen Sie in BlueJ das Projekt `wheresoft-rechnung` und darin die Klasse `Rechnung` an. Löschen Sie die Vorlage bis auf das Grundgerüst und übersetzen Sie.",
-    "f": "Implementieren Sie das Klassengerüst `Rechnung` im neuen BlueJ-Projekt `wheresoft-rechnung` und übersetzen Sie es fehlerfrei."
+    "e": "Schreiben Sie im Code-Fenster das Grundgerüst der Klasse `Rechnung`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach übersetzt die Klasse.",
+    "s": "Schreiben Sie im Code-Fenster das Grundgerüst der Klasse `Rechnung` und klicken Sie auf **🔍 Code prüfen**. ByteBach übersetzt die Klasse und meldet Fehler.",
+    "f": "Implementieren Sie das Klassengerüst `Rechnung` im Code-Fenster und übersetzen Sie es fehlerfrei mit **🔍 Code prüfen**."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihr Grundgerüst (zum Prüfen hier einfügen):",
+     "q": "Ihr Grundgerüst:",
      "starter": "",
      "checks": [
       {
@@ -507,8 +507,8 @@ window.CONTENT["12.1-E01"] = {
     }
    ],
    "hints": [
-    "Menü Projekt → Neues Projekt, dann „Neue Klasse“.",
-    "Übrig bleiben nur zwei Zeilen und die schließende Klammer: public class Rechnung, {, }."
+    "Das Grundgerüst steht in der Information unter „Vom Diagramm zum Java-Code“.",
+    "Es sind nur drei Zeilen: public class Rechnung, {, }."
    ],
    "solution": [
     {
@@ -553,7 +553,7 @@ window.CONTENT["12.1-E01"] = {
      "lbl": "b",
      "q": "Die Datei heißt `Rechnungen.java`, die Klasse heißt `Rechnung`. Was passiert?",
      "opts": [
-      "BlueJ meldet einen Fehler: Klassenname und Dateiname müssen gleich sein.",
+      "Java meldet einen Fehler: Klassenname und Dateiname müssen gleich sein.",
       "Nichts, der Dateiname ist egal.",
       "Java benennt die Klasse automatisch um."
      ],

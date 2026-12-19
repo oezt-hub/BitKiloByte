@@ -1,7 +1,7 @@
 /* 12.1-E02 – Hinweise für die Lehrkraft */
 window.LEHRKRAFT = window.LEHRKRAFT || {};
 window.LEHRKRAFT["12.1-E02"] = {
- "ziel": "Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Attribute im Objektinspektor.",
+ "ziel": "Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Startwerte in der Objektansicht von ByteBach.",
  "ablauf": [
   {
    "l": "Einstieg",
@@ -19,13 +19,13 @@ window.LEHRKRAFT["12.1-E02"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektinspektor am Beamer vorführen."
+   "x": "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer vorführen."
   },
   {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Aufgaben 1–6; Aufgabe 3 am Rechner im Projekt wheresoft-rechnung."
+   "x": "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E02"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus Stunde 1 nicht gefunden – Musterlösung von A4 bereithalten.",
  "qa": []
 };

@@ -291,7 +291,7 @@ window.CONTENT["12.1-E19"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Buchung in BlueJ",
+   "title": "Die Buchung programmieren",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -300,9 +300,9 @@ window.CONTENT["12.1-E19"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie das Projekt `wheresoft-buchung` an. Schreiben Sie das Programm Buchung aus der Information. Testen Sie mit „drei“ und dann mit 3.",
-    "s": "Legen Sie das Projekt `wheresoft-buchung` an und schreiben Sie das Programm `Buchung` aus der Information. Testen Sie erst mit „drei“, dann mit 3.",
-    "f": "Implementieren Sie die robuste Eingabe im Projekt `wheresoft-buchung` und testen Sie mit ungültiger und gültiger Eingabe."
+    "e": "Schreiben Sie im Code-Fenster das Programm Buchung aus der Information. Starten Sie es mit **▶ Ausführen**. Geben Sie erst „drei“ und dann 3 ein.",
+    "s": "Schreiben Sie im Code-Fenster das Programm `Buchung` aus der Information. Starten Sie es mit **▶ Ausführen** und testen Sie erst mit „drei“, dann mit 3.",
+    "f": "Implementieren Sie die robuste Eingabe im Code-Fenster und testen Sie mit ungültiger und gültiger Eingabe."
    },
    "items": [
     {

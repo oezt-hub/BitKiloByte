@@ -175,8 +175,8 @@ window.CONTENT["12.1-E12"] = {
      "kind": "tipp",
      "x": {
       "e": "Kommazahlen tippen Sie im Terminal mit Komma ein: 2,5. Ganze Zahlen gehen immer.",
-      "s": "Kommazahlen tippen Sie im BlueJ-Terminal auf deutschen Rechnern mit Komma ein (2,5). Ganze Zahlen wie 3 funktionieren immer.",
-      "f": "Kommazahlen tippen Sie im BlueJ-Terminal auf deutschen Rechnern mit Komma ein (2,5). Ganze Zahlen wie 3 funktionieren immer."
+      "s": "Kommazahlen tippen Sie im Terminal mit Komma ein (2,5), wie auf deutschen Rechnern üblich. Ganze Zahlen wie 3 funktionieren immer.",
+      "f": "Kommazahlen tippen Sie im Terminal mit Komma ein (2,5), wie auf deutschen Rechnern üblich. Ganze Zahlen wie 3 funktionieren immer."
      }
     }
    ]
@@ -411,7 +411,7 @@ window.CONTENT["12.1-E12"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Das Menü in BlueJ",
+   "title": "Das Menü programmieren",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -420,9 +420,9 @@ window.CONTENT["12.1-E12"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `VersandMenue` aus der Information. Starten Sie es und probieren Sie: 1, Thelen, 0, 3, dann 0.",
-    "s": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende.",
-    "f": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende."
+    "e": "Schreiben Sie `VersandMenue` aus der Information. Starten Sie es mit **▶ Ausführen** und probieren Sie: 1, Thelen, 0, 3, dann 0.",
+    "s": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main mit **▶ Ausführen** und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende.",
+    "f": "Schreiben Sie die Klasse `VersandMenue` aus der Information. Starten Sie main mit **▶ Ausführen** und spielen Sie den Testlauf durch: 1, Thelen, 0 (wird abgelehnt), 3, dann 0 für Ende."
    },
    "items": [
     {
