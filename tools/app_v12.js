@@ -152,16 +152,268 @@
       h += '<div class="tier-head"><span class="tier ' + tr[0] + '">' + tr[1] + '</span><span class="tier-note">' + (tr[0] === "basis" ? basisSatz12() : tr[2]) + "</span></div>";
       h += list.map(function (t) { return (t.id === pr ? '<div class="praes-flag">🎤 Diese Aufgabe wird in der Auswertung vorgestellt.</div>' : "") + renderTask(id, t); }).join("");
     });
-    if (plan.bonus.length) {
-      h += '<details class="more"><summary>Bonus: ' + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : "") + (S.p.n === 1 ? " für alle, die schneller sind" : "") + "</summary>";
-      h += plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("") + "</details>";
-    }
     if (plan.later.length) {
       h += '<details class="more"><summary>Für später: ' + plan.later.length + " Aufgabe" + (plan.later.length > 1 ? "n" : "") + " aus der Doppelstunden-Fassung (Hausaufgabe oder nächste Stunde)</summary>";
       h += plan.later.map(function (t) { return renderTask(id, t, true); }).join("") + "</details>";
     }
-    if (S.p.u === 3) h += mehrUeben(id);
+    // Paket 5: Weiche und Bonusaufgaben am Ende der Erarbeitung
+    var bon = bonusHtml12(id, plan), pt = dk(id).praes && findTask(id, dk(id).praes);
+    h += weiche12(id, !!bon, !!pt) + bon;
     return h + "</section>";
+  }
+
+  /* ---------- Paket 5: Weiche, Bonusaufgaben, Präsentation & Auswertung ---------- */
+  function weiche12(id, hasBonus, hasPraes) {
+    if (!hasBonus && !hasPraes) return "";
+    var h = '<div class="weiche12 no-print">';
+    if (hasBonus) h += '<button class="w12 w12-b" data-act="gobonus"><b>Schon fertig?</b><span>Hier geht es zu den Bonusaufgaben.</span></button>';
+    if (hasPraes) h += '<button class="w12 w12-p" data-act="gopraes"><b>Sie möchten Ihre Lösung präsentieren?</b><span>Hier geht es zur Vorbereitung der Präsentation.</span></button>';
+    return h + "</div>";
+  }
+  function bonusHtml12(id, plan) {
+    var parts = [], f = fehlerTask(id), mu = mehrUeben(id);
+    if (plan.bonus.length) parts.push(["BB", "Bonus: " + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : ""), plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("")]);
+    if (mu) parts.push(["BU", "Mehr üben", mu]);
+    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f)]);
+    if (!parts.length) return "";
+    var h = '<details class="bonus12" id="' + id + '-B" data-mem="BO"' + (memOpen(id, "BO", false) ? " open" : "") + '><summary><span class="b12-k">⭐ Bonusaufgaben</span><span class="b12-n">' + parts.map(function (p) { return p[1].replace(/^Bonus: /, ""); }).join(" · ") + "</span></summary>";
+    h += '<p class="tier-note b12-intro">' + ES("Für alle, die schon fertig sind. Klappen Sie auf, was Sie machen möchten.", "Für alle, die mit den Aufgaben fertig sind und noch Zeit haben. Jeder Teil lässt sich einzeln aufklappen.") + "</p>";
+    parts.forEach(function (p) { h += '<details class="b12-part" id="' + id + "-" + p[0] + '" data-mem="' + p[0] + '"' + (memOpen(id, p[0], false) ? " open" : "") + "><summary>" + esc(p[1]) + "</summary><div class=\"b12-in\">" + p[2] + "</div></details>"; });
+    return h + "</details>";
+  }
+  function openGo12(id, mems, target) {
+    var b = SB(id); b.mem = b.mem || {}; mems.forEach(function (m) { b.mem[m] = 1; }); save();
+    mems.forEach(function (m) { var d = document.querySelector('details[data-mem="' + m + '"]'); if (d) d.open = true; });
+    var el = document.getElementById(target); if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+  }
+  ACT.gobonus = function () { var id = currentSheet(); if (id) openGo12(id, ["BO"], id + "-B"); };
+  ACT.gopraes = function () { var id = currentSheet(); if (id) openGo12(id, ["PV"], id + "-V-PV"); };
+  ACT.wdhueben = function (el) { var b = SB(el.dataset.id); b.mem = b.mem || {}; b.mem.BO = 1; b.mem.BU = 1; save(); location.hash = el.dataset.id + "-U"; };
+
+  // Art der vorgestellten Aufgabe: Java, SQL oder anderes Ergebnis
+  function praesArt12(t) {
+    var its = (t && t.items) || [];
+    return its.some(function (it) { return it.type === "code"; }) ? "java" : its.some(function (it) { return it.type === "sql"; }) ? "sql" : "andere";
+  }
+  var PV12 = {
+    java: [["Das Problem in einem Satz", "„Unser Auftrag war … Dafür brauchten wir …“"], ["Das Programm vorführen", "„Wir starten das Programm mit ▶ Ausführen. Jetzt sehen Sie …“"], ["Eine Stelle im Code erklären", "„In Zeile … steht … Das bewirkt, dass …“"], ["Sagen, was schwierig war", "„Schwierig war für uns … Gelöst haben wir es, indem …“"]],
+    sql: [["Das Problem in einem Satz", "„Wir sollten herausfinden, … Dafür brauchten wir …“"], ["Die Abfrage vorführen", "„Wir führen die Abfrage aus. Das Ergebnis zeigt …“"], ["Eine Stelle der Abfrage erklären", "„Mit … wählen wir nur … aus, weil …“"], ["Sagen, was schwierig war", "„Schwierig war für uns … Gelöst haben wir es, indem …“"]],
+    andere: [["Das Problem in einem Satz", "„Unser Auftrag war … Dafür brauchten wir …“"], ["Das Ergebnis zeigen", "„Unser Ergebnis sieht so aus: …“"], ["Einen Schritt erklären", "„Zuerst haben wir …, weil …“"], ["Sagen, was schwierig war", "„Schwierig war für uns … Gelöst haben wir es, indem …“"]]
+  };
+  function pvHtml12(id, t) {
+    var art = praesArt12(t), h = '<p class="tier-note" style="margin-top:0">' + ES("Für das Team, das vorstellt. Haken Sie ab, was Sie vorbereitet haben.", "Für das Team, das vorstellt: Haken Sie ab, was vorbereitet ist. Die Satzanfänge helfen beim Sprechen.") + ' Sie stellen <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + "</a> vor.</p><ol class=\"pv12-list\">";
+    PV12[art].forEach(function (x, i) {
+      var k = "V.pv." + (i + 1);
+      h += '<li><label><input type="checkbox" class="pv12-cb" data-k="' + k + '"' + (val(id, k) ? " checked" : "") + "> <b>" + esc(x[0]) + '</b></label><span class="pv12-s">' + esc(x[1]) + "</span></li>";
+    });
+    return h + '</ol><div class="item"><div class="q">Ihre Stichpunkte für die Präsentation:</div><textarea class="ans" data-k="V.pv.notiz" style="min-height:48px">' + esc(val(id, "V.pv.notiz")) + "</textarea></div>";
+  }
+  document.addEventListener("change", function (e) {
+    var cb = e.target; if (!cb.classList || !cb.classList.contains("pv12-cb")) return;
+    var id = currentSheet(); if (!id) return; SB(id).a[cb.dataset.k] = cb.checked ? 1 : 0; save();
+  });
+  // Feedback-Karte: drei Kriterien, je erfüllt, teilweise oder noch nicht
+  function fbKrit12(art) {
+    return art === "java" ? [["p", "Problem verständlich erklärt"], ["l", "Programm läuft"], ["c", "Code nachvollziehbar erklärt"]] :
+      art === "sql" ? [["p", "Problem verständlich erklärt"], ["l", "Abfrage liefert das richtige Ergebnis"], ["c", "Abfrage nachvollziehbar erklärt"]] :
+      [["p", "Problem verständlich erklärt"], ["l", "Ergebnis ist vollständig und richtig"], ["c", "Lösungsweg nachvollziehbar erklärt"]];
+  }
+  var FBW12 = ["", "erfüllt", "teilweise", "noch nicht"];
+  function fbHtml12(id, t) {
+    var n = Math.min(3, Math.max(1, +val(id, "V.fb.n") || 1)), kr = fbKrit12(praesArt12(t)), h = '<div class="fb12-cards">';
+    for (var i = 1; i <= n; i++) {
+      h += '<div class="fb12-card"><div class="fb12-h">Feedback zur Präsentation' + (n > 1 || i > 1 ? " " + i : "") + '</div><div class="fb12-t" role="table">';
+      kr.forEach(function (c) {
+        var k = "V.fb." + i + "." + c[0], v = +val(id, k) || 0;
+        h += '<div class="fb12-row" role="row"><span class="fb12-k" role="cell">' + esc(c[1]) + '</span><span class="fb12-seg" role="group" aria-label="' + esc(c[1]) + '">' + [1, 2, 3].map(function (w) { return '<button class="fb12-b fb12-' + w + '" data-act="fbset" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '">' + FBW12[w] + "</button>"; }).join("") + "</span></div>";
+      });
+      h += '</div><div class="fb12-txt"><label>Besonders gut fand ich …<textarea class="ans" data-k="V.fb.' + i + '.gut" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".gut")) + '</textarea></label><label>Ich würde noch …<textarea class="ans" data-k="V.fb.' + i + '.noch" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".noch")) + "</textarea></label></div></div>";
+    }
+    h += "</div>";
+    if (n < 3) h += '<button class="btn small no-print" data-act="fbadd">＋ Feedback zu einer weiteren Präsentation</button>';
+    return h;
+  }
+  ACT.fbset = function (el) {
+    var id = currentSheet(); if (!id) return;
+    var b = SB(id), k = el.dataset.k, v = +el.dataset.v; b.a[k] = b.a[k] === v ? 0 : v; save();
+    el.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === b.a[k])); });
+  };
+  ACT.fbadd = function () { var id = currentSheet(); if (!id) return; var b = SB(id); b.a["V.fb.n"] = Math.min(3, (+b.a["V.fb.n"] || 1) + 1); save(); renderSheetKeep(id, id + "-V-FB"); };
+
+  /* Lösungsvergleich: eigene Lösung neben der Musterlösung, Unterschiede einordnen */
+  function h12(s) { var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); }
+  function javaZeilen12(code) {
+    var out = [], tree = null;
+    try { tree = window.JBLK ? JBLK.parseTree(code || "") : null; } catch (e) { tree = null; }
+    if (!tree) return String(code || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return { t: x, d: 0, key: x.replace(/\s+/g, " ") }; });
+    (function w(list, d) {
+      list.forEach(function (n) {
+        if (n.kids) { out.push({ t: n.t + " {", d: d }); w(n.kids, d + 1); out.push({ t: "}" + (n.foot ? " " + n.foot : ""), d: d }); }
+        else n.t.split("\n").forEach(function (x) { out.push({ t: x, d: d }); });
+      });
+    })(tree, 0);
+    out.forEach(function (z) { z.key = z.t; });
+    return out;
+  }
+  function sqlZeilen12(q) {
+    var out = [];
+    String(q || "").replace(/--[^\n]*/g, "").split(";").forEach(function (st) {
+      st = st.replace(/\s+/g, " ").trim(); if (!st) return;
+      st.split(/\s(?=(?:SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|RIGHT JOIN|JOIN|ON|AND|OR|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM|CREATE TABLE|UNION)\b)/i).forEach(function (p) {
+        p = p.trim(); if (!p) return;
+        out.push({ t: p, d: /^(AND|OR|ON)\b/i.test(p) ? 1 : 0, key: p.replace(/('[^']*')|([^']+)/g, function (m, qq, o) { return qq ? qq : o.toLowerCase().replace(/\s*([,=<>()])\s*/g, "$1"); }) });
+      });
+    });
+    return out;
+  }
+  // Zeilen vergleichen (längste gemeinsame Teilfolge) → [{ eq: Zeile } | { a: [meine], b: [Muster] }]
+  function diff12(A, B) {
+    var n = A.length, m = B.length, L = [], i, j;
+    for (i = 0; i <= n; i++) { L[i] = new Array(m + 1).fill(0); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = A[i].key === B[j].key ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    var out = [], cur = null; i = 0; j = 0;
+    function flush() { if (cur) { out.push(cur); cur = null; } }
+    while (i < n || j < m) {
+      if (i < n && j < m && A[i].key === B[j].key) { flush(); out.push({ eq: A[i], eqB: B[j] }); i++; j++; }
+      else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { cur = cur || { a: [], b: [] }; cur.b.push(B[j++]); }
+      else { cur = cur || { a: [], b: [] }; cur.a.push(A[i++]); }
+    }
+    flush();
+    return out;
+  }
+  // Je Teilaufgabe: eigene Antwort und Musterlösung
+  function lvTeile12(id, t) {
+    var parts = [];
+    (t.items || []).forEach(function (it) {
+      var k = aKey(t, it), own = SB(id).a[k];
+      if (it.type === "code") {
+        var pre = null; try { pre = cwPrefill(id, t, it, k, true); } catch (e) { pre = null; }
+        var mus = pre && pre.msrc ? pre.msrc : jbSolution(t, it);
+        if (mus) parts.push({ art: "java", k: k, q: it.q, own: typeof own === "string" ? own : "", mus: mus });
+      } else if (it.type === "sql" && typeof it.solution === "string") parts.push({ art: "sql", k: k, q: it.q, own: typeof own === "string" ? own : "", mus: it.solution });
+      else if (it.type === "open" || it.type === "field") parts.push({ art: "text", k: k, q: it.q, own: typeof own === "string" ? own : "" });
+      else parts.push({ art: "auto", k: k, q: it.q || it.title || "" });
+    });
+    return parts;
+  }
+  var LVW12 = { g: "gleichwertig", w: "anderer Weg", f: "Fehler bei mir" };
+  function lvSegHtml(id, key, was) {
+    var v = val(id, key);
+    return '<span class="lv12-seg" role="group" aria-label="' + (was || "Unterschied") + ' einordnen">' + ["g", "w", "f"].map(function (x) { return '<button class="lv12-b lv12-' + x + '" data-act="lvset" data-k="' + key + '" data-v="' + x + '" aria-pressed="' + (v === x) + '">' + LVW12[x] + "</button>"; }).join("") + "</span>";
+  }
+  function lvZeile12(z, cls, art) {
+    if (!z) return '<div class="lv12-c lv12-leer"></div>';
+    var pad = new Array(z.d * 2 + 1).join("  ");
+    return '<div class="lv12-c ' + cls + '"><code>' + pad + (art === "java" && window.JLAB && JLAB.hl ? JLAB.hl(z.t) : esc(z.t)) + "</code></div>";
+  }
+  // Ergebnis für Exit-Ticket und Zusammenfassung
+  function lvStand12(id, t) {
+    var r = { n: 0, nd: 0, nt: 0, g: 0, w: 0, f: 0, offen: 0, ohne: 0, code: 0, auto: 0 };
+    lvTeile12(id, t).forEach(function (p) {
+      var keys = [];
+      if (p.art === "auto") { r.auto++; return; }
+      if (p.art === "java" || p.art === "sql") {
+        if (!p.own.trim()) { r.ohne++; return; }
+        r.code++;
+        var fn = p.art === "java" ? javaZeilen12 : sqlZeilen12;
+        diff12(fn(p.own), fn(p.mus)).forEach(function (x) { if (!x.eq) keys.push("V.lv." + h12(p.k + "|" + x.a.map(function (z) { return z.key; }).join("\n") + "|" + x.b.map(function (z) { return z.key; }).join("\n"))); });
+        r.nd += keys.length;
+      } else if (p.art === "text") { if (!p.own.trim()) { r.ohne++; return; } keys.push("V.lv." + h12(p.k + "|text")); r.nt++; }
+      keys.forEach(function (k) { r.n++; var v = val(id, k); if (v) r[v]++; else r.offen++; });
+    });
+    return r;
+  }
+  // „2 Unterschiede“, „3 Antworten“ oder „1 Unterschied und 2 Antworten“
+  function lvWas12(st) {
+    var a = [];
+    if (st.nd) a.push(st.nd + " Unterschied" + (st.nd > 1 ? "e" : ""));
+    if (st.nt) a.push(st.nt + " Antwort" + (st.nt > 1 ? "en" : ""));
+    return a.join(" und ");
+  }
+  function lvHtml12(id, t) {
+    var tl = '<a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + "</a>";
+    var gate = ptOn() && ptKind(t) && !ptStore(id)[t.id];
+    var h = '<details class="lv12" id="' + id + '-V-L" data-mem="LV"' + (memOpen(id, "LV", false) ? " open" : "") + '><summary>🔍 Aufgabe ' + esc(t.nr) + ': Ihre Lösung neben der Musterlösung</summary><div class="lv12-in">';
+    if (gate) return h + '<p>Sie haben ' + tl + " noch nicht gelöst. Lösen Sie sie zuerst und prüfen Sie sie. Wenn Sie jetzt vergleichen, gilt die Musterlösung als angesehen: Für die Aufgabe gibt es dann nur noch wenige Punkte.</p><button class=\"btn\" data-act=\"lvopen\">Trotzdem vergleichen</button></div></details>";
+    var nr = 0, any = false;
+    lvTeile12(id, t).forEach(function (p) {
+      if (p.q) h += '<div class="lv12-q">' + fmt(p.q) + "</div>";
+      if (p.art === "java" || p.art === "sql") {
+        if (!p.own.trim()) { h += '<p class="tier-note">Hier haben Sie noch nichts geschrieben.</p>'; return; }
+        var fn = p.art === "java" ? javaZeilen12 : sqlZeilen12, D2 = diff12(fn(p.own), fn(p.mus)), rows = "";
+        // lange gleiche Strecken zusammenfassen
+        var near = D2.map(function (x, i) { return !x.eq || (D2[i - 1] && !D2[i - 1].eq) || (D2[i + 1] && !D2[i + 1].eq) || (D2[i - 2] && !D2[i - 2].eq) || (D2[i + 2] && !D2[i + 2].eq); });
+        var skip = 0;
+        D2.forEach(function (x, i) {
+          if (x.eq) {
+            if (!near[i] && D2.some(function (y) { return !y.eq; })) { skip++; if (i === D2.length - 1 || near[i + 1]) { rows += '<div class="lv12-skip">⋯ ' + skip + " gleiche Zeile" + (skip > 1 ? "n" : "") + "</div>"; skip = 0; } return; }
+            rows += lvZeile12(x.eq, "lv12-eq", p.art) + lvZeile12(x.eqB, "lv12-eq", p.art); return;
+          }
+          nr++; any = true;
+          var key = "V.lv." + h12(p.k + "|" + x.a.map(function (z) { return z.key; }).join("\n") + "|" + x.b.map(function (z) { return z.key; }).join("\n"));
+          rows += '<div class="lv12-hd"><b>Unterschied ' + nr + "</b>" + lvSegHtml(id, key) + "</div>";
+          for (var r = 0; r < Math.max(x.a.length, x.b.length); r++) rows += lvZeile12(x.a[r], "lv12-mine", p.art) + lvZeile12(x.b[r], "lv12-mus", p.art);
+        });
+        h += '<div class="lv12-grid"><div class="lv12-th">Ihre Lösung</div><div class="lv12-th">Musterlösung</div>' + rows + "</div>";
+        if (!D2.some(function (y) { return !y.eq; })) h += '<p class="lv12-ok">✓ Ihre Lösung stimmt Zeile für Zeile mit der Musterlösung überein.</p>';
+      } else if (p.art === "text") {
+        if (!p.own.trim()) { h += '<p class="tier-note">Hier haben Sie noch nichts geschrieben.</p>'; return; }
+        nr++; any = true;
+        h += '<div class="lv12-hd"><b>Ihre Antwort</b>' + lvSegHtml(id, "V.lv." + h12(p.k + "|text"), "Antwort") + '</div><div class="lv12-own">' + esc(p.own) + "</div>";
+      }
+    });
+    var tl12 = lvTeile12(id, t);
+    if (!any && tl12.length && tl12.every(function (p) { return p.art === "auto"; })) h += '<p class="tier-note">Diese Aufgabe prüft ByteBach selbst. Vergleichen Sie Ihre Lösung trotzdem mit der Musterlösung: Was haben Sie anders gemacht?</p>';
+    if ((t.solution || []).length && tl12.some(function (p) { return p.art === "text" || p.art === "auto"; })) h += '<div class="lv12-mtext"><b>Musterlösung:</b>' + renderBlocks(id, t.solution) + "</div>";
+    var st = lvStand12(id, t);
+    if (any) {
+      h += '<div class="lv12-sum">' + lvWas12(st) + ": " + st.g + " gleichwertig · " + st.w + " anderer Weg · " + st.f + " Fehler bei mir" + (st.offen ? " · " + st.offen + " noch nicht eingeordnet" : "") + "</div>";
+      if (st.f) h += '<p class="lv12-fix">✏️ Verbessern Sie den Fehler direkt in ' + tl + ' und prüfen Sie dort neu. Danach zeigt <button class="btn small" data-act="lvneu">🔄 Neu vergleichen</button> den neuen Stand.</p>';
+      else h += '<p class="tier-note"><button class="btn small" data-act="lvneu">🔄 Neu vergleichen</button></p>';
+    }
+    if (!SB(id).a["V.lv.seen"] && memOpen(id, "LV", false)) { SB(id).a["V.lv.seen"] = 1; save(); }
+    return h + "</div></details>";
+  }
+  ACT.lvset = function (el) {
+    var id = currentSheet(); if (!id) return;
+    var b = SB(id), k = el.dataset.k; b.a[k] = b.a[k] === el.dataset.v ? "" : el.dataset.v; b.a["V.lv.seen"] = 1; save();
+    var t = findTask(id, dk(id).praes); renderSheetKeep(id, id + "-V-L");
+  };
+  ACT.lvopen = function () { var id = currentSheet(); if (!id) return; var t = findTask(id, dk(id).praes); if (t) ptSolution(id, t); var b = SB(id); b.mem = b.mem || {}; b.mem.LV = 1; b.a["V.lv.seen"] = 1; save(); renderSheetKeep(id, id + "-V-L"); };
+  ACT.lvneu = function () { var id = currentSheet(); if (id) renderSheetKeep(id, id + "-V-L"); };
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.classList && d.classList.contains("lv12") && d.open && !printing) { var id = currentSheet(); if (id && !SB(id).a["V.lv.seen"] && !d.querySelector('[data-act="lvopen"]')) { SB(id).a["V.lv.seen"] = 1; save(); } } }, true);
+
+  function sectionPraes(id, sh) {
+    var d = dk(id), t = d.praes ? findTask(id, d.praes) : null;
+    if (!t) return '<section class="block" id="' + id + '-V" hidden></section>';
+    var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
+    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
+    h += '<h3 class="sub" id="' + id + '-V-P">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
+    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+    h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>gibt mit der Feedback-Karte eine Rückmeldung,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
+    h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
+    h += '<h3 class="sub" id="' + id + '-V-FB">Feedback-Karte ' + pid(id + "-V-FB") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Für alle, die zuhören. Die Karte bleibt bei Ihnen. Sagen Sie dem Team Ihr Feedback.", "Für alle, die zuhören. Die Karte bleibt bei Ihnen: Geben Sie dem Team Ihr Feedback mündlich, mit den Satzanfängen.") + "</p>" + fbHtml12(id, t);
+    h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
+    h += '<h3 class="sub">Lösungsvergleich ' + pid(id + "-V-L") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Nach der Präsentation: Legen Sie Ihre Lösung neben die Musterlösung. Ordnen Sie jeden Unterschied ein.", "Nach der Präsentation: Vergleichen Sie Ihre Lösung mit der Musterlösung und ordnen Sie jeden Unterschied ein.") + "</p>" + lvHtml12(id, t);
+    if (teacher() && d.fehler) h += '<div class="teacher-note no-print">🧑‍🏫 Fürs Plenum: Der <a href="#' + id + '-BF" data-act="gofehler">Fehler der Stunde</a> steht bei den Bonusaufgaben am Ende der Erarbeitung.</div>';
+    return h + "</section>";
+  }
+  ACT.gofehler = function () { var id = currentSheet(); if (id) openGo12(id, ["BO", "BF"], id + "-BF"); };
+  // Exit-Ticket: Präsentation & Auswertung in Kürze
+  function praesExit12(id) {
+    var d = dk(id), t = d.praes ? findTask(id, d.praes) : null, L = [];
+    if (!t) return L;
+    if (val(id, "V.mit")) L.push("Das übernehme ich aus der Präsentation: " + val(id, "V.mit"));
+    var n = Math.min(3, Math.max(1, +val(id, "V.fb.n") || 1)), kr = fbKrit12(praesArt12(t));
+    for (var i = 1; i <= n; i++) {
+      var w = kr.map(function (c) { var v = +val(id, "V.fb." + i + "." + c[0]) || 0; return v ? c[1] + ": " + FBW12[v] : ""; }).filter(Boolean), gut = val(id, "V.fb." + i + ".gut"), noch = val(id, "V.fb." + i + ".noch");
+      if (w.length || gut || noch) L.push("Feedback-Karte" + (n > 1 ? " " + i : "") + ": " + (w.length ? w.join(" · ") : "–") + (gut ? " · Besonders gut fand ich " + gut : "") + (noch ? " · Ich würde noch " + noch : ""));
+    }
+    if (val(id, "V.lv.seen")) {
+      var st = lvStand12(id, t);
+      L.push("Lösungsvergleich zu Aufgabe " + t.nr + ": " + (st.n ? lvWas12(st) + " (" + st.g + " gleichwertig, " + st.w + " anderer Weg, " + st.f + " Fehler bei mir" + (st.offen ? ", " + st.offen + " nicht eingeordnet" : "") + ")" : st.code ? "keine Unterschiede zur Musterlösung" : "Musterlösung angesehen"));
+    }
+    return L;
   }
 
   /* ---------- Karteikarten zum Üben: eigener Abschnitt nach der Reflexion ---------- */
@@ -294,6 +546,7 @@
   TOUR.forEach(function (st) {
     if (st.sel === ".toc") { st.t = "Ihr Weg durch die Doppelstunde"; st.x = "Links stehen die Phasen der Doppelstunde. Jede Phase hat eine eigene Farbe, und der Abschnitt auf der Seite hat dieselbe Farbe. So sehen Sie immer, wo Sie gerade sind. Ein Klick springt zur Phase. Erledigte Phasen bekommen einen Haken."; }
     if (/-A'\] \.task/.test(st.sel || "")) st.x += " Oben bei den Aufgaben zeigt ⓘ Ihre Niveau-Empfehlung.";
+    if (st.t === "So arbeiten Sie heute") st.x = st.x.replace("kompakt heißt weniger, ausführlich heißt mehr Übungen.", "kompakt heißt weniger Pflichtaufgaben. „Mehr üben“ finden Sie immer bei den Bonusaufgaben.");
     if (/-R'\]/.test(st.sel || "")) { st.x = "Machen Sie den Blitzcheck und füllen Sie das Exit-Ticket aus. Klicken Sie dann auf 📨 in Moodle abgeben. Danach können Sie mit den Karteikarten üben."; }
   });
 
@@ -577,6 +830,7 @@
   /* ---------- Paket 3: BlueJ-Ecke (Lehrerversion bei der Reihenübersicht, eigenes verborgenes Moodle-Paket) ---------- */
   function bluejOk() { return !!window.BLUEJ; }
   function route() {
+    if (S.p.u === 3) S.p.u = 2; // Paket 5: „Mehr üben“ steht immer bei den Bonusaufgaben, Umfang hat zwei Stufen
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     var q = "";
     if (h.indexOf("?") >= 0) { q = h.slice(h.indexOf("?") + 1); h = h.slice(0, h.indexOf("?")); }
