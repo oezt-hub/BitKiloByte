@@ -59,7 +59,7 @@ module.exports = function (H) {
       mq("Läuft das Programm nach dem catch-Block weiter?", ["ja", "nein"], 0, "Kein Absturz.")],
     reflexion: { q: "Erklären Sie Frau Demir in einem Satz, was sich für ihre Kunden ändert.", a: "Wer sich vertippt, bekommt einen freundlichen Hinweis und kann es noch einmal versuchen – das Programm stürzt nicht mehr ab." }
   }, LK("Die Lernenden fangen Eingabefehler mit try und catch ab und wiederholen die Eingabe, bis sie gültig ist.",
-    ablaufK(true, "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Aufgabe 6 vorstellen, Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
+    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Aufgabe 6 vorstellen, Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
     "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-buchung“." })];
 
   sheets["12.1-E20"] = [{

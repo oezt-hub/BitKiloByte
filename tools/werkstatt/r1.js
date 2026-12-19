@@ -1,5 +1,5 @@
 /* Problem-Werkstatt, Reihe 1 (Rechnungen als Objekte). Texte als [vereinfacht, standard]; ein einzelner Text gilt für beide.
-   Grundsatz: Die Teil-Lernsituation zeigt das Problem, nicht die Lösung. Die Lösungsidee entsteht in der Werkstatt. */
+   Grundsatz: Die Teilhandlung der Stunde zeigt das Problem, nicht die Lösung. Die Lösungsidee entsteht in der Werkstatt. */
 module.exports = {
   "12.1-E01": {
     tls: ["Montagmorgen in der Entwicklung. Frau Petersen legt Ihnen drei Rechnungen hin: an die Bäckerei Schmitz, an Zweirad Brenner und an das Blumenhaus Thelen. „Wir brauchen ein Programm für alle unsere Rechnungen“, sagt sie. „Heute sind es drei. Nächstes Jahr sind es Hunderte. Und jede sieht etwas anders aus.“ Bevor jemand Code schreibt, soll das Team klären: Wie beschreibt man eine Rechnung im Programm? Die Beschreibung soll das ganze Team lesen können.",

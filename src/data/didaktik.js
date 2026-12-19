@@ -1,4 +1,4 @@
-/* Didaktische Ebene: Haupt-Lernsituationen der Reihen, Teil-Lernsituationen, Code des Tages, Fehler der Stunde.
+/* Didaktische Ebene: Gesamthandlungen der Reihen, Teilhandlungen der Stunde, Code des Tages, Fehler der Stunde.
    Erzeugt mit tools/merge_didaktik.js. Anrede: Sie. Rolle: Auszubildende/r bei der wheresoft GmbH. */
 window.DIDAKTIK = {
  "rolle": {

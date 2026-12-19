@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E17"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen."
+   "x": "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen."
   },
   {
    "l": "Anknüpfen und Information",

@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E01"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Stunde der Reihe: Haupt-Lernsituation gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?"
+   "x": "Erste Stunde der Reihe: Gesamthandlung gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?"
   },
   {
    "l": "Anknüpfen und Information",

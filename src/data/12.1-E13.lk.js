@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E13"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen – Herrn Lindners Bestandsliste mit doppelten Lieferantendaten und die Nachbestellung an die alte Adresse."
+   "x": "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen – Herrn Lindners Bestandsliste mit doppelten Lieferantendaten und die Nachbestellung an die alte Adresse."
   },
   {
    "l": "Anknüpfen und Information",

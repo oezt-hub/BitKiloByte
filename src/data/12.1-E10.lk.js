@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E10"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen, Herrn Nowaks Preisliste und die falsch berechnete Sendung (genau 2,0 kg) zeigen."
+   "x": "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen, Herrn Nowaks Preisliste und die falsch berechnete Sendung (genau 2,0 kg) zeigen."
   },
   {
    "l": "Anknüpfen und Information",

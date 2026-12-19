@@ -20,7 +20,7 @@ ids.forEach(id => {
   blatt[id] = o;
 });
 const out = { rolle: NEU.rolle, haupt: Object.assign({}, NEU.haupt, RX.haupt, GX.haupt), blatt };
-const txt = "/* Didaktische Ebene: Haupt-Lernsituationen der Reihen, Teil-Lernsituationen, Code des Tages, Fehler der Stunde.\n   Erzeugt mit tools/merge_didaktik.js. Anrede: Sie. Rolle: Auszubildende/r bei der wheresoft GmbH. */\nwindow.DIDAKTIK = " + JSON.stringify(out, null, 1) + ";\n";
+const txt = "/* Didaktische Ebene: Gesamthandlungen der Reihen, Teilhandlungen der Stunde, Code des Tages, Fehler der Stunde.\n   Erzeugt mit tools/merge_didaktik.js. Anrede: Sie. Rolle: Auszubildende/r bei der wheresoft GmbH. */\nwindow.DIDAKTIK = " + JSON.stringify(out, null, 1) + ";\n";
 fs.writeFileSync(__dirname + "/../src/data/didaktik.js", txt);
 const fehlt = ids.filter(id => !blatt[id].tls);
 console.log("Blätter:", ids.length, "ohne tls:", fehlt.join(",") || "–", "ohne fehler:", ids.filter(id => !blatt[id].fehler).join(","), "ohne kern:", ids.filter(id => !blatt[id].kern).join(","), "ohne cdt:", ids.filter(id => !blatt[id].cdt).join(","));

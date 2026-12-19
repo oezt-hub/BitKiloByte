@@ -751,8 +751,8 @@ window.CONTENT["12.1-E13"] = {
    "produkt": true,
    "x": {
     "e": "Schreiben Sie `LagerTest`. Erzeugen Sie die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste. Zeigen Sie alle drei Artikel an.",
-    "s": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an.",
-    "f": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an."
+    "s": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Gesamthandlung) und zeigt alle drei Artikel an.",
+    "f": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Gesamthandlung) und zeigt alle drei Artikel an."
    },
    "items": [
     {

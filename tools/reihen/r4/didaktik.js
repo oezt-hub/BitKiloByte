@@ -1,4 +1,4 @@
-/* Reihe 4: Haupt-Lernsituation und Teil-Lernsituationen (Lagerverwaltung, Herr Lindner). Texte als [einfach, standard]. */
+/* Reihe 4: Gesamthandlung und Teilhandlungen der Stunde (Lagerverwaltung, Herr Lindner). Texte als [einfach, standard]. */
 module.exports = function (H, C) {
   const haupt = {
     titel: "Die Lagerverwaltung", auftraggeber: "Lager und Einkauf (Herr Lindner)", produkt: "Lagerverwaltung mit Artikeln, Lieferanten und Nachbestellliste",

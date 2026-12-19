@@ -65,7 +65,7 @@ module.exports = function (H) {
       mq("Wohin zeigt der Vererbungspfeil?", ["zur Oberklasse", "zur Unterklasse", "zu keiner", "zum Objekt"], 0, "Hohles Dreieck an der Oberklasse.")],
     reflexion: { q: "Was spart die Oberklasse, wenn sich das Format von anzeigen() ändert?", a: "Man ändert es nur einmal in Kunde – alle Unterklassen erben die Änderung." }
   }, LK("Die Lernenden lagern gemeinsamen Code in die Oberklasse Kunde aus und bilden Unterklassen mit extends und super.",
-    ablaufK(true, "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Aufgabe 6 vorstellen, Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
+    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Aufgabe 6 vorstellen, Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
     "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).", { vorbereitung: "BlueJ, Beamer. Neues Projekt „wheresoft-kunden“." })];
 
   sheets["12.1-E18"] = [{

@@ -341,9 +341,9 @@ window.CONTENT["12.1-E01"] = {
    ],
    "produkt": true,
    "x": {
-    "e": "Lesen Sie die E-Mail von Frau Petersen. Sie steht oben in der Haupt-Lernsituation.",
-    "s": "Lesen Sie die E-Mail von Frau Petersen in der Haupt-Lernsituation (oben aufklappen).",
-    "f": "Werten Sie die E-Mail von Frau Petersen in der Haupt-Lernsituation aus."
+    "e": "Lesen Sie die E-Mail von Frau Petersen. Sie steht oben in der Gesamthandlung.",
+    "s": "Lesen Sie die E-Mail von Frau Petersen in der Gesamthandlung (oben aufklappen).",
+    "f": "Werten Sie die E-Mail von Frau Petersen in der Gesamthandlung aus."
    },
    "items": [
     {

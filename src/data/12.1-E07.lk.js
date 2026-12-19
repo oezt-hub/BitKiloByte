@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E07"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen, Frau Roths Kontenliste mit dem Minus-Konto zeigen. Dann: Wie oft tippt Frau Roth dieselbe Art Zeile ab?"
+   "x": "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen, Frau Roths Kontenliste mit dem Minus-Konto zeigen. Dann: Wie oft tippt Frau Roth dieselbe Art Zeile ab?"
   },
   {
    "l": "Anknüpfen und Information",

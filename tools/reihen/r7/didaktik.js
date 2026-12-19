@@ -1,4 +1,4 @@
-/* Reihe 7: Haupt-Lernsituation und Teil-Lernsituationen (Der Service-Monatsbericht, Herr Kaya). Texte als [einfach, standard]. */
+/* Reihe 7: Gesamthandlung und Teilhandlungen der Stunde (Der Service-Monatsbericht, Herr Kaya). Texte als [einfach, standard]. */
 module.exports = function (H, D) {
   const haupt = {
     titel: "Der Service-Monatsbericht", auftraggeber: "Kundenservice (Herr Kaya) für die Geschäftsführung", produkt: "Service-Monatsbericht November: geprüfte Abfragen mit Kennzahlen und Listen",

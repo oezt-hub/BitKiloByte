@@ -64,7 +64,7 @@ W("12.1-E01", {
       mc("d", "d", "„Blumenhaus Thelen“", ["Klasse", "Objekt", "Attribut", "Attributwert"], 3)],
       hints: ["Der Bauplan gilt für alle Rechnungen, ein Objekt ist genau eine Rechnung.", "Ein Attribut ist der Name einer Eigenschaft, ein Attributwert steht bei einer bestimmten Rechnung."],
       solution: [p("a) Klasse b) Objekt c) Attribut d) Attributwert")] }),
-    T("A2", 2, "basis", "Herrn Brandts Anforderungen lesen", 6, { vh: [1], produkt: true, x: L("Lesen Sie die E-Mail von Frau Petersen. Sie steht oben in der Haupt-Lernsituation.", "Lesen Sie die E-Mail von Frau Petersen in der Haupt-Lernsituation (oben aufklappen).", "Werten Sie die E-Mail von Frau Petersen in der Haupt-Lernsituation aus."), items: [
+    T("A2", 2, "basis", "Herrn Brandts Anforderungen lesen", 6, { vh: [1], produkt: true, x: L("Lesen Sie die E-Mail von Frau Petersen. Sie steht oben in der Gesamthandlung.", "Lesen Sie die E-Mail von Frau Petersen in der Gesamthandlung (oben aufklappen).", "Werten Sie die E-Mail von Frau Petersen in der Gesamthandlung aus."), items: [
       fld("a", "a", "Welche vier Angaben muss jede Rechnung speichern?", { kw: [["nummer"], ["kunde"], ["netto", "betrag"], ["bezahlt"]], ph: "Nummer, …", wrong: "Es fehlt noch eine Angabe. Schauen Sie in Punkt 1 der E-Mail." }),
       mc("b", "b", "Welche Angabe rechnet das Programm selbst aus?", ["den Bruttobetrag", "die Rechnungsnummer", "den Kunden", "den Nettobetrag"], 0),
       mc("c", "c", "Warum wird der Bruttobetrag nicht als eigenes Attribut gespeichert?", ["Er lässt sich jederzeit aus dem Nettobetrag berechnen. Zwei gespeicherte Beträge könnten sich widersprechen.", "Weil Java keine Kommazahlen speichern kann.", "Weil der Kunde den Bruttobetrag nicht sehen darf."], 0)],
@@ -107,7 +107,7 @@ W("12.1-E01", {
     mq("Warum ist der Bruttobetrag kein Attribut?", ["Er wird aus dem Nettobetrag berechnet.", "Er ist zu groß.", "Er ist Text.", "Er ändert sich nie."], 0, "Was sich berechnen lässt, wird nicht doppelt gespeichert.")],
   reflexion: { q: "Woran erkennen Sie in einer Beschreibung, was ein Attribut wird und was eine Methode?", a: "Substantive, die eine Eigenschaft jedes Objekts beschreiben, werden Attribute. Tätigkeiten (Verben) werden Methoden." }
 }, LK("Die Lernenden modellieren die Klasse Rechnung aus den Anforderungen des Auftraggebers im UML-Klassendiagramm und legen das Klassengerüst in BlueJ an.",
-  ablaufK(true, "Erste Stunde der Reihe: Haupt-Lernsituation gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?",
+  ablaufK(true, "Erste Stunde der Reihe: Gesamthandlung gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?",
     "Klasse – Objekt – Attribut an den Rechnungen. Klassendiagramm gemeinsam an der Tafel entwickeln.", "Aufgaben 1–6. Aufgabe 4 am Rechner: Projekt wheresoft-rechnung anlegen und speichern – darauf baut die Reihe auf.",
     "Aufgabe 3 vorstellen (Klassendiagramm), Aufgabe 6 begründen lassen, Fehler der Stunde (Werte statt Attribute im Diagramm), Kernsatz, Blitzcheck, Exit-Ticket."),
   "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
