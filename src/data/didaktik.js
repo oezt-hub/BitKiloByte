@@ -1008,6 +1008,12 @@ window.DIDAKTIK = {
     "Wir schreiben eine main-Methode mit println.",
     "Wir schreiben eine main-Methode und geben mit `System.out.println` aus."
    ],
+   "fehler": {
+    "x": "Ein Teammitglied wollte das Brutto direkt in der Ausgabe ausrechnen. Das Programm zeigt „Brutto: 200.038.0“ statt „Brutto: 238.0“:",
+    "code": "double netto = 200.0;\ndouble steuer = netto * 0.19;\nSystem.out.println(\"Brutto: \" + netto + steuer);",
+    "q": "Warum erscheint 200.038.0? Wie muss die Zeile richtig lauten?",
+    "a": "Java liest die Zeile von links nach rechts. Nach dem Text `\"Brutto: \"` bedeutet `+` „anhängen“: Erst wird 200.0 als Text angehängt, dann 38.0. Java rechnet hier also nicht, sondern hängt die Zahlen aneinander. Richtig ist, die Rechnung in Klammern zu setzen: `System.out.println(\"Brutto: \" + (netto + steuer));`. Dann rechnet Java zuerst 200.0 + 38.0 = 238.0 und hängt erst das Ergebnis an."
+   },
    "kern": [
     "Das Programm startet in `main`. `println` zeigt Text und Werte an.",
     "Ein Programm startet in der main-Methode. `println` gibt aus: Text in Anführungszeichen, Variablen ohne. Den Bruttobetrag rechnet das Programm selbst: `netto * 1.19`.",

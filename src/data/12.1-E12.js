@@ -434,27 +434,47 @@ window.CONTENT["12.1-E12"] = {
       {
        "re": "import\\s+java\\.util\\.Scanner\\s*;",
        "ok": "Scanner importiert",
-       "bad": "import java.util.Scanner;"
+       "bad": "import java.util.Scanner;",
+       "tip": {
+        "e": "Der import für den Scanner fehlt. Er steht ganz oben, vor der Klasse.",
+        "s": "Der Scanner ist noch nicht importiert. Die import-Zeile steht ganz oben, vor der Klasse."
+       }
       },
       {
        "re": "\\bdo\\s*\\{",
        "ok": "do-Schleife",
-       "bad": "do { … }"
+       "bad": "do { … }",
+       "tip": {
+        "e": "Die Schleife für das Menü fehlt. Das Menü soll mindestens einmal kommen. Dafür gibt es die do-while-Schleife.",
+        "s": "Die Menüschleife fehlt. Das Menü soll mindestens einmal erscheinen. Dafür brauchen Sie eine Schleife mit der Prüfung am Ende."
+       }
       },
       {
        "re": "while\\s*\\(\\s*wahl\\s*!=\\s*0\\s*\\)\\s*;",
        "ok": "Fußbedingung mit Semikolon",
-       "bad": "while (wahl != 0);"
+       "bad": "while (wahl != 0);",
+       "tip": {
+        "e": "Die Bedingung am Ende der Menüschleife fehlt oder stimmt nicht. Das Menü läuft, bis jemand 0 wählt. Hinter der Bedingung steht ein Semikolon.",
+        "s": "Die Bedingung am Ende der Menüschleife fehlt oder passt nicht. Das Menü läuft, solange nicht 0 gewählt wurde. Vergessen Sie das Semikolon hinter der Bedingung nicht."
+       }
       },
       {
        "re": "while\\s*\\(\\s*gewicht\\s*<=\\s*0\\s*\\)\\s*\\{",
        "ok": "Eingabeprüfung mit while",
-       "bad": "while (gewicht <= 0) { … }"
+       "bad": "while (gewicht <= 0) { … }",
+       "tip": {
+        "e": "Die Prüfung der Eingabe fehlt. Ist das Gewicht 0 oder kleiner, fragt das Programm noch einmal.",
+        "s": "Die Eingabeprüfung fehlt. Solange das Gewicht 0 oder kleiner ist, fragt das Programm erneut nach."
+       }
       },
       {
        "re": "new\\s+Sendung\\s*\\(",
        "ok": "Sendung wird erzeugt",
-       "bad": "Sendung s = new Sendung(empfaenger, gewicht, \"S\");"
+       "bad": "Sendung s = new Sendung(empfaenger, gewicht, \"S\");",
+       "tip": {
+        "e": "Aus den Eingaben wird noch keine Sendung erzeugt.",
+        "s": "Aus den Eingaben wird noch kein Objekt der Klasse Sendung erzeugt."
+       }
       }
      ],
      "fb": [
@@ -735,27 +755,47 @@ window.CONTENT["12.1-E12"] = {
       {
        "re": "int\\s+anzahl\\s*=\\s*0\\s*;",
        "ok": "Zähler anzahl startet bei 0",
-       "bad": "int anzahl = 0; vor der Schleife"
+       "bad": "int anzahl = 0; vor der Schleife",
+       "tip": {
+        "e": "Der Zähler anzahl fehlt. Legen Sie ihn vor der Schleife an. Er ist eine ganze Zahl und beginnt bei 0.",
+        "s": "Der Zähler anzahl fehlt. Legen Sie ihn vor der Schleife als ganze Zahl mit dem Startwert 0 an."
+       }
       },
       {
        "re": "double\\s+summe\\s*=\\s*0(\\.0)?\\s*;",
        "ok": "summe startet bei 0",
-       "bad": "double summe = 0; vor der Schleife"
+       "bad": "double summe = 0; vor der Schleife",
+       "tip": {
+        "e": "Die Summe fehlt. Legen Sie sie vor der Schleife an. Sie ist eine Kommazahl und beginnt bei 0.",
+        "s": "Die Summe fehlt. Legen Sie sie vor der Schleife als Kommazahl mit dem Startwert 0 an."
+       }
       },
       {
        "re": "anzahl\\s*(\\+\\+|=\\s*anzahl\\s*\\+\\s*1|\\+=\\s*1)",
        "ok": "Zähler wird erhöht",
-       "bad": "anzahl++;"
+       "bad": "anzahl++;",
+       "tip": {
+        "e": "Der Zähler wird noch nicht größer. Nach jeder Sendung kommt 1 dazu.",
+        "s": "Der Zähler wird noch nicht erhöht. Nach jeder berechneten Sendung kommt 1 dazu."
+       }
       },
       {
        "re": "summe\\s*(=\\s*summe\\s*\\+|\\+=)\\s*\\w+\\.berechneKosten\\s*\\(\\s*\\)",
        "ok": "Kosten werden addiert",
-       "bad": "summe = summe + s.berechneKosten();"
+       "bad": "summe = summe + s.berechneKosten();",
+       "tip": {
+        "e": "Die Kosten werden noch nicht addiert. Nach jeder Sendung kommen ihre Kosten zur Summe dazu.",
+        "s": "Die Kosten werden noch nicht addiert. Nach jeder Sendung kommen ihre Kosten zur Summe dazu."
+       }
       },
       {
        "re": "Heute:",
        "ok": "Bilanz wird ausgegeben",
-       "bad": "System.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");"
+       "bad": "System.out.println(\"Heute: \" + anzahl + \" Sendungen, \" + summe + \" Euro\");",
+       "tip": {
+        "e": "Die Tagesbilanz fehlt noch. Nach der Schleife kommt eine Zeile wie im Beispiel der Aufgabe.",
+        "s": "Die Tagesbilanz wird noch nicht ausgegeben. Nach der Schleife erscheint eine Zeile wie im Beispiel der Aufgabe."
+       }
       }
      ],
      "fb": [
@@ -830,22 +870,38 @@ window.CONTENT["12.1-E12"] = {
       {
        "re": "int\\s+versuche\\s*=\\s*[01]\\s*;",
        "ok": "Zähler versuche",
-       "bad": "int versuche = 1;"
+       "bad": "int versuche = 1;",
+       "tip": {
+        "e": "Der Zähler versuche fehlt. Legen Sie ihn vor der Schleife an.",
+        "s": "Der Zähler versuche fehlt. Legen Sie ihn vor der Schleife als ganze Zahl an."
+       }
       },
       {
        "re": "while\\s*\\([^)]*gewicht\\s*<=\\s*0[^)]*&&[^)]*versuche|while\\s*\\([^)]*versuche[^)]*&&[^)]*gewicht\\s*<=\\s*0",
        "ok": "zwei Bedingungen mit &&",
-       "bad": "while (gewicht <= 0 && versuche < 3)"
+       "bad": "while (gewicht <= 0 && versuche < 3)",
+       "tip": {
+        "e": "Die Schleife prüft noch nicht beides. Sie läuft nur, solange die Eingabe falsch ist und noch Versuche übrig sind.",
+        "s": "Die Schleifenbedingung prüft noch nicht beides. Wiederholen Sie nur, solange die Eingabe ungültig ist und noch Versuche übrig sind."
+       }
       },
       {
        "re": "versuche\\s*(\\+\\+|=\\s*versuche\\s*\\+\\s*1|\\+=\\s*1)",
        "ok": "Zähler wird erhöht",
-       "bad": "versuche++;"
+       "bad": "versuche++;",
+       "tip": {
+        "e": "Der Zähler wird in der Schleife noch nicht größer.",
+        "s": "Der Zähler versuche wird in der Schleife noch nicht erhöht."
+       }
       },
       {
        "re": "Zu viele Fehlversuche",
        "ok": "Meldung",
-       "bad": "System.out.println(\"Zu viele Fehlversuche.\");"
+       "bad": "System.out.println(\"Zu viele Fehlversuche.\");",
+       "tip": {
+        "e": "Die Meldung nach drei Fehlversuchen fehlt noch. Den Text finden Sie in der Aufgabe.",
+        "s": "Nach drei ungültigen Eingaben fehlt noch die Meldung aus der Aufgabe."
+       }
       }
      ],
      "fb": [

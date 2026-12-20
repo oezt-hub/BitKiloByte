@@ -322,12 +322,20 @@ window.CONTENT["12.1-E18"] = {
       {
        "re": "public\\s+double\\s+berechneRabattProzent\\s*\\(\\s*\\)",
        "ok": "gleicher Methodenkopf",
-       "bad": "public double berechneRabattProzent()"
+       "bad": "public double berechneRabattProzent()",
+       "tip": {
+        "e": "Der Kopf muss genau so sein wie in Kunde. Die Methode ist öffentlich. Sie gibt eine Kommazahl zurück und bekommt nichts.",
+        "s": "Der Methodenkopf muss genau so lauten wie in der Oberklasse Kunde: öffentlich, Rückgabe als Kommazahl, keine Parameter."
+       }
       },
       {
        "re": "if\\s*\\(\\s*ersteBestellung\\s*\\)",
        "ok": "Regel für die erste Bestellung",
-       "bad": "if (ersteBestellung)"
+       "bad": "if (ersteBestellung)",
+       "tip": {
+        "e": "Die Regel für die erste Bestellung fehlt. Fragen Sie das Attribut ersteBestellung mit if ab.",
+        "s": "Die Regel für die erste Bestellung fehlt. Fragen Sie das Attribut ersteBestellung in einer Bedingung ab."
+       }
       }
      ]
     },
@@ -523,17 +531,29 @@ window.CONTENT["12.1-E18"] = {
       {
        "re": "ArrayList\\s*<\\s*Kunde\\s*>",
        "ok": "Liste vom Typ Kunde",
-       "bad": "ArrayList<Kunde> kunden"
+       "bad": "ArrayList<Kunde> kunden",
+       "tip": {
+        "e": "Die Liste fehlt oder hat den falschen Typ. Sie muss Kunden aufnehmen. Dann passen Firmen- und Privatkunden hinein.",
+        "s": "Die Liste fehlt oder hat den falschen Typ. Sie muss Kunden aufnehmen, damit Firmen- und Privatkunden hineinpassen."
+       }
       },
       {
        "re": "for\\s*\\(\\s*Kunde\\s+\\w+\\s*:",
        "ok": "for-each über Kunde",
-       "bad": "for (Kunde k : kunden)"
+       "bad": "for (Kunde k : kunden)",
+       "tip": {
+        "e": "Die for-each-Schleife über alle Kunden fehlt. Der Typ in der Schleife ist Kunde.",
+        "s": "Die for-each-Schleife über alle Kunden fehlt. Die Schleifenvariable hat den Typ der Oberklasse."
+       }
       },
       {
        "re": "berechnePreis\\s*\\(\\s*680",
        "ok": "Preis für 680",
-       "bad": "k.berechnePreis(680.0)"
+       "bad": "k.berechnePreis(680.0)",
+       "tip": {
+        "e": "Der Preis der Schulung wird noch nicht berechnet. Fragen Sie jeden Kunden nach seinem Preis für 680 Euro.",
+        "s": "Der Preis der Schulung wird noch nicht berechnet. Fragen Sie jeden Kunden nach seinem Preis für 680 Euro."
+       }
       }
      ],
      "out": "601 Café Morgenrot, Bonn\n   USt-IdNr.: DE123456789\n   Schulung Kassensystem: 659.6 Euro\n602 Lena Hoffmann, Köln\n   Schulung Kassensystem: 646.0 Euro\n603 Tim Weber, Bonn\n   Schulung Kassensystem: 680.0 Euro"

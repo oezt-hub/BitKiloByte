@@ -988,6 +988,7 @@
         var br = SB(id), pre = tr.id + ".";
         Object.keys(br.a).forEach(function (k) { if (k.indexOf(pre) === 0) delete br.a[k]; });
         delete br.c[tr.id]; delete br.h[tr.id]; delete br.sr[tr.id];
+        ["cf", "cs"].forEach(function (f) { if (br[f]) Object.keys(br[f]).forEach(function (k) { if (k.indexOf(pre) === 0) delete br[f][k]; }); }); // Stufen der Code-Prüfung (seit 20.12.2026)
         save(); rerenderTask(id, tr); refreshToc(id); break;
       case "selfrate":
         var b2 = SB(id); b2.sr[el.dataset.t] = el.dataset.v; if (el.dataset.v !== "noch falsch") b2.c[el.dataset.t] = 1; save(); rerenderTask(id, findTask(id, el.dataset.t)); refreshToc(id); break;
@@ -4770,16 +4771,29 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && (e.target.classList.contains("dd-card") || e.target.classList.contains("mk"))) { e.preventDefault(); e.target.click(); }
   });
 
-  /* Code prüfen: wie bisher, dazu fehlerspezifische Hinweise (it.fb) und Punkte */
+  /* Code prüfen: wie bisher, dazu fehlerspezifische Hinweise (it.fb) und Punkte.
+     Seit 20.12.2026 zweistufig: Fehlt eine Stelle, steht zuerst nur ein Hinweis ohne Code da (c.tip, aus tools/codetipps.js).
+     Die fertige Zeile (c.bad) erscheint erst, wenn dieselbe Stelle nach einer Änderung am Code beim nächsten Prüfen immer noch fehlt.
+     Gemerkt in SB(id).cf (Stufe je Prüfung: 1 = Hinweis, 2 = auch die Zeile) und SB(id).cs (Fingerabdruck des Codes beim letzten Prüfen).
+     Im Lehrkraft-Modus stehen Hinweis und Zeile sofort da. Prüfungen ohne tip zeigen ihren Text wie bisher. */
+  function codeSpur(s) { s = s.replace(/\s+/g, ""); var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function codeCheck(id, t, taskEl) {
     var items = visibleItems(t).filter(function (it) { return it.type === "code" && it.checks; });
     if (!items.length) return false;
-    var lines = [], all = true;
+    var b = SB(id), lines = [], all = true, nurTipp = false;
+    b.cf = b.cf || {}; b.cs = b.cs || {};
     items.forEach(function (it) {
-      var src = (SB(id).a[aKey(t, it)] || "").replace(/\/\/[^\n]*/g, "");
-      it.checks.forEach(function (c) {
+      var ak = aKey(t, it), src = (b.a[ak] || "").replace(/\/\/[^\n]*/g, ""), spur = codeSpur(src), geaendert = b.cs[ak] !== spur;
+      b.cs[ak] = spur;
+      it.checks.forEach(function (c, ci) {
         var ok = new RegExp(c.re, "m").test(src); if (c.not) ok = !ok; if (!ok) all = false;
-        lines.push((ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(ok ? c.ok : c.bad));
+        if (ok || !c.tip) { lines.push((ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(ok ? c.ok : c.bad)); return; }
+        var k = ak + "#" + ci, st = b.cf[k] || 0;
+        st = !st ? 1 : st === 1 && geaendert ? 2 : st;
+        b.cf[k] = st;
+        lines.push('<span class="bad">✗</span> ' + esc(pick(c.tip)));
+        if (st > 1 || teacher()) lines.push('<span class="fbk">  → ' + esc("Genauer: " + c.bad) + "</span>");
+        else nurTipp = true;
       });
       var open = (src.match(/{/g) || []).length, close = (src.match(/}/g) || []).length;
       if (open !== close) { all = false; lines.push('<span class="bad">✗</span> ' + esc("Klammern: " + open + " öffnende und " + close + " schließende geschweifte Klammern.")); }
@@ -4789,7 +4803,8 @@
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "$ javac + code-check" : "$ code-check (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
-      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>') + "</div>";
+      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
+      (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
   }

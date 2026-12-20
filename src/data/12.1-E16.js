@@ -441,22 +441,38 @@ window.CONTENT["12.1-E16"] = {
       {
        "re": "public\\s+Artikel\\s+suche\\s*\\(\\s*int\\s+\\w+\\s*\\)",
        "ok": "suche liefert einen Artikel",
-       "bad": "public Artikel suche(int artikelnr)"
+       "bad": "public Artikel suche(int artikelnr)",
+       "tip": {
+        "e": "Der Kopf von suche stimmt noch nicht. Die Methode gibt einen Artikel zurück. Sie bekommt die Artikelnummer als ganze Zahl.",
+        "s": "Der Kopf von suche passt noch nicht. Die Methode liefert einen Artikel und bekommt die Artikelnummer als ganze Zahl."
+       }
       },
       {
        "re": "return\\s+null\\s*;",
        "ok": "return null, wenn nichts gefunden",
-       "bad": "return null; nach der Schleife"
+       "bad": "return null; nach der Schleife",
+       "tip": {
+        "e": "Es fehlt der Fall „nichts gefunden“. Passt nach der Schleife kein Artikel, gibt suche null zurück.",
+        "s": "Es fehlt der Fall „nichts gefunden“. Steht nach der Schleife fest, dass kein Artikel passt, liefert suche null."
+       }
       },
       {
        "re": "public\\s+void\\s+auslagern\\s*\\(\\s*int\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
        "ok": "auslagern mit Nummer und Menge",
-       "bad": "public void auslagern(int artikelnr, int menge)"
+       "bad": "public void auslagern(int artikelnr, int menge)",
+       "tip": {
+        "e": "Der Kopf von auslagern stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt Nummer und Menge als ganze Zahlen.",
+        "s": "Der Kopf von auslagern passt noch nicht. Die Methode gibt nichts zurück und bekommt Artikelnummer und Menge als ganze Zahlen."
+       }
       },
       {
        "re": "!=\\s*null",
        "ok": "Prüfung auf null",
-       "bad": "if (a != null)"
+       "bad": "if (a != null)",
+       "tip": {
+        "e": "auslagern prüft noch nicht, ob suche einen Artikel gefunden hat.",
+        "s": "auslagern prüft noch nicht, ob suche überhaupt einen Artikel gefunden hat."
+       }
       }
      ],
      "fb": [
@@ -752,22 +768,38 @@ window.CONTENT["12.1-E16"] = {
       {
        "re": "public\\s+void\\s+knappeVonLieferant\\s*\\(\\s*String\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public void knappeVonLieferant(String firma)"
+       "bad": "public void knappeVonLieferant(String firma)",
+       "tip": {
+        "e": "Der Kopf von knappeVonLieferant stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt den Namen der Firma als Text.",
+        "s": "Der Kopf von knappeVonLieferant passt noch nicht. Die Methode gibt nichts zurück und bekommt den Namen der Firma als Text."
+       }
       },
       {
        "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
        "ok": "for-each über die Artikel",
-       "bad": "for (Artikel a : artikelListe)"
+       "bad": "for (Artikel a : artikelListe)",
+       "tip": {
+        "e": "Die for-each-Schleife über alle Artikel fehlt oder stimmt nicht.",
+        "s": "Die for-each-Schleife über alle Artikel der Liste fehlt oder passt nicht."
+       }
       },
       {
        "re": "\\.istKnapp\\s*\\(\\s*\\)",
        "ok": "nur knappe Artikel",
-       "bad": "a.istKnapp()"
+       "bad": "a.istKnapp()",
+       "tip": {
+        "e": "Es werden noch nicht nur die knappen Artikel ausgewählt. Fragen Sie jeden Artikel, ob er knapp ist.",
+        "s": "Es werden noch nicht nur die knappen Artikel ausgewählt. Fragen Sie jeden Artikel, ob er knapp ist."
+       }
       },
       {
        "re": "getLieferant\\s*\\(\\s*\\)\\s*\\.\\s*getFirma\\s*\\(\\s*\\)\\s*\\.\\s*equals\\s*\\(",
        "ok": "Firma mit equals verglichen",
-       "bad": "a.getLieferant().getFirma().equals(firma)"
+       "bad": "a.getLieferant().getFirma().equals(firma)",
+       "tip": {
+        "e": "Die Firma wird noch nicht richtig verglichen. Fragen Sie den Artikel nach dem Lieferanten und den Lieferanten nach der Firma. Vergleichen Sie mit equals.",
+        "s": "Die Firma wird noch nicht richtig verglichen. Fragen Sie den Artikel nach seinem Lieferanten, den Lieferanten nach der Firma, und vergleichen Sie mit equals."
+       }
       }
      ],
      "fb": [
@@ -852,22 +884,38 @@ window.CONTENT["12.1-E16"] = {
       {
        "re": "public\\s+void\\s+entfernen\\s*\\(\\s*int\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public void entfernen(int artikelnr)"
+       "bad": "public void entfernen(int artikelnr)",
+       "tip": {
+        "e": "Der Kopf von entfernen stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt die Artikelnummer als ganze Zahl.",
+        "s": "Der Kopf von entfernen passt noch nicht. Die Methode gibt nichts zurück und bekommt die Artikelnummer als ganze Zahl."
+       }
       },
       {
        "re": "suche\\s*\\(\\s*\\w+\\s*\\)",
        "ok": "nutzt suche",
-       "bad": "Artikel a = suche(artikelnr);"
+       "bad": "Artikel a = suche(artikelnr);",
+       "tip": {
+        "e": "entfernen nutzt suche noch nicht. Lassen Sie suche den Artikel zur Nummer finden.",
+        "s": "entfernen nutzt suche noch nicht. Lassen Sie suche den Artikel zur Nummer finden, wie bei auslagern."
+       }
       },
       {
        "re": "\\w+\\.remove\\s*\\(\\s*\\w+\\s*\\)",
        "ok": "aus der Liste entfernt",
-       "bad": "artikelListe.remove(a);"
+       "bad": "artikelListe.remove(a);",
+       "tip": {
+        "e": "Der Artikel wird noch nicht aus der Liste entfernt. Die ArrayList hat dafür eine eigene Methode.",
+        "s": "Der gefundene Artikel wird noch nicht aus der Liste entfernt. Die ArrayList hat dafür eine eigene Methode."
+       }
       },
       {
        "re": "!=\\s*null|==\\s*null",
        "ok": "Prüfung auf null",
-       "bad": "if (a != null)"
+       "bad": "if (a != null)",
+       "tip": {
+        "e": "entfernen prüft noch nicht, ob suche einen Artikel gefunden hat. Bei einer unbekannten Nummer kommt eine Meldung.",
+        "s": "entfernen prüft noch nicht, ob suche einen Artikel gefunden hat. Für eine unbekannte Nummer soll eine Meldung erscheinen."
+       }
       }
      ],
      "fb": [
@@ -935,22 +983,38 @@ window.CONTENT["12.1-E16"] = {
       {
        "re": "public\\s+void\\s+hinzufuegen\\s*\\(\\s*Artikel\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf unverändert",
-       "bad": "public void hinzufuegen(Artikel a)"
+       "bad": "public void hinzufuegen(Artikel a)",
+       "tip": {
+        "e": "Der Kopf von hinzufuegen soll so bleiben, wie er war. Die Methode gibt nichts zurück. Sie bekommt einen Artikel.",
+        "s": "Der Kopf von hinzufuegen soll unverändert bleiben: Die Methode gibt nichts zurück und bekommt einen Artikel."
+       }
       },
       {
        "re": "suche\\s*\\(\\s*\\w+\\.getArtikelnr\\s*\\(\\s*\\)\\s*\\)",
        "ok": "sucht die Nummer des neuen Artikels",
-       "bad": "suche(a.getArtikelnr())"
+       "bad": "suche(a.getArtikelnr())",
+       "tip": {
+        "e": "hinzufuegen sucht die Nummer des neuen Artikels noch nicht. Geben Sie suche die Nummer des neuen Artikels.",
+        "s": "hinzufuegen sucht die Nummer des neuen Artikels noch nicht. Geben Sie suche die Artikelnummer des neuen Artikels mit."
+       }
       },
       {
        "re": "==\\s*null|!=\\s*null",
        "ok": "Prüfung auf null",
-       "bad": "if (suche(a.getArtikelnr()) == null)"
+       "bad": "if (suche(a.getArtikelnr()) == null)",
+       "tip": {
+        "e": "Es fehlt die Prüfung, ob suche nichts gefunden hat. Nur dann ist die Nummer noch frei.",
+        "s": "Es fehlt die Prüfung, ob suche nichts gefunden hat. Nur dann ist die Nummer noch frei."
+       }
       },
       {
        "re": "\\.add\\s*\\(\\s*\\w+\\s*\\)",
        "ok": "nur dann hinzufügen",
-       "bad": "artikelListe.add(a);"
+       "bad": "artikelListe.add(a);",
+       "tip": {
+        "e": "Der Artikel kommt noch nicht in die Liste, wenn die Nummer frei ist.",
+        "s": "Der Artikel wird noch nicht in die Liste aufgenommen, wenn die Nummer frei ist."
+       }
       }
      ],
      "fb": [

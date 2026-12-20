@@ -528,22 +528,38 @@ window.CONTENT["12.1-E13"] = {
       {
        "re": "private\\s+Lieferant\\s+lieferant\\s*;",
        "ok": "Attribut vom Typ Lieferant",
-       "bad": "private Lieferant lieferant;"
+       "bad": "private Lieferant lieferant;",
+       "tip": {
+        "e": "Das Attribut für den Lieferanten fehlt. Sein Typ ist die Klasse Lieferant.",
+        "s": "Das Attribut für den Lieferanten fehlt. Es ist privat, und sein Datentyp ist die Klasse Lieferant."
+       }
       },
       {
        "re": "public\\s+Artikel\\s*\\(\\s*int\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*,\\s*Lieferant\\s+\\w+\\s*\\)",
        "ok": "Konstruktor mit Lieferant",
-       "bad": "public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)"
+       "bad": "public Artikel(int artikelnr, String bezeichnung, int bestand, Lieferant lieferant)",
+       "tip": {
+        "e": "Der Konstruktor stimmt noch nicht. Er bekommt vier Werte: Nummer, Bezeichnung, Bestand und als Letztes den Lieferanten.",
+        "s": "Der Konstruktor passt noch nicht. Er bekommt vier Werte: Artikelnummer, Bezeichnung, Bestand und als vierten das Lieferant-Objekt."
+       }
       },
       {
        "re": "this\\.lieferant\\s*=\\s*lieferant\\s*;",
        "ok": "Lieferant gespeichert",
-       "bad": "this.lieferant = lieferant;"
+       "bad": "this.lieferant = lieferant;",
+       "tip": {
+        "e": "Der Konstruktor speichert den Lieferanten noch nicht im Attribut.",
+        "s": "Der Konstruktor speichert den Lieferanten noch nicht im Attribut. Gehen Sie vor wie bei den anderen Attributen."
+       }
       },
       {
        "re": "lieferant\\.getFirma\\s*\\(\\s*\\)",
        "ok": "anzeigen() fragt den Lieferanten",
-       "bad": "lieferant.getFirma() in anzeigen()"
+       "bad": "lieferant.getFirma() in anzeigen()",
+       "tip": {
+        "e": "anzeigen zeigt den Lieferanten noch nicht. Fragen Sie das Lieferant-Objekt mit seinem Getter nach der Firma.",
+        "s": "anzeigen zeigt den Lieferanten noch nicht. Fragen Sie das Lieferant-Objekt über seinen Getter nach der Firma."
+       }
       }
      ],
      "fb": [

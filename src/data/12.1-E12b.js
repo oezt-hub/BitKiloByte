@@ -374,17 +374,29 @@ window.CONTENT["12.1-E12b"] = {
       {
        "re": "public\\s+void\\s+druckeEtiketten\\s*\\(\\s*int\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf mit Parameter",
-       "bad": "public void druckeEtiketten(int anzahl)"
+       "bad": "public void druckeEtiketten(int anzahl)",
+       "tip": {
+        "e": "Der Kopf von druckeEtiketten stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt die Anzahl der Pakete als ganze Zahl.",
+        "s": "Der Kopf von druckeEtiketten passt noch nicht. Die Methode gibt nichts zurück und bekommt die Anzahl der Pakete als ganze Zahl."
+       }
       },
       {
        "re": "for\\s*\\(\\s*int\\s+i\\s*=\\s*1\\s*;\\s*i\\s*<=\\s*anzahl\\s*;\\s*i\\+\\+\\s*\\)",
        "ok": "for-Kopf richtig",
-       "bad": "for (int i = 1; i <= anzahl; i++)"
+       "bad": "for (int i = 1; i <= anzahl; i++)",
+       "tip": {
+        "e": "Der Kopf der for-Schleife stimmt noch nicht. Der Zähler i läuft von 1 bis anzahl. Auch anzahl selbst gehört dazu.",
+        "s": "Der Kopf der for-Schleife passt noch nicht. Die Zählvariable i läuft von 1 bis einschließlich anzahl."
+       }
       },
       {
        "re": "println\\s*\\(\\s*\"Paket \"\\s*\\+\\s*i",
        "ok": "Ausgabe mit Zähler",
-       "bad": "System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);"
+       "bad": "System.out.println(\"Paket \" + i + \" von \" + anzahl + \" – \" + empfaenger);",
+       "tip": {
+        "e": "Die Ausgabe stimmt noch nicht. Jede Zeile beginnt mit dem Wort Paket und der Nummer aus dem Zähler.",
+        "s": "Die Ausgabe passt noch nicht. Jede Zeile beginnt mit dem Wort Paket und der Nummer aus der Zählvariablen."
+       }
       }
      ],
      "fb": [
@@ -651,22 +663,38 @@ window.CONTENT["12.1-E12b"] = {
       {
        "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1\\s*;\\s*\\w+\\s*<=\\s*12\\s*;\\s*\\w+\\+\\+\\s*\\)",
        "ok": "for von 1 bis 12",
-       "bad": "for (int kg = 1; kg <= 12; kg++)"
+       "bad": "for (int kg = 1; kg <= 12; kg++)",
+       "tip": {
+        "e": "Die Schleife fehlt oder läuft nicht von 1 bis 12. Auch 12 gehört dazu.",
+        "s": "Die Schleife fehlt oder läuft nicht von 1 bis einschließlich 12."
+       }
       },
       {
        "re": "new\\s+Sendung\\s*\\(\\s*\"[^\"]*\"\\s*,\\s*\\w+\\s*,\\s*\"S\"\\s*\\)",
        "ok": "Sendung im Rumpf mit dem Zähler erzeugt",
-       "bad": "Sendung s = new Sendung(\"Test\", kg, \"S\");"
+       "bad": "Sendung s = new Sendung(\"Test\", kg, \"S\");",
+       "tip": {
+        "e": "In der Schleife wird noch keine Sendung erzeugt. Nehmen Sie den Zähler als Gewicht und die Versandart Standard.",
+        "s": "Im Schleifenrumpf wird noch keine Sendung mit dem aktuellen Gewicht erzeugt. Nehmen Sie die Zählvariable als Gewicht und den Standardversand."
+       }
       },
       {
        "re": "\\.berechneKosten\\s*\\(\\s*\\)",
        "ok": "Kosten berechnet",
-       "bad": "s.berechneKosten()"
+       "bad": "s.berechneKosten()",
+       "tip": {
+        "e": "Die Kosten der Sendung werden noch nicht berechnet.",
+        "s": "Die Kosten der Sendung werden noch nicht berechnet. Fragen Sie die Sendung danach."
+       }
       },
       {
        "re": "\" kg: \"",
        "ok": "Ausgabeformat",
-       "bad": "System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");"
+       "bad": "System.out.println(kg + \" kg: \" + s.berechneKosten() + \" Euro\");",
+       "tip": {
+        "e": "Die Ausgabe stimmt noch nicht. Jede Zeile sieht so aus wie in der Aufgabe: Gewicht, kg, Doppelpunkt, Preis, Euro.",
+        "s": "Das Ausgabeformat passt noch nicht. Jede Zeile sieht aus wie in der Aufgabe: Gewicht, kg, Doppelpunkt, Preis, Euro."
+       }
       }
      ],
      "fb": [
@@ -745,7 +773,11 @@ window.CONTENT["12.1-E12b"] = {
       {
        "re": "public\\s+int\\s+berechnePaketanzahl\\s*\\(\\s*\\)",
        "ok": "Methodenkopf mit int",
-       "bad": "public int berechnePaketanzahl()"
+       "bad": "public int berechnePaketanzahl()",
+       "tip": {
+        "e": "Der Kopf von berechnePaketanzahl stimmt noch nicht. Die Methode gibt eine ganze Zahl zurück. Sie bekommt nichts.",
+        "s": "Der Kopf von berechnePaketanzahl passt noch nicht. Die Methode gibt eine ganze Zahl zurück und hat keine Parameter."
+       }
       },
       {
        "re": "while\\s*\\(|for\\s*\\(",
@@ -760,7 +792,11 @@ window.CONTENT["12.1-E12b"] = {
       {
        "re": "return\\s+\\w+\\s*;",
        "ok": "Ergebnis zurückgeben",
-       "bad": "return pakete;"
+       "bad": "return pakete;",
+       "tip": {
+        "e": "Die Methode gibt die gezählten Pakete noch nicht zurück.",
+        "s": "Am Ende gibt die Methode die gezählten Pakete noch nicht zurück."
+       }
       }
      ],
      "fb": [

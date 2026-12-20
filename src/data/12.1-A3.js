@@ -513,17 +513,29 @@ window.CONTENT["12.1-A3"] = {
       {
        "re": "private\\s+boolean\\s+insel\\s*;",
        "ok": "Attribut insel",
-       "bad": "private boolean insel;"
+       "bad": "private boolean insel;",
+       "tip": {
+        "e": "Es fehlt das Attribut insel. Es speichert nur ja oder nein, also true oder false.",
+        "s": "Das Attribut insel fehlt. Es ist privat und speichert nur ja oder nein."
+       }
       },
       {
        "re": "if\\s*\\(\\s*insel\\b",
        "ok": "Prüfung auf insel",
-       "bad": "if (insel && !art.equals(\"A\"))"
+       "bad": "if (insel && !art.equals(\"A\"))",
+       "tip": {
+        "e": "Der Zuschlag hängt noch nicht von insel ab. Prüfen Sie mit if: Geht die Sendung auf eine Insel? Bei Abholung gibt es keinen Zuschlag.",
+        "s": "Der Zuschlag hängt noch nicht von insel ab. Prüfen Sie in einer Bedingung, ob die Sendung auf eine Insel geht und keine Abholung ist."
+       }
       },
       {
        "re": "kosten\\s*(=\\s*kosten\\s*\\+|\\+=)\\s*15",
        "ok": "Zuschlag 15 Euro",
-       "bad": "kosten = kosten + 15;"
+       "bad": "kosten = kosten + 15;",
+       "tip": {
+        "e": "Zählen Sie die 15 Euro zu den Kosten dazu.",
+        "s": "Die 15 Euro Zuschlag werden noch nicht zu den Kosten addiert."
+       }
       }
      ],
      "fb": [

@@ -566,22 +566,38 @@ window.CONTENT["12.1-E07"] = {
       {
        "re": "public\\s+class\\s+Bonuskonto\\b",
        "ok": "Klasse Bonuskonto",
-       "bad": "Klassenkopf: public class Bonuskonto"
+       "bad": "Klassenkopf: public class Bonuskonto",
+       "tip": {
+        "e": "Der Kopf der Klasse stimmt noch nicht. Die Klasse ist öffentlich. Sie heißt Bonuskonto.",
+        "s": "Der Klassenkopf fehlt oder passt nicht. Die Klasse ist öffentlich und heißt genau Bonuskonto."
+       }
       },
       {
        "re": "public\\s+Bonuskonto\\s*\\(\\s*String\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
        "ok": "Konstruktor richtig",
-       "bad": "Konstruktor: public Bonuskonto(String kunde, int punkte)"
+       "bad": "Konstruktor: public Bonuskonto(String kunde, int punkte)",
+       "tip": {
+        "e": "Der Konstruktor stimmt noch nicht. Er heißt wie die Klasse. Er bekommt erst den Kunden als Text, dann die Punkte als ganze Zahl.",
+        "s": "Der Konstruktor passt noch nicht. Er heißt wie die Klasse und bekommt zuerst den Kunden als Text, dann die Punkte als ganze Zahl."
+       }
       },
       {
        "re": "public\\s+void\\s+anzeigen\\s*\\(\\s*\\)",
        "ok": "Methode anzeigen()",
-       "bad": "Methodenkopf: public void anzeigen()"
+       "bad": "Methodenkopf: public void anzeigen()",
+       "tip": {
+        "e": "Die Methode anzeigen fehlt oder ihr Kopf stimmt nicht. Sie ist öffentlich. Sie gibt nichts zurück und bekommt nichts.",
+        "s": "Die Methode anzeigen fehlt oder ihr Kopf passt nicht. Sie ist öffentlich, gibt nichts zurück und hat keine Parameter."
+       }
       },
       {
        "re": "println\\s*\\(\\s*kunde\\s*\\+",
        "ok": "Ausgabe beginnt mit dem Kunden",
-       "bad": "Ausgabe: kunde + \": \" + punkte + \" Punkte\""
+       "bad": "Ausgabe: kunde + \": \" + punkte + \" Punkte\"",
+       "tip": {
+        "e": "Die Ausgabe soll mit dem Kunden beginnen. Dann kommen ein Doppelpunkt, die Punkte und das Wort Punkte.",
+        "s": "Die Ausgabe in anzeigen beginnt noch nicht mit dem Kunden. Danach folgen ein Doppelpunkt, die Punktzahl und das Wort Punkte."
+       }
       }
      ],
      "fb": [
@@ -754,12 +770,20 @@ window.CONTENT["12.1-E07"] = {
       {
        "re": "\\w+\\.willkommensbonusGeben\\s*\\(\\s*\\)\\s*;",
        "ok": "Bonus am Objekt gebucht",
-       "bad": "Aufruf: k3.willkommensbonusGeben();"
+       "bad": "Aufruf: k3.willkommensbonusGeben();",
+       "tip": {
+        "e": "Der Bonus wird noch nicht gebucht. Rufen Sie die Methode für den Bonus am richtigen Konto auf.",
+        "s": "Der Willkommensbonus wird noch nicht gebucht. Rufen Sie die Methode an dem Konto auf, das den Bonus bekommen soll."
+       }
       },
       {
        "re": "\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;",
        "ok": "drei Konten angezeigt",
-       "bad": "Jedes Konto ruft anzeigen() auf: k1.anzeigen(); …"
+       "bad": "Jedes Konto ruft anzeigen() auf: k1.anzeigen(); …",
+       "tip": {
+        "e": "Noch nicht alle drei Konten werden angezeigt. Jedes Konto braucht einen Aufruf von anzeigen.",
+        "s": "Es werden noch nicht alle drei Konten angezeigt. Rufen Sie anzeigen an jedem Konto einmal auf."
+       }
       }
      ],
      "fb": [
@@ -904,12 +928,20 @@ window.CONTENT["12.1-E07"] = {
       {
        "re": "public\\s+void\\s+anzeigenKurz\\s*\\(\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public void anzeigenKurz()"
+       "bad": "public void anzeigenKurz()",
+       "tip": {
+        "e": "Die Methode anzeigenKurz fehlt oder ihr Kopf stimmt nicht. Sie ist öffentlich. Sie gibt nichts zurück und bekommt nichts.",
+        "s": "Die Methode anzeigenKurz fehlt oder ihr Kopf passt nicht. Sie ist öffentlich, gibt nichts zurück und hat keine Parameter."
+       }
       },
       {
        "re": "println\\s*\\(\\s*punkte\\s*\\+\\s*\" P\\.\"\\s*\\)",
        "ok": "Ausgabe richtig",
-       "bad": "System.out.println(punkte + \" P.\");"
+       "bad": "System.out.println(punkte + \" P.\");",
+       "tip": {
+        "e": "Die Ausgabe stimmt noch nicht. Sie zeigt nur die Punkte und dahinter ein Leerzeichen und P. mit Punkt, zum Beispiel 340 P.",
+        "s": "Die Ausgabe passt noch nicht. Sie zeigt nur die Punktzahl, dahinter ein Leerzeichen und P. mit Punkt, zum Beispiel 340 P."
+       }
       }
      ],
      "fb": [],
