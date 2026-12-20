@@ -632,22 +632,38 @@ window.CONTENT["12.1-E21"] = {
       {
        "re": "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*0\\s*;\\s*\\w+\\s*<\\s*ausgaenge\\.length",
        "ok": "Schleife über alle Tage",
-       "bad": "for (int i = 0; i < ausgaenge.length; i++)"
+       "bad": "for (int i = 0; i < ausgaenge.length; i++)",
+       "tip": {
+        "e": "Die Schleife über alle Tage fehlt oder stimmt nicht. Sie beginnt bei 0. Sie läuft, solange der Zähler kleiner als die Länge des Arrays ist.",
+        "s": "Die Schleife über alle Tage fehlt oder passt nicht. Sie beginnt beim Index 0 und läuft, solange der Index kleiner als die Länge des Arrays ist."
+       }
       },
       {
        "re": "\\w+\\s*=\\s*\\w+\\s*\\+\\s*ausgaenge\\s*\\[|\\+=\\s*ausgaenge\\s*\\[",
        "ok": "Summe gebildet",
-       "bad": "summe = summe + ausgaenge[i];"
+       "bad": "summe = summe + ausgaenge[i];",
+       "tip": {
+        "e": "Die Werte werden noch nicht addiert. In jeder Runde kommt der Wert des Tages zur Summe dazu.",
+        "s": "Die Werte werden noch nicht addiert. In jedem Durchlauf kommt der Wert des Tages zur Summe dazu."
+       }
       },
       {
        "re": "max\\s*=\\s*ausgaenge\\s*\\[\\s*0\\s*\\]",
        "ok": "Maximum beginnt beim ersten Wert",
-       "bad": "int max = ausgaenge[0];"
+       "bad": "int max = ausgaenge[0];",
+       "tip": {
+        "e": "Das Maximum beginnt noch nicht beim ersten Wert im Array.",
+        "s": "Das Maximum beginnt noch nicht beim ersten Wert des Arrays. So stimmt es auch, wenn alle Werte klein sind."
+       }
       },
       {
        "re": ">\\s*10\\b",
        "ok": "Tage über 10 gezählt",
-       "bad": "if (ausgaenge[i] > 10)"
+       "bad": "if (ausgaenge[i] > 10)",
+       "tip": {
+        "e": "Die Tage mit mehr als 10 Stück werden noch nicht gezählt. Prüfen Sie in der Schleife jeden Tag.",
+        "s": "Die Tage mit mehr als 10 Stück werden noch nicht gezählt. Prüfen Sie in der Schleife jeden Tageswert."
+       }
       }
      ],
      "fb": [
@@ -736,12 +752,20 @@ window.CONTENT["12.1-E21"] = {
       {
        "re": "\\w+\\s*\\[\\s*[0-2]\\s*\\]\\s*=\\s*new\\s+Artikel",
        "ok": "Artikel eingetragen",
-       "bad": "liste[0] = new Artikel(…);"
+       "bad": "liste[0] = new Artikel(…);",
+       "tip": {
+        "e": "Die Artikel stehen noch nicht im Array. Jeder Platz bekommt mit new einen eigenen Artikel.",
+        "s": "Die Artikel werden noch nicht in das Array eingetragen. Jeder Platz bekommt mit new einen eigenen Artikel."
+       }
       },
       {
        "re": "\\w+\\s*\\[\\s*\\w+\\s*\\]\\.istKnapp\\s*\\(\\s*\\)",
        "ok": "nur knappe Artikel",
-       "bad": "if (liste[i].istKnapp())"
+       "bad": "if (liste[i].istKnapp())",
+       "tip": {
+        "e": "Die Schleife fragt die Artikel im Array noch nicht, ob sie knapp sind.",
+        "s": "Die Schleife fragt die Artikel im Array noch nicht, ob sie knapp sind. Nutzen Sie dafür istKnapp."
+       }
       }
      ],
      "fb": [

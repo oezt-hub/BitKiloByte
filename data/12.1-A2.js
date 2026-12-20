@@ -456,22 +456,38 @@ window.CONTENT["12.1-A2"] = {
       {
        "re": "public\\s+String\\s+getStufe\\s*\\(\\s*\\)",
        "ok": "Methodenkopf mit String",
-       "bad": "public String getStufe()"
+       "bad": "public String getStufe()",
+       "tip": {
+        "e": "Der Kopf der Methode stimmt noch nicht. Die Methode heißt getStufe. Sie gibt einen Text zurück.",
+        "s": "Der Methodenkopf passt noch nicht. Die Methode ist öffentlich, heißt getStufe, hat keine Parameter und gibt einen Text zurück."
+       }
       },
       {
        "re": "punkte\\s*>=\\s*1000",
        "ok": "Grenze 1000 mit >=",
-       "bad": "if (punkte >= 1000)"
+       "bad": "if (punkte >= 1000)",
+       "tip": {
+        "e": "Prüfen Sie: Hat das Konto 1000 Punkte oder mehr? Auch genau 1000 Punkte sind schon „Gold“.",
+        "s": "Die Grenze fehlt oder passt nicht. Prüfen Sie, ob das Konto mindestens 1000 Punkte hat. Genau 1000 Punkte sind schon „Gold“."
+       }
       },
       {
        "re": "return\\s+\"Gold\"",
        "ok": "liefert Gold",
-       "bad": "return \"Gold\";"
+       "bad": "return \"Gold\";",
+       "tip": {
+        "e": "Ab 1000 Punkten soll die Methode den Text Gold zurückgeben. Das fehlt noch.",
+        "s": "Für Konten ab der Grenze gibt die Methode den Text Gold noch nicht zurück."
+       }
       },
       {
        "re": "return\\s+\"Basis\"",
        "ok": "liefert Basis",
-       "bad": "return \"Basis\";"
+       "bad": "return \"Basis\";",
+       "tip": {
+        "e": "In allen anderen Fällen soll die Methode den Text Basis zurückgeben. Das fehlt noch.",
+        "s": "Für alle anderen Konten gibt die Methode den Text Basis noch nicht zurück."
+       }
       }
      ],
      "fb": [

@@ -346,17 +346,29 @@ window.CONTENT["12.1-E17"] = {
       {
        "re": "class\\s+Privatkunde\\s+extends\\s+Kunde",
        "ok": "extends Kunde",
-       "bad": "public class Privatkunde extends Kunde"
+       "bad": "public class Privatkunde extends Kunde",
+       "tip": {
+        "e": "Der Kopf der Klasse stimmt noch nicht. Privatkunde erbt von Kunde, genau wie Firmenkunde.",
+        "s": "Der Klassenkopf passt noch nicht. Privatkunde erbt von Kunde, genau wie Firmenkunde."
+       }
       },
       {
        "re": "super\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*,\\s*\\w+\\s*\\)\\s*;",
        "ok": "super(…) mit drei Werten",
-       "bad": "super(kundennr, name, ort);"
+       "bad": "super(kundennr, name, ort);",
+       "tip": {
+        "e": "Der Konstruktor gibt die drei gemeinsamen Werte noch nicht an Kunde weiter. Schauen Sie in Firmenkunde nach.",
+        "s": "Der Konstruktor gibt die drei gemeinsamen Werte noch nicht an die Oberklasse weiter. Schauen Sie in Firmenkunde nach, wie das geht."
+       }
       },
       {
        "re": "private\\s+boolean\\s+ersteBestellung",
        "ok": "eigenes Attribut",
-       "bad": "private boolean ersteBestellung;"
+       "bad": "private boolean ersteBestellung;",
+       "tip": {
+        "e": "Das eigene Attribut ersteBestellung fehlt. Es ist privat. Es speichert nur ja oder nein.",
+        "s": "Das eigene Attribut ersteBestellung fehlt. Es ist privat und speichert nur ja oder nein."
+       }
       }
      ]
     },
@@ -584,7 +596,11 @@ window.CONTENT["12.1-E17"] = {
       {
        "re": "new\\s+Firmenkunde\\s*\\(",
        "ok": "Firmenkunde erzeugt",
-       "bad": "new Firmenkunde(…)"
+       "bad": "new Firmenkunde(…)",
+       "tip": {
+        "e": "Der Firmenkunde 601 wird noch nicht erzeugt.",
+        "s": "Der Firmenkunde 601 wird noch nicht erzeugt. Die Daten stehen in der Aufgabe und im Material."
+       }
       },
       {
        "re": "new\\s+Privatkunde\\s*\\([\\s\\S]*new\\s+Privatkunde\\s*\\(",

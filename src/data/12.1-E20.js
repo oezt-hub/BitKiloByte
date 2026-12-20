@@ -232,17 +232,29 @@ window.CONTENT["12.1-E20"] = {
       {
        "re": "import\\s+javax\\.swing\\.JOptionPane\\s*;",
        "ok": "import",
-       "bad": "import javax.swing.JOptionPane;"
+       "bad": "import javax.swing.JOptionPane;",
+       "tip": {
+        "e": "Der import für die Fenster fehlt. Er steht ganz oben, vor der Klasse.",
+        "s": "Der import für die Fenster fehlt. Die import-Zeile steht ganz oben, vor der Klasse."
+       }
       },
       {
        "re": "showInputDialog\\s*\\(",
        "ok": "Eingabefenster",
-       "bad": "JOptionPane.showInputDialog(\"Ihr Name?\")"
+       "bad": "JOptionPane.showInputDialog(\"Ihr Name?\")",
+       "tip": {
+        "e": "Das Fenster, das nach dem Namen fragt, fehlt noch.",
+        "s": "Das Eingabefenster, das nach dem Namen fragt, fehlt noch."
+       }
       },
       {
        "re": "showMessageDialog\\s*\\(\\s*null",
        "ok": "Meldungsfenster",
-       "bad": "JOptionPane.showMessageDialog(null, …)"
+       "bad": "JOptionPane.showMessageDialog(null, …)",
+       "tip": {
+        "e": "Das Fenster mit der Begrüßung fehlt oder stimmt nicht. Der erste Wert in der Klammer ist null.",
+        "s": "Das Meldungsfenster mit der Begrüßung fehlt oder passt nicht. Der erste Wert in der Klammer ist null."
+       }
       }
      ]
     }
@@ -304,17 +316,29 @@ window.CONTENT["12.1-E20"] = {
       {
        "re": "showInputDialog\\s*\\([^;]*kurse",
        "ok": "Auswahlliste mit kurse",
-       "bad": "showInputDialog(…, kurse, kurse[0])"
+       "bad": "showInputDialog(…, kurse, kurse[0])",
+       "tip": {
+        "e": "Das Fenster zeigt die Kurse noch nicht als Liste zum Auswählen. Geben Sie dem Fenster das Array kurse mit.",
+        "s": "Das Eingabefenster zeigt die Kurse noch nicht als Auswahlliste. Geben Sie ihm das Array kurse mit."
+       }
       },
       {
        "re": "equals\\s*\\(\\s*kurs\\s*\\)",
        "ok": "gewählten Kurs gesucht",
-       "bad": "kurse[i].equals(kurs)"
+       "bad": "kurse[i].equals(kurs)",
+       "tip": {
+        "e": "Der gewählte Kurs wird noch nicht im Array gesucht. Vergleichen Sie jeden Eintrag mit der Auswahl. Bei Texten nehmen Sie equals.",
+        "s": "Der gewählte Kurs wird noch nicht im Array gesucht. Vergleichen Sie jeden Eintrag mit der Auswahl, bei Texten mit equals."
+       }
       },
       {
        "re": "catch\\s*\\(\\s*NumberFormatException",
        "ok": "Eingabefehler abgefangen",
-       "bad": "catch (NumberFormatException e)"
+       "bad": "catch (NumberFormatException e)",
+       "tip": {
+        "e": "Ein Tippfehler bei der Teilnehmerzahl wird noch nicht abgefangen.",
+        "s": "Ein Eingabefehler bei der Teilnehmerzahl wird noch nicht abgefangen. Gehen Sie vor wie in E19."
+       }
       }
      ]
     },
@@ -486,12 +510,20 @@ window.CONTENT["12.1-E20"] = {
       {
        "re": "showConfirmDialog\\s*\\(",
        "ok": "Bestätigungsfenster",
-       "bad": "int antwort = JOptionPane.showConfirmDialog(null, \"Jetzt verbindlich buchen?\");"
+       "bad": "int antwort = JOptionPane.showConfirmDialog(null, \"Jetzt verbindlich buchen?\");",
+       "tip": {
+        "e": "Das Fenster zum Bestätigen fehlt. Es fragt vor der Erfolgsmeldung: Jetzt verbindlich buchen?",
+        "s": "Das Bestätigungsfenster fehlt. Es fragt vor der Erfolgsmeldung, ob verbindlich gebucht werden soll, und liefert die Antwort als Zahl."
+       }
       },
       {
        "re": "YES_OPTION",
        "ok": "Ja-Antwort geprüft",
-       "bad": "if (antwort == JOptionPane.YES_OPTION)"
+       "bad": "if (antwort == JOptionPane.YES_OPTION)",
+       "tip": {
+        "e": "Die Antwort wird noch nicht geprüft. Vergleichen Sie sie mit dem Wert für „Ja“ aus JOptionPane.",
+        "s": "Die Antwort wird noch nicht geprüft. Vergleichen Sie sie mit der Konstanten für „Ja“ aus JOptionPane."
+       }
       }
      ]
     }

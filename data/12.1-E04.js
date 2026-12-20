@@ -466,7 +466,11 @@ window.CONTENT["12.1-E04"] = {
       {
        "re": "println\\s*\\(\\s*\"Rechnung \"\\s*\\+",
        "ok": "Rechnungszeile wird ausgegeben",
-       "bad": "Geben Sie aus: \"Rechnung \" + nummer + \" an \" + kunde"
+       "bad": "Geben Sie aus: \"Rechnung \" + nummer + \" an \" + kunde",
+       "tip": {
+        "e": "Die Zeile mit der Rechnung fehlt noch. Sie beginnt mit dem Wort Rechnung. Dann kommen Nummer und Kunde.",
+        "s": "Die Rechnungszeile wird noch nicht ausgegeben. Sie beginnt mit dem Wort Rechnung, danach folgen Nummer und Kunde wie in der Skizze."
+       }
       }
      ],
      "out": "Rechnungsnummer:\n> 1004\nKunde:\n> Getränke Quelle\nNettobetrag in Euro:\n> 300\nRechnung 1004 an Getränke Quelle\nNetto: 300.0 Euro\nBrutto: 357.0 Euro"

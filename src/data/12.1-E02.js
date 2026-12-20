@@ -363,22 +363,38 @@ window.CONTENT["12.1-E02"] = {
       {
        "re": "private\\s+int\\s+nummer\\s*;",
        "ok": "nummer: int",
-       "bad": "Es fehlt: private int nummer;"
+       "bad": "Es fehlt: private int nummer;",
+       "tip": {
+        "e": "Es fehlt das Attribut nummer. Es ist privat. Es speichert eine ganze Zahl.",
+        "s": "Das Attribut nummer fehlt oder stimmt nicht. Es ist privat und speichert eine ganze Zahl."
+       }
       },
       {
        "re": "private\\s+String\\s+kunde\\s*;",
        "ok": "kunde: String",
-       "bad": "Es fehlt: private String kunde;"
+       "bad": "Es fehlt: private String kunde;",
+       "tip": {
+        "e": "Es fehlt das Attribut kunde. Es ist privat. Es speichert einen Text.",
+        "s": "Das Attribut kunde fehlt oder stimmt nicht. Es ist privat und speichert einen Text."
+       }
       },
       {
        "re": "private\\s+double\\s+netto\\s*;",
        "ok": "netto: double",
-       "bad": "Es fehlt: private double netto;"
+       "bad": "Es fehlt: private double netto;",
+       "tip": {
+        "e": "Es fehlt das Attribut netto. Es ist privat. Es speichert eine Kommazahl.",
+        "s": "Das Attribut netto fehlt oder stimmt nicht. Es ist privat und speichert eine Kommazahl."
+       }
       },
       {
        "re": "private\\s+boolean\\s+bezahlt\\s*;",
        "ok": "bezahlt: boolean",
-       "bad": "Es fehlt: private boolean bezahlt;"
+       "bad": "Es fehlt: private boolean bezahlt;",
+       "tip": {
+        "e": "Es fehlt das Attribut bezahlt. Es ist privat. Es speichert nur ja oder nein.",
+        "s": "Das Attribut bezahlt fehlt oder stimmt nicht. Es ist privat und speichert nur ja oder nein."
+       }
       }
      ],
      "run": {

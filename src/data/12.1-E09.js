@@ -558,27 +558,47 @@ window.CONTENT["12.1-E09"] = {
       {
        "re": "private\\s+String\\s+kunde\\s*;",
        "ok": "kunde ist private",
-       "bad": "private String kunde;"
+       "bad": "private String kunde;",
+       "tip": {
+        "e": "Das Attribut kunde ist noch nicht geschützt. Machen Sie es privat.",
+        "s": "Das Attribut kunde ist noch nicht geschützt. Machen Sie es privat, damit nur die Klasse selbst es ändern kann."
+       }
       },
       {
        "re": "private\\s+int\\s+punkte\\s*;",
        "ok": "punkte ist private",
-       "bad": "private int punkte;"
+       "bad": "private int punkte;",
+       "tip": {
+        "e": "Das Attribut punkte ist noch nicht geschützt. Machen Sie es privat.",
+        "s": "Das Attribut punkte ist noch nicht geschützt. Machen Sie es privat, damit nur die Klasse selbst es ändern kann."
+       }
       },
       {
        "re": "public\\s+int\\s+getPunkte\\s*\\(\\s*\\)",
        "ok": "Getter getPunkte()",
-       "bad": "public int getPunkte()"
+       "bad": "public int getPunkte()",
+       "tip": {
+        "e": "Der Getter für die Punkte fehlt oder sein Kopf stimmt nicht. Er heißt getPunkte. Er gibt eine ganze Zahl zurück.",
+        "s": "Der Getter für die Punkte fehlt oder sein Kopf passt nicht. Er heißt getPunkte, ist öffentlich und gibt eine ganze Zahl zurück."
+       }
       },
       {
        "re": "public\\s+String\\s+getKunde\\s*\\(\\s*\\)",
        "ok": "Getter getKunde()",
-       "bad": "public String getKunde()"
+       "bad": "public String getKunde()",
+       "tip": {
+        "e": "Der Getter für den Kunden fehlt oder sein Kopf stimmt nicht. Er heißt getKunde. Er gibt einen Text zurück.",
+        "s": "Der Getter für den Kunden fehlt oder sein Kopf passt nicht. Er heißt getKunde, ist öffentlich und gibt einen Text zurück."
+       }
       },
       {
        "re": "if\\s*\\(\\s*anzahl\\s*<=\\s*punkte\\s*\\)|if\\s*\\(\\s*punkte\\s*>=\\s*anzahl\\s*\\)",
        "ok": "Prüfung in einloesen",
-       "bad": "if (anzahl <= punkte)"
+       "bad": "if (anzahl <= punkte)",
+       "tip": {
+        "e": "einloesen prüft noch nicht, ob genug Punkte da sind. Ziehen Sie nur ab, wenn das Konto genug Punkte hat.",
+        "s": "einloesen prüft noch nicht, ob genug Punkte da sind. Ziehen Sie nur ab, wenn die Anzahl höchstens so groß ist wie der Punktestand."
+       }
       }
      ],
      "fb": [
@@ -740,17 +760,29 @@ window.CONTENT["12.1-E09"] = {
       {
        "re": "public\\s+void\\s+setKunde\\s*\\(\\s*String\\s+\\w+\\s*\\)",
        "ok": "Setter setKunde",
-       "bad": "public void setKunde(String kunde)"
+       "bad": "public void setKunde(String kunde)",
+       "tip": {
+        "e": "Der Setter fehlt oder sein Kopf stimmt nicht. Er heißt setKunde. Er gibt nichts zurück. Er bekommt den neuen Namen als Text.",
+        "s": "Der Setter fehlt oder sein Kopf passt nicht. Er heißt setKunde, gibt nichts zurück und bekommt den neuen Namen als Text."
+       }
       },
       {
        "re": "this\\.kunde\\s*=\\s*kunde\\s*;",
        "ok": "this.kunde = kunde;",
-       "bad": "Im Setter: this.kunde = kunde;"
+       "bad": "Im Setter: this.kunde = kunde;",
+       "tip": {
+        "e": "Der Setter speichert den neuen Namen noch nicht. Das Attribut erkennen Sie an this.",
+        "s": "Der Setter speichert den neuen Namen noch nicht im Attribut. Mit this unterscheiden Sie Attribut und Parameter."
+       }
       },
       {
        "re": "\\.einloesen\\s*\\(\\s*300\\s*\\)[\\s\\S]*\\.gutschreiben\\s*\\(\\s*200\\s*\\)[\\s\\S]*\\.einloesen\\s*\\(\\s*300\\s*\\)",
        "ok": "Buchungen in der richtigen Reihenfolge",
-       "bad": "einloesen(300), gutschreiben(200), einloesen(300)"
+       "bad": "einloesen(300), gutschreiben(200), einloesen(300)",
+       "tip": {
+        "e": "Die Buchungen fehlen oder die Reihenfolge stimmt nicht. Erst einlösen, dann gutschreiben, dann wieder einlösen. Die Zahlen stehen in der Aufgabe.",
+        "s": "Die Buchungen fehlen oder stehen in der falschen Reihenfolge. Spielen Sie den Fall genau wie in der Aufgabe durch: erst einlösen, dann gutschreiben, dann wieder einlösen."
+       }
       }
      ],
      "fb": [
@@ -841,7 +873,11 @@ window.CONTENT["12.1-E09"] = {
       {
        "re": "anzahl\\s*>\\s*0\\s*&&\\s*anzahl\\s*<=\\s*punkte|anzahl\\s*<=\\s*punkte\\s*&&\\s*anzahl\\s*>\\s*0",
        "ok": "beide Bedingungen mit &&",
-       "bad": "if (anzahl > 0 && anzahl <= punkte)"
+       "bad": "if (anzahl > 0 && anzahl <= punkte)",
+       "tip": {
+        "e": "Die Bedingung lässt noch negative Zahlen durch. Zwei Dinge müssen gelten: Die Anzahl ist größer als 0. Und das Konto hat genug Punkte.",
+        "s": "Die Bedingung wehrt negative Anzahlen noch nicht ab. Verbinden Sie zwei Bedingungen mit „und“: Die Anzahl ist größer als 0 und höchstens so groß wie der Punktestand."
+       }
       }
      ],
      "fb": [

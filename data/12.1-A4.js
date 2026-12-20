@@ -517,22 +517,38 @@ window.CONTENT["12.1-A4"] = {
       {
        "re": "public\\s+int\\s+bestandVonLieferant\\s*\\(\\s*String\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public int bestandVonLieferant(String firma)"
+       "bad": "public int bestandVonLieferant(String firma)",
+       "tip": {
+        "e": "Der Kopf der Methode stimmt noch nicht. Sie gibt eine ganze Zahl zurück. Sie bekommt den Namen der Firma als Text.",
+        "s": "Der Methodenkopf passt noch nicht. Die Methode ist öffentlich, gibt eine ganze Zahl zurück und bekommt den Namen der Firma als Text."
+       }
       },
       {
        "re": "int\\s+\\w+\\s*=\\s*0\\s*;",
        "ok": "Summe beginnt bei 0",
-       "bad": "int summe = 0;"
+       "bad": "int summe = 0;",
+       "tip": {
+        "e": "Legen Sie vor der Schleife eine Summe an. Sie beginnt bei 0.",
+        "s": "Es fehlt eine Variable für die Summe. Sie ist eine ganze Zahl und beginnt vor der Schleife bei 0."
+       }
       },
       {
        "re": "\\.equals\\s*\\(",
        "ok": "Firma mit equals verglichen",
-       "bad": "a.getLieferant().getFirma().equals(firma)"
+       "bad": "a.getLieferant().getFirma().equals(firma)",
+       "tip": {
+        "e": "Vergleichen Sie den Namen der Firma mit dem gesuchten Namen. Bei Texten nehmen Sie equals, nicht ==.",
+        "s": "Vergleichen Sie die Firma des Lieferanten mit dem gesuchten Namen. Texte vergleichen Sie mit equals, nicht mit ==."
+       }
       },
       {
        "re": "\\w+\\s*=\\s*\\w+\\s*\\+\\s*\\w+\\.getBestand\\s*\\(\\s*\\)|\\+=\\s*\\w+\\.getBestand\\s*\\(\\s*\\)",
        "ok": "Bestände addiert",
-       "bad": "summe = summe + a.getBestand();"
+       "bad": "summe = summe + a.getBestand();",
+       "tip": {
+        "e": "Zählen Sie den Bestand des Artikels zur Summe dazu. Den Bestand bekommen Sie mit einem Getter.",
+        "s": "Der Bestand des passenden Artikels wird noch nicht zur Summe addiert. Den Bestand liefert ein Getter des Artikels."
+       }
       }
      ],
      "fb": [

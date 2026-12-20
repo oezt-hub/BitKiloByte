@@ -485,7 +485,11 @@ window.CONTENT["12.1-E01"] = {
       {
        "re": "public\\s+class\\s+Rechnung\\b",
        "ok": "Klassenkopf richtig",
-       "bad": "Klassenkopf: public class Rechnung"
+       "bad": "Klassenkopf: public class Rechnung",
+       "tip": {
+        "e": "Der Kopf der Klasse stimmt noch nicht. Die Klasse ist öffentlich. Sie heißt Rechnung, mit großem R.",
+        "s": "Der Klassenkopf fehlt oder passt nicht. Die Klasse ist öffentlich und heißt genau Rechnung, mit großem R."
+       }
       },
       {
        "re": "\\{[\\s\\S]*\\}",
@@ -688,7 +692,11 @@ window.CONTENT["12.1-E01"] = {
       {
        "re": "public\\s+class\\s+Kunde\\b",
        "ok": "Klassenkopf richtig",
-       "bad": "Klassenkopf: public class Kunde"
+       "bad": "Klassenkopf: public class Kunde",
+       "tip": {
+        "e": "Der Kopf der Klasse stimmt noch nicht. Die Klasse ist öffentlich. Sie heißt Kunde, mit großem K.",
+        "s": "Der Klassenkopf fehlt oder passt nicht. Die Klasse ist öffentlich und heißt genau Kunde, mit großem K."
+       }
       }
      ]
     }

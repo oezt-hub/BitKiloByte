@@ -493,22 +493,38 @@ window.CONTENT["12.1-E10"] = {
       {
        "re": "public\\s+class\\s+Sendung\\b",
        "ok": "Klasse Sendung",
-       "bad": "Klassenkopf: public class Sendung"
+       "bad": "Klassenkopf: public class Sendung",
+       "tip": {
+        "e": "Der Kopf der Klasse stimmt noch nicht. Die Klasse ist öffentlich. Sie heißt Sendung.",
+        "s": "Der Klassenkopf fehlt oder passt nicht. Die Klasse ist öffentlich und heißt genau Sendung."
+       }
       },
       {
        "re": "public\\s+double\\s+berechneKosten\\s*\\(\\s*\\)",
        "ok": "Methode berechneKosten()",
-       "bad": "public double berechneKosten()"
+       "bad": "public double berechneKosten()",
+       "tip": {
+        "e": "Die Methode berechneKosten fehlt oder ihr Kopf stimmt nicht. Sie gibt eine Kommazahl zurück. Sie bekommt nichts.",
+        "s": "Die Methode berechneKosten fehlt oder ihr Kopf passt nicht. Sie ist öffentlich, gibt eine Kommazahl zurück und hat keine Parameter."
+       }
       },
       {
        "re": "if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)",
        "ok": "Bedingung gewicht <= 2",
-       "bad": "if (gewicht <= 2)"
+       "bad": "if (gewicht <= 2)",
+       "tip": {
+        "e": "Die Bedingung stimmt noch nicht. Bis 2 kg gilt der günstige Preis. Auch genau 2 kg sind noch günstig.",
+        "s": "Die Bedingung für leichte Sendungen fehlt oder passt nicht. Bis einschließlich 2 kg gilt der günstige Preis."
+       }
       },
       {
        "re": "\\belse\\b",
        "ok": "else-Zweig",
-       "bad": "else { return 7.5; }"
+       "bad": "else { return 7.5; }",
+       "tip": {
+        "e": "Es fehlt der Fall „sonst“: Alle schwereren Sendungen kosten 7,50 Euro.",
+        "s": "Der Fall für alle schwereren Sendungen fehlt noch. Sonst kostet der Versand 7,50 Euro."
+       }
       }
      ],
      "fb": [
@@ -774,7 +790,11 @@ window.CONTENT["12.1-E10"] = {
       {
        "re": "\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;[\\s\\S]*\\w+\\.anzeigen\\s*\\(\\s*\\)\\s*;",
        "ok": "alle drei angezeigt",
-       "bad": "s1.anzeigen(); s2.anzeigen(); s3.anzeigen();"
+       "bad": "s1.anzeigen(); s2.anzeigen(); s3.anzeigen();",
+       "tip": {
+        "e": "Noch nicht alle drei Sendungen werden angezeigt. Jede Sendung braucht einen Aufruf von anzeigen.",
+        "s": "Es werden noch nicht alle drei Sendungen angezeigt. Rufen Sie anzeigen an jeder Sendung einmal auf."
+       }
       }
      ],
      "fb": [
@@ -855,12 +875,20 @@ window.CONTENT["12.1-E10"] = {
       {
        "re": "public\\s+boolean\\s+istSperrgut\\s*\\(\\s*\\)",
        "ok": "Methodenkopf mit boolean",
-       "bad": "public boolean istSperrgut()"
+       "bad": "public boolean istSperrgut()",
+       "tip": {
+        "e": "Der Kopf von istSperrgut stimmt noch nicht. Die Methode gibt true oder false zurück. Sie bekommt nichts.",
+        "s": "Der Kopf von istSperrgut passt noch nicht. Die Methode liefert true oder false und hat keine Parameter."
+       }
       },
       {
        "re": "gewicht\\s*>\\s*31\\.5",
        "ok": "Grenze 31.5 mit >",
-       "bad": "gewicht > 31.5"
+       "bad": "gewicht > 31.5",
+       "tip": {
+        "e": "Die Grenze stimmt noch nicht. Sperrgut ist schwerer als 31,5 kg. Genau 31,5 kg ist noch kein Sperrgut.",
+        "s": "Die Grenze fehlt oder passt nicht. Sperrgut ist alles, was schwerer als 31,5 kg ist. Genau 31,5 kg ist noch kein Sperrgut."
+       }
       }
      ],
      "fb": [

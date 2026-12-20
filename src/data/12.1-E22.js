@@ -482,17 +482,29 @@ window.CONTENT["12.1-E22"] = {
       {
        "re": "anzahlFeld\\.setText\\s*\\(\\s*\"\"\\s*\\)",
        "ok": "Eingabefeld geleert",
-       "bad": "anzahlFeld.setText(\"\");"
+       "bad": "anzahlFeld.setText(\"\");",
+       "tip": {
+        "e": "Das Feld für die Anzahl wird noch nicht leer. Setzen Sie seinen Text auf einen leeren Text.",
+        "s": "Das Eingabefeld für die Anzahl wird noch nicht geleert. Setzen Sie seinen Text auf einen leeren Text."
+       }
       },
       {
        "re": "meldung\\.setText\\s*\\(\\s*\"\"\\s*\\)",
        "ok": "Meldung geleert",
-       "bad": "meldung.setText(\"\");"
+       "bad": "meldung.setText(\"\");",
+       "tip": {
+        "e": "Die Meldung wird noch nicht leer. Machen Sie es wie beim Eingabefeld.",
+        "s": "Die Meldung wird noch nicht geleert. Gehen Sie vor wie beim Eingabefeld."
+       }
       },
       {
        "re": "setSelectedIndex\\s*\\(\\s*0\\s*\\)",
        "ok": "erster Kurs gewählt",
-       "bad": "kursAuswahl.setSelectedIndex(0);"
+       "bad": "kursAuswahl.setSelectedIndex(0);",
+       "tip": {
+        "e": "Die Liste springt noch nicht auf den ersten Kurs zurück. Der erste Eintrag hat die Nummer 0.",
+        "s": "Die Auswahlliste springt noch nicht auf den ersten Kurs zurück. Der erste Eintrag hat die Nummer 0."
+       }
       }
      ]
     },
@@ -691,22 +703,38 @@ window.CONTENT["12.1-E22"] = {
       {
        "re": "getSelectedIndex\\s*\\(",
        "ok": "gewählten Kurs geholt",
-       "bad": "int nr = kursAuswahl.getSelectedIndex();"
+       "bad": "int nr = kursAuswahl.getSelectedIndex();",
+       "tip": {
+        "e": "Die Nummer des gewählten Kurses wird noch nicht aus der Liste geholt.",
+        "s": "Die Nummer des gewählten Kurses wird noch nicht aus der Auswahlliste geholt."
+       }
       },
       {
        "re": "Integer\\.parseInt\\s*\\(",
        "ok": "Text in eine Zahl umgewandelt",
-       "bad": "Integer.parseInt(anzahlFeld.getText())"
+       "bad": "Integer.parseInt(anzahlFeld.getText())",
+       "tip": {
+        "e": "Der Text aus dem Feld wird noch nicht in eine ganze Zahl umgewandelt.",
+        "s": "Der Text aus dem Eingabefeld wird noch nicht in eine ganze Zahl umgewandelt."
+       }
       },
       {
        "re": "catch\\s*\\(\\s*NumberFormatException",
        "ok": "Tippfehler abgefangen",
-       "bad": "catch (NumberFormatException ex)"
+       "bad": "catch (NumberFormatException ex)",
+       "tip": {
+        "e": "Ein Tippfehler bei der Anzahl wird noch nicht abgefangen. Machen Sie es wie in E19 mit try und catch.",
+        "s": "Ein Tippfehler bei der Anzahl wird noch nicht abgefangen. Gehen Sie vor wie in E19 mit try und catch."
+       }
       },
       {
        "re": "meldung\\.setText\\s*\\(",
        "ok": "Ergebnis angezeigt",
-       "bad": "meldung.setText(\"Gebucht: \" + gesamt + \" Euro\");"
+       "bad": "meldung.setText(\"Gebucht: \" + gesamt + \" Euro\");",
+       "tip": {
+        "e": "Das Ergebnis steht noch nicht in der Meldung.",
+        "s": "Das Ergebnis wird noch nicht in der Meldung angezeigt."
+       }
       }
      ]
     },
@@ -906,17 +934,29 @@ window.CONTENT["12.1-E22"] = {
       {
        "re": "private\\s+double\\s+tagessumme",
        "ok": "Attribut tagessumme",
-       "bad": "private double tagessumme = 0;"
+       "bad": "private double tagessumme = 0;",
+       "tip": {
+        "e": "Das Attribut tagessumme fehlt. Es ist privat. Es speichert eine Kommazahl und beginnt bei 0.",
+        "s": "Das Attribut tagessumme fehlt. Es ist privat, speichert eine Kommazahl und beginnt bei 0."
+       }
       },
       {
        "re": "summeAnzeige\\s*=\\s*new\\s+JLabel",
        "ok": "JLabel summeAnzeige",
-       "bad": "summeAnzeige = new JLabel(\"0.0 Euro\");"
+       "bad": "summeAnzeige = new JLabel(\"0.0 Euro\");",
+       "tip": {
+        "e": "Das JLabel summeAnzeige wird noch nicht erzeugt.",
+        "s": "Das JLabel summeAnzeige wird noch nicht erzeugt. Am Anfang zeigt es 0.0 Euro."
+       }
       },
       {
        "re": "GridLayout\\s*\\(\\s*5",
        "ok": "fünf Zeilen im Raster",
-       "bad": "new GridLayout(5, 2, 8, 8)"
+       "bad": "new GridLayout(5, 2, 8, 8)",
+       "tip": {
+        "e": "Das Raster hat noch keine fünf Zeilen. Für die neue Zeile braucht es eine Zeile mehr.",
+        "s": "Das Raster hat noch keine fünf Zeilen. Für die neue Zeile braucht das GridLayout eine Zeile mehr."
+       }
       }
      ]
     },

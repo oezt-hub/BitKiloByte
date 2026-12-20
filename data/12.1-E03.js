@@ -383,12 +383,20 @@ window.CONTENT["12.1-E03"] = {
       {
        "re": "public\\s+static\\s+void\\s+main\\s*\\(\\s*String\\s*\\[\\s*\\]\\s*\\w+\\s*\\)",
        "ok": "main-Methode richtig",
-       "bad": "Kopf: public static void main(String[] args)"
+       "bad": "Kopf: public static void main(String[] args)",
+       "tip": {
+        "e": "Der Kopf der main-Methode stimmt noch nicht. Schreiben Sie ihn genau so wie in der Information.",
+        "s": "Der Kopf der main-Methode fehlt oder passt nicht. Übernehmen Sie ihn Zeichen für Zeichen aus der Information."
+       }
       },
       {
        "re": "netto\\s*\\*\\s*1\\.19",
        "ok": "Brutto wird berechnet",
-       "bad": "Berechnen Sie: double brutto = netto * 1.19;"
+       "bad": "Berechnen Sie: double brutto = netto * 1.19;",
+       "tip": {
+        "e": "Rechnen Sie das Brutto aus: Netto mal 1,19. In Java steht statt Komma ein Punkt.",
+        "s": "Das Brutto wird noch nicht berechnet. Brutto ist der Nettobetrag mal 1,19. In Java schreiben Sie Kommazahlen mit Punkt."
+       }
       },
       {
        "re": "println\\s*\\(\\s*\"Brutto",
@@ -584,12 +592,20 @@ window.CONTENT["12.1-E03"] = {
       {
        "re": "\\*\\s*0\\.19",
        "ok": "Umsatzsteuer berechnet",
-       "bad": "Umsatzsteuer: netto * 0.19"
+       "bad": "Umsatzsteuer: netto * 0.19",
+       "tip": {
+        "e": "Rechnen Sie die Umsatzsteuer aus. Sie ist 19 % vom Netto.",
+        "s": "Die Umsatzsteuer wird noch nicht berechnet. Sie beträgt 19 % vom Nettobetrag."
+       }
       },
       {
        "re": "Math\\.round\\s*\\(",
        "ok": "auf Cent gerundet",
-       "bad": "Runden Sie: Math.round(… * 100) / 100.0"
+       "bad": "Runden Sie: Math.round(… * 100) / 100.0",
+       "tip": {
+        "e": "Das Brutto ist noch nicht auf Cent gerundet. Wie das geht, steht in der Information bei Math.round.",
+        "s": "Der Bruttobetrag ist noch nicht auf Cent gerundet. Die Information zeigt, wie Sie mit Math.round auf zwei Nachkommastellen runden."
+       }
       }
      ],
      "out": "Rechnung 1002 an Zweirad Brenner\nNetto: 637.5 Euro\nUmsatzsteuer: 121.125 Euro\nBrutto: 758.63 Euro"
@@ -693,7 +709,11 @@ window.CONTENT["12.1-E03"] = {
       {
        "re": "\\*\\s*0\\.02",
        "ok": "2 % Skonto",
-       "bad": "Skonto: brutto * 0.02"
+       "bad": "Skonto: brutto * 0.02",
+       "tip": {
+        "e": "Rechnen Sie das Skonto aus. Es ist 2 % vom Brutto.",
+        "s": "Das Skonto wird noch nicht berechnet. Es beträgt 2 % vom Bruttobetrag."
+       }
       }
      ],
      "out": "Brutto: 1190.0 Euro\nSkonto: 23.8 Euro\nZahlbetrag: 1166.2 Euro"

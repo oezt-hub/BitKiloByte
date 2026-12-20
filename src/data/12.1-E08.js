@@ -514,22 +514,38 @@ window.CONTENT["12.1-E08"] = {
       {
        "re": "public\\s+void\\s+gutschreiben\\s*\\(\\s*int\\s+\\w+\\s*\\)",
        "ok": "gutschreiben(int …)",
-       "bad": "public void gutschreiben(int anzahl)"
+       "bad": "public void gutschreiben(int anzahl)",
+       "tip": {
+        "e": "Der Kopf von gutschreiben stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt die Anzahl der Punkte als ganze Zahl.",
+        "s": "Der Kopf von gutschreiben passt noch nicht. Die Methode gibt nichts zurück und bekommt die Anzahl der Punkte als ganze Zahl."
+       }
       },
       {
        "re": "punkte\\s*=\\s*punkte\\s*\\+\\s*\\w+\\s*;|punkte\\s*\\+=\\s*\\w+\\s*;",
        "ok": "Punkte werden addiert",
-       "bad": "punkte = punkte + anzahl;"
+       "bad": "punkte = punkte + anzahl;",
+       "tip": {
+        "e": "Die Punkte werden noch nicht mehr. Der neue Stand ist der alte Stand plus die Anzahl.",
+        "s": "In gutschreiben werden die Punkte noch nicht erhöht. Der neue Punktestand ist der alte plus die Anzahl."
+       }
       },
       {
        "re": "public\\s+double\\s+berechneWert\\s*\\(\\s*\\)",
        "ok": "berechneWert() mit Rückgabetyp double",
-       "bad": "public double berechneWert()"
+       "bad": "public double berechneWert()",
+       "tip": {
+        "e": "Der Kopf von berechneWert stimmt noch nicht. Die Methode gibt eine Kommazahl zurück. Sie bekommt nichts.",
+        "s": "Der Kopf von berechneWert passt noch nicht. Die Methode gibt eine Kommazahl zurück und hat keine Parameter."
+       }
       },
       {
        "re": "return\\s+punkte\\s*/\\s*10\\.0\\s*;",
        "ok": "return mit 10.0",
-       "bad": "return punkte / 10.0;"
+       "bad": "return punkte / 10.0;",
+       "tip": {
+        "e": "Der Wert stimmt noch nicht. 10 Punkte sind 1 Euro. Teilen Sie durch eine Kommazahl, sonst fallen die Cent weg.",
+        "s": "berechneWert liefert noch nicht den richtigen Wert. 10 Punkte sind 1 Euro wert. Teilen Sie durch eine Kommazahl, sonst schneidet Java die Nachkommastellen ab."
+       }
       }
      ],
      "fb": [
@@ -722,22 +738,38 @@ window.CONTENT["12.1-E08"] = {
       {
        "re": "new\\s+Bonuskonto\\s*\\(\\s*\"Zweirad Brenner\"\\s*,\\s*340\\s*\\)",
        "ok": "Konto mit 340 Punkten",
-       "bad": "new Bonuskonto(\"Zweirad Brenner\", 340)"
+       "bad": "new Bonuskonto(\"Zweirad Brenner\", 340)",
+       "tip": {
+        "e": "Das Konto von Zweirad Brenner mit 340 Punkten fehlt noch. Schreiben Sie den Namen genau so.",
+        "s": "Das Konto für Zweirad Brenner mit 340 Punkten wird noch nicht erzeugt. Achten Sie auf die genaue Schreibweise des Namens."
+       }
       },
       {
        "re": "\\.gutschreiben\\s*\\(\\s*200\\s*\\)",
        "ok": "200 Punkte gutgeschrieben",
-       "bad": "k1.gutschreiben(200);"
+       "bad": "k1.gutschreiben(200);",
+       "tip": {
+        "e": "Die 200 Punkte für die Schulung fehlen noch. Rufen Sie die passende Methode am Konto auf.",
+        "s": "Die 200 Punkte für die Schulung werden noch nicht gutgeschrieben. Rufen Sie dafür die passende Methode am Konto auf."
+       }
       },
       {
        "re": "\\.einloesen\\s*\\(\\s*100\\s*\\)",
        "ok": "100 Punkte eingelöst",
-       "bad": "k1.einloesen(100);"
+       "bad": "k1.einloesen(100);",
+       "tip": {
+        "e": "Die 100 Punkte werden noch nicht eingelöst. Rufen Sie die passende Methode am Konto auf.",
+        "s": "Die 100 Punkte werden noch nicht eingelöst. Rufen Sie dafür die passende Methode am Konto auf."
+       }
       },
       {
        "re": "\\.berechneWert\\s*\\(\\s*\\)",
        "ok": "Wert berechnet",
-       "bad": "double wert = k1.berechneWert();"
+       "bad": "double wert = k1.berechneWert();",
+       "tip": {
+        "e": "Der Wert wird noch nicht berechnet. Rufen Sie berechneWert am Konto auf.",
+        "s": "Der Wert des Kontos wird noch nicht berechnet. Speichern Sie das Ergebnis von berechneWert in einer Variablen und geben Sie es aus."
+       }
       }
      ],
      "fb": [
@@ -821,12 +853,20 @@ window.CONTENT["12.1-E08"] = {
       {
        "re": "public\\s+boolean\\s+reichtFuer\\s*\\(\\s*int\\s+\\w+\\s*\\)",
        "ok": "Methodenkopf mit boolean und Parameter",
-       "bad": "public boolean reichtFuer(int anzahl)"
+       "bad": "public boolean reichtFuer(int anzahl)",
+       "tip": {
+        "e": "Der Kopf von reichtFuer stimmt noch nicht. Die Methode gibt true oder false zurück. Sie bekommt die Anzahl als ganze Zahl.",
+        "s": "Der Kopf von reichtFuer passt noch nicht. Die Methode liefert true oder false und bekommt die benötigte Anzahl Punkte als ganze Zahl."
+       }
       },
       {
        "re": "return\\s+punkte\\s*>=\\s*\\w+\\s*;",
        "ok": "Vergleich mit >=",
-       "bad": "return punkte >= anzahl;"
+       "bad": "return punkte >= anzahl;",
+       "tip": {
+        "e": "Geben Sie direkt den Vergleich zurück: Hat das Konto genug Punkte? Genau gleich viele Punkte reichen auch.",
+        "s": "Das Ergebnis passt noch nicht. Geben Sie direkt das Ergebnis des Vergleichs zurück: Hat das Konto mindestens so viele Punkte wie verlangt?"
+       }
       }
      ],
      "fb": [
@@ -909,17 +949,29 @@ window.CONTENT["12.1-E08"] = {
       {
        "re": "public\\s+void\\s+uebertragen\\s*\\(\\s*Bonuskonto\\s+\\w+\\s*,\\s*int\\s+\\w+\\s*\\)",
        "ok": "zwei Parameter",
-       "bad": "public void uebertragen(Bonuskonto ziel, int anzahl)"
+       "bad": "public void uebertragen(Bonuskonto ziel, int anzahl)",
+       "tip": {
+        "e": "Der Kopf von uebertragen stimmt noch nicht. Die Methode bekommt erst das Zielkonto, dann die Anzahl.",
+        "s": "Der Kopf von uebertragen passt noch nicht. Die Methode bekommt zuerst das Zielkonto, ein Objekt der Klasse Bonuskonto, und dann die Anzahl."
+       }
       },
       {
        "re": "\\w+\\.gutschreiben\\s*\\(\\s*\\w+\\s*\\)",
        "ok": "Zielkonto bekommt die Punkte",
-       "bad": "ziel.gutschreiben(anzahl);"
+       "bad": "ziel.gutschreiben(anzahl);",
+       "tip": {
+        "e": "Das Zielkonto bekommt die Punkte noch nicht. Rufen Sie am Zielkonto die Methode zum Gutschreiben auf.",
+        "s": "Das Zielkonto bekommt die Punkte noch nicht. Rufen Sie am Zielkonto die Methode auf, die Punkte gutschreibt."
+       }
       },
       {
        "re": "einloesen\\s*\\(\\s*\\w+\\s*\\)|punkte\\s*=\\s*punkte\\s*-",
        "ok": "Punkte werden hier abgezogen",
-       "bad": "einloesen(anzahl);"
+       "bad": "einloesen(anzahl);",
+       "tip": {
+        "e": "Die Punkte werden auf diesem Konto noch nicht abgezogen. Nutzen Sie die Methode zum Einlösen.",
+        "s": "Die Punkte werden auf diesem Konto noch nicht abgezogen. Nutzen Sie die vorhandene Methode zum Einlösen."
+       }
       }
      ],
      "fb": [

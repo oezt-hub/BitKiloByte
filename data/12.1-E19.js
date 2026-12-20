@@ -314,22 +314,38 @@ window.CONTENT["12.1-E19"] = {
       {
        "re": "try\\s*\\{",
        "ok": "try-Block",
-       "bad": "try { … }"
+       "bad": "try { … }",
+       "tip": {
+        "e": "Der try-Block fehlt. Die Umwandlung der Eingabe gehört hinein.",
+        "s": "Der try-Block fehlt. Die Umwandlung der Eingabe gehört in einen try-Block."
+       }
       },
       {
        "re": "catch\\s*\\(\\s*NumberFormatException\\s+\\w+\\s*\\)",
        "ok": "catch für NumberFormatException",
-       "bad": "catch (NumberFormatException e)"
+       "bad": "catch (NumberFormatException e)",
+       "tip": {
+        "e": "Der catch-Block fehlt oder fängt den falschen Fehler. Den Namen des Fehlers finden Sie in der Information.",
+        "s": "Der catch-Block für den Umwandlungsfehler fehlt oder fängt die falsche Ausnahme ab. Die Information nennt den Namen der Ausnahme."
+       }
       },
       {
        "re": "Integer\\.parseInt\\s*\\(",
        "ok": "Integer.parseInt",
-       "bad": "teilnehmer = Integer.parseInt(eingabe);"
+       "bad": "teilnehmer = Integer.parseInt(eingabe);",
+       "tip": {
+        "e": "Die Eingabe wird noch nicht in eine ganze Zahl umgewandelt.",
+        "s": "Die Eingabe wird noch nicht in eine ganze Zahl umgewandelt. Die Information zeigt, mit welcher Methode das geht."
+       }
       },
       {
        "re": "while\\s*\\(\\s*!\\s*ok\\s*\\)",
        "ok": "Wiederholung bis ok",
-       "bad": "while (!ok);"
+       "bad": "while (!ok);",
+       "tip": {
+        "e": "Die Wiederholung fehlt. Das Programm fragt so lange, bis eine gültige Zahl kommt.",
+        "s": "Die Wiederholung fehlt. Die Abfrage läuft so lange, bis eine gültige Zahl eingegeben wurde."
+       }
       }
      ],
      "out": "Wie viele Teilnehmende?\n> drei\nBitte eine ganze Zahl eingeben, zum Beispiel 3.\nWie viele Teilnehmende?\n> 3\nGesamtpreis: 1020.0 Euro"
@@ -494,7 +510,11 @@ window.CONTENT["12.1-E19"] = {
       {
        "re": "Double\\.parseDouble\\s*\\(",
        "ok": "Double.parseDouble",
-       "bad": "preis = Double.parseDouble(eingabe);"
+       "bad": "preis = Double.parseDouble(eingabe);",
+       "tip": {
+        "e": "Der Preis wird noch nicht in eine Kommazahl umgewandelt. Die Methode dafür steht in der Aufgabe.",
+        "s": "Der Preis wird noch nicht in eine Kommazahl umgewandelt. Die passende Methode steht in der Aufgabe."
+       }
       },
       {
        "re": "(catch\\s*\\(\\s*NumberFormatException[\\s\\S]*){2}",

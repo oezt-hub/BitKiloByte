@@ -383,27 +383,47 @@ window.CONTENT["12.1-E15"] = {
       {
        "re": "import\\s+java\\.util\\.ArrayList\\s*;",
        "ok": "ArrayList importiert",
-       "bad": "import java.util.ArrayList;"
+       "bad": "import java.util.ArrayList;",
+       "tip": {
+        "e": "Der import für die ArrayList fehlt. Er steht ganz oben, vor der Klasse.",
+        "s": "Die ArrayList ist noch nicht importiert. Die import-Zeile steht ganz oben, vor der Klasse."
+       }
       },
       {
        "re": "private\\s+ArrayList\\s*<\\s*Artikel\\s*>\\s+\\w+\\s*;",
        "ok": "Liste als Attribut",
-       "bad": "private ArrayList<Artikel> artikelListe;"
+       "bad": "private ArrayList<Artikel> artikelListe;",
+       "tip": {
+        "e": "Das Attribut für die Liste fehlt. Es ist privat. Es ist eine ArrayList für Artikel.",
+        "s": "Das Attribut für die Liste fehlt. Es ist privat und eine ArrayList, die Artikel aufnimmt."
+       }
       },
       {
        "re": "\\w+\\s*=\\s*new\\s+ArrayList\\s*<\\s*(Artikel)?\\s*>\\s*\\(\\s*\\)",
        "ok": "Liste im Konstruktor angelegt",
-       "bad": "artikelListe = new ArrayList<Artikel>();"
+       "bad": "artikelListe = new ArrayList<Artikel>();",
+       "tip": {
+        "e": "Der Konstruktor legt die Liste noch nicht an. Ohne neue Liste kann das Lager nichts speichern.",
+        "s": "Der Konstruktor legt die Liste noch nicht an. Ohne eine neue, leere Liste kann das Lager nichts speichern."
+       }
       },
       {
        "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
        "ok": "for-each über die Artikel",
-       "bad": "for (Artikel a : artikelListe)"
+       "bad": "for (Artikel a : artikelListe)",
+       "tip": {
+        "e": "Die for-each-Schleife über alle Artikel fehlt oder stimmt nicht.",
+        "s": "Die for-each-Schleife über alle Artikel der Liste fehlt oder passt nicht."
+       }
       },
       {
        "re": "public\\s+int\\s+gesamtBestand\\s*\\(\\s*\\)",
        "ok": "gesamtBestand()",
-       "bad": "public int gesamtBestand()"
+       "bad": "public int gesamtBestand()",
+       "tip": {
+        "e": "Die Methode gesamtBestand fehlt oder ihr Kopf stimmt nicht. Sie gibt eine ganze Zahl zurück. Sie bekommt nichts.",
+        "s": "Die Methode gesamtBestand fehlt oder ihr Kopf passt nicht. Sie gibt eine ganze Zahl zurück und hat keine Parameter."
+       }
       }
      ],
      "fb": [
@@ -641,27 +661,47 @@ window.CONTENT["12.1-E15"] = {
       {
        "re": "public\\s+int\\s+zaehleKnappe\\s*\\(\\s*\\)",
        "ok": "Methodenkopf richtig",
-       "bad": "public int zaehleKnappe()"
+       "bad": "public int zaehleKnappe()",
+       "tip": {
+        "e": "Der Kopf von zaehleKnappe stimmt noch nicht. Die Methode gibt eine ganze Zahl zurück. Sie bekommt nichts.",
+        "s": "Der Kopf von zaehleKnappe passt noch nicht. Die Methode gibt eine ganze Zahl zurück und hat keine Parameter."
+       }
       },
       {
        "re": "int\\s+\\w+\\s*=\\s*0\\s*;",
        "ok": "Zähler beginnt bei 0",
-       "bad": "int anzahl = 0;"
+       "bad": "int anzahl = 0;",
+       "tip": {
+        "e": "Der Zähler fehlt. Legen Sie ihn vor der Schleife an. Er beginnt bei 0.",
+        "s": "Der Zähler fehlt. Legen Sie ihn vor der Schleife als ganze Zahl mit dem Startwert 0 an."
+       }
       },
       {
        "re": "for\\s*\\(\\s*Artikel\\s+\\w+\\s*:\\s*\\w+\\s*\\)",
        "ok": "for-each über die Artikel",
-       "bad": "for (Artikel a : artikelListe)"
+       "bad": "for (Artikel a : artikelListe)",
+       "tip": {
+        "e": "Die for-each-Schleife über alle Artikel fehlt oder stimmt nicht.",
+        "s": "Die for-each-Schleife über alle Artikel der Liste fehlt oder passt nicht."
+       }
       },
       {
        "re": "\\.istKnapp\\s*\\(\\s*\\)",
        "ok": "istKnapp() gefragt",
-       "bad": "if (a.istKnapp())"
+       "bad": "if (a.istKnapp())",
+       "tip": {
+        "e": "Die Schleife fragt noch nicht, ob der Artikel knapp ist. Dafür hat der Artikel die Methode istKnapp.",
+        "s": "Die Schleife fragt den Artikel noch nicht, ob er knapp ist. Nutzen Sie dafür seine Methode istKnapp."
+       }
       },
       {
        "re": "return\\s+\\w+\\s*;",
        "ok": "Anzahl zurückgegeben",
-       "bad": "return anzahl;"
+       "bad": "return anzahl;",
+       "tip": {
+        "e": "Die Methode gibt den Zähler am Ende noch nicht zurück.",
+        "s": "Am Ende gibt die Methode den Zähler noch nicht zurück."
+       }
       }
      ],
      "fb": [

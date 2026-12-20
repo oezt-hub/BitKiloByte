@@ -863,7 +863,7 @@
     var h = '<section class="block teacher" id="' + id + '-L">' + sectionHead(id, "L", "Nur Lehrkraft", "Planung, Ablauf und QA-Check", 0);
     var wks = P ? weeksOf(id) : [], st = P ? stepOf(id) : null, ls = st && P.lernsituationen[st.ro.r.id], sc = P && P.schritte[id];
     h += "<dl><dt>Planung</dt><dd>" + (wks.length ? "Schulwoche " + wks.join(" und ") + " · " + esc(wks.map(function (x) { return weekLabel(x, true); }).join(", ")) : "nicht eingeplant (Vertiefung oder Reserve)") + (meta.ds ? ' <span class="tier-note">· ursprünglicher Verlaufsplan: DS ' + esc(meta.ds) + (meta.kw ? ", " + esc(meta.kw) : "") + "</span>" : "") + ' <button class="btn small" data-act="plan">🧭 Reihenplan</button></dd>';
-    if (ls) h += "<dt>Gesamthandlung</dt><dd><b>" + esc(ls.titel) + "</b> → " + esc(ls.produkt) + (st.k ? "<br>Schritt " + st.k + " von " + st.n + (sc ? ": „" + esc(sc.a) + "“ → " + esc(sc.b) : "") : "") + (sc && sc.vh ? "<br>" + vhChips(sc.vh) : "") + "</dd>";
+    if (ls) h += "<dt>Gesamthandlung (Lernsituation)</dt><dd><b>" + esc(ls.titel) + "</b> → " + esc(ls.produkt) + (st.k ? "<br>Schritt " + st.k + " von " + st.n + (sc ? ": „" + esc(sc.a) + "“ → " + esc(sc.b) : "") : "") + (sc && sc.vh ? "<br>" + vhChips(sc.vh) : "") + "</dd>";
     if (sh.bezug) h += "<dt>Bezug</dt><dd>" + esc(sh.bezug) + "</dd>";
     if (sc) h += "<dt>Kompetenzen</dt><dd>" + kompHtml(sc.k) + "</dd>";
     if (lk.ziel) h += "<dt>Ziel</dt><dd>" + fmt(lk.ziel) + "</dd>";
@@ -988,6 +988,7 @@
         var br = SB(id), pre = tr.id + ".";
         Object.keys(br.a).forEach(function (k) { if (k.indexOf(pre) === 0) delete br.a[k]; });
         delete br.c[tr.id]; delete br.h[tr.id]; delete br.sr[tr.id];
+        ["cf", "cs"].forEach(function (f) { if (br[f]) Object.keys(br[f]).forEach(function (k) { if (k.indexOf(pre) === 0) delete br[f][k]; }); }); // Stufen der Code-Prüfung (seit 20.12.2026)
         save(); rerenderTask(id, tr); refreshToc(id); break;
       case "selfrate":
         var b2 = SB(id); b2.sr[el.dataset.t] = el.dataset.v; if (el.dataset.v !== "noch falsch") b2.c[el.dataset.t] = 1; save(); rerenderTask(id, findTask(id, el.dataset.t)); refreshToc(id); break;
@@ -1869,7 +1870,7 @@
       h += '<div class="seq-detail"><div class="sd-grid"><div>';
       h += "<h4>" + esc(id) + " · " + esc(meta.titel) + "</h4>";
       h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt" }[meta.art] || "Begleitblatt") + "</span>" + (k ? '<span class="chip">Schritt ' + k + " von " + n + "</span>" : "") + '<span class="chip">Lernstand: ' + STATUS[st] + "</span></div>";
-      if (sh && sh.situation) h += '<p><b>Teilhandlung der Stunde:</b> ' + fmt(sh.situation) + "</p>";
+      if (sh && sh.situation) h += '<p><b>Teilhandlung der Stunde (Lernsituation):</b> ' + fmt(sh.situation) + "</p>";
       if (sh && sh.ziel) h += '<p><b>Ziel:</b> ' + fmt(sh.ziel) + "</p>";
       if (sc.b) h += "<p><b>Beitrag zum Handlungsprodukt:</b> " + esc(sc.b) + "</p>";
       h += "<p><b>Vollständige Handlung:</b> " + vhChips(sc.vh) + "</p>";
@@ -2120,7 +2121,7 @@
   function fertigList(rid, curId) {
     return '<ol class="ls-fertig">' + milestones(rid).map(function (m) {
       var ic = m.id === curId ? "➜" : m.st === "done" ? "✓" : m.st === "now" ? "📍" : m.st === "res" ? "＋" : "○";
-      return '<li class="' + m.st + (m.id === curId ? " cur" : "") + '"><span class="ic">' + ic + '</span><a href="#' + m.id + '"><code>' + esc(m.id.split("-")[1]) + "</code></a> " + esc(m.t) + (m.st === "res" ? ' <span class="tier-note">(Vertiefung)</span>' : "") + "</li>";
+      return '<li class="' + m.st + (m.id === curId ? " cur" : "") + '"><span class="ic">' + ic + '</span><a href="#' + m.id + '"><code>' + esc(m.id.split("-")[1]) + "</code></a> " + esc(m.t) + (m.st === "res" && m.t.indexOf("(Vertiefung)") < 0 ? ' <span class="tier-note">(Vertiefung)</span>' : "") + "</li>";
     }).join("") + "</ol>";
   }
 
@@ -2634,7 +2635,7 @@
   function regiekarte(id, sh) {
     var d = dk(id), steps = ablauf(id, sh), pr = d.praes && findTask(id, d.praes);
     var R = {
-      S: [(isReiheStart(id) ? "Start der Reihe: Gesamthandlung gemeinsam lesen und das Material besprechen (Was ist schiefgelaufen? Was soll am Ende entstehen?). Danach " : "") + "Teilhandlung der Stunde vorlesen lassen. Problemfrage an die Tafel: „" + (pick(tri(d.frage)) || "") + "“", "Denken – Austauschen – Vorstellen: 2–3 Ideen sammeln, dann „So gehen wir heute vor“ aufdecken und das Ziel nennen.", "1.1, 1.2, 1.3, 3.3, 3.7, 3.8"],
+      S: [(isReiheStart(id) ? "Start der Reihe: Gesamthandlung (Lernsituation) gemeinsam lesen und das Material besprechen (Was ist schiefgelaufen? Was soll am Ende entstehen?). Danach " : "") + "Teilhandlung der Stunde (Lernsituation) vorlesen lassen. Problemfrage an die Tafel: „" + (pick(tri(d.frage)) || "") + "“", "Denken – Austauschen – Vorstellen: 2–3 Ideen sammeln, dann „So gehen wir heute vor“ aufdecken und das Ziel nennen.", "1.1, 1.2, 1.3, 3.3, 3.7, 3.8"],
       E: ["Wiederholungsfragen allein, dann Vergleich mit dem Sitznachbarn. Selbsteinschätzung ausfüllen lassen.", "Kurz nachfragen: Was hilft uns heute beim Problem?", "3.7, 3.6, 2.4"],
       I: ["Information lesen lassen oder kurz am Beamer zeigen. Fachbegriffe einfordern (Glossar, Wortspeicher).", "Höchstens 5 Minuten Lehrervortrag, dann in die Erarbeitung.", "4.1, 4.2, 1.6"],
       A: ["Partnerarbeit mit Rollen (" + rollenPaar(id) + "). Niveau-Empfehlung ansprechen.", "Herumgehen, Tipps statt Lösungen, zwei Teams für die Präsentation auswählen" + (pr ? " (Aufgabe " + pr.nr + ")" : "") + ".", "2.1, 2.4, 2.5, 3.3, 3.4, 3.5, 6.1–6.4"],
@@ -2683,7 +2684,7 @@
     var h = '<section class="block teacher" id="' + id + '-L">' + sectionHead(id, "L", "Nur Lehrkraft", "Planung, Regiekarte und QA-Check", 0);
     var wks = P ? weeksOf(id) : [], st = P ? stepOf(id) : null, ls = st && lsOf(st.ro.r.id), sc = P && P.schritte[id];
     h += "<dl><dt>Planung " + esc(S.k) + "</dt><dd>" + esc(planLabel(id)) + ' <button class="btn small" data-act="plan">🧭 im Reihenplan</button></dd>';
-    if (ls && ls.titel) h += "<dt>Gesamthandlung</dt><dd><b>" + esc(ls.titel) + "</b> → " + esc(ls.produkt) + (st.k ? "<br>Schritt " + st.k + " von " + st.n + (sc ? ": „" + esc(sc.a) + "“ → " + esc(sc.b) : "") : "") + (sc && sc.vh ? "<br>" + vhChips(sc.vh) : "") + "</dd>";
+    if (ls && ls.titel) h += "<dt>Gesamthandlung (Lernsituation)</dt><dd><b>" + esc(ls.titel) + "</b> → " + esc(ls.produkt) + (st.k ? "<br>Schritt " + st.k + " von " + st.n + (sc ? ": „" + esc(sc.a) + "“ → " + esc(sc.b) : "") : "") + (sc && sc.vh ? "<br>" + vhChips(sc.vh) : "") + "</dd>";
     if (sc) h += "<dt>Kompetenzen</dt><dd>" + kompHtml(sc.k) + "</dd>";
     if (lk.kopien) h += "<dt>Kopien</dt><dd>" + fmt(lk.kopien) + "</dd>";
     if (lk.vorbereitung) h += "<dt>Vorbereitung</dt><dd>" + fmt(lk.vorbereitung) + "</dd>";
@@ -3010,7 +3011,7 @@
       h += '<div class="seq-detail"><div class="sd-grid"><div>';
       h += "<h4>" + esc(id) + " · " + esc(meta.titel) + "</h4>";
       h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", A: "Abnahme" }[meta.art] || "Lerneinheit") + "</span>" + (k ? '<span class="chip">Schritt ' + k + " von " + n + "</span>" : "") + '<span class="chip">Lernstand: ' + STATUS[st] + "</span></div>";
-      if (sh && sh.situation) h += '<p><b>Teilhandlung der Stunde:</b> ' + fmt(sh.situation) + "</p>";
+      if (sh && sh.situation) h += '<p><b>Teilhandlung der Stunde (Lernsituation):</b> ' + fmt(sh.situation) + "</p>";
       if (sh && sh.ziel) h += '<p><b>Ziel:</b> ' + fmt(sh.ziel) + "</p>";
       if (sc.b) h += "<p><b>Beitrag zum Handlungsprodukt:</b> " + esc(sc.b) + "</p>";
       h += "<p><b>Vollständige Handlung:</b> " + vhChips(sc.vh) + "</p>";
@@ -4770,16 +4771,29 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && (e.target.classList.contains("dd-card") || e.target.classList.contains("mk"))) { e.preventDefault(); e.target.click(); }
   });
 
-  /* Code prüfen: wie bisher, dazu fehlerspezifische Hinweise (it.fb) und Punkte */
+  /* Code prüfen: wie bisher, dazu fehlerspezifische Hinweise (it.fb) und Punkte.
+     Seit 20.12.2026 zweistufig: Fehlt eine Stelle, steht zuerst nur ein Hinweis ohne Code da (c.tip, aus tools/codetipps.js).
+     Die fertige Zeile (c.bad) erscheint erst, wenn dieselbe Stelle nach einer Änderung am Code beim nächsten Prüfen immer noch fehlt.
+     Gemerkt in SB(id).cf (Stufe je Prüfung: 1 = Hinweis, 2 = auch die Zeile) und SB(id).cs (Fingerabdruck des Codes beim letzten Prüfen).
+     Im Lehrkraft-Modus stehen Hinweis und Zeile sofort da. Prüfungen ohne tip zeigen ihren Text wie bisher. */
+  function codeSpur(s) { s = s.replace(/\s+/g, ""); var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function codeCheck(id, t, taskEl) {
     var items = visibleItems(t).filter(function (it) { return it.type === "code" && it.checks; });
     if (!items.length) return false;
-    var lines = [], all = true;
+    var b = SB(id), lines = [], all = true, nurTipp = false;
+    b.cf = b.cf || {}; b.cs = b.cs || {};
     items.forEach(function (it) {
-      var src = (SB(id).a[aKey(t, it)] || "").replace(/\/\/[^\n]*/g, "");
-      it.checks.forEach(function (c) {
+      var ak = aKey(t, it), src = (b.a[ak] || "").replace(/\/\/[^\n]*/g, ""), spur = codeSpur(src), geaendert = b.cs[ak] !== spur;
+      b.cs[ak] = spur;
+      it.checks.forEach(function (c, ci) {
         var ok = new RegExp(c.re, "m").test(src); if (c.not) ok = !ok; if (!ok) all = false;
-        lines.push((ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(ok ? c.ok : c.bad));
+        if (ok || !c.tip) { lines.push((ok ? '<span class="ok">✓</span> ' : '<span class="bad">✗</span> ') + esc(ok ? c.ok : c.bad)); return; }
+        var k = ak + "#" + ci, st = b.cf[k] || 0;
+        st = !st ? 1 : st === 1 && geaendert ? 2 : st;
+        b.cf[k] = st;
+        lines.push('<span class="bad">✗</span> ' + esc(pick(c.tip)));
+        if (st > 1 || teacher()) lines.push('<span class="fbk">  → ' + esc("Genauer: " + c.bad) + "</span>");
+        else nurTipp = true;
       });
       var open = (src.match(/{/g) || []).length, close = (src.match(/}/g) || []).length;
       if (open !== close) { all = false; lines.push('<span class="bad">✗</span> ' + esc("Klammern: " + open + " öffnende und " + close + " schließende geschweifte Klammern.")); }
@@ -4789,7 +4803,8 @@
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "$ javac + code-check" : "$ code-check (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
-      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>') + "</div>";
+      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
+      (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
   }
@@ -5533,13 +5548,18 @@
     var r = reiheById(rid).r, ms = milestones(rid), i = -1;
     ms.forEach(function (m, j) { if (m.id === id) i = j; });
     var prev = ms.slice(0, Math.max(0, i)).filter(function (m) { return m.st !== "res"; }).pop(), next = ms.slice(i + 1).filter(function (m) { return m.st !== "res"; })[0];
-    var k = st && st.k ? st.k : i + 1, n = st && st.n ? st.n : ms.length, open = memOpen(id, "H", first);
+    var isAbn = function (m) { return /-A\d+$/.test(m.id); };
+    var hatAbn = ms.some(isAbn), nachAbn = i >= 0 && ms.slice(0, i + 1).some(isAbn);
+    var vert = !(st && st.k) && i >= 0 && ms[i].st === "res"; // Vertiefung, die nicht im Plan steht (z. B. E14 nach der Abnahme)
+    var n = st && st.n ? st.n : ms.length, k = vert ? n + 1 : st && st.k ? st.k : i + 1, open = memOpen(id, "H", first);
+    var danach = next ? next.t : !hatAbn ? "Ende der Zusatzreihe." : nachAbn ? "Die Reihe ist abgeschlossen." : "Abnahme und Übergabe";
     var bar = ""; for (var j = 1; j <= n; j++) bar += '<i class="' + (j < k ? "d" : j === k ? "c" : "") + '"></i>';
     var h = '<details class="gh" data-mem="H" id="' + id + '-S-H" style="--c:var(--' + r.farbe + ')"' + (open ? " open" : "") + "><summary>";
     h += '<span class="gh-badge" aria-hidden="true">' + esc(String(rid).split("-")[1] || "") + "</span>";
     h += '<span class="gh-mid"><span class="gh-k">Gesamthandlung · ' + esc(rLong(r)) + (first ? " · Start der Reihe" : "") + "</span>" + pid(id + "-S-H") +
       '<span class="gh-t">' + esc(ls.titel || r.titel) + '</span><span class="gh-p">🏁 Am Ende übergeben Sie: ' + esc(ls.produkt || "") + "</span></span>";
-    if (k > 0 && n > 0) h += '<span class="gh-steps" title="Schritt ' + k + " von " + n + ' in der Gesamthandlung"><span class="bar">' + bar + "</span><small>Schritt " + k + " von " + n + "</small></span>";
+    if (vert && n > 0) h += '<span class="gh-steps" title="Vertiefung' + (nachAbn ? " nach der Abnahme" : "") + '"><span class="bar">' + bar + "</span><small>Vertiefung" + (nachAbn ? " nach der Abnahme" : "") + "</small></span>";
+    else if (k > 0 && n > 0) h += '<span class="gh-steps" title="Schritt ' + k + " von " + n + ' in der Gesamthandlung"><span class="bar">' + bar + "</span><small>Schritt " + k + " von " + n + "</small></span>";
     h += '<span class="gh-btn"><span class="o">Gesamthandlung lesen ▾</span><span class="c">schließen ▴</span></span></summary>';
     h += '<div class="gh-body"><div class="gh-cols">' + paras(tri(ls.lage));
     if (ls.material) h += materialHtml(id, ls.material);
@@ -5549,12 +5569,17 @@
     h += '<div class="gh-end"><span class="gh-k">Wo stehen wir in der Gesamthandlung?</span><div class="gh-strip">';
     h += '<div class="gh-card d"><b>✓ Geschafft</b>' + (prev ? esc(prev.t) : "Noch nichts: Heute beginnt die Gesamthandlung.") + "</div>";
     h += '<div class="gh-card c"><b>➜ Heute</b>' + (i >= 0 ? esc(ms[i].t) : "Vertiefung") + "</div>";
-    h += '<div class="gh-card n"><b>○ Danach</b>' + (next ? esc(next.t) : "Abnahme und Übergabe") + "</div></div>";
+    h += '<div class="gh-card n"><b>○ Danach</b>' + esc(danach) + "</div></div>";
+    /* Leiste und Liste nach derselben Regel: nach Position in der Reihe (nicht nach dem Jahresplan) */
+    var cls = ms.map(function (m, j) { return j === i ? "c" : m.st === "res" ? "r" : (i >= 0 && j < i) ? "d" : ""; });
+    var ico = { d: "✓", c: "➜", r: "＋", "": "○" };
     h += '<div class="gh-chips"><span class="gh-chl">Alle Schritte:</span>' + ms.map(function (m, j) {
-      var c = m.st === "res" ? "r" : j === i ? "c" : (i >= 0 && j < i) ? "d" : "";
-      return '<span class="' + c + '" title="' + esc(m.t) + '">' + (c === "d" ? "✓ " : c === "c" ? "➜ " : c === "r" ? "＋ " : "○ ") + esc(m.id.split("-")[1]) + "</span>";
+      return '<span class="' + cls[j] + '" title="' + esc(m.t) + '">' + ico[cls[j]] + " " + esc(m.id.split("-")[1]) + "</span>";
     }).join("") + "</div>";
-    h += '<details class="more gh-all"><summary>Alle Schritte mit Beschreibung</summary><div class="ls-kicker">Fertig ist es, wenn …</div>' + fertigList(rid, id) + "</details>";
+    h += '<details class="more gh-all"><summary>Alle Schritte mit Beschreibung</summary><div class="ls-kicker">Fertig ist es, wenn …</div><ol class="ls-fertig">' + ms.map(function (m, j) {
+      var lc = { d: "done", c: "now cur", r: "res", "": "open" }[cls[j]];
+      return '<li class="' + lc + '"><span class="ic">' + ico[cls[j]] + '</span><a href="#' + m.id + '"><code>' + esc(m.id.split("-")[1]) + "</code></a> " + esc(m.t) + (m.st === "res" && m.t.indexOf("(Vertiefung)") < 0 ? ' <span class="tier-note">(Vertiefung)</span>' : "") + "</li>";
+    }).join("") + "</ol></details>";
     return h + "</div></div></details>";
   }
 
@@ -6455,7 +6480,7 @@
     h += '<details class="bj-sec"><summary>Fehlermeldungen aus BlueJ übersetzen</summary><div class="bj-body"><p>BlueJ meldet Fehler auf Englisch, unten im Editor oder im Terminal. Kopieren Sie die Meldung in das Feld. Fehler sind normal, auch Profis lesen jeden Tag Fehlermeldungen.</p>' +
       '<textarea class="fehlerin" rows="3" placeholder="z. B. cannot find symbol – variable betrg" spellcheck="false"></textarea><div class="fehlerout"></div></div></details>';
     app.innerHTML = h + "</main>";
-    if (solo) { var sm = document.querySelector(".topbar .brand small"); if (sm) sm.textContent = "BlueJ-Ecke"; if (window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed"); }
+    if (solo && window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed");
   }
   /* ==== v12 END ==== */
   route();

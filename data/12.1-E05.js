@@ -390,17 +390,29 @@ window.CONTENT["12.1-E05"] = {
       {
        "re": "public\\s+Rechnung\\s*\\(\\s*int\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*\\)",
        "ok": "Konstruktorkopf richtig",
-       "bad": "Kopf: public Rechnung(int nummer, String kunde, double netto)"
+       "bad": "Kopf: public Rechnung(int nummer, String kunde, double netto)",
+       "tip": {
+        "e": "Der Kopf des Konstruktors stimmt noch nicht. Er heißt wie die Klasse. Er bekommt Nummer, Kunde und Netto, in dieser Reihenfolge.",
+        "s": "Der Konstruktorkopf passt noch nicht. Der Konstruktor heißt wie die Klasse, hat keinen Rückgabetyp und bekommt Nummer, Kunde und Nettobetrag in dieser Reihenfolge."
+       }
       },
       {
        "re": "this\\.nummer\\s*=",
        "ok": "this.nummer gesetzt",
-       "bad": "this.nummer = nummer;"
+       "bad": "this.nummer = nummer;",
+       "tip": {
+        "e": "Speichern Sie die Nummer im Attribut. Das Attribut erkennen Sie an this.",
+        "s": "Die Nummer wird noch nicht im Attribut gespeichert. Mit this unterscheiden Sie das Attribut vom gleichnamigen Parameter."
+       }
       },
       {
        "re": "this\\.bezahlt\\s*=\\s*false",
        "ok": "bezahlt = false",
-       "bad": "this.bezahlt = false;"
+       "bad": "this.bezahlt = false;",
+       "tip": {
+        "e": "Eine neue Rechnung ist noch nicht bezahlt. Setzen Sie bezahlt im Konstruktor auf false.",
+        "s": "Eine neue Rechnung ist noch nicht bezahlt. Setzen Sie das Attribut bezahlt im Konstruktor auf false."
+       }
       }
      ],
      "run": {
@@ -625,7 +637,11 @@ window.CONTENT["12.1-E05"] = {
       {
        "re": "\\.netto\\s*\\*\\s*1\\.19",
        "ok": "Brutto aus dem Objekt berechnet",
-       "bad": "Brutto: r1.netto * 1.19"
+       "bad": "Brutto: r1.netto * 1.19",
+       "tip": {
+        "e": "Rechnen Sie das Brutto mit dem Netto aus dem Objekt aus. Schreiben Sie dafür den Namen des Objekts, einen Punkt und das Attribut.",
+        "s": "Berechnen Sie das Brutto aus dem Nettobetrag, der im Objekt gespeichert ist. Den Wert erreichen Sie über den Namen des Objekts und einen Punkt."
+       }
       }
      ],
      "out": "Nettobetrag:\n> 100\nRechnung 1001 an Bäckerei Schmitz\nNetto: 100.0 Euro\nBrutto: 119.0 Euro\nRechnung 1002 an Zweirad Brenner\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"

@@ -500,27 +500,47 @@ window.CONTENT["12.1-E11"] = {
       {
        "re": "if\\s*\\(\\s*gewicht\\s*<=\\s*2(\\.0)?\\s*\\)",
        "ok": "erste Stufe bis 2 kg",
-       "bad": "if (gewicht <= 2)"
+       "bad": "if (gewicht <= 2)",
+       "tip": {
+        "e": "Die erste Stufe fehlt oder stimmt nicht. Sie gilt bis 2 kg, auch für genau 2 kg.",
+        "s": "Die erste Stufe fehlt oder passt nicht. Sie gilt bis einschließlich 2 kg."
+       }
       },
       {
        "re": "else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*10(\\.0)?\\s*\\)",
        "ok": "zweite Stufe bis 10 kg",
-       "bad": "else if (gewicht <= 10)"
+       "bad": "else if (gewicht <= 10)",
+       "tip": {
+        "e": "Die zweite Stufe fehlt oder stimmt nicht. Sie gilt bis 10 kg, auch für genau 10 kg. Hängen Sie sie mit else if an die erste Stufe an.",
+        "s": "Die zweite Stufe fehlt oder passt nicht. Sie gilt bis einschließlich 10 kg und schließt mit else if an die erste Stufe an."
+       }
       },
       {
        "re": "else\\s+if\\s*\\(\\s*gewicht\\s*<=\\s*31\\.5\\s*\\)",
        "ok": "dritte Stufe bis 31.5 kg",
-       "bad": "else if (gewicht <= 31.5)"
+       "bad": "else if (gewicht <= 31.5)",
+       "tip": {
+        "e": "Die dritte Stufe fehlt oder stimmt nicht. Sie gilt bis 31,5 kg, auch für genau 31,5 kg.",
+        "s": "Die dritte Stufe fehlt oder passt nicht. Sie gilt bis einschließlich 31,5 kg und schließt ebenfalls mit else if an."
+       }
       },
       {
        "re": "45(\\.0)?",
        "ok": "Spedition 45.0",
-       "bad": "else { kosten = 45.0; }"
+       "bad": "else { kosten = 45.0; }",
+       "tip": {
+        "e": "Die letzte Stufe fehlt. Alles über 31,5 kg geht per Spedition. Den Preis finden Sie in der Preisstaffel.",
+        "s": "Die letzte Stufe fehlt: Alles über 31,5 kg geht per Spedition. Den Preis dafür finden Sie in der Preisstaffel."
+       }
       },
       {
        "re": "return\\s+kosten\\s*;",
        "ok": "kosten wird zurückgegeben",
-       "bad": "return kosten;"
+       "bad": "return kosten;",
+       "tip": {
+        "e": "Die Methode gibt den Preis am Ende noch nicht zurück.",
+        "s": "Am Ende gibt die Methode den gespeicherten Preis noch nicht zurück."
+       }
       }
      ],
      "fb": [
@@ -790,32 +810,56 @@ window.CONTENT["12.1-E11"] = {
       {
        "re": "private\\s+String\\s+art\\s*;",
        "ok": "Attribut art",
-       "bad": "private String art;"
+       "bad": "private String art;",
+       "tip": {
+        "e": "Es fehlt das Attribut art. Es ist privat. Es speichert die Versandart als Text.",
+        "s": "Das Attribut art fehlt. Es ist privat und speichert die Versandart als Text."
+       }
       },
       {
        "re": "public\\s+Sendung\\s*\\(\\s*String\\s+\\w+\\s*,\\s*double\\s+\\w+\\s*,\\s*String\\s+\\w+\\s*\\)",
        "ok": "Konstruktor mit drei Parametern",
-       "bad": "public Sendung(String empfaenger, double gewicht, String art)"
+       "bad": "public Sendung(String empfaenger, double gewicht, String art)",
+       "tip": {
+        "e": "Der Konstruktor bekommt die Versandart noch nicht. Er braucht drei Werte: Empfänger, Gewicht und Art.",
+        "s": "Der Konstruktor bekommt die Versandart noch nicht mit. Er braucht drei Parameter: Empfänger, Gewicht und Art, in dieser Reihenfolge."
+       }
       },
       {
        "re": "switch\\s*\\(\\s*art\\s*\\)",
        "ok": "switch über art",
-       "bad": "switch (art)"
+       "bad": "switch (art)",
+       "tip": {
+        "e": "Es fehlt der switch für die Versandart.",
+        "s": "Die Fallunterscheidung nach der Versandart fehlt. Der switch entscheidet anhand des Attributs für die Versandart."
+       }
       },
       {
        "re": "case\\s+\"E\"\\s*:[\\s\\S]*?break\\s*;",
        "ok": "Express mit break",
-       "bad": "case \"E\": kosten = kosten + 7.5; break;"
+       "bad": "case \"E\": kosten = kosten + 7.5; break;",
+       "tip": {
+        "e": "Der Fall Express fehlt oder hat am Ende kein break. Bei Express kommen 7,50 Euro dazu.",
+        "s": "Der Fall Express fehlt oder endet nicht mit break. Bei Express kommen 7,50 Euro zu den Kosten dazu."
+       }
       },
       {
        "re": "case\\s+\"A\"\\s*:",
        "ok": "Abholung",
-       "bad": "case \"A\": kosten = 0; break;"
+       "bad": "case \"A\": kosten = 0; break;",
+       "tip": {
+        "e": "Der Fall Abholung fehlt. Bei Abholung kostet der Versand nichts.",
+        "s": "Der Fall Abholung fehlt. Bei Abholung kostet der Versand nichts."
+       }
       },
       {
        "re": "new\\s+Sendung\\s*\\(\\s*\"Zweirad Brenner\"\\s*,\\s*8(\\.0)?\\s*,\\s*\"E\"\\s*\\)",
        "ok": "Testfall Express",
-       "bad": "new Sendung(\"Zweirad Brenner\", 8.0, \"E\")"
+       "bad": "new Sendung(\"Zweirad Brenner\", 8.0, \"E\")",
+       "tip": {
+        "e": "Der Testfall fehlt: Zweirad Brenner, 8 kg, Express. Achten Sie auf die Reihenfolge der Werte.",
+        "s": "Der Testfall fehlt: Zweirad Brenner, 8 kg, Express. Achten Sie auf die Reihenfolge der Werte im Konstruktor."
+       }
       }
      ],
      "fb": [
@@ -905,12 +949,20 @@ window.CONTENT["12.1-E11"] = {
       {
        "re": "public\\s+void\\s+pruefeVersandart\\s*\\(\\s*\\)",
        "ok": "Methodenkopf",
-       "bad": "public void pruefeVersandart()"
+       "bad": "public void pruefeVersandart()",
+       "tip": {
+        "e": "Der Kopf von pruefeVersandart stimmt noch nicht. Die Methode gibt nichts zurück. Sie bekommt nichts.",
+        "s": "Der Kopf von pruefeVersandart passt noch nicht. Die Methode gibt nichts zurück und hat keine Parameter."
+       }
       },
       {
        "re": "art\\.equals\\s*\\(\\s*\"E\"\\s*\\)",
        "ok": "Text mit equals verglichen",
-       "bad": "art.equals(\"E\")"
+       "bad": "art.equals(\"E\")",
+       "tip": {
+        "e": "Die Versandart wird noch nicht richtig verglichen. Bei Texten nehmen Sie equals, nicht ==. Express hat das Kürzel E.",
+        "s": "Die Versandart wird noch nicht richtig verglichen. Texte vergleichen Sie mit equals, nicht mit ==. Express hat das Kürzel E."
+       }
       },
       {
        "re": "&&",
@@ -920,7 +972,11 @@ window.CONTENT["12.1-E11"] = {
       {
        "re": "gewicht\\s*>\\s*31\\.5",
        "ok": "Grenze 31.5",
-       "bad": "gewicht > 31.5"
+       "bad": "gewicht > 31.5",
+       "tip": {
+        "e": "Die Grenze stimmt noch nicht. Gemeint ist: schwerer als 31,5 kg.",
+        "s": "Die Grenze fehlt oder passt nicht. Gemeint ist: schwerer als 31,5 kg."
+       }
       }
      ],
      "fb": [

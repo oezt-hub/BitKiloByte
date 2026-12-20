@@ -316,22 +316,38 @@ window.CONTENT["12.1-A1"] = {
       {
        "re": "private\\s+String\\s+datum\\s*;",
        "ok": "Attribut datum",
-       "bad": "Deklarieren Sie: private String datum;"
+       "bad": "Deklarieren Sie: private String datum;",
+       "tip": {
+        "e": "Für das Datum fehlt ein Attribut. Das Datum ist ein Text. Schreiben Sie es so wie die anderen Attribute.",
+        "s": "Für das Datum fehlt ein eigenes Attribut. Es speichert einen Text und ist wie die anderen Attribute privat."
+       }
       },
       {
        "re": "Rechnung\\s*\\([^)]*String\\s+datum",
        "ok": "Parameter datum im Konstruktor",
-       "bad": "Ergänzen Sie den Konstruktor um den Parameter String datum"
+       "bad": "Ergänzen Sie den Konstruktor um den Parameter String datum",
+       "tip": {
+        "e": "Der Konstruktor bekommt das Datum noch nicht. Schreiben Sie in die Klammer einen Wert mehr dazu.",
+        "s": "Der Konstruktor bekommt das Datum noch nicht mit. Ergänzen Sie in der Klammer einen weiteren Parameter für das Datum."
+       }
       },
       {
        "re": "this\\.datum\\s*=\\s*datum",
        "ok": "datum wird gespeichert",
-       "bad": "Speichern Sie: this.datum = datum;"
+       "bad": "Speichern Sie: this.datum = datum;",
+       "tip": {
+        "e": "Der Konstruktor speichert das Datum noch nicht. Machen Sie es wie bei den anderen Attributen.",
+        "s": "Der Konstruktor speichert den Parameter noch nicht im Attribut. Gehen Sie vor wie bei nummer, kunde und netto."
+       }
       },
       {
        "re": "println\\s*\\([^;]*datum",
        "ok": "datum wird angezeigt",
-       "bad": "Geben Sie das Datum in main aus: r1.datum"
+       "bad": "Geben Sie das Datum in main aus: r1.datum",
+       "tip": {
+        "e": "Das Datum wird noch nicht angezeigt. Ergänzen Sie in main eine Ausgabe.",
+        "s": "Das Testprogramm zeigt das Datum noch nicht an. Ergänzen Sie in main eine Ausgabe dafür."
+       }
       }
      ]
     }
