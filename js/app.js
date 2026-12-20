@@ -142,10 +142,10 @@
   }
   function topbar(crumbs) {
     var h = '<header class="topbar no-print">';
-    if (CFG.mode === "scorm" && CFG.sheet) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>" + esc(CFG.sheet) + "</small></span></span>";
+    if (CFG.mode === "scorm" && CFG.sheet) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></span>";
     else h += '<a class="brand" href="#karte">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></a>";
     h += '<nav class="crumbs" aria-label="Pfad">' + (crumbs || []).map(function (c, i, arr) {
-      return (i ? '<span class="sep">›</span>' : "") + (i === arr.length - 1 ? '<span class="here">' + esc(c[0]) + "</span>" : '<a href="' + c[1] + '">' + esc(c[0]) + "</a>");
+      return (i ? '<span class="sep">›</span>' : "") + (i === arr.length - 1 ? '<span class="here" title="' + esc(c[0]) + '">' + esc(c[0]) + "</span>" : '<a href="' + c[1] + '" title="' + esc(c[0]) + '">' + esc(c[0]) + "</a>");
     }).join("") + "</nav><span class=\"spacer\"></span>";
     if (window.SCORM && SCORM.active() && SCORM.studentName()) h += '<span class="hello">Hallo, ' + esc(SCORM.studentName()) + "</span>";
     if (teacher()) h += '<span class="teacher-flag">Lehrkraft</span>';
@@ -2162,11 +2162,11 @@
   function topbar(crumbs, id) {
     var solo = CFG.mode === "scorm" && CFG.sheet;
     var h = '<header class="topbar no-print' + (S.ui.hc ? " compact" : "") + '" id="topbar"><div class="hb-row1">';
-    if (solo) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>" + esc(CFG.sheet) + "</small></span></span>";
+    if (solo) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></span>";
     else h += '<a class="brand" href="#karte">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></a>";
     h += wsBrand();
     h += '<nav class="crumbs" aria-label="Pfad">' + (crumbs || []).map(function (c, i, arr) {
-      return (i ? '<span class="sep">›</span>' : "") + (i === arr.length - 1 ? '<span class="here">' + esc(c[0]) + "</span>" : '<a href="' + c[1] + '">' + esc(c[0]) + "</a>");
+      return (i ? '<span class="sep">›</span>' : "") + (i === arr.length - 1 ? '<span class="here" title="' + esc(c[0]) + '">' + esc(c[0]) + "</span>" : '<a href="' + c[1] + '" title="' + esc(c[0]) + '">' + esc(c[0]) + "</a>");
     }).join("") + '</nav><span class="spacer"></span>';
     if (window.SCORM && SCORM.active() && SCORM.studentName()) h += '<span class="hello">Hallo, ' + esc(SCORM.studentName()) + "</span>";
     if (!solo) h += kursSeg();

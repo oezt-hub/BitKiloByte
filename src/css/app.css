@@ -1884,3 +1884,5 @@ textarea.code-in.cw-hidden { display: none; }
 .jw-p { display: block; }
 .jl-running .jw-b { cursor: progress; }
 @media print { .jl-winw { display: none; } }
+/* Version 12: lange Pfade in der Kopfzeile enden mit „…“ statt mitten im Wort abgeschnitten zu werden (voller Text im Tooltip) */
+@media (min-width: 1121px) { .hb-row1 .crumbs { display: block; } .hb-row1 .crumbs .sep { margin: 0 6px; } }
