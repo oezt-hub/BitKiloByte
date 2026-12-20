@@ -18,7 +18,7 @@ for h in hj:
         abschnitte.append((h["id"], name, r["blaetter"]))
 # Version 12: BlueJ-Ecke als eigener, letzter Abschnitt (Aktivität wie alle verborgen; nur bei Bedarf sichtbar schalten)
 if (ROOT / "dist" / "moodle" / "WI-12.1-BlueJ-Ecke.zip").exists():
-    abschnitte.append(("12.1", "12.1 · BlueJ-Ecke (für die Lehrkraft, verborgen lassen)", ["12.1-BlueJ-Ecke"]))
+    abschnitte.append(("12.1", "12.1 · BlueJ-Ecke (freiwillig)", ["12.1-BlueJ-Ecke"]))
 def run(out, nur=None):
     args = [sys.executable, str(ROOT / "tools" / "make_mbz.py"), "--name", "ByteBach Schülerversion", "--kurz", "bytebach", "--out", str(out)]
     for hid, name, ids in abschnitte:

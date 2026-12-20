@@ -28,13 +28,18 @@
     var r = reiheById(rid).r, ms = milestones(rid), i = -1;
     ms.forEach(function (m, j) { if (m.id === id) i = j; });
     var prev = ms.slice(0, Math.max(0, i)).filter(function (m) { return m.st !== "res"; }).pop(), next = ms.slice(i + 1).filter(function (m) { return m.st !== "res"; })[0];
-    var k = st && st.k ? st.k : i + 1, n = st && st.n ? st.n : ms.length, open = memOpen(id, "H", first);
+    var isAbn = function (m) { return /-A\d+$/.test(m.id); };
+    var hatAbn = ms.some(isAbn), nachAbn = i >= 0 && ms.slice(0, i + 1).some(isAbn);
+    var vert = !(st && st.k) && i >= 0 && ms[i].st === "res"; // Vertiefung, die nicht im Plan steht (z. B. E14 nach der Abnahme)
+    var n = st && st.n ? st.n : ms.length, k = vert ? n + 1 : st && st.k ? st.k : i + 1, open = memOpen(id, "H", first);
+    var danach = next ? next.t : !hatAbn ? "Ende der Zusatzreihe." : nachAbn ? "Die Reihe ist abgeschlossen." : "Abnahme und Übergabe";
     var bar = ""; for (var j = 1; j <= n; j++) bar += '<i class="' + (j < k ? "d" : j === k ? "c" : "") + '"></i>';
     var h = '<details class="gh" data-mem="H" id="' + id + '-S-H" style="--c:var(--' + r.farbe + ')"' + (open ? " open" : "") + "><summary>";
     h += '<span class="gh-badge" aria-hidden="true">' + esc(String(rid).split("-")[1] || "") + "</span>";
     h += '<span class="gh-mid"><span class="gh-k">Gesamthandlung · ' + esc(rLong(r)) + (first ? " · Start der Reihe" : "") + "</span>" + pid(id + "-S-H") +
       '<span class="gh-t">' + esc(ls.titel || r.titel) + '</span><span class="gh-p">🏁 Am Ende übergeben Sie: ' + esc(ls.produkt || "") + "</span></span>";
-    if (k > 0 && n > 0) h += '<span class="gh-steps" title="Schritt ' + k + " von " + n + ' in der Gesamthandlung"><span class="bar">' + bar + "</span><small>Schritt " + k + " von " + n + "</small></span>";
+    if (vert && n > 0) h += '<span class="gh-steps" title="Vertiefung' + (nachAbn ? " nach der Abnahme" : "") + '"><span class="bar">' + bar + "</span><small>Vertiefung" + (nachAbn ? " nach der Abnahme" : "") + "</small></span>";
+    else if (k > 0 && n > 0) h += '<span class="gh-steps" title="Schritt ' + k + " von " + n + ' in der Gesamthandlung"><span class="bar">' + bar + "</span><small>Schritt " + k + " von " + n + "</small></span>";
     h += '<span class="gh-btn"><span class="o">Gesamthandlung lesen ▾</span><span class="c">schließen ▴</span></span></summary>';
     h += '<div class="gh-body"><div class="gh-cols">' + paras(tri(ls.lage));
     if (ls.material) h += materialHtml(id, ls.material);
@@ -44,12 +49,17 @@
     h += '<div class="gh-end"><span class="gh-k">Wo stehen wir in der Gesamthandlung?</span><div class="gh-strip">';
     h += '<div class="gh-card d"><b>✓ Geschafft</b>' + (prev ? esc(prev.t) : "Noch nichts: Heute beginnt die Gesamthandlung.") + "</div>";
     h += '<div class="gh-card c"><b>➜ Heute</b>' + (i >= 0 ? esc(ms[i].t) : "Vertiefung") + "</div>";
-    h += '<div class="gh-card n"><b>○ Danach</b>' + (next ? esc(next.t) : "Abnahme und Übergabe") + "</div></div>";
+    h += '<div class="gh-card n"><b>○ Danach</b>' + esc(danach) + "</div></div>";
+    /* Leiste und Liste nach derselben Regel: nach Position in der Reihe (nicht nach dem Jahresplan) */
+    var cls = ms.map(function (m, j) { return j === i ? "c" : m.st === "res" ? "r" : (i >= 0 && j < i) ? "d" : ""; });
+    var ico = { d: "✓", c: "➜", r: "＋", "": "○" };
     h += '<div class="gh-chips"><span class="gh-chl">Alle Schritte:</span>' + ms.map(function (m, j) {
-      var c = m.st === "res" ? "r" : j === i ? "c" : (i >= 0 && j < i) ? "d" : "";
-      return '<span class="' + c + '" title="' + esc(m.t) + '">' + (c === "d" ? "✓ " : c === "c" ? "➜ " : c === "r" ? "＋ " : "○ ") + esc(m.id.split("-")[1]) + "</span>";
+      return '<span class="' + cls[j] + '" title="' + esc(m.t) + '">' + ico[cls[j]] + " " + esc(m.id.split("-")[1]) + "</span>";
     }).join("") + "</div>";
-    h += '<details class="more gh-all"><summary>Alle Schritte mit Beschreibung</summary><div class="ls-kicker">Fertig ist es, wenn …</div>' + fertigList(rid, id) + "</details>";
+    h += '<details class="more gh-all"><summary>Alle Schritte mit Beschreibung</summary><div class="ls-kicker">Fertig ist es, wenn …</div><ol class="ls-fertig">' + ms.map(function (m, j) {
+      var lc = { d: "done", c: "now cur", r: "res", "": "open" }[cls[j]];
+      return '<li class="' + lc + '"><span class="ic">' + ico[cls[j]] + '</span><a href="#' + m.id + '"><code>' + esc(m.id.split("-")[1]) + "</code></a> " + esc(m.t) + (m.st === "res" && m.t.indexOf("(Vertiefung)") < 0 ? ' <span class="tier-note">(Vertiefung)</span>' : "") + "</li>";
+    }).join("") + "</ol></details>";
     return h + "</div></div></details>";
   }
 
@@ -950,6 +960,6 @@
     h += '<details class="bj-sec"><summary>Fehlermeldungen aus BlueJ übersetzen</summary><div class="bj-body"><p>BlueJ meldet Fehler auf Englisch, unten im Editor oder im Terminal. Kopieren Sie die Meldung in das Feld. Fehler sind normal, auch Profis lesen jeden Tag Fehlermeldungen.</p>' +
       '<textarea class="fehlerin" rows="3" placeholder="z. B. cannot find symbol – variable betrg" spellcheck="false"></textarea><div class="fehlerout"></div></div></details>';
     app.innerHTML = h + "</main>";
-    if (solo) { var sm = document.querySelector(".topbar .brand small"); if (sm) sm.textContent = "BlueJ-Ecke"; if (window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed"); }
+    if (solo && window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed");
   }
   /* ==== v12 END ==== */
