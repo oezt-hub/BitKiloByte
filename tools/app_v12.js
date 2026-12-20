@@ -289,7 +289,13 @@
       if (it.type === "code") {
         var pre = null; try { pre = cwPrefill(id, t, it, k, true); } catch (e) { pre = null; }
         var mus = pre && pre.msrc ? pre.msrc : jbSolution(t, it);
-        if (mus) parts.push({ art: "java", k: k, q: it.q, own: typeof own === "string" ? own : "", mus: mus });
+        // Vorlage ist die ganze Klasse, die Musterlösung nur die Methode (z. B. E22): Methode an ihrer Stelle in die Vorlage setzen
+        var ownC = typeof own === "string" ? own : "";
+        if (!pre && mus && it.starter && jlIsFull(it.starter) && !jlIsFull(mus) && jlIsMethods(mus.trim()) && JLAB.replaceInPlace) {
+          mus = JLAB.replaceInPlace(it.starter, mus);
+          if (ownC.trim() && !jlIsFull(ownC) && jlIsMethods(ownC.trim())) ownC = JLAB.replaceInPlace(it.starter, ownC); // nur die Methode geschrieben
+        }
+        if (mus) parts.push({ art: "java", k: k, q: it.q, own: ownC, mus: mus });
       } else if (it.type === "sql" && typeof it.solution === "string") parts.push({ art: "sql", k: k, q: it.q, own: typeof own === "string" ? own : "", mus: it.solution });
       else if (it.type === "open" || it.type === "field") parts.push({ art: "text", k: k, q: it.q, own: typeof own === "string" ? own : "" });
       else parts.push({ art: "auto", k: k, q: it.q || it.title || "" });
@@ -360,7 +366,7 @@
         if (!p.own.trim()) { h += '<p class="tier-note">Hier haben Sie noch nichts geschrieben.</p>'; return; }
         nr++; any = true;
         h += '<div class="lv12-hd"><b>Ihre Antwort</b>' + lvSegHtml(id, "V.lv." + h12(p.k + "|text"), "Antwort") + '</div><div class="lv12-own">' + esc(p.own) + "</div>";
-      }
+      } else if (p.art === "auto" && p.q) h += '<p class="tier-note">Diesen Teil prüft ByteBach selbst.</p>';
     });
     var tl12 = lvTeile12(id, t);
     if (!any && tl12.length && tl12.every(function (p) { return p.art === "auto"; })) h += '<p class="tier-note">Diese Aufgabe prüft ByteBach selbst. Vergleichen Sie Ihre Lösung trotzdem mit der Musterlösung: Was haben Sie anders gemacht?</p>';

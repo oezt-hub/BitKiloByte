@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E19"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; Absturz bei „drei“ vorführen."
+   "x": "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; Absturz bei „drei“ vorführen."
   },
   {
    "l": "Anknüpfen und Information",
@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E19"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-buchung“.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).",
  "qa": []
 };

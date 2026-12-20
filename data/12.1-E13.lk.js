@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E13"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Lerneinheit der Reihe: Haupt-Lernsituation gemeinsam lesen – Herrn Lindners Bestandsliste mit doppelten Lieferantendaten und die Nachbestellung an die alte Adresse."
+   "x": "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen – Herrn Lindners Bestandsliste mit doppelten Lieferantendaten und die Nachbestellung an die alte Adresse."
   },
   {
    "l": "Anknüpfen und Information",
@@ -19,7 +19,7 @@ window.LEHRKRAFT["12.1-E13"] = {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Basis: Aufgaben 1–3 (Zuordnen, Lücken, BlueJ). Standard: 4–6. Experte: 7 und 8."
+   "x": "Basis: Aufgaben 1–3 (Zuordnen, Lücken, Klasse schreiben). Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E13"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-lager“ – darin entsteht die ganze Reihe. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information.",
- "stolpersteine": "Lieferant als String übergeben. getLieferant ohne Klammern. In BlueJ: Lieferant-Objekt beim Erzeugen des Artikels nicht ausgewählt. Multiplizitäten an der falschen Seite notiert.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Lagerverwaltung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information.",
+ "stolpersteine": "Lieferant als String übergeben. getLieferant ohne Klammern. Firmenname in Anführungszeichen statt Lieferant-Objekt beim Erzeugen des Artikels. Multiplizitäten an der falschen Seite notiert.",
  "qa": []
 };

@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A1"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+ "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Lernende lesen den Code vor, statt ihn zu erklären. Gegenmittel: Satzanfänge an die Tafel („In Zeile … wird …, weil …“). Brutto wird mit Komma statt Punkt notiert. this wird als „das hier“ umschrieben statt als Verweis auf das Objekt.",
  "qa": []
 };

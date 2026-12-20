@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E11"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "Reihenfolge der Bedingungen vertauscht. elseif zusammengeschrieben. break vergessen (Express wird zu Abholung). case 'E' statt case \"E\". Texte mit == verglichen.",
  "qa": []
 };

@@ -52,28 +52,31 @@
   }
   function normText(t) { return norm(t, classes(t)); }
   // Code in einen Baum: { t: Text, kids: [...] | null, foot: "" }
+  // Version 12, Paket 4: Jeder Knoten kennt seine Zeile (ln) und die Zeile seiner schließenden Klammer (le)
   function parseTree(code) {
-    var cl = classes(code), root = [], stack = [root], cur = "", curCl = [], par = 0, init = 0, i;
+    var cl = classes(code), root = [], stack = [root], owners = [null], cur = "", curCl = [], par = 0, init = 0, i, line = 1, curLn = 0;
     function flush(asStmt) {
-      var t = norm(cur, curCl); cur = ""; curCl = [];
+      var t = norm(cur, curCl), ln = curLn || line; cur = ""; curCl = []; curLn = 0;
       if (!t) return;
       var list = stack[stack.length - 1], prev = list[list.length - 1];
       if (/^while\s*\(.*\)\s*;$/.test(t) && prev && prev.kids && /^do$/.test(prev.t) && !prev.foot) { prev.foot = t; return; }
-      if (asStmt) list.push({ t: t, kids: null });
-      else return t;
+      if (asStmt) list.push({ t: t, kids: null, ln: ln });
+      else return { t: t, ln: ln };
     }
     for (i = 0; i < code.length; i++) {
       var ch = code[i], k = cl[i];
+      if (i && code[i - 1] === "\n") line++;
       if (k === "m") continue;
+      if (!curLn && !/\s/.test(ch)) curLn = line;
       if (k === "c") {
         if (ch === "(") par++; else if (ch === ")") par = Math.max(0, par - 1);
         if (init) { cur += ch; curCl.push(k); if (ch === "{") init++; else if (ch === "}") init--; continue; }
         if (ch === "{" && par === 0) {
           if (/(=|\]|\breturn)\s*$/.test(cur)) { init = 1; cur += ch; curCl.push(k); continue; } // Array-Initialisierer
-          var h = flush(false) || "", node = { t: h, kids: [] };
-          stack[stack.length - 1].push(node); stack.push(node.kids); continue;
+          var h = flush(false) || { t: "", ln: line }, node = { t: h.t, kids: [], ln: h.ln };
+          stack[stack.length - 1].push(node); stack.push(node.kids); owners.push(node); continue;
         }
-        if (ch === "}" && par === 0) { flush(true); if (stack.length > 1) stack.pop(); continue; }
+        if (ch === "}" && par === 0) { flush(true); if (stack.length > 1) { stack.pop(); owners.pop().le = line; } continue; }
         if (ch === ";" && par === 0) { cur += ch; curCl.push(k); flush(true); continue; }
         if (ch === ":" && par === 0 && /^\s*(case\b[\s\S]*|default\s*)$/.test(cur) && code[i + 1] !== ":") { cur += ch; curCl.push(k); flush(true); continue; }
       }
@@ -114,6 +117,35 @@
     return { "import": "imp", "class": "cls", "method": "met", "main": "main", "wrap": "ctl", "else": "ctl", "field": "fld", "val": "val" }[k] || "st";
   }
 
+  /* ---------- Version 12, Paket 4: große Bausteine ----------
+     Zusammengehörige Zeilen, die direkt untereinander stehen, werden ein Baustein:
+     fld = Attribute, this = this-Zuweisungen, obj = Objekte erzeugen, out = Ausgaben.
+     opts.einzeln: Arten, die einzeln bleiben (der Kern der Stunde). */
+  var GRUPPEN = ["fld", "this", "obj", "out"];
+  function groupKind(node, ctx) {
+    if (node.kids || node.t.indexOf(GAP) >= 0) return null;
+    var k = kindOf(node, ctx);
+    if (k === "field") return "fld";
+    if (k !== "stmt") return null;
+    if (/^this\.\w+\s*=[^=]/.test(node.t)) return "this";
+    var c = colorOf("stmt", node.t);
+    return c === "obj" || c === "out" ? c : null;
+  }
+  function groupList(list, ctx, opts) {
+    if (!opts || !opts.grob) return list;
+    var ein = opts.einzeln || [], out = [], i = 0;
+    while (i < list.length) {
+      var g = groupKind(list[i], ctx), j = i + 1;
+      if (g && ein.indexOf(g) < 0) while (j < list.length && groupKind(list[j], ctx) === g) j++;
+      if (j - i >= 2) {
+        var part = list.slice(i, j);
+        out.push({ t: part.map(function (n) { return n.t; }).join("\n"), kids: null, multi: part.length, grp: g, ln: part[0].ln, lz: part[part.length - 1].ln });
+      } else out.push(list[i]);
+      i = j;
+    }
+    return out;
+  }
+
   /* ---------- Kurzkommentar nach der öffnenden Klammer (Wunsch der Lehrkraft, 17.12.) ---------- */
   var MODS = /^(public|private|protected|static|final|abstract|synchronized)$/;
   function commentOf(b) {
@@ -150,19 +182,21 @@
     opts = opts || {};
     if (!code || /⟦|___|…/.test(code)) return null;
     var tree = parseTree(code); if (!tree.length) return null;
-    var rootCtx = rootCtxOf(tree), blocks = [], n = 0, bad = false, inMainAll = true;
+    var rootCtx = rootCtxOf(tree), blocks = [], n = 0, bad = false, inMainAll = true, grouped = 0;
     // Wunsch der Lehrkraft (17.12.): nie zwei Klassen auf einmal aus Blöcken bauen – zu viele Teile
     if (tree.filter(function (nd) { return nd.kids && /\b(class|interface)\s+[A-Z]/.test(nd.t); }).length > 1) return null;
-    function walk(list, ctx, inMain) {
-      list.forEach(function (node) {
-        var k = kindOf(node, ctx); if (!k) { bad = true; return; }
-        var b = { id: "b" + (n++), k: k, t: node.t, c: !!node.kids, foot: node.foot || "" };
+    function walk(list, ctx, inMain, parId) {
+      groupList(list, ctx, opts).forEach(function (node, pos) {
+        var k = kindOf({ t: node.t.split("\n")[0], kids: node.kids }, ctx); if (!k) { bad = true; return; }
+        var b = { id: "b" + (n++), k: k, t: node.t, c: !!node.kids, foot: node.foot || "", par: parId, pos: pos };
+        if (node.multi) { b.multi = node.multi; b.grp = node.grp; grouped++; }
         if (k === "stmt" && /new\s+Scanner\s*\(/.test(node.t)) { if (inMain) b.only = "main"; else inMainAll = false; }
         blocks.push(b);
-        if (node.kids) walk(node.kids, bodyCtx(k), inMain || k === "main");
+        if (node.kids) walk(node.kids, bodyCtx(k), inMain || k === "main", b.id);
       });
     }
-    walk(tree, rootCtx, false);
+    walk(tree, rootCtx, false, "");
+    if (opts.grob && !grouped) return null; // nichts zusammenzufassen: die großen Bausteine wären dieselben
     if (bad || blocks.length < 3 || blocks.length > 45) return null;
     // Lücken: Argumente in Aufrufen, die Variablen sind – bevorzugt Eingaben (Scanner, JOptionPane)
     var vars = {}, m, re = /\b(?:final\s+)?(String|int|double|boolean|char|long|float|[A-Z]\w*)\s+([a-z]\w*)\s*=\s*([^;]*);/g, flat = code.replace(/\/\/[^\n]*/g, "");
@@ -202,7 +236,7 @@
       if (!lit) return;
       vals.push({ id: "d-" + c.name, k: "val", t: lit, dis: true, fb: "Der feste Wert " + lit + " stimmt nur für einen einzigen Fall. Setzen Sie die Variable " + c.name + " ein – darin steht, was eingegeben wurde." });
     });
-    return { blocks: blocks.concat(vals), rootCtx: rootCtx, seed: String(opts.seed || ""), scannerFree: !inMainAll };
+    return { blocks: blocks.concat(vals), rootCtx: rootCtx, seed: String(opts.seed || ""), scannerFree: !inMainAll, grob: !!opts.grob };
   }
 
   /* ---------- Code erzeugen und zurücklesen ---------- */
@@ -215,7 +249,7 @@
         var prevK = i ? B[list[i - 1].b].k : null;
         // Leerzeilen wie in BlueJ: zwischen Klassen und Methoden, nach den import-Zeilen und nach den Attributen
         if (i && (b.k === "class" || b.k === "method" || b.k === "main" || (prevK === "import" && b.k !== "import") || (prevK === "field" && b.k !== "field"))) lines.push("");
-        lines.push(pad + txt);
+        txt.split("\n").forEach(function (l) { lines.push(pad + l); });
         if (b.c) { var cm = commentOf(b); lines.push(pad + "{" + (cm ? "   // " + cm : "")); out(nd.kids, ind + 1); lines.push(pad + "}" + (b.foot ? " " + b.foot : "")); }
       });
     })(nodes, 0);
@@ -244,17 +278,155 @@
       if (!best) { ok = false; return null; }
       used[best.id] = 1;
       var nd = { u: "n" + (uid++), b: best.id, g: g, kids: [] };
-      if (node.kids) nd.kids = node.kids.map(match).filter(Boolean);
+      if (node.kids) nd.kids = matchList(node.kids);
       if (best.t.indexOf(GAP) >= 0 && !g.length) nd.g = best.t.split(GAP).slice(1).map(function () { return null; });
       return nd;
     }
-    var nodes = tree.map(match).filter(Boolean);
+    // große Bausteine: mehrere Zeilen hintereinander bilden einen Baustein
+    function matchMulti(list, i) {
+      var hit = null, g = [];
+      model.blocks.some(function (b) {
+        if (!b.multi || used[b.id] || i + b.multi > list.length) return false;
+        var part = list.slice(i, i + b.multi); if (part.some(function (x) { return x.kids; })) return false;
+        var t = part.map(function (x) { return x.t; }).join(" ");
+        if (b.t.indexOf(GAP) < 0) { if (normText(b.t) === t) { hit = b; return true; } return false; }
+        var mm = gapRe(b).exec(t); if (!mm) return false;
+        var gg = [];
+        for (var j = 1; j < mm.length; j++) { var v = mm[j].trim(); if (v === "___") gg.push(null); else if (vals[normText(v)]) gg.push(vals[normText(v)]); else return false; }
+        hit = b; g = gg; return true;
+      });
+      if (!hit) return null;
+      used[hit.id] = 1;
+      var nd = { u: "n" + (uid++), b: hit.id, g: g, kids: [] };
+      if (hit.t.indexOf(GAP) >= 0 && !g.length) nd.g = hit.t.split(GAP).slice(1).map(function () { return null; });
+      return nd;
+    }
+    function matchList(list) {
+      var out = [], i = 0;
+      if (!model.blocks.some(function (b) { return b.multi; })) return list.map(match).filter(Boolean);
+      while (i < list.length) {
+        var m2 = matchMulti(list, i);
+        if (m2) { out.push(m2); i += model.blocks.filter(function (b) { return b.id === m2.b; })[0].multi; continue; }
+        var one = match(list[i]); if (one) out.push(one); i++;
+      }
+      return out;
+    }
+    var nodes = matchList(tree);
     return ok ? nodes : null;
+  }
+
+  /* ---------- Version 12, Paket 4: Zeilennummern, Fehler und Abweichungen ---------- */
+  // Knoten der Blöcke → Zeilen im Code: { u: { a: erste Zeile, z: letzte Zeile, e: Zeile der schließenden Klammer } }
+  function lineMap(model, nodes, code) {
+    var B = byId(model), map = {}, tree; try { tree = parseTree(code || ""); } catch (e) { return map; }
+    (function walk(list, tl) {
+      var i = 0;
+      list.forEach(function (nd) {
+        var b = B[nd.b], n = b.multi || 1, first = tl[i], last = tl[i + n - 1]; if (!first || !last) return;
+        map[nd.u] = { a: first.ln, z: last.ln, e: first.le || 0 };
+        if (nd.kids && nd.kids.length && first.kids) walk(nd.kids, first.kids);
+        i += n;
+      });
+    })(nodes, tree);
+    return map;
+  }
+  // längste aufsteigende Teilfolge: diese Blöcke stehen in der richtigen Reihenfolge
+  function lisKeep(seq) {
+    var n = seq.length, len = [], prev = [], best = -1, keep = {};
+    for (var i = 0; i < n; i++) { len[i] = 1; prev[i] = -1; for (var j = 0; j < i; j++) if (seq[j].pos < seq[i].pos && len[j] + 1 > len[i]) { len[i] = len[j] + 1; prev[i] = j; } if (best < 0 || len[i] > len[best]) best = i; }
+    for (var k = best; k >= 0; k = prev[k]) keep[seq[k].u] = 1;
+    return keep;
+  }
+  var FARBEN = {
+    imp: ["import", "holt eine fertige Klasse von Java dazu, zum Beispiel den Scanner."],
+    cls: ["Klasse", "der Bauplan. Alles andere steht darin."],
+    fld: ["Attribut", "das merkt sich jedes Objekt dieser Klasse."],
+    met: ["Methode", "das kann ein Objekt dieser Klasse."],
+    main: ["main-Methode", "hier startet das Programm, wenn Sie ▶ Ausführen klicken."],
+    ctl: ["Verzweigung oder Schleife", "steuert, welche Anweisungen wie oft laufen."],
+    st: ["Anweisung", "rechnet, speichert oder ändert einen Wert."],
+    obj: ["Objekt erzeugen", "new baut ein Objekt nach dem Bauplan einer Klasse."],
+    "in": ["Eingabe", "liest, was eingetippt wird."],
+    out: ["Ausgabe", "zeigt etwas im Terminal an."]
+  };
+  function legendRows(jb) {
+    var by = {}, rows = [];
+    Array.prototype.forEach.call(jb.querySelectorAll(".jb-blk"), function (b) {
+      var m = /\bjb-(imp|cls|fld|met|main|ctl|st|obj|in|out)\b/.exec(b.className); if (!m) return;
+      var c = b.querySelector(":scope > code, :scope > .jb-head > code"); (by[m[1]] = by[m[1]] || []).push(c ? c.textContent.trim() : "");
+    });
+    ["imp", "cls", "fld", "met", "main", "ctl", "st", "obj", "in", "out"].forEach(function (k) {
+      var ts = by[k]; if (!ts) return;
+      var name = FARBEN[k][0], text = FARBEN[k][1], all = ts.join("\n");
+      // abhängig vom Programm erklärt
+      if (k === "met") {
+        var kon = ts.filter(function (t) { return /^(public\s+|private\s+|protected\s+)?[A-Z]\w*\s*\(/.test(t); }).length;
+        if (kon === ts.length) { name = "Konstruktor"; text = "legt die Startwerte fest, wenn ein Objekt mit new erzeugt wird."; }
+        else if (kon) { name = "Methode oder Konstruktor"; text = "Der Konstruktor legt die Startwerte fest, eine Methode sagt, was ein Objekt kann."; }
+      }
+      if (k === "ctl") {
+        var arten = [];
+        if (/^(if|else)\b/m.test(all)) arten.push("Verzweigung");
+        if (/^(for|while|do)\b/m.test(all)) arten.push("Schleife");
+        if (/^switch\b/m.test(all)) arten.push("Fallunterscheidung");
+        if (/^(try|catch|finally)\b/m.test(all)) arten.push("Fehler abfangen");
+        if (arten.length) name = arten.join(" und ");
+        text = /^(try|catch)\b/m.test(all) && arten.length === 1 ? "versucht etwas und fängt den Fehler ab, wenn es schiefgeht." : arten.indexOf("Schleife") >= 0 && arten.length === 1 ? "wiederholt die Anweisungen darin." : arten.indexOf("Verzweigung") >= 0 && arten.length === 1 ? "führt Anweisungen nur aus, wenn die Bedingung stimmt." : text;
+      }
+      if (k === "st" && ts.every(function (t) { return /^this\.\w+\s*=/.test(t); })) { name = "Zuweisung"; text = "speichert einen Wert im Attribut des Objekts."; }
+      if (k === "out" && /JOptionPane/.test(all)) text = /System\.out/.test(all) ? "zeigt etwas im Terminal oder in einem Fenster an." : "zeigt etwas in einem Fenster an.";
+      if (k === "in" && /showInputDialog/.test(all)) text = /\.next/.test(all) ? "liest, was eingetippt wird – über die Tastatur oder in einem Fenster." : "fragt in einem Fenster nach einer Eingabe.";
+      var ex = ts[0].split("\n")[0]; if (ex.length > 44) ex = ex.slice(0, 42) + " …";
+      rows.push('<li><span class="jb-sw jb-' + k + '"></span><span><b>' + esc(name) + ":</b> " + esc(text) + (ex ? ' <span class="jb-lex">zum Beispiel <code>' + esc(ex) + "</code></span>" : "") + "</span></li>");
+    });
+    if (jb.querySelector(".jb-val")) rows.push('<li><span class="jb-sw jb-swval"></span><span><b>Wert:</b> gehört in eine Lücke ___ in einem Block.</span></li>');
+    if (jb.querySelector(".jb-ln")) rows.push('<li><span class="jb-sw jb-swln">7</span><span><b>Graue Zahl:</b> die Zeile im Code. Fehlermeldungen nennen diese Zeile.</span></li>');
+    rows.push('<li><span class="jb-sw jb-swerr"></span><span><b>Roter Rahmen:</b> In dieser Zeile meldet Java einen Fehler.</span></li>');
+    if (jb.querySelector(".jb-pals") || jb.querySelector(".jb-dev")) rows.push('<li><span class="jb-sw jb-swdev"></span><span><b>Gestrichelter Rahmen:</b> Steht dieser Block an der richtigen Stelle? Er steht anders als in der Musterlösung.</span></li>');
+    return rows.join("");
+  }
+  function toggleLegend(btn) {
+    var jb = btn.closest(".jb"); if (!jb) return;
+    var open = jb.querySelector(".jb-legend");
+    closeLegends();
+    if (open) return;
+    var box = document.createElement("div"); box.className = "jb-legend"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Farben der Blöcke");
+    box.innerHTML = '<div class="jb-lh"><b>🎨 Was die Farben bedeuten</b><button class="jb-lx" data-jb="legx" aria-label="Schließen">✕</button></div><ul>' + legendRows(jb) + "</ul>";
+    var bar = jb.querySelector(".jb-bar"); jb.insertBefore(box, bar ? bar.nextSibling : jb.firstChild);
+    btn.setAttribute("aria-expanded", "true");
+  }
+  function closeLegends() {
+    Array.prototype.forEach.call(document.querySelectorAll(".jb-legend"), function (x) { x.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-jb="leg"][aria-expanded="true"]'), function (x) { x.setAttribute("aria-expanded", "false"); });
+  }
+  if (typeof document !== "undefined" && !window.__jbLegWired) {
+    window.__jbLegWired = true;
+    document.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var leg = t.closest('[data-jb="leg"]'); if (leg) { e.preventDefault(); toggleLegend(leg); return; }
+      if (t.closest('[data-jb="legx"]')) { closeLegends(); return; }
+      var lv = t.closest('[data-jb="lvl"]');
+      if (lv) { e.preventDefault(); if (lv.getAttribute("aria-pressed") !== "true") document.dispatchEvent(new CustomEvent("jb-level", { detail: lv.dataset.v })); return; }
+      if (!t.closest(".jb-legend")) closeLegends();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".jb-legend")) closeLegends(); });
+  }
+  function levelHtml(on) {
+    var lv = window.JBLK && window.JBLK.level === "grob" ? "grob" : "einzeln";
+    if (!on) return "";
+    return '<span class="jb-lv" role="group" aria-label="Größe der Bausteine"><span class="jb-lvl">Bausteine:</span><button data-jb="lvl" data-v="grob" aria-pressed="' + (lv === "grob") + '" title="Zusammengehörige Zeilen sind ein Baustein (zum Beispiel alle Attribute)">groß</button><button data-jb="lvl" data-v="einzeln" aria-pressed="' + (lv === "einzeln") + '" title="Jede Zeile ist ein eigener Baustein">einzeln</button></span>';
+  }
+  function legBtn() { return '<button class="btn small jb-legb" data-jb="leg" aria-expanded="false" title="Was bedeuten die Farben?">🎨 Farben</button>'; }
+  function lnHtml(a, z) {
+    if (!a) return "";
+    var s = String(a); for (var i = a + 1; i <= (z || a); i++) s += "\n" + i;
+    return '<span class="jb-ln" aria-hidden="true">' + s + "</span>";
   }
 
   /* ---------- Regeln ---------- */
   function Inst(el, model, opts) {
     this.el = el; this.m = model; this.o = opts || {}; this.B = byId(model); this.nodes = []; this.manual = false; this.uid = 0;
+    this.lm = {}; this.err = null; this.dev = {};
     this.render(); this.setCode(this.o.code || "");
     this.wire();
   }
@@ -312,16 +484,65 @@
     remove: function (u) { this.detach(u); this.changed(); },
     clearGap: function (u, gi) { var f = this.find(u); if (f) { f.node.g[gi] = null; this.changed(); } },
     changed: function (snapU, snapG) {
-      this.manual = false; this.render(snapU, snapG);
-      var code = gen(this.m, this.nodes); this.code = code;
+      this.manual = false; this.err = null; this.dev = {};
+      var code = gen(this.m, this.nodes); this.code = code; this.lm = lineMap(this.m, this.nodes, code);
+      this.render(snapU, snapG);
       if (this.o.onChange) this.o.onChange(code);
     },
     setCode: function (code) {
       var nodes = fromCode(this.m, code);
-      if (nodes === null) { this.manual = true; this.code = code; this.render(); return false; }
-      this.nodes = nodes; this.manual = false; this.code = code; this.render(); return true;
+      this.err = null; this.dev = {};
+      if (nodes === null) { this.manual = true; this.code = code; this.lm = {}; this.render(); return false; }
+      this.nodes = nodes; this.manual = false; this.code = code; this.lm = lineMap(this.m, nodes, code); this.render(); return true;
     },
-    reset: function () { this.nodes = []; this.changed(); },
+    reset: function () { this.nodes = []; this.changed(); if (this.o.onReset) this.o.onReset(); },
+    // Fehler in Zeile line (0 = keiner): den Block dazu rot umranden
+    markLine: function (line, msg) {
+      if (!line) { if (this.err) { this.err = null; this.render(); } return null; }
+      if (this.manual) return null;
+      var self = this, leaf = null, head = null, inner = null;
+      (function walk(list) {
+        list.forEach(function (nd) {
+          var m = self.lm[nd.u]; if (!m) return;
+          if (!self.B[nd.b].c && line >= m.a && line <= m.z) leaf = nd;
+          if (self.B[nd.b].c) {
+            if (line === m.a || line === m.e) head = nd;
+            else if (line > m.a && line < m.e) inner = nd;
+          }
+          walk(nd.kids);
+        });
+      })(this.nodes);
+      var nd = leaf || head || inner; if (!nd) { if (this.err) { this.err = null; this.render(); } return null; }
+      if (this.err && this.err.u === nd.u && this.err.line === line) return nd.u;
+      this.err = { u: nd.u, line: line, msg: msg || "" }; this.render();
+      var be = this.el.querySelector('.jb-ws .jb-blk[data-u="' + nd.u + '"]');
+      if (be && be.getBoundingClientRect) { var r = be.getBoundingClientRect(); if (r.top < topInset() || r.bottom > window.innerHeight) be.scrollIntoView({ block: "center" }); }
+      return nd.u;
+    },
+    // Blöcke, die anders stehen als in der Musterlösung (anderer Platz oder andere Reihenfolge)
+    // nurOrt: nur Blöcke in einer anderen Methode oder Klasse (die Reihenfolge darf abweichen)
+    deviations: function (nurOrt) {
+      var self = this, B = this.B, dev = {}, same = {};
+      this.m.blocks.forEach(function (b) { var k = normText(b.t); (same[k] = same[k] || []).push(b); });
+      (function walk(list, parId) {
+        var seq = [];
+        list.forEach(function (nd) {
+          var b = B[nd.b], twins = same[normText(b.t)] || [b];
+          if (!twins.some(function (x) { return (x.par || "") === parId; })) dev[nd.u] = 1;
+          else if (twins.length === 1 && /^(stmt|wrap|else)$/.test(b.k)) seq.push({ u: nd.u, pos: b.pos });
+          walk(nd.kids, b.id);
+        });
+        if (!nurOrt) { var keep = lisKeep(seq); seq.forEach(function (x) { if (!keep[x.u]) dev[x.u] = 1; }); }
+      })(this.nodes, "");
+      return dev;
+    },
+    // stufe 0: keine Markierung, 1: nur anderer Ort, 2: auch andere Reihenfolge
+    markDev: function (stufe) {
+      if (this.manual) return 0;
+      var d = stufe ? this.deviations(stufe === 1) : {}, n = Object.keys(d).length;
+      if (n || Object.keys(this.dev).length) { this.dev = d; this.render(); }
+      return n;
+    },
     /* ---------- Anzeige ---------- */
     blockHtml: function (b, nd, inPal) {
       var self = this, col = colorOf(b.k, b.t), parts = b.t.split(GAP), body = "";
@@ -332,16 +553,23 @@
         }
         body += hl(p);
       });
-      var attrs = ' data-b="' + b.id + '"' + (nd ? ' data-u="' + nd.u + '"' : "") + ' tabindex="0" role="button" aria-label="Block: ' + esc(textOf(b)) + '"';
-      if (!b.c) return '<div class="jb-blk jb-s jb-' + col + (inPal ? " jb-pal" : "") + '"' + attrs + '><code>' + body + "</code>" + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + "</div>";
+      var lm = nd && this.lm[nd.u], mk = (nd && this.err && this.err.u === nd.u ? " jb-err" : "") + (nd && this.dev[nd.u] ? " jb-dev" : "") + (b.multi ? " jb-multi" : "");
+      var attrs = ' data-b="' + b.id + '"' + (nd ? ' data-u="' + nd.u + '"' : "") + ' tabindex="0" role="button" aria-label="' + (b.multi ? "Baustein mit " + b.multi + " Zeilen: " : "Block: ") + esc(textOf(b)) + '"';
+      if (!b.c) return '<div class="jb-blk jb-s jb-' + col + mk + (inPal ? " jb-pal" : "") + '"' + attrs + ">" + (lm ? lnHtml(lm.a, lm.z) : "") + "<code>" + body + "</code>" + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + "</div>";
       var inner = "";
       if (nd) inner = this.listHtml(nd.kids, nd.u);
       else inner = '<div class="jb-mini">…</div>';
-      return '<div class="jb-blk jb-c jb-' + col + (inPal ? " jb-pal" : "") + '"' + attrs + '><div class="jb-head"><code>' + body + '</code> <b class="jb-br">{</b>' + (commentOf(b) ? ' <span class="jb-cm">// ' + esc(commentOf(b)) + "</span>" : "") + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block mit Inhalt zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + '</div><div class="jb-body"' + (nd ? ' data-path="' + nd.u + '"' : "") + ">" + inner + '</div><div class="jb-foot"><b class="jb-br">}</b>' + (b.foot ? " <code>" + hl(b.foot) + "</code>" : "") + "</div></div>";
+      return '<div class="jb-blk jb-c jb-' + col + mk + (inPal ? " jb-pal" : "") + '"' + attrs + '><div class="jb-head">' + (lm ? lnHtml(lm.a) : "") + "<code>" + body + '</code> <b class="jb-br">{</b>' + (commentOf(b) ? ' <span class="jb-cm">// ' + esc(commentOf(b)) + "</span>" : "") + (nd ? '<button class="jb-x" data-x="' + nd.u + '" title="Block mit Inhalt zurücklegen" aria-label="Block zurücklegen">×</button>' : "") + '</div><div class="jb-body"' + (nd ? ' data-path="' + nd.u + '"' : "") + ">" + inner + '</div><div class="jb-foot">' + (lm && lm.e ? lnHtml(lm.e) : "") + '<b class="jb-br">}</b>' + (b.foot ? " <code>" + hl(b.foot) + "</code>" : "") + "</div></div>";
+    },
+    flagHtml: function (nd) {
+      var h = "";
+      if (this.err && this.err.u === nd.u) h += '<div class="jb-flag jb-flag-err" role="alert">⚠️ <b>Zeile ' + this.err.line + ":</b> " + esc(this.err.msg || "Hier meldet Java einen Fehler.") + "</div>";
+      if (this.dev[nd.u]) h += '<div class="jb-flag jb-flag-dev">❓ Steht dieser Block an der richtigen Stelle?</div>';
+      return h;
     },
     listHtml: function (list, path) {
       var self = this, h = '<button class="jb-slot" data-path="' + (path || "") + '" data-i="0" tabindex="-1" aria-label="hier einfügen"></button>';
-      list.forEach(function (nd, i) { h += self.blockHtml(self.B[nd.b], nd, false) + '<button class="jb-slot" data-path="' + (path || "") + '" data-i="' + (i + 1) + '" tabindex="-1" aria-label="hier einfügen"></button>'; });
+      list.forEach(function (nd, i) { h += self.blockHtml(self.B[nd.b], nd, false) + self.flagHtml(nd) + '<button class="jb-slot" data-path="' + (path || "") + '" data-i="' + (i + 1) + '" tabindex="-1" aria-label="hier einfügen"></button>'; });
       if (!list.length) h = '<button class="jb-slot jb-empty" data-path="' + (path || "") + '" data-i="0" tabindex="-1">' + (path ? "hier Blöcke hineinziehen" : (this.m.rootCtx === "file" ? (this.m.blocks.some(function (b) { return b.k === "import"; }) ? "Ziehen Sie die Blöcke hierher – oben beginnen: import, dann die Klasse" : "Ziehen Sie die Blöcke hierher – oben beginnen: zuerst die Klasse") : "Ziehen Sie die Blöcke hierher")) + "</button>";
       return h;
     },
@@ -360,7 +588,8 @@
         (pal.v.length ? '<div class="jb-grp"><div class="jb-gt">Werte für die Lücken</div><div class="jb-vals">' + shuf(pal.v).map(function (b) { return '<span class="jb-val jb-pal" data-v="' + b.id + '" tabindex="0" role="button">' + hl(b.t) + "</span>"; }).join("") + "</div></div>" : "") +
         (!pal.s.length && !pal.a.length ? '<div class="jb-done">✓ Alle Blöcke liegen im Programm.</div>' : "");
       this.el.innerHTML = '<div class="jb' + (this.manual ? " jb-man" : "") + '">' +
-        '<div class="jb-bar"><span class="jb-count">' + placed + " von " + total + ' Blöcken eingesetzt</span><span class="jb-sp"></span><span class="jb-hint">Tipp: Block anklicken, dann die Stelle anklicken – ohne Ziehen und Scrollen</span><button class="btn small" data-jb="reset" title="Alle Blöcke zurücklegen">↺ Neu beginnen</button></div>' +
+        '<div class="jb-bar"><span class="jb-count">' + placed + " von " + total + ' Blöcken eingesetzt</span><span class="jb-sp"></span><span class="jb-hint">Tipp: Block anklicken, dann die Stelle anklicken</span>' + levelHtml(this.o.levels) + legBtn() + '<button class="btn small" data-jb="reset" title="Alle Blöcke zurücklegen">↺ Neu beginnen</button></div>' +
+        (this.o.note && !this.manual ? '<div class="jb-note">ℹ️ ' + esc(this.o.note) + "</div>" : "") +
         (this.manual ? '<div class="jb-mannote">✏️ Der Code wurde von Hand geändert und passt nicht mehr zu den Blöcken. Arbeiten Sie im Code weiter – oder beginnen Sie die Blöcke neu (Ihr Code wird dann ersetzt).</div>' : "") +
         '<div class="jb-cols"><div class="jb-pals" aria-label="Bausteine">' + palH + '</div><div class="jb-ws" aria-label="Ihr Programm"><div class="jb-wt">Ihr Programm</div><div class="jb-body jb-root" data-path="">' + (this.manual ? "" : this.listHtml(this.nodes, "")) + "</div></div></div>" +
         "</div>";
@@ -532,7 +761,7 @@
       var self = this, out = [], used = this.used(), open = 0, dis = [];
       (function w(l) { l.forEach(function (n) { n.g.forEach(function (v) { if (!v) open++; else if (self.B[v].dis) dis.push(self.B[v]); }); w(n.kids); }); })(this.nodes);
       var missing = this.m.blocks.filter(function (b) { return b.k !== "val" && !used[b.id]; }).length;
-      if (missing) out.push("Es liegen noch " + missing + " Block" + (missing > 1 ? "e" : "") + " bei den Bausteinen – alle gehören ins Programm.");
+      if (missing) out.push(missing > 1 ? "Es liegen noch " + missing + " Blöcke bei den Bausteinen – alle gehören ins Programm." : "Ein Block liegt noch bei den Bausteinen – er gehört ins Programm.");
       if (open) out.push(open === 1 ? "Eine Lücke ist noch leer." : open + " Lücken sind noch leer.");
       dis.forEach(function (b) { out.push(b.fb); });
       this.marked = true; this.render(); this.marked = false;
@@ -540,8 +769,33 @@
     }
   };
 
+  /* ---------- Version 12: vorgegebene Klassen als Blöcke nur zum Lesen ---------- */
+  function viewHtml(code, opts) {
+    opts = opts || {};
+    if (!code || !code.trim() || /⟦|___/.test(code)) return null;
+    var tree; try { tree = parseTree(code); } catch (e) { return null; }
+    if (!tree.length) return null;
+    var grob = opts.grob !== undefined ? opts.grob : (window.JBLK && window.JBLK.level === "grob"), canGroup = false;
+    function one(node, ctx) {
+      var k = kindOf({ t: node.t.split("\n")[0], kids: node.kids }, ctx); if (!k) k = node.kids ? "wrap" : "stmt";
+      var col = colorOf(k, node.t.split("\n")[0]), b = { k: k, t: node.t };
+      if (!node.kids) return '<div class="jb-blk jb-s jb-ro jb-' + col + (node.multi ? " jb-multi" : "") + '">' + lnHtml(node.ln, node.lz) + "<code>" + hl(node.t) + "</code></div>";
+      var cm = commentOf(b);
+      if (groupList(node.kids, bodyCtx(k), { grob: true }).length < node.kids.length) canGroup = true;
+      var kids = grob ? groupList(node.kids, bodyCtx(k), { grob: true }) : node.kids;
+      return '<div class="jb-blk jb-c jb-ro jb-' + col + '"><div class="jb-head">' + lnHtml(node.ln) + "<code>" + hl(node.t) + '</code> <b class="jb-br">{</b>' + (cm ? ' <span class="jb-cm">// ' + esc(cm) + "</span>" : "") +
+        '</div><div class="jb-body">' + kids.map(function (x) { return one(x, bodyCtx(k)); }).join("") + '</div><div class="jb-foot">' + lnHtml(node.le) + '<b class="jb-br">}</b>' + (node.foot ? " <code>" + hl(node.foot) + "</code>" : "") + "</div></div>";
+    }
+    var ctx = rootCtxOf(tree), top = grob ? groupList(tree, ctx, { grob: true }) : tree;
+    if (groupList(tree, ctx, { grob: true }).length < tree.length) canGroup = true;
+    var h = top.map(function (n) { return one(n, ctx); }).join("");
+    return '<div class="jb jb-view"><div class="jb-bar"><span class="jb-count">Vorgegeben – nur zum Lesen</span><span class="jb-sp"></span>' + levelHtml(canGroup && window.JBLK && window.JBLK.levelUi) + legBtn() + '</div><div class="jb-ws"><div class="jb-body jb-root">' + h + "</div></div></div>";
+  }
+
   window.JBLK = {
-    derive: derive, parseTree: parseTree, gen: gen, fromCode: fromCode,
+    level: "einzeln", levelUi: false, GRUPPEN: GRUPPEN,
+    viewHtml: viewHtml, viewable: function (code) { return !!viewHtml(code); },
+    derive: derive, parseTree: parseTree, gen: gen, fromCode: fromCode, lineMap: lineMap,
     mount: function (el, model, opts) { var i = new Inst(el, model, opts); el.__jblk = i; return i; }
   };
 })();

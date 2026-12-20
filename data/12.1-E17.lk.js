@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.1-E17"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Stunde der Zusatzreihe: Haupt-Lernsituation gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen."
+   "x": "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen."
   },
   {
    "l": "Anknüpfen und Information",
@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E17"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Neues Projekt „wheresoft-kunden“.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).",
  "qa": []
 };

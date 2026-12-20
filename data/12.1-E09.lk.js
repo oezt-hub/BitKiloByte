@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E09"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "void beim Getter. this vergessen im Setter. Bedingung verdreht (anzahl > punkte). Direkter Zugriff k1.punkte in BonusTest nach dem Umstellen auf private.",
  "qa": []
 };

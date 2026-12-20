@@ -763,6 +763,24 @@
     var out = hc.slice(0, cut).replace(/\s+$/, "") + "\n\n" + reindent(snip.replace(/^\n+|\s+$/g, ""), 1) + "\n}\n";
     return out.replace(/\n[ \t]*\n([ \t]*\n)+/g, "\n\n");
   }
+  // Version 12: Methoden eines Stücks an ihrer Stelle in der Klasse ersetzen (für den Lösungsvergleich: gleiche Reihenfolge wie im Code-Fenster).
+  // Nicht vorhandene Methoden kommen wie bei mergeInto ans Ende.
+  function methodSpan(code, name) {
+    var mk = mask(code), re = new RegExp("(^|\\n)([ \\t]*)(?:(?:public|private|protected|static|final|abstract)\\s+)*[\\w<>\\[\\],]+\\s+" + name + "\\s*\\([^)]*\\)\\s*(?:throws[^{]*)?\\{"), m = re.exec(mk);
+    if (!m) return null;
+    var open = m.index + m[0].length - 1, e = closeOf(mk, open);
+    return e < 0 ? null : { s: m.index + m[1].length, e: e + 1, ind: m[2] };
+  }
+  function replaceInPlace(classCode, snip) {
+    var hc = classCode, add = [];
+    methodNames(snip).forEach(function (n) {
+      var a = methodSpan(snip, n); if (!a) return;
+      var txt = snip.slice(a.s, a.e), b = methodSpan(hc, n);
+      if (!b) { add.push(txt); return; }
+      hc = hc.slice(0, b.s) + reindent(txt, Math.round(b.ind.replace(/\t/g, "    ").length / 4)) + hc.slice(b.e);
+    });
+    return add.length ? mergeInto(hc, add.join("\n\n")) : hc;
+  }
   // Zu welcher Klasse gehört ein Methoden-Stück? Konstruktorname, sonst die meisten benutzten Attribute und Methoden
   function hostFor(snip, classes) {
     var names = Object.keys(classes), best = null, bestN = 0, mk = mask(snip);
@@ -893,7 +911,7 @@
 
   window.JLAB = {
     mount: function (el, opts) { var lab = new Lab(el, opts || {}); el.__jlab = lab; return lab; },
-    hl: hl, mask: mask, removeMethod: removeMethod, members: members, mergeClass: mergeClass, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, hostFor: hostFor,
+    hl: hl, mask: mask, removeMethod: removeMethod, members: members, mergeClass: mergeClass, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, replaceInPlace: replaceInPlace, hostFor: hostFor,
     // ohne Oberfläche übersetzen (z. B. um zu prüfen, ob ein Beispiel lauffähig ist)
     compileFiles: function (files) {
       var o = { files: files.map(function (f) { return { name: f.name, code: f.code || "", wrap: f.wrap || null }; }) };

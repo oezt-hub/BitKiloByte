@@ -211,7 +211,7 @@ window.CONTENT["12.1-E13"] = {
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ: Erst einen Lieferanten erzeugen. Beim Erzeugen des Artikels tragen Sie als vierten Wert den **Namen des Lieferant-Objekts** ein (zum Beispiel `lieferant1`) – oder Sie klicken das rote Lieferant-Objekt an."
+     "x": "Erst den Lieferanten erzeugen, dann den Artikel: Beim Artikel steht als vierter Wert der **Name des Lieferant-Objekts** (zum Beispiel `l1`), nicht der Firmenname in Anführungszeichen."
     },
     {
      "t": "box",
@@ -505,7 +505,7 @@ window.CONTENT["12.1-E13"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Klasse Artikel in BlueJ",
+   "title": "Die Klasse Artikel schreiben",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -514,9 +514,9 @@ window.CONTENT["12.1-E13"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Die Klasse `Lieferant` ist fertig: Kopieren Sie sie aus der Information. Schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick einen Lieferanten und einen Artikel. Rufen Sie `anzeigen()` auf.",
-    "s": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Übernehmen Sie die fertige Klasse `Lieferant` aus der Information (kopieren und einfügen) und schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf.",
-    "f": "Legen Sie in BlueJ das Projekt `wheresoft-lager` an. Übernehmen Sie die fertige Klasse `Lieferant` aus der Information (kopieren und einfügen) und schreiben Sie selbst die Klasse `Artikel`. Erzeugen Sie per Rechtsklick den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück. Rufen Sie `anzeigen()` am Artikel auf."
+    "e": "Die Klasse `Lieferant` ist fertig. Sie steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach erzeugt einen Lieferanten und einen Artikel und ruft `anzeigen()` auf.",
+    "s": "Die fertige Klasse `Lieferant` aus der Information steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. **🔍 Code prüfen** erzeugt den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück und ruft `anzeigen()` am Artikel auf.",
+    "f": "Die fertige Klasse `Lieferant` aus der Information steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. **🔍 Code prüfen** erzeugt den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück und ruft `anzeigen()` am Artikel auf."
    },
    "items": [
     {
@@ -564,12 +564,25 @@ window.CONTENT["12.1-E13"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "Lieferant 71 Scantec GmbH, Bielefeld erzeugt",
-      "Artikel 2001 Barcode-Scanner, 8 Stück, mit diesem Lieferanten erzeugt",
-      "anzeigen() zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Artikel 2001 Barcode-Scanner, 8 Stück, mit Lieferant 71 Scantec GmbH lässt sich erzeugen.",
+       "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nArtikel a = new Artikel(2001, \"Barcode-Scanner\", 8, l);",
+       "objs": {
+        "a": {
+         "artikelnr": 2001,
+         "bezeichnung": "Barcode-Scanner",
+         "bestand": 8
+        }
+       }
+      },
+      {
+       "t": "`anzeigen()` zeigt: 2001 | Barcode-Scanner | 8 Stück | Scantec GmbH",
+       "code": "Lieferant l = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nnew Artikel(2001, \"Barcode-Scanner\", 8, l).anzeigen();",
+       "expect": "2001 | Barcode-Scanner | 8 Stück | Scantec GmbH"
+      }
      ]
     }
    ],
@@ -751,8 +764,8 @@ window.CONTENT["12.1-E13"] = {
    "produkt": true,
    "x": {
     "e": "Schreiben Sie `LagerTest`. Erzeugen Sie die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste. Zeigen Sie alle drei Artikel an.",
-    "s": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an.",
-    "f": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Lernsituation) und zeigt alle drei Artikel an."
+    "s": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Gesamthandlung) und zeigt alle drei Artikel an.",
+    "f": "Schreiben Sie die Klasse `LagerTest`. Sie erzeugt die Lieferanten 71 und 72 und die Artikel 2001, 2002 und 2003 aus der Bestandsliste (siehe Gesamthandlung) und zeigt alle drei Artikel an."
    },
    "items": [
     {
