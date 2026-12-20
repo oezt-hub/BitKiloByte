@@ -1,4 +1,4 @@
-/* Erzeugt die Blätter der Reihen aus tools/reihen/*.js und sammelt die Didaktik (Haupt- und Teil-Lernsituationen)
+/* Erzeugt die Blätter der Reihen aus tools/reihen/*.js und sammelt die Didaktik (Gesamthandlung und Teilhandlung der Stundeen)
    in tools/didaktik_gen.js, die tools/merge_didaktik.js über alles andere legt.
    Aufruf: node tools/make_reihen.js [r2 r3 …] */
 const fs = require("fs"), path = require("path");

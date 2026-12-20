@@ -111,7 +111,7 @@ window.CONTENT["12.1-A1"] = {
       "Der Konstruktor setzt alle Werte; eine neue Rechnung ist noch nicht bezahlt.",
       "Das Testprogramm (main) zeigt für jede Rechnung Nummer, Kunde, Netto und Brutto.",
       "Der Nettobetrag lässt sich über die Tastatur eingeben.",
-      "Zwei Rechnungen sind zwei Objekte mit eigenen Werten (im Objektinspektor geprüft)."
+      "Zwei Rechnungen sind zwei Objekte mit eigenen Werten (in der Objektansicht geprüft)."
      ]
     },
     {
@@ -124,7 +124,7 @@ window.CONTENT["12.1-A1"] = {
    ],
    "hints": [
     "Testen heißt: ausprobieren und Ergebnis mit der Erwartung vergleichen, nicht nur hinschauen.",
-    "Nutzen Sie in BlueJ den Objektinspektor (Doppelklick auf das Objekt), um Attributwerte zu prüfen."
+    "Führen Sie das Testprogramm mit ▶ Ausführen aus. Unter dem Code sehen Sie dann alle Objekte mit ihren Attributwerten."
    ],
    "solution": [
     {

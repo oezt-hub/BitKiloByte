@@ -8,7 +8,7 @@ window.CONTENT["12.1-E03"] = {
   "f": "Am Ende der Stunde können Sie die main-Methode als Einstiegspunkt implementieren, Konsolenausgaben erzeugen, Berechnungen mit lokalen Variablen durchführen und von Attributen abgrenzen."
  },
  "ichkann": [
-  "Ich kann die [[main-Methode]] als Startpunkt schreiben und in BlueJ starten.",
+  "Ich kann die [[main-Methode]] als Startpunkt schreiben und mit ▶ Ausführen starten.",
   "Ich kann Texte und Werte mit `System.out.println` ausgeben.",
   "Ich kann mit Variablen rechnen und den Ablauf in einer [[Wertetabelle]] verfolgen."
  ],
@@ -170,7 +170,7 @@ window.CONTENT["12.1-E03"] = {
      "kind": "achtung",
      "x": {
       "e": "In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Stunde 5. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
-      "s": "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet BlueJ: „non-static variable netto cannot be referenced from a static context“.",
+      "s": "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
       "f": "Die statische Methode `main` kann ohne Objekt nicht auf Attribute zugreifen („non-static variable … cannot be referenced from a static context“). Die gleichnamigen lokalen Variablen in main sind eigenständige Speicherplätze."
      }
     }
@@ -188,7 +188,7 @@ window.CONTENT["12.1-E03"] = {
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ starten: Rechtsklick auf die Klasse → `void main(String[] args)` → OK. Das Terminal öffnet sich."
+     "x": "In ByteBach starten: Klicken Sie auf **▶ Ausführen**. ByteBach startet immer die Methode main. Die Ausgabe erscheint im Terminal unter dem Code."
     }
    ]
   },
@@ -718,7 +718,7 @@ window.CONTENT["12.1-E03"] = {
     "in der main-Methode",
     "in der ersten Zeile der Datei",
     "beim ersten Attribut",
-    "in BlueJ"
+    "im Terminal"
    ],
    "a": [
     0
@@ -743,7 +743,7 @@ window.CONTENT["12.1-E03"] = {
    "type": "mc",
    "q": "Welchen Startwert hat eine lokale Variable in main, der man nichts zuweist?",
    "opts": [
-    "keinen – BlueJ meldet einen Fehler, wenn man sie benutzt",
+    "keinen – Java meldet einen Fehler, wenn man sie benutzt",
     "0",
     "null",
     "false"
@@ -769,8 +769,8 @@ window.CONTENT["12.1-E03"] = {
   }
  ],
  "reflexion": {
-  "q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Meldung von BlueJ?",
-  "a": "Individuell. Zum Beispiel: fehlendes Semikolon – BlueJ meldet „';' expected“ in dieser oder der Zeile davor."
+  "q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?",
+  "a": "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor."
  },
  "eigen": true,
  "bild": {

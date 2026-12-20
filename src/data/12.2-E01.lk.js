@@ -7,7 +7,7 @@ window.LEHRKRAFT["12.2-E01"] = {
    "l": "Einstieg",
    "m": 15,
    "so": "Einzelarbeit, Partnerarbeit, Plenum",
-   "x": "Erste Lerneinheit der Reihe und des Halbjahrs 12.2: Haupt-Lernsituation gemeinsam lesen – Herrn Schröders Fahrtenbuch und die Auswertung mit vier statt drei Fahrzeugen."
+   "x": "Erste Lerneinheit der Reihe und des Halbjahrs 12.2: Gesamthandlung gemeinsam lesen – Herrn Schröders Fahrtenbuch und die Auswertung mit vier statt drei Fahrzeugen."
   },
   {
    "l": "Anknüpfen und Information",

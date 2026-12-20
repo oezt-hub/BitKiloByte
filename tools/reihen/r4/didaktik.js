@@ -1,4 +1,4 @@
-/* Reihe 4: Haupt-Lernsituation und Teil-Lernsituationen (Lagerverwaltung, Herr Lindner). Texte als [einfach, standard]. */
+/* Reihe 4: Gesamthandlung und Teilhandlungen der Stunde (Lagerverwaltung, Herr Lindner). Texte als [einfach, standard]. */
 module.exports = function (H, C) {
   const haupt = {
     titel: "Die Lagerverwaltung", auftraggeber: "Lager und Einkauf (Herr Lindner)", produkt: "Lagerverwaltung mit Artikeln, Lieferanten und Nachbestellliste",
@@ -30,7 +30,7 @@ module.exports = function (H, C) {
     frage: ["Wie kennt ein Artikel seinen Lieferanten?", "Wie kann ein Artikel seinen Lieferanten kennen, ohne dessen Daten zu kopieren?"],
     weg: ["Wir legen eine Klasse Lieferant an und geben jedem Artikel ein Attribut vom Typ Lieferant.", "Wir zeichnen die Assoziation im Klassendiagramm, legen die Klasse Lieferant an und geben dem Artikel ein Attribut `private Lieferant lieferant;`."],
     ideen: ["den Lieferanten nur einmal speichern", "im Artikel nur auf den Lieferanten zeigen", "eine Lieferantennummer statt der Daten"],
-    fehler: { x: "So hat ein Teammitglied den Artikel erzeugt:", code: "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");", q: "BlueJ meldet „incompatible types: String cannot be converted to Lieferant“. Warum?", a: "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`." },
+    fehler: { x: "So hat ein Teammitglied den Artikel erzeugt:", code: "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");", q: "Java meldet „incompatible types: String cannot be converted to Lieferant“. Warum?", a: "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`." },
     kern: ["Ein Artikel kennt seinen Lieferanten über ein Attribut vom Typ Lieferant.", "Eine Assoziation ist eine Beziehung zwischen Klassen: im Code ein Attribut vom Typ der anderen Klasse, im Diagramm eine Linie mit Multiplizitäten."],
     praes: { 1: "A3", 2: "A6", 3: "A6" },
     cdt: { code: "for (int i = 1; i <= anzahl; i++)\n{\n    System.out.println(\"Paket \" + i + \" von \" + anzahl);\n}", q: "Wie oft läuft die Schleife bei anzahl = 3? Welche Werte nimmt i an?", a: "Dreimal; i ist 1, 2, 3 (danach 4, dann endet die Schleife)." }

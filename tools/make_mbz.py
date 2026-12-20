@@ -43,6 +43,8 @@ def mime(name):
 
 
 def sheet_title(sid):
+    if sid == "12.1-BlueJ-Ecke":
+        return "Alle Code-Aufgaben aus 12.1 in BlueJ"
     course = (ROOT / "src" / "data" / "course.js").read_text(encoding="utf-8")
     m = re.search(r'"%s":\s*\{\s*titel:\s*"([^"]+)"' % re.escape(sid), course)
     return m.group(1) if m else sid

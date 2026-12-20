@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.1-E16"] = {
    "l": "Erarbeitung",
    "m": 35,
    "so": "Partnerarbeit mit Rollen",
-   "x": "Basis: Aufgaben 1–3 (Suche verfolgen, Puzzle, BlueJ). Standard: 4–6. Experte: 7 und 8."
+   "x": "Basis: Aufgaben 1–3 (Suche verfolgen, Puzzle, Methoden schreiben). Standard: 4–6. Experte: 7 und 8."
   },
   {
    "l": "Auswertung, Sicherung, Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E16"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ, Beamer. Projekt „wheresoft-lager“ aus E15 weiterverwenden; wer es nicht hat, übernimmt die Klassen aus der Information von E15.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen aus E15 stehen im Code-Fenster schon bereit.",
  "stolpersteine": "return null in der Schleife. = statt ==. Ergebnis von suche ohne null-Prüfung benutzt. Strings mit == verglichen. remove(artikelnr) statt remove(a).",
  "qa": []
 };

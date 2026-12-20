@@ -4,13 +4,13 @@ window.CONTENT["12.1-E02"] = {
  "situation": "Herr Brandt schickt eine Notiz.",
  "ziel": {
   "e": "Am Ende der Stunde können Sie für jede Angabe der Rechnung den passenden Datentyp wählen und die Attribute anlegen.",
-  "s": "Am Ende der Stunde können Sie die vier Attribute der Klasse Rechnung mit dem passenden Datentyp deklarieren, im Klassendiagramm ergänzen und im Objektinspektor prüfen.",
+  "s": "Am Ende der Stunde können Sie die vier Attribute der Klasse Rechnung mit dem passenden Datentyp deklarieren, im Klassendiagramm ergänzen und ihre Startwerte in der Objektansicht prüfen.",
   "f": "Am Ende der Stunde können Sie Attribute mit Sichtbarkeit, Datentyp und Bezeichner deklarieren, im Klassendiagramm notieren und ihre Standardwerte erläutern."
  },
  "ichkann": [
   "Ich kann für eine Angabe den passenden [[Datentyp]] wählen: int, double, String oder boolean.",
   "Ich kann ein [[Attribut]] mit private, Datentyp und Namen deklarieren und im Klassendiagramm notieren.",
-  "Ich kann im Objektinspektor die Attributwerte eines Objekts ansehen."
+  "Ich kann nach dem Ausführen die Attributwerte eines Objekts in der Objektansicht ablesen."
  ],
  "begriffe": [
   "Datentyp",
@@ -181,7 +181,7 @@ window.CONTENT["12.1-E02"] = {
    ]
   },
   {
-   "title": "Startwerte und der Objektinspektor",
+   "title": "Startwerte",
    "blocks": [
     {
      "t": "p",
@@ -194,7 +194,7 @@ window.CONTENT["12.1-E02"] = {
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In BlueJ: Rechtsklick auf die Klasse → `new Rechnung()` → OK. Unten erscheint ein rotes Objekt. Doppelklick darauf öffnet den **Objektinspektor**: Dort sehen Sie jedes Attribut mit seinem Wert."
+     "x": "In ByteBach: Nach **▶ Ausführen** erscheint unter dem Code jedes Objekt als Karte, die **Objektansicht**. Dort sehen Sie jedes Attribut mit seinem Wert, auch die Startwerte."
     }
    ]
   }
@@ -339,7 +339,7 @@ window.CONTENT["12.1-E02"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Attribute in BlueJ",
+   "title": "Die Attribute programmieren",
    "min": 8,
    "afb": "I",
    "vh": [
@@ -349,15 +349,15 @@ window.CONTENT["12.1-E02"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Öffnen Sie Ihr Projekt `wheresoft-rechnung`. Schreiben Sie die vier Attribute in die Klasse `Rechnung`. Übersetzen Sie. Machen Sie dann mit Rechtsklick ein Objekt und öffnen Sie den Objektinspektor.",
-    "s": "Öffnen Sie Ihr Projekt `wheresoft-rechnung`. Ergänzen Sie in der Klasse `Rechnung` die vier Attribute und übersetzen Sie. Erzeugen Sie dann per Rechtsklick ein Objekt und öffnen Sie den Objektinspektor.",
-    "f": "Deklarieren Sie die vier Attribute in der Klasse `Rechnung`, übersetzen Sie und prüfen Sie die Standardwerte eines Objekts im Objektinspektor."
+    "e": "Schreiben Sie im Code-Fenster die vier Attribute in die Klasse `Rechnung`. Klicken Sie dann auf **▶ Ausführen**. Das vorgegebene Programm `Probelauf` erzeugt ein Objekt. Unter dem Code sehen Sie seine Werte.",
+    "s": "Ergänzen Sie im Code-Fenster die vier Attribute der Klasse `Rechnung`. Klicken Sie dann auf **▶ Ausführen**: Das vorgegebene Programm `Probelauf` erzeugt ein Objekt, und unter dem Code sehen Sie seine Attributwerte.",
+    "f": "Deklarieren Sie die vier Attribute in der Klasse `Rechnung` und prüfen Sie mit **▶ Ausführen** die Standardwerte eines Objekts in der Objektansicht."
    },
    "items": [
     {
      "id": "c",
      "type": "code",
-     "q": "Ihre Klasse (zum Prüfen hier einfügen):",
+     "q": "Ihre Klasse:",
      "starter": "public class Rechnung\n{\n\n}",
      "checks": [
       {
@@ -380,13 +380,16 @@ window.CONTENT["12.1-E02"] = {
        "ok": "bezahlt: boolean",
        "bad": "Es fehlt: private boolean bezahlt;"
       }
-     ]
+     ],
+     "run": {
+      "test": "public class Probelauf\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung();\n    }\n}"
+     }
     },
     {
      "id": "b",
      "type": "field",
      "lbl": "b",
-     "q": "Welchen Wert zeigt der Objektinspektor bei bezahlt, ohne dass Sie etwas eingetragen haben?",
+     "q": "Welchen Wert zeigt die Objektansicht bei bezahlt, ohne dass Sie etwas eingetragen haben?",
      "accept": [
       "false"
      ]
@@ -476,8 +479,8 @@ window.CONTENT["12.1-E02"] = {
     4
    ],
    "x": {
-    "e": "Ein Praktikant hat die Klasse Rechnung geschrieben. BlueJ meldet Fehler. Klicken Sie die falschen Zeilen an.",
-    "s": "Ein Praktikant hat die Klasse Rechnung geschrieben. BlueJ meldet Fehler. Klicken Sie die Zeilen mit Fehlern an.",
+    "e": "Ein Praktikant hat die Klasse Rechnung geschrieben. Java meldet Fehler. Klicken Sie die falschen Zeilen an.",
+    "s": "Ein Praktikant hat die Klasse Rechnung geschrieben. Java meldet Fehler. Klicken Sie die Zeilen mit Fehlern an.",
     "f": "Identifizieren und korrigieren Sie die Fehler in der Klasse des Praktikanten."
    },
    "items": [
@@ -587,10 +590,17 @@ window.CONTENT["12.1-E02"] = {
    ],
    "pc": true,
    "x": {
-    "e": "Öffnen Sie in BlueJ unter **Ansicht** die **Direkteingabe**. Tippen Sie die Rechnungen ein. Schreiben Sie das Ergebnis auf.",
-    "s": "Öffnen Sie in BlueJ unter **Ansicht** die **Direkteingabe**. Tippen Sie die Ausdrücke ein und notieren Sie das Ergebnis.",
-    "f": "Werten Sie die Ausdrücke in der BlueJ-Direkteingabe (Menü **Ansicht**) aus und erklären Sie die Ergebnisse."
+    "e": "Überlegen Sie erst, was herauskommt. Starten Sie dann das Programm unten mit **▶ Ausprobieren** und **▶ Ausführen**. Tragen Sie die Ergebnisse ein.",
+    "s": "Überlegen Sie zuerst, was Java ausgibt. Starten Sie dann das Programm unten mit **▶ Ausprobieren** und **▶ Ausführen** und notieren Sie die Ergebnisse.",
+    "f": "Sagen Sie die Ergebnisse vorher, prüfen Sie sie mit **▶ Ausprobieren** und erklären Sie sie."
    },
+   "blocks": [
+    {
+     "t": "code",
+     "code": "public class Rechentest\n{\n    public static void main(String[] args)\n    {\n        System.out.println(7 / 2);\n        System.out.println(7.0 / 2);\n        System.out.println(\"Netto: \" + 100 + 19);\n    }\n}",
+     "title": "Rechentest.java"
+    }
+   ],
    "items": [
     {
      "id": "a",

@@ -10,7 +10,7 @@ window.COURSE = {
   belohnung: { schwelle: 90, marken: [50, 75], namen: ["Auftrag erledigt", "Gute Arbeit", "Belohnung"] },
 
   halbjahre: [
-    { id: "12.1", titel: "12.1 – Objektorientierte Programmierung", werkzeug: "Java mit BlueJ",
+    { id: "12.1", titel: "12.1 – Objektorientierte Programmierung", werkzeug: "Java in ByteBach",
       reihen: [
         { id: "12.1-R1", nr: 1, kurz: "R1", klasse: "RechnungenAlsObjekte", titel: "Rechnungen als Objekte", farbe: "gelb",
           attribute: ["klasse: Bauplan", "objekt: Exemplar", "datentyp: int | double | String | boolean", "konstruktor: Startwerte"],
@@ -28,8 +28,8 @@ window.COURSE = {
           attribute: ["oberklasse: Gemeinsames", "unterklasse: Besonderes"],
           blaetter: ["12.1-E17", "12.1-E18"] },
         { id: "12.1-Z2", nr: 6, kurz: "Z2", optional: true, klasse: "EingabefehlerUndFenster", titel: "Wenn Zeit bleibt: Eingabefehler und Fenster", farbe: "grau", erbtVon: "12.1-R4",
-          attribute: ["ausnahme: try | catch", "dialogfenster: GUI"],
-          blaetter: ["12.1-E19", "12.1-E20"] }
+          attribute: ["ausnahme: try | catch", "dialogfenster: GUI", "ereignis: actionPerformed"],
+          blaetter: ["12.1-E19", "12.1-E20", "12.1-E22"] }
       ] },
     { id: "12.2", titel: "12.2 – Datenbankentwurf und SQL", werkzeug: "SQL-Datenbank wheresoft",
       reihen: [
@@ -47,7 +47,7 @@ window.COURSE = {
 
   /* Alle Blätter laut Materialliste. fn = Methodenname auf der Karte, ds = geplante Doppelstunde, kw = Kalenderwoche laut Verlaufsplan */
   blaetter: {
-    "12.1-E01": { titel: "Vom UML-Klassendiagramm zur Klasse in BlueJ", art: "K", ds: "1", kw: "KW 36", fn: "klasseAnlegen" },
+    "12.1-E01": { titel: "Vom UML-Klassendiagramm zur Java-Klasse", art: "K", ds: "1", kw: "KW 36", fn: "klasseAnlegen" },
     "12.1-E02": { titel: "Attribute und Datentypen", art: "K", ds: "2", kw: "KW 37", fn: "attributeDeklarieren" },
     "12.1-E03": { titel: "Die main-Methode und die Ausgabe im Terminal", art: "K", ds: "3", kw: "KW 38", fn: "mainStarten" },
     "12.1-E04": { titel: "Eingabe über die Tastatur", art: "K", ds: "4", kw: "KW 39", fn: "eingabeLesen" },
@@ -68,6 +68,7 @@ window.COURSE = {
     "12.1-E19": { titel: "Eingabefehler abfangen mit try und catch", art: "V", ds: "Reserve", kw: "", fn: "fehlerAbfangen" },
     "12.1-E20": { titel: "Grafische Oberfläche: Dialogfenster und Auswahlliste", art: "V", ds: "Reserve", kw: "", fn: "fensterBauen" },
     "12.1-E21": { titel: "Arrays: viele Werte in einer Variablen", art: "K", ds: "", kw: "", fn: "arraysNutzen" },
+    "12.1-E22": { titel: "Ein Fenster mit Schaltflächen: Ereignissteuerung", art: "V", ds: "Reserve", kw: "", fn: "aufKlicksReagieren" },
     "12.1-A1": { titel: "Abnahme: Die Klasse Rechnung", art: "A", ds: "", kw: "", fn: "abnahme1" },
     "12.1-A2": { titel: "Abnahme: Das Bonuskonto", art: "A", ds: "", kw: "", fn: "abnahme2" },
     "12.1-A3": { titel: "Abnahme: Der Versandkostenrechner", art: "A", ds: "", kw: "", fn: "abnahme3" },
@@ -140,6 +141,9 @@ window.COURSE = {
     "Ausnahme": "Ein Fehler zur Laufzeit (Exception), zum Beispiel eine ungültige Eingabe.",
     "try-catch": "Code im try-Block wird versucht. Tritt eine Ausnahme auf, springt das Programm in den catch-Block.",
     "GUI": "Grafische Benutzeroberfläche mit Fenstern, Feldern und Schaltflächen.",
+    "Ereignis": "Etwas, das die Person am Bildschirm auslöst, zum Beispiel ein Klick auf eine Schaltfläche. Das Programm reagiert darauf mit einer Methode (in Java: actionPerformed).",
+    "Ereignissteuerung": "Das Programm wartet, bis ein Ereignis eintritt, und reagiert dann. Die Reihenfolge bestimmt die Person am Bildschirm, nicht das Programm.",
+    "ActionListener": "Ein Zuhörer für Klicks. Eine Klasse mit implements ActionListener braucht die Methode public void actionPerformed(ActionEvent e). Mit addActionListener(this) wird sie bei einer Schaltfläche angemeldet.",
     "Redundanz": "Dieselbe Information ist mehrfach gespeichert.",
     "Konsistenz": "Die gespeicherten Daten widersprechen sich nicht.",
     "Inkonsistenz": "Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Orte für denselben Kunden.",

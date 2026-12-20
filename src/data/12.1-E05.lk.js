@@ -19,7 +19,7 @@ window.LEHRKRAFT["12.1-E05"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "Konstruktor, new, Konstruktor im Klassendiagramm, Objekte per Mausklick, Objektinspektor am Beamer."
+   "x": "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer."
   },
   {
    "l": "Erarbeitung",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E05"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "BlueJ auf den Schulrechnern, Beamer.",
- "stolpersteine": "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen per Mausklick ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt.",
+ "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "stolpersteine": "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt.",
  "qa": []
 };

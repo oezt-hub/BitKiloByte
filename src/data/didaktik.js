@@ -1,4 +1,4 @@
-/* Didaktische Ebene: Haupt-Lernsituationen der Reihen, Teil-Lernsituationen, Code des Tages, Fehler der Stunde.
+/* Didaktische Ebene: Gesamthandlungen der Reihen, Teilhandlungen der Stunde, Code des Tages, Fehler der Stunde.
    Erzeugt mit tools/merge_didaktik.js. Anrede: Sie. Rolle: Auszubildende/r bei der wheresoft GmbH. */
 window.DIDAKTIK = {
  "rolle": {
@@ -16,9 +16,9 @@ window.DIDAKTIK = {
     "Die manuelle Fakturierung ist fehleranfällig. Ziel der Reihe ist eine Java-Klasse Rechnung, die Rechnungsdaten speichert, ausgibt und den Bruttobetrag berechnet."
    ],
    "lage": [
-    "Sie machen eine Ausbildung bei der wheresoft GmbH in Köln. Ihr Beruf heißt Kauffrau oder Kaufmann für Digitalisierungsmanagement. Die wheresoft GmbH hat 18 Mitarbeiterinnen und Mitarbeiter. Sie macht Programme für Kassen und Lager. Ihre Kunden sind kleine Firmen, zum Beispiel Bäckereien und Fahrradläden. wheresoft verkauft auch Geräte, Schulungen und Wartung.\n\nHerr Brandt arbeitet in der Buchhaltung. Er schreibt alle Rechnungen. Er tippt jede Rechnung in ein Textprogramm. Den Betrag mit Steuer rechnet er mit dem Taschenrechner aus. Diesen Betrag nennt man **Brutto**. Im letzten Monat gab es Fehler: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig bezahlt. Herr Brandt musste ihn um mehr Geld bitten. Das war ihm sehr unangenehm.\n\nDie Chefin, Frau Lindner, hat entschieden: wheresoft baut ein eigenes Rechnungsprogramm in Java. Der erste Baustein ist eine Klasse für Rechnungen. Ihre Ausbilderin Frau Petersen gibt Ihnen diesen Auftrag. Sie arbeiten mit dem Programm BlueJ. Am Ende prüft Herr Brandt Ihre Arbeit. Das nennt man **Abnahme**.",
-    "Sie sind seit zwei Wochen Auszubildende bzw. Auszubildender zur Kauffrau oder zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH in Köln. Das Unternehmen hat 18 Beschäftigte und entwickelt Kassen- und Lagersoftware für kleine Betriebe in NRW, etwa Bäckereien, Fahrradläden und Getränkemärkte. Dazu verkauft es Geräte, Schulungen und Wartungsverträge.\n\nAlle Rechnungen schreibt bisher Herr Brandt aus der Buchhaltung. Er tippt sie in eine Textverarbeitung und rechnet den **Bruttobetrag**, also den Betrag mit 19 % Umsatzsteuer, mit dem Taschenrechner aus. Im letzten Monat ging das mehrfach schief: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig überwiesen, und Herr Brandt musste nachfordern – für ihn eine unangenehme Situation.\n\nDie Geschäftsführerin, Frau Lindner, hat entschieden, dass wheresoft ein eigenes Rechnungsprogramm in Java bekommt. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, überträgt Ihnen den ersten Baustein: die Klasse Rechnung. Sie arbeiten mit der Entwicklungsumgebung BlueJ. Am Ende der Reihe nimmt Herr Brandt die Klasse ab, das heißt, er prüft, ob alles so funktioniert wie vereinbart.",
-    "Sie befinden sich im ersten Ausbildungsjahr zur Kauffrau bzw. zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH, einem Softwarehaus mit 18 Beschäftigten in Köln. Das Unternehmen entwickelt Kassen- und Warenwirtschaftslösungen für kleine Betriebe in NRW und vertreibt ergänzend Hardware, Schulungen und Wartungsverträge.\n\nDie Fakturierung erfolgt bislang manuell: Herr Brandt aus der Buchhaltung erstellt jede Rechnung in einer Textverarbeitung und ermittelt den **Bruttobetrag** (Nettobetrag zuzüglich 19 % Umsatzsteuer) mit dem Taschenrechner. Im Vormonat führte dies zu drei fehlerhaften Bruttobeträgen; bei Rechnung 1007 überwies der Kunde daraufhin 10 Euro zu wenig, sodass eine Nachforderung nötig wurde.\n\nDie Geschäftsführerin, Frau Lindner, hat die Entwicklung eines eigenen Rechnungsprogramms in Java beschlossen. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, beauftragt Sie mit dem ersten Baustein: der Modellierung und Implementierung der Klasse Rechnung in BlueJ. Zum Abschluss der Reihe nimmt Herr Brandt die Klasse als Auftraggeber ab."
+    "Sie machen eine Ausbildung bei der wheresoft GmbH in Köln. Ihr Beruf heißt Kauffrau oder Kaufmann für Digitalisierungsmanagement. Die wheresoft GmbH hat 18 Mitarbeiterinnen und Mitarbeiter. Sie macht Programme für Kassen und Lager. Ihre Kunden sind kleine Firmen, zum Beispiel Bäckereien und Fahrradläden. wheresoft verkauft auch Geräte, Schulungen und Wartung.\n\nHerr Brandt arbeitet in der Buchhaltung. Er schreibt alle Rechnungen. Er tippt jede Rechnung in ein Textprogramm. Den Betrag mit Steuer rechnet er mit dem Taschenrechner aus. Diesen Betrag nennt man **Brutto**. Im letzten Monat gab es Fehler: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig bezahlt. Herr Brandt musste ihn um mehr Geld bitten. Das war ihm sehr unangenehm.\n\nDie Chefin, Frau Lindner, hat entschieden: wheresoft baut ein eigenes Rechnungsprogramm in Java. Der erste Baustein ist eine Klasse für Rechnungen. Ihre Ausbilderin Frau Petersen gibt Ihnen diesen Auftrag. Sie programmieren direkt in ByteBach. Am Ende prüft Herr Brandt Ihre Arbeit. Das nennt man **Abnahme**.",
+    "Sie sind seit zwei Wochen Auszubildende bzw. Auszubildender zur Kauffrau oder zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH in Köln. Das Unternehmen hat 18 Beschäftigte und entwickelt Kassen- und Lagersoftware für kleine Betriebe in NRW, etwa Bäckereien, Fahrradläden und Getränkemärkte. Dazu verkauft es Geräte, Schulungen und Wartungsverträge.\n\nAlle Rechnungen schreibt bisher Herr Brandt aus der Buchhaltung. Er tippt sie in eine Textverarbeitung und rechnet den **Bruttobetrag**, also den Betrag mit 19 % Umsatzsteuer, mit dem Taschenrechner aus. Im letzten Monat ging das mehrfach schief: Drei Bruttobeträge waren falsch. Bei Rechnung 1007 hat der Kunde deshalb 10 Euro zu wenig überwiesen, und Herr Brandt musste nachfordern – für ihn eine unangenehme Situation.\n\nDie Geschäftsführerin, Frau Lindner, hat entschieden, dass wheresoft ein eigenes Rechnungsprogramm in Java bekommt. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, überträgt Ihnen den ersten Baustein: die Klasse Rechnung. Sie programmieren direkt in ByteBach im Browser. Am Ende der Reihe nimmt Herr Brandt die Klasse ab, das heißt, er prüft, ob alles so funktioniert wie vereinbart.",
+    "Sie befinden sich im ersten Ausbildungsjahr zur Kauffrau bzw. zum Kaufmann für Digitalisierungsmanagement bei der wheresoft GmbH, einem Softwarehaus mit 18 Beschäftigten in Köln. Das Unternehmen entwickelt Kassen- und Warenwirtschaftslösungen für kleine Betriebe in NRW und vertreibt ergänzend Hardware, Schulungen und Wartungsverträge.\n\nDie Fakturierung erfolgt bislang manuell: Herr Brandt aus der Buchhaltung erstellt jede Rechnung in einer Textverarbeitung und ermittelt den **Bruttobetrag** (Nettobetrag zuzüglich 19 % Umsatzsteuer) mit dem Taschenrechner. Im Vormonat führte dies zu drei fehlerhaften Bruttobeträgen; bei Rechnung 1007 überwies der Kunde daraufhin 10 Euro zu wenig, sodass eine Nachforderung nötig wurde.\n\nDie Geschäftsführerin, Frau Lindner, hat die Entwicklung eines eigenen Rechnungsprogramms in Java beschlossen. Ihre Ausbilderin, Frau Petersen aus der Entwicklung, beauftragt Sie mit dem ersten Baustein: der Modellierung und Implementierung der Klasse Rechnung in Java. Zum Abschluss der Reihe nimmt Herr Brandt die Klasse als Auftraggeber ab."
    ],
    "material": [
     {
@@ -72,7 +72,7 @@ window.DIDAKTIK = {
    "fertig": [
     {
      "id": "12.1-E01",
-     "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung in BlueJ."
+     "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code."
     },
     {
      "id": "12.1-E02",
@@ -105,8 +105,8 @@ window.DIDAKTIK = {
     "Im Bonusprogramm von wheresoft wurden Punkte falsch gebucht, ein Konto steht im Minus. Ziel der Reihe: eine Klasse Bonuskonto, die sich selbst anzeigt, Punkte bucht, ihren Wert berechnet und unzulässige Einlösungen ablehnt."
    ],
    "lage": [
-    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür legen Sie in BlueJ ein neues Projekt an. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
+    "Die wheresoft GmbH hat ein **Bonusprogramm** für ihre Kunden. Für jeden Auftrag bekommen Kunden Punkte. 10 Punkte sind 1 Euro wert. Mit den Punkten können Kunden Schulungen oder Support bezahlen.\n\nFrau Roth aus dem Marketing führt die Konten in einer Tabelle. Sie tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner hat 200 Punkte doppelt bekommen. In der Übersicht stand einmal 430 statt 340. Und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 da waren. Jetzt steht das Konto bei −180.\n\nFrau Petersen sagt: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an und bucht selbst. Und ein Minus darf es nicht geben.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH belohnt treue Kunden mit einem **Bonusprogramm**: Für jeden Auftrag gibt es Punkte, 10 Punkte sind 1 Euro wert. Eingelöst werden die Punkte gegen Schulungen oder Support-Stunden.\n\nFrau Roth aus dem Marketing führt die Bonuskonten bisher in einer Tabelle und tippt jede Buchung von Hand. Dabei ist einiges schiefgegangen: Zweirad Brenner wurden 200 Punkte doppelt gutgeschrieben, in der Kontenübersicht stand einmal 430 statt 340 – und Blumenhaus Thelen hat 300 Punkte eingelöst, obwohl nur 120 vorhanden waren. Das Konto steht jetzt bei −180 Punkten.\n\nFrau Petersen, Ihre Ausbilderin, hat eine Idee: „Wir bauen eine Klasse Bonuskonto. Jedes Konto zeigt sich selbst an, bucht Punkte selbst – und ein Minus-Konto lässt die Klasse gar nicht erst zu.“ Dafür beginnen Sie in ByteBach ein neues Programm. Aus Reihe 1 brauchen Sie nur, wie man eine Klasse mit Attributen und Konstruktor schreibt."
    ],
    "material": [
     {
@@ -182,8 +182,8 @@ window.DIDAKTIK = {
     "Herr Nowak aus dem Versand berechnet Versandkosten bisher von Hand und macht dabei Fehler. Ziel der Reihe: ein Versandkostenrechner mit Preisstaffel, Versandarten, Menü mit Eingabeprüfung und Etikettendruck."
    ],
    "lage": [
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in BlueJ ein neues Projekt an.",
-    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür legen Sie in BlueJ ein neues Projekt an. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden: Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak im Versand rechnet die Versandkosten mit einer Preisliste von Hand aus.\n\nLetzte Woche ging einiges schief: Café Morgenrot bekam für ein Päckchen mit genau 2 kg 7,50 Euro berechnet statt 4,50 Euro. Bei einer Express-Sendung hat Herr Nowak den Zuschlag vergessen. Und beim Autohaus Ruhrblick kamen vier Pakete an, aber nur drei hatten ein Etikett.\n\nFrau Petersen sagt: „Wir bauen Herrn Nowak einen Versandkostenrechner. Er kennt die Preisliste, fragt falsche Eingaben neu ab und druckt die Etiketten.“ Sie fangen in ByteBach ein neues Programm an.",
+    "Die wheresoft GmbH verschickt Hardware an ihre Kunden – Kassensysteme, Barcode-Scanner, Etikettendrucker. Herr Nowak aus dem Versand berechnet die Versandkosten bisher von Hand anhand einer Preisliste.\n\nIn der letzten Woche ist einiges schiefgegangen: Dem Café Morgenrot wurden für ein Päckchen mit genau 2,0 kg 7,50 Euro statt 4,50 Euro berechnet, bei einer Express-Sendung fehlte der Zuschlag, und beim Autohaus Ruhrblick kamen vier Pakete an – aber nur drei waren beschriftet.\n\nFrau Petersen, Ihre Ausbilderin, schlägt vor: „Wir bauen Herrn Nowak einen Versandkostenrechner. Der kennt die Preisliste, fragt ungültige Eingaben neu ab und druckt die Etiketten.“ Dafür beginnen Sie in ByteBach ein neues Programm. Vorkenntnisse: Klassen, Konstruktoren und Methoden."
    ],
    "material": [
     {
@@ -416,16 +416,16 @@ window.DIDAKTIK = {
   "12.1-Z2": {
    "titel": "Eine Schulungsbuchung, die nicht abstürzt",
    "auftraggeber": "Schulungen (Frau Demir)",
-   "produkt": "Robuste Schulungsbuchung mit Fenstern",
+   "produkt": "Robuste Schulungsbuchung mit einem Buchungsfenster",
    "kurz": [
-    "Die Schulungsbuchung stürzt bei Tippfehlern ab. Sie machen sie robust und bauen Fenster.",
-    "Ziel der Reihe: eine Schulungsbuchung, die Tippfehler abfängt statt abzustürzen und über Fenster mit Auswahlliste bedient wird.",
-    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit Ausnahmebehandlung und grafischen Dialogen."
+    "Die Schulungsbuchung stürzt bei Tippfehlern ab. Sie machen sie robust und bauen ein Fenster, das auf Klicks reagiert.",
+    "Ziel der Reihe: eine Schulungsbuchung, die Tippfehler abfängt statt abzustürzen und über ein Fenster mit Auswahlliste und Schaltflächen bedient wird.",
+    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit Ausnahmebehandlung, grafischen Dialogen und einer ereignisgesteuerten Oberfläche."
    ],
    "lage": [
-    "Frau Demir leitet die Schulungen bei wheresoft. Ihr Team nimmt Buchungen am Telefon an und tippt sie in ein kleines Programm. Das Programm fragt: „Wie viele Teilnehmende?“\n\nGestern hat eine Kollegin „drei“ statt 3 eingetippt. Das Programm ist abgestürzt. Die Buchung war weg. Der Kunde musste warten.\n\nFrau Demir wünscht sich: Das Programm soll bei Tippfehlern nicht abstürzen. Und es soll Fenster haben, wie andere Programme auch.",
-    "Frau Demir leitet den Bereich Schulungen. Ihr Team nimmt Anmeldungen telefonisch entgegen und erfasst sie in einem kleinen Java-Programm, das im Terminal nach Schulung und Teilnehmerzahl fragt.\n\nGestern hat eine Kollegin bei der Teilnehmerzahl „drei“ statt 3 eingetippt – das Programm ist abgestürzt, die Eingaben waren verloren, und der Kunde am Telefon musste warten.\n\nFrau Demir wünscht sich zweierlei: Das Programm soll Tippfehler abfangen, statt abzustürzen, und es soll mit Fenstern und einer Auswahlliste bedient werden können.",
-    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Ausnahmebehandlung mit erneuter Abfrage sowie eine Bedienung über Dialogfenster."
+    "Frau Demir leitet die Schulungen bei wheresoft. Ihr Team nimmt Buchungen am Telefon an und tippt sie in ein kleines Programm. Das Programm fragt: „Wie viele Teilnehmende?“\n\nGestern hat eine Kollegin „drei“ statt 3 eingetippt. Das Programm ist abgestürzt. Die Buchung war weg. Der Kunde musste warten.\n\nFrau Demir wünscht sich: Das Programm soll bei Tippfehlern nicht abstürzen. Und es soll Fenster haben, wie andere Programme auch. Am liebsten ein Fenster, das offen bleibt, mit einem Knopf zum Buchen.",
+    "Frau Demir leitet den Bereich Schulungen. Ihr Team nimmt Anmeldungen telefonisch entgegen und erfasst sie in einem kleinen Java-Programm, das im Terminal nach Schulung und Teilnehmerzahl fragt.\n\nGestern hat eine Kollegin bei der Teilnehmerzahl „drei“ statt 3 eingetippt – das Programm ist abgestürzt, die Eingaben waren verloren, und der Kunde am Telefon musste warten.\n\nFrau Demir wünscht sich zweierlei: Das Programm soll Tippfehler abfangen, statt abzustürzen, und es soll mit Fenstern und einer Auswahlliste bedient werden können – am besten in einem Buchungsfenster, das offen bleibt und auf Klicks reagiert.",
+    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Ausnahmebehandlung mit erneuter Abfrage, eine Bedienung über Dialogfenster und schließlich eine ereignisgesteuerte Oberfläche."
    ],
    "material": [
     {
@@ -435,14 +435,14 @@ window.DIDAKTIK = {
     }
    ],
    "problem": [
-    "Wie stürzt ein Programm bei Tippfehlern nicht ab?",
-    "Wie reagiert ein Programm auf Tippfehler, ohne abzustürzen – und wie bekommt es Fenster?",
-    "Wie werden Laufzeitfehler behandelt und grafische Dialoge eingesetzt?"
+    "Wie stürzt ein Programm bei Tippfehlern nicht ab? Und wie reagiert es auf Klicks?",
+    "Wie reagiert ein Programm auf Tippfehler, ohne abzustürzen – und wie bekommt es ein Fenster, das auf Klicks reagiert?",
+    "Wie werden Laufzeitfehler behandelt und grafische, ereignisgesteuerte Oberflächen umgesetzt?"
    ],
    "auftrag": [
-    "Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster.",
-    "Machen Sie die Buchung mit try/catch robust und bauen Sie anschließend eine Fensterversion mit Auswahlliste.",
-    "Implementieren Sie Ausnahmebehandlung und eine dialogbasierte Benutzeroberfläche."
+    "Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster und zum Schluss ein Fenster mit Schaltflächen.",
+    "Machen Sie die Buchung mit try/catch robust, bauen Sie eine Fensterversion mit Auswahlliste und zum Schluss ein Buchungsfenster, das auf Klicks reagiert.",
+    "Implementieren Sie Ausnahmebehandlung, eine dialogbasierte und abschließend eine ereignisgesteuerte Benutzeroberfläche."
    ],
    "fertig": [
     {
@@ -452,6 +452,10 @@ window.DIDAKTIK = {
     {
      "id": "12.1-E20",
      "t": "Die Buchung läuft über Fenster mit Auswahlliste."
+    },
+    {
+     "id": "12.1-E22",
+     "t": "Das Buchungsfenster reagiert auf Klicks und meldet falsche Eingaben verständlich."
     }
    ]
   },
@@ -714,8 +718,8 @@ window.DIDAKTIK = {
     "Das Programm soll alle Rechnungen verwalten – heute drei, bald Hunderte. Wie beschreiben wir eine Rechnung so, dass die Beschreibung für alle passt?"
    ],
    "weg": [
-    "Wir zeichnen einen Bauplan (UML) und legen die Klasse in BlueJ an.",
-    "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in BlueJ an."
+    "Wir zeichnen einen Bauplan (UML) und legen die Klasse in ByteBach an.",
+    "Wir halten den Bauplan im UML-Klassendiagramm fest und legen die Klasse Rechnung in ByteBach an."
    ],
    "fehler": {
     "x": "So hat ein Teammitglied das Klassendiagramm gezeichnet:",
@@ -887,7 +891,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "Diese Attribute hat jemand in die Klasse Rechnung geschrieben:",
     "code": "private int nummer = 1001;\nprivate string kunde = \"Bäckerei Schmitz\";\nprivate int netto = 238,50;\nprivate boolean bezahlt = \"nein\";",
-    "q": "Drei Zeilen meldet BlueJ als Fehler. Welche, und warum?",
+    "q": "Drei Zeilen meldet Java als Fehler. Welche, und warum?",
     "a": "`string` muss großgeschrieben werden (`String`). `238,50` ist keine Zahl im Code: Kommazahlen schreibt man mit Punkt, und der Nettobetrag braucht `double`. `bezahlt` ist ein boolean und kennt nur `true` oder `false`, keinen Text."
    },
    "kern": [
@@ -1073,10 +1077,10 @@ window.DIDAKTIK = {
       ]
      },
      {
-      "x": "Die Klasse in BlueJ anklicken, dann sieht man die Rechnung.",
+      "x": "Das Programm ausführen, dann sieht man die Rechnung in der Objektansicht.",
       "k": [
-       "Im Objektinspektor sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.",
-       "Im Objektinspektor sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."
+       "In der Objektansicht sieht man nur die Werte. Keine schöne Anzeige und kein Brutto.",
+       "In der Objektansicht sieht man nur die Werte – keine Anzeige für Herrn Brandt und kein Brutto."
       ]
      },
      {
@@ -1095,7 +1099,7 @@ window.DIDAKTIK = {
    },
    "cdt": {
     "code": "private int nummer;\nprivate String kunde;\nprivate double netto;\nprivate boolean bezahlt;",
-    "q": "Erklären Sie jede Zeile: Sichtbarkeit, Datentyp, Name. Welche Werte stehen im Objektinspektor, wenn nichts zugewiesen ist?",
+    "q": "Erklären Sie jede Zeile: Sichtbarkeit, Datentyp, Name. Welche Werte zeigt die Objektansicht, wenn nichts zugewiesen ist?",
     "a": "Alle Attribute sind `private`. nummer ist eine ganze Zahl (int), kunde ein Text (String), netto eine Kommazahl (double), bezahlt ja/nein (boolean). Startwerte ohne Zuweisung: 0, null, 0.0, false."
    }
   },
@@ -1114,7 +1118,7 @@ window.DIDAKTIK = {
     "Wir lesen die Eingabe mit dem Scanner ein. Die vier Zeilen dafür übernehmen Sie aus der Vorlage, Sie müssen sie nicht auswendig können."
    ],
    "fehler": {
-    "x": "BlueJ meldet bei diesem Programm „cannot find symbol – class Scanner“:",
+    "x": "Java meldet bei diesem Programm „cannot find symbol – class Scanner“:",
     "code": "public class Rechnung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        double netto = sc.nextDouble();\n    }\n}",
     "q": "Was fehlt?",
     "a": "Ganz oben fehlt `import java.util.Scanner;`. Ohne diese Zeile kennt Java die Klasse Scanner nicht."
@@ -1292,8 +1296,8 @@ window.DIDAKTIK = {
    "pw": {
     "stolper": {
      "q": [
-      "Ein Kollege hat in BlueJ eine Rechnung angelegt. Im Objektinspektor steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?",
-      "Ein Kollege hat in BlueJ eine Rechnung angelegt. Der Objektinspektor zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"
+      "Ein Kollege hat eine Rechnung angelegt. In der Objektansicht steht: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?",
+      "Ein Kollege hat eine Rechnung angelegt. Die Objektansicht zeigt: nummer = 0, kunde = null, netto = 0.0. Was ist passiert?"
      ],
      "opts": [
       "Das Programm ist kaputt.",
@@ -1406,8 +1410,8 @@ window.DIDAKTIK = {
      "an": "Sie",
      "betreff": "Abnahme der Klasse Rechnung – heute",
      "text": [
-      "Hallo,\n\nheute komme ich zur Abnahme. Ich teste diese Punkte:\n\n1. Ich lege eine Rechnung an. Im Objektinspektor schaue ich nach: Stimmen alle Werte? Ist die Rechnung noch nicht bezahlt?\n2. Ich tippe 100 Euro netto ein. Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte schreiben Sie auch eine kurze Anleitung für die Buchhaltung.\n\nGruß\nThomas Brandt",
-      "Hallo,\n\nwie vereinbart komme ich heute zur Abnahme. Ich teste Folgendes:\n\n1. Ich lege eine Rechnung an und schaue im Objektinspektor nach, ob alle Werte stimmen und die Rechnung noch nicht bezahlt ist.\n2. Ich gebe 100 Euro netto ein. Als Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte bereiten Sie außerdem eine kurze Anleitung vor, damit wir in der Buchhaltung wissen, wie wir das Programm benutzen.\n\nGruß\nThomas Brandt"
+      "Hallo,\n\nheute komme ich zur Abnahme. Ich teste diese Punkte:\n\n1. Ich lege eine Rechnung an. In der Objektansicht schaue ich nach: Stimmen alle Werte? Ist die Rechnung noch nicht bezahlt?\n2. Ich tippe 100 Euro netto ein. Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte schreiben Sie auch eine kurze Anleitung für die Buchhaltung.\n\nGruß\nThomas Brandt",
+      "Hallo,\n\nwie vereinbart komme ich heute zur Abnahme. Ich teste Folgendes:\n\n1. Ich lege eine Rechnung an und schaue in der Objektansicht nach, ob alle Werte stimmen und die Rechnung noch nicht bezahlt ist.\n2. Ich gebe 100 Euro netto ein. Als Brutto müssen 119 Euro herauskommen.\n3. Ich lege zwei Rechnungen an. Jede muss ihre eigenen Werte behalten.\n\nBitte bereiten Sie außerdem eine kurze Anleitung vor, damit wir in der Buchhaltung wissen, wie wir das Programm benutzen.\n\nGruß\nThomas Brandt"
      ]
     }
    ],
@@ -1443,7 +1447,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "So hat ein Teammitglied die Konten ausgegeben:",
     "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Café Morgenrot\", 120);\n        anzeigen();\n    }\n}",
-    "q": "BlueJ meldet „cannot find symbol – method anzeigen()“. Warum?",
+    "q": "Java meldet „cannot find symbol – method anzeigen()“. Warum?",
     "a": "anzeigen() ist eine Methode der Klasse Bonuskonto. In BonusTest muss man sagen, welches Objekt sich anzeigen soll: `k1.anzeigen();`."
    },
    "kern": [
@@ -1560,8 +1564,8 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "Diese Methode lässt sich nicht übersetzen:",
     "code": "public void berechneWert()\n{\n    return punkte / 10.0;\n}",
-    "q": "Was meldet BlueJ, und wie lautet die richtige Zeile?",
-    "a": "BlueJ meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
+    "q": "Was meldet Java, und wie lautet die richtige Zeile?",
+    "a": "Java meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`."
    },
    "kern": [
     "Parameter bringen Werte in die Methode. Mit return liefert eine Methode ein Ergebnis.",
@@ -1723,7 +1727,7 @@ window.DIDAKTIK = {
        "Jeder kann den Punktestand so beliebig überschreiben – ohne Buchung und ohne Prüfung."
       ],
       "0 ist zu wenig, es müssten 120 sein.",
-      "BlueJ verbietet Zuweisungen in main."
+      "Java verbietet Zuweisungen in main."
      ],
      "ok": 1,
      "fb": [
@@ -2427,7 +2431,7 @@ window.DIDAKTIK = {
    "fehler": {
     "x": "So hat ein Teammitglied den Artikel erzeugt:",
     "code": "Artikel a1 = new Artikel(2001, \"Barcode-Scanner\", 8, \"Scantec GmbH\");",
-    "q": "BlueJ meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
+    "q": "Java meldet „incompatible types: String cannot be converted to Lieferant“. Warum?",
     "a": "Der Konstruktor erwartet ein Lieferant-Objekt, keinen Text. Erst den Lieferanten erzeugen: `Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");`, dann `new Artikel(2001, \"Barcode-Scanner\", 8, l1)`."
    },
    "kern": [
@@ -3217,7 +3221,7 @@ window.DIDAKTIK = {
     "Wir überschreiben `berechneRabattProzent()` in jeder Unterklasse und machen Kunde abstrakt."
    ],
    "fehler": {
-    "x": "BlueJ meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
+    "x": "Java meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:",
     "code": "public class Firmenkunde extends Kunde\n{\n    public double berechneRabatt()\n    {\n        return 3;\n    }\n}",
     "q": "Was ist falsch?",
     "a": "Der Methodenname stimmt nicht mit der abstrakten Methode überein (berechneRabatt statt berechneRabattProzent). Die abstrakte Methode ist also nicht überschrieben."
@@ -3442,7 +3446,7 @@ window.DIDAKTIK = {
     "Wir nutzen die Klasse `JOptionPane` für Eingabe-, Auswahl- und Meldungsfenster."
    ],
    "fehler": {
-    "x": "BlueJ meldet „incompatible types: String cannot be converted to int“:",
+    "x": "Java meldet „incompatible types: String cannot be converted to int“:",
     "code": "int teilnehmer = JOptionPane.showInputDialog(\"Wie viele?\");",
     "q": "Warum?",
     "a": "showInputDialog liefert immer Text. Richtig: `String eingabe = JOptionPane.showInputDialog(\"Wie viele?\"); int teilnehmer = Integer.parseInt(eingabe);` – mit try/catch."
@@ -3546,6 +3550,132 @@ window.DIDAKTIK = {
     "code": "try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    ok = true;\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl.\");\n}",
     "q": "Was passiert bei „3“, was bei „drei“?",
     "a": "Bei „3“: teilnehmer = 3, ok = true. Bei „drei“: Ausnahme, Hinweis wird ausgegeben, ok bleibt false."
+   }
+  },
+  "12.1-E22": {
+   "tls": [
+    "Frau Demirs Team bucht jetzt mit Fenstern. Aber nach jeder Buchung ist das Programm zu Ende. Für die nächste Buchung muss man es neu starten. „Kann nicht alles in einem Fenster stehen, das offen bleibt? Mit einem Knopf zum Buchen?“ Heute bauen Sie so ein Fenster.",
+    "Frau Demirs Team bucht jetzt mit Dialogfenstern – doch nach jeder Buchung ist das Programm beendet, und die Fenster kommen immer in derselben Reihenfolge. „Kann nicht alles in einem Fenster stehen, das offen bleibt – mit einer Schaltfläche zum Buchen und einer zum Leeren?“ Heute bauen Sie ein Fenster, das auf Klicks reagiert.",
+    "Die Dialogfolge soll durch ein dauerhaft geöffnetes Fenster ersetzt werden, das auf Benutzeraktionen reagiert."
+   ],
+   "frage": [
+    "Frau Demirs Team bucht mit Fenstern. Aber nach jeder Buchung ist das Programm zu Ende. Wie bleibt ein Fenster offen und reagiert erst, wenn jemand auf „Buchen“ klickt?",
+    "Frau Demirs Team bucht mit Dialogfenstern – doch nach jeder Buchung ist das Programm beendet. Wie bleibt ein Fenster offen und reagiert genau dann, wenn jemand auf „Buchen“ oder „Leeren“ klickt?"
+   ],
+   "ideen": [
+    "auf den Klick warten",
+    "für jeden Knopf eine eigene Methode",
+    "nachschauen, welcher Knopf es war"
+   ],
+   "weg": [
+    "Wir melden einen Zuhörer an: den ActionListener.",
+    "Wir melden das Fenster mit `addActionListener(this)` als Zuhörer an. Bei jedem Klick ruft Java `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war."
+   ],
+   "fehler": {
+    "x": "Ein Klick auf „Buchen“ bewirkt nichts. Java meldet keinen Fehler:",
+    "code": "if (e.getSource() == \"Buchen\")\n{\n    buchenGeklickt();\n}",
+    "q": "Warum?",
+    "a": "`e.getSource()` liefert die Schaltfläche selbst, nicht ihre Aufschrift. Ein JButton-Objekt ist nie dasselbe wie der Text „Buchen“. Richtig: `if (e.getSource() == buchenKnopf)`."
+   },
+   "kern": [
+    "Ein Klick ist ein Ereignis. Java ruft dann actionPerformed auf.",
+    "Ein Klick löst ein Ereignis aus: Java ruft beim angemeldeten ActionListener `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war. Das Programm wartet und reagiert – die Reihenfolge bestimmt die Person am Bildschirm.",
+    "Ereignisgesteuerte Programme registrieren Listener; die Laufzeitumgebung ruft deren Behandlungsmethoden bei jedem Ereignis auf."
+   ],
+   "praes": "A5",
+   "material": [
+    {
+     "typ": "notiz",
+     "von": "Frau Demir",
+     "text": [
+      "**So soll das Buchungsfenster sein:**\n– Schulung aus einer Liste wählen\n– Teilnehmende eintippen\n– „Buchen“ zeigt den Gesamtpreis\n– „Leeren“ macht alles wieder leer\n– Das Fenster bleibt offen für die nächste Buchung.",
+      "**Anforderungen an das Buchungsfenster:**\n– Schulung aus einer Auswahlliste wählen\n– Teilnehmerzahl in ein Feld eintippen\n– Schaltfläche „Buchen“: Gesamtpreis anzeigen, Tippfehler verständlich melden\n– Schaltfläche „Leeren“: alle Eingaben zurücksetzen\n– Das Fenster bleibt für die nächste Buchung geöffnet."
+     ]
+    }
+   ],
+   "erkunden": [
+    "Was soll passieren, wenn man auf „Buchen“ klickt? Und bei „Leeren“?",
+    "Beschreiben Sie für jede Schaltfläche, was nach dem Klick passieren soll.",
+    "Spezifizieren Sie die Reaktion auf jede Benutzeraktion."
+   ],
+   "pw": {
+    "stolper": {
+     "q": [
+      "Eine Kollegin bucht mit dem Programm aus E20. Dann ruft der nächste Kunde an. Was muss sie tun?",
+      "Eine Kollegin hat gerade mit dem Programm aus E20 gebucht, da ruft der nächste Kunde an. Was muss sie tun?"
+     ],
+     "opts": [
+      "Nichts. Das Programm fragt von selbst weiter.",
+      [
+       "Das Programm neu starten und alle Fenster wieder der Reihe nach durchklicken.",
+       "Das Programm neu starten und alle Dialoge wieder in derselben Reihenfolge durchklicken."
+      ],
+      "Im letzten Fenster auf „OK“ klicken, dann geht es weiter.",
+      "Den Computer neu starten."
+     ],
+     "ok": 1,
+     "fb": [
+      "Bei Dialogfenstern bestimmt das Programm die Reihenfolge. Nach der letzten Meldung ist main fertig. Für jede Buchung beginnt alles von vorn.",
+      "Bei Dialogfenstern bestimmt das Programm die Reihenfolge, und nach der letzten Meldung ist main fertig. Für jede weitere Buchung beginnt alles von vorn."
+     ]
+    },
+    "start": [
+     "Das Fenster soll …, und wenn jemand klickt, …",
+     "Ich würde ein Fenster bauen, das …, und bei einem Klick auf … soll …"
+    ],
+    "anstoss": [
+     [
+      "Wer bestimmt in einer App auf Ihrem Handy, was als Nächstes passiert: die App oder Sie?",
+      "Wer bestimmt in einer App auf Ihrem Handy, was als Nächstes passiert – die App oder Sie?"
+     ],
+     [
+      "Woher weiß das Programm, dass jemand geklickt hat? Muss es ständig nachschauen? Oder kann es Bescheid bekommen?",
+      "Woher weiß das Programm, dass jemand geklickt hat – muss es ständig nachschauen, oder kann es Bescheid bekommen?"
+     ]
+    ],
+    "ideen": [
+     {
+      "x": "Die Dialoge aus E20 in eine Schleife packen, damit sie immer wieder kommen.",
+      "k": [
+       "Dann bucht man mehrmals. Aber die Reihenfolge bleibt fest. Und man kann vor dem Abschicken nichts mehr ändern.",
+       "Dann lässt sich mehrmals buchen – aber die Reihenfolge bleibt fest, und vor dem Abschicken kann man nichts mehr korrigieren."
+      ]
+     },
+     {
+      "x": [
+       "Ein Fenster mit Liste, Feld und zwei Knöpfen bauen. Bei einem Klick wird das Programm benachrichtigt und rechnet.",
+       "Ein Fenster mit Auswahlliste, Eingabefeld und den Schaltflächen „Buchen“ und „Leeren“ bauen. Bei einem Klick wird das Programm benachrichtigt und reagiert."
+      ],
+      "k": [
+       "Das ist die Idee der Stunde: **Ereignissteuerung**. Das Fenster bleibt offen. Ein Klick ist ein Ereignis, und Java ruft dann eine Methode auf.",
+       "Das ist die Idee der Stunde: **Ereignissteuerung**. Das Fenster bleibt offen; jeder Klick ist ein Ereignis, auf das das Programm mit einer Methode reagiert."
+      ]
+     },
+     {
+      "x": "Das Programm fragt jede Sekunde nach, ob jemand geklickt hat.",
+      "k": [
+       "Das geht, ist aber umständlich. Java kann das besser: Es sagt dem Programm Bescheid, wenn geklickt wurde.",
+       "Das ginge, wäre aber umständlich und verschwendet Rechenzeit. Java meldet einen Klick von selbst – man muss nur zuhören."
+      ]
+     },
+     {
+      "x": "Alles im Terminal lassen und nach jeder Buchung fragen: „Noch eine? (j/n)“",
+      "k": [
+       "Dann bucht man mehrmals. Aber das Team wollte ja weg vom Terminal.",
+       "Damit sind mehrere Buchungen möglich – aber das Team wollte ja gerade weg vom Terminal."
+      ]
+     }
+    ],
+    "passt": 1,
+    "bruecke": [
+     "„Benachrichtigt werden, wenn jemand klickt“ heißt in Java **Ereignissteuerung**. Die Klasse wird mit `implements ActionListener` zum Zuhörer. `buchenKnopf.addActionListener(this)` meldet sie an. Bei jedem Klick ruft Java `actionPerformed(e)` auf. `e.getSource()` verrät, welcher Knopf es war.",
+     "Ihre Idee „benachrichtigt werden, wenn jemand klickt“ heißt in Java **Ereignissteuerung**: Mit `implements ActionListener` wird die Klasse zum Zuhörer, `buchenKnopf.addActionListener(this)` meldet sie an, und bei jedem Klick ruft Java `actionPerformed(e)` auf. Mit `e.getSource()` finden Sie heraus, welche Schaltfläche es war. Tippfehler fangen Sie weiter mit try-catch ab."
+    ]
+   },
+   "cdt": {
+    "code": "String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\nint teilnehmer = Integer.parseInt(eingabe);",
+    "q": "Was liefert showInputDialog, und warum steht danach parseInt?",
+    "a": "showInputDialog liefert immer einen Text (oder null bei „Abbrechen“). `Integer.parseInt` macht daraus eine ganze Zahl – bei „zwei“ gibt es eine NumberFormatException."
    }
   },
   "12.2-E01": {

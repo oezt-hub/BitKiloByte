@@ -4,7 +4,7 @@ window.CONTENT["12.1-E05"] = {
  "situation": "Aus dem Bauplan sollen echte Rechnungen werden.",
  "ziel": {
   "e": "Am Ende der Stunde können Sie mehrere Rechnungen nach dem Bauplan erzeugen. Jede Rechnung bekommt gleich ihre eigenen Werte.",
-  "s": "Am Ende der Stunde können Sie einen Konstruktor schreiben und mehrere Rechnungen als Objekte mit eigenen Werten erzeugen – per Mausklick in BlueJ und im Programm.",
+  "s": "Am Ende der Stunde können Sie einen Konstruktor schreiben und mehrere Rechnungen als Objekte mit eigenen Werten erzeugen und sie unter dem Code als Objektkarten vergleichen.",
   "f": "Am Ende der Stunde können Sie einen parametrisierten Konstruktor implementieren, im Klassendiagramm notieren und mehrere Objekte mit individuellen Attributwerten instanziieren."
  },
  "ichkann": [
@@ -190,7 +190,7 @@ window.CONTENT["12.1-E05"] = {
      "kind": "achtung",
      "x": {
       "e": "Sobald Sie einen eigenen Konstruktor schreiben, gibt es `new Rechnung()` ohne Werte nicht mehr.",
-      "s": "Sobald es einen eigenen Konstruktor gibt, legt Java keinen **Standardkonstruktor** `new Rechnung()` mehr an. Beim Rechtsklick sehen Sie nur noch den neuen.",
+      "s": "Sobald es einen eigenen Konstruktor gibt, legt Java keinen **Standardkonstruktor** `new Rechnung()` mehr an. Wer ihn trotzdem aufruft, bekommt einen Fehler.",
       "f": "Mit einem selbst definierten Konstruktor entfällt der implizite **Standardkonstruktor**."
      }
     }
@@ -228,12 +228,12 @@ window.CONTENT["12.1-E05"] = {
    ]
   },
   {
-   "title": "Objekte in BlueJ per Mausklick",
+   "title": "Objekte sichtbar machen",
    "blocks": [
     {
      "t": "box",
      "kind": "tipp",
-     "x": "Rechtsklick auf die Klasse → `new Rechnung(int nummer, String kunde, double netto)` → Werte eintragen (Text in Anführungszeichen) → OK. Das Objekt erscheint unten rot. Doppelklick öffnet den Objektinspektor."
+     "x": "In ByteBach: Erzeugen Sie die Objekte in main und klicken Sie auf **▶ Ausführen**. Unter dem Code erscheint jedes Objekt als Karte mit seinen eigenen Attributwerten, aufgebaut wie im Klassendiagramm. In Aufgabe 3 probieren Sie das aus."
     },
     {
      "t": "ul",
@@ -366,7 +366,7 @@ window.CONTENT["12.1-E05"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Der Konstruktor in BlueJ",
+   "title": "Den Konstruktor schreiben",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -376,9 +376,9 @@ window.CONTENT["12.1-E05"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie den Konstruktor in Ihre Klasse `Rechnung`. Machen Sie mit Rechtsklick die Rechnungen 1001 und 1002 aus Herrn Brandts Liste. Vergleichen Sie im Objektinspektor.",
-    "s": "Ergänzen Sie Ihre Klasse `Rechnung` um den Konstruktor. Erzeugen Sie per Rechtsklick die Rechnungen 1001 und 1002 aus Herrn Brandts Liste und vergleichen Sie im Objektinspektor.",
-    "f": "Implementieren Sie den Konstruktor, instanziieren Sie die Rechnungen 1001 und 1002 interaktiv und vergleichen Sie ihren Zustand im Objektinspektor."
+    "e": "Schreiben Sie den Konstruktor in Ihre Klasse `Rechnung`. Klicken Sie auf **▶ Ausführen**. Das vorgegebene Programm `Probelauf` erzeugt die Rechnungen 1001 und 1002. Vergleichen Sie die beiden Objekte unter dem Code. **🔍 Code prüfen** testet Ihren Konstruktor.",
+    "s": "Ergänzen Sie Ihre Klasse `Rechnung` um den Konstruktor. Mit **▶ Ausführen** erzeugt das vorgegebene Programm `Probelauf` die Rechnungen 1001 und 1002 aus Herrn Brandts Liste. Vergleichen Sie die beiden Objektkarten unter dem Code. **🔍 Code prüfen** testet Ihren Konstruktor.",
+    "f": "Implementieren Sie den Konstruktor, instanziieren Sie mit **▶ Ausführen** die Rechnungen 1001 und 1002 und vergleichen Sie ihren Zustand in der Objektansicht."
    },
    "items": [
     {
@@ -402,15 +402,57 @@ window.CONTENT["12.1-E05"] = {
        "ok": "bezahlt = false",
        "bad": "this.bezahlt = false;"
       }
-     ]
+     ],
+     "run": {
+      "test": "public class Probelauf\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\n    }\n}"
+     }
     },
     {
      "id": "d",
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "Rechnung 1001 (Bäckerei Schmitz, 1030.0 Euro) lässt sich erzeugen.",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
+       "objs": {
+        "r1": {
+         "nummer": 1001,
+         "kunde": "Bäckerei Schmitz",
+         "netto": 1030
+        }
+       }
+      },
+      {
+       "t": "Rechnung 1002 (Zweirad Brenner, 637.5 Euro) hat ihre eigenen Werte.",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\nRechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);",
+       "objs": {
+        "r1": {
+         "nummer": 1001
+        },
+        "r2": {
+         "nummer": 1002,
+         "kunde": "Zweirad Brenner",
+         "netto": 637.5
+        }
+       }
+      },
+      {
+       "t": "Eine neue Rechnung ist noch nicht bezahlt (`bezahlt` ist `false`).",
+       "code": "Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);",
+       "objs": {
+        "r1": {
+         "bezahlt": false
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "e",
      "type": "check",
-     "q": "In BlueJ erledigt:",
+     "q": "Außerdem erledigt:",
      "list": [
-      "Rechnung 1001 und 1002 per Rechtsklick erzeugt",
-      "im Objektinspektor: jede hat ihre eigenen Werte, beide sind nicht bezahlt",
       "Klassendiagramm um den Konstruktor ergänzt"
      ]
     }
@@ -671,7 +713,7 @@ window.CONTENT["12.1-E05"] = {
      "id": "a",
      "type": "open",
      "lbl": "a",
-     "q": "Welche Werte zeigt der Objektinspektor nach `new Rechnung(1001, \"Kiosk Ecke\", 50.0)`?"
+     "q": "Welche Werte hat das Objekt nach `new Rechnung(1001, \"Kiosk Ecke\", 50.0)`?"
     },
     {
      "id": "b",

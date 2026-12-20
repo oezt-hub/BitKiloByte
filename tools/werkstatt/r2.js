@@ -42,7 +42,7 @@ module.exports = {
   "12.1-E09": {
     pw: {
       stolper: { q: ["Im Testprogramm steht `k3.punkte = 0;`. Damit wurde das Minus „repariert“. Was ist das Problem?", "Frau Roth hat das Minus mit `k3.punkte = 0;` „repariert“. Was ist daran problematisch?"],
-        opts: ["Nichts, jetzt stimmt das Konto wieder.", ["Jeder kann so jede Zahl hineinschreiben. Niemand prüft das.", "Jeder kann den Punktestand so beliebig überschreiben – ohne Buchung und ohne Prüfung."], "0 ist zu wenig, es müssten 120 sein.", "BlueJ verbietet Zuweisungen in main."], ok: 1,
+        opts: ["Nichts, jetzt stimmt das Konto wieder.", ["Jeder kann so jede Zahl hineinschreiben. Niemand prüft das.", "Jeder kann den Punktestand so beliebig überschreiben – ohne Buchung und ohne Prüfung."], "0 ist zu wenig, es müssten 120 sein.", "Java verbietet Zuweisungen in main."], ok: 1,
         fb: ["Wer `k3.punkte = …` schreiben darf, kann jede Zahl setzen: −180, 0 oder 99999. Die Klasse merkt davon nichts.",
           "Solange `punkte` von außen zugänglich ist, kann jede Zahl gesetzt werden – −180, 0 oder 99999. Die Klasse kann nichts prüfen."] },
       start: ["Ich würde …, damit niemand …", "Die Klasse müsste … selbst prüfen, sodass …"],

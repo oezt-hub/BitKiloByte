@@ -470,7 +470,7 @@ window.CONTENT["12.1-E10"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Klasse Sendung in BlueJ",
+   "title": "Die Klasse Sendung schreiben",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -479,9 +479,9 @@ window.CONTENT["12.1-E10"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Legen Sie das Projekt `wheresoft-versand` an. Schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie per Rechtsklick mit 1.5, 2.0 und 2.1 kg.",
-    "s": "Legen Sie in BlueJ das Projekt `wheresoft-versand` an und schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie `berechneKosten()` per Rechtsklick mit den drei Grenzwert-Testfällen.",
-    "f": "Legen Sie in BlueJ das Projekt `wheresoft-versand` an und schreiben Sie die Klasse `Sendung` aus der Information. Testen Sie `berechneKosten()` per Rechtsklick mit den drei Grenzwert-Testfällen."
+    "e": "Schreiben Sie im Code-Fenster die Klasse `Sendung` aus der Information. Klicken Sie auf **🔍 Code prüfen**. ByteBach testet mit 1.5, 2.0 und 2.1 kg.",
+    "s": "Schreiben Sie im Code-Fenster die Klasse `Sendung` aus der Information. **🔍 Code prüfen** testet `berechneKosten()` mit den drei Grenzwert-Testfällen.",
+    "f": "Schreiben Sie im Code-Fenster die Klasse `Sendung` aus der Information. **🔍 Code prüfen** testet `berechneKosten()` mit den drei Grenzwert-Testfällen."
    },
    "items": [
     {
@@ -532,12 +532,24 @@ window.CONTENT["12.1-E10"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "1.5 kg → 4.5",
-      "2.0 kg → 4.5",
-      "2.1 kg → 7.5"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "1.5 kg → 4.5",
+       "code": "System.out.println(new Sendung(\"Test\", 1.5).berechneKosten());",
+       "expect": "4.5"
+      },
+      {
+       "t": "2.0 kg → 4.5",
+       "code": "System.out.println(new Sendung(\"Test\", 2.0).berechneKosten());",
+       "expect": "4.5"
+      },
+      {
+       "t": "2.1 kg → 7.5",
+       "code": "System.out.println(new Sendung(\"Test\", 2.1).berechneKosten());",
+       "expect": "7.5"
+      }
      ]
     }
    ],

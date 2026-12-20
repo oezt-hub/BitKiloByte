@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A4"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+ "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Bestand nach dem Auslagern falsch nachgerechnet (2099 doch abgezogen). Assoziation als „Kopie des Lieferanten“ erklärt – Verweis betonen. Negativer Bestand bei zu großer Menge wird nicht als Mangel erkannt.",
  "qa": []
 };

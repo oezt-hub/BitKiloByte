@@ -168,7 +168,7 @@ window.CONTENT["12.1-A3"] = {
    ],
    "hints": [
     "Testen heißt: ausprobieren und das Ergebnis mit der Erwartung vergleichen, nicht nur hinschauen.",
-    "Nutzen Sie in BlueJ den Objektinspektor (Doppelklick auf das Objekt), um Attributwerte zu prüfen."
+    "Führen Sie das Testprogramm mit ▶ Ausführen aus. Unter dem Code sehen Sie dann alle Objekte mit ihren Attributwerten."
    ],
    "solution": [
     {
@@ -188,9 +188,9 @@ window.CONTENT["12.1-A3"] = {
     4
    ],
    "x": {
-    "e": "Was muss der Rechner liefern? Füllen Sie die Tabelle aus und prüfen Sie in BlueJ.",
-    "s": "Bestimmen Sie die erwarteten Kosten und prüfen Sie sie anschließend in BlueJ.",
-    "f": "Bestimmen Sie die erwarteten Kosten und prüfen Sie sie anschließend in BlueJ."
+    "e": "Was muss der Rechner liefern? Füllen Sie die Tabelle aus und prüfen Sie Ihre Werte.",
+    "s": "Bestimmen Sie die erwarteten Kosten und prüfen Sie Ihre Werte anschließend.",
+    "f": "Bestimmen Sie die erwarteten Kosten und prüfen Sie Ihre Werte anschließend."
    },
    "items": [
     {

@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A2"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+ "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Code wird vorgelesen statt erklärt – Satzanfänge an die Tafel. Ganzzahldivision (punkte / 10) nachrechnen lassen. Argument und Parameter werden verwechselt.",
  "qa": []
 };

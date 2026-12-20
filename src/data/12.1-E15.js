@@ -360,7 +360,7 @@ window.CONTENT["12.1-E15"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Das Lager in BlueJ",
+   "title": "Das Lager programmieren",
    "min": 12,
    "afb": "I",
    "vh": [
@@ -369,9 +369,9 @@ window.CONTENT["12.1-E15"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie die Klasse `Lager` aus der Information. Zum Testen ist `LagerTest` fertig: Kopieren Sie es aus der Information und starten Sie main.",
-    "s": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Zum Testen übernehmen Sie die fertige Klasse `LagerTest` aus der Information (kopieren und einfügen) und starten main: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",
-    "f": "Schreiben Sie die Klasse `Lager` aus der Information in Ihr Projekt `wheresoft-lager`. Zum Testen übernehmen Sie die fertige Klasse `LagerTest` aus der Information (kopieren und einfügen) und starten main: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."
+    "e": "Schreiben Sie die Klasse `Lager` aus der Information. Zum Testen ist `LagerTest` fertig und steht als Reiter im Code-Fenster. Starten Sie es mit **▶ Ausführen**.",
+    "s": "Schreiben Sie die Klasse `Lager` aus der Information im Code-Fenster. Zum Testen steht die fertige Klasse `LagerTest` als Reiter bereit. Starten Sie main mit **▶ Ausführen**: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",
+    "f": "Schreiben Sie die Klasse `Lager` aus der Information im Code-Fenster. Zum Testen steht die fertige Klasse `LagerTest` als Reiter bereit. Starten Sie main mit **▶ Ausführen**: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus."
    },
    "items": [
     {
@@ -424,12 +424,24 @@ window.CONTENT["12.1-E15"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ erledigt:",
-     "list": [
-      "LagerTest zeigt alle drei Artikel an",
-      "Anzahl: 3",
-      "Bestand: 51 Stück"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`LagerTest` zeigt alle drei Artikel an.",
+       "main": "LagerTest",
+       "re": "2001[^\\n]*\\n[^\\n]*2002[^\\n]*\\n[^\\n]*2003"
+      },
+      {
+       "t": "Artikel: 3",
+       "main": "LagerTest",
+       "re": "Artikel: 3$"
+      },
+      {
+       "t": "Bestand: 51 Stück",
+       "main": "LagerTest",
+       "re": "Bestand: 51 Stück$"
+      }
      ]
     }
    ],

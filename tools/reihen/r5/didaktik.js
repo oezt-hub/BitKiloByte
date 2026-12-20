@@ -1,4 +1,4 @@
-/* Reihe 5: Haupt-Lernsituation und Teil-Lernsituationen (Die Fuhrpark-Datenbank, Herr Schröder). Texte als [einfach, standard]. */
+/* Reihe 5: Gesamthandlung und Teilhandlungen der Stunde (Die Fuhrpark-Datenbank, Herr Schröder). Texte als [einfach, standard]. */
 module.exports = function (H, D) {
   const haupt = {
     titel: "Die Fuhrpark-Datenbank", auftraggeber: "Verwaltung, Fuhrpark (Herr Schröder)", produkt: "Entwurf der Fuhrpark-Datenbank: ER-Modell und Tabellen in der 3. Normalform",

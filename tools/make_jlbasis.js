@@ -13,8 +13,10 @@ require(path.join(ROOT, "src/js/javalab.js"));
 require(path.join(ROOT, "src/data/course.js"));
 const J = window.JAVA, L = window.JLAB;
 
-const isFull = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(c) && !/⟦|___|…/.test(c);
-const isMethods = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(c) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(c) && !/⟦|___|…/.test(c);
+// Lückenzeichen zählen nur im Code selbst, nicht in Kommentaren oder Texten (wie jlHasGap in app.js)
+const hasGap = (c) => /⟦|___|…/.test(String(c).replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ""));
+const isFull = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\s+[\w.*]+\s*;)\s*)*(?:public\s+)?(?:abstract\s+|final\s+)?(?:class|interface)\s+[A-Z]\w*/.test(c) && !hasGap(c);
+const isMethods = (c) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|@\w+)\s*)*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws\s+[\w,\s]+)?\{/.test(c) && !/^\s*(?:if|for|while|switch|return|new)\b/.test(c) && !hasGap(c);
 const blank = (c) => !c.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "").trim();
 
 function pieces(sheet) {
@@ -47,7 +49,9 @@ function apply(state, code) {
   const sp = L.splitClasses(code), next = Object.assign({}, state), changed = [];
   const imp = sp.imports.length ? sp.imports.join("\n") + "\n" : "";
   if (sp.classes.length && (blank(sp.rest) || isMethods(sp.rest.trim()))) {
-    sp.classes.forEach((c) => { next[c.name] = imp + c.code.trim() + "\n"; changed.push(c.name); });
+    // Version 12: Attribute und Methoden der bisherigen Fassung behalten, die in der neuen fehlen (Lernende erweitern ihre Klasse)
+    sp.classes.forEach((c) => { const nc = imp + c.code.trim() + "\n"; next[c.name] = state[c.name] ? L.mergeClass(state[c.name], nc) : nc; changed.push(c.name); });
+    if (!compiles(next, changed)) sp.classes.forEach((c) => { next[c.name] = imp + c.code.trim() + "\n"; });
   }
   const rest = sp.classes.length ? sp.rest.trim() : code.trim();
   if (rest && isMethods(rest) && L.methodNames(rest).length) {
@@ -58,7 +62,11 @@ function apply(state, code) {
   return compiles(next, changed) ? next : null;
 }
 
-const OUT = {}, log = [];
+// Klassen, die nur zum Ausprobieren dienen (gehören nicht zum Projekt)
+const NUR_AUSPROBIEREN = /\bclass\s+(Rechentest|Probelauf)\b/;
+
+function computeStates() {
+const OUT = {}, ENDE = {}, log = [];
 window.COURSE.halbjahre.forEach((h) => h.reihen.forEach((r) => {
   if (!/^12\.1/.test(r.id)) return;
   let state = {};
@@ -71,13 +79,21 @@ window.COURSE.halbjahre.forEach((h) => h.reihen.forEach((r) => {
     let ok = 0, no = 0;
     pieces(sheet).forEach((p) => {
       if (!isFull(p.code) && !isMethods(p.code)) return;
+      if (NUR_AUSPROBIEREN.test(p.code)) return;
       const n = apply(state, p.code);
       if (n) { state = n; ok++; } else { no++; if (process.env.JLV) console.log("   verworfen (" + sid + "): " + JSON.stringify(p.code.slice(0, 90))); }
     });
+    ENDE[sid] = Object.keys(state).sort().map((n) => ({ name: n, code: state[n] }));
     log.push(sid + ": Stand vorher " + (OUT[sid] || []).map((x) => x.name).join(", ") + " | übernommen " + ok + ", verworfen " + no);
   });
 }));
+return { OUT, ENDE, log };
+}
+module.exports = { computeStates };
+if (require.main === module) {
+const { OUT, log } = computeStates();
 const txt = "/* Projektstand für das Java-Labor: Klassen, die zu Beginn der Lerneinheit fertig sind.\n   Erzeugt mit tools/make_jlbasis.js – nicht von Hand ändern. */\nwindow.JLBASIS = " + JSON.stringify(OUT, null, 1) + ";\n";
 fs.writeFileSync(path.join(ROOT, "src/data/jlbasis.js"), txt);
 console.log(log.join("\n"));
 console.log("src/data/jlbasis.js:", Math.round(txt.length / 1024), "KB");
+}

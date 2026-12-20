@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A3"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+ "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Grenzwerte werden nicht getestet. Fachbegriffe kopf- und fußgesteuert fehlen – Satzanfänge an die Tafel. Express und Abholung werden verwechselt.",
  "qa": []
 };

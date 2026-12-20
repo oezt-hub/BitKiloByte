@@ -25,7 +25,7 @@ const sec = (title, blocks) => ({ title: title, blocks: blocks });
 const mq = (q, opts, a, expl) => ({ type: "mc", q: q, opts: opts, a: [a], expl: expl });
 
 function LK(ziel, ablauf, stolper, o) {
-  return Object.assign({ ziel: ziel, ablauf: ablauf, kopien: "Keine; bei Bedarf Druckfassung über „Drucken“.", vorbereitung: "BlueJ auf den Schulrechnern, Beamer.", stolpersteine: stolper, qa: [] }, o || {});
+  return Object.assign({ ziel: ziel, ablauf: ablauf, kopien: "Keine; bei Bedarf Druckfassung über „Drucken“.", vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).", stolpersteine: stolper, qa: [] }, o || {});
 }
 /* Standard-Ablauf einer Doppelstunde (passt zur Zeitleiste der Plattform) */
 function ablaufK(start, einstieg, info, erarb, ausw) {
@@ -52,7 +52,7 @@ function lkA(ziel, stolper, vorbereitung) {
       { l: "Übergabe im Plenum", m: 12, so: "Plenum", x: "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen." },
       { l: "Mängelliste und Reflexion", m: 8, so: "Einzelarbeit", x: "Jede und jeder notiert, was bis zur nächsten Reihe nachgearbeitet wird. Exit-Ticket." }],
     kopien: "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
-    vorbereitung: vorbereitung || "BlueJ-Projekt mit dem Code des Produkts bereitstellen (oder die Lernenden nutzen ihren eigenen Stand). Beamer.",
+    vorbereitung: vorbereitung || "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
     stolpersteine: stolper, qa: [] };
 }
 function ablA(java, wer) {
@@ -78,7 +78,7 @@ function checkTask(list, nr) {
   return T("A" + nr, nr, "basis", "Testen mit der Checkliste", 8, { vh: [4],
     x: L("Prüfen Sie das Produkt Punkt für Punkt. Haken Sie nur ab, was Sie selbst ausprobiert haben.", "Prüfen Sie das Produkt Punkt für Punkt. Haken Sie nur ab, was Sie selbst getestet haben.", "Prüfen Sie das Produkt systematisch gegen jede Anforderung. Haken Sie nur ab, was durch einen eigenen Test belegt ist."),
     items: [chk("a", "Fertig ist es, wenn …", list), opn("b", null, "Mängelliste: Was fehlt oder funktioniert noch nicht?", { ph: "– …", core: false })],
-    hints: ["Testen heißt: ausprobieren und das Ergebnis mit der Erwartung vergleichen, nicht nur hinschauen.", "Nutzen Sie in BlueJ den Objektinspektor (Doppelklick auf das Objekt), um Attributwerte zu prüfen."],
+    hints: ["Testen heißt: ausprobieren und das Ergebnis mit der Erwartung vergleichen, nicht nur hinschauen.", "Führen Sie das Testprogramm mit ▶ Ausführen aus. Unter dem Code sehen Sie dann alle Objekte mit ihren Attributwerten."],
     solution: [p("Individuell. Jeder Punkt der Checkliste sollte durch einen Test belegt sein.")] });
 }
 const REFL_A = { q: "Welche Rückfrage des Auftraggebers konnten Sie sicher beantworten, bei welcher haben Sie gezögert? Was arbeiten Sie bis zur nächsten Stunde nach?", a: "Individuell. Erwartet wird eine konkrete Rückfrage oder ein Fachbegriff und ein konkreter Schritt zum Nacharbeiten." };

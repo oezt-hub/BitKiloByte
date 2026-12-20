@@ -1,4 +1,4 @@
-/* Reihe 6: Haupt-Lernsituation und Teil-Lernsituationen (Die Schulungsdatenbank, Frau Demir). Texte als [einfach, standard]. */
+/* Reihe 6: Gesamthandlung und Teilhandlungen der Stunde (Die Schulungsdatenbank, Frau Demir). Texte als [einfach, standard]. */
 module.exports = function (H, D) {
   const haupt = {
     titel: "Die Schulungsdatenbank", auftraggeber: "Personalentwicklung (Frau Demir)", produkt: "Schulungsdatenbank: angelegt, gepflegt, abfragbar und mit Testfällen geprüft",

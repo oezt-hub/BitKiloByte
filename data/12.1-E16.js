@@ -418,7 +418,7 @@ window.CONTENT["12.1-E16"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Suchen und auslagern in BlueJ",
+   "title": "Suchen und auslagern",
    "min": 10,
    "afb": "I",
    "vh": [
@@ -427,9 +427,9 @@ window.CONTENT["12.1-E16"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie `suche` und `auslagern` in Ihr Lager. Testen Sie: auslagern(2001, 5), dann gesamtBestand(). Probieren Sie auch die Nummer 2099.",
-    "s": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099.",
-    "f": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. Testen Sie in BlueJ: `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099."
+    "e": "Schreiben Sie `suche` und `auslagern` in Ihr Lager. **🔍 Code prüfen** testet: auslagern(2001, 5), dann gesamtBestand() und die unbekannte Nummer 2099.",
+    "s": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. **🔍 Code prüfen** testet `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099.",
+    "f": "Ergänzen Sie in der Klasse Lager die Methoden `suche` und `auslagern` aus der Information. **🔍 Code prüfen** testet `auslagern(2001, 5)`, danach `gesamtBestand()` – und eine unbekannte Nummer wie 2099."
    },
    "items": [
     {
@@ -472,12 +472,24 @@ window.CONTENT["12.1-E16"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "auslagern(2001, 5): Bestand von 2001 ist danach 3",
-      "gesamtBestand() liefert danach 46",
-      "auslagern(2099, 1) meldet: Artikel 2099 nicht gefunden."
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "`auslagern(2001, 5)`: Der Bestand von 2001 ist danach 3.",
+       "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2001, 5);\nSystem.out.println(lager.suche(2001).getBestand());",
+       "expect": "3"
+      },
+      {
+       "t": "`gesamtBestand()` liefert danach 46.",
+       "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2001, 5);\nSystem.out.println(lager.gesamtBestand());",
+       "expect": "46"
+      },
+      {
+       "t": "`auslagern(2099, 1)` meldet: Artikel 2099 nicht gefunden.",
+       "code": "Lieferant l1 = new Lieferant(71, \"Scantec GmbH\", \"Bielefeld\");\nLieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");\nLager lager = new Lager();\nlager.hinzufuegen(new Artikel(2001, \"Barcode-Scanner\", 8, l1));\nlager.hinzufuegen(new Artikel(2002, \"Etikettendrucker\", 3, l2));\nlager.hinzufuegen(new Artikel(2003, \"Thermorollen\", 40, l2));\nlager.auslagern(2099, 1);",
+       "expect": "Artikel 2099 nicht gefunden."
+      }
      ]
     }
    ],

@@ -12,7 +12,7 @@ window.PLAN = {
     "12.1-E07", "12.1-E08", "12.1-E09", "12.1-A2",
     "12.1-E10", "12.1-E11", "12.1-E12", "12.1-E12b", "12.1-A3",
     "12.1-E13", "12.1-E21", "12.1-E15", "12.1-E16", "12.1-A4",
-    "12.1-E17", "12.1-E18", "12.1-E19", "12.1-E20",
+    "12.1-E17", "12.1-E18", "12.1-E19", "12.1-E20", "12.1-E22",
     "12.2-E01", "12.2-E02", "12.2-E03", "12.2-E04", "12.2-E05", "12.2-A5",
     "12.2-E07", "12.2-E08", "12.2-E09", "12.2-E10", "12.2-A6",
     "12.2-E11", "12.2-E12", "12.2-E13", "12.2-E14", "12.2-A7"
@@ -25,7 +25,7 @@ window.PLAN = {
         "12.1-E07", { key: "W1", typ: "wdh", r: "12.1-R2", t: "Wiederholung Methoden (Einzelstunde)", ids: ["12.1-E07"], min: 45 }, "12.1-E08", "12.1-E09", "12.1-A2",
         "12.1-E10", "12.1-E11", "12.1-E12", "12.1-E12b", "12.1-A3",
         "12.1-E13", "12.1-E21", "12.1-E15", "12.1-E16", "12.1-A4",
-        "12.1-E17", "12.1-E18", "12.1-E19", "12.1-E20",
+        "12.1-E17", "12.1-E18", "12.1-E19", "12.1-E20", "12.1-E22",
         "12.2-E01", "12.2-E02", "12.2-E03", "12.2-E04", "12.2-E05", "12.2-A5",
         "12.2-E07", "12.2-E08", "12.2-E09", "12.2-E10", "12.2-A6",
         "12.2-E11", "12.2-E12", "12.2-E13", "12.2-E14", "12.2-A7"
@@ -74,6 +74,7 @@ window.PLAN = {
     "12.1-E18": { a: "Jede Kundenart hat ihren eigenen Rabatt", b: "Methoden überschreiben", vh: [3, 4, 5], k: ["V7", "V6"] },
     "12.1-E19": { a: "„drei“ statt 3 – Absturz", b: "Eingabefehler mit try und catch", vh: [1, 2, 3], k: ["V9"] },
     "12.1-E20": { a: "Fenster statt Terminal", b: "Dialogfenster", vh: [3, 4, 5], k: ["V8", "V9"] },
+    "12.1-E22": { a: "Ein Fenster, das auf Klicks reagiert", b: "Buchungsfenster mit Ereignissteuerung", vh: [1, 3, 4, 5], k: ["V8", "V9"] },
     "12.2-E01": { a: "Vier Fahrzeuge, obwohl es drei sind", b: "Redundanz und Konsistenz, Fahrtenbuch in Tabellen zerlegt", vh: [1], k: ["D1", "D2"] },
     "12.2-E02": { a: "Erst der Plan, dann die Tabellen", b: "ER-Diagramm Mitarbeiter – Fahrt", vh: [1, 2], k: ["D3"] },
     "12.2-E03": { a: "Wer darf welches Fahrzeug fahren?", b: "ER-Modell mit 1:1, 1:n und n:m", vh: [2], k: ["D3"] },

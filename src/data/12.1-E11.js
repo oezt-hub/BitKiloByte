@@ -477,7 +477,7 @@ window.CONTENT["12.1-E11"] = {
    "id": "A3",
    "nr": "3",
    "tier": "basis",
-   "title": "Die Preisstaffel in BlueJ",
+   "title": "Die Preisstaffel programmieren",
    "min": 8,
    "afb": "I",
    "vh": [
@@ -486,9 +486,9 @@ window.CONTENT["12.1-E11"] = {
    "pc": true,
    "produkt": true,
    "x": {
-    "e": "Bauen Sie die Preisstaffel in `berechneKosten()` ein. Testen Sie mit 2, 10, 31.5 und 40 kg.",
-    "s": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber.",
-    "f": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. Testen Sie die Grenzwerte 2, 10, 31.5 und einen Wert darüber."
+    "e": "Bauen Sie die Preisstaffel in `berechneKosten()` ein. **🔍 Code prüfen** testet mit 2, 10, 31.5 und 40 kg.",
+    "s": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. **🔍 Code prüfen** testet die Grenzwerte 2, 10, 31.5 und einen Wert darüber.",
+    "f": "Ersetzen Sie in der Klasse Sendung die einfache Regel durch die Preisstaffel mit else if. **🔍 Code prüfen** testet die Grenzwerte 2, 10, 31.5 und einen Wert darüber."
    },
    "items": [
     {
@@ -540,13 +540,29 @@ window.CONTENT["12.1-E11"] = {
     },
     {
      "id": "d",
-     "type": "check",
-     "q": "In BlueJ getestet:",
-     "list": [
-      "2 kg → 4.5",
-      "10 kg → 7.5",
-      "31.5 kg → 12.0",
-      "40 kg → 45.0"
+     "type": "probe",
+     "q": "ByteBach testet Ihren Code:",
+     "tests": [
+      {
+       "t": "2 kg → 4.5",
+       "code": "System.out.println(new Sendung(\"Test\", 2).berechneKosten());",
+       "expect": "4.5"
+      },
+      {
+       "t": "10 kg → 7.5",
+       "code": "System.out.println(new Sendung(\"Test\", 10).berechneKosten());",
+       "expect": "7.5"
+      },
+      {
+       "t": "31.5 kg → 12.0",
+       "code": "System.out.println(new Sendung(\"Test\", 31.5).berechneKosten());",
+       "expect": "12.0"
+      },
+      {
+       "t": "40 kg → 45.0",
+       "code": "System.out.println(new Sendung(\"Test\", 40).berechneKosten());",
+       "expect": "45.0"
+      }
      ]
     }
    ],

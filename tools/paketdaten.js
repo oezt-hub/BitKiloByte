@@ -1,6 +1,6 @@
 /* Kürzung B (16.12.2026): Ein Lernpaket bekommt nur die Daten seiner eigenen Lerneinheit.
    Aufruf: node tools/paketdaten.js <Lerneinheit> <src/data> <Zielordner data/>
-   Schreibt didaktik.js (Rolle, Lernsituation der eigenen Reihe, Kurzangaben der anderen Reihen, eigene Teil-Lernsituation),
+   Schreibt didaktik.js (Rolle, Lernsituation der eigenen Reihe, Kurzangaben der anderen Reihen, eigene Teilhandlung der Stunde),
    sprache/vx.js und sprache/sprache.js (nur eigene Lerneinheit), figs.js und jlbasis.js (nur eigene Lerneinheit). */
 const fs = require("fs"), path = require("path");
 const [sid, src, dst] = process.argv.slice(2);
