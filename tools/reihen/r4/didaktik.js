@@ -86,7 +86,7 @@ module.exports = function (H, C) {
     ideen: ["jeden Testfall ausprobieren", "die Bestände nachrechnen"],
     fehler: { x: "Ein Azubi erklärt: „Im Artikel ist der Lieferant gespeichert.“", code: "private Lieferant lieferant;", q: "Was ist an der Erklärung ungenau?", a: "Gespeichert ist ein Verweis auf das Lieferant-Objekt, keine Kopie. Mehrere Artikel verweisen auf denselben Lieferanten – deshalb wirkt eine Änderung überall." },
     kern: ["Die Lagerverwaltung verwaltet Artikel mit ihren Lieferanten.", "Die Lagerverwaltung verbindet Artikel über Assoziationen mit ihren Lieferanten und verwaltet sie in einer ArrayList mit Summe, Suche und Filter."],
-    praes: "A2",
+    praes: { 1: "A3", 2: "A2", 3: "A2" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "Artikel a = suche(artikelnr);\nif (a != null)\n{\n    a.auslagern(menge);\n}", q: "Warum ist die if-Abfrage nötig?", a: "suche liefert null, wenn es die Nummer nicht gibt. Ohne Prüfung käme es bei a.auslagern(menge) zu einer NullPointerException." }
   };
   blatt["12.1-E14"] = {
@@ -98,7 +98,7 @@ module.exports = function (H, C) {
     ideen: ["Pfeile zwischen Objekten", "oben die Objekte, nach unten die Zeit"],
     fehler: { x: "So hat jemand das Diagramm begonnen:", code: "Kasten oben: „Lager“ (nicht unterstrichen, ohne Objektnamen)", q: "Was ist falsch?", a: "Im Sequenzdiagramm stehen Objekte, keine Klassen: „lager : Lager“, unterstrichen." },
     kern: ["Ein Sequenzdiagramm zeigt den Ablauf zwischen Objekten.", "Ein Sequenzdiagramm zeigt Objekte mit Lebenslinien und ihre Methodenaufrufe und Rückgaben in zeitlicher Reihenfolge."],
-    praes: "A3",
+    praes: { 1: "A1", 2: "A3", 3: "A3" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n}", q: "Welche Methoden werden nacheinander aufgerufen?", a: "Erst suche(artikelnr) beim Lager selbst (dabei getArtikelnr() bei den Artikeln), dann auslagern(menge) beim gefundenen Artikel." }
   };
   return { haupt: haupt, blatt: blatt };

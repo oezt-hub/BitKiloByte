@@ -31,7 +31,7 @@ window.LEHRKRAFT["12.1-E22"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 5 vorstellen, Fehler der Stunde (Vergleich mit der Aufschrift statt mit der Schaltfläche), Kernsatz, Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Vergleich mit der Aufschrift statt mit der Schaltfläche), Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",

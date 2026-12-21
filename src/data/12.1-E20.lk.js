@@ -31,7 +31,7 @@ window.LEHRKRAFT["12.1-E20"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen, Fehler der Stunde (int aus showInputDialog), Blitzcheck, Exit-Ticket."
+   "x": "Aufgabe 3 vorstellen, Fehler der Stunde (int aus showInputDialog), Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",

@@ -65,7 +65,7 @@ module.exports = function (H) {
       mq("Läuft das Programm nach dem catch-Block weiter?", ["ja", "nein"], 0, "Kein Absturz.")],
     reflexion: { q: "Erklären Sie Frau Demir in einem Satz, was sich für ihre Kunden ändert.", a: "Wer sich vertippt, bekommt einen freundlichen Hinweis und kann es noch einmal versuchen – das Programm stürzt nicht mehr ab." }
   }, LK("Die Lernenden fangen Eingabefehler mit try und catch ab und wiederholen die Eingabe, bis sie gültig ist.",
-    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Aufgabe 6 vorstellen, Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
+    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
     "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).", { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
   sheets["12.1-E20"] = [{
@@ -115,7 +115,7 @@ module.exports = function (H) {
       mq("Warum eine Auswahlliste für den Kurs?", ["Niemand kann sich beim Kursnamen vertippen.", "Sie ist schneller programmiert.", "Weil Texte verboten sind.", "Damit null nie vorkommt."], 0, "Fehler vermeiden.")],
     reflexion: { q: "Welche Fehlerquelle beseitigt die Auswahlliste, welche bleibt?", a: "Tippfehler beim Kursnamen sind weg. Bei der Teilnehmerzahl kann man sich weiterhin vertippen – dort braucht man try/catch." }
   }, LK("Die Lernenden setzen einfache Dialogfenster mit JOptionPane ein und verarbeiten Eingaben aus Fenstern sicher.",
-    ablaufK(false, "Frau Demirs Wunsch: Fenster statt Terminal.", "JOptionPane: Eingabe, Meldung, Auswahlliste, Rückgabe null, Typumwandlung.", "Aufgaben 1–6; 2, 3 und 6 am Rechner.", "Aufgabe 6 vorstellen, Fehler der Stunde (int aus showInputDialog), Blitzcheck, Exit-Ticket."),
+    ablaufK(false, "Frau Demirs Wunsch: Fenster statt Terminal.", "JOptionPane: Eingabe, Meldung, Auswahlliste, Rückgabe null, Typumwandlung.", "Aufgaben 1–6; 2, 3 und 6 am Rechner.", "Aufgabe 3 vorstellen, Fehler der Stunde (int aus showInputDialog), Blitzcheck, Exit-Ticket."),
     "int direkt aus showInputDialog. null bei Abbrechen nicht behandelt. Strings mit == verglichen.")];
 
   /* ---------- 12.1-E22 (Version 12, 19.12.2026): Ein Fenster mit Schaltflächen – Ereignissteuerung ---------- */
@@ -205,7 +205,7 @@ module.exports = function (H) {
       mq("Ein Klick auf „Leeren“ bewirkt nichts, Java meldet keinen Fehler. Was fehlt wahrscheinlich?", ["leerenKnopf.addActionListener(this);", "fenster.setVisible(true);", "import java.util.Scanner;", "ein return"], 0, "Ohne Zuhörer keine Reaktion.")],
     reflexion: { q: "Erklären Sie Frau Demir in zwei Sätzen, was sich gegenüber den Dialogfenstern aus E20 ändert.", a: "Vorher hat das Programm die Reihenfolge bestimmt und war nach jeder Buchung zu Ende. Jetzt bleibt das Fenster offen: Ihr Team klickt, wann es will, und das Programm reagiert auf jeden Klick." }
   }, LK("Die Lernenden erklären das Prinzip der Ereignissteuerung und programmieren die Reaktionen eines Fensters mit ActionListener, actionPerformed und getSource.",
-    ablaufK(false, "Frau Demirs Wunsch: alles in einem Fenster, das offen bleibt.", "Fensterteile (JFrame, JLabel, JTextField, JComboBox, JButton), GridLayout, Ereigniskette Klick → actionPerformed → getSource → Methode.", "Aufgaben 1–6; 3 und 5 am Rechner im Code-Fenster (das Fenster erscheint unter dem Terminal).", "Aufgabe 5 vorstellen, Fehler der Stunde (Vergleich mit der Aufschrift statt mit der Schaltfläche), Kernsatz, Blitzcheck, Exit-Ticket."),
+    ablaufK(false, "Frau Demirs Wunsch: alles in einem Fenster, das offen bleibt.", "Fensterteile (JFrame, JLabel, JTextField, JComboBox, JButton), GridLayout, Ereigniskette Klick → actionPerformed → getSource → Methode.", "Aufgaben 1–6; 3 und 5 am Rechner im Code-Fenster (das Fenster erscheint unter dem Terminal).", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Vergleich mit der Aufschrift statt mit der Schaltfläche), Kernsatz, Blitzcheck, Exit-Ticket."),
     "addActionListener vergessen: Der Klick bewirkt nichts, Java meldet keinen Fehler. actionPerformed nicht public oder falsch geschrieben. getText() direkt als int. e.getSource() == \"Buchen\" statt == buchenKnopf. Ohne setLayout zeigt das Fenster nur den zuletzt hinzugefügten Teil. Nach einer Codeänderung das alte Fenster nicht geschlossen (in BlueJ).",
     { vorbereitung: "Beamer. Das Fenster läuft im Code-Fenster von ByteBach unter dem Terminal (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
@@ -232,7 +232,7 @@ module.exports = function (H) {
     ideen: ["den Fehler abfangen", "noch mal fragen", "vorher prüfen, ob es eine Zahl ist"],
     fehler: { x: "Dieses Programm fragt nach einem Fehler endlos weiter:", code: "boolean ok = false;\ndo\n{\n    try\n    {\n        teilnehmer = Integer.parseInt(sc.nextLine());\n    }\n    catch (NumberFormatException e)\n    {\n        System.out.println(\"Bitte eine Zahl.\");\n    }\n}\nwhile (!ok);", q: "Warum?", a: "ok wird nie auf true gesetzt – auch nicht bei gültiger Eingabe. Nach `Integer.parseInt(…)` gehört `ok = true;` in den try-Block." },
     kern: ["try/catch fängt Fehler ab. Das Programm läuft weiter.", "Ausnahmen fängt man mit try/catch ab; zusammen mit einer Schleife wird die Eingabe wiederholt, bis sie gültig ist.", "Ausnahmebehandlung trennt Normal- und Fehlerfall; kombiniert mit einer Wiederholungsschleife entstehen robuste Eingaberoutinen."],
-    praes: "A6",
+    praes: { 1: "A3", 2: "A6", 3: "A6" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "Scanner sc = new Scanner(System.in);\nint anzahl = sc.nextInt();", q: "Was passiert bei der Eingabe „zwei“?", a: "Eine InputMismatchException – das Programm bricht ab." }
   };
   blatt["12.1-E20"] = {
@@ -258,7 +258,7 @@ module.exports = function (H) {
     ideen: ["auf den Klick warten", "für jeden Knopf eine eigene Methode", "nachschauen, welcher Knopf es war"],
     fehler: { x: "Ein Klick auf „Buchen“ bewirkt nichts. Java meldet keinen Fehler:", code: "if (e.getSource() == \"Buchen\")\n{\n    buchenGeklickt();\n}", q: "Warum?", a: "`e.getSource()` liefert die Schaltfläche selbst, nicht ihre Aufschrift. Ein JButton-Objekt ist nie dasselbe wie der Text „Buchen“. Richtig: `if (e.getSource() == buchenKnopf)`." },
     kern: ["Ein Klick ist ein Ereignis. Java ruft dann actionPerformed auf.", "Ein Klick löst ein Ereignis aus: Java ruft beim angemeldeten ActionListener `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war. Das Programm wartet und reagiert – die Reihenfolge bestimmt die Person am Bildschirm.", "Ereignisgesteuerte Programme registrieren Listener; die Laufzeitumgebung ruft deren Behandlungsmethoden bei jedem Ereignis auf."],
-    praes: "A5",
+    praes: { 1: "A3", 2: "A5", 3: "A5" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\nint teilnehmer = Integer.parseInt(eingabe);", q: "Was liefert showInputDialog, und warum steht danach parseInt?", a: "showInputDialog liefert immer einen Text (oder null bei „Abbrechen“). `Integer.parseInt` macht daraus eine ganze Zahl – bei „zwei“ gibt es eine NumberFormatException." }
   };
   /* Drei Tipps je Aufgabe (Richtung, Gerüst, Fast-Lösung). Ersetzt die alten hints. */

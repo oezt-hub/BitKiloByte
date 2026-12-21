@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.1-E19"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 6 vorstellen, Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",

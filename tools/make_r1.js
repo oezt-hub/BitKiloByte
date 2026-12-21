@@ -110,7 +110,7 @@ W("12.1-E01", {
   ablaufK(true, "Erste Stunde der Reihe: Gesamthandlung gemeinsam lesen. Fehlerhafte Rechnung 1007 besprechen. Dann die drei Rechnungen vergleichen: Was steht auf allen?",
     "Klasse – Objekt – Attribut an den Rechnungen. Klassendiagramm gemeinsam an der Tafel entwickeln.", "Aufgaben 1–6. Aufgabe 4 am Rechner: Projekt wheresoft-rechnung anlegen und speichern – darauf baut die Reihe auf.",
     "Aufgabe 3 vorstellen (Klassendiagramm), Aufgabe 6 begründen lassen, Fehler der Stunde (Werte statt Attribute im Diagramm), Kernsatz, Blitzcheck, Exit-Ticket."),
-  "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
+  "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in E02.",
   { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit." }));
 
 /* ===================== M02 ===================== */
@@ -160,7 +160,7 @@ W("12.1-E02", {
         ck("private\\s+double\\s+netto\\s*;", "netto: double", "Es fehlt: private double netto;"), ck("private\\s+boolean\\s+bezahlt\\s*;", "bezahlt: boolean", "Es fehlt: private boolean bezahlt;")], { run: { test: "public class Probelauf\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung();\n    }\n}" } }),
       fld("b", "b", "Welchen Wert zeigt die Objektansicht bei bezahlt, ohne dass Sie etwas eingetragen haben?", { accept: ["false"] })],
       hints: ["Die vier Zeilen stehen zwischen { und }.", "Ein boolean ohne Zuweisung ist false."], solution: [code(KLASSE_ATTR), p("b) false")] }),
-    T("A4", 4, "standard", "Das Klassendiagramm ergänzen", 5, { vh: [3], produkt: true, x: L("Schreiben Sie in Ihr Klassendiagramm aus Stunde 1 die Datentypen dazu.", "Ergänzen Sie Ihr Klassendiagramm aus Stunde 1 um die Datentypen.", "Vervollständigen Sie Ihr Klassendiagramm um die Datentypen in UML-Notation."), items: [
+    T("A4", 4, "standard", "Das Klassendiagramm ergänzen", 5, { vh: [3], produkt: true, x: L("Schreiben Sie in Ihr Klassendiagramm aus Lerneinheit E01 die Datentypen dazu.", "Ergänzen Sie Ihr Klassendiagramm aus Lerneinheit E01 um die Datentypen.", "Vervollständigen Sie Ihr Klassendiagramm um die Datentypen in UML-Notation."), items: [
       fld("a", "a", "Wie lautet die Zeile für den Nettobetrag im Klassendiagramm?", { accept: ["- netto : double", "-netto:double", "- netto: double", "-netto : double"], ph: "- …" }),
       chk("b", "Mein Diagramm hat …", ["vor jedem Attribut ein Minus", "hinter jedem Namen einen Doppelpunkt und den Datentyp"])],
       hints: ["Form: Minus, Name, Doppelpunkt, Datentyp."], solution: [UML2] }),
@@ -188,8 +188,8 @@ W("12.1-E02", {
     mq("Wie schreibt man 238,50 im Code?", ["238,50", "238.50", "\"238,50\"", "238_50"], 1, "Im Code mit Punkt.")],
   reflexion: { q: "Warum ist es wichtig, für den Nettobetrag double und nicht String zu wählen?", a: "Mit double kann das Programm rechnen, zum Beispiel den Bruttobetrag. Mit Text ginge das nicht." }
 }, LK("Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Startwerte in der Objektansicht von ByteBach.",
-  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster.", "Aufgabe 5 vorstellen, Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
-  "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus Stunde 1 nicht gefunden – Musterlösung von A4 bereithalten."));
+  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
+  "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus E01 nicht gefunden – Musterlösung von A4 bereithalten."));
 
 /* ===================== M03 ===================== */
 const M03_PROG = "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n\n    public static void main(String[] args)\n    {\n        int nummer = 1001;\n        String kunde = \"Bäckerei Schmitz\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung \" + nummer + \" an \" + kunde);\n        System.out.println(\"Netto: \" + netto + \" Euro\");\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}";
@@ -219,13 +219,13 @@ W("12.1-E03", {
       ul([L("Eine **Variable** ist ein Speicherplatz mit Datentyp und Namen.", "Eine **Variable** ist ein Speicherplatz mit Datentyp und Namen, zum Beispiel `double netto`.", "Eine **lokale Variable** wird in einer Methode deklariert und ist nur dort gültig."),
         L("`=` heißt: Der Wert rechts wird links gespeichert.", "`=` bedeutet: Der Wert rechts wird in der Variablen links gespeichert.", "`=` ist der Zuweisungsoperator, kein Vergleich."),
         L("`netto * 1.19` rechnet das Brutto aus: Netto plus 19 % Steuer.", "`netto * 1.19` rechnet den Bruttobetrag aus: Netto plus 19 % Umsatzsteuer.", "`netto * 1.19` berechnet den Bruttobetrag (Netto zuzüglich 19 % USt).")]),
-      table(["", "**Attribut** (Stunde 2)", "**lokale Variable** (heute in main)"], [
+      table(["", "**Attribut** (Lerneinheit E02)", "**lokale Variable** (heute in main)"], [
         ["steht …", "in der Klasse, außerhalb von Methoden", "in einer Methode, zum Beispiel in main"],
         ["gehört …", "zu jedem Objekt", "nur zu dieser Methode"],
         ["Startwert", "Standardwert 0, 0.0, false oder null", "keiner – muss vor der Benutzung einen Wert bekommen"],
         ["mit private?", "ja", "nein"]]),
-      box("achtung", L("In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Stunde 5. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
-        "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
+      box("achtung", L("In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Lerneinheit E05. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
+        "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Lerneinheit E05). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
         "Die statische Methode `main` kann ohne Objekt nicht auf Attribute zugreifen („non-static variable … cannot be referenced from a static context“). Die gleichnamigen lokalen Variablen in main sind eigenständige Speicherplätze."))]),
     sec("Herrn Brandts Anzeige als Programm", [
       code(M03_PROG, "Rechnung.java", "Rechnung 1001 an Bäckerei Schmitz\nNetto: 200.0 Euro\nBrutto: 238.0 Euro"),
@@ -276,7 +276,7 @@ W("12.1-E03", {
     mq("Was bedeutet `=` in `double brutto = netto * 1.19;`?", ["Der Wert rechts wird links gespeichert.", "Beide Seiten sind gleich.", "Java prüft, ob es stimmt.", "Es ist ein Vergleich."], 0, "= ist eine Zuweisung.")],
   reflexion: { q: "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?", a: "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor." }
 }, LK("Die Lernenden implementieren die main-Methode, erzeugen die Rechnungsanzeige nach der Skizze des Auftraggebers, berechnen den Bruttobetrag mit lokalen Variablen und runden auf Cent.",
-  ablaufK(false, "Skizze von Herrn Brandt: Welche Zeile muss das Programm rechnen? Von Hand nachrechnen.", "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am Beamer starten; Runden auf Cent zeigen.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im Projekt wheresoft-rechnung.", "Aufgabe 6 vorstellen (Runden), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
+  ablaufK(false, "Skizze von Herrn Brandt: Welche Zeile muss das Programm rechnen? Von Hand nachrechnen.", "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am Beamer starten; Runden auf Cent zeigen.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6: Runden), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
   "main außerhalb der Klasse. string/system klein. Komma in 1,19. Brutto-Text in Anführungszeichen statt Rechnung. In main Attribute benutzen ohne lokale Variable („non-static variable … static context“) – Tabelle Attribut/lokale Variable zeigen. `/ 100` statt `/ 100.0` beim Runden ergibt eine ganze Zahl."));
 
 /* ===================== M04 ===================== */
@@ -344,7 +344,7 @@ W("12.1-E04", {
     mq("Wofür steht das V im EVA-Prinzip?", ["Verarbeitung", "Variable", "Vorlage", "Version"], 0, "Eingabe – Verarbeitung – Ausgabe.")],
   reflexion: { q: "Was ist für Herrn Brandt jetzt besser als vorher? Erklären Sie es ihm in einem Satz ohne Fachwörter.", a: "Er kann jeden Betrag selbst eintippen und sieht sofort das richtige Brutto, ohne dass jemand das Programm ändern muss." }
 }, LK("Die Lernenden lesen Eingaben zur Laufzeit mit dem Scanner ein und erweitern das Rechnungsprogramm nach dem EVA-Prinzip.",
-  ablaufK(false, "E-Mail „Betrag ändern?“ und Code-Ausschnitt: Welche Zeile müsste man ändern?", "EVA, Scanner in vier Schritten, Programm am Beamer mit Eingabe 350 starten, Stolperfallen zeigen.", "Aufgaben 1–6; 3 und 5 am Rechner im Projekt wheresoft-rechnung.", "Aufgabe 5 vorstellen (nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
+  ablaufK(false, "E-Mail „Betrag ändern?“ und Code-Ausschnitt: Welche Zeile müsste man ändern?", "EVA, Scanner in vier Schritten, Programm am Beamer mit Eingabe 350 starten, Stolperfallen zeigen.", "Aufgaben 1–6; 3 und 5 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5: nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
   "Vorab auf einem Schulrechner testen, ob nextDouble() Komma oder Punkt erwartet (hängt an der Ländereinstellung des Rechners). import vergessen. Falsches Dezimalzeichen bei der Eingabe (InputMismatchException). nextLine nach nextInt liest leere Zeile. int netto = sc.nextDouble()."));
 
 /* ===================== M05 ===================== */
@@ -411,7 +411,7 @@ W("12.1-E05", {
         ck("nextDouble\\s*\\(\\s*\\)", "Nettobetrag wird eingelesen", "Lesen Sie den Nettobetrag mit nextDouble() ein."),
         ck("new\\s+Rechnung\\s*\\([^)]*\\)[\\s\\S]*new\\s+Rechnung\\s*\\(", "zwei Rechnungen erzeugt", "Erzeugen Sie zwei Rechnungen mit new."),
         ck("\\.netto\\s*\\*\\s*1\\.19", "Brutto aus dem Objekt berechnet", "Brutto: r1.netto * 1.19")], { out: M05_OUT })],
-      hints: ["Kombinieren Sie das Scanner-Programm aus Stunde 4 mit dem Konstruktor.", "Für die Ausgabe: r1.nummer, r1.kunde, r1.netto."], solution: [code(M05_PROG, "Rechnung.java", M05_OUT)] }),
+      hints: ["Kombinieren Sie das Scanner-Programm aus Lerneinheit E04 mit dem Konstruktor.", "Für die Ausgabe: r1.nummer, r1.kunde, r1.netto."], solution: [code(M05_PROG, "Rechnung.java", M05_OUT)] }),
     T("A7", 7, "experte", "Ein zweiter Konstruktor (Überladen)", 7, { vh: [3], x: L("Manchmal ist der Betrag noch nicht klar. Schreiben Sie einen zweiten Konstruktor. Er bekommt nur Nummer und Kunde und setzt netto auf 0.0.", "Manchmal steht der Betrag einer Rechnung noch nicht fest. Ergänzen Sie einen zweiten Konstruktor, der nur Nummer und Kunde bekommt und netto auf 0.0 setzt.", "Überladen Sie den Konstruktor: Eine zweite Variante erhält nur Nummer und Kunde und initialisiert netto mit 0.0."), items: [
       opn("a", "a", "Ihr zweiter Konstruktor:"), opn("b", "b", "Woran erkennt Java, welcher Konstruktor gemeint ist?")],
       hints: ["Zwei Konstruktoren dürfen gleich heißen, wenn ihre Parameter verschieden sind. Das nennt man **Überladen**."], solution: [code("public Rechnung(int nummer, String kunde)\n{\n    this.nummer = nummer;\n    this.kunde = kunde;\n    this.netto = 0.0;\n    this.bezahlt = false;\n}"), p("b) An der Anzahl, der Reihenfolge und den Datentypen der Argumente (Signatur). Mehrere Konstruktoren mit verschiedenen Parameterlisten nennt man **überladen**.")] }),
@@ -425,6 +425,6 @@ W("12.1-E05", {
     mq("Wozu dient `this.netto = netto;`?", ["Der Parameter wird im Attribut gespeichert.", "netto wird verdoppelt.", "netto wird ausgegeben.", "Es ist ein Vergleich."], 0, "this.netto ist das Attribut.")],
   reflexion: { q: "Herr Brandt fragt: „Warum ist es mit dem Konstruktor sicherer als vorher?“ Antworten Sie ihm.", a: "Weil jede Rechnung schon beim Erzeugen alle Werte bekommt und automatisch als nicht bezahlt startet. Man kann nichts mehr vergessen." }
 }, LK("Die Lernenden implementieren den Konstruktor der Klasse Rechnung, notieren ihn im Klassendiagramm, erzeugen mehrere Objekte und schreiben das Testprogramm, das Herr Brandt bei der Abnahme nutzt.",
-  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Aufgabe 6 vorstellen, Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
+  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
   "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt."));
 console.log("Reihe 1 geschrieben.");

@@ -139,7 +139,7 @@ window.CONTENT["12.1-E03"] = {
      "t": "table",
      "head": [
       "",
-      "**Attribut** (Stunde 2)",
+      "**Attribut** (Lerneinheit E02)",
       "**lokale Variable** (heute in main)"
      ],
      "rows": [
@@ -169,8 +169,8 @@ window.CONTENT["12.1-E03"] = {
      "t": "box",
      "kind": "achtung",
      "x": {
-      "e": "In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Stunde 5. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
-      "s": "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Stunde 5). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
+      "e": "In `main` können Sie die Attribute noch nicht benutzen. Dafür braucht man ein Objekt. Das kommt in Lerneinheit E05. Darum gibt es heute in `main` eigene Variablen mit denselben Namen.",
+      "s": "In `main` können Sie die Attribute noch nicht benutzen, denn dafür braucht man ein Objekt (Lerneinheit E05). Deshalb arbeitet `main` heute mit eigenen lokalen Variablen, die zufällig genauso heißen. Schreiben Sie in main nur `System.out.println(netto);` ohne eigene Variable, meldet Java: „non-static variable netto cannot be referenced from a static context“.",
       "f": "Die statische Methode `main` kann ohne Objekt nicht auf Attribute zugreifen („non-static variable … cannot be referenced from a static context“). Die gleichnamigen lokalen Variablen in main sind eigenständige Speicherplätze."
      }
     }
