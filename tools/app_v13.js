@@ -278,7 +278,13 @@
     if (!window.SCORM || !SCORM.active() || !CFG.sheet || !D[CFG.sheet] || !ptOn()) return;
     var pct; try { pct = ptStand(CFG.sheet).pct; } catch (e) { return; }
     if (typeof pct !== "number" || pct === score13Last) return;
-    if (score13Last === null) { SCORM.set("cmi.core.score.min", "0"); SCORM.set("cmi.core.score.max", "100"); }
+    if (score13Last === null) {
+      // Wer das Paket nur öffnet, bekommt noch keine 0 im Bewertungsbuch (dort steht dann „–“).
+      var alt = SCORM.get("cmi.core.score.raw");
+      if (pct === 0 && (alt === "" || alt == null)) return;
+      if (alt !== "" && alt != null && +alt === pct) { score13Last = pct; return; }
+      SCORM.set("cmi.core.score.min", "0"); SCORM.set("cmi.core.score.max", "100");
+    }
     if (SCORM.set("cmi.core.score.raw", String(pct))) score13Last = pct;
   }
 

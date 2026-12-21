@@ -623,7 +623,7 @@
         var sel = val(id, k) || [];
         h += q + '<div class="bugs">' + it.lines.map(function (l, i) {
           return '<div class="bugline' + (sel.indexOf(i + 1) >= 0 ? " sel" : "") + '" data-act="bug" data-k="' + k + '" data-l="' + (i + 1) + '" role="button" tabindex="0"><span class="no">' + (i + 1) + "</span><span>" + hl(l) + "</span></div>"; }).join("") +
-          '</div>' + (/klicken/i.test(String(q).replace(/<[^>]*>/g, "")) ? "" : '<div class="tier-note">Klicken Sie die Zeilen mit Fehlern an.</div>'); // Version 13: Auftrag nicht doppelt
+          '</div>' + (/klicken/i.test(String(q).replace(/<[^>]*>/g, "") + " " + String(pick(t.x) || "")) ? "" : '<div class="tier-note">Klicken Sie die Zeilen mit Fehlern an.</div>'); // Version 13: Auftrag nicht doppelt (steht er schon in der Frage oder im Aufgabentext, entfällt er hier)
         break;
       case "mc":
         var mv = val(id, k), multi = it.a.length > 1;
@@ -1433,14 +1433,14 @@
     { re: /\bBegründen Sie\b/, op: "begründen", afb: "II–III", def: "Eine Aussage oder Entscheidung mit Argumenten stützen.", leicht: "Sagen Sie, warum Ihre Antwort richtig ist.", satz: ["…, denn …", "Der Grund ist, dass …"] },
     { re: /\bVergleichen Sie\b/, op: "vergleichen", afb: "II", def: "Gemeinsamkeiten und Unterschiede nach Kriterien herausarbeiten.", leicht: "Was ist gleich? Was ist anders?", satz: ["Gemeinsam ist …", "Im Unterschied zu … ", "Während …, …"] },
     { re: /\b(Beurteilen|Bewerten) Sie\b/, op: "beurteilen", afb: "III", def: "Zu einem Sachverhalt ein begründetes Urteil abgeben.", leicht: "Sagen Sie Ihre Meinung und den Grund dafür.", satz: ["Ich halte … für …, weil …", "Ein Vorteil ist …, ein Nachteil …"] },
-    { re: /\b(Prüfen|Überprüfen|Kontrollieren|Testen) Sie\b/, op: "prüfen", afb: "II–III", def: "Eine Aussage oder ein Ergebnis an Kriterien messen und das Ergebnis begründen.", leicht: "Schauen Sie genau nach: Stimmt es oder nicht? Warum?", satz: ["Die Aussage stimmt (nicht), weil …", "Ich habe getestet: …"] },
+    { re: /\b(Prüfen|Kontrollieren|Testen) Sie\b|Überprüfen Sie\b/, op: "prüfen", afb: "II–III", def: "Eine Aussage oder ein Ergebnis an Kriterien messen und das Ergebnis begründen.", leicht: "Schauen Sie genau nach: Stimmt es oder nicht? Warum?", satz: ["Die Aussage stimmt (nicht), weil …", "Ich habe getestet: …"] },
     { re: /\b(Finden|Markieren|Berichtigen|Korrigieren) Sie\b|\bFehler\b/, op: "Fehler finden", afb: "II", def: "Fehler lokalisieren, die Fehlerart benennen und richtigstellen.", leicht: "Suchen Sie die falsche Stelle und schreiben Sie sie richtig.", satz: ["In Zeile … fehlt …", "Richtig ist: …"] },
-    { re: /\b(Schreiben|Programmieren|Implementieren|Entwickeln|Ergänzen|Vervollständigen|Erweitern|Ändern) Sie\b/, op: "implementieren", afb: "II–III", def: "Eine Lösung selbstständig als Code (Java oder SQL) umsetzen und testen.", leicht: "Schreiben Sie den Code Schritt für Schritt. Testen Sie nach jedem Schritt.", satz: [] },
+    { re: /\b(Schreiben|Programmieren|Implementieren|Entwickeln|Ergänzen|Vervollständigen|Erweitern) Sie\b|Ändern Sie\b/, op: "implementieren", afb: "II–III", def: "Eine Lösung selbstständig als Code (Java oder SQL) umsetzen und testen.", leicht: "Schreiben Sie den Code Schritt für Schritt. Testen Sie nach jedem Schritt.", satz: [] },
     { re: /\b(Formulieren) Sie\b|\bAbfrage\b/, op: "formulieren (SQL)", afb: "II", def: "Eine SQL-Anweisung schreiben, die genau die verlangte Information liefert.", leicht: "Welche Spalten? Welche Tabelle? Welche Bedingung? Dann SELECT … FROM … WHERE …", satz: [] },
     { re: /\b(Zeichnen|Modellieren|Skizzieren) Sie\b|\bstellen Sie\b[^.]*\bdar\b|\bStellen Sie\b[^.]*\bdar\b/, op: "darstellen / modellieren", afb: "II", def: "Einen Sachverhalt in einer festgelegten Form, zum Beispiel als UML- oder ER-Diagramm, wiedergeben.", leicht: "Zeichnen Sie. Benutzen Sie die Formen aus dem Merke-Kasten.", satz: [] },
     { re: /\b(Berechnen|Ermitteln|Bestimmen) Sie\b/, op: "berechnen / ermitteln", afb: "I–II", def: "Ein Ergebnis von einem Ansatz aus gewinnen und den Weg nachvollziehbar darstellen.", leicht: "Schreiben Sie den Rechenweg auf, nicht nur das Ergebnis.", satz: ["Ich rechne: …", "Das Ergebnis ist …"] },
     { re: /\b(Ordnen) Sie\b[^.]*\bzu\b/, op: "zuordnen", afb: "I–II", def: "Elemente nach einem Kriterium einander zuordnen.", leicht: "Was gehört zusammen? Verbinden Sie.", satz: ["… gehört zu …"] },
-    { re: /\b(Überführen|Übersetzen|Leiten) Sie\b/, op: "überführen", afb: "II", def: "Eine Darstellung nach festen Regeln in eine andere umwandeln.", leicht: "Gehen Sie Regel für Regel vor.", satz: [] },
+    { re: /\bLeiten Sie\b|(Überführen|Übersetzen) Sie\b/, op: "überführen", afb: "II", def: "Eine Darstellung nach festen Regeln in eine andere umwandeln.", leicht: "Gehen Sie Regel für Regel vor.", satz: [] },
     { re: /\b(Führen) Sie\b[^.]*\baus\b|\bAusführen\b/, op: "ausführen", afb: "I", def: "Eine Anweisung am Rechner ausführen und das Ergebnis festhalten.", leicht: "Tippen Sie die Anweisung ein, starten Sie sie und schreiben Sie das Ergebnis auf.", satz: [] },
     { re: /\b(Unterscheiden|Analysieren|Untersuchen) Sie\b/, op: "analysieren", afb: "II", def: "Wichtige Bestandteile unter einer Fragestellung herausarbeiten.", leicht: "Schauen Sie sich die Teile einzeln an.", satz: ["Mir fällt auf, dass …"] },
     { re: /\b(Füllen|Tragen|Kreuzen) Sie\b|\bWertetabelle\b/, op: "ausfüllen / nachvollziehen", afb: "I–II", def: "Einen Ablauf Schritt für Schritt nachvollziehen und die Werte vollständig eintragen.", leicht: "Gehen Sie Zeile für Zeile vor. Tragen Sie nach jedem Schritt den neuen Wert ein.", satz: [] },
@@ -1448,16 +1448,53 @@
   ];
   var OP_ALLG = { op: "bearbeiten", afb: "", def: "", leicht: "Lesen Sie die Aufgabe zweimal. Markieren Sie, was gefragt ist. Antworten Sie Schritt für Schritt.", satz: [] };
   function taskText(t) { return [pick(t.title), pick(t.x)].concat((t.items || []).map(function (it) { return pick(it.q) || ""; })).join(" "); }
-  function opsOf(t) {
-    var tx = taskText(t), code = (t.items || []).some(function (it) { return it.type === "code" || it.type === "probe"; });
-    // Version 13: Bei Code-Aufgaben heißt „Testen Sie“ ausprobieren, nicht eine Aussage prüfen
-    return OPS.filter(function (o) { return o.re.test(tx); }).map(function (o) { return code && o.op === "prüfen" ? OP_TEST : o; }).slice(0, 2);
+  function opsOf(t, id) {
+    var tx = taskText(t), ty = {};
+    (t.items || []).forEach(function (it) { ty[it.type] = 1; });
+    var code = ty.code || ty.probe, bau = ty.dd || ty.parsons, java = !!id && id.indexOf("12.1") === 0;
+    var nurText = Object.keys(ty).every(function (k) { return k === "open" || k === "field"; });
+    // Version 13 (Befund 11): Die Sprachhilfe passt zur Art der Aufgabe, nicht nur zum Verb im Text.
+    // Beispiele: „Testen Sie“ bei Code heißt ausprobieren; „Ergänzen Sie“ heißt nur bei Code-Aufgaben „Code schreiben“;
+    // „Klicken Sie … an.“ ist kein „Nennen“; „Fangen Sie Fehler ab“ ist keine Fehlersuche; SQL-Hilfen nur im SQL-Teil.
+    var out = OPS.filter(function (o) { return o.re.test(tx); }).map(function (o) {
+      switch (o.op) {
+        case "nennen": return !ty.bugs && (/\b(Nennen|Notieren)\b/.test(tx) || !code && /\bGeben\b/.test(tx) || nurText) ? o : null;
+        case "erstellen / entscheiden": return ty.mc && !code && !bau ? OP_WAHL : o;
+        case "Fehler finden":
+          if (ty.bugs) return ty.open || ty.field ? OP_BUGS2 : OP_BUGS;
+          if (bau) return OP_BAUST;
+          return /\b(Finden|Markieren|Berichtigen|Korrigieren|Suchen) Sie\b/.test(tx) ? o : null;
+        case "prüfen": return code ? OP_TEST : o;
+        case "implementieren":
+          if (code || ty.sql) return o;
+          return ty.gaps ? OP_LUECKE : bau ? OP_BAUST : ty.predict ? OP_PRED : /\b(Ergänzen|Vervollständigen) Sie\b/.test(tx) ? OP_ERG : OP_TEXT;
+        case "formulieren (SQL)": return !java && (ty.sql || bau || /Abfrage|SQL|SELECT/.test(tx)) ? o : OP_TEXT;
+        case "ausfüllen / nachvollziehen":
+          if (ty.trace) return o;
+          if (ty.sql) return OPS.filter(function (x) { return x.op === "implementieren"; })[0];
+          return ty.gaps ? OP_LUECKE : bau ? OP_BAUST : ty.mc && /\bKreuzen Sie\b/.test(tx) ? OP_KREUZ : OP_EIN;
+        default: return o;
+      }
+    }).filter(Boolean);
+    if (ty.bugs && out.indexOf(OP_BUGS) < 0 && out.indexOf(OP_BUGS2) < 0) out.unshift(ty.open || ty.field ? OP_BUGS2 : OP_BUGS);
+    if (!out.length && code) out = OPS.filter(function (o) { return o.op === "implementieren"; });
+    return out.filter(function (o, i) { return out.indexOf(o) === i; }).slice(0, 2);
   }
+  var OP_BUGS = { op: "Fehler finden", afb: "II", def: "Fehler lokalisieren und die fehlerhaften Stellen kennzeichnen.", leicht: "Lesen Sie Zeile für Zeile. Klicken Sie jede Zeile an, in der ein Fehler steckt.", satz: [] };
+  var OP_BUGS2 = { op: "Fehler finden", afb: "II", def: "Fehler lokalisieren, die Fehlerart benennen und richtigstellen.", leicht: "Lesen Sie Zeile für Zeile. Klicken Sie die Zeilen mit Fehlern an. Schreiben Sie dann auf, wie sie richtig heißen.", satz: ["In Zeile … fehlt …", "Richtig ist: …"] };
+  var OP_KREUZ = { op: "auswählen", afb: "I", def: "Aus vorgegebenen Möglichkeiten die zutreffenden auswählen.", leicht: "Lesen Sie jeden Satz genau. Kreuzen Sie alles an, was stimmt.", satz: [] };
+  var OP_WAHL = { op: "auswählen", afb: "I–II", def: "Aus vorgegebenen Möglichkeiten begründet auswählen.", leicht: "Lesen Sie jede Möglichkeit genau. Wählen Sie dann aus.", satz: [] };
+  var OP_EIN = { op: "eintragen", afb: "I", def: "Ergebnisse vollständig und an der richtigen Stelle eintragen.", leicht: "Schreiben Sie jedes Ergebnis in das passende Feld.", satz: [] };
+  var OP_PRED = { op: "vorhersagen", afb: "II", def: "Die Ausgabe eines Programms durch genaues Nachvollziehen bestimmen.", leicht: "Gehen Sie das Programm Zeile für Zeile durch. Schreiben Sie jede Ausgabe in eine eigene Zeile.", satz: [] };
+  var OP_LUECKE = { op: "ergänzen", afb: "I–II", def: "Fehlende Teile eines vorgegebenen Codes passend einsetzen.", leicht: "Lesen Sie den Code. Was fehlt in jeder Lücke? Tragen Sie es ein.", satz: [] };
+  var OP_BAUST = { op: "ergänzen", afb: "I–II", def: "Vorgegebene Bausteine an die passende Stelle setzen.", leicht: "Ziehen Sie die Bausteine an die richtige Stelle. Lesen Sie danach alles noch einmal.", satz: [] };
+  var OP_ERG = { op: "ergänzen", afb: "I", def: "Fehlende Teile eines Textes oder einer Darstellung passend einsetzen.", leicht: "Lesen Sie genau. Was fehlt? Schreiben Sie es in das Feld.", satz: [] };
+  var OP_TEXT = { op: "formulieren", afb: "I–II", def: "Einen Sachverhalt in eigenen Worten schriftlich darstellen.", leicht: "Schreiben Sie kurze, ganze Sätze.", satz: [] };
   var OP_TEST = { op: "testen", afb: "II", def: "Ein Programm mit passenden Eingaben ausführen und vergleichen, ob das Ergebnis stimmt.", leicht: "Probieren Sie Ihr Programm aus: ▶ Ausführen. Kommt das Richtige heraus? Wenn nicht: Ändern Sie eine Stelle und probieren Sie noch einmal.", satz: [] };
   function termsFor(id, text) { var x = findTerms(text); return id && id.indexOf("12.1") === 0 ? x.filter(function (k) { return DB_TERMS.indexOf(k) < 0; }) : x; }
   function langAid(t, id) {
     if (S.p.s === 2 || t.plain) return "";
-    var ops = opsOf(t), terms = termsFor(id, stripCode(taskText(t))).slice(0, 6);
+    var ops = opsOf(t, id), terms = termsFor(id, stripCode(taskText(t))).slice(0, 6);
     if (!ops.length && S.p.s === 1) ops = [OP_ALLG];
     if (!ops.length && !terms.length) return '<div class="aid fachlich"><span class="aid-t">Fachsprache</span><div>Antworten Sie in ganzen Sätzen und verwenden Sie die Fachbegriffe aus dem Informationsteil.</div></div>';
     if (S.p.s === 1) {
@@ -6782,7 +6819,13 @@
     if (!window.SCORM || !SCORM.active() || !CFG.sheet || !D[CFG.sheet] || !ptOn()) return;
     var pct; try { pct = ptStand(CFG.sheet).pct; } catch (e) { return; }
     if (typeof pct !== "number" || pct === score13Last) return;
-    if (score13Last === null) { SCORM.set("cmi.core.score.min", "0"); SCORM.set("cmi.core.score.max", "100"); }
+    if (score13Last === null) {
+      // Wer das Paket nur öffnet, bekommt noch keine 0 im Bewertungsbuch (dort steht dann „–“).
+      var alt = SCORM.get("cmi.core.score.raw");
+      if (pct === 0 && (alt === "" || alt == null)) return;
+      if (alt !== "" && alt != null && +alt === pct) { score13Last = pct; return; }
+      SCORM.set("cmi.core.score.min", "0"); SCORM.set("cmi.core.score.max", "100");
+    }
     if (SCORM.set("cmi.core.score.raw", String(pct))) score13Last = pct;
   }
 
