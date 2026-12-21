@@ -139,6 +139,19 @@ window.CONTENT["12.1-E11"] = {
       "s": "Die Reihenfolge der Bedingungen ist entscheidend: Stünde `gewicht <= 31.5` oben, wäre diese Bedingung auch für 1 kg wahr – und jedes Päckchen kostete 12 Euro.",
       "f": "Die Reihenfolge der Bedingungen ist entscheidend: Stünde `gewicht <= 31.5` oben, wäre diese Bedingung auch für 1 kg wahr – und jedes Päckchen kostete 12 Euro."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Welcher Fall trifft zu?",
+     "files": [
+      {
+       "name": "Preis.java",
+       "code": "public class Preis\n{\n    public static void main(String[] args)\n    {\n        double gewicht = 12.0;\n        String art = \"E\";\n        double kosten;\n        if (gewicht <= 2)\n        {\n            kosten = 4.5;\n        }\n        else if (gewicht <= 10)\n        {\n            kosten = 7.5;\n        }\n        else if (gewicht <= 31.5)\n        {\n            kosten = 12.0;\n        }\n        else\n        {\n            kosten = 45.0;\n        }\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n            default:\n                break;\n        }\n        System.out.println(\"Kosten: \" + kosten + \" Euro\");\n    }\n}"
+      }
+     ],
+     "main": "Preis"
     }
    ]
   },

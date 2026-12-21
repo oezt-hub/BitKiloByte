@@ -113,6 +113,23 @@ window.CONTENT["12.1-E08"] = {
       "s": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl.",
       "f": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert mit Parameter und Rückgabewert?",
+     "files": [
+      {
+       "name": "BonusTest.java",
+       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        k1.gutschreiben(200);\n        double wert = k1.berechneWert();\n        System.out.println(\"Wert: \" + wert + \" Euro\");\n    }\n}"
+      },
+      {
+       "name": "Bonuskonto.java",
+       "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\n    public double berechneWert()\n    {\n        return punkte / 10.0;\n    }\n}"
+      }
+     ],
+     "main": "BonusTest"
     }
    ]
   },

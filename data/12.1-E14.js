@@ -176,6 +176,28 @@ window.CONTENT["12.1-E14"] = {
       "s": "Klassendiagramm = **wer** es gibt (Struktur). Sequenzdiagramm = **wer wann mit wem** redet (Ablauf).",
       "f": "Klassendiagramm = **wer** es gibt (Struktur). Sequenzdiagramm = **wer wann mit wem** redet (Ablauf)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Welche Methoden rufen sich gegenseitig auf?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, 8));\n        lager.hinzufuegen(new Artikel(2002, 3));\n        lager.auslagern(2002, 2);\n    }\n}"
+      },
+      {
+       "name": "Lager.java",
+       "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n        }\n        return null;\n    }\n\n    public void auslagern(int artikelnr, int menge)\n    {\n        Artikel a = suche(artikelnr);\n        if (a != null)\n        {\n            a.auslagern(menge);\n        }\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 60
     }
    ]
   }

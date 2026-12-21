@@ -224,6 +224,23 @@ window.CONTENT["12.1-E05"] = {
        "f": "Der Zugriff `r1.netto` ist nur innerhalb der Klasse zulässig (private); fremde Klassen benötigen dafür später Getter."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert bei new?",
+     "files": [
+      {
+       "name": "RechnungTest.java",
+       "code": "public class RechnungTest\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\n    }\n}"
+      },
+      {
+       "name": "Rechnung.java",
+       "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n\n    public Rechnung(int nummer, String kunde, double netto)\n    {\n        this.nummer = nummer;\n        this.kunde = kunde;\n        this.netto = netto;\n    }\n}"
+      }
+     ],
+     "main": "RechnungTest"
     }
    ]
   },

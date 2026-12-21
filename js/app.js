@@ -490,6 +490,14 @@
      sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
   var ANIMS = [], ANIM_T = {};
   function animFigure(id, b) {
+    // 21.12.2026: automatisch erzeugte Animationen (Java: Beispielprogramm wird Schritt für Schritt ausgeführt; SQL: Abfrage auf der Datenbank der Lerneinheit)
+    if (b.auto && !b.steps) {
+      try {
+        if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return ""; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
+        else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return ""; Object.assign(b, ta, { title: b.title || ta.title }); }
+        else return "";
+      } catch (e) { if (window.console) console.warn("Animation", e); return ""; }
+    }
     var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
     return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
   }
@@ -497,39 +505,49 @@
     var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
     var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + '</b><span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
     h += '<div class="an-stage">' + (b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
-    h += '<div class="an-cap" aria-live="polite">' + fmt(st.x) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + (st.xh || fmt(st.x)) + "</div>";
     h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
       '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
       '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
       '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
-    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + fmt(s.x) + "</li>"; }).join("") + "</ol></details>";
+    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
     return h;
   }
   function animJava(b, st, ps) {
     var h = '<div class="an-java"><div class="an-col">';
     b.files.forEach(function (f, fi) {
       h += '<div class="an-file' + (st.f === fi ? " act" : "") + '"><div class="ttl">' + esc(f.name) + "</div><pre>" + f.code.split("\n").map(function (l, li) {
-        return '<span class="an-ln' + (st.f === fi && st.l === li ? " on" : "") + '">' + (hl(l) || " ") + "</span>"; }).join("\n") + "</pre></div>";
+        return '<span class="an-ln' + (st.f === fi && st.l === li ? " on" : "") + '">' + (b.auto ? '<i class="an-nr">' + (li + 1) + "</i>" : "") + (hl(l) || " ") + "</span>"; }).join("\n") + "</pre></div>";
     });
     h += '</div><div class="an-col"><div class="an-objs"><div class="ttl">Objekte im Speicher</div>';
     var o = st.o || 0, po = ps ? ps.o || 0 : o;
-    if (!o) h += '<div class="an-empty">noch keine Objekte</div>';
+    if (st.objs) {
+      if (!st.objs.length) h += '<div class="an-empty">noch keine Objekte</div>';
+      st.objs.forEach(function (ob) {
+        h += '<div class="an-obj' + (ob.on ? " on" : "") + (ob.neu && ps ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
+          ob.attrs.map(function (a) { return '<div class="an-at' + (ob.ch.indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
+      });
+      o = 0;
+    } else if (!o) h += '<div class="an-empty">noch keine Objekte</div>';
     b.objs.slice(0, o).forEach(function (ob, i) {
       h += '<div class="an-obj' + (st.a === ob.name ? " on" : "") + (i >= po ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
         ob.attrs.map(function (a) { return '<div class="an-at' + (st.a === ob.name && (st.at || []).indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
     });
-    var out = st.out || 0, pout = ps ? ps.out || 0 : out;
-    h += '</div><div class="an-term"><div class="ttl">Ausgabe im Terminal</div><pre>' + b.outs.slice(0, out).map(function (x, i) { return '<span class="' + (i >= pout ? "neu" : "") + '">' + esc(x) + "</span>"; }).join("\n") + "</pre></div></div></div>";
+    var vh = "";
+    if (st.vars && st.fn) vh = '<div class="an-vars"><div class="ttl">Variablen in ' + esc(st.fn) + "</div>" + (st.vars.length ? st.vars.map(function (v) { return '<div class="an-at' + ((st.vch || []).indexOf(v[0]) >= 0 ? " on" : "") + '">' + esc(v[0]) + " = " + esc(v[1]) + "</div>"; }).join("") : '<div class="an-empty">keine</div>') + "</div>";
+    var out = st.outs ? st.outs.length : st.out || 0, pout = ps ? (ps.outs ? ps.outs.length : ps.out || 0) : out;
+    h += "</div>" + vh + '<div class="an-term"><div class="ttl">Ausgabe im Terminal</div><pre>' + (st.outs || b.outs).slice(0, out).map(function (x, i) { return '<span class="' + (i >= pout ? "neu" : "") + '">' + esc(x) + "</span>"; }).join("\n") + "</pre></div></div></div>";
     return h;
   }
   function animSql(b, st, ps) {
     var lines = b.sql.split("\n"), h = '<div class="an-sql"><pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>";
     if (st.clause) h += '<div class="an-clause"><span>Jetzt:</span> <code>' + hlSql(st.clause) + "</code></div>";
-    h += '<div class="an-tabs">' + b.tables.map(function (t) {
+    h += '<div class="an-tabs">' + (st.tables || b.tables).map(function (t) {
       var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
       return '<table class="an-tab"><caption>' + esc(t.name) + "</caption><tr>" + t.cols.map(function (c) { return "<th" + (c === kc ? ' class="key"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>" +
         t.rows.map(function (r, ri) { return '<tr class="' + (hlr.indexOf(ri) >= 0 ? "on" : "") + (dim.indexOf(ri) >= 0 ? " aus" : "") + '">' + r.map(function (v, ci) { return "<td" + (t.cols[ci] === kc ? ' class="key"' : "") + ">" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
     }).join("") + "</div>";
+    if (b.noRes) return h + "</div>";
     var n = st.res || 0, pn = ps ? ps.res || 0 : n;
     h += '<table class="an-tab an-res"><caption>Ergebnis</caption><tr>' + b.result.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
       (st.rows ? (n = st.rows.length, st.rows.map(function (r, i) { return '<tr class="' + ((st.neu || []).indexOf(i) >= 0 ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") || '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') :
@@ -1880,7 +1898,7 @@
     if (g) {
       var hv = cl.some(function (c) { return c.kw === "HAVING"; });
       if (!g.by) {
-        step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: [0], x: "**Zusammenfassen**: Alle " + rows.length + " Zeilen werden zu **einer** Ergebniszeile. Die Funktion im SELECT rechnet über alle: " + code(res.columns.join(", ") + " = " + (res.rows[0] || []).map(F).join(", ")) + "." });
+        step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: [0], x: "**Zusammenfassen**: Alle " + rows.length + " Zeilen werden zu **einer** Ergebniszeile. Die Funktion im SELECT rechnet über alle: " + code(res.columns.map(function (c, i) { return c + " = " + F((res.rows[0] || [])[i]); }).join(", ")) + "." });
       } else {
         var shown = [], gs = g.groups;
         gs.slice(0, 4).forEach(function (grp, gi) {
@@ -1904,6 +1922,38 @@
     var last = steps[steps.length - 1]; last.x += " **Fertig.**";
     steps.forEach(function (s) { if (!s.rows) s.rows = []; });
     return { t: "anim", kind: "sql", title: "Ihre Abfrage Schritt für Schritt", sql: src.trim(), tables: tabs, result: { cols: res.columns, rows: [] }, steps: steps, live: true };
+  }
+  // 21.12.2026: Änderungen an Tabellen (CREATE, INSERT, UPDATE, DELETE) als Schritt-Animation
+  function sqlSeqAnim(db, stmts, title) {
+    var F = MS.fmt, steps = [];
+    function snap(name) { var t = db.tables[name.toLowerCase()]; if (!t) return null; return { name: t.name, cols: t.cols.map(function (c) { return c.name; }), rows: t.rows.map(function (r) { return r.map(F); }) }; }
+    function key(r) { return JSON.stringify(r); }
+    stmts.forEach(function (sq) {
+      var m = /^\s*(CREATE\s+TABLE|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+(\w+)/i.exec(sq); if (!m) { db.exec(sq); return; }
+      var kind = m[1].toUpperCase().replace(/\s+/g, " "), tn = m[2], before = snap(tn);
+      db.exec(sq);
+      var after = snap(tn), cl = sq.replace(/\s+/g, " ").trim(), one = function (n) { return n === 1 ? "eine Zeile" : n + " Zeilen"; };
+      if (kind === "CREATE TABLE") { steps.push({ clause: cl, tables: [after], x: "**CREATE TABLE** legt die leere Tabelle **" + after.name + "** an. Sie hat die Spalten " + after.cols.map(function (c) { return "`" + c + "`"; }).join(", ") + ", aber noch keine Zeile." }); return; }
+      var bk = before.rows.map(key), ak = after.rows.map(key);
+      if (kind === "INSERT INTO") {
+        var nw = []; ak.forEach(function (k, i) { if (bk.indexOf(k) < 0) nw.push(i); });
+        var h = {}; h[after.name] = nw; steps.push({ clause: cl, tables: [after], hl: h, x: "**INSERT INTO** fügt " + one(nw.length) + " in **" + after.name + "** ein. Die Tabelle hat jetzt " + one(after.rows.length) + "." });
+      } else if (kind === "UPDATE") {
+        var ch = []; before.rows.forEach(function (r, i) { if (after.rows[i] && key(after.rows[i]) !== key(r)) ch.push(i); });
+        var h1 = {}; h1[before.name] = ch;
+        steps.push({ clause: cl, tables: [before], hl: h1, x: "**UPDATE … WHERE** sucht zuerst die passenden Zeilen: " + one(ch.length) + "." });
+        var cols = []; ch.forEach(function (i) { before.rows[i].forEach(function (v, c) { if (after.rows[i][c] !== v && cols.indexOf(c) < 0) cols.push(c); }); });
+        steps.push({ clause: cl, tables: [after], hl: h1, k: cols.length === 1 ? (function () { var k = {}; k[after.name] = after.cols[cols[0]]; return k; })() : null, x: "**SET** ändert dort " + cols.map(function (c) { return "`" + after.cols[c] + "`"; }).join(", ") + (ch.length === 1 && cols.length === 1 ? ": vorher " + before.rows[ch[0]][cols[0]] + ", jetzt " + after.rows[ch[0]][cols[0]] + "." : ".") + " Alle anderen Zeilen bleiben, wie sie sind." });
+      } else if (kind === "DELETE FROM") {
+        var gone = []; bk.forEach(function (k, i) { if (ak.indexOf(k) < 0) gone.push(i); });
+        var h2 = {}; h2[before.name] = gone;
+        steps.push({ clause: cl, tables: [before], hl: h2, x: "**DELETE … WHERE** sucht die passenden Zeilen: " + one(gone.length) + "." });
+        steps.push({ clause: cl, tables: [after], x: "Die Zeile" + (gone.length === 1 ? " ist" : "n sind") + " gelöscht. **" + after.name + "** hat jetzt " + one(after.rows.length) + ". Ohne WHERE wären alle Zeilen weg!" });
+      }
+    });
+    if (!steps.length) return null;
+    steps[steps.length - 1].x += " **Fertig.**";
+    return { t: "anim", kind: "sql", title: title || "Schritt für Schritt", sql: stmts.join(";\n\n") + ";", tables: [], result: { cols: [], rows: [] }, noRes: true, steps: steps };
   }
   ACT.sqlstep = function (el) {
     var item = el.closest(".item"), box = item.querySelector(".sqlstep");

@@ -84,6 +84,28 @@ window.CONTENT["12.1-E16"] = {
       "s": "**Lineare Suche:** jedes Element der Reihe nach prüfen. Bei einem Treffer wird es zurückgegeben, sonst nach der Schleife `null`.",
       "f": "**Lineare Suche:** jedes Element der Reihe nach prüfen. Bei einem Treffer wird es zurückgegeben, sonst nach der Schleife `null`."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie findet suche() den Artikel?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, 8));\n        lager.hinzufuegen(new Artikel(2002, 3));\n        lager.hinzufuegen(new Artikel(2003, 40));\n        Artikel gefunden = lager.suche(2002);\n    }\n}"
+      },
+      {
+       "name": "Lager.java",
+       "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n        }\n        return null;\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 60
     }
    ]
   },

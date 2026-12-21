@@ -178,6 +178,27 @@ window.CONTENT["12.1-E12"] = {
       "s": "Kommazahlen tippen Sie im Terminal mit Komma ein (2,5), wie auf deutschen Rechnern üblich. Ganze Zahlen wie 3 funktionieren immer.",
       "f": "Kommazahlen tippen Sie im Terminal mit Komma ein (2,5), wie auf deutschen Rechnern üblich. Ganze Zahlen wie 3 funktionieren immer."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie oft läuft die Schleife?",
+     "files": [
+      {
+       "name": "Menue.java",
+       "code": "import java.util.Scanner;\n\npublic class Menue\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int wahl;\n        do\n        {\n            System.out.println(\"1 = Sendung, 0 = Ende\");\n            wahl = sc.nextInt();\n            if (wahl == 1)\n            {\n                System.out.println(\"Gewicht in kg:\");\n                double gewicht = sc.nextDouble();\n                while (gewicht <= 0)\n                {\n                    System.out.println(\"Bitte über 0:\");\n                    gewicht = sc.nextDouble();\n                }\n                System.out.println(\"Gewicht: \" + gewicht + \" kg\");\n            }\n        }\n        while (wahl != 0);\n        System.out.println(\"Ende\");\n    }\n}"
+      }
+     ],
+     "main": "Menue",
+     "input": [
+      "1",
+      "0",
+      "3",
+      "0"
+     ],
+     "max": 45,
+     "intro": "Im Beispiel tippt jemand nacheinander **1**, **0** (falsches Gewicht), **3** und **0** (Ende)."
     }
    ]
   },

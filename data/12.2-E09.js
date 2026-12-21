@@ -148,6 +148,13 @@ window.CONTENT["12.2-E09"] = {
       "s": "Texte und Datumswerte stehen in einfachen Anführungszeichen, Zahlen nicht.",
       "f": "Texte und Datumswerte stehen in einfachen Anführungszeichen, Zahlen nicht."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was macht WHERE?",
+     "sql": "SELECT titel, kosten\nFROM kurs\nWHERE kosten > 150"
     }
    ]
   },

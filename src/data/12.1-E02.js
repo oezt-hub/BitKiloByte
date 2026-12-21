@@ -195,6 +195,24 @@ window.CONTENT["12.1-E02"] = {
      "t": "box",
      "kind": "tipp",
      "x": "In ByteBach: Nach **▶ Ausführen** erscheint unter dem Code jedes Objekt als Karte, die **Objektansicht**. Dort sehen Sie jedes Attribut mit seinem Wert, auch die Startwerte."
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was steht in einem neuen Objekt?",
+     "files": [
+      {
+       "name": "RechnungTest.java",
+       "code": "public class RechnungTest\n{\n    public static void main(String[] args)\n    {\n        Rechnung r = new Rechnung();\n        System.out.println(\"Objekt erzeugt\");\n    }\n}"
+      },
+      {
+       "name": "Rechnung.java",
+       "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n    private boolean bezahlt;\n}"
+      }
+     ],
+     "main": "RechnungTest",
+     "intro": "Die Klasse hat noch keinen Konstruktor. Trotzdem lässt sich ein Objekt erzeugen. Achten Sie auf die **Startwerte** der Attribute."
     }
    ]
   }

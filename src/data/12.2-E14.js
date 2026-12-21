@@ -116,6 +116,13 @@ window.CONTENT["12.2-E14"] = {
       "s": "Die Reihenfolge der Tabellen ist entscheidend: Die Tabelle, deren Zeilen vollständig erhalten bleiben sollen, steht links – also nach FROM.",
       "f": "Die Reihenfolge der Tabellen ist entscheidend: Die Tabelle, deren Zeilen vollständig erhalten bleiben sollen, steht links – also nach FROM."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was macht LEFT JOIN anders?",
+     "sql": "SELECT kunde.firma, ticket.ticketnr\nFROM kunde\nLEFT JOIN ticket ON kunde.kundennr = ticket.kundennr"
     }
    ]
   },

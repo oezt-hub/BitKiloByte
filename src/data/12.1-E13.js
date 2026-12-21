@@ -221,6 +221,28 @@ window.CONTENT["12.1-E13"] = {
       "s": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *).",
       "f": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie kennt der Artikel seinen Lieferanten?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l = new Lieferant(72, \"Printwerk AG\");\n        Artikel a2 = new Artikel(2002, \"Etikettendrucker\", l);\n        Artikel a3 = new Artikel(2003, \"Thermorollen\", l);\n        a2.anzeigen();\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.lieferant = lieferant;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(bezeichnung + \" von \" + lieferant.getFirma());\n    }\n}"
+      },
+      {
+       "name": "Lieferant.java",
+       "code": "public class Lieferant\n{\n    private int nr;\n    private String firma;\n\n    public Lieferant(int nr, String firma)\n    {\n        this.nr = nr;\n        this.firma = firma;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 45
     }
    ]
   },

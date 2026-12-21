@@ -109,6 +109,27 @@ window.CONTENT["12.1-E17"] = {
        "f": "Geerbte Methoden sind ohne Neuimplementierung verfügbar."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert bei super(…)?",
+     "files": [
+      {
+       "name": "KundenTest.java",
+       "code": "public class KundenTest\n{\n    public static void main(String[] args)\n    {\n        Firmenkunde f = new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\");\n        f.anzeigen();\n    }\n}"
+      },
+      {
+       "name": "Kunde.java",
+       "code": "public class Kunde\n{\n    protected int kundennr;\n    protected String name;\n    protected String ort;\n\n    public Kunde(int kundennr, String name, String ort)\n    {\n        this.kundennr = kundennr;\n        this.name = name;\n        this.ort = ort;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kundennr + \" \" + name + \", \" + ort);\n    }\n}"
+      },
+      {
+       "name": "Firmenkunde.java",
+       "code": "public class Firmenkunde extends Kunde\n{\n    private String ustId;\n\n    public Firmenkunde(int kundennr, String name, String ort, String ustId)\n    {\n        super(kundennr, name, ort);\n        this.ustId = ustId;\n    }\n}"
+      }
+     ],
+     "main": "KundenTest"
     }
    ]
   },

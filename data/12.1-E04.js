@@ -157,6 +157,23 @@ window.CONTENT["12.1-E04"] = {
       "s": "Die Scanner-Zeilen müssen Sie nicht auswendig können. Sie sollen aber erklären können, was jede Zeile tut.",
       "f": "Die Scanner-Anweisungen müssen nicht auswendig gelernt, aber erläutert werden können."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert bei der Eingabe?",
+     "files": [
+      {
+       "name": "Eingabe.java",
+       "code": "import java.util.Scanner;\n\npublic class Eingabe\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Nettobetrag in Euro:\");\n        double netto = sc.nextDouble();\n        double brutto = Math.round(netto * 1.19 * 100) / 100.0;\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}"
+      }
+     ],
+     "main": "Eingabe",
+     "input": [
+      "250"
+     ],
+     "intro": "Im Beispiel tippt jemand **250** ein."
     }
    ]
   },

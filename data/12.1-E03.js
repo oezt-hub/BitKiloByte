@@ -189,6 +189,19 @@ window.CONTENT["12.1-E03"] = {
      "t": "box",
      "kind": "tipp",
      "x": "In ByteBach starten: Klicken Sie auf **▶ Ausführen**. ByteBach startet immer die Methode main. Die Ausgabe erscheint im Terminal unter dem Code."
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert in main()?",
+     "files": [
+      {
+       "name": "Anzeige.java",
+       "code": "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        String kunde = \"Bäckerei Schmitz\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung an \" + kunde);\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}"
+      }
+     ],
+     "main": "Anzeige"
     }
    ]
   },

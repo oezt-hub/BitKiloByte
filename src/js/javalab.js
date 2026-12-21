@@ -533,11 +533,14 @@
       var s = { frame: top, depth: st.length, fn: top ? top.name : "", cls: top ? top.cls : "", ctor: !!(top && (top.name === top.cls || top.name === "<init>")), vars: {}, flds: {}, objs: [], names: [],
         out: (this.root.querySelector(".jl-out") || { textContent: "" }).textContent, pos: top ? this.mapLine(top.file, top.line) : null, selfName: "" };
       if (top) run.vars(st.length - 1).forEach(function (v) { s.vars[v.name] = J.show(m, v.v, v.t); });
+      s.selfF = {}; if (top && top.self) J.fieldsOf(m, top.self).forEach(function (f) { s.selfF[f.name] = J.show(m, f.v, f.t); });
       var mo = this.memObjs(m); s.objs = mo.objs; s.names = mo.names;
       mo.objs.forEach(function (o, i) { J.fieldsOf(m, o).forEach(function (f) { s.flds[i + "|" + f.name] = { o: o, f: f.name, v: J.show(m, f.v, f.t) }; }); });
       if (top && top.self) { var i = mo.objs.indexOf(top.self); s.selfName = i >= 0 ? mo.names[i] : ""; }
       s.text = this.lineText(s.pos);
       var cf = st.length > 1 ? st[st.length - 2] : null; s.callLine = cf ? this.mapLine(cf.file, cf.line).line : 0;
+      s.superCall = !!(cf && top && top.self && cf.self === top.self && s.ctor && (cf.name === cf.cls || cf.name === "<init>"));
+      s.selfCls = top && top.self ? top.self.cls : "";
       return s;
     },
     // Wie heißt ein Objekt aus Sicht von main? (nicht „this“)
@@ -557,10 +560,12 @@
         if (swap) L.push("<b>" + (a.ctor ? "Der Konstruktor ist fertig." : "Die Methode " + q(a.fn + "()") + " ist fertig.") + "</b>");
         if (b.depth > a.depth || swap) {
           if (b.callLine) ln = "Zeile " + b.callLine; else if (swap) ln = "";
-          if (b.ctor) L.push("<b>" + (ln ? ln + ": " : "") + "Ein neues Objekt der Klasse " + esc(b.cls) + " entsteht.</b> Java führt jetzt den Konstruktor aus.");
+          if (b.ctor && b.superCall) L.push("<b>" + (ln ? ln + ": " : "") + "super(…) ruft den Konstruktor der Oberklasse " + esc(b.cls) + " auf.</b> Er füllt die geerbten Attribute desselben Objekts.");
+          else if (b.ctor) L.push("<b>" + (ln ? ln + ": " : "") + "Ein neues Objekt der Klasse " + esc(b.cls) + " entsteht.</b> Java führt jetzt den Konstruktor aus.");
           else {
             var on = b.selfName && b.selfName !== "this" && b.selfName.charAt(0) !== "(" ? b.selfName : "";
-            L.push("<b>" + (ln ? ln + ": " : "") + "Java springt in die Methode " + q(b.fn + "()") + (on ? " von " + q(on) : "") + ".</b>");
+            L.push("<b>" + (ln ? ln + ": " : "") + "Java springt in die Methode " + q(b.fn + "()") + (on ? " von " + q(on) + (b.selfCls ? " (Klasse " + esc(b.selfCls) + ")" : "") : "") + ".</b>" +
+              (b.selfCls && b.cls && b.selfCls !== b.cls ? " Die Methode steht nicht in " + esc(b.selfCls) + ", sie ist von der Oberklasse " + esc(b.cls) + " geerbt." : ""));
           }
           var ps = Object.keys(b.vars).map(function (k) { return q(k + " = " + b.vars[k]); });
           if (ps.length) L.push("Die Parameter bekommen ihre Werte: " + ps.join(", ") + ".");
@@ -575,17 +580,28 @@
           var bt = (b.text || "").trim(), cond = null, cl = 0, lines = [];
           if (a.pos && b.pos && a.pos.file === b.pos.file && b.pos.line > a.pos.line) {
             lines = (self.files.filter(function (x) { return x.name === a.pos.file; })[0] || { code: "" }).code.split("\n");
-            for (var li = a.pos.line; li < b.pos.line; li++) { var cm = /^\s*(}\s*)?(if|else\s+if|while|for)\b/.exec(lines[li - 1] || ""); if (cm) { cond = cm; cl = li; } }
+            for (var li = a.pos.line; li < b.pos.line && !cond; li++) { var cm = /^\s*(}\s*)?(if|else\s+if|while|for)\b/.exec(lines[li - 1] || ""); if (cm) { cond = cm; cl = li; } }
           }
           if (cond) {
             ln = "Zeile " + cl;
             var gap = lines.slice(cl, b.pos.line - 1).every(function (x) { return /^\s*(\{\s*)?$/.test(x); });
+            var hasElse = lines.slice(cl, b.pos.line - 1).some(function (x) { return /^\s*(}\s*)?else\b(?!\s+if)/.test(x); });
+            // Bedingung mit eingesetzten Werten zeigen, z. B. anzahl <= punkte → 300 <= 120
+            var dw = /\)\s*;\s*$/.test(lines[cl - 1] || ""), ct = (lines[cl - 1] || "").replace(/^[^(]*\(/, "").replace(/\)\s*[{;]?\s*$/, "");
+            if (/^(for)\b/.test((lines[cl - 1] || "").trim())) ct = (ct.split(";")[1] || "").trim();
+            var mp = Object.assign({}, a.selfF || {}, a.vars), sub = ct.replace(/\b[A-Za-z_]\w*\b(?!\s*\()/g, function (w) { return Object.prototype.hasOwnProperty.call(mp, w) ? mp[w] : w; });
+            var open = sub.replace(/"[^"]*"/g, "").match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) || [];
+            open = open.filter(function (w) { return !/^(true|false|null|length|equals)$/.test(w) && ct.indexOf(w) >= 0; });
+            var withVals = ct && sub !== ct && !open.length ? " " + q(ct.trim()) + " → " + q(sub.trim()) + "." : "";
+            if (dw) gap = false;
             var loop = cond[2] !== "if" && cond[2] !== "else if" && !/^else\s+if/.test(cond[2]);
-            if (b.pos.line > a.pos.line && gap) L.push("<b>" + ln + ": Die Bedingung ist wahr.</b> " + (loop ? "Die Schleife läuft (noch einmal) durch." : "Java führt den Block darunter aus."));
-            else if (b.pos.line > a.pos.line) L.push("<b>" + ln + ": Die Bedingung ist falsch.</b> " + (loop ? "Die Schleife ist zu Ende, Java macht danach weiter." : "Java überspringt den Block."));
+            if (b.pos.line > a.pos.line && gap) L.push("<b>" + ln + ": Die Bedingung ist wahr.</b>" + withVals + " " + (loop ? "Die Schleife läuft (noch einmal) durch." : "Java führt den Block darunter aus."));
+            else if (b.pos.line > a.pos.line) L.push("<b>" + ln + ": Die Bedingung ist falsch.</b>" + withVals + " " + (loop ? "Die Schleife ist zu Ende, Java macht danach weiter." : hasElse ? "Java springt in den else-Teil." : "Java überspringt den Block."));
           } else if (a.pos && b.pos && a.pos.file === b.pos.file && b.pos.line < a.pos.line && /^(while|for)\b/.test(bt)) {
             L.push("<b>Ende des Schleifenblocks:</b> Java springt zurück zum Schleifenkopf und prüft die Bedingung erneut.");
           }
+          if (!cond && a.pos && b.pos && a.pos.file === b.pos.file && b.pos.line > a.pos.line + 1 && /^\s*(}\s*)?catch\b/m.test((self.files.filter(function (x) { return x.name === a.pos.file; })[0] || { code: "" }).code.split("\n").slice(a.pos.line, b.pos.line).join("\n")))
+            L.push("<b>" + ln + ": Hier ist ein Fehler passiert (eine Ausnahme).</b> Java springt sofort in den catch-Block.");
           if (nv.length) L.push((L.length ? "" : "<b>" + ln + ":</b> ") + "Neue Variable: " + nv.join(", ") + ".");
           cv.forEach(function (x) { L.push((L.length ? "" : "<b>" + ln + ":</b> ") + x + "."); });
         }
@@ -1071,6 +1087,53 @@
   window.JLAB = {
     mount: function (el, opts) { var lab = new Lab(el, opts || {}); el.__jlab = lab; return lab; },
     hl: hl, mask: mask, removeMethod: removeMethod, members: members, mergeClass: mergeClass, reindent: reindent, splitClasses: splitClasses, methodNames: methodNames, mergeInto: mergeInto, replaceInPlace: replaceInPlace, hostFor: hostFor,
+    // 21.12.2026: Ein Beispielprogramm ohne sichtbare Oberfläche Schritt für Schritt ausführen und jeden Halt festhalten.
+    // Ergebnis passt zur Schritt-Animation (kind "java"): files, steps [{ f, l, xh, objs, outs }]
+    trace: function (files, main, max) {
+      var div = document.createElement("div"), lab = new Lab(div, { files: files.map(function (f) { return { name: f.name, code: f.code, ro: true }; }), main: main, bench: false, objView: false });
+      var carry = "", steps = [], m, guard = 0, inp = (arguments[3] || []).slice(); max = max || 60;
+      lab.start(true);
+      while (lab.run && guard++ < 400 && steps.length < max) {
+        if (lab.run.state === "input" && inp.length) { div.querySelector(".jl-in").value = inp.shift(); lab.newStep = true; lab.a_send(); continue; }
+        if (lab.run.state === "input" || lab.run.state === "dialog") break;
+        m = lab.run.m; var top = m.stack[m.stack.length - 1]; if (!top) { lab.step("into"); continue; }
+        var pos = lab.mapLine(top.file, top.line), fi = -1;
+        files.forEach(function (f, i) { if (f.name === pos.file) fi = i; });
+        // Halt auf dem Methodenkopf überspringen: Die Erklärung „springt in …“ wandert zum ersten Befehl der Methode
+        var lt = lab.lineText(pos).trim();
+        if (/\)\s*\{?\s*$/.test(lt) && !/;/.test(lt) && !/^(}\s*)?(if|else|while|for|switch|catch|do)\b/.test(lt) && /^(public|private|protected|static|abstract|final|\w)/.test(lt) && steps.length) {
+          carry = (carry || "") + lab.capHtml.replace(/<p><span class="jl-nx">[\s\S]*?<\/span><\/p>/g, "");
+          lab.step("into"); continue;
+        }
+        if (carry) { lab.capHtml = carry + lab.capHtml.replace(/<p><b>Zeile \d+ ist ausgeführt\.<\/b><\/p>/, ""); carry = ""; }
+        var mo = lab.memObjs(m), old = steps.length ? steps[steps.length - 1].objs : [];
+        var val = function (v, t) {
+          if (v && typeof v === "object" && !J.isS(v)) {
+            var k = mo.objs.indexOf(v); if (k >= 0) return "→ " + mo.names[k];
+            if (v.cls === "ArrayList" && v.list) return "[" + v.list.map(function (x) { return val(x, ""); }).join(", ") + "]";
+            if (v.arr && v.a.length <= 12) return "{" + v.a.map(function (x) { return val(x, v.t.slice(0, -2)); }).join(", ") + "}";
+          }
+          return J.show(m, v, t);
+        };
+        var vars = top.name === "<clinit>" ? [] : lab.run.vars(m.stack.length - 1).map(function (v) { return [v.name, val(v.v, v.t)]; });
+        var pv = steps.length ? steps[steps.length - 1] : null;
+        var objs = mo.objs.map(function (o, i) {
+          var at = J.fieldsOf(m, o).map(function (f) { return [f.name, val(f.v, f.t)]; });
+          var prev = old.filter(function (x) { return x.ref === o; })[0];
+          return { ref: o, name: mo.names[i], cls: o.cls, attrs: at, on: top.self === o, neu: !prev, ch: prev ? at.filter(function (a, k) { return !prev.attrs[k] || prev.attrs[k][1] !== a[1]; }).map(function (a) { return a[0]; }) : [] };
+        });
+        var outs = (div.querySelector(".jl-out").textContent || "").split("\n").filter(function (x) { return x && x.indexOf("▶ ") !== 0 && x.indexOf("✓ ") !== 0; });
+        var fn = top.cls === top.name || top.name === "<init>" ? "Konstruktor " + top.cls : top.name + "()";
+        if (fi >= 0) steps.push({ f: fi, l: pos.line - 1, xh: lab.capHtml.replace(/ Mit ↘ Hinein sehen Sie, was darin passiert\./g, ""), objs: objs, outs: outs, fn: fn, vars: vars,
+          vch: pv && pv.fn === fn ? vars.filter(function (v) { var o = pv.vars.filter(function (x) { return x[0] === v[0]; })[0]; return !o || o[1] !== v[1]; }).map(function (v) { return v[0]; }) : [] });
+        lab.step("into");
+      }
+      var outsEnd = (div.querySelector(".jl-out").textContent || "").split("\n").filter(function (x) { return x && x.indexOf("▶ ") !== 0 && x.indexOf("✓ ") !== 0; });
+      if (lab.run) lab.a_stop(true);
+      else if (steps.length) { var L = steps[steps.length - 1]; steps.push({ f: L.f, l: -1, xh: "<p><b>Das Programm ist fertig.</b></p>", objs: L.objs.map(function (o) { return Object.assign({}, o, { on: false, neu: false, ch: [] }); }), outs: outsEnd }); }
+      steps.forEach(function (s) { s.objs.forEach(function (o) { delete o.ref; }); if (!s.vars) { s.vars = []; s.vch = []; } });
+      return { steps: steps };
+    },
     // ohne Oberfläche übersetzen (z. B. um zu prüfen, ob ein Beispiel lauffähig ist)
     compileFiles: function (files) {
       var o = { files: files.map(function (f) { return { name: f.name, code: f.code || "", wrap: f.wrap || null }; }) };

@@ -136,6 +136,13 @@ window.CONTENT["12.2-E11"] = {
       "s": "Die Spalte steht in Klammern direkt hinter dem Funktionsnamen: SUM(dauer_min). SUM und AVG rechnen nur mit Zahlen.",
       "f": "Die Spalte steht in Klammern direkt hinter dem Funktionsnamen: SUM(dauer_min). SUM und AVG rechnen nur mit Zahlen."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Wie rechnen COUNT und SUM?",
+     "sql": "SELECT COUNT(*) AS anzahl, SUM(dauer_min) AS minuten\nFROM ticket\nWHERE status = 'erledigt'"
     }
    ]
   },

@@ -183,6 +183,32 @@ window.CONTENT["12.1-E18"] = {
       "s": "Derselbe Aufruf `k.berechnePreis(680.0)` liefert je nach Objekt einen anderen Preis – das Objekt entscheidet, welche Version von `berechneRabattProzent()` läuft. Das nennt man **Polymorphie** (Vielgestaltigkeit).",
       "f": "Polymorphie: Ein Aufruf über eine Oberklassenreferenz führt die Implementierung der tatsächlichen Klasse des Objekts aus (dynamische Bindung)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Welche Methode wird aufgerufen?",
+     "files": [
+      {
+       "name": "KundenTest.java",
+       "code": "import java.util.ArrayList;\n\npublic class KundenTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(\"Café Morgenrot\"));\n        kunden.add(new Privatkunde(\"Lena Hoffmann\"));\n        for (Kunde k : kunden)\n        {\n            System.out.println(k.getName() + \": \" + k.berechneRabattProzent() + \" %\");\n        }\n    }\n}"
+      },
+      {
+       "name": "Kunde.java",
+       "code": "public abstract class Kunde\n{\n    protected String name;\n\n    public Kunde(String name)\n    {\n        this.name = name;\n    }\n\n    public String getName()\n    {\n        return name;\n    }\n\n    public abstract double berechneRabattProzent();\n}"
+      },
+      {
+       "name": "Firmenkunde.java",
+       "code": "public class Firmenkunde extends Kunde\n{\n    public Firmenkunde(String name)\n    {\n        super(name);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        return 3;\n    }\n}"
+      },
+      {
+       "name": "Privatkunde.java",
+       "code": "public class Privatkunde extends Kunde\n{\n    public Privatkunde(String name)\n    {\n        super(name);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        return 5;\n    }\n}"
+      }
+     ],
+     "main": "KundenTest",
+     "max": 50
     }
    ]
   }

@@ -106,6 +106,19 @@ window.CONTENT["12.1-E12b"] = {
       }
      ],
      "title": "druckeEtiketten(anzahl)"
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie zählt die for-Schleife?",
+     "files": [
+      {
+       "name": "Etiketten.java",
+       "code": "public class Etiketten\n{\n    public static void main(String[] args)\n    {\n        int anzahl = 3;\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl);\n        }\n        System.out.println(\"Fertig\");\n    }\n}"
+      }
+     ],
+     "main": "Etiketten"
     }
    ]
   },

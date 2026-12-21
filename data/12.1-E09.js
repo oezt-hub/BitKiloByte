@@ -211,6 +211,23 @@ window.CONTENT["12.1-E09"] = {
       "+ einloesen(anzahl : int) : void"
      ],
      "cap": "Die fertige Klasse Bonuskonto"
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert, wenn zu viele Punkte eingelöst werden?",
+     "files": [
+      {
+       "name": "BonusTest.java",
+       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\n        k3.einloesen(300);\n        k3.einloesen(100);\n    }\n}"
+      },
+      {
+       "name": "Bonuskonto.java",
+       "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Nicht genug Punkte.\");\n        }\n    }\n}"
+      }
+     ],
+     "main": "BonusTest"
     }
    ]
   }

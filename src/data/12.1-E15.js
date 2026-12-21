@@ -108,6 +108,24 @@ window.CONTENT["12.1-E15"] = {
       "s": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`.",
       "f": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert in der Liste?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "import java.util.ArrayList;\n\npublic class LagerTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Artikel> liste = new ArrayList<Artikel>();\n        liste.add(new Artikel(2001, 8));\n        liste.add(new Artikel(2002, 3));\n        int summe = 0;\n        for (Artikel a : liste)\n        {\n            summe = summe + a.getBestand();\n        }\n        System.out.println(\"Gesamtbestand: \" + summe);\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 50
     }
    ]
   },

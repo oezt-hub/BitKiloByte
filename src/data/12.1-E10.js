@@ -209,6 +209,24 @@ window.CONTENT["12.1-E10"] = {
       "+ anzeigen() : void"
      ],
      "cap": "Klasse Sendung nach dieser Lerneinheit"
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Welcher Weg wird genommen?",
+     "files": [
+      {
+       "name": "VersandTest.java",
+       "code": "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s1 = new Sendung(\"Café Morgenrot\", 2.0);\n        Sendung s2 = new Sendung(\"Autohaus Ruhrblick\", 2.5);\n        double k1 = s1.berechneKosten();\n        double k2 = s2.berechneKosten();\n    }\n}"
+      },
+      {
+       "name": "Sendung.java",
+       "code": "public class Sendung\n{\n    private String empfaenger;\n    private double gewicht;\n\n    public Sendung(String empfaenger, double gewicht)\n    {\n        this.empfaenger = empfaenger;\n        this.gewicht = gewicht;\n    }\n\n    public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }\n}"
+      }
+     ],
+     "main": "VersandTest",
+     "max": 40
     }
    ]
   },

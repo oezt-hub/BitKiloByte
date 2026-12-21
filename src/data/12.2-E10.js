@@ -80,6 +80,13 @@ window.CONTENT["12.2-E10"] = {
        "f": "Mit mehreren Spalten (ORDER BY kategorie, kosten) wird zuerst nach der ersten, bei Gleichstand nach der zweiten sortiert."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was macht ORDER BY?",
+     "sql": "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC"
     }
    ]
   },

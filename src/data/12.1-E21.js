@@ -144,6 +144,20 @@ window.CONTENT["12.1-E21"] = {
       "s": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert.",
       "f": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie wird das Array durchlaufen?",
+     "files": [
+      {
+       "name": "Auswertung.java",
+       "code": "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15, 4, 9};\n        int summe = 0;\n        for (int i = 0; i < ausgaenge.length; i++)\n        {\n            summe = summe + ausgaenge[i];\n        }\n        System.out.println(\"Summe: \" + summe + \" Stück\");\n    }\n}"
+      }
+     ],
+     "main": "Auswertung",
+     "max": 40
     }
    ]
   },
