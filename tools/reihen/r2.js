@@ -116,6 +116,19 @@ module.exports = function (H) {
   const A0 = ["- kunde : String", "- punkte : int"];
   const KON = "+ Bonuskonto(kunde : String, punkte : int)";
   const UML7 = uml("Bonuskonto", A0, [KON, "+ anzeigen() : void", "+ willkommensbonusGeben() : void"], { cap: "Klasse Bonuskonto nach dieser Lerneinheit" });
+  /* Schritt-Animation (Pilot 21.12.): ein Methodenaufruf an zwei Objekten */
+  const ANIM7 = { t: "anim", kind: "java", title: "Was passiert bei k1.anzeigen()?",
+    files: [{ name: "BonusTest.java – main", code: TEST7 }, { name: "Bonuskonto.java – Methode anzeigen", code: "public void anzeigen()\n{\n    System.out.println(kunde + \": \" + punkte + \" Punkte\");\n}" }],
+    objs: [{ name: "k1", cls: "Bonuskonto", attrs: [["kunde", "\"Zweirad Brenner\""], ["punkte", "340"]] }, { name: "k2", cls: "Bonuskonto", attrs: [["kunde", "\"Café Morgenrot\""], ["punkte", "120"]] }],
+    outs: ["Zweirad Brenner: 340 Punkte", "Café Morgenrot: 120 Punkte"],
+    steps: [
+      { f: 0, l: 4, o: 1, x: L("`new` baut das erste Konto. Es heißt k1 und speichert Kunde und Punkte.", "`new` erzeugt das Objekt k1 mit seinen eigenen Attributwerten: Zweirad Brenner, 340 Punkte.") },
+      { f: 0, l: 5, o: 2, x: L("Ein zweites Konto entsteht: k2. Es hat eigene Werte.", "Ein zweites Objekt k2 entsteht – nach demselben Bauplan, aber mit eigenen Werten.") },
+      { f: 0, l: 6, o: 2, a: "k1", x: L("`k1.anzeigen();` heißt: Konto k1, zeig dich an!", "`k1.anzeigen();` ruft die Methode anzeigen am Objekt k1 auf.") },
+      { f: 1, l: 2, o: 2, a: "k1", at: ["kunde", "punkte"], out: 1, x: L("Java springt in die Methode. Sie nimmt die Werte von k1 und schreibt die Zeile.", "Java springt in die Methode. `kunde` und `punkte` sind jetzt die Attribute von k1 – die Zeile erscheint im Terminal.") },
+      { f: 0, l: 7, o: 2, a: "k2", out: 1, x: L("Zurück in main. Jetzt ist k2 dran.", "Danach geht es in main weiter: `k2.anzeigen();`") },
+      { f: 1, l: 2, o: 2, a: "k2", at: ["kunde", "punkte"], out: 2, x: L("Dieselbe Methode, jetzt mit den Werten von k2. Die Zeile sieht genauso aus.", "Dieselbe Methode arbeitet jetzt mit den Attributen von k2 – das Format ist wieder genau gleich.") },
+      { f: 0, l: 8, o: 2, out: 2, x: L("Fertig. Die Methode steht nur einmal im Code. Jedes Konto zeigt sich gleich an.", "Ergebnis: Das Format steht nur an einer Stelle. Jedes Objekt zeigt mit derselben Methode seine eigenen Werte.") }] };
   const UML8 = uml("Bonuskonto", A0, [KON, "+ anzeigen() : void", "+ gutschreiben(anzahl : int) : void", "+ berechneWert() : double", "+ einloesen(anzahl : int) : void"], { cap: "Klasse Bonuskonto mit Parametern und Rückgabewert" });
   const UML9 = uml("Bonuskonto", A0, [KON, "+ anzeigen() : void", "+ gutschreiben(anzahl : int) : void", "+ berechneWert() : double", "+ getPunkte() : int", "+ getKunde() : String", "+ setKunde(kunde : String) : void", "+ einloesen(anzahl : int) : void"], { cap: "Die fertige Klasse Bonuskonto" });
   const MAIN = "public static void main(String[] args)\n{";
@@ -137,22 +150,20 @@ module.exports = function (H) {
     einstiegLsg: [ul(["a) Er setzt beim Erzeugen die Startwerte.", "b) Jede Zeile sieht anders aus, und beim Abtippen entstehen Fehler – zum Beispiel 430 statt 340 Punkte."])],
     info: [
       sec("Was ist eine Methode?", [
-        p(L("Eine **Methode** ist eine Fähigkeit eines Objekts. Ein Bonuskonto soll sich selbst anzeigen können. Dafür schreiben wir die Methode `anzeigen()`.", "Eine **Methode** ist eine Fähigkeit eines Objekts. Jedes Bonuskonto soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Bonuskonto` die Methode `anzeigen()`.")),
+        p(L("Eine **Methode** ist eine Fähigkeit eines Objekts. Hier: Das Konto zeigt sich an.", "Eine **Methode** ist eine Fähigkeit, die jedes Objekt einer Klasse hat. Die Klasse `Bonuskonto` bekommt die Methode `anzeigen()`.")),
         code(KOPF + ANZ + "}", "Bonuskonto.java"),
-        table(["**Teil**", "**Bedeutung**"], [["`public`", "Andere Klassen dürfen die Methode aufrufen."], ["`void`", "Die Methode gibt nichts zurück. Sie tut nur etwas (hier: anzeigen)."], ["`anzeigen`", "der Name: ein Verb, klein geschrieben"], ["`()`", "leere Klammern: Die Methode braucht keine Werte von außen."], ["`{ … }`", "der Rumpf: die Anweisungen der Methode"]]),
+        table(["**Teil**", "**Bedeutung**"], [["`public`", "von außen aufrufbar"], ["`void`", "gibt nichts zurück"], ["`anzeigen`", "der Name, ein Verb"], ["`()`", "braucht keine Werte von außen"], ["`{ … }`", "der Rumpf mit den Anweisungen"]]),
         box("merke", L("Eine Methode hat einen **Kopf** und einen **Rumpf**. Der Name ist ein Verb. Die Methode benutzt die Attribute ihres eigenen Objekts.", "Eine Methode besteht aus **Methodenkopf** und **Rumpf**. Methodennamen sind Verben. In der Methode benutzt man die Attribute des eigenen Objekts direkt."))]),
       sec("Eine Methode am Objekt aufrufen", [
+        ANIM7,
         code(TEST7, "BonusTest.java", "Zweirad Brenner: 340 Punkte\nCafé Morgenrot: 120 Punkte"),
-        ul([L("`k1.anzeigen();` heißt: Objekt k1, zeig dich an!", "`k1.anzeigen();` heißt: „Objekt k1, führe deine Methode anzeigen aus.“"),
-          L("Jedes Objekt zeigt seine **eigenen** Werte.", "Jedes Objekt zeigt dabei seine **eigenen** Attributwerte."),
-          L("Der Aufruf steht in main. Die Methode selbst steht in der Klasse Bonuskonto.", "Der Aufruf steht in der main-Methode von `BonusTest`. Die Methode selbst steht in der Klasse `Bonuskonto`.")]),
         box("achtung", L("Ohne Objekt geht es nicht: `anzeigen();` allein in main kennt Java nicht. Richtig ist `k1.anzeigen();`", "Ein Aufruf in main braucht immer ein Objekt und Klammern: `k1.anzeigen();` – nicht `anzeigen();` und nicht `k1.anzeigen;`")),
-        box("tipp", "In ByteBach: Klicken Sie beim Beispiel auf **▶ Ausprobieren** und dann auf **▶ Ausführen**. Die Ausgabe erscheint im Terminal unter dem Code.")]),
+        box("tipp", "In ByteBach: Klicken Sie beim Beispiel auf **▶ Ausprobieren** und dann auf **▶ Ausführen**.")]),
       sec("Eine Methode kann Attribute ändern", [
-        p(L("Neue Kunden bekommen 50 Punkte geschenkt. Die Methode `willkommensbonusGeben()` erhöht dafür das Attribut `punkte`.", "Jedes neue Konto bekommt 50 Willkommenspunkte. Die Methode `willkommensbonusGeben()` verändert dafür das Attribut `punkte` des Objekts, an dem sie aufgerufen wird.")),
+        p(L("Neue Kunden bekommen 50 Punkte. Die Methode `willkommensbonusGeben()` erhöht dafür `punkte`.", "Jedes neue Konto bekommt 50 Willkommenspunkte: `willkommensbonusGeben()` erhöht das Attribut `punkte` des Objekts, an dem sie aufgerufen wird.")),
         code(WILLK, "weitere Methode in Bonuskonto"),
         code("Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 0);\nk3.willkommensbonusGeben();\nk3.anzeigen();", "in main", "Blumenhaus Thelen: 50 Punkte"),
-        p(L("Erst wird der Bonus gebucht, dann angezeigt. Die Reihenfolge der Aufrufe zählt.", "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen. Ruft main eine Methode auf, springt Java hinein und danach zurück in die nächste Zeile von main.")),
+        p(L("Die Reihenfolge zählt: erst buchen, dann anzeigen.", "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen.")),
         UML7])],
     aufgaben: [
       T("A1", 1, "basis", "Den Methodenkopf lesen", 3, { vh: [1], x: L("Ziehen Sie jede Bedeutung zum passenden Teil von `public void anzeigen()`.", "Ordnen Sie jedem Teil des Methodenkopfs `public void anzeigen()` seine Bedeutung zu."), items: [

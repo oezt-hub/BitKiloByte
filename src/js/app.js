@@ -472,6 +472,7 @@
       case "seq": return seqFigure(id, b);
       case "er": return erFigure(id, b);
       case "rel": return relSchema(b);
+      case "anim": return animFigure(id, b);
       default: return "";
     }
   }
@@ -481,6 +482,81 @@
     var h = '<div class="code' + (runnable ? " sql" : "") + '">' + (title ? '<div class="ttl">' + esc(title) + "</div>" : "") + '<button class="copy no-print" data-act="copycode">kopieren</button>' + (runnable ? '<button class="copy run no-print" data-act="runsql" title="Auf der Datenbank wheresoft ausführen">▶ Ausführen</button>' : "") + "<pre><code>" + body + "</code></pre>";
     if (out) h += '<div class="terminal"><div class="ttl">Ausgabe im Terminal</div><pre>' + esc(out) + "</pre></div>";
     return h + "</div>";
+  }
+
+  /* ---------- Schritt-Animationen (seit 21.12., Pilot E07 und 12.2-E13): kurze Erklärung ohne Video, Schritt für Schritt oder automatisch ----------
+     { t: "anim", kind: "java" | "sql", title, steps: [{ x: Text je Schritt, … }] }
+     java: files: [{ name, code }], objs: [{ name, cls, attrs: [[name, wert], …] }]; Schritt: f (Datei), l (Zeile ab 0), o (sichtbare Objekte), a (aktives Objekt), at (hervorgehobene Attribute), out (Anzahl Ausgabezeilen), outs: [Ausgaben]
+     sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
+  var ANIMS = [], ANIM_T = {};
+  function animFigure(id, b) {
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  function animInner(b, k, prev) {
+    var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
+    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + '</b><span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
+    h += '<div class="an-stage">' + (b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + fmt(st.x) + "</div>";
+    h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
+      '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
+      '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
+      '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
+    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + fmt(s.x) + "</li>"; }).join("") + "</ol></details>";
+    return h;
+  }
+  function animJava(b, st, ps) {
+    var h = '<div class="an-java"><div class="an-col">';
+    b.files.forEach(function (f, fi) {
+      h += '<div class="an-file' + (st.f === fi ? " act" : "") + '"><div class="ttl">' + esc(f.name) + "</div><pre>" + f.code.split("\n").map(function (l, li) {
+        return '<span class="an-ln' + (st.f === fi && st.l === li ? " on" : "") + '">' + (hl(l) || " ") + "</span>"; }).join("\n") + "</pre></div>";
+    });
+    h += '</div><div class="an-col"><div class="an-objs"><div class="ttl">Objekte im Speicher</div>';
+    var o = st.o || 0, po = ps ? ps.o || 0 : o;
+    if (!o) h += '<div class="an-empty">noch keine Objekte</div>';
+    b.objs.slice(0, o).forEach(function (ob, i) {
+      h += '<div class="an-obj' + (st.a === ob.name ? " on" : "") + (i >= po ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
+        ob.attrs.map(function (a) { return '<div class="an-at' + (st.a === ob.name && (st.at || []).indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
+    });
+    var out = st.out || 0, pout = ps ? ps.out || 0 : out;
+    h += '</div><div class="an-term"><div class="ttl">Ausgabe im Terminal</div><pre>' + b.outs.slice(0, out).map(function (x, i) { return '<span class="' + (i >= pout ? "neu" : "") + '">' + esc(x) + "</span>"; }).join("\n") + "</pre></div></div></div>";
+    return h;
+  }
+  function animSql(b, st, ps) {
+    var lines = b.sql.split("\n"), h = '<div class="an-sql"><pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>";
+    h += '<div class="an-tabs">' + b.tables.map(function (t) {
+      var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
+      return '<table class="an-tab"><caption>' + esc(t.name) + "</caption><tr>" + t.cols.map(function (c) { return "<th" + (c === kc ? ' class="key"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>" +
+        t.rows.map(function (r, ri) { return '<tr class="' + (hlr.indexOf(ri) >= 0 ? "on" : "") + (dim.indexOf(ri) >= 0 ? " aus" : "") + '">' + r.map(function (v, ci) { return "<td" + (t.cols[ci] === kc ? ' class="key"' : "") + ">" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    }).join("") + "</div>";
+    var n = st.res || 0, pn = ps ? ps.res || 0 : n;
+    h += '<table class="an-tab an-res"><caption>Ergebnis</caption><tr>' + b.result.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+      (n ? b.result.rows.slice(0, n).map(function (r, i) { return '<tr class="' + (i >= pn ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') + "</table></div>";
+    return h;
+  }
+  function animGo(fig, k) {
+    var b = ANIMS[+fig.dataset.n]; if (!b) return;
+    var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
+    fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
+  }
+  function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
+  function animAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.k, v = el.dataset.v;
+    if (v === "play") {
+      if (ANIM_T[fig.dataset.n]) { animStop(fig); return; }
+      if (k >= b.steps.length - 1) animGo(fig, 0);
+      fig.classList.add("playing");
+      ANIM_T[fig.dataset.n] = setInterval(function () {
+        var f = document.getElementById(fig.id); if (!f) { clearInterval(ANIM_T[fig.dataset.n]); return; }
+        var kk = +f.dataset.k; if (kk >= b.steps.length - 1) { animStop(f); animGo(f, kk); return; }
+        animGo(f, kk + 1); var pb = f.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      }, 3200);
+      var pb = fig.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      return;
+    }
+    animStop(fig);
+    animGo(fig, el.dataset.to != null ? +el.dataset.to : k + (+v));
   }
 
   /* ---------- Aufgaben ---------- */
@@ -1125,6 +1201,7 @@
      Testgenerator: schriftliche Überprüfung per Klick
      ========================================================== */
   var ACT = {};
+  ACT.anim = animAct;
   function poolFor(ids) { var out = []; ids.forEach(function (id) { ((LK[id] && LK[id].pool) || []).forEach(function (p) { out.push(Object.assign({ sheet: id }, p)); }); }); return out; }
   function buildTest(ids, minutes, seed) {
     var pool = poolFor(ids), r = rng(seed), target = minutes, chosen = [], sum = 0;
@@ -2469,7 +2546,7 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1);
       h += '<h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + " " + pid(sid) + "</h3>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
       } else h += renderBlocks(id, sec.blocks);
@@ -3516,7 +3593,7 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1), open = memOpen(id, "I" + (i + 1), i === 0);
       h += '<details class="sec" data-mem="I' + (i + 1) + '"' + (open ? " open" : "") + '><summary><h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + "</h3>" + secBadges(sec, id) + pid(sid) + "</summary>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
       } else h += renderBlocks(id, sec.blocks);
@@ -3665,9 +3742,9 @@
   /* ---------- Zeitansatz: erste Doppelstunde einer Reihe mit 15 Minuten Einstieg (Gesamthandlung gemeinsam lesen) ---------- */
   function isReiheStart(id) { var st = P ? stepOf(id) : null; return !!(st && st.k === 1); }
   function ablauf(id, sh) {
-    var T = { K: { 90: [8, 10, 17, 35, 10, 5, 5], 45: [4, 5, 8, 17, 5, 3, 3] }, A: { 90: [5, 5, 10, 50, 10, 5, 5], 45: [3, 4, 5, 23, 5, 3, 2] } };
+    var T = { K: { 90: [8, 10, 17, 35, 10, 5, 5], 45: [6, 3, 8, 17, 5, 3, 3] }, A: { 90: [5, 5, 10, 50, 10, 5, 5], 45: [3, 4, 5, 23, 5, 3, 2] } };
     var kind = sheetKind(id), m = T[kind][S.p.d].slice(), d = dk(id);
-    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 5, 15, 35, 10, 5, 5] : [8, 2, 6, 17, 5, 4, 3];
+    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 5, 15, 35, 10, 5, 5] : [10, 2, 5, 17, 5, 3, 3];
     var keys = ["S", "E", "I", "A", "V", "K", "R"];
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
@@ -4066,8 +4143,8 @@
     var pw = d.pw, a = SB(id).a, st = pwState(id), T = teacher(), kurz = D45();
     var h = '<div class="pw" id="' + id + '-S-PW" data-sig="' + pwSig(st) + '">';
     h += '<div class="pw-q" id="' + id + '-S-P"><span class="pb-k">Problem</span>' + fmt(tri(d.frage)) + " " + pid(id + "-S-P") + "</div>";
-    h += '<p class="pw-intro">' + ES((kurz ? "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
-      (kurz ? "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
+    h += '<p class="pw-intro">' + ES("Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
+      "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
     h += '<ol class="pw-steps">';
     // 1 Stolpern
     var s1 = "";
@@ -4099,8 +4176,8 @@
     s3 += '</div><div class="pw-row"><button class="chip' + (a["W.wahl"] === -1 ? " on" : "") + '" data-act="pwwahl" data-v="-1">Meine Idee ist ganz anders</button></div>';
     if (a["W.haken"] != null) s3 += '<div class="item"><div class="q">Der Haken bei Idee ' + LET[a["W.haken"]] + ":</div><textarea class=\"ans\" data-k=\"W.hakentxt\" placeholder=\"Das Problem dabei ist, dass …\" style=\"min-height:46px\">" + esc(a["W.hakentxt"] || "") + "</textarea></div>";
     h += pwStep(3, "Vergleichen", pwT("allein", 1), st.s3 ? "done" : (st.s2 || T ? "now" : "lock"), s3, "Halten Sie zuerst Ihre eigene Idee fest (Schritt 2).");
-    // 4 Zu zweit (nur Doppelstunde)
-    if (!kurz) {
+    // 4 Zu zweit (seit 21.12. auch in der Einzelstunde)
+    {
       var s4 = '<div class="pw-sq">' + ES("Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee. Das darf auch eine eigene sein. Schreiben Sie einen Grund auf.", "Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee – das darf auch eine eigene sein – und auf einen Grund.") + '</div><div class="pw-row">' +
         pw.ideen.map(function (o, i) { return '<button class="chip' + (a["W.partner"] === i ? " on" : "") + '" data-act="pwpartner" data-v="' + i + '">Idee ' + LET[i] + "</button>"; }).join("") +
         '<button class="chip' + (a["W.partner"] === -1 ? " on" : "") + '" data-act="pwpartner" data-v="-1">eine eigene Idee</button></div>' +
@@ -4114,7 +4191,7 @@
         return "<li" + (i === pw.passt ? ' class="passt"' : "") + "><b>Idee " + LET[i] + ":</b> " + fmt(tri(o.k)) + "</li>"; }).join("") + "</ul></details>";
     }
     if (T) s5 += '<div class="pw-row"><button class="btn" data-act="pwplenum">📺 Plenum auf dem LFD zeigen</button></div>' + (d.ideen ? '<details class="teacher-sol"><summary class="tt">Erwartbare Ideen der Lernenden</summary><ul>' + d.ideen.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></details>" : "");
-    h += pwStep(kurz ? 4 : 5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
+    h += pwStep(5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
     h += "</ol>";
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
     if (st.offen) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";

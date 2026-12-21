@@ -3,6 +3,19 @@ module.exports = function (H, D) {
   const { L, T, mc, fld, opn, p, ul, box, table, code, sec, mq, LK, ablaufK, puzzle } = H;
   const why = (m, o) => Object.assign(m, { why: o });
   const sql = (id, lbl, q, solution, o) => Object.assign({ id: id, type: "sql", lbl: lbl, q: q, solution: solution }, o || {});
+  /* Schritt-Animation (Pilot 21.12.): INNER JOIN Zeile für Zeile */
+  const ANIM13 = { t: "anim", kind: "sql", title: "Was macht INNER JOIN … ON?",
+    sql: "SELECT ticket.ticketnr, kunde.firma\nFROM ticket\nINNER JOIN kunde ON ticket.kundennr = kunde.kundennr;",
+    tables: [{ name: "ticket", cols: ["ticketnr", "kategorie", "kundennr"], rows: [[1001, "Kasse", 501], [1002, "Software", 502], [1003, "Drucker", 501], [1004, "Software", 503]] },
+      { name: "kunde", cols: ["kundennr", "firma"], rows: [[501, "Bäckerei Hoffmann GmbH"], [502, "Autohaus Berger KG"], [503, "Elektro Schmitz e.K."], [504, "Getränkehandel Brück OHG"]] }],
+    result: { cols: ["ticketnr", "firma"], rows: [[1001, "Bäckerei Hoffmann GmbH"], [1002, "Autohaus Berger KG"], [1003, "Bäckerei Hoffmann GmbH"], [1004, "Elektro Schmitz e.K."]] },
+    steps: [
+      { k: { ticket: "kundennr", kunde: "kundennr" }, x: L("Links die Tickets, rechts die Kunden. Im Ticket steht nur die Kundennummer.", "Die Tabelle ticket kennt nur die Kundennummer. Den Firmennamen hat die Tabelle kunde. Beide haben die Spalte kundennr.") },
+      { k: { ticket: "kundennr", kunde: "kundennr" }, hl: { ticket: [0], kunde: [0] }, on: true, res: 1, x: L("Ticket 1001 hat Kunde 501. In kunde steht 501: Bäckerei Hoffmann. Das passt. Daraus wird eine Zeile im Ergebnis.", "ON vergleicht `ticket.kundennr = kunde.kundennr`. Für Ticket 1001 passt Kunde 501 – beide Zeilen werden zu einer Ergebniszeile.") },
+      { k: { ticket: "kundennr", kunde: "kundennr" }, hl: { ticket: [1], kunde: [1] }, on: true, res: 2, x: L("Ticket 1002 hat Kunde 502: Autohaus Berger.", "Ticket 1002 findet seinen Partner: Kunde 502.") },
+      { k: { ticket: "kundennr", kunde: "kundennr" }, hl: { ticket: [2], kunde: [0] }, on: true, res: 3, x: L("Ticket 1003 hat wieder Kunde 501. Ein Kunde kann viele Tickets haben.", "Ticket 1003 gehört wieder zu Kunde 501 – ein Kunde kann in mehreren Ergebniszeilen stehen.") },
+      { k: { ticket: "kundennr", kunde: "kundennr" }, hl: { ticket: [3], kunde: [2] }, on: true, res: 4, x: L("Ticket 1004 hat Kunde 503: Elektro Schmitz.", "Ticket 1004 findet Kunde 503.") },
+      { k: { ticket: "kundennr", kunde: "kundennr" }, dim: { kunde: [3] }, res: 4, x: L("Kunde 504 hat hier kein Ticket. Er kommt im Ergebnis nicht vor.", "Kunde 504 hat in diesem Auszug kein Ticket. INNER JOIN zeigt nur Zeilen mit Partner – 504 fehlt im Ergebnis.") }] };
   const sheet = {
     situation: "Im Bericht sollen Firmennamen statt Nummern stehen.",
     ziel: L("Am Ende der Lerneinheit können Sie zwei Tabellen verbinden. So stehen im Bericht Namen statt Nummern.",
@@ -15,18 +28,19 @@ module.exports = function (H, D) {
     einstiegLsg: [ul(["a) In der Tabelle kunde – kundennr ist dort der Primärschlüssel.", "b) Bei jedem Ticket die Kundennummer ablesen und in der Kundentabelle die Zeile mit derselben Nummer suchen. Genau das macht der JOIN: Er sucht zu jeder Zeile den Partner mit derselben Nummer."])],
     info: [
       sec("Das Problem: Nummern statt Namen", [
-        p(L("In ticket steht nur die Kundennummer. Der Name steht in kunde. Für den Bericht braucht man beides.", "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr. Der Firmenname steht in der Tabelle kunde. Für einen lesbaren Bericht müssen beide Tabellen verbunden werden.")),
+        p(L("In ticket steht nur die Kundennummer. Der Name steht in kunde.", "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr, der Firmenname steht in kunde.")),
         D.rel(["kunde", "ticket"], "ticket verweist mit kundennr auf kunde")]),
       sec("Tabellen verbinden: INNER JOIN … ON", [
+        ANIM13,
         code("SELECT ticket.ticketnr, kunde.firma\nFROM ticket\nINNER JOIN kunde ON ticket.kundennr = kunde.kundennr;", "Jedes Ticket mit Firmennamen"),
-        ul([L("Nach INNER JOIN steht die zweite Tabelle.", "INNER JOIN nennt die zweite Tabelle."), L("Nach ON steht, welche Spalten zusammenpassen: Fremdschlüssel = Primärschlüssel.", "ON gibt die Verbindung an: Fremdschlüssel der einen Tabelle = Primärschlüssel der anderen.")]),
+        p(L("Nach INNER JOIN steht die zweite Tabelle. Nach ON steht, welche Spalten zusammenpassen.", "INNER JOIN nennt die zweite Tabelle, ON die Verbindung: Fremdschlüssel = Primärschlüssel.")),
         box("merke", L("INNER JOIN zeigt nur Zeilen, die einen Partner haben.", "INNER JOIN liefert nur Zeilen, zu denen es in beiden Tabellen einen passenden Datensatz gibt."))]),
       sec("Kurznamen für Tabellen", [
         code("SELECT t.ticketnr, k.firma, t.status\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr;", "t steht für ticket, k für kunde"),
         box("achtung", L("kundennr gibt es in beiden Tabellen. Schreiben Sie t.kundennr oder k.kundennr.", "Spalten, die es in beiden Tabellen gibt (hier kundennr), müssen mit Tabellen- oder Kurznamen angegeben werden – sonst meldet SQL „ambiguous column name“."))]),
       sec("Verbinden, filtern, gruppieren", [
         code("SELECT k.firma, COUNT(*) AS anzahl\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr\nWHERE t.status = 'offen'\nGROUP BY k.firma;", "Offene Tickets je Firma"),
-        p(L("Nach dem JOIN geht alles wie gewohnt: WHERE, GROUP BY, ORDER BY.", "Nach dem JOIN arbeitet man mit der verbundenen Tabelle wie gewohnt weiter: WHERE, GROUP BY, HAVING, ORDER BY.")),
+        p(L("Danach geht alles wie gewohnt: WHERE, GROUP BY, ORDER BY.", "Danach geht alles wie gewohnt: WHERE, GROUP BY, HAVING, ORDER BY.")),
         box("tipp", L("Drei Tabellen? Einfach noch ein INNER JOIN … ON dahinter.", "Für drei Tabellen hängt man einen zweiten INNER JOIN … ON an, z. B. INNER JOIN mitarbeiter m ON t.mitarbeiternr = m.mitarbeiternr."))]),
       D.datenblatt(sec, p, L)],
     aufgaben: [

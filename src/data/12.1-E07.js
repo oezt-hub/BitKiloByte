@@ -70,9 +70,9 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "p",
      "x": {
-      "e": "Eine **Methode** ist eine Fähigkeit eines Objekts. Ein Bonuskonto soll sich selbst anzeigen können. Dafür schreiben wir die Methode `anzeigen()`.",
-      "s": "Eine **Methode** ist eine Fähigkeit eines Objekts. Jedes Bonuskonto soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Bonuskonto` die Methode `anzeigen()`.",
-      "f": "Eine **Methode** ist eine Fähigkeit eines Objekts. Jedes Bonuskonto soll sich selbst anzeigen können – immer im gleichen Format. Dafür bekommt die Klasse `Bonuskonto` die Methode `anzeigen()`."
+      "e": "Eine **Methode** ist eine Fähigkeit eines Objekts. Hier: Das Konto zeigt sich an.",
+      "s": "Eine **Methode** ist eine Fähigkeit, die jedes Objekt einer Klasse hat. Die Klasse `Bonuskonto` bekommt die Methode `anzeigen()`.",
+      "f": "Eine **Methode** ist eine Fähigkeit, die jedes Objekt einer Klasse hat. Die Klasse `Bonuskonto` bekommt die Methode `anzeigen()`."
      }
     },
     {
@@ -89,23 +89,23 @@ window.CONTENT["12.1-E07"] = {
      "rows": [
       [
        "`public`",
-       "Andere Klassen dürfen die Methode aufrufen."
+       "von außen aufrufbar"
       ],
       [
        "`void`",
-       "Die Methode gibt nichts zurück. Sie tut nur etwas (hier: anzeigen)."
+       "gibt nichts zurück"
       ],
       [
        "`anzeigen`",
-       "der Name: ein Verb, klein geschrieben"
+       "der Name, ein Verb"
       ],
       [
        "`()`",
-       "leere Klammern: Die Methode braucht keine Werte von außen."
+       "braucht keine Werte von außen"
       ],
       [
        "`{ … }`",
-       "der Rumpf: die Anweisungen der Methode"
+       "der Rumpf mit den Anweisungen"
       ]
      ]
     },
@@ -124,30 +124,147 @@ window.CONTENT["12.1-E07"] = {
    "title": "Eine Methode am Objekt aufrufen",
    "blocks": [
     {
+     "t": "anim",
+     "kind": "java",
+     "title": "Was passiert bei k1.anzeigen()?",
+     "files": [
+      {
+       "name": "BonusTest.java – main",
+       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        Bonuskonto k2 = new Bonuskonto(\"Café Morgenrot\", 120);\n        k1.anzeigen();\n        k2.anzeigen();\n    }\n}"
+      },
+      {
+       "name": "Bonuskonto.java – Methode anzeigen",
+       "code": "public void anzeigen()\n{\n    System.out.println(kunde + \": \" + punkte + \" Punkte\");\n}"
+      }
+     ],
+     "objs": [
+      {
+       "name": "k1",
+       "cls": "Bonuskonto",
+       "attrs": [
+        [
+         "kunde",
+         "\"Zweirad Brenner\""
+        ],
+        [
+         "punkte",
+         "340"
+        ]
+       ]
+      },
+      {
+       "name": "k2",
+       "cls": "Bonuskonto",
+       "attrs": [
+        [
+         "kunde",
+         "\"Café Morgenrot\""
+        ],
+        [
+         "punkte",
+         "120"
+        ]
+       ]
+      }
+     ],
+     "outs": [
+      "Zweirad Brenner: 340 Punkte",
+      "Café Morgenrot: 120 Punkte"
+     ],
+     "steps": [
+      {
+       "f": 0,
+       "l": 4,
+       "o": 1,
+       "x": {
+        "e": "`new` baut das erste Konto. Es heißt k1 und speichert Kunde und Punkte.",
+        "s": "`new` erzeugt das Objekt k1 mit seinen eigenen Attributwerten: Zweirad Brenner, 340 Punkte.",
+        "f": "`new` erzeugt das Objekt k1 mit seinen eigenen Attributwerten: Zweirad Brenner, 340 Punkte."
+       }
+      },
+      {
+       "f": 0,
+       "l": 5,
+       "o": 2,
+       "x": {
+        "e": "Ein zweites Konto entsteht: k2. Es hat eigene Werte.",
+        "s": "Ein zweites Objekt k2 entsteht – nach demselben Bauplan, aber mit eigenen Werten.",
+        "f": "Ein zweites Objekt k2 entsteht – nach demselben Bauplan, aber mit eigenen Werten."
+       }
+      },
+      {
+       "f": 0,
+       "l": 6,
+       "o": 2,
+       "a": "k1",
+       "x": {
+        "e": "`k1.anzeigen();` heißt: Konto k1, zeig dich an!",
+        "s": "`k1.anzeigen();` ruft die Methode anzeigen am Objekt k1 auf.",
+        "f": "`k1.anzeigen();` ruft die Methode anzeigen am Objekt k1 auf."
+       }
+      },
+      {
+       "f": 1,
+       "l": 2,
+       "o": 2,
+       "a": "k1",
+       "at": [
+        "kunde",
+        "punkte"
+       ],
+       "out": 1,
+       "x": {
+        "e": "Java springt in die Methode. Sie nimmt die Werte von k1 und schreibt die Zeile.",
+        "s": "Java springt in die Methode. `kunde` und `punkte` sind jetzt die Attribute von k1 – die Zeile erscheint im Terminal.",
+        "f": "Java springt in die Methode. `kunde` und `punkte` sind jetzt die Attribute von k1 – die Zeile erscheint im Terminal."
+       }
+      },
+      {
+       "f": 0,
+       "l": 7,
+       "o": 2,
+       "a": "k2",
+       "out": 1,
+       "x": {
+        "e": "Zurück in main. Jetzt ist k2 dran.",
+        "s": "Danach geht es in main weiter: `k2.anzeigen();`",
+        "f": "Danach geht es in main weiter: `k2.anzeigen();`"
+       }
+      },
+      {
+       "f": 1,
+       "l": 2,
+       "o": 2,
+       "a": "k2",
+       "at": [
+        "kunde",
+        "punkte"
+       ],
+       "out": 2,
+       "x": {
+        "e": "Dieselbe Methode, jetzt mit den Werten von k2. Die Zeile sieht genauso aus.",
+        "s": "Dieselbe Methode arbeitet jetzt mit den Attributen von k2 – das Format ist wieder genau gleich.",
+        "f": "Dieselbe Methode arbeitet jetzt mit den Attributen von k2 – das Format ist wieder genau gleich."
+       }
+      },
+      {
+       "f": 0,
+       "l": 8,
+       "o": 2,
+       "out": 2,
+       "x": {
+        "e": "Fertig. Die Methode steht nur einmal im Code. Jedes Konto zeigt sich gleich an.",
+        "s": "Ergebnis: Das Format steht nur an einer Stelle. Jedes Objekt zeigt mit derselben Methode seine eigenen Werte.",
+        "f": "Ergebnis: Das Format steht nur an einer Stelle. Jedes Objekt zeigt mit derselben Methode seine eigenen Werte."
+       }
+      }
+     ]
+    },
+    {
      "t": "code",
      "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        Bonuskonto k2 = new Bonuskonto(\"Café Morgenrot\", 120);\n        k1.anzeigen();\n        k2.anzeigen();\n    }\n}",
      "title": "BonusTest.java",
      "out": "Zweirad Brenner: 340 Punkte\nCafé Morgenrot: 120 Punkte"
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "e": "`k1.anzeigen();` heißt: Objekt k1, zeig dich an!",
-       "s": "`k1.anzeigen();` heißt: „Objekt k1, führe deine Methode anzeigen aus.“",
-       "f": "`k1.anzeigen();` heißt: „Objekt k1, führe deine Methode anzeigen aus.“"
-      },
-      {
-       "e": "Jedes Objekt zeigt seine **eigenen** Werte.",
-       "s": "Jedes Objekt zeigt dabei seine **eigenen** Attributwerte.",
-       "f": "Jedes Objekt zeigt dabei seine **eigenen** Attributwerte."
-      },
-      {
-       "e": "Der Aufruf steht in main. Die Methode selbst steht in der Klasse Bonuskonto.",
-       "s": "Der Aufruf steht in der main-Methode von `BonusTest`. Die Methode selbst steht in der Klasse `Bonuskonto`.",
-       "f": "Der Aufruf steht in der main-Methode von `BonusTest`. Die Methode selbst steht in der Klasse `Bonuskonto`."
-      }
-     ]
     },
     {
      "t": "box",
@@ -161,7 +278,7 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "box",
      "kind": "tipp",
-     "x": "In ByteBach: Klicken Sie beim Beispiel auf **▶ Ausprobieren** und dann auf **▶ Ausführen**. Die Ausgabe erscheint im Terminal unter dem Code."
+     "x": "In ByteBach: Klicken Sie beim Beispiel auf **▶ Ausprobieren** und dann auf **▶ Ausführen**."
     }
    ]
   },
@@ -171,9 +288,9 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "p",
      "x": {
-      "e": "Neue Kunden bekommen 50 Punkte geschenkt. Die Methode `willkommensbonusGeben()` erhöht dafür das Attribut `punkte`.",
-      "s": "Jedes neue Konto bekommt 50 Willkommenspunkte. Die Methode `willkommensbonusGeben()` verändert dafür das Attribut `punkte` des Objekts, an dem sie aufgerufen wird.",
-      "f": "Jedes neue Konto bekommt 50 Willkommenspunkte. Die Methode `willkommensbonusGeben()` verändert dafür das Attribut `punkte` des Objekts, an dem sie aufgerufen wird."
+      "e": "Neue Kunden bekommen 50 Punkte. Die Methode `willkommensbonusGeben()` erhöht dafür `punkte`.",
+      "s": "Jedes neue Konto bekommt 50 Willkommenspunkte: `willkommensbonusGeben()` erhöht das Attribut `punkte` des Objekts, an dem sie aufgerufen wird.",
+      "f": "Jedes neue Konto bekommt 50 Willkommenspunkte: `willkommensbonusGeben()` erhöht das Attribut `punkte` des Objekts, an dem sie aufgerufen wird."
      }
     },
     {
@@ -190,9 +307,9 @@ window.CONTENT["12.1-E07"] = {
     {
      "t": "p",
      "x": {
-      "e": "Erst wird der Bonus gebucht, dann angezeigt. Die Reihenfolge der Aufrufe zählt.",
-      "s": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen. Ruft main eine Methode auf, springt Java hinein und danach zurück in die nächste Zeile von main.",
-      "f": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen. Ruft main eine Methode auf, springt Java hinein und danach zurück in die nächste Zeile von main."
+      "e": "Die Reihenfolge zählt: erst buchen, dann anzeigen.",
+      "s": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen.",
+      "f": "Die Aufrufe laufen von oben nach unten: erst buchen, dann anzeigen."
      }
     },
     {
