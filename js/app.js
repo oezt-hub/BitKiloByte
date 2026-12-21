@@ -299,7 +299,7 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id)) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">Doppelstunde · 90 Min.</span>';
     if (teacher()) { var fw0 = P ? weeksOf(id) : []; h += '<span class="chip">' + (fw0.length ? "Plan: SW " + fw0.join(", ") + " · " + esc(fw0.map(function (x) { return weekLabel(x); }).join(", ")) : "Vertiefung / Reserve") + "</span>"; }
@@ -328,7 +328,7 @@
   function renderPlaceholder(id) {
     var meta = sheetMeta(id), ro = reiheOf(id);
     var h = topbar(crumbsFor(id)) + "<main>";
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt" }[meta.art] || "Begleitblatt") + "</span><span class=\"chip\">geplant: DS " + esc(meta.ds) + (meta.kw ? " · " + esc(meta.kw) : "") + "</span></div>";
     h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div>';
     h += "<p>Die interaktive Fassung entsteht gerade. Die Lerneinheit können Sie schon jetzt als Word-Datei herunterladen.</p>";
@@ -2361,7 +2361,7 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">' + (D45() ? "Einzelstunde · 45 Min." : "Doppelstunde · 90 Min.") + "</span>";
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
@@ -2389,7 +2389,7 @@
   function renderPlaceholder(id) {
     var meta = sheetMeta(id), ro = reiheOf(id);
     var h = topbar(crumbsFor(id)) + "<main>";
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div><p>Die Lerneinheit können Sie als Word-Datei herunterladen.</p>';
     if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Lerneinheit ' + esc(id) + " herunterladen (Word)</a></p>";
     if (ro) h += "<p>Es gehört zur <b>Reihe " + esc(ro.r.nr) + ": " + esc(ro.r.titel) + "</b>.</p>";
@@ -6028,7 +6028,7 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
