@@ -69,6 +69,9 @@
         '<div class="jl-inrow" hidden><span>⌨️ Eingabe:</span><input class="jl-in" autocomplete="off" spellcheck="false" placeholder="tippen und Enter drücken"><button class="btn small" data-jl="send">⏎</button></div></div>' +
         '<div class="jl-winw" hidden></div><div class="jl-objv" hidden></div><div class="jl-benchw" hidden></div><div class="jl-dlgw" hidden></div>';
       this.root.classList.add("jl"); this.root.innerHTML = h;
+      /* Version 14: Knopfleiste direkt unter dem Code, darunter gleich das Terminal mit der Ausgabe */
+      var jb = this.root.querySelector(".jl-bar"), jt = this.root.querySelector(".jl-term");
+      if (jb && jt) { jt.parentNode.insertBefore(jb, jt); jb.classList.add("jl-bar-unten"); }
       this.ta = this.root.querySelector(".jl-ta"); this.ta.value = f.code; this._shown = f;
       this.built = true; this.wire(); this.paint(); this.renderBench(); this.applyView();
     },

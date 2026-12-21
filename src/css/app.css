@@ -2133,3 +2133,5 @@ details.fb-fold .tier-note { display: block; margin-top: 2px; }
 .fb-fold-in { padding: 0 14px 12px; }
 .controls .kartebtn { background: #fff; color: #2b3a8f; box-shadow: none; }
 .controls .kartebtn:hover { background: #eef1fb; }
+/* Knopfleiste des Code-Fensters unter dem Code */
+.jl-bar.jl-bar-unten { border-bottom: 0; border-top: 1px solid var(--line); }

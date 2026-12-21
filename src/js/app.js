@@ -2499,7 +2499,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '">' + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? "" : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
     if (teacher()) h += clockHtml(id);
     return h + "</div>";
   }
@@ -3790,6 +3790,8 @@
   /* ---------- Information: jeder Abschnitt auf Klick ---------- */
   function sectionInfo(id, sh) {
     var h = '<section class="block" id="' + id + '-I">' + sectionHead(id, "I", "Erarbeitung", "Information", mins(id, sh, "I"));
+    /* Version 14: In der Schülerversion steht das Ziel der Stunde hier – erst nach der Problem-Werkstatt, damit es nichts verrät */
+    if (!teacher() && sh.ziel) h += '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>";
     if (S.p.s === 1 && sh.begriffe && sh.begriffe.length) {
       h += '<details class="sec wortfold" data-mem="W"' + (memOpen(id, "W", true) ? " open" : "") + '><summary><h3 class="sub">Wortspeicher für heute</h3></summary><div class="box wort"><dl class="wortspeicher">' + sh.begriffe.map(function (b) {
         return "<dt>" + esc(b) + "</dt><dd>" + esc(C.glossar[b] || "") + "</dd>"; }).join("") + "</dl></div></details>";
@@ -4106,7 +4108,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '"' + (tips ? ' title="' + tips[i] + '"' : "") + ">" + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? "" : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" +
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" +
       seg("n", NIV, "Niveau", null, ["Pflichtaufgaben auf Basis-Niveau", "Pflichtaufgaben auf Standard-Niveau", "Pflichtaufgaben auf Experten-Niveau"]) +
       seg("s", SPR, "Sprache", [1, 2], ["Vereinfacht: kurze Sätze, einfache Wörter, Fachbegriffe erklärt, Hilfen zur Sprache", "Standard: Fachsprache, so wie sie nötig ist"]) +
       seg("u", UMF, "Umfang", [1, 2], ["Weniger Pflichtaufgaben; in der Information nur das Wichtigste, der Rest zum Aufklappen", "Normaler Umfang. „Mehr üben“ steht immer bei den Bonusaufgaben."]) +
@@ -4402,8 +4404,8 @@
     h += pwStep(5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
     h += "</ol>";
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
-    if (st.offen) h += '<div class="pw-weg">' + (d.weg && teacher() ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
-    else h += '<div class="pw-weg wait">' + (teacher() ? "💡 Weg und 🎯 Ziel der Stunde erscheinen" : "🎯 Das Ziel der Stunde erscheint") + ' hier, sobald Sie Schritt 3 erledigt haben.</div>';
+    if (st.offen && teacher()) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
+    else if (teacher()) h += '<div class="pw-weg wait">💡 Weg und 🎯 Ziel der Stunde erscheinen hier, sobald Sie Schritt 3 erledigt haben.</div>';
     if (T) h += '<div class="pw-reset no-print"><button class="btn ghost small" data-act="pwreset" title="Löscht Hinschauen, Idee, Vergleich, Partnerwahl und die Plenums-Stimmen dieser Lerneinheit">↺ Problematisierung zurücksetzen</button><span class="tier-note">nur in der Lehrkraft-Ansicht</span></div>';
     return h + "</div>";
   }
@@ -4532,7 +4534,6 @@
   topbar = function (crumbs, id) {
     var h = _topbarV8(crumbs, id);
     if (!soloMode() || !id) return h;
-    h = h.replace('data-act="plan" title="Reihenplan als Sequenzdiagramm öffnen">🧭 <span>Reihenplan</span>', 'data-act="ueberblick" title="Alle Reihen des Schuljahres">🗺️ <span>Überblick</span>');
     var i = h.lastIndexOf("</header>");
     return h.slice(0, i) + soloRow(id) + h.slice(i);
   };
@@ -4586,7 +4587,7 @@
   var TOUR = [
     { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
     { sel: ".solo-reihe", t: "Ihre Reihe", x: "Hier sehen Sie alle Lerneinheiten Ihrer Reihe. Das dunkle Feld ist die Lerneinheit von heute. Die anderen Lerneinheiten öffnen Sie in Moodle." },
-    { sel: ".hb-row2 [data-act='ueberblick']", t: "Der Überblick", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen." },
+    { sel: ".hb-row2 .navgrp", t: "Überblick und Reihenplan", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen. Der 🧭 Reihenplan zeigt, wie die Stunden Ihrer Reihe aufeinander aufbauen." },
     { sel: ".hb-row2 .ctl, .hb-row2", t: "So arbeiten Sie heute", x: "<b>Niveau:</b> Basis, Standard oder Experte. <b>Sprache:</b> „vereinfacht“ erklärt alles in kurzen Sätzen. <b>Umfang:</b> kompakt heißt weniger, ausführlich heißt mehr Übungen. Bei allen Reglern gilt: links einfacher oder weniger, rechts mehr. Ihre Lehrkraft sagt Ihnen, was heute gilt." },
     { sel: ".toc", t: "Der Ablauf der Stunde", x: "Links steht der Ablauf der Doppelstunde. Ein Klick springt zum Abschnitt. Erledigte Schritte bekommen einen Haken." },
     { sel: ".pw, section[id$='-S']", t: "Zuerst das Problem", x: "Jede Stunde beginnt mit einem Problem. Denken Sie zuerst selbst nach und schreiben Sie Ihre Idee auf. Erst danach sehen Sie die Ideen der anderen." },
@@ -6274,7 +6275,7 @@
     h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
     h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>gibt mit der Feedback-Karte eine Rückmeldung,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
     h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
-    h += '<details class="fb-fold" id="' + id + '-V-FB" data-mem="FB"' + (memOpen(id, "FB", false) ? " open" : "") + '><summary><b>📝 Feedback-Karte</b> ' + pid(id + "-V-FB") + ' <span class="tier-note">Für alle, die zuhören. Die Karte bleibt Ihnen. Aufklappen, um die Feedback-Karte zu verwenden (optional).</span></summary><div class="fb-fold-in">' + fbHtml12(id, t) + "</div></details>";
+    h += '<details class="fb-fold" id="' + id + '-V-FB" data-mem="FB"' + (memOpen(id, "FB", false) ? " open" : "") + '><summary><b>📝 Feedback-Karte</b> ' + pid(id + "-V-FB") + ' <span class="tier-note">Für alle, die zuhören. Die Karte bleibt bei Ihnen. Aufklappen, um die Feedback-Karte zu verwenden (optional).</span></summary><div class="fb-fold-in">' + fbHtml12(id, t) + "</div></details>";
     h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
     h += '<h3 class="sub">Lösungsvergleich ' + pid(id + "-V-L") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Nach der Präsentation: Legen Sie Ihre Lösung neben die Musterlösung. Ordnen Sie jeden Unterschied ein.", "Nach der Präsentation: Vergleichen Sie Ihre Lösung mit der Musterlösung und ordnen Sie jeden Unterschied ein.") + "</p>" + lvHtml12(id, t);
     if (teacher() && d.fehler) h += '<div class="teacher-note no-print">🧑‍🏫 Fürs Plenum: Der <a href="#' + id + '-BF" data-act="gofehler">Fehler der Stunde</a> steht bei den Bonusaufgaben am Ende der Erarbeitung.</div>';
@@ -6323,8 +6324,8 @@
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
     h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
-    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
-    h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
+    h += '<div class="chips">' + (meta.art === "K" && !teacher() ? "" : '<span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>");
+
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
     h += '<span class="status13 no-print"><span class="status13-l" id="' + id + '-stl">Mein Stand:</span><span class="seg status-seg" role="group" aria-labelledby="' + id + '-stl" title="Schätzen Sie selbst ein, wie gut Sie das Thema dieser Lerneinheit können. Nur Sie sehen das.">' + ["offen", "ueben", "sitzt"].map(function (s) {
       return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '" title="' + STATUS13[s] + '">' + STATUS[s] + "</button>"; }).join("") + "</span></span>" + headActions(id) + "</div>";
@@ -6908,9 +6909,10 @@
     var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
     if (!src || !/Code prüfen/.test(src.textContent)) return;
     var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
-    b.title = "ByteBach prüft Ihren Code. Das Ergebnis steht unter der Aufgabe.";
+    b.title = "ByteBach führt Ihren Code aus und prüft ihn. Ausgabe und Ergebnis stehen direkt darunter.";
     b.addEventListener("click", function () {
       var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
+      var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled && !rb.hidden) rb.click(); // Version 14: gleich mit ausführen
       s2.click();
       setTimeout(function () {
         var c = task.querySelector(".console-slot .console"); if (!c) return;
@@ -7045,23 +7047,22 @@
     var ro = reiheOf(id); if (!ro) return "";
     var r = ro.r, ls = DK.haupt[r.id] || {}, regular = r.blaetter.filter(function (b) { return sheetMeta(b).ds !== "Reserve"; }), k = regular.indexOf(id) + 1;
     var h = '<div class="hb-row3 solo-reihe"><div class="hb-prog" style="--c:var(--' + r.farbe + ')">';
-    h += '<button class="iconbtn ueb13" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span class="hide-sm">Überblick</span></button>';
     h += '<span class="hb-ls solo-ls" title="' + esc(rLong(r) + ": " + (ls.titel || r.titel)) + '"><span class="hb-r">' + rName(r) + '</span><span class="hb-lt">' + esc(ls.titel || r.titel) + "</span></span>";
     h += '<div class="hb-track" role="group" aria-label="Lerneinheiten dieser Reihe">' + r.blaetter.map(function (b) {
       var cur = b === id, res = sheetMeta(b).ds === "Reserve";
       return '<button class="hb-seg' + (cur ? " now cur" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
     }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
     h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + regular.length : sheetMeta(id).ds === "Reserve" ? "Reserve" : "") + "</span>";
-    h += set13Btn();
-    if (CFG.tour) h += '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button>';
     return h + "</div>" + (SET13.open ? set13Pop() : "") + "</div>";
   }
   var _topbarV12 = topbar;
   topbar = function (crumbs, id) {
     if (!soloMode() || !id) return _topbarV12(crumbs, id);
-    var hc = S.ui.hc, h; S.ui.hc = 1; // ohne die alte Reglerzeile bauen
+    /* Version 14: Niveau, Sprache, Umfang und Dauer stehen wieder offen in der Kopfzeile (ein Klick genügt) */
+    var hc = S.ui.hc, h; S.ui.hc = 0;
     try { h = _topbarV12(crumbs, id); } finally { S.ui.hc = hc; }
-    h = h.replace('<header class="topbar no-print compact"', '<header class="topbar no-print solo13"');
+    h = h.replace('<header class="topbar no-print', '<header class="topbar no-print solo13');
+    if (CFG.tour) h = h.replace('<img class="schullogo', '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button><img class="schullogo');
     return h.replace(/<button class="iconbtn hb-collapse"[^>]*>[^<]*<\/button>/, "");
   };
   // Höhe der Kopfzeile: --hb-r1 (oberste Zeile, scrollt in der Schülerversion weg), --header-h (was beim Scrollen stehen bleibt)
@@ -7076,10 +7077,10 @@
 
   /* ---------- Befund 13: Anleitung zeigt den Knopf „Einstellungen“ statt nur den Regler „Niveau“ ---------- */
   TOUR.forEach(function (st) {
-    if (/ueberblick/.test(st.sel || "")) st.sel = ".solo-reihe [data-act='ueberblick'], .hb-row2 [data-act='ueberblick']";
+    if (/ueberblick/.test(st.sel || "")) st.sel = ".hb-row2 .navgrp";
     if (st.t === "So arbeiten Sie heute") {
-      st.sel = ".set13-btn, .hb-row2 .controls";
-      st.x = "Mit ⚙️ <b>Einstellungen</b> legen Sie fest, wie Sie heute arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
+      st.sel = ".hb-row2 .controls";
+      st.x = "Oben in der Leiste stellen Sie jederzeit mit einem Klick ein, wie Sie arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
     }
   });
 
