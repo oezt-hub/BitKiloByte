@@ -14,7 +14,7 @@ window.DIDAKTIK_NEU = {
       problem: ["Wie speichert ein Programm eine Rechnung?", "Wie speichert ein Programm eine Rechnung so, dass es sie anzeigen und mit ihr rechnen kann?"],
       auftrag: ["Sie bauen die Klasse Schritt für Schritt.", "Sie bauen die Klasse Rechnung Schritt für Schritt: Bauplan, Attribute, Ausgabe, Eingabe, Objekte."],
       fertig: [
-        { id: "12.1-E01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code." },
+        { id: "12.1-E01", t: "Es gibt eine Beschreibung der Rechnung, die das ganze Team lesen kann, und die Klasse Rechnung als Java-Code." },
         { id: "12.1-E02", t: "Die Klasse speichert Nummer, Kunde, Betrag und ob bezahlt ist." },
         { id: "12.1-E03", t: "Ein Programm zeigt den Rechnungskopf und den Bruttobetrag an." },
         { id: "12.1-E04", t: "Der Betrag lässt sich über die Tastatur eingeben." },

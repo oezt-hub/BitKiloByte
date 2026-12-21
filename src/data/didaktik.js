@@ -65,14 +65,14 @@ window.DIDAKTIK = {
     "Wie lassen sich Rechnungsdaten objektorientiert so abbilden, dass Speicherung, Ausgabe und Bruttoberechnung fehlerfrei erfolgen?"
    ],
    "auftrag": [
-    "Sie bauen die Klasse Rechnung in fünf Schritten: Bauplan, Attribute, Anzeige, Eingabe, Objekte. Dann prüft Herr Brandt die Klasse.",
-    "Entwickeln Sie die Klasse Rechnung Schritt für Schritt: Bauplan (UML), Attribute, Anzeige, Eingabe über die Tastatur und Objekte. Zum Schluss übergeben Sie die Klasse mit einem Testprogramm an Herrn Brandt.",
-    "Modellieren und implementieren Sie die Klasse Rechnung (UML-Klassendiagramm, Attribute, Programmstart und Ausgabe, Eingabe zur Laufzeit, Konstruktor) und übergeben Sie sie mit einem Testprogramm zur Abnahme."
+    "Sie bauen die Klasse Rechnung in fünf Schritten: eine Rechnung beschreiben, die Angaben speichern, die Rechnung anzeigen, Beträge eintippen, viele Rechnungen verwalten. Dann prüft Herr Brandt die Klasse.",
+    "Entwickeln Sie die Klasse Rechnung Schritt für Schritt: eine Beschreibung, die das ganze Team lesen kann, die gespeicherten Angaben, die Anzeige mit Bruttobetrag, die Eingabe des Nettobetrags und viele Rechnungen mit eigenen Werten. Zum Schluss übergeben Sie die Klasse mit einem Testprogramm an Herrn Brandt.",
+    "Entwickeln Sie die Klasse Rechnung schrittweise – von einer teamweit lesbaren Beschreibung über Speicherung, Ausgabe mit Bruttoberechnung und Eingabe zur Laufzeit bis zur Verwaltung beliebig vieler Rechnungen – und übergeben Sie sie mit einem Testprogramm zur Abnahme."
    ],
    "fertig": [
     {
      "id": "12.1-E01",
-     "t": "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code."
+     "t": "Es gibt eine Beschreibung der Rechnung, die das ganze Team lesen kann, und die Klasse Rechnung als Java-Code."
     },
     {
      "id": "12.1-E02",
@@ -152,16 +152,16 @@ window.DIDAKTIK = {
    ],
    "auftrag": [
     "Sie bauen die Klasse Bonuskonto in drei Schritten: anzeigen, buchen, schützen. Dann prüft Frau Roth die Klasse.",
-    "Entwickeln Sie die Klasse Bonuskonto in drei Schritten: eine Methode zum Anzeigen, Methoden mit Parameter und Rückgabewert zum Buchen und Bewerten, Datenkapselung zum Schützen. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Frau Roth."
+    "Entwickeln Sie die Klasse Bonuskonto in drei Schritten: Das Konto zeigt sich einheitlich an, es bucht beliebige Punktzahlen und nennt seinen Wert in Euro, und es schützt seinen Punktestand vor falschen Werten. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Frau Roth."
    ],
    "fertig": [
     {
      "id": "12.1-E07",
-     "t": "Jedes Konto zeigt sich mit anzeigen() selbst an."
+     "t": "Jedes Konto zeigt sich selbst an, immer im gleichen Format."
     },
     {
      "id": "12.1-E08",
-     "t": "Punkte werden mit Parameter gebucht, der Wert in Euro wird zurückgegeben."
+     "t": "Beliebige Punktzahlen lassen sich buchen; das Konto nennt seinen Wert in Euro."
     },
     {
      "id": "12.1-E09",
@@ -239,7 +239,7 @@ window.DIDAKTIK = {
    ],
    "auftrag": [
     "Sie bauen den Versandkostenrechner in vier Schritten: zwei Preise, ganze Preisliste, Menü, Etiketten. Dann prüft Herr Nowak den Rechner.",
-    "Entwickeln Sie den Versandkostenrechner in vier Schritten: Verzweigung (if/else), Preisstaffel und Versandart (else if, switch), Menü und Eingabeprüfung (do-while, while), Etiketten (for). Zum Schluss übergeben Sie das Produkt an Herrn Nowak."
+    "Entwickeln Sie den Versandkostenrechner in vier Schritten: die Preisgrenze bei 2 kg, die ganze Preisliste mit Versandarten, ein Menü mit Prüfung der Eingaben und den Etikettendruck. Zum Schluss übergeben Sie das Produkt an Herrn Nowak."
    ],
    "fertig": [
     {
@@ -273,8 +273,8 @@ window.DIDAKTIK = {
     "Herr Lindner aus Lager und Einkauf führt die Bestandsliste bisher von Hand. Ziel der Reihe: eine Lagerverwaltung, die beliebig viele Artikel mit ihren Lieferanten verwaltet, Warenausgänge bucht und rechtzeitig zeigt, was nachbestellt werden muss."
    ],
    "lage": [
-    "Die wheresoft GmbH verkauft Kassensysteme und das Zubehör dazu: Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet das Lager und den Einkauf. Er führt eine Bestandsliste. In jeder Zeile stehen die Artikelnummer, der Artikel, der Bestand und der Lieferant mit Ort.\n\nLetzte Woche ging einiges schief. Ein Kunde wartete drei Tage auf einen Etikettendrucker. Niemand hatte gemerkt, dass nur noch wenige da waren. Und eine Nachbestellung bei Scantec ging an die alte Adresse. Der Lieferant war umgezogen. Herr Lindner hatte den Ort aber nur in einer Zeile geändert.\n\nFrau Petersen aus der Entwicklung sagt: „Wir bauen eine **Lagerverwaltung** in Java. Jeder Artikel kennt seinen Lieferanten. Das Lager kann beliebig viele Artikel speichern. Und es sagt uns rechtzeitig, was knapp wird.“",
-    "Die wheresoft GmbH verkauft Kassensysteme und das passende Zubehör – Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet Lager und Einkauf. Den Bestand führt er in einer **Bestandsliste**: In jeder Zeile stehen Artikelnummer, Artikel, Bestand und Lieferant mit Ort.\n\nIn der letzten Woche ist einiges schiefgegangen: Ein Kunde wartete drei Tage auf einen Etikettendrucker, weil niemand bemerkt hatte, dass der Bestand fast aufgebraucht war. Außerdem ging eine Nachbestellung bei Scantec an die alte Adresse – der Lieferant war umgezogen, der Ort aber nur in einer von zwei Zeilen geändert worden.\n\nFrau Petersen aus der Entwicklung schlägt eine **Lagerverwaltung** in Java vor: Jeder Artikel kennt seinen Lieferanten, das Lager nimmt beliebig viele Artikel auf, bucht Warenausgänge und zeigt rechtzeitig, was nachbestellt werden muss."
+    "Die wheresoft GmbH verkauft Kassensysteme und das Zubehör dazu: Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet das Lager und den Einkauf. Er führt eine Bestandsliste. In jeder Zeile stehen die Artikelnummer, der Artikel, der Bestand und der Lieferant mit Ort.\n\nLetzte Woche ging einiges schief. Ein Kunde wartete drei Tage auf einen Etikettendrucker. Niemand hatte gemerkt, dass nur noch wenige da waren. Und eine Nachbestellung bei Scantec ging an die alte Adresse. Der Lieferant war umgezogen. Herr Lindner hatte den Ort aber nur in einer Zeile geändert.\n\nFrau Petersen aus der Entwicklung sagt: „Wir bauen eine **Lagerverwaltung** in Java. Eine neue Lieferantenadresse ändern wir dann nur noch an einer Stelle. Das Lager kann beliebig viele Artikel speichern. Und es sagt uns rechtzeitig, was knapp wird.“",
+    "Die wheresoft GmbH verkauft Kassensysteme und das passende Zubehör – Barcode-Scanner, Etikettendrucker, Thermorollen für Kassenbons. Herr Lindner leitet Lager und Einkauf. Den Bestand führt er in einer **Bestandsliste**: In jeder Zeile stehen Artikelnummer, Artikel, Bestand und Lieferant mit Ort.\n\nIn der letzten Woche ist einiges schiefgegangen: Ein Kunde wartete drei Tage auf einen Etikettendrucker, weil niemand bemerkt hatte, dass der Bestand fast aufgebraucht war. Außerdem ging eine Nachbestellung bei Scantec an die alte Adresse – der Lieferant war umgezogen, der Ort aber nur in einer von zwei Zeilen geändert worden.\n\nFrau Petersen aus der Entwicklung schlägt eine **Lagerverwaltung** in Java vor: Lieferantendaten ändert man nur noch an einer Stelle, das Lager nimmt beliebig viele Artikel auf, bucht Warenausgänge und zeigt rechtzeitig, was nachbestellt werden muss."
    ],
    "material": [
     {
@@ -341,17 +341,17 @@ window.DIDAKTIK = {
     "Wie kann ein Programm viele Artikel samt Lieferanten verwalten, Warenausgänge buchen und rechtzeitig zeigen, was nachbestellt werden muss?"
    ],
    "auftrag": [
-    "Sie bauen die Lagerverwaltung in vier Schritten: Artikel und Lieferant verbinden, viele Werte speichern, Lager anlegen, suchen und filtern. Dann prüft Herr Lindner sie.",
-    "Entwickeln Sie die Lagerverwaltung in vier Schritten: Assoziation Artikel → Lieferant, Arrays für die Wochenauswertung, ArrayList für das Lager, Suchen und Filtern. Zum Schluss nimmt Herr Lindner sie ab."
+    "Sie bauen die Lagerverwaltung in vier Schritten: Lieferantendaten nur einmal speichern, Warenausgänge einer Woche auswerten, ein Lager anlegen, Artikel finden und eine Nachbestellliste erstellen. Dann prüft Herr Lindner sie.",
+    "Entwickeln Sie die Lagerverwaltung in vier Schritten: Lieferantendaten nur einmal speichern, die Warenausgänge einer Woche auswerten, ein Lager für beliebig viele Artikel anlegen, Artikel finden und eine Nachbestellliste erstellen. Zum Schluss nimmt Herr Lindner sie ab."
    ],
    "fertig": [
     {
      "id": "12.1-E13",
-     "t": "Jeder Artikel kennt seinen Lieferanten."
+     "t": "Lieferantendaten stehen nur noch einmal im Programm."
     },
     {
      "id": "12.1-E21",
-     "t": "Die Warenausgänge der Woche lassen sich im Array auswerten."
+     "t": "Die Warenausgänge der Woche lassen sich auswerten."
     },
     {
      "id": "12.1-E15",
@@ -367,7 +367,7 @@ window.DIDAKTIK = {
     },
     {
      "id": "12.1-E14",
-     "t": "Der Ablauf ist als Sequenzdiagramm dokumentiert (Vertiefung)."
+     "t": "Der Ablauf beim Auslagern ist für neue Kolleginnen und Kollegen aufgezeichnet (Vertiefung)."
     }
    ]
   },
@@ -377,13 +377,13 @@ window.DIDAKTIK = {
    "produkt": "Kundenverwaltung mit Oberklasse Kunde und Kundenarten",
    "kurz": [
     "wheresoft hat jetzt Firmen- und Privatkunden. Sie bauen eine Kundenverwaltung ohne doppelten Code.",
-    "Ziel der Reihe: eine Kundenverwaltung, in der Firmen- und Privatkunden von einer gemeinsamen Oberklasse erben und ihren Rabatt jeweils selbst berechnen.",
-    "Ziel der Reihe ist eine Klassenhierarchie mit abstrakter Oberklasse, Unterklassen und polymorpher Preisberechnung."
+    "Ziel der Reihe: eine Kundenverwaltung, in der das Gemeinsame aller Kunden nur einmal programmiert ist und jede Kundenart ihren Rabatt selbst berechnet.",
+    "Ziel der Reihe ist eine redundanzfreie Kundenverwaltung mit kundenartspezifischer Rabattberechnung."
    ],
    "lage": [
     "wheresoft bietet jetzt auch Online-Schulungen für **Privatleute** an. Bisher gab es nur **Firmenkunden**. Zwei Kollegen haben dafür zwei Klassen geschrieben: Firmenkunde und Privatkunde. Vieles darin ist genau gleich.\n\nFrau Seidel aus dem Vertrieb möchte die Adressanzeige ändern. Jetzt muss jemand beide Klassen ändern. Und die Rabatte sind auch verschieden: Firmen bekommen 3 %, Privatleute bei der ersten Bestellung 5 %.\n\nFrau Petersen sagt: „Das Gemeinsame schreiben wir nur einmal. Das Besondere bleibt in der eigenen Klasse.“",
     "Seit Kurzem bietet die wheresoft GmbH Online-Schulungen auch für **Privatpersonen** an – bisher gab es nur **Firmenkunden**. Zwei Entwickler haben dafür unabhängig voneinander die Klassen Firmenkunde und Privatkunde geschrieben, die zu großen Teilen identisch sind.\n\nFrau Seidel aus dem Vertrieb wünscht sich eine geänderte Adressanzeige – nun muss jemand beide Klassen anpassen und darf keine vergessen. Außerdem gelten unterschiedliche Rabattregeln: Firmenkunden erhalten 3 %, Privatkunden bei der ersten Bestellung 5 %.\n\nFrau Petersen gibt die Richtung vor: „Was alle Kunden gemeinsam haben, programmieren wir nur einmal. Das Besondere jeder Kundenart bleibt in ihrer eigenen Klasse.“",
-    "Mit dem Privatkundengeschäft entstanden zwei weitgehend redundante Klassen Firmenkunde und Privatkunde. Änderungen müssen doppelt erfolgen; zudem gelten kundenartspezifische Rabattregeln (3 % bzw. 5 % bei Erstbestellung).\n\nGefordert ist eine Klassenhierarchie, die Gemeinsamkeiten generalisiert und Besonderheiten – insbesondere die Rabattregel – spezialisiert."
+    "Mit dem Privatkundengeschäft entstanden zwei weitgehend redundante Klassen Firmenkunde und Privatkunde. Änderungen müssen doppelt erfolgen; zudem gelten kundenartspezifische Rabattregeln (3 % bzw. 5 % bei Erstbestellung).\n\nGefordert ist eine Lösung, die Gemeinsamkeiten nur einmal implementiert und Besonderheiten – insbesondere die Rabattregel – je Kundenart zulässt."
    ],
    "material": [
     {
@@ -395,17 +395,17 @@ window.DIDAKTIK = {
    "problem": [
     "Wie schreibt man gemeinsamen Code nur einmal?",
     "Wie schreibt man Code, den mehrere Kundenarten gemeinsam haben, nur einmal – und erlaubt trotzdem eigene Regeln?",
-    "Wie werden Gemeinsamkeiten generalisiert und Besonderheiten spezialisiert?"
+    "Wie lassen sich Gemeinsamkeiten einmalig implementieren und Besonderheiten je Kundenart erhalten?"
    ],
    "auftrag": [
-    "Sie bauen eine Oberklasse Kunde und zwei Unterklassen. Dann bekommt jede Kundenart ihren Rabatt.",
-    "Entwickeln Sie die Oberklasse Kunde mit den Unterklassen Firmenkunde und Privatkunde und lassen Sie jede Kundenart ihren Rabatt selbst berechnen.",
-    "Implementieren Sie eine Vererbungshierarchie mit abstrakter Oberklasse und überschriebener Rabattmethode."
+    "Sie schreiben das Gemeinsame aller Kunden nur einmal. Dann bekommt jede Kundenart ihren eigenen Rabatt.",
+    "Bauen Sie die Kundenverwaltung so um, dass das Gemeinsame von Firmenkunde und Privatkunde nur einmal programmiert ist, und lassen Sie jede Kundenart ihren Rabatt selbst berechnen.",
+    "Implementieren Sie eine redundanzfreie Kundenverwaltung, in der jede Kundenart ihren Rabatt selbst berechnet."
    ],
    "fertig": [
     {
      "id": "12.1-E17",
-     "t": "Firmenkunde und Privatkunde erben von Kunde."
+     "t": "Das Gemeinsame von Firmenkunde und Privatkunde steht nur noch einmal im Code."
     },
     {
      "id": "12.1-E18",
@@ -420,12 +420,12 @@ window.DIDAKTIK = {
    "kurz": [
     "Die Schulungsbuchung stürzt bei Tippfehlern ab. Sie machen sie robust und bauen ein Fenster, das auf Klicks reagiert.",
     "Ziel der Reihe: eine Schulungsbuchung, die Tippfehler abfängt statt abzustürzen und über ein Fenster mit Auswahlliste und Schaltflächen bedient wird.",
-    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit Ausnahmebehandlung, grafischen Dialogen und einer ereignisgesteuerten Oberfläche."
+    "Ziel der Reihe ist eine fehlertolerante Buchungsanwendung mit grafischer Oberfläche, die auf Benutzeraktionen reagiert."
    ],
    "lage": [
     "Frau Demir leitet die Schulungen bei wheresoft. Ihr Team nimmt Buchungen am Telefon an und tippt sie in ein kleines Programm. Das Programm fragt: „Wie viele Teilnehmende?“\n\nGestern hat eine Kollegin „drei“ statt 3 eingetippt. Das Programm ist abgestürzt. Die Buchung war weg. Der Kunde musste warten.\n\nFrau Demir wünscht sich: Das Programm soll bei Tippfehlern nicht abstürzen. Und es soll Fenster haben, wie andere Programme auch. Am liebsten ein Fenster, das offen bleibt, mit einem Knopf zum Buchen.",
     "Frau Demir leitet den Bereich Schulungen. Ihr Team nimmt Anmeldungen telefonisch entgegen und erfasst sie in einem kleinen Java-Programm, das im Terminal nach Schulung und Teilnehmerzahl fragt.\n\nGestern hat eine Kollegin bei der Teilnehmerzahl „drei“ statt 3 eingetippt – das Programm ist abgestürzt, die Eingaben waren verloren, und der Kunde am Telefon musste warten.\n\nFrau Demir wünscht sich zweierlei: Das Programm soll Tippfehler abfangen, statt abzustürzen, und es soll mit Fenstern und einer Auswahlliste bedient werden können – am besten in einem Buchungsfenster, das offen bleibt und auf Klicks reagiert.",
-    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Ausnahmebehandlung mit erneuter Abfrage, eine Bedienung über Dialogfenster und schließlich eine ereignisgesteuerte Oberfläche."
+    "Die terminalbasierte Schulungsbuchung bricht bei ungültigen Eingaben mit einer Ausnahme ab. Gefordert sind eine Behandlung ungültiger Eingaben mit erneuter Abfrage, eine Bedienung über Fenster und schließlich eine Oberfläche, die dauerhaft geöffnet bleibt und auf Klicks reagiert."
    ],
    "material": [
     {
@@ -440,9 +440,9 @@ window.DIDAKTIK = {
     "Wie werden Laufzeitfehler behandelt und grafische, ereignisgesteuerte Oberflächen umgesetzt?"
    ],
    "auftrag": [
-    "Sie fangen Fehler mit try und catch ab. Dann bauen Sie Fenster und zum Schluss ein Fenster mit Schaltflächen.",
-    "Machen Sie die Buchung mit try/catch robust, bauen Sie eine Fensterversion mit Auswahlliste und zum Schluss ein Buchungsfenster, das auf Klicks reagiert.",
-    "Implementieren Sie Ausnahmebehandlung, eine dialogbasierte und abschließend eine ereignisgesteuerte Benutzeroberfläche."
+    "Sie machen die Buchung sicher gegen Tippfehler. Dann bauen Sie Fenster und zum Schluss ein Fenster mit Schaltflächen.",
+    "Machen Sie die Buchung robust gegen Tippfehler, bauen Sie eine Fensterversion mit Auswahlliste und zum Schluss ein Buchungsfenster, das auf Klicks reagiert.",
+    "Machen Sie die Buchung fehlertolerant und setzen Sie eine Bedienung über Fenster um, abschließend mit einem dauerhaft geöffneten Buchungsfenster."
    ],
    "fertig": [
     {
@@ -566,8 +566,8 @@ window.DIDAKTIK = {
     "Wie entwirft man eine Datenbank so, dass jede Angabe genau einmal gespeichert ist und sich die Daten nicht widersprechen können?"
    ],
    "auftrag": [
-    "Sie planen die Fuhrpark-Datenbank in fünf Schritten: Liste zerlegen, ER-Diagramm zeichnen, Kardinalitäten bestimmen, Tabellen festlegen, normalisieren. Danach entwerfen Sie allein eine Datenbank für Frau Demir.",
-    "Entwerfen Sie die Fuhrpark-Datenbank in fünf Schritten: Redundanz erkennen und Liste zerlegen, ER-Modell erstellen, Kardinalitäten 1:1, 1:n, n:m bestimmen, Relationenmodell ableiten, bis zur 3. Normalform normalisieren. In der Abnahme entwerfen Sie eigenständig die Schulungsdatenbank für Frau Demir."
+    "Sie planen die Fuhrpark-Datenbank in fünf Schritten: Liste zerlegen, einen Plan zeichnen, klären, wie viele zu wie vielen gehören, Tabellen festlegen, eine unordentliche Liste in Ordnung bringen. Danach entwerfen Sie allein eine Datenbank für Frau Demir.",
+    "Entwerfen Sie die Fuhrpark-Datenbank in fünf Schritten: doppelte Angaben finden und die Liste zerlegen, einen Plan der Daten und ihrer Zusammenhänge zeichnen, klären, wie viele zu wie vielen gehören, aus dem Plan Tabellen ableiten und eine unübersichtliche Liste schrittweise bereinigen. In der Abnahme entwerfen Sie eigenständig die Schulungsdatenbank für Frau Demir."
    ],
    "fertig": [
     {
@@ -576,19 +576,19 @@ window.DIDAKTIK = {
     },
     {
      "id": "12.2-E02",
-     "t": "Mitarbeiter, Fahrt und Fahrzeug stehen im ER-Diagramm."
+     "t": "Mitarbeiter, Fahrt und Fahrzeug stehen in einem Plan der Datenbank."
     },
     {
      "id": "12.2-E03",
-     "t": "Alle Beziehungen haben die richtige Kardinalität, auch „darf fahren“."
+     "t": "Für jede Beziehung ist geklärt, wie viele zu wie vielen gehören, auch bei „darf fahren“."
     },
     {
      "id": "12.2-E04",
-     "t": "Das Relationenmodell mit Primär- und Fremdschlüsseln steht."
+     "t": "Aus dem Plan sind Tabellen mit Schlüsseln geworden."
     },
     {
      "id": "12.2-E05",
-     "t": "Die Werkstattliste ist in der 3. Normalform."
+     "t": "Die Werkstattliste ist so zerlegt, dass keine vermeidbare doppelte Angabe bleibt."
     },
     {
      "id": "12.2-A5",
@@ -626,7 +626,7 @@ window.DIDAKTIK = {
    ],
    "auftrag": [
     "Sie bauen die Schulungsdatenbank in vier Schritten: Tabellen anlegen, Daten pflegen, abfragen, sortieren und suchen. Dann prüft Herr Okafor sie mit Testfällen.",
-    "Setzen Sie die Schulungsdatenbank in vier Schritten um: CREATE TABLE mit Schlüsseln, Datenpflege mit INSERT/UPDATE/DELETE, Abfragen mit SELECT und WHERE, Sortieren und Suchen mit ORDER BY, LIKE und BETWEEN. In der Abnahme weisen Sie die Funktionsfähigkeit mit Testfällen nach."
+    "Setzen Sie die Schulungsdatenbank in vier Schritten um: Tabellen mit allen Schlüsseln anlegen, Daten eintragen, ändern und löschen, Frau Demirs Fragen mit Abfragen beantworten, Ergebnisse sortieren und gezielt suchen. In der Abnahme weisen Sie die Funktionsfähigkeit mit Testfällen nach."
    ],
    "fertig": [
     {
@@ -681,7 +681,7 @@ window.DIDAKTIK = {
    ],
    "auftrag": [
     "Sie schreiben den Bericht in vier Schritten: Kennzahlen, Zahlen je Gruppe, Listen mit Namen, Listen mit allen Kunden. Dann prüft Herr Kaya ihn.",
-    "Erstellen Sie den Bericht in vier Schritten: Kennzahlen mit Aggregatfunktionen, Aufschlüsselungen mit GROUP BY und HAVING, Listen mit INNER JOIN, vollständige Listen mit LEFT JOIN und IS NULL. In der Abnahme weisen Sie die Richtigkeit mit Testfällen nach."
+    "Erstellen Sie den Bericht in vier Schritten: Kennzahlen des Monats, Zahlen je Kategorie, Kunde und Mitarbeiter, Listen mit Namen statt Nummern, vollständige Listen auch mit Kunden ohne Ticket. In der Abnahme weisen Sie die Richtigkeit mit Testfällen nach."
    ],
    "fertig": [
     {
@@ -876,9 +876,9 @@ window.DIDAKTIK = {
   },
   "12.1-E02": {
    "tls": [
-    "Frau Petersen findet Ihr Klassendiagramm gut. Jetzt soll es genau werden. Herr Brandt hat eine Notiz geschrieben. Darin steht, was die Klasse speichern muss. Für den Computer gibt es verschiedene Arten von Werten: ganze Zahlen, Kommazahlen, Text und ja oder nein. Mit Zahlen kann der Computer rechnen. Mit Text kann er nicht rechnen. Sie wählen für jede Angabe die passende Art. Diese Art heißt **Datentyp**. Ist der Datentyp falsch, rechnet das Programm später nicht richtig.",
-    "Ihr Klassendiagramm kommt bei Frau Petersen gut an. „Jetzt wird es genau“, sagt sie und leitet Ihnen eine Notiz von Herrn Brandt weiter. Darin steht, welche Angaben die Klasse speichern muss und wie diese Angaben aussehen. Für den Computer ist das ein wichtiger Unterschied: Mit einer ganzen Zahl oder einer Kommazahl kann er rechnen, mit einem Text nicht, und manche Angaben kennen nur „ja“ oder „nein“. Wählen Sie für jede Angabe den passenden **Datentyp** und legen Sie die Attribute in der Klasse an – sonst rechnet das Programm später falsch oder gar nicht.",
-    "Frau Petersen bestätigt Ihren Entwurf und leitet Ihnen eine Notiz von Herrn Brandt weiter, die die zu speichernden Angaben samt Beispielwerten aufführt. Für die Implementierung ist jedem Attribut ein geeigneter **Datentyp** zuzuordnen: Ganzzahlen und Gleitkommazahlen erlauben Berechnungen, Zeichenketten speichern Text, Wahrheitswerte bilden zweiwertige Zustände ab. Eine unpassende Wahl führt bei späteren Berechnungen zu Fehlern. Ihr Auftrag: die Attribute mit Datentyp und Sichtbarkeit in der Klasse Rechnung deklarieren."
+    "Frau Petersen findet Ihr Klassendiagramm gut. Jetzt soll es genau werden. Herr Brandt hat eine Notiz geschrieben. Darin steht, was die Klasse speichern muss, mit Beispielen. Herr Brandt schreibt dazu: „Mit den Beträgen will ich später rechnen. Und zwar ohne Fehler.“",
+    "Ihr Klassendiagramm kommt bei Frau Petersen gut an. „Jetzt wird es genau“, sagt sie und leitet Ihnen eine Notiz von Herrn Brandt weiter. Darin steht, welche Angaben die Klasse speichern muss, jeweils mit Beispielwerten. Herr Brandt schreibt dazu: „Mit den Beträgen will ich später rechnen – und zwar ohne Fehler.“",
+    "Frau Petersen bestätigt Ihren Entwurf und leitet Ihnen eine Notiz von Herrn Brandt weiter, die die zu speichernden Angaben samt Beispielwerten aufführt. Herr Brandt betont, dass mit den Beträgen später fehlerfrei gerechnet werden muss."
    ],
    "frage": [
     "Herr Brandt will mit den Beträgen rechnen. Wie muss die Klasse die vier Angaben speichern, damit das Programm richtig damit arbeitet?",
@@ -1000,9 +1000,9 @@ window.DIDAKTIK = {
   },
   "12.1-E03": {
    "tls": [
-    "Die Klasse speichert jetzt alle Angaben. Aber Herr Brandt sieht nichts davon. Er kommt in die Entwicklung und fragt: „Wo ist denn meine Rechnung?“ Er hat aufgemalt, wie die Anzeige aussehen soll. Das Brutto ist ihm besonders wichtig. Dort hat er bisher die meisten Fehler gemacht. Ein Java-Programm braucht einen festen Startpunkt. Von dort aus soll es die Rechnung anzeigen. Das Brutto soll das Programm selbst ausrechnen.",
-    "Die Klasse kann jetzt alle Angaben speichern – nur sieht Herr Brandt davon nichts. „Und wo ist meine Rechnung?“, fragt er, als er in die Entwicklung kommt. Er hat skizziert, wie die Anzeige aussehen soll. Am wichtigsten ist ihm der Bruttobetrag, denn genau dort sind bisher die meisten Fehler passiert. Damit ein Java-Programm überhaupt startet, braucht es einen festen Startpunkt. Von dort aus soll das Programm die Rechnung im Terminal anzeigen und den Bruttobetrag selbst ausrechnen.",
-    "Die Attribute sind implementiert, eine Ausgabe fehlt jedoch. Herr Brandt legt eine Skizze der gewünschten Bildschirmanzeige vor; besonderen Wert legt er auf den automatisch berechneten Bruttobetrag, da hier bislang die meisten Fehler entstanden. Für die Ausführung benötigt das Programm einen definierten Einstiegspunkt, die main-Methode. Ihr Auftrag: ein ausführbares Programm schreiben, das die Rechnung im Terminal ausgibt und den Bruttobetrag berechnet."
+    "Die Klasse speichert jetzt alle Angaben. Aber Herr Brandt sieht nichts davon. Er kommt in die Entwicklung und fragt: „Wo ist denn meine Rechnung?“ Er hat aufgemalt, wie die Anzeige aussehen soll. Das Brutto ist ihm besonders wichtig. Dort hat er bisher die meisten Fehler gemacht. Und das Programm lässt sich noch nicht einmal starten. Herr Brandt will es starten und sofort seine Rechnung sehen. Das Brutto soll das Programm selbst ausrechnen.",
+    "Die Klasse kann jetzt alle Angaben speichern – nur sieht Herr Brandt davon nichts. „Und wo ist meine Rechnung?“, fragt er, als er in die Entwicklung kommt. Er hat skizziert, wie die Anzeige aussehen soll. Am wichtigsten ist ihm der Bruttobetrag, denn genau dort sind bisher die meisten Fehler passiert. Das Programm lässt sich aber noch nicht einmal starten. Herr Brandt möchte es starten, die Rechnung im Terminal sehen und den Bruttobetrag nie wieder selbst ausrechnen müssen.",
+    "Die Attribute sind implementiert, eine Ausgabe fehlt jedoch. Herr Brandt legt eine Skizze der gewünschten Bildschirmanzeige vor; besonderen Wert legt er auf den automatisch berechneten Bruttobetrag, da hier bislang die meisten Fehler entstanden. Das Programm ist jedoch noch nicht ausführbar. Gefordert ist ein Programm, das sich starten lässt, die Rechnung im Terminal ausgibt und den Bruttobetrag selbst berechnet."
    ],
    "frage": [
     "Herr Brandt sieht von der Klasse noch nichts. Wie bringen wir das Programm dazu, zu starten, die Rechnung zu zeigen und das Brutto selbst auszurechnen?",
@@ -1119,9 +1119,9 @@ window.DIDAKTIK = {
   },
   "12.1-E04": {
    "tls": [
-    "Herr Brandt testet das Programm. Er ist zufrieden. Aber dann kommt die nächste Rechnung. Er schreibt eine E-Mail: Für jede neue Rechnung muss jemand den Betrag im Code ändern. Das geht so nicht. Herr Brandt will das Programm starten und den Betrag selbst eintippen. Dann will er sofort das Brutto sehen. Ein Programm kann Eingaben von der Tastatur lesen. Dafür braucht es ein Werkzeug. Java bringt dieses Werkzeug schon mit. Die Zeilen dafür müssen Sie nicht auswendig können. Sie sollen aber verstehen, was jede Zeile macht.",
-    "Herr Brandt hat das Programm getestet und ist zufrieden – bis zur nächsten Rechnung. In einer E-Mail beschwert er sich: Für jeden neuen Betrag muss jemand aus der Entwicklung den Code ändern. Er möchte das Programm einfach starten, den Nettobetrag eintippen und sofort das Brutto sehen. Damit ein Programm während des Laufens etwas von der Tastatur lesen kann, braucht es ein Werkzeug, das Java schon mitbringt. Die Zeilen dafür müssen Sie nicht auswendig können, aber Sie sollten verstehen, was jede Zeile tut.",
-    "Herr Brandt bemängelt per E-Mail, dass der Nettobetrag fest im Quelltext steht und für jede Rechnung eine Codeänderung nötig ist. Gefordert ist eine Eingabe zur Laufzeit: Der Nettobetrag soll über die Tastatur erfasst und der Bruttobetrag unmittelbar ausgegeben werden. Java stellt dafür die Klasse Scanner bereit. Ihr Auftrag: die Eingabe mit dem Scanner umsetzen und die Funktion der benötigten Anweisungen erläutern."
+    "Herr Brandt testet das Programm. Er ist zufrieden. Aber dann kommt die nächste Rechnung. Er schreibt eine E-Mail: Für jede neue Rechnung muss jemand den Betrag im Code ändern. Das geht so nicht. Herr Brandt will das Programm starten und den Betrag selbst eintippen. Dann will er sofort das Brutto sehen.",
+    "Herr Brandt hat das Programm getestet und ist zufrieden – bis zur nächsten Rechnung. In einer E-Mail beschwert er sich: Für jeden neuen Betrag muss jemand aus der Entwicklung den Code ändern. Er möchte das Programm einfach starten, den Nettobetrag eintippen und sofort das Brutto sehen.",
+    "Herr Brandt bemängelt per E-Mail, dass der Nettobetrag fest im Quelltext steht und für jede Rechnung eine Codeänderung nötig ist. Gefordert ist eine Eingabe zur Laufzeit: Der Nettobetrag soll über die Tastatur erfasst und der Bruttobetrag unmittelbar ausgegeben werden."
    ],
    "frage": [
     "Herr Brandt will den Betrag selbst eintippen. Wie kommt die Zahl in das Programm, während es läuft?",
@@ -1450,12 +1450,12 @@ window.DIDAKTIK = {
   },
   "12.1-E07": {
    "tls": [
-    "Frau Roth zeigt ihre Kontenliste: „Jede Zeile schreibe ich selbst. Einmal so, einmal anders. Und einmal stand da 430 statt 340.“ Heute bekommt das Bonuskonto eine erste Fähigkeit: Es soll sich selbst anzeigen. Immer gleich. Dafür schreiben Sie eine **Methode**.",
-    "Frau Roth legt ihre Kontenübersicht auf den Tisch: „Jede Zeile tippe ich von Hand – mal mit ‚Punkte‘, mal mit ‚P.‘, und einmal stand da 430 statt 340.“ Heute bekommt die Klasse Bonuskonto ihre erste Fähigkeit: Jedes Konto soll sich selbst anzeigen, immer im gleichen Format. Fähigkeiten eines Objekts programmiert man als **Methoden**."
+    "Frau Roth schreibt jede Woche eine neue Kontenliste. Jede Zeile tippt sie von Hand ab. Mal steht da „340 P.“, mal „340 Punkte“. Und einmal stand da 430 statt 340. Ein Kunde hat sich schon beschwert. Frau Roth fragt: „Geht das nicht automatisch? Jede Zeile soll gleich aussehen, zum Beispiel ‚Zweirad Brenner: 340 Punkte‘. Und die Zahl soll immer stimmen.“",
+    "Frau Roth legt ihre Kontenübersicht auf den Tisch. Jede Woche tippt sie die Liste neu ab, Zeile für Zeile: „Mal schreibe ich ‚Punkte‘, mal ‚P.‘ – und einmal stand da 430 statt 340. Ein Kunde hat sich schon beschwert.“ Sie wünscht sich, dass jedes Konto immer im gleichen Format erscheint, zum Beispiel ‚Zweirad Brenner: 340 Punkte‘, und dass die Zahl stimmt, ohne dass jemand sie abtippt."
    ],
    "frage": [
-    "Wie zeigt sich ein Bonuskonto selbst an?",
-    "Wie bringt man einem Bonuskonto bei, sich selbst immer gleich anzuzeigen?"
+    "Wie bekommt jedes Konto eine Zeile, die immer gleich aussieht und die richtige Zahl zeigt?",
+    "Wie sorgen wir dafür, dass jedes Konto immer im gleichen Format und mit dem richtigen Punktestand erscheint, ohne dass jemand die Zeile abtippt?"
    ],
    "ideen": [
     "eine Vorlage für die Zeile",
@@ -1567,12 +1567,12 @@ window.DIDAKTIK = {
   },
   "12.1-E08": {
    "tls": [
-    "Die Konten zeigen sich jetzt selbst an. Aber Frau Roth rechnet noch mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte buchen, mal 25. Und Kunden fragen: Was sind meine Punkte in Euro wert?“ Dafür braucht die Methode einen **Wert von außen**. Und sie muss ein **Ergebnis** liefern.",
-    "Die Konten zeigen sich jetzt einheitlich an – doch Frau Roth bucht weiterhin mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte gutschreiben, mal 25, mal 100 einlösen. Und Kunden fragen ständig, was ihre Punkte in Euro wert sind.“ Dafür muss eine Methode einen **Wert von außen bekommen** – und eine andere ein **Ergebnis zurückliefern**."
+    "Die Konten zeigen sich jetzt selbst an. Aber Frau Roth rechnet noch mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte buchen, mal 25. Und Kunden fragen: Was sind meine Punkte in Euro wert?“ Das soll das Bonuskonto jetzt selbst können.",
+    "Die Konten zeigen sich jetzt einheitlich an – doch Frau Roth bucht weiterhin mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte gutschreiben, mal 25, mal 100 einlösen. Und Kunden fragen ständig, was ihre Punkte in Euro wert sind.“ Beides soll das Bonuskonto jetzt selbst erledigen – für jede beliebige Punktzahl."
    ],
    "frage": [
-    "Wie bekommt eine Methode einen Wert, und wie liefert sie ein Ergebnis?",
-    "Wie gibt man einer Methode einen Wert mit, und wie liefert sie ein Ergebnis zurück?"
+    "Wie kann das Konto jede Punktzahl buchen und Kunden sagen, was ihre Punkte wert sind?",
+    "Wie bucht das Konto jede beliebige Punktzahl, und wie nennt es auf Nachfrage seinen Wert in Euro?"
    ],
    "ideen": [
     "beim Aufruf die Anzahl mitgeben",
@@ -1694,8 +1694,8 @@ window.DIDAKTIK = {
   },
   "12.1-E09": {
    "tls": [
-    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Jetzt steht das Konto bei −180. Frau Roth ruft an: „Das darf nie wieder passieren! Und niemand soll einfach eine Zahl in ein Konto schreiben können.“ Heute schützen Sie die Punkte. Nur Methoden dürfen sie ändern, und die prüfen den Wert.",
-    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst – das Konto steht bei −180. Frau Roth ist verärgert: „Das darf nie wieder passieren. Und niemand soll den Punktestand einfach überschreiben können!“ Heute schützen Sie die Attribute: Nur Methoden der Klasse dürfen sie ändern – und diese Methoden prüfen jeden Wert."
+    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Jetzt steht das Konto bei −180. Frau Roth ruft an: „Das darf nie wieder passieren! Und niemand soll einfach eine Zahl in ein Konto schreiben können.“ Heute sorgen Sie dafür, dass so etwas nicht mehr passieren kann.",
+    "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst – das Konto steht bei −180. Frau Roth ist verärgert: „Das darf nie wieder passieren. Und niemand soll den Punktestand einfach überschreiben können!“ Heute sorgen Sie dafür, dass das Bonuskonto so etwas gar nicht erst zulässt."
    ],
    "frage": [
     "Wie schützen wir die Punkte vor falschen Werten?",
@@ -1869,8 +1869,8 @@ window.DIDAKTIK = {
   },
   "12.1-E10": {
    "tls": [
-    "Café Morgenrot ruft an: „Unser Päckchen wog genau 2 kg. Warum haben wir 7,50 Euro bezahlt?“ Herr Nowak schaut in die Preisliste: Bis 2 kg kostet es 4,50 Euro. Er hat sich vertan. Heute bauen Sie die erste Regel: Bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm **entscheiden**.",
-    "Das Café Morgenrot reklamiert: „Unser Päckchen wog genau 2,0 kg – warum wurden 7,50 Euro berechnet?“ Laut Preisliste kostet eine Sendung bis 2 kg nur 4,50 Euro. Herr Nowak hat sich an der Grenze vertan. Heute programmieren Sie die erste Regel: bis 2 kg 4,50 Euro, sonst 7,50 Euro. Dafür muss das Programm zwischen zwei Fällen **entscheiden**."
+    "Café Morgenrot ruft an: „Unser Päckchen wog genau 2 kg. Warum haben wir 7,50 Euro bezahlt?“ Herr Nowak schaut in die Preisliste: Bis 2 kg kostet es 4,50 Euro. Er hat sich vertan. Heute bauen Sie die erste Regel: Bis 2 kg 4,50 Euro, sonst 7,50 Euro. Das Programm soll den richtigen Preis selbst finden.",
+    "Das Café Morgenrot reklamiert: „Unser Päckchen wog genau 2,0 kg – warum wurden 7,50 Euro berechnet?“ Laut Preisliste kostet eine Sendung bis 2 kg nur 4,50 Euro. Herr Nowak hat sich an der Grenze vertan. Heute programmieren Sie die erste Regel: bis 2 kg 4,50 Euro, sonst 7,50 Euro. Das Programm soll den richtigen Preis selbst finden – auch genau an der Grenze."
    ],
    "frage": [
     "Wie entscheidet ein Programm zwischen zwei Preisen?",
@@ -2149,12 +2149,12 @@ window.DIDAKTIK = {
   },
   "12.1-E12": {
    "tls": [
-    "Herr Nowak muss das Programm für jede Sendung neu starten. Das nervt. Und als er aus Versehen 0 kg eintippt, rechnet das Programm trotzdem. Heute soll das Programm sich **wiederholen**: Das Menü kommt wieder, bis er „Ende“ wählt. Falsche Gewichte fragt es neu ab.",
-    "Herr Nowak muss das Programm für jede Sendung neu starten – an einem Tag mit 40 Sendungen ist das mühsam. Außerdem hat er versehentlich 0 kg eingetippt, und das Programm hat trotzdem gerechnet. Heute lernt das Programm, sich zu **wiederholen**: Das Menü erscheint, bis „Ende“ gewählt wird, und ungültige Gewichte werden erneut abgefragt."
+    "Herr Nowak muss das Programm für jede Sendung neu starten. Das nervt. Und als er aus Versehen 0 kg eintippt, rechnet das Programm trotzdem. Er wünscht sich: Das Menü kommt immer wieder, bis er „Ende“ wählt. Und bei einem falschen Gewicht fragt das Programm noch einmal.",
+    "Herr Nowak muss das Programm für jede Sendung neu starten – an einem Tag mit 40 Sendungen ist das mühsam. Außerdem hat er versehentlich 0 kg eingetippt, und das Programm hat trotzdem gerechnet. Er wünscht sich ein Menü, das so lange erscheint, bis er „Ende“ wählt – und ein Programm, das ungültige Gewichte gar nicht erst annimmt."
    ],
    "frage": [
-    "Wie wiederholt ein Programm etwas, bis eine Bedingung erfüllt ist?",
-    "Wie lässt man ein Programm Anweisungen wiederholen, bis eine Bedingung erfüllt ist – mindestens einmal oder nur bei Bedarf?"
+    "Wie kann Herr Nowak viele Sendungen nacheinander berechnen, ohne neu zu starten? Und wie verhindert das Programm 0 kg?",
+    "Wie berechnet Herr Nowak viele Sendungen nacheinander, ohne das Programm neu zu starten – und wie weist das Programm ein Gewicht wie 0 kg zurück?"
    ],
    "ideen": [
     "das Menü immer wieder anzeigen",
@@ -2438,12 +2438,12 @@ window.DIDAKTIK = {
   },
   "12.1-E13": {
    "tls": [
-    "Herr Lindner zeigt auf seine Liste: „Scantec steht hier zweimal. Einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn jetzt?“ Heute bekommt jeder Artikel einen Verweis auf seinen Lieferanten. Die Lieferantendaten gibt es dann nur noch einmal.",
-    "Herr Lindner zeigt auf seine Bestandsliste: „Scantec steht hier zweimal – einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn nun?“ Der Lieferant ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass die Lieferantendaten nur noch **einmal** existieren und jeder Artikel auf seinen Lieferanten **verweist**."
+    "Herr Lindner zeigt auf seine Liste: „Scantec steht hier zweimal. Einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn jetzt?“ Der Lieferant ist umgezogen. Geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass so ein Widerspruch nicht mehr entstehen kann.",
+    "Herr Lindner zeigt auf seine Bestandsliste: „Scantec steht hier zweimal – einmal mit Bielefeld, einmal mit Gütersloh. Was stimmt denn nun?“ Der Lieferant ist umgezogen, geändert wurde aber nur eine Zeile. Heute sorgen Sie dafür, dass so ein Widerspruch im Programm gar nicht erst entstehen kann."
    ],
    "frage": [
-    "Wie kennt ein Artikel seinen Lieferanten?",
-    "Wie kann ein Artikel seinen Lieferanten kennen, ohne dessen Daten zu kopieren?"
+    "Wie sorgen wir dafür, dass eine neue Adresse nur an einer Stelle geändert werden muss?",
+    "Wie bilden wir Artikel und Lieferanten so ab, dass eine Adressänderung nur an einer Stelle nötig ist?"
    ],
    "ideen": [
     "den Lieferanten nur einmal speichern",
@@ -2555,12 +2555,12 @@ window.DIDAKTIK = {
   },
   "12.1-E21": {
    "tls": [
-    "Herr Lindner fragt: „Wie viele Thermorollen gehen eigentlich pro Tag raus?“ Er hat die Warenausgänge von Montag bis Freitag notiert. Für jeden Tag eine eigene Variable? Für ein ganzes Jahr wären das über 250 Variablen. Heute lernen Sie das **Array** kennen: viele Werte in einer Variablen.",
-    "Herr Lindner möchte wissen, wie viele Thermorollen pro Tag das Lager verlassen, an welchem Tag am meisten los war und an wie vielen Tagen es mehr als 10 Stück waren. Er hat die Warenausgänge von Montag bis Freitag notiert – mit Ihrem bisherigen Wissen bräuchten Sie fünf Variablen, für ein ganzes Jahr über 250. Heute lernen Sie das **Array** kennen."
+    "Herr Lindner fragt: „Wie viele Thermorollen gehen eigentlich pro Tag raus?“ Er hat die Warenausgänge von Montag bis Freitag notiert. Für jeden Tag eine eigene Variable? Für ein ganzes Jahr wären das über 250 Variablen. Das muss einfacher gehen.",
+    "Herr Lindner möchte wissen, wie viele Thermorollen pro Tag das Lager verlassen, an welchem Tag am meisten los war und an wie vielen Tagen es mehr als 10 Stück waren. Er hat die Warenausgänge von Montag bis Freitag notiert – mit Ihrem bisherigen Wissen bräuchten Sie fünf Variablen, für ein ganzes Jahr über 250. Das muss einfacher gehen."
    ],
    "frage": [
     "Wie speichert man viele Werte auf einmal?",
-    "Wie speichert man viele gleichartige Werte in einer Variablen und rechnet mit allen?"
+    "Wie speichert man viele gleichartige Werte, ohne für jeden eine eigene Variable anzulegen – und rechnet trotzdem mit allen?"
    ],
    "ideen": [
     "eine Reihe von Fächern mit Nummern",
@@ -2696,8 +2696,8 @@ window.DIDAKTIK = {
   },
   "12.1-E15": {
    "tls": [
-    "Jede Woche nimmt wheresoft neue Artikel ins Sortiment. Ein Array hat aber eine feste Länge. Herr Lindner sagt: „Ich weiß doch nicht, wie viele Artikel es nächstes Jahr sind!“ Heute bekommt das Lager eine Liste, die mitwächst.",
-    "Jede Woche kommen neue Artikel ins Sortiment – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Artikel wir nächstes Jahr führen“, sagt Herr Lindner. Heute bekommt das Lager eine **Liste, die mitwächst**, und kann den Gesamtbestand ausrechnen."
+    "Jede Woche nimmt wheresoft neue Artikel ins Sortiment. Ein Array hat aber eine feste Länge. Herr Lindner sagt: „Ich weiß doch nicht, wie viele Artikel es nächstes Jahr sind!“ Heute bauen Sie ein Lager, in das beliebig viele Artikel passen.",
+    "Jede Woche kommen neue Artikel ins Sortiment – ein Array mit fester Länge ist da schnell voll. „Ich weiß doch heute nicht, wie viele Artikel wir nächstes Jahr führen“, sagt Herr Lindner. Heute bauen Sie ein Lager, in das beliebig viele Artikel passen und das den Gesamtbestand ausrechnet."
    ],
    "frage": [
     "Wie speichert man beliebig viele Artikel?",
@@ -3008,7 +3008,7 @@ window.DIDAKTIK = {
   "12.1-E14": {
    "tls": [
     "Frau Yıldız ist neu im Entwicklungsteam. Sie soll die Lagerverwaltung weiterentwickeln. „Was passiert eigentlich bei auslagern(2001, 5)?“, fragt sie. Sie zeichnen es ihr auf.",
-    "Frau Yıldız ist neu im Entwicklungsteam und soll die Lagerverwaltung weiterentwickeln. „Was passiert eigentlich alles bei lager.auslagern(2001, 5)?“, fragt sie. Statt ihr den ganzen Code zu erklären, zeichnen Sie den Ablauf als **Sequenzdiagramm**."
+    "Frau Yıldız ist neu im Entwicklungsteam und soll die Lagerverwaltung weiterentwickeln. „Was passiert eigentlich alles bei lager.auslagern(2001, 5)?“, fragt sie. Statt ihr den ganzen Code vorzulesen, wollen Sie ihr den Ablauf aufzeichnen – so, dass sie auf einen Blick sieht, wer wann wen aufruft."
    ],
    "frage": [
     "Wie zeigt man, wer wann wen aufruft?",
@@ -3875,8 +3875,8 @@ window.DIDAKTIK = {
   },
   "12.2-E02": {
    "tls": [
-    "Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Der Plan heißt ER-Diagramm. Heute zeichnen Sie Mitarbeiter, Fahrt und Fahrzeug.",
-    "Das Fahrtenbuch ist in Tabellen zerlegt – doch wie hängen sie zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. Dieser Plan heißt **ER-Diagramm**. Heute modellieren Sie Mitarbeiter, Fahrt und Fahrzeug und bestimmen die Kardinalität 1:n."
+    "Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Auf dem Plan soll man sehen, welche Daten es gibt und wie sie zusammenhängen.",
+    "Das Fahrtenbuch ist in Tabellen zerlegt – doch wie hängen sie zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. Auf dem Plan soll das ganze Team sehen, welche Daten es gibt und wie Mitarbeiter, Fahrt und Fahrzeug zusammenhängen."
    ],
    "frage": [
     "Wie zeichnet man den Plan einer Datenbank?",
@@ -4002,12 +4002,12 @@ window.DIDAKTIK = {
   },
   "12.2-E03": {
    "tls": [
-    "Herr Schröder fragt: „Wer darf eigentlich welches Fahrzeug fahren?“ Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Heute lernen Sie die Beziehung n:m kennen.",
-    "„Wer darf eigentlich welches Fahrzeug fahren – und seit wann?“, fragt Herr Schröder. Sabine Krüger darf zwei Fahrzeuge fahren, den Transporter dürfen zwei Personen fahren. Mit 1:n lässt sich das nicht darstellen. Heute unterscheiden Sie 1:1, 1:n und n:m und lernen das Beziehungsattribut kennen."
+    "Herr Schröder fragt: „Wer darf eigentlich welches Fahrzeug fahren?“ Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Auch das soll in den Plan.",
+    "„Wer darf eigentlich welches Fahrzeug fahren – und seit wann?“, fragt Herr Schröder. Sabine Krüger darf zwei Fahrzeuge fahren, den Transporter dürfen zwei Personen fahren. Mit 1:n lässt sich das nicht darstellen. Und auch das Datum „seit“ muss irgendwo in den Plan."
    ],
    "frage": [
-    "Wie zeichnet man „viele zu viele“?",
-    "Wie modelliert man eine Beziehung, bei der in beide Richtungen „viele“ gilt – und wohin gehört eine Angabe, die von beiden abhängt?"
+    "Wie zeigt der Plan, wer welches Fahrzeug fahren darf – und seit wann?",
+    "Wie stellt man im Plan dar, wer welches Fahrzeug fahren darf – und wohin gehört das Datum „seit“?"
    ],
    "ideen": [
     "in beide Richtungen „viele“",
@@ -4158,11 +4158,11 @@ window.DIDAKTIK = {
   "12.2-E04": {
    "tls": [
     "Das ER-Modell ist fertig. Aber die Datenbank kennt keine Rauten, nur Tabellen. Herr Okafor fragt: „Wo kommt ‚seit‘ hin?“ Heute machen Sie aus dem Plan Tabellen.",
-    "Das ER-Modell des Fuhrparks steht. Eine Datenbank speichert aber keine Rechtecke und Rauten, sondern nur Tabellen. „Wo landet eigentlich ‚seit‘?“, fragt Herr Okafor. Heute überführen Sie das ER-Modell mit drei Regeln in ein Relationenmodell."
+    "Das ER-Modell des Fuhrparks steht. Eine Datenbank speichert aber keine Rechtecke und Rauten, sondern nur Tabellen. „Wo landet eigentlich ‚seit‘?“, fragt Herr Okafor. Heute machen Sie aus dem Plan Tabellen."
    ],
    "frage": [
     "Wie wird aus dem ER-Modell eine Tabelle?",
-    "Nach welchen Regeln wird ein ER-Modell in Tabellen mit Primär- und Fremdschlüsseln überführt?"
+    "Wie wird aus dem ER-Modell des Fuhrparks eine Datenbank aus Tabellen – und wo landet „seit“?"
    ],
    "ideen": [
     "jedes Rechteck eine Tabelle",
@@ -4276,7 +4276,7 @@ window.DIDAKTIK = {
   "12.2-E05": {
    "tls": [
     "Die Werkstatt schickt alle Aufträge in einer Liste. Der Ölwechsel steht zweimal mit Preis drin. Jetzt wird er teurer. Heute bringen Sie die Liste Schritt für Schritt in Ordnung.",
-    "Die Kfz-Service Brandt GmbH schickt alle Werkstattaufträge in einer einzigen Liste – mehrere Leistungen in einem Feld, Preise und Fahrzeugdaten mehrfach. Ausgerechnet jetzt wird der Ölwechsel teurer. Heute normalisieren Sie die Liste schrittweise bis zur 3. Normalform."
+    "Die Kfz-Service Brandt GmbH schickt alle Werkstattaufträge in einer einzigen Liste – mehrere Leistungen in einem Feld, Preise und Fahrzeugdaten mehrfach. Ausgerechnet jetzt wird der Ölwechsel teurer. Heute bringen Sie die Liste Schritt für Schritt in Ordnung."
    ],
    "frage": [
     "Wie bringt man die Liste Schritt für Schritt in Ordnung?",
@@ -4475,7 +4475,7 @@ window.DIDAKTIK = {
    ],
    "frage": [
     "Wie legt man die Tabellen mit SQL an?",
-    "Wie setzt man ein Relationenmodell mit CREATE TABLE samt Schlüsseln um?"
+    "Wie wird aus dem Relationenmodell eine echte Datenbank, die falsche Daten selbst abweist?"
    ],
    "ideen": [
     "erst die Tabellen ohne Fremdschlüssel",
@@ -4589,7 +4589,7 @@ window.DIDAKTIK = {
   "12.2-E08": {
    "tls": [
     "Die Tabellen stehen. Jetzt kommt der Alltag: Jana Krause meldet sich an, ein Kurs zieht um, Paul Richter sagt ab. Heute pflegen Sie die Daten.",
-    "Die Tabellen stehen und sind gefüllt – jetzt kommt der Alltag: Jana Krause meldet sich neu an, ein Kurs zieht in einen größeren Raum, Paul Richter storniert. Heute pflegen Sie die Daten mit INSERT, UPDATE und DELETE – und zwar so, dass nichts Falsches mitgeändert wird."
+    "Die Tabellen stehen und sind gefüllt – jetzt kommt der Alltag: Jana Krause meldet sich neu an, ein Kurs zieht in einen größeren Raum, Paul Richter storniert. Heute pflegen Sie die Daten – und zwar so, dass nichts Falsches mitgeändert wird."
    ],
    "frage": [
     "Wie ändert man Daten, ohne etwas kaputtzumachen?",
@@ -4715,8 +4715,8 @@ window.DIDAKTIK = {
   },
   "12.2-E09": {
    "tls": [
-    "Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei? Welche Kurse dauern lange?“ Heute stellen Sie der Datenbank Fragen mit SELECT.",
-    "Die Daten sind gepflegt – jetzt kommen Frau Demirs Fragen: „Wer aus dem Vertrieb ist als Teilnehmer erfasst? Welche Kurse dauern mindestens zwei Tage? Welche Kommunikationskurse sind günstig?“ Heute beantworten Sie solche Fragen mit SELECT: Spalten auswählen und Zeilen filtern."
+    "Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei? Welche Kurse dauern lange?“ Heute holen Sie die Antworten aus der Datenbank.",
+    "Die Daten sind gepflegt – jetzt kommen Frau Demirs Fragen: „Wer aus dem Vertrieb ist als Teilnehmer erfasst? Welche Kurse dauern mindestens zwei Tage? Welche Kommunikationskurse sind günstig?“ Heute holen Sie genau die Antworten aus der Datenbank, die Frau Demir braucht."
    ],
    "frage": [
     "Wie stellt man der Datenbank eine Frage?",
@@ -4990,7 +4990,7 @@ window.DIDAKTIK = {
   "12.2-E11": {
    "tls": [
     "Herr Kaya braucht für den Bericht Zahlen: „Wie viele Tickets hatten wir? Wie lange hat das gedauert?“ Heute machen Sie aus vielen Zeilen eine Zahl.",
-    "Die Geschäftsführung will keine langen Listen, sondern Kennzahlen: „Wie viele Tickets gab es im November? Wie viele Minuten hat das Team gebraucht? Was war das kürzeste und das längste Ticket?“ Heute ermitteln Sie solche Kennzahlen mit Aggregatfunktionen."
+    "Die Geschäftsführung will keine langen Listen, sondern Kennzahlen: „Wie viele Tickets gab es im November? Wie viele Minuten hat das Team gebraucht? Was war das kürzeste und das längste Ticket?“ Heute lassen Sie die Datenbank diese Kennzahlen selbst ausrechnen."
    ],
    "frage": [
     "Wie macht die Datenbank aus vielen Zeilen eine Zahl?",
@@ -5108,7 +5108,7 @@ window.DIDAKTIK = {
   "12.2-E12": {
    "tls": [
     "Die Geschäftsführung fragt: „In welcher Kategorie gibt es die meisten Tickets? Welche Kunden melden sich oft?“ Eine Zahl reicht nicht. Heute rechnen Sie für jede Gruppe.",
-    "Eine Gesamtzahl reicht der Geschäftsführung nicht: „In welcher Kategorie entstehen die meisten Tickets? Welche Kunden melden sich besonders häufig? Wie ist das Team ausgelastet?“ Heute schlüsseln Sie die Kennzahlen mit GROUP BY auf und filtern Gruppen mit HAVING."
+    "Eine Gesamtzahl reicht der Geschäftsführung nicht: „In welcher Kategorie entstehen die meisten Tickets? Welche Kunden melden sich besonders häufig? Wie ist das Team ausgelastet?“ Heute schlüsseln Sie die Kennzahlen nach Gruppen auf."
    ],
    "frage": [
     "Wie bekommt man eine Zahl für jede Gruppe?",
@@ -5225,12 +5225,12 @@ window.DIDAKTIK = {
   },
   "12.2-E13": {
    "tls": [
-    "Herr Kaya liest den Entwurf: „Kunde 503, Mitarbeiter 11 – wer ist das?“ Im Bericht sollen Namen stehen. Heute verbinden Sie Tabellen.",
-    "Herr Kaya liest den ersten Entwurf und runzelt die Stirn: „Kunde 503, Mitarbeiter 11 – damit kann die Geschäftsführung nichts anfangen.“ Die Namen stehen in anderen Tabellen. Heute verbinden Sie die Tabellen mit INNER JOIN, damit der Bericht Namen statt Nummern zeigt."
+    "Herr Kaya liest den Entwurf: „Kunde 503, Mitarbeiter 11 – wer ist das?“ Im Bericht sollen Namen stehen. Die Namen stehen aber in anderen Tabellen.",
+    "Herr Kaya liest den ersten Entwurf und runzelt die Stirn: „Kunde 503, Mitarbeiter 11 – damit kann die Geschäftsführung nichts anfangen.“ Die Namen stehen in anderen Tabellen. Heute sorgen Sie dafür, dass der Bericht Namen statt Nummern zeigt."
    ],
    "frage": [
     "Wie bekommt man Namen aus einer anderen Tabelle dazu?",
-    "Wie verbindet man Tabellen über Schlüssel, damit Abfragen Daten aus mehreren Tabellen zeigen?"
+    "Wie zeigt eine Abfrage Angaben aus mehreren Tabellen zugleich, zum Beispiel ein Ticket mit dem Namen der Firma?"
    ],
    "ideen": [
     "Nummer nachschlagen",
@@ -5343,8 +5343,8 @@ window.DIDAKTIK = {
   },
   "12.2-E14": {
    "tls": [
-    "Herr Kaya fragt: „Welche Kunden haben sich nie gemeldet? Wer im Team hat noch nichts zu tun?“ Der INNER JOIN zeigt das nicht. Heute lernen Sie den LEFT JOIN.",
-    "Die Geschäftsführung will auch wissen, wer in der Statistik fehlt: „Welche Kunden haben sich im November gar nicht gemeldet? Wer im Team hat noch kein Ticket? Welche Tickets sind niemandem zugeordnet?“ Der INNER JOIN verschweigt genau diese Fälle. Heute nutzen Sie LEFT JOIN und IS NULL."
+    "Herr Kaya fragt: „Welche Kunden haben sich nie gemeldet? Wer im Team hat noch nichts zu tun?“ Der INNER JOIN zeigt genau diese Fälle nicht.",
+    "Die Geschäftsführung will auch wissen, wer in der Statistik fehlt: „Welche Kunden haben sich im November gar nicht gemeldet? Wer im Team hat noch kein Ticket? Welche Tickets sind niemandem zugeordnet?“ Der INNER JOIN verschweigt genau diese Fälle."
    ],
    "frage": [
     "Wie zeigt man auch Zeilen ohne Partner?",

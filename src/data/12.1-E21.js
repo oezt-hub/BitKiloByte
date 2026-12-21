@@ -17,6 +17,12 @@ window.CONTENT["12.1-E21"] = {
   "for-Schleife",
   "Variable"
  ],
+ "bild": {
+  "id": "IMG-12.1-E21-01",
+  "alt": "Ein Auszubildender ordnet vier Belege in ein Regal mit vier nebeneinanderliegenden Fächern.",
+  "cap": "Fünf Tage, fünf Zahlen – und bald ein ganzes Jahr.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der hellen Buchhaltung eines kleinen Softwarehauses sitzt ein junger Auszubildender am Schreibtisch. Links von ihm liegen vier Belege durcheinander auf dem Tisch. Rechts steht ein langes, schmales Sortierregal mit genau vier gleich großen Fächern nebeneinander; in drei Fächern steckt schon je ein Beleg, den vierten Beleg schiebt er gerade hinein. Ein freundlicher älterer Buchhalter mit Brille beugt sich über die Schulter und nickt. Ein dezenter Bogenpfeil führt von den losen Belegen zum Regal (von Unordnung zu Ordnung). Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
+ },
  "einstieg": [
   {
    "id": "a",
@@ -981,11 +987,5 @@ window.CONTENT["12.1-E21"] = {
   "q": "Woran erkennen Sie, dass ein Array die richtige Wahl ist?",
   "a": "Wenn viele Werte desselben Datentyps zusammengehören und ihre Anzahl beim Anlegen feststeht."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-E21-01",
-  "alt": "Ein Auszubildender ordnet vier Belege in ein Regal mit vier nebeneinanderliegenden Fächern.",
-  "cap": "Viele Werte, ein Regal: So ordnet ein Array Beträge.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der hellen Buchhaltung eines kleinen Softwarehauses sitzt ein junger Auszubildender am Schreibtisch. Links von ihm liegen vier Belege durcheinander auf dem Tisch. Rechts steht ein langes, schmales Sortierregal mit genau vier gleich großen Fächern nebeneinander; in drei Fächern steckt schon je ein Beleg, den vierten Beleg schiebt er gerade hinein. Ein freundlicher älterer Buchhalter mit Brille beugt sich über die Schulter und nickt. Ein dezenter Bogenpfeil führt von den losen Belegen zum Regal (von Unordnung zu Ordnung). Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
- }
+ "eigen": true
 };

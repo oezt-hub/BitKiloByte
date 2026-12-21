@@ -11,7 +11,7 @@ module.exports = function (H, D) {
         "Hallo,\n\nfür den Bericht an die Geschäftsführung brauche ich:\n\n1. Die Kennzahlen: Wie viele Tickets? Wie viele Minuten? Kürzestes und längstes Ticket?\n2. Die Zahlen je Kategorie, je Kunde und je Mitarbeiter.\n3. Listen mit Firmennamen statt Kundennummern.\n4. Auch die Kunden ohne Ticket und die Tickets ohne Bearbeiter.\n5. Testfälle, damit ich die Zahlen prüfen kann.\n\nViele Grüße\nHerr Kaya",
         "Hallo,\n\nfür den Service-Monatsbericht an die Geschäftsführung benötige ich:\n\n1. Kennzahlen des Monats: Anzahl der Tickets, gesamte und durchschnittliche Bearbeitungszeit, kürzestes und längstes Ticket.\n2. Aufschlüsselungen je Kategorie, je Kunde und je Mitarbeiter – mit der Möglichkeit, Gruppen zu filtern.\n3. Listen mit Firmennamen und Namen der Bearbeiter statt Nummern.\n4. Vollständigkeit: Auch Kunden ohne Ticket und noch nicht zugeordnete Tickets müssen sichtbar sein.\n5. Für jede Zahl einen Testfall, damit ich sie nachprüfen kann.\n\nViele Grüße\nHerr Kaya"] }],
     problem: ["Wie macht man aus vielen Tickets wenige, richtige Zahlen?", "Wie verdichtet man Daten zu Kennzahlen, schlüsselt sie auf und verbindet Tabellen so, dass der Bericht vollständig und richtig ist?"],
-    auftrag: ["Sie schreiben den Bericht in vier Schritten: Kennzahlen, Zahlen je Gruppe, Listen mit Namen, Listen mit allen Kunden. Dann prüft Herr Kaya ihn.", "Erstellen Sie den Bericht in vier Schritten: Kennzahlen mit Aggregatfunktionen, Aufschlüsselungen mit GROUP BY und HAVING, Listen mit INNER JOIN, vollständige Listen mit LEFT JOIN und IS NULL. In der Abnahme weisen Sie die Richtigkeit mit Testfällen nach."],
+    auftrag: ["Sie schreiben den Bericht in vier Schritten: Kennzahlen, Zahlen je Gruppe, Listen mit Namen, Listen mit allen Kunden. Dann prüft Herr Kaya ihn.", "Erstellen Sie den Bericht in vier Schritten: Kennzahlen des Monats, Zahlen je Kategorie, Kunde und Mitarbeiter, Listen mit Namen statt Nummern, vollständige Listen auch mit Kunden ohne Ticket. In der Abnahme weisen Sie die Richtigkeit mit Testfällen nach."],
     fertig: [
       { id: "12.2-E11", t: "Die Kennzahlen des Monats stehen." },
       { id: "12.2-E12", t: "Die Zahlen sind je Kategorie, Kunde und Mitarbeiter aufgeschlüsselt." },
@@ -23,7 +23,7 @@ module.exports = function (H, D) {
   blatt["12.2-E11"] = {
     neu: true,
     tls: ["Herr Kaya braucht für den Bericht Zahlen: „Wie viele Tickets hatten wir? Wie lange hat das gedauert?“ Heute machen Sie aus vielen Zeilen eine Zahl.",
-      "Die Geschäftsführung will keine langen Listen, sondern Kennzahlen: „Wie viele Tickets gab es im November? Wie viele Minuten hat das Team gebraucht? Was war das kürzeste und das längste Ticket?“ Heute ermitteln Sie solche Kennzahlen mit Aggregatfunktionen."],
+      "Die Geschäftsführung will keine langen Listen, sondern Kennzahlen: „Wie viele Tickets gab es im November? Wie viele Minuten hat das Team gebraucht? Was war das kürzeste und das längste Ticket?“ Heute lassen Sie die Datenbank diese Kennzahlen selbst ausrechnen."],
     material: [],
     erkunden: ["Schauen Sie ins Datenblatt: Wie viele Tickets gibt es? Wie lange hat das längste gedauert?", "Ermitteln Sie zwei Kennzahlen von Hand aus dem Datenblatt. Wie lange brauchen Sie dafür?"],
     frage: ["Wie macht die Datenbank aus vielen Zeilen eine Zahl?", "Wie ermittelt man Kennzahlen wie Anzahl, Summe, Durchschnitt, Minimum und Maximum mit SQL?"],
@@ -37,7 +37,7 @@ module.exports = function (H, D) {
   blatt["12.2-E12"] = {
     neu: true,
     tls: ["Die Geschäftsführung fragt: „In welcher Kategorie gibt es die meisten Tickets? Welche Kunden melden sich oft?“ Eine Zahl reicht nicht. Heute rechnen Sie für jede Gruppe.",
-      "Eine Gesamtzahl reicht der Geschäftsführung nicht: „In welcher Kategorie entstehen die meisten Tickets? Welche Kunden melden sich besonders häufig? Wie ist das Team ausgelastet?“ Heute schlüsseln Sie die Kennzahlen mit GROUP BY auf und filtern Gruppen mit HAVING."],
+      "Eine Gesamtzahl reicht der Geschäftsführung nicht: „In welcher Kategorie entstehen die meisten Tickets? Welche Kunden melden sich besonders häufig? Wie ist das Team ausgelastet?“ Heute schlüsseln Sie die Kennzahlen nach Gruppen auf."],
     material: [],
     erkunden: ["Sortieren Sie die Tickets im Datenblatt gedanklich nach Kategorie. Wie viele sind es je Kategorie?", "Zählen Sie die Tickets je Kategorie von Hand aus. Wie gehen Sie vor?"],
     frage: ["Wie bekommt man eine Zahl für jede Gruppe?", "Wie ermittelt man Kennzahlen je Gruppe und wählt nur bestimmte Gruppen aus?"],
@@ -50,11 +50,11 @@ module.exports = function (H, D) {
   };
   blatt["12.2-E13"] = {
     neu: true,
-    tls: ["Herr Kaya liest den Entwurf: „Kunde 503, Mitarbeiter 11 – wer ist das?“ Im Bericht sollen Namen stehen. Heute verbinden Sie Tabellen.",
-      "Herr Kaya liest den ersten Entwurf und runzelt die Stirn: „Kunde 503, Mitarbeiter 11 – damit kann die Geschäftsführung nichts anfangen.“ Die Namen stehen in anderen Tabellen. Heute verbinden Sie die Tabellen mit INNER JOIN, damit der Bericht Namen statt Nummern zeigt."],
+    tls: ["Herr Kaya liest den Entwurf: „Kunde 503, Mitarbeiter 11 – wer ist das?“ Im Bericht sollen Namen stehen. Die Namen stehen aber in anderen Tabellen.",
+      "Herr Kaya liest den ersten Entwurf und runzelt die Stirn: „Kunde 503, Mitarbeiter 11 – damit kann die Geschäftsführung nichts anfangen.“ Die Namen stehen in anderen Tabellen. Heute sorgen Sie dafür, dass der Bericht Namen statt Nummern zeigt."],
     material: [],
     erkunden: ["Suchen Sie zu Ticket 1011 im Datenblatt die Firma. Welche Spalte hilft Ihnen?", "Ermitteln Sie zu Ticket 1011 Firma und Bearbeiter. Über welche Spalten finden Sie sie?"],
-    frage: ["Wie bekommt man Namen aus einer anderen Tabelle dazu?", "Wie verbindet man Tabellen über Schlüssel, damit Abfragen Daten aus mehreren Tabellen zeigen?"],
+    frage: ["Wie bekommt man Namen aus einer anderen Tabelle dazu?", "Wie zeigt eine Abfrage Angaben aus mehreren Tabellen zugleich, zum Beispiel ein Ticket mit dem Namen der Firma?"],
     weg: ["Wir nutzen INNER JOIN … ON.", "Wir verbinden Tabellen mit INNER JOIN … ON über Fremd- und Primärschlüssel, nutzen Kurznamen und werten verbundene Daten mit WHERE und GROUP BY aus."],
     ideen: ["Nummer nachschlagen", "zwei Tabellen nebeneinanderlegen", "passende Zeilen zusammensetzen"],
     fehler: { x: "Diese Abfrage liefert falsche Firmennamen:", code: "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.ticketnr = k.kundennr;", q: "Was ist falsch?", a: "Verbunden wird über den falschen Schlüssel. Der Fremdschlüssel in ticket heißt kundennr: ON t.kundennr = k.kundennr." },
@@ -64,8 +64,8 @@ module.exports = function (H, D) {
   };
   blatt["12.2-E14"] = {
     neu: true,
-    tls: ["Herr Kaya fragt: „Welche Kunden haben sich nie gemeldet? Wer im Team hat noch nichts zu tun?“ Der INNER JOIN zeigt das nicht. Heute lernen Sie den LEFT JOIN.",
-      "Die Geschäftsführung will auch wissen, wer in der Statistik fehlt: „Welche Kunden haben sich im November gar nicht gemeldet? Wer im Team hat noch kein Ticket? Welche Tickets sind niemandem zugeordnet?“ Der INNER JOIN verschweigt genau diese Fälle. Heute nutzen Sie LEFT JOIN und IS NULL."],
+    tls: ["Herr Kaya fragt: „Welche Kunden haben sich nie gemeldet? Wer im Team hat noch nichts zu tun?“ Der INNER JOIN zeigt genau diese Fälle nicht.",
+      "Die Geschäftsführung will auch wissen, wer in der Statistik fehlt: „Welche Kunden haben sich im November gar nicht gemeldet? Wer im Team hat noch kein Ticket? Welche Tickets sind niemandem zugeordnet?“ Der INNER JOIN verschweigt genau diese Fälle."],
     material: [],
     erkunden: ["Welche Kundennummer aus kunde kommt in ticket nie vor?", "Vergleichen Sie kunde und ticket im Datenblatt: Welche Kunden und welche Mitarbeiter haben keinen Partner?"],
     frage: ["Wie zeigt man auch Zeilen ohne Partner?", "Wie verbindet man Tabellen so, dass auch Datensätze ohne Partner erhalten bleiben und gefunden werden können?"],

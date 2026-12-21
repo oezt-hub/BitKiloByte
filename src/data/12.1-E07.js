@@ -22,7 +22,7 @@ window.CONTENT["12.1-E07"] = {
   "alt": "Eine Werkbank mit gleichen Werkzeugkästen.",
   "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2) mit Akzenten in Dunkelblau #2B3A8F, klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Ort: das helle Büro der wheresoft GmbH, eines kleinen Softwarehauses. Personen jugendlich bis jung erwachsen, divers, freundlich. Motiv: Eine Werkbank mit gleichen Werkzeugkästen. Ein Roboterarm holt immer wieder denselben Kasten mit einem Listen-Symbol (Menü) heraus, statt alles neu zu bauen. Kein Text, keine Buchstaben, keine Ziffern, keine Logos im Bild.",
   "format": "16:9, mindestens 1600 × 900 Pixel",
-  "cap": "Eine Methode ist ein Werkzeug, das jedes Objekt der Klasse mitbringt."
+  "cap": "Frau Roths Kontenliste: Jede Zeile von Hand. Geht das auch anders?"
  },
  "einstieg": [
   {

@@ -11,7 +11,7 @@ module.exports = function (H, D) {
         "Hallo,\n\ndas brauche ich:\n\n1. Die vier Tabellen sind mit allen Schlüsseln angelegt.\n2. Ich kann Anmeldungen eintragen, Kurse ändern und Absagen löschen.\n3. Ich bekomme Antworten auf meine Fragen, zum Beispiel: Wer aus dem Vertrieb ist dabei?\n4. Der Schulungsplan ist nach Datum sortiert, und ich finde Kurse auch mit einem Teil des Titels.\n5. Herr Okafor bekommt Testfälle für alles.\n\nViele Grüße\nFrau Demir",
         "Hallo,\n\nfür die Schulungsdatenbank brauche ich Folgendes:\n\n1. Die Tabellen raum, teilnehmer, kurs und buchung sind mit Primär- und Fremdschlüsseln angelegt.\n2. Anmeldungen, Raumwechsel und Stornierungen lassen sich eintragen – ohne versehentlich andere Daten zu treffen.\n3. Meine Fragen lassen sich mit Abfragen beantworten, z. B. welche Mitarbeitenden aus dem Vertrieb teilnehmen.\n4. Der Schulungsplan ist nach Beginn sortiert; Kurse finde ich auch über einen Teil des Titels oder einen Zeitraum.\n5. Für jede Anforderung gibt es einen Testfall in SQL.\n\nViele Grüße\nFrau Demir"] }],
     problem: ["Wie baut man die Datenbank und stellt ihr Fragen?", "Wie setzt man den Entwurf mit SQL um, pflegt die Daten sicher und beantwortet Fragen der Fachabteilung mit Abfragen?"],
-    auftrag: ["Sie bauen die Schulungsdatenbank in vier Schritten: Tabellen anlegen, Daten pflegen, abfragen, sortieren und suchen. Dann prüft Herr Okafor sie mit Testfällen.", "Setzen Sie die Schulungsdatenbank in vier Schritten um: CREATE TABLE mit Schlüsseln, Datenpflege mit INSERT/UPDATE/DELETE, Abfragen mit SELECT und WHERE, Sortieren und Suchen mit ORDER BY, LIKE und BETWEEN. In der Abnahme weisen Sie die Funktionsfähigkeit mit Testfällen nach."],
+    auftrag: ["Sie bauen die Schulungsdatenbank in vier Schritten: Tabellen anlegen, Daten pflegen, abfragen, sortieren und suchen. Dann prüft Herr Okafor sie mit Testfällen.", "Setzen Sie die Schulungsdatenbank in vier Schritten um: Tabellen mit allen Schlüsseln anlegen, Daten eintragen, ändern und löschen, Frau Demirs Fragen mit Abfragen beantworten, Ergebnisse sortieren und gezielt suchen. In der Abnahme weisen Sie die Funktionsfähigkeit mit Testfällen nach."],
     fertig: [
       { id: "12.2-E07", t: "Die vier Tabellen sind mit allen Schlüsseln angelegt." },
       { id: "12.2-E08", t: "Anmeldungen, Änderungen und Absagen lassen sich eintragen." },
@@ -26,7 +26,7 @@ module.exports = function (H, D) {
       "Herr Okafor legt das abgenommene Relationenmodell der Schulungsdatenbank auf den Tisch: „Der Plan steht – aber die Datenbank ist noch leer. Und sie soll falsche Daten später selbst abweisen.“ Heute setzen Sie das Modell mit SQL um: Tabellen, Datentypen, Primär- und Fremdschlüssel."],
     material: [],
     erkunden: ["Schauen Sie aufs Relationenmodell. Welche Tabelle hat keinen Fremdschlüssel?", "Welche Tabellen haben Fremdschlüssel, und was folgt daraus für die Reihenfolge?"],
-    frage: ["Wie legt man die Tabellen mit SQL an?", "Wie setzt man ein Relationenmodell mit CREATE TABLE samt Schlüsseln um?"],
+    frage: ["Wie legt man die Tabellen mit SQL an?", "Wie wird aus dem Relationenmodell eine echte Datenbank, die falsche Daten selbst abweist?"],
     weg: ["Wir schreiben CREATE TABLE im SQL-Labor.", "Wir schreiben CREATE TABLE mit Datentypen, PRIMARY KEY, NOT NULL und FOREIGN KEY – in der richtigen Reihenfolge."],
     ideen: ["erst die Tabellen ohne Fremdschlüssel", "für jede Spalte einen Typ festlegen", "Schlüssel gleich mit anlegen"],
     fehler: { x: "Das SQL-Labor meldet einen Fehler:", code: "CREATE TABLE raum (\n  raumnr VARCHAR(5) PRIMARY KEY\n  bezeichnung VARCHAR(40) NOT NULL,\n  plaetze INTEGER\n);", q: "Was fehlt?", a: "Nach PRIMARY KEY in Zeile 2 fehlt das Komma. Spalten werden durch Kommas getrennt." },
@@ -37,7 +37,7 @@ module.exports = function (H, D) {
   blatt["12.2-E08"] = {
     neu: true,
     tls: ["Die Tabellen stehen. Jetzt kommt der Alltag: Jana Krause meldet sich an, ein Kurs zieht um, Paul Richter sagt ab. Heute pflegen Sie die Daten.",
-      "Die Tabellen stehen und sind gefüllt – jetzt kommt der Alltag: Jana Krause meldet sich neu an, ein Kurs zieht in einen größeren Raum, Paul Richter storniert. Heute pflegen Sie die Daten mit INSERT, UPDATE und DELETE – und zwar so, dass nichts Falsches mitgeändert wird."],
+      "Die Tabellen stehen und sind gefüllt – jetzt kommt der Alltag: Jana Krause meldet sich neu an, ein Kurs zieht in einen größeren Raum, Paul Richter storniert. Heute pflegen Sie die Daten – und zwar so, dass nichts Falsches mitgeändert wird."],
     material: [{ typ: "notiz", von: "Frau Demir", text: ["**Heute zu erledigen:**\n– Jana Krause (Personal) anmelden\n– Kurs 306 in Raum 2.14\n– Software-Kurse 10 % teurer\n– Absage Kevin Neumann, Kurs 305", "**Änderungen für heute:**\n– Neue Teilnehmerin Jana Krause (Personal), Buchung für Kurs 306\n– Kurs 306 zieht in den Schulungsraum 2.14\n– Alle Software-Kurse werden um 10 % teurer\n– Kevin Neumann storniert Kurs 305"] }],
     erkunden: ["Was kommt dazu, was ändert sich, was fällt weg?", "Ordnen Sie Frau Demirs Notiz: Was wird eingefügt, was geändert, was gelöscht?"],
     frage: ["Wie ändert man Daten, ohne etwas kaputtzumachen?", "Wie pflegt man Datensätze gezielt, ohne versehentlich andere zu treffen?"],
@@ -50,8 +50,8 @@ module.exports = function (H, D) {
   };
   blatt["12.2-E09"] = {
     neu: true,
-    tls: ["Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei? Welche Kurse dauern lange?“ Heute stellen Sie der Datenbank Fragen mit SELECT.",
-      "Die Daten sind gepflegt – jetzt kommen Frau Demirs Fragen: „Wer aus dem Vertrieb ist als Teilnehmer erfasst? Welche Kurse dauern mindestens zwei Tage? Welche Kommunikationskurse sind günstig?“ Heute beantworten Sie solche Fragen mit SELECT: Spalten auswählen und Zeilen filtern."],
+    tls: ["Frau Demir hat Fragen: „Wer aus dem Vertrieb ist dabei? Welche Kurse dauern lange?“ Heute holen Sie die Antworten aus der Datenbank.",
+      "Die Daten sind gepflegt – jetzt kommen Frau Demirs Fragen: „Wer aus dem Vertrieb ist als Teilnehmer erfasst? Welche Kurse dauern mindestens zwei Tage? Welche Kommunikationskurse sind günstig?“ Heute holen Sie genau die Antworten aus der Datenbank, die Frau Demir braucht."],
     material: [],
     erkunden: ["Welche Tabelle, welche Spalten und welche Zeilen brauchen Sie für Frau Demirs erste Frage?", "Zerlegen Sie Frau Demirs Fragen: Welche Tabelle, welche Spalten, welche Bedingung?"],
     frage: ["Wie stellt man der Datenbank eine Frage?", "Wie formuliert man eine Abfrage, die genau die gewünschten Spalten und Zeilen liefert?"],

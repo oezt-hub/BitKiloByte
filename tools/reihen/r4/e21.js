@@ -48,6 +48,7 @@ for (int i = 0; i < liste.length; i++)
     ziel: { e: "Am Ende der Lerneinheit speichern Sie viele Werte in einem Array und rechnen ihre Summe aus.", s: "Am Ende der Lerneinheit können Sie viele Werte in einem Array speichern, über den Index darauf zugreifen und mit einer for-Schleife Summe, Durchschnitt, Höchstwert und Anzahl berechnen." },
     ichkann: ["Ich kann ein [[Array]] mit Startwerten anlegen.", "Ich kann über den [[Index]] einen Wert lesen und ändern.", "Ich kann mit for und length alle Werte durchlaufen und auswerten."],
     begriffe: ["Array", "Index", "for-Schleife", "Variable"],
+    bild: { cap: "Fünf Tage, fünf Zahlen – und bald ein ganzes Jahr." },
     einstieg: [
       fld("a", "a", L("Von Montag bis Freitag hat Herr Lindner die Warenausgänge notiert. Wie viele Variablen bräuchten Sie dafür mit Ihrem bisherigen Wissen?", "Herr Lindner hat die Warenausgänge von Montag bis Freitag notiert. Wie viele Variablen bräuchten Sie mit Ihrem bisherigen Wissen, um sie zu speichern?"), { num: 5 }),
       { id: "a2", type: "predict", lbl: "b", q: "Was gibt `for (int i = 0; i < 3; i++) { System.out.println(i); }` aus?", lines: ["0", "1", "2"] }],

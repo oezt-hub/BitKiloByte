@@ -130,7 +130,7 @@ module.exports = function (H) {
     ziel: { e: "Am Ende der Lerneinheit können Sie eine Methode schreiben, die ein Bonuskonto anzeigt. Sie können die Methode an einem Objekt aufrufen.", s: "Am Ende der Lerneinheit können Sie Methoden ohne Parameter schreiben, sie an Objekten aufrufen und den Ablauf von Methodenaufrufen verfolgen." },
     ichkann: ["Ich kann die Teile eines [[Methodenkopf|Methodenkopfs]] benennen.", "Ich kann eine Methode an einem Objekt aufrufen: `k1.anzeigen();`", "Ich kann sagen, was eine Methode am Objekt verändert."],
     begriffe: ["Methode", "Methodenkopf", "Objekt", "Konstruktor"],
-    bild: { cap: "Eine Methode ist ein Werkzeug, das jedes Objekt der Klasse mitbringt." },
+    bild: { cap: "Frau Roths Kontenliste: Jede Zeile von Hand. Geht das auch anders?" },
     einstieg: [
       mc("a", "a", L("Was macht ein Konstruktor?", "Welche Aufgabe hat ein Konstruktor?"), ["Er setzt beim Erzeugen die Startwerte.", "Er zeigt das Objekt an.", "Er löscht das Objekt."], 0),
       opn("b", "b", L("Frau Roth schreibt jede Zeile der Kontenliste von Hand. Was kann dabei schiefgehen?", "Frau Roth tippt jede Zeile der Kontenübersicht von Hand ab. Was kann dabei schiefgehen?"))],
@@ -226,6 +226,7 @@ module.exports = function (H) {
     ziel: { e: "Am Ende der Lerneinheit können Sie einer Methode einen Wert mitgeben (Parameter). Sie können eine Methode schreiben, die ein Ergebnis zurückgibt.", s: "Am Ende der Lerneinheit können Sie Methoden mit Parametern und mit Rückgabewert schreiben und beim Aufruf Argument, Parameter und Rückgabewert unterscheiden." },
     ichkann: ["Ich kann einer Methode beim Aufruf einen Wert mitgeben: `k1.gutschreiben(200);`", "Ich kann eine Methode mit `return` schreiben.", "Ich kann Parameter und Argument unterscheiden."],
     begriffe: ["Parameter", "Argument", "Rückgabewert", "Methode"],
+    bild: { cap: "Mal 200 Punkte, mal 25: Das Konto soll mit jeder Zahl zurechtkommen." },
     einstieg: [
       mc("a", "a", L("Was macht `k1.anzeigen();`?", "Was bewirkt der Aufruf `k1.anzeigen();`?"), ["Das Objekt k1 führt seine Methode anzeigen aus.", "Es erzeugt ein neues Konto.", "Es löscht das Konto k1."], 0),
       opn("b", "b", L("Zweirad Brenner bekommt 200 Punkte für eine Schulung. Café Morgenrot bekommt 25 Punkte. Warum reicht dafür eine Methode wie willkommensbonusGeben() nicht?", "Zweirad Brenner soll 200 Punkte für eine Schulung bekommen, Café Morgenrot 25 Punkte für eine Bestellung. Warum reicht dafür eine Methode wie willkommensbonusGeben() nicht aus?"))],
@@ -308,6 +309,7 @@ module.exports = function (H) {
     ziel: { e: "Am Ende der Lerneinheit können Sie Attribute mit private schützen. Sie können Getter schreiben. Und Sie können eine Methode schreiben, die falsche Werte ablehnt.", s: "Am Ende der Lerneinheit können Sie Attribute kapseln, Getter und Setter schreiben und Methoden so bauen, dass sie unzulässige Werte ablehnen." },
     ichkann: ["Ich kann erklären, warum Attribute `private` sind.", "Ich kann einen Getter schreiben: `getPunkte()`.", "Ich kann eine Methode schreiben, die zu hohe Werte ablehnt."],
     begriffe: ["Datenkapselung", "Getter", "Setter", "private"],
+    bild: { cap: "Die Punkte sollen sicher sein, auch vor einer schnellen „Reparatur“." },
     einstieg: [
       mc("a", "a", L("Was liefert `k1.berechneWert()` bei 340 Punkten?", "Welchen Wert liefert `k1.berechneWert()` bei einem Konto mit 340 Punkten?"), ["34.0", "340", "3.4", "nichts"], 0),
       opn("b", "b", L("Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Was steht jetzt im Konto? Was hätte passieren sollen?", "Blumenhaus Thelen hatte 120 Punkte und hat 300 Punkte eingelöst. Welcher Kontostand entsteht, und was hätte das Programm tun sollen?"))],
@@ -439,19 +441,19 @@ module.exports = function (H) {
         "Guten Morgen,\n\nfür unser Bonusprogramm brauche ich eine Klasse Bonuskonto. Meine Anforderungen:\n\n1. Ein Konto speichert Kundenname und Punktestand.\n2. Es zeigt sich selbst einheitlich an, zum Beispiel „Zweirad Brenner: 340 Punkte“.\n3. Punkte lassen sich gutschreiben und einlösen, jeweils mit beliebiger Anzahl.\n4. Das Konto berechnet seinen Wert in Euro (10 Punkte = 1 Euro).\n5. Ein Konto darf nie ins Minus rutschen; niemand soll den Punktestand direkt überschreiben können.\n\nViele Grüße\nKatrin Roth"] },
       { typ: "tabelle", titel: "Anhang: Auszug aus Frau Roths Kontenliste", head: ["Kunde", "Punkte", "Notiz"], rows: [["Zweirad Brenner", "540", "200 für Schulung – doppelt gebucht? (Roth)"], ["Café Morgenrot", "120", ""], ["Blumenhaus Thelen", "−180", "300 eingelöst, nur 120 da!"]] }],
     problem: ["Wie kann ein Bonuskonto selbst buchen und ein Minus verhindern?", "Wie bringt man einem Bonuskonto bei, sich selbst anzuzeigen, Punkte zu buchen und ein Minus zu verhindern?"],
-    auftrag: ["Sie bauen die Klasse Bonuskonto in drei Schritten: anzeigen, buchen, schützen. Dann prüft Frau Roth die Klasse.", "Entwickeln Sie die Klasse Bonuskonto in drei Schritten: eine Methode zum Anzeigen, Methoden mit Parameter und Rückgabewert zum Buchen und Bewerten, Datenkapselung zum Schützen. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Frau Roth."],
+    auftrag: ["Sie bauen die Klasse Bonuskonto in drei Schritten: anzeigen, buchen, schützen. Dann prüft Frau Roth die Klasse.", "Entwickeln Sie die Klasse Bonuskonto in drei Schritten: Das Konto zeigt sich einheitlich an, es bucht beliebige Punktzahlen und nennt seinen Wert in Euro, und es schützt seinen Punktestand vor falschen Werten. Zum Schluss übergeben Sie die Klasse mit Testprogramm an Frau Roth."],
     fertig: [
-      { id: "12.1-E07", t: "Jedes Konto zeigt sich mit anzeigen() selbst an." },
-      { id: "12.1-E08", t: "Punkte werden mit Parameter gebucht, der Wert in Euro wird zurückgegeben." },
+      { id: "12.1-E07", t: "Jedes Konto zeigt sich selbst an, immer im gleichen Format." },
+      { id: "12.1-E08", t: "Beliebige Punktzahlen lassen sich buchen; das Konto nennt seinen Wert in Euro." },
       { id: "12.1-E09", t: "Die Punkte sind geschützt; ein Minus-Konto ist unmöglich." },
       { id: "12.1-A2", t: "Frau Roth hat die Klasse Bonuskonto abgenommen." }]
   };
   blatt["12.1-E07"] = {
     neu: true,
-    tls: ["Frau Roth zeigt ihre Kontenliste: „Jede Zeile schreibe ich selbst. Einmal so, einmal anders. Und einmal stand da 430 statt 340.“ Heute bekommt das Bonuskonto eine erste Fähigkeit: Es soll sich selbst anzeigen. Immer gleich. Dafür schreiben Sie eine **Methode**.",
-      "Frau Roth legt ihre Kontenübersicht auf den Tisch: „Jede Zeile tippe ich von Hand – mal mit ‚Punkte‘, mal mit ‚P.‘, und einmal stand da 430 statt 340.“ Heute bekommt die Klasse Bonuskonto ihre erste Fähigkeit: Jedes Konto soll sich selbst anzeigen, immer im gleichen Format. Fähigkeiten eines Objekts programmiert man als **Methoden**."],
+    tls: ["Frau Roth schreibt jede Woche eine neue Kontenliste. Jede Zeile tippt sie von Hand ab. Mal steht da „340 P.“, mal „340 Punkte“. Und einmal stand da 430 statt 340. Ein Kunde hat sich schon beschwert. Frau Roth fragt: „Geht das nicht automatisch? Jede Zeile soll gleich aussehen, zum Beispiel ‚Zweirad Brenner: 340 Punkte‘. Und die Zahl soll immer stimmen.“",
+      "Frau Roth legt ihre Kontenübersicht auf den Tisch. Jede Woche tippt sie die Liste neu ab, Zeile für Zeile: „Mal schreibe ich ‚Punkte‘, mal ‚P.‘ – und einmal stand da 430 statt 340. Ein Kunde hat sich schon beschwert.“ Sie wünscht sich, dass jedes Konto immer im gleichen Format erscheint, zum Beispiel ‚Zweirad Brenner: 340 Punkte‘, und dass die Zahl stimmt, ohne dass jemand sie abtippt."],
     erkunden: ["Schauen Sie auf die Kontenliste. Was steht in jeder Zeile? Was ist bei jeder Zeile gleich?", "Welche Angaben hat jede Zeile der Kontenliste? Was ist in jeder Zeile gleich aufgebaut?"],
-    frage: ["Wie zeigt sich ein Bonuskonto selbst an?", "Wie bringt man einem Bonuskonto bei, sich selbst immer gleich anzuzeigen?"],
+    frage: ["Wie bekommt jedes Konto eine Zeile, die immer gleich aussieht und die richtige Zahl zeigt?", "Wie sorgen wir dafür, dass jedes Konto immer im gleichen Format und mit dem richtigen Punktestand erscheint, ohne dass jemand die Zeile abtippt?"],
     weg: ["Wir schreiben die Methode anzeigen() und rufen sie am Objekt auf.", "Wir schreiben die Methode anzeigen() in der Klasse Bonuskonto und rufen sie im Testprogramm an jedem Objekt auf: k1.anzeigen();"],
     ideen: ["eine Vorlage für die Zeile", "ein Befehl, den jedes Konto kennt", "die Zeile einmal programmieren, oft benutzen"],
     fehler: { x: "So hat ein Teammitglied die Konten ausgegeben:", code: "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Café Morgenrot\", 120);\n        anzeigen();\n    }\n}", q: "Java meldet „cannot find symbol – method anzeigen()“. Warum?", a: "anzeigen() ist eine Methode der Klasse Bonuskonto. In BonusTest muss man sagen, welches Objekt sich anzeigen soll: `k1.anzeigen();`." },
@@ -461,11 +463,11 @@ module.exports = function (H) {
   };
   blatt["12.1-E08"] = {
     neu: true,
-    tls: ["Die Konten zeigen sich jetzt selbst an. Aber Frau Roth rechnet noch mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte buchen, mal 25. Und Kunden fragen: Was sind meine Punkte in Euro wert?“ Dafür braucht die Methode einen **Wert von außen**. Und sie muss ein **Ergebnis** liefern.",
-      "Die Konten zeigen sich jetzt einheitlich an – doch Frau Roth bucht weiterhin mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte gutschreiben, mal 25, mal 100 einlösen. Und Kunden fragen ständig, was ihre Punkte in Euro wert sind.“ Dafür muss eine Methode einen **Wert von außen bekommen** – und eine andere ein **Ergebnis zurückliefern**."],
+    tls: ["Die Konten zeigen sich jetzt selbst an. Aber Frau Roth rechnet noch mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte buchen, mal 25. Und Kunden fragen: Was sind meine Punkte in Euro wert?“ Das soll das Bonuskonto jetzt selbst können.",
+      "Die Konten zeigen sich jetzt einheitlich an – doch Frau Roth bucht weiterhin mit dem Taschenrechner. Sie schreibt: „Ich muss mal 200 Punkte gutschreiben, mal 25, mal 100 einlösen. Und Kunden fragen ständig, was ihre Punkte in Euro wert sind.“ Beides soll das Bonuskonto jetzt selbst erledigen – für jede beliebige Punktzahl."],
     material: [{ typ: "notiz", von: "Frau Roth", text: ["**Buchungen dieser Woche:**\n– Zweirad Brenner: +200 (Schulung), −100 (Gutschein)\n– Café Morgenrot: +25 (Bestellung)\n\nWert: 10 Punkte = 1 Euro", "**Buchungen dieser Woche:**\n– Zweirad Brenner: 200 Punkte für eine Schulung gutschreiben, 100 Punkte für einen Gutschein einlösen\n– Café Morgenrot: 25 Punkte für eine Bestellung gutschreiben\n\nUmrechnung: 10 Punkte entsprechen 1 Euro."] }],
     erkunden: ["Welche Buchung braucht eine Zahl von außen? Welche Frage braucht eine Antwort zurück?", "Welche Aufgaben brauchen einen Wert von außen, welche liefern ein Ergebnis zurück?"],
-    frage: ["Wie bekommt eine Methode einen Wert, und wie liefert sie ein Ergebnis?", "Wie gibt man einer Methode einen Wert mit, und wie liefert sie ein Ergebnis zurück?"],
+    frage: ["Wie kann das Konto jede Punktzahl buchen und Kunden sagen, was ihre Punkte wert sind?", "Wie bucht das Konto jede beliebige Punktzahl, und wie nennt es auf Nachfrage seinen Wert in Euro?"],
     weg: ["Wir schreiben Methoden mit Parametern und mit return.", "Wir schreiben eine Methode mit Parameter (gutschreiben) und eine mit Rückgabetyp und `return` (berechneWert)."],
     ideen: ["beim Aufruf die Anzahl mitgeben", "die Methode rechnet und gibt das Ergebnis zurück", "den Wert aus den Punkten berechnen"],
     fehler: { x: "Diese Methode lässt sich nicht übersetzen:", code: "public void berechneWert()\n{\n    return punkte / 10.0;\n}", q: "Was meldet Java, und wie lautet die richtige Zeile?", a: "Java meldet „incompatible types: unexpected return value“. Eine void-Methode darf keinen Wert zurückgeben. Richtig: `public double berechneWert()`." },
@@ -475,8 +477,8 @@ module.exports = function (H) {
   };
   blatt["12.1-E09"] = {
     neu: true,
-    tls: ["Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Jetzt steht das Konto bei −180. Frau Roth ruft an: „Das darf nie wieder passieren! Und niemand soll einfach eine Zahl in ein Konto schreiben können.“ Heute schützen Sie die Punkte. Nur Methoden dürfen sie ändern, und die prüfen den Wert.",
-      "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst – das Konto steht bei −180. Frau Roth ist verärgert: „Das darf nie wieder passieren. Und niemand soll den Punktestand einfach überschreiben können!“ Heute schützen Sie die Attribute: Nur Methoden der Klasse dürfen sie ändern – und diese Methoden prüfen jeden Wert."],
+    tls: ["Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst. Jetzt steht das Konto bei −180. Frau Roth ruft an: „Das darf nie wieder passieren! Und niemand soll einfach eine Zahl in ein Konto schreiben können.“ Heute sorgen Sie dafür, dass so etwas nicht mehr passieren kann.",
+      "Blumenhaus Thelen hatte 120 Punkte und hat 300 eingelöst – das Konto steht bei −180. Frau Roth ist verärgert: „Das darf nie wieder passieren. Und niemand soll den Punktestand einfach überschreiben können!“ Heute sorgen Sie dafür, dass das Bonuskonto so etwas gar nicht erst zulässt."],
     material: [{ typ: "code", titel: "Frau Roths Buchung im Testprogramm", code: "Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\nk3.einloesen(300);\nk3.anzeigen();      // Blumenhaus Thelen: -180 Punkte\nk3.punkte = 0;      // schnell \"repariert\"" }],
     erkunden: ["Wie konnte das Konto ins Minus rutschen? Wer hätte es verhindern können?", "Wodurch konnte das Konto ins Minus rutschen, und an welcher Stelle hätte das Programm eingreifen müssen?"],
     frage: ["Wie schützen wir die Punkte vor falschen Werten?", "Wie verhindern wir, dass jemand die Punkte direkt ändert oder zu viel einlöst?"],
