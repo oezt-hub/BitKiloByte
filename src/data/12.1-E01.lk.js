@@ -30,6 +30,6 @@ window.LEHRKRAFT["12.1-E01"] = {
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
  "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit.",
- "stolpersteine": "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in Stunde 2.",
+ "stolpersteine": "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in E02.",
  "qa": []
 };

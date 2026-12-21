@@ -10,7 +10,7 @@ module.exports = {
   "aufgaben.2.hints.0": "Der Konstruktor steht unter den Attributen. Er steht vor main.",
   "aufgaben.2.hints.1": "Text steht beim Erzeugen in Anführungszeichen: \"Bäckerei Schmitz\".",
   "aufgaben.4.hints.0": "Zeile 3 ändert nur das Objekt `r2`.",
-  "aufgaben.5.hints.0": "Nehmen Sie das Scanner-Programm aus Stunde 4. Verbinden Sie es mit dem Konstruktor.",
+  "aufgaben.5.hints.0": "Nehmen Sie das Scanner-Programm aus Lerneinheit E04. Verbinden Sie es mit dem Konstruktor.",
   "quiz.2.opts.0": "Es erzeugt ein neues Objekt mit diesen Werten.",
   "reflexion.q": "Herr Brandt fragt: „Warum ist es mit dem Konstruktor sicherer als vorher?“ Antworten Sie ihm."
 };

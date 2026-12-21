@@ -31,7 +31,7 @@ window.LEHRKRAFT["12.1-E04"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 5 vorstellen (nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5: nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",

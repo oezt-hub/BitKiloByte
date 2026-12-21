@@ -1886,3 +1886,131 @@ textarea.code-in.cw-hidden { display: none; }
 @media print { .jl-winw { display: none; } }
 /* Version 12: lange Pfade in der Kopfzeile enden mit „…“ statt mitten im Wort abgeschnitten zu werden (voller Text im Tooltip) */
 @media (min-width: 1121px) { .hb-row1 .crumbs { display: block; } .hb-row1 .crumbs .sep { margin: 0 6px; } }
+
+/* ==========================================================
+   Version 13 (21.12.2026): Umsetzung der Usability-Prüfung vom 20.12.2026
+   ========================================================== */
+/* Befund 6: Grautöne mit genug Kontrast (WCAG AA, mindestens 4,5 : 1) */
+:root { --ink-3: #5a6475; }
+.code .ln { color: #9aa4b2; }
+
+/* Befund 2: Code auf hellem Grund in ruhigen, gut lesbaren Farben (vorher die Farben für dunklen Grund) */
+.tok-k { color: #7a3e9d; } .tok-t { color: #0b6b5f; } .tok-s { color: #8f4f0c; } .tok-c { color: #5f6b7a; font-style: italic; } .tok-n { color: #1f55a6; }
+.dd-card.dd-code .tok-k { color: #ff9ac1; } .dd-card.dd-code .tok-t { color: #7cc7ff; } .dd-card.dd-code .tok-s { color: #ffd479; } .dd-card.dd-code .tok-c { color: #a9b3c1; } .dd-card.dd-code .tok-n { color: #c9bbff; }
+/* Fehlersuche: eine ruhige Fläche, Zeilen ohne Rahmen, markierte Zeilen mit Balken links und Wort statt nur Farbe */
+.bugs { background: #fbfaf7; border: 1px solid #e7e3d8; border-radius: 10px; padding: 6px 0; margin: 8px 0 4px; }
+.bugs .bugline { margin: 0; border: 0; border-left: 4px solid transparent; border-radius: 0; background: transparent; padding: 3px 12px 3px 6px; line-height: 1.65; font-size: 14.5px; color: #2a3340; }
+.bugs .bugline:hover { background: #f3f0e7; border-color: transparent; border-left-color: #cdc6b4; }
+.bugs .bugline:focus-visible { outline: 2px solid #2b3a8f; outline-offset: -2px; }
+.bugs .bugline .no { color: #5c6470; font-size: 13px; }
+.bugs .bugline.sel { background: #fdf3d9; border-color: transparent; border-left-color: #c99a1e; }
+.bugs .bugline.ok { background: #e7f5ec; border-color: transparent; border-left-color: #2f8a57; }
+.bugs .bugline.bad { background: #fbeceb; border-color: transparent; border-left-color: #c0503e; }
+.bugs .bugline.miss { border: 0; border-left: 4px dashed #c0503e; }
+.bugs .bugline.sel::after, .bugs .bugline.ok::after, .bugs .bugline.bad::after { margin-left: auto; padding-left: 14px; font: 600 12px/1.4 var(--sans); white-space: nowrap; }
+.bugs .bugline.sel::after { content: "markiert"; color: #77560a; }
+.bugs .bugline.ok::after { content: "✓ Fehler gefunden"; color: #1f6b41; }
+.bugs .bugline.bad::after { content: "✗ diese Zeile ist richtig"; color: #9c3a2b; }
+
+/* Befund 4: Unter 980 Pixel Breite (auch bei 200 % Zoom) eine Spalte über die ganze Breite */
+@media (max-width: 980px) { .sheet-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Befund 4 und 12: Kopfzeile. Schülerversion: Die oberste Zeile (Logo, Titel) scrollt weg, die Zeile mit Reihe,
+   Überblick, Einstellungen und Anleitung bleibt stehen. Bei wenig Höhe (Zoom) scrollt die Kopfzeile ganz mit. */
+.topbar.solo13 { top: calc(-1 * var(--hb-r1, 0px)); }
+@media (max-height: 640px) { .topbar { top: calc(-1 * var(--hb-r1, 0px)); } }
+@media (max-height: 460px) { .topbar, .topbar.solo13 { position: relative; top: 0; } }
+.solo-reihe { position: relative; }
+.solo-reihe .hb-prog { gap: 10px; }
+.solo-reihe .ueb13 { background: #2b3a8f; color: #fff; border-color: #2b3a8f; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.solo-reihe .ueb13:hover { background: #1f2c75; }
+.set13-btn { display: inline-flex; align-items: center; gap: 8px; flex: none; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 3px 10px 3px 8px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); white-space: nowrap; }
+.set13-btn:hover { border-color: #aeb7c4; }
+.set13-btn[aria-expanded="true"] { border-color: #2b3a8f; box-shadow: 0 0 0 2px rgba(43, 58, 143, .18); }
+.set13-i { font-size: 18px; line-height: 1; }
+.set13-t { display: flex; flex-direction: column; line-height: 1.2; }
+.set13-t b { font-size: 13.5px; }
+.set13-t small { font-size: 11.5px; color: var(--ink-3); }
+.set13-pop { position: absolute; right: 14px; top: calc(100% - 2px); z-index: 80; width: min(580px, calc(100vw - 28px)); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 36px rgba(20, 30, 50, .18); padding: 10px 14px 12px; }
+.set13-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.set13-h b { font-size: 15px; }
+.set13-row { display: grid; grid-template-columns: 72px auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.set13-l { font-weight: 700; font-size: 13.5px; }
+.set13-row .seg button { padding: 4px 12px; font-size: 13.5px; }
+.set13-d { font-size: 13px; color: var(--ink-2); line-height: 1.35; }
+.set13-n { margin: 8px 0 0; }
+@media (max-width: 720px) { .set13-row { grid-template-columns: 1fr; gap: 4px; } }
+.hb-seg.reserve13 { border-style: dashed; }
+.res13 { display: inline-block; font-size: 11.5px; font-weight: 700; color: #6b4e00; background: #fff4cf; border: 1px solid #e7cf7a; border-radius: 99px; padding: 0 7px; vertical-align: middle; line-height: 1.5; }
+@media (max-width: 1250px) { .solo-reihe .hb-txt { display: none; } }
+@media (max-width: 1100px) { .solo-reihe .hb-lt { display: none; } .set13-t small { display: none; } }
+@media (max-width: 760px) { .set13-t b { display: none; } }
+
+/* Befund 7: Ziehaufgaben mit der Tastatur */
+.dd-zone:focus-visible { outline: 3px solid #2b3a8f; outline-offset: 2px; }
+.dd13-kb { display: none; font-weight: 400; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.item:has(.dd-card:focus-visible) .dd13-kb, .item:has(.dd-zone:focus-visible) .dd13-kb { display: block; }
+.item:has(.dd-card.picked) .dd-zone:not(.dd-pool) { outline: 2px dashed #7f95c9; outline-offset: 1px; }
+
+/* Befund 8: Dialog bekommt den Fokus (ohne Rahmen um das ganze Fenster) */
+.modal:focus { outline: none; }
+
+/* Befund 9: Lernstand mit Beschriftung, Hinweis für die Lehrkraft */
+.status13 { display: inline-flex; align-items: center; gap: 6px; }
+.status13-l { font-size: 13.5px; color: var(--ink-2); }
+.nr13t { background: #eef2ff; color: #2b3a8f; border-radius: 6px; padding: 0 6px; }
+
+/* Befund 11: Fehlermeldungen zuerst auf Deutsch, die Meldung von Java darunter */
+.jl-jk { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+.jl-orig { margin-top: 6px; }
+.jl-orig summary { cursor: pointer; font-size: 12.5px; color: var(--ink-2); }
+
+/* Befund 14: Überblick */
+.ueb-r li.cur::after { content: "  ← Ihre Lerneinheit"; }
+
+/* Befund 17 */
+.so13 h3 { margin-top: 0; }
+
+/* Neu B: Erklärung eines Fachbegriffs bleibt nach einem Klick stehen und hat ✕ zum Schließen */
+.term:focus-visible { outline: 2px solid #2b3a8f; outline-offset: 1px; }
+.wchips .chip.term { cursor: pointer; }
+.term-pop.pinned { padding-right: 32px; }
+.term-pop .tp13-x { display: none; position: absolute; top: 4px; right: 4px; border: 0; background: transparent; color: #cfd8ea; font-size: 13px; line-height: 1; cursor: pointer; padding: 5px 7px; border-radius: 6px; }
+.term-pop.pinned .tp13-x { display: block; }
+.term-pop .tp13-x:hover, .term-pop .tp13-x:focus-visible { background: rgba(255, 255, 255, .16); color: #fff; outline: none; }
+
+/* Ansagen für Bildschirmleser */
+.sr13 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+/* Befund 6 (weitere Stellen aus der Kontrastprüfung): Zeilennummern im Code-Fenster, Weg-Schritte, Marken, Kastentitel */
+.jl-gin div { color: #5f6672; }
+.lv12-skip { color: #6b7280; }
+.pw-step.lock, .pw-step.next { color: #6b625a; }
+.pw-weg.wait { color: #6b625a; }
+.toc a.pbtn .opt { color: #566275; }
+.box.achtung .bt, .sec-badge.achtung { color: #8a5a0f; }
+.box.tipp .bt, .sec-badge.tipp { color: #17694a; }
+.box.schritt .bt, .sec-badge.schritt { color: #9a4a10; }
+details.sec[open] > summary .sec-badges { opacity: 1; }
+.dd-frame.methode > .dd-fhead, .dd-frame.methode > .dd-ffoot { background: #3f6fd8; }
+.code .copy.run { background: #187a4f; }
+button[data-pos][data-d] { min-height: 24px; }
+
+/* Version 13 (21.12.2026): Blockansicht – kräftigere Blockfarben, damit weiße Schrift auf den Kopfzeilen
+   von Klasse, main, Methoden und if/while gut lesbar ist (vorher 2,9 bis 4,3 : 1, jetzt mindestens 5,1 : 1). */
+.jb-blk, .jb-st { --c: #2a63b8; }
+.jb-cls { --c: #4b4fc4; }
+.jb-imp { --c: #56637a; }
+.jb-main { --c: #0a6e65; }
+.jb-met { --c: #1f6f47; }
+.jb-ctl { --c: #935800; }
+.jb-fld { --c: #8448ad; }
+.jb-obj { --c: #106f91; }
+.jb-in { --c: #2b7020; }
+.jb-out { --c: #a8386a; }
+.jb-c > .jb-head .jb-cm, .jb-c > .jb-head .jb-br, .jb-c > .jb-foot .jb-br { opacity: 1; }
+.jb-c > .jb-head .jl-s { color: #fff3d6; }
+.jb-c > .jb-head .jl-n, .jb-c > .jb-foot .jl-n { color: #eaf4ff; }
+.jb-gt, .jb-wt, .jb-slot { color: #5a6475; }
+.hint .ht { color: #17694a; }
+.jb-ln { color: #5f6b7d; }
+.jb-c > .jb-head .jb-ln, .jb-c > .jb-foot .jb-ln { color: rgba(255,255,255,.92); }

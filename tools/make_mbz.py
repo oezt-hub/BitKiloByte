@@ -2,14 +2,18 @@
 """Erzeugt eine Moodle-Kurssicherung (.mbz) mit den ByteBach-Lernpaketen (SCORM 1.2).
 
 Aufbau wie eine von Moodle selbst erstellte Sicherung (Vorlage: Test-Sicherung von Moodle 3.2, die Moodle bis 4.5
-in seinen eigenen Tests wiederherstellt). Ein Abschnitt je Reihe, darin ein Lernpaket je Doppelstunde, alle verborgen.
+in seinen eigenen Tests wiederherstellt). Ein Abschnitt je Reihe, darin ein Lernpaket je Doppelstunde.
+Version 13 (21.12.2026): Die Abschnitte sind verborgen (Abschnitt 0 bleibt sichtbar), die Lernpakete darin sind „mit dem
+Abschnitt verborgen“ (visible 0, visibleold 1): Blendet die Lehrkraft einen Abschnitt ein, werden alle Lernpakete darin sichtbar –
+ein Klick je Reihe statt eines Klicks je Lernpaket. Beim Zusammenführen in einen bestehenden Kurs behält Moodle die Sichtbarkeit
+vorhandener Abschnitte; neue Lernpakete in einem schon sichtbaren Abschnitt bleiben verborgen, bis die Lehrkraft sie einblendet.
 
 Aufruf:
   python3 tools/make_mbz.py --name "ByteBach Probe" --out dist/ByteBach-Probe.mbz \
       --abschnitt "Reihe 1: Rechnungen als Objekte" 12.1-E01 12.1-E02 … [--abschnitt "…" …]
 Die Pakete kommen aus dist/moodle/WI-<Blatt>.zip (vorher: python3 build.py --moodle …).
-Optionen: --im-fenster (Lernpaket in der Moodle-Seite statt im eigenen Fenster), --sichtbar (Pakete sichtbar statt verborgen)
-Standard: eigenes Fenster nach Klick auf „Betreten“ (Klick des Nutzers, daher kein Pop-up-Blocker), alle Pakete verborgen.
+Optionen: --im-fenster (Lernpaket in der Moodle-Seite statt im eigenen Fenster), --sichtbar (Abschnitte und Pakete sichtbar)
+Standard: eigenes Fenster nach Klick auf „Betreten“ (Klick des Nutzers, daher kein Pop-up-Blocker), Abschnitte verborgen.
 """
 import argparse, hashlib, io, json, mimetypes, re, tarfile, time, zipfile
 from pathlib import Path
@@ -146,7 +150,7 @@ class Backup:
                                      "  </scorm>", "</activity>"))
         vis = 1 if self.visible else 0
         module = [("modulename", "scorm"), ("sectionid", a["section"]["id"]), ("sectionnumber", a["section"]["number"]), ("idnumber", ""),
-                  ("added", self.now), ("score", 0), ("indent", 0), ("visible", vis), ("visibleold", vis), ("groupmode", 0),
+                  ("added", self.now), ("score", 0), ("indent", 0), ("visible", vis), ("visibleold", 1), ("groupmode", 0),
                   ("groupingid", 0), ("completion", 2), ("completiongradeitemnumber", None), ("completionview", 0),
                   ("completionexpected", 0), ("availability", None), ("showdescription", 0)]
         self.put(f"{d}/module.xml", P('<?xml version="1.0" encoding="UTF-8"?>', f'<module id="{a["modid"]}" version="2016120501">',
@@ -180,7 +184,7 @@ class Backup:
             d = f"sections/section_{s['id']}"
             self.put(f"{d}/section.xml", P('<?xml version="1.0" encoding="UTF-8"?>', f'<section id="{s["id"]}">', el("number", s["number"], 2),
                                            el("name", s["name"], 2), el("summary", "", 2), el("summaryformat", 1, 2),
-                                           el("sequence", ",".join(str(m) for m in s["seq"]), 2), el("visible", 1, 2),
+                                           el("sequence", ",".join(str(m) for m in s["seq"]), 2), el("visible", 1 if (s["number"] == 0 or self.visible) else 0, 2),
                                            el("availabilityjson", None, 2), "</section>"))
             self.put(f"{d}/inforef.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<inforef>\n</inforef>')
         course = [("shortname", shortname), ("fullname", self.name), ("idnumber", ""), ("summary", ""), ("summaryformat", 1),

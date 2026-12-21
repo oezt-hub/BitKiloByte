@@ -648,7 +648,7 @@ window.CONTENT["12.1-E05"] = {
     }
    ],
    "hints": [
-    "Kombinieren Sie das Scanner-Programm aus Stunde 4 mit dem Konstruktor.",
+    "Kombinieren Sie das Scanner-Programm aus Lerneinheit E04 mit dem Konstruktor.",
     "Für die Ausgabe: r1.nummer, r1.kunde, r1.netto."
    ],
    "solution": [

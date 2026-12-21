@@ -438,8 +438,8 @@ window.CONTENT["12.1-E02"] = {
    ],
    "produkt": true,
    "x": {
-    "e": "Schreiben Sie in Ihr Klassendiagramm aus Stunde 1 die Datentypen dazu.",
-    "s": "Ergänzen Sie Ihr Klassendiagramm aus Stunde 1 um die Datentypen.",
+    "e": "Schreiben Sie in Ihr Klassendiagramm aus Lerneinheit E01 die Datentypen dazu.",
+    "s": "Ergänzen Sie Ihr Klassendiagramm aus Lerneinheit E01 um die Datentypen.",
     "f": "Vervollständigen Sie Ihr Klassendiagramm um die Datentypen in UML-Notation."
    },
    "items": [

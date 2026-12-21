@@ -65,7 +65,7 @@ module.exports = function (H) {
       mq("Wohin zeigt der Vererbungspfeil?", ["zur Oberklasse", "zur Unterklasse", "zu keiner", "zum Objekt"], 0, "Hohles Dreieck an der Oberklasse.")],
     reflexion: { q: "Was spart die Oberklasse, wenn sich das Format von anzeigen() ändert?", a: "Man ändert es nur einmal in Kunde – alle Unterklassen erben die Änderung." }
   }, LK("Die Lernenden lagern gemeinsamen Code in die Oberklasse Kunde aus und bilden Unterklassen mit extends und super.",
-    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Aufgabe 6 vorstellen, Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
+    ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
     "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).", { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
   sheets["12.1-E18"] = [{
@@ -120,7 +120,7 @@ module.exports = function (H) {
       mq("Wie ruft man in anzeigen() die Version der Oberklasse auf?", ["super.anzeigen();", "this.anzeigen();", "Kunde.anzeigen();", "anzeigen(super);"], 0, "super.")],
     reflexion: { q: "Was müssen Sie ändern, wenn wheresoft eine neue Kundenart bekommt?", a: "Nur eine neue Unterklasse mit eigener Rabattregel schreiben. Die Oberklasse und die Liste funktionieren unverändert weiter." }
   }, LK("Die Lernenden überschreiben Methoden, setzen eine abstrakte Oberklasse ein und verarbeiten eine gemischte Kundenliste polymorph.",
-    ablaufK(false, "Rabattregeln je Kundenart: Wo programmieren?", "Überschreiben mit @Override, super.anzeigen(), abstrakte Klasse und Methode, Polymorphie an der Liste.", "Aufgaben 1–6; 3 und 6 am Rechner.", "Aufgabe 6 vorstellen, Fehler der Stunde (Rumpf bei abstrakter Methode), Blitzcheck, Exit-Ticket."),
+    ablaufK(false, "Rabattregeln je Kundenart: Wo programmieren?", "Überschreiben mit @Override, super.anzeigen(), abstrakte Klasse und Methode, Polymorphie an der Liste.", "Aufgaben 1–6; 3 und 6 am Rechner.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Rumpf bei abstrakter Methode), Blitzcheck, Exit-Ticket."),
     "Abstrakte Methode mit Rumpf. Anderer Rückgabetyp beim Überschreiben. Objekt der abstrakten Klasse erzeugt. Überschreiben (gleiche Signatur) mit Überladen (andere Parameter) verwechselt.")];
 
   const haupt = {
@@ -145,7 +145,7 @@ module.exports = function (H) {
     ideen: ["eine gemeinsame Vorlage", "das Gleiche in eine eigene Klasse", "nur das Besondere extra"],
     fehler: { x: "Dieser Konstruktor lässt sich nicht übersetzen:", code: "public Firmenkunde(int kundennr, String name, String ort, String ustId)\n{\n    this.ustId = ustId;\n    super(kundennr, name, ort);\n}", q: "Warum?", a: "`super(…)` muss die erste Anweisung im Konstruktor sein. Erst wird der Kunde-Teil aufgebaut, dann der Firmenkunden-Teil." },
     kern: ["Gemeinsames in die Oberklasse, Besonderes in die Unterklasse.", "Gemeinsame Attribute und Methoden stehen in der Oberklasse; Unterklassen erben sie mit `extends` und ergänzen ihr Besonderes. `super(…)` ruft zuerst den Oberklassenkonstruktor auf.", "Generalisierung bündelt Gemeinsamkeiten in der Oberklasse; Unterklassen erben und spezialisieren („ist-ein“-Beziehung)."],
-    praes: "A6",
+    praes: { 1: "A3", 2: "A6", 3: "A6" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "private Kunde kunde;", q: "Ist das Vererbung oder Assoziation?", a: "Assoziation: Die Klasse hat ein Attribut vom Typ Kunde (hat-ein), sie erbt nicht von Kunde." }
   };
   blatt["12.1-E18"] = {
@@ -156,7 +156,7 @@ module.exports = function (H) {
     ideen: ["dieselbe Methode, verschiedene Regeln", "jede Klasse rechnet selbst"],
     fehler: { x: "Java meldet: „Firmenkunde is not abstract and does not override abstract method berechneRabattProzent()“:", code: "public class Firmenkunde extends Kunde\n{\n    public double berechneRabatt()\n    {\n        return 3;\n    }\n}", q: "Was ist falsch?", a: "Der Methodenname stimmt nicht mit der abstrakten Methode überein (berechneRabatt statt berechneRabattProzent). Die abstrakte Methode ist also nicht überschrieben." },
     kern: ["Jede Unterklasse schreibt ihre eigene Rabattregel.", "Unterklassen überschreiben geerbte Methoden mit gleichem Kopf. Eine abstrakte Methode zwingt jede Unterklasse dazu. Beim Aufruf entscheidet das Objekt, welche Version läuft (Polymorphie).", "Überschreiben und abstrakte Methoden ermöglichen Polymorphie: Die Implementierung wird zur Laufzeit anhand der Objektklasse gewählt."],
-    praes: "A6",
+    praes: { 1: "A3", 2: "A6", 3: "A6" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "public class Firmenkunde extends Kunde\n{\n    public Firmenkunde(int kundennr, String name, String ort, String ustId)\n    {\n        super(kundennr, name, ort);\n        this.ustId = ustId;\n    }\n}", q: "Was macht super(…)?", a: "Es ruft den Konstruktor der Oberklasse Kunde auf, der kundennr, name und ort setzt." }
   };
   /* Drei Tipps je Aufgabe (Richtung, Gerüst, Fast-Lösung). Ersetzt die alten hints. */

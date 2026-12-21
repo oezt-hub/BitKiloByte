@@ -609,7 +609,7 @@ public class VersandMenue
     ideen: ["jede Grenze testen", "vorher aufschreiben, was herauskommen muss", "Fachwörter benutzen"],
     fehler: { x: "Bei der Abnahme kostet 10 kg Express plötzlich 19.5 Euro:", code: "if (gewicht <= 2)\n{\n    kosten = 4.5;\n}\nelse if (gewicht < 10)\n{\n    kosten = 7.5;\n}\nelse if (gewicht <= 31.5)\n{\n    kosten = 12.0;\n}", q: "Wo steckt der Fehler?", a: "`gewicht < 10` ist bei genau 10 kg falsch, darum greift die nächste Stufe (12.0 + 7.5 = 19.5). Richtig: `gewicht <= 10`." },
     kern: ["Ein Programm ist fertig, wenn es alle Anforderungen erfüllt – auch an den Grenzen – und man den Code erklären kann.", "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft, besonders an den Grenzwerten; Verzweigungen und Schleifen werden fachgerecht erklärt."],
-    praes: "A4",
+    praes: { 1: "A2", 2: "A4", 3: "A4" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
     cdt: { code: "for (int i = 1; i <= 3; i++)\n{\n    System.out.println(\"Paket \" + i);\n}", q: "Was gibt die Schleife aus?", a: "Paket 1, Paket 2, Paket 3 – je in einer Zeile." }
   };
   return { rid: "12.1-R3", haupt: haupt, sheets: sheets, blatt: blatt };

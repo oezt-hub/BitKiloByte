@@ -1081,7 +1081,11 @@ window.DIDAKTIK_G = {
     "Ein Programm ist fertig, wenn es alle Anforderungen erfüllt – auch an den Grenzen – und man den Code erklären kann.",
     "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft, besonders an den Grenzwerten; Verzweigungen und Schleifen werden fachgerecht erklärt."
    ],
-   "praes": "A4",
+   "praes": {
+    "1": "A2",
+    "2": "A4",
+    "3": "A4"
+   },
    "cdt": {
     "code": "for (int i = 1; i <= 3; i++)\n{\n    System.out.println(\"Paket \" + i);\n}",
     "q": "Was gibt die Schleife aus?",
@@ -1355,7 +1359,11 @@ window.DIDAKTIK_G = {
     "Die Lagerverwaltung verwaltet Artikel mit ihren Lieferanten.",
     "Die Lagerverwaltung verbindet Artikel über Assoziationen mit ihren Lieferanten und verwaltet sie in einer ArrayList mit Summe, Suche und Filter."
    ],
-   "praes": "A2",
+   "praes": {
+    "1": "A3",
+    "2": "A2",
+    "3": "A2"
+   },
    "cdt": {
     "code": "Artikel a = suche(artikelnr);\nif (a != null)\n{\n    a.auslagern(menge);\n}",
     "q": "Warum ist die if-Abfrage nötig?",
@@ -1394,7 +1402,11 @@ window.DIDAKTIK_G = {
     "Ein Sequenzdiagramm zeigt den Ablauf zwischen Objekten.",
     "Ein Sequenzdiagramm zeigt Objekte mit Lebenslinien und ihre Methodenaufrufe und Rückgaben in zeitlicher Reihenfolge."
    ],
-   "praes": "A3",
+   "praes": {
+    "1": "A1",
+    "2": "A3",
+    "3": "A3"
+   },
    "cdt": {
     "code": "public void auslagern(int artikelnr, int menge)\n{\n    Artikel a = suche(artikelnr);\n    if (a != null)\n    {\n        a.auslagern(menge);\n    }\n}",
     "q": "Welche Methoden werden nacheinander aufgerufen?",
@@ -1437,7 +1449,11 @@ window.DIDAKTIK_G = {
     "Gemeinsame Attribute und Methoden stehen in der Oberklasse; Unterklassen erben sie mit `extends` und ergänzen ihr Besonderes. `super(…)` ruft zuerst den Oberklassenkonstruktor auf.",
     "Generalisierung bündelt Gemeinsamkeiten in der Oberklasse; Unterklassen erben und spezialisieren („ist-ein“-Beziehung)."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
     "code": "private Kunde kunde;",
     "q": "Ist das Vererbung oder Assoziation?",
@@ -1479,7 +1495,11 @@ window.DIDAKTIK_G = {
     "Unterklassen überschreiben geerbte Methoden mit gleichem Kopf. Eine abstrakte Methode zwingt jede Unterklasse dazu. Beim Aufruf entscheidet das Objekt, welche Version läuft (Polymorphie).",
     "Überschreiben und abstrakte Methoden ermöglichen Polymorphie: Die Implementierung wird zur Laufzeit anhand der Objektklasse gewählt."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
     "code": "public class Firmenkunde extends Kunde\n{\n    public Firmenkunde(int kundennr, String name, String ort, String ustId)\n    {\n        super(kundennr, name, ort);\n        this.ustId = ustId;\n    }\n}",
     "q": "Was macht super(…)?",
@@ -1522,7 +1542,11 @@ window.DIDAKTIK_G = {
     "Ausnahmen fängt man mit try/catch ab; zusammen mit einer Schleife wird die Eingabe wiederholt, bis sie gültig ist.",
     "Ausnahmebehandlung trennt Normal- und Fehlerfall; kombiniert mit einer Wiederholungsschleife entstehen robuste Eingaberoutinen."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "cdt": {
     "code": "Scanner sc = new Scanner(System.in);\nint anzahl = sc.nextInt();",
     "q": "Was passiert bei der Eingabe „zwei“?",
@@ -1953,7 +1977,7 @@ window.DIDAKTIK_G = {
     "Ein Datenbankentwurf ist gut, wenn jede Angabe genau einmal gespeichert ist (redundanzfrei) und die Tabellen über Schlüssel widerspruchsfrei verbunden sind (konsistent)."
    ],
    "praes": {
-    "1": "A3",
+    "1": "A2",
     "2": "A4",
     "3": "A6"
    }
@@ -2451,7 +2475,11 @@ window.DIDAKTIK_G = {
     "Ein Klick löst ein Ereignis aus: Java ruft beim angemeldeten ActionListener `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war. Das Programm wartet und reagiert – die Reihenfolge bestimmt die Person am Bildschirm.",
     "Ereignisgesteuerte Programme registrieren Listener; die Laufzeitumgebung ruft deren Behandlungsmethoden bei jedem Ereignis auf."
    ],
-   "praes": "A5",
+   "praes": {
+    "1": "A3",
+    "2": "A5",
+    "3": "A5"
+   },
    "cdt": {
     "code": "String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\nint teilnehmer = Integer.parseInt(eingabe);",
     "q": "Was liefert showInputDialog, und warum steht danach parseInt?",

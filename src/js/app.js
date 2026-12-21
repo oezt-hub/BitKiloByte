@@ -41,6 +41,7 @@
       S.t = st.t;
       try { localStorage.setItem(scormLocalKey(), JSON.stringify(st)); } catch (e) { /* ohne Kopie */ }
       speicherHinweis(SCORM.saveState(st));
+      score13(); // Version 13: Prozentwert der Punkte als Bewertung an Moodle
     } else { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* privat: ohne Speicherung */ } }
   }
   /* Passt der Lernstand nicht mehr in Moodle, sagen wir es deutlich – nichts geht still verloren */
@@ -70,6 +71,7 @@
   function pick(v) { if (v && typeof v === "object" && !Array.isArray(v)) { var k = ["", "e", "s", "f"][S.p.s]; return v[k] != null ? v[k] : v.s; } return v; }
   function fmt(t) {
     t = esc(pick(t));
+    if (NR13) t = nrText13(t);
     t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (m, term, label) { return '<span class="term" tabindex="0" data-term="' + term + '">' + (label || term) + "</span>"; });
     t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
     t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
@@ -537,8 +539,8 @@
       h += vhBadge(id, t);
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
-      if (t.pa) h += '<span class="meta">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta">💻 am Rechner</span>';
+      if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
+      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
       h += '<span class="print-qr print-only" style="display:none;float:right"></span>';
@@ -550,7 +552,7 @@
     var hasAuto = items.some(function (it) { return AUTO[it.type]; });
     var hasOpen = items.some(function (it) { return it.type === "open" || it.type === "code" || it.type === "show"; });
     h += '<div class="actions">';
-    if (hasAuto) h += '<button class="btn primary" data-act="check" data-t="' + t.id + '">▶ Prüfen</button>';
+    if (hasAuto) h += '<button class="btn primary" data-act="check" data-t="' + t.id + '">✓ Prüfen</button>';
     var hints = t.hints || [], lvl = hintLvl(id, t);
     if (hints.length || t.solution) {
       var next = lvl < hints.length ? "💡 Tipp " + (lvl + 1) : (t.solution && lvl === hints.length && (CFG.loesungen || teacher()) ? "✅ Lösung zeigen" : "");
@@ -621,7 +623,7 @@
         var sel = val(id, k) || [];
         h += q + '<div class="bugs">' + it.lines.map(function (l, i) {
           return '<div class="bugline' + (sel.indexOf(i + 1) >= 0 ? " sel" : "") + '" data-act="bug" data-k="' + k + '" data-l="' + (i + 1) + '" role="button" tabindex="0"><span class="no">' + (i + 1) + "</span><span>" + hl(l) + "</span></div>"; }).join("") +
-          '</div><div class="tier-note">Klicken Sie die Zeilen mit Fehlern an.</div>';
+          '</div>' + (/klicken/i.test(String(q).replace(/<[^>]*>/g, "") + " " + String(pick(t.x) || "")) ? "" : '<div class="tier-note">Klicken Sie die Zeilen mit Fehlern an.</div>'); // Version 13: Auftrag nicht doppelt (steht er schon in der Frage oder im Aufgabentext, entfällt er hier)
         break;
       case "mc":
         var mv = val(id, k), multi = it.a.length > 1;
@@ -770,7 +772,7 @@
       h += '<div class="qitem" id="' + id + "-K" + (i + 1) + '"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>' + (i + 1) + ".</b><div style=\"flex:1;min-width:0\">" + renderItem(id, t, Object.assign({ id: "q" }, q)) + "</div>" + pid(id + "-K" + (i + 1)) + "</div>" +
         (res ? '<div class="expl">💬 ' + fmt(q.expl || "") + "</div>" : "") + "</div>";
     });
-    h += '<div class="actions"><button class="btn primary" data-act="quiz">▶ Auswerten</button>' + (res ? '<button class="btn" data-act="quizreset">↺ Noch einmal</button>' : "") + "</div>";
+    h += '<div class="actions"><button class="btn primary" data-act="quiz">✓ Auswerten</button>' + (res ? '<button class="btn" data-act="quizreset">↺ Noch einmal</button>' : "") + "</div>";
     if (res) {
       var p = res.s / res.m, cls = p >= 0.8 ? "" : p >= 0.5 ? "mid" : "low";
       h += '<div class="score ' + cls + '"><span class="big">' + res.s + "/" + res.m + "</span><span>" + (p >= 0.8 ? "Sitzt! Ihr Lernstand steht jetzt auf „sitzt“." : p >= 0.5 ? "Gute Basis. Üben Sie die markierten Punkte noch einmal." : "Noch unsicher. Gehen Sie die Information und die Basis-Aufgaben noch einmal durch.") + "</span></div>";
@@ -1213,7 +1215,7 @@
       }
       h += "</div>";
     });
-    if (view === "online") h += '<div class="actions no-print"><button class="btn primary" data-act="gencheck">▶ Abgeben und auswerten</button></div><div id="genres"></div>';
+    if (view === "online") h += '<div class="actions no-print"><button class="btn primary" data-act="gencheck">✓ Abgeben und auswerten</button></div><div id="genres"></div>';
     if (view === "eh") h += '<p style="font-size:14px"><b>Hinweis:</b> Gleichwertige alternative Lösungen werden mit voller Punktzahl bewertet. Teilleistungen werden nach dem Erwartungshorizont berücksichtigt.</p>';
     h += '<h3 style="margin-top:22px">Notenschlüssel (' + total + ' Punkte)</h3><div class="tbl"><table class="notentabelle"><tr><th>Notenpunkte</th>' + gradeTable(total).map(function (x) { return "<td><b>" + x.np + "</b></td>"; }).join("") +
       "</tr><tr><th>Note</th>" + gradeTable(total).map(function (x) { return "<td>" + x.note + "</td>"; }).join("") + "</tr><tr><th>Punkte</th>" + gradeTable(total).map(function (x) { return "<td>" + (x.min === x.max ? x.min : x.min + "–" + x.max) + "</td>"; }).join("") +
@@ -1431,14 +1433,14 @@
     { re: /\bBegründen Sie\b/, op: "begründen", afb: "II–III", def: "Eine Aussage oder Entscheidung mit Argumenten stützen.", leicht: "Sagen Sie, warum Ihre Antwort richtig ist.", satz: ["…, denn …", "Der Grund ist, dass …"] },
     { re: /\bVergleichen Sie\b/, op: "vergleichen", afb: "II", def: "Gemeinsamkeiten und Unterschiede nach Kriterien herausarbeiten.", leicht: "Was ist gleich? Was ist anders?", satz: ["Gemeinsam ist …", "Im Unterschied zu … ", "Während …, …"] },
     { re: /\b(Beurteilen|Bewerten) Sie\b/, op: "beurteilen", afb: "III", def: "Zu einem Sachverhalt ein begründetes Urteil abgeben.", leicht: "Sagen Sie Ihre Meinung und den Grund dafür.", satz: ["Ich halte … für …, weil …", "Ein Vorteil ist …, ein Nachteil …"] },
-    { re: /\b(Prüfen|Überprüfen|Kontrollieren|Testen) Sie\b/, op: "prüfen", afb: "II–III", def: "Eine Aussage oder ein Ergebnis an Kriterien messen und das Ergebnis begründen.", leicht: "Schauen Sie genau nach: Stimmt es oder nicht? Warum?", satz: ["Die Aussage stimmt (nicht), weil …", "Ich habe getestet: …"] },
+    { re: /\b(Prüfen|Kontrollieren|Testen) Sie\b|Überprüfen Sie\b/, op: "prüfen", afb: "II–III", def: "Eine Aussage oder ein Ergebnis an Kriterien messen und das Ergebnis begründen.", leicht: "Schauen Sie genau nach: Stimmt es oder nicht? Warum?", satz: ["Die Aussage stimmt (nicht), weil …", "Ich habe getestet: …"] },
     { re: /\b(Finden|Markieren|Berichtigen|Korrigieren) Sie\b|\bFehler\b/, op: "Fehler finden", afb: "II", def: "Fehler lokalisieren, die Fehlerart benennen und richtigstellen.", leicht: "Suchen Sie die falsche Stelle und schreiben Sie sie richtig.", satz: ["In Zeile … fehlt …", "Richtig ist: …"] },
-    { re: /\b(Schreiben|Programmieren|Implementieren|Entwickeln|Ergänzen|Vervollständigen|Erweitern|Ändern) Sie\b/, op: "implementieren", afb: "II–III", def: "Eine Lösung selbstständig als Code (Java oder SQL) umsetzen und testen.", leicht: "Schreiben Sie den Code Schritt für Schritt. Testen Sie nach jedem Schritt.", satz: [] },
+    { re: /\b(Schreiben|Programmieren|Implementieren|Entwickeln|Ergänzen|Vervollständigen|Erweitern) Sie\b|Ändern Sie\b/, op: "implementieren", afb: "II–III", def: "Eine Lösung selbstständig als Code (Java oder SQL) umsetzen und testen.", leicht: "Schreiben Sie den Code Schritt für Schritt. Testen Sie nach jedem Schritt.", satz: [] },
     { re: /\b(Formulieren) Sie\b|\bAbfrage\b/, op: "formulieren (SQL)", afb: "II", def: "Eine SQL-Anweisung schreiben, die genau die verlangte Information liefert.", leicht: "Welche Spalten? Welche Tabelle? Welche Bedingung? Dann SELECT … FROM … WHERE …", satz: [] },
     { re: /\b(Zeichnen|Modellieren|Skizzieren) Sie\b|\bstellen Sie\b[^.]*\bdar\b|\bStellen Sie\b[^.]*\bdar\b/, op: "darstellen / modellieren", afb: "II", def: "Einen Sachverhalt in einer festgelegten Form, zum Beispiel als UML- oder ER-Diagramm, wiedergeben.", leicht: "Zeichnen Sie. Benutzen Sie die Formen aus dem Merke-Kasten.", satz: [] },
     { re: /\b(Berechnen|Ermitteln|Bestimmen) Sie\b/, op: "berechnen / ermitteln", afb: "I–II", def: "Ein Ergebnis von einem Ansatz aus gewinnen und den Weg nachvollziehbar darstellen.", leicht: "Schreiben Sie den Rechenweg auf, nicht nur das Ergebnis.", satz: ["Ich rechne: …", "Das Ergebnis ist …"] },
     { re: /\b(Ordnen) Sie\b[^.]*\bzu\b/, op: "zuordnen", afb: "I–II", def: "Elemente nach einem Kriterium einander zuordnen.", leicht: "Was gehört zusammen? Verbinden Sie.", satz: ["… gehört zu …"] },
-    { re: /\b(Überführen|Übersetzen|Leiten) Sie\b/, op: "überführen", afb: "II", def: "Eine Darstellung nach festen Regeln in eine andere umwandeln.", leicht: "Gehen Sie Regel für Regel vor.", satz: [] },
+    { re: /\bLeiten Sie\b|(Überführen|Übersetzen) Sie\b/, op: "überführen", afb: "II", def: "Eine Darstellung nach festen Regeln in eine andere umwandeln.", leicht: "Gehen Sie Regel für Regel vor.", satz: [] },
     { re: /\b(Führen) Sie\b[^.]*\baus\b|\bAusführen\b/, op: "ausführen", afb: "I", def: "Eine Anweisung am Rechner ausführen und das Ergebnis festhalten.", leicht: "Tippen Sie die Anweisung ein, starten Sie sie und schreiben Sie das Ergebnis auf.", satz: [] },
     { re: /\b(Unterscheiden|Analysieren|Untersuchen) Sie\b/, op: "analysieren", afb: "II", def: "Wichtige Bestandteile unter einer Fragestellung herausarbeiten.", leicht: "Schauen Sie sich die Teile einzeln an.", satz: ["Mir fällt auf, dass …"] },
     { re: /\b(Füllen|Tragen|Kreuzen) Sie\b|\bWertetabelle\b/, op: "ausfüllen / nachvollziehen", afb: "I–II", def: "Einen Ablauf Schritt für Schritt nachvollziehen und die Werte vollständig eintragen.", leicht: "Gehen Sie Zeile für Zeile vor. Tragen Sie nach jedem Schritt den neuen Wert ein.", satz: [] },
@@ -1446,11 +1448,53 @@
   ];
   var OP_ALLG = { op: "bearbeiten", afb: "", def: "", leicht: "Lesen Sie die Aufgabe zweimal. Markieren Sie, was gefragt ist. Antworten Sie Schritt für Schritt.", satz: [] };
   function taskText(t) { return [pick(t.title), pick(t.x)].concat((t.items || []).map(function (it) { return pick(it.q) || ""; })).join(" "); }
-  function opsOf(t) { var tx = taskText(t); return OPS.filter(function (o) { return o.re.test(tx); }).slice(0, 2); }
+  function opsOf(t, id) {
+    var tx = taskText(t), ty = {};
+    (t.items || []).forEach(function (it) { ty[it.type] = 1; });
+    var code = ty.code || ty.probe, bau = ty.dd || ty.parsons, java = !!id && id.indexOf("12.1") === 0;
+    var nurText = Object.keys(ty).every(function (k) { return k === "open" || k === "field"; });
+    // Version 13 (Befund 11): Die Sprachhilfe passt zur Art der Aufgabe, nicht nur zum Verb im Text.
+    // Beispiele: „Testen Sie“ bei Code heißt ausprobieren; „Ergänzen Sie“ heißt nur bei Code-Aufgaben „Code schreiben“;
+    // „Klicken Sie … an.“ ist kein „Nennen“; „Fangen Sie Fehler ab“ ist keine Fehlersuche; SQL-Hilfen nur im SQL-Teil.
+    var out = OPS.filter(function (o) { return o.re.test(tx); }).map(function (o) {
+      switch (o.op) {
+        case "nennen": return !ty.bugs && (/\b(Nennen|Notieren)\b/.test(tx) || !code && /\bGeben\b/.test(tx) || nurText) ? o : null;
+        case "erstellen / entscheiden": return ty.mc && !code && !bau ? OP_WAHL : o;
+        case "Fehler finden":
+          if (ty.bugs) return ty.open || ty.field ? OP_BUGS2 : OP_BUGS;
+          if (bau) return OP_BAUST;
+          return /\b(Finden|Markieren|Berichtigen|Korrigieren|Suchen) Sie\b/.test(tx) ? o : null;
+        case "prüfen": return code ? OP_TEST : o;
+        case "implementieren":
+          if (code || ty.sql) return o;
+          return ty.gaps ? OP_LUECKE : bau ? OP_BAUST : ty.predict ? OP_PRED : /\b(Ergänzen|Vervollständigen) Sie\b/.test(tx) ? OP_ERG : OP_TEXT;
+        case "formulieren (SQL)": return !java && (ty.sql || bau || /Abfrage|SQL|SELECT/.test(tx)) ? o : OP_TEXT;
+        case "ausfüllen / nachvollziehen":
+          if (ty.trace) return o;
+          if (ty.sql) return OPS.filter(function (x) { return x.op === "implementieren"; })[0];
+          return ty.gaps ? OP_LUECKE : bau ? OP_BAUST : ty.mc && /\bKreuzen Sie\b/.test(tx) ? OP_KREUZ : OP_EIN;
+        default: return o;
+      }
+    }).filter(Boolean);
+    if (ty.bugs && out.indexOf(OP_BUGS) < 0 && out.indexOf(OP_BUGS2) < 0) out.unshift(ty.open || ty.field ? OP_BUGS2 : OP_BUGS);
+    if (!out.length && code) out = OPS.filter(function (o) { return o.op === "implementieren"; });
+    return out.filter(function (o, i) { return out.indexOf(o) === i; }).slice(0, 2);
+  }
+  var OP_BUGS = { op: "Fehler finden", afb: "II", def: "Fehler lokalisieren und die fehlerhaften Stellen kennzeichnen.", leicht: "Lesen Sie Zeile für Zeile. Klicken Sie jede Zeile an, in der ein Fehler steckt.", satz: [] };
+  var OP_BUGS2 = { op: "Fehler finden", afb: "II", def: "Fehler lokalisieren, die Fehlerart benennen und richtigstellen.", leicht: "Lesen Sie Zeile für Zeile. Klicken Sie die Zeilen mit Fehlern an. Schreiben Sie dann auf, wie sie richtig heißen.", satz: ["In Zeile … fehlt …", "Richtig ist: …"] };
+  var OP_KREUZ = { op: "auswählen", afb: "I", def: "Aus vorgegebenen Möglichkeiten die zutreffenden auswählen.", leicht: "Lesen Sie jeden Satz genau. Kreuzen Sie alles an, was stimmt.", satz: [] };
+  var OP_WAHL = { op: "auswählen", afb: "I–II", def: "Aus vorgegebenen Möglichkeiten begründet auswählen.", leicht: "Lesen Sie jede Möglichkeit genau. Wählen Sie dann aus.", satz: [] };
+  var OP_EIN = { op: "eintragen", afb: "I", def: "Ergebnisse vollständig und an der richtigen Stelle eintragen.", leicht: "Schreiben Sie jedes Ergebnis in das passende Feld.", satz: [] };
+  var OP_PRED = { op: "vorhersagen", afb: "II", def: "Die Ausgabe eines Programms durch genaues Nachvollziehen bestimmen.", leicht: "Gehen Sie das Programm Zeile für Zeile durch. Schreiben Sie jede Ausgabe in eine eigene Zeile.", satz: [] };
+  var OP_LUECKE = { op: "ergänzen", afb: "I–II", def: "Fehlende Teile eines vorgegebenen Codes passend einsetzen.", leicht: "Lesen Sie den Code. Was fehlt in jeder Lücke? Tragen Sie es ein.", satz: [] };
+  var OP_BAUST = { op: "ergänzen", afb: "I–II", def: "Vorgegebene Bausteine an die passende Stelle setzen.", leicht: "Ziehen Sie die Bausteine an die richtige Stelle. Lesen Sie danach alles noch einmal.", satz: [] };
+  var OP_ERG = { op: "ergänzen", afb: "I", def: "Fehlende Teile eines Textes oder einer Darstellung passend einsetzen.", leicht: "Lesen Sie genau. Was fehlt? Schreiben Sie es in das Feld.", satz: [] };
+  var OP_TEXT = { op: "formulieren", afb: "I–II", def: "Einen Sachverhalt in eigenen Worten schriftlich darstellen.", leicht: "Schreiben Sie kurze, ganze Sätze.", satz: [] };
+  var OP_TEST = { op: "testen", afb: "II", def: "Ein Programm mit passenden Eingaben ausführen und vergleichen, ob das Ergebnis stimmt.", leicht: "Probieren Sie Ihr Programm aus: ▶ Ausführen. Kommt das Richtige heraus? Wenn nicht: Ändern Sie eine Stelle und probieren Sie noch einmal.", satz: [] };
   function termsFor(id, text) { var x = findTerms(text); return id && id.indexOf("12.1") === 0 ? x.filter(function (k) { return DB_TERMS.indexOf(k) < 0; }) : x; }
   function langAid(t, id) {
     if (S.p.s === 2 || t.plain) return "";
-    var ops = opsOf(t), terms = termsFor(id, stripCode(taskText(t))).slice(0, 6);
+    var ops = opsOf(t, id), terms = termsFor(id, stripCode(taskText(t))).slice(0, 6);
     if (!ops.length && S.p.s === 1) ops = [OP_ALLG];
     if (!ops.length && !terms.length) return '<div class="aid fachlich"><span class="aid-t">Fachsprache</span><div>Antworten Sie in ganzen Sätzen und verwenden Sie die Fachbegriffe aus dem Informationsteil.</div></div>';
     if (S.p.s === 1) {
@@ -2564,7 +2608,7 @@
       h += '<div class="qitem" id="' + id + "-K" + (i + 1) + '"><div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>' + (i + 1) + ".</b><div style=\"flex:1;min-width:0\">" + renderItem(id, t, Object.assign({ id: "q" }, q)) + "</div>" + pid(id + "-K" + (i + 1)) + "</div>" +
         (res ? '<div class="expl">💬 ' + fmt(q.expl || "") + "</div>" : "") + "</div>";
     });
-    h += '<div class="actions"><button class="btn primary" data-act="quiz">▶ Auswerten</button>' + (res ? '<button class="btn" data-act="quizreset">↺ Noch einmal</button>' : "") + "</div>";
+    h += '<div class="actions"><button class="btn primary" data-act="quiz">✓ Auswerten</button>' + (res ? '<button class="btn" data-act="quizreset">↺ Noch einmal</button>' : "") + "</div>";
     if (res) {
       var p = res.s / res.m, cls = p >= 0.8 ? "" : p >= 0.5 ? "mid" : "low";
       h += '<div class="score ' + cls + '"><span class="big">' + res.s + "/" + res.m + "</span><span>" + (p >= 0.8 ? "Sitzt! Ihr Lernstand steht jetzt auf „sitzt“." : p >= 0.5 ? "Gute Basis. Üben Sie die markierten Punkte noch einmal." : "Noch unsicher. Gehen Sie die Information und die Basis-Aufgaben noch einmal durch.") + "</span></div>";
@@ -3107,10 +3151,11 @@
     return 3;
   }
   var VHN = ["", "Informieren", "Entscheiden", "Ausführen", "Kontrollieren", "Bewerten"];
+  var VHT13 = ["", "Hier lesen und verstehen Sie etwas.", "Hier wählen Sie aus oder ordnen zu.", "Hier schreiben oder bauen Sie selbst etwas.", "Hier suchen Sie Fehler oder testen.", "Hier begründen oder bewerten Sie."];
   function vhBadge(id, t) {
     if (!t || t.plain || !P) return "";
     var n = taskPhase(id, t);
-    return '<span class="vh-chip vh-task" style="background:' + VHC[n - 1] + ";color:" + (n >= 4 ? "#fff" : "#1f2a37") + '" title="Phase der vollständigen Handlung">' + n + " " + VHN[n] + "</span>";
+    return '<span class="vh-chip vh-task" style="background:' + VHC[n - 1] + ";color:" + (n >= 4 ? "#fff" : "#1f2a37") + '" title="Schritt ' + n + ' von 5 der vollständigen Handlung (Informieren, Entscheiden, Ausführen, Kontrollieren, Bewerten). ' + VHT13[n] + '">' + n + " " + VHN[n] + "</span>";
   }
 
   /* Arbeitsform: Abnahme als Rollenspiel mit dem Auftraggeber */
@@ -3133,7 +3178,7 @@
   function mehrUeben(id) {
     var list = window.KUEBEN ? window.KUEBEN(id, 3, ueSeed(id)) : [];
     if (!list.length) return "";
-    var h = '<div class="tier-head" id="' + id + '-U"><span class="tier zusatz">Mehr üben</span><span class="tier-note">Kurze Übungen, die sich selbst prüfen (▶ Prüfen zeigt richtig oder falsch), und eine Aufgabe „Code erklären“.</span><button class="btn small" data-act="uneu">🔀 Neue Übungen</button></div>';
+    var h = '<div class="tier-head" id="' + id + '-U"><span class="tier zusatz">Mehr üben</span><span class="tier-note">Kurze Übungen, die sich selbst prüfen (✓ Prüfen zeigt richtig oder falsch), und eine Aufgabe „Code erklären“.</span><button class="btn small" data-act="uneu">🔀 Neue Übungen</button></div>';
     return h + list.map(function (t) { return renderTask(id, t, true); }).join("");
   }
   ACT.uneu = function () {
@@ -3199,6 +3244,13 @@
     prio.forEach(function (tr) { main.forEach(function (t) { if (tier(t) === tr && pick.indexOf(t) < 0) pick.push(t); }); });
     var chosen = [];
     pick.forEach(function (t) { var m = t.min || 8; if (!chosen.length || used + m <= budget || t.id === pr) { chosen.push(t); used += m; } });
+    // Version 13: Auf Basis ist immer mindestens eine Basis-Aufgabe Pflicht (nie nur eine Standard-Aufgabe)
+    var fb = null;
+    if (n === 1 && !chosen.some(function (t) { return tier(t) === "basis"; })) {
+      fb = main.filter(function (t) { return tier(t) === "basis"; })[0] || A.filter(function (t) { return tier(t) === "basis" && t.tier !== "zusatz"; })[0] || null;
+      if (fb && main.indexOf(fb) >= 0) { chosen.push(fb); fb = null; }
+    }
+    if (fb) pf.push(fb);
     main.forEach(function (t) {
       if (chosen.indexOf(t) >= 0) { pf.push(t); return; }
       var tr = tier(t);
@@ -4217,7 +4269,7 @@
   };
   ACT.ueberblick = function () {
     var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
-    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Doppelstunde ist eine Lerneinheit. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<h3 class="ueb-hj">' + esc(hj.titel) + "</h3><div class=\"ueb-grid\">";
       hj.reihen.forEach(function (r) {
@@ -4225,7 +4277,7 @@
         h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : "") + "</div>";
         h += '<div class="ueb-rt">' + esc(r.titel.replace(/^Wenn Zeit bleibt:\s*/, "")) + "</div>";
         if (ls.produkt) h += '<div class="ueb-prod">🏁 ' + esc(ls.produkt) + "</div>";
-        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(b.split("-")[1]) + "</span> " + esc(sheetMeta(b).titel) + "</li>"; }).join("") + "</ol></div>";
+        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(b.split("-")[1]) + "</span> " + esc(sheetMeta(b).titel) + (sheetMeta(b).ds === "Reserve" ? ' <span class="res13" title="Nur, wenn im Schuljahr Zeit bleibt">Reserve</span>' : "") + "</li>"; }).join("") + "</ol></div>";
       });
       h += "</div>";
     });
@@ -4247,14 +4299,14 @@
 
   /* ---------- Tour: die wichtigsten Bedienelemente in neun Schritten ---------- */
   var TOUR = [
-    { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Doppelstunde ist eine Lerneinheit. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
+    { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
     { sel: ".solo-reihe", t: "Ihre Reihe", x: "Hier sehen Sie alle Lerneinheiten Ihrer Reihe. Das dunkle Feld ist die Lerneinheit von heute. Die anderen Lerneinheiten öffnen Sie in Moodle." },
     { sel: ".hb-row2 [data-act='ueberblick']", t: "Der Überblick", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen." },
     { sel: ".hb-row2 .ctl, .hb-row2", t: "So arbeiten Sie heute", x: "<b>Niveau:</b> Basis, Standard oder Experte. <b>Sprache:</b> „vereinfacht“ erklärt alles in kurzen Sätzen. <b>Umfang:</b> kompakt heißt weniger, ausführlich heißt mehr Übungen. Bei allen Reglern gilt: links einfacher oder weniger, rechts mehr. Ihre Lehrkraft sagt Ihnen, was heute gilt." },
     { sel: ".toc", t: "Der Ablauf der Stunde", x: "Links steht der Ablauf der Doppelstunde. Ein Klick springt zum Abschnitt. Erledigte Schritte bekommen einen Haken." },
     { sel: ".pw, section[id$='-S']", t: "Zuerst das Problem", x: "Jede Stunde beginnt mit einem Problem. Denken Sie zuerst selbst nach und schreiben Sie Ihre Idee auf. Erst danach sehen Sie die Ideen der anderen." },
     { sel: "section[id$='-I']", t: "Information", x: "Hier lernen Sie das Neue. Ein Klick auf eine Überschrift öffnet den Abschnitt. Die farbigen Marken wie 💡 Merke oder ⚠️ Achtung öffnen wichtige Kästen." },
-    { sel: "section[id$='-A'] .task", t: "Aufgaben", x: "Bausteine ziehen Sie mit der Maus an ihren Platz – oder Sie klicken erst den Baustein und dann die Stelle an. Mit ▶ Prüfen sehen Sie, was stimmt, und bekommen einen Hinweis zum Fehler. Kommen Sie nicht weiter? Es gibt drei 💡 Tipps, sie kosten nichts. Mit ↺ beginnen Sie eine Aufgabe neu." },
+    { sel: "section[id$='-A'] .task", t: "Aufgaben", x: "Bausteine ziehen Sie mit der Maus an ihren Platz – oder Sie klicken erst den Baustein und dann die Stelle an. Mit ✓ Prüfen sehen Sie, was stimmt, und bekommen einen Hinweis zum Fehler. Kommen Sie nicht weiter? Es gibt drei 💡 Tipps, sie kosten nichts. Mit ↺ beginnen Sie eine Aufgabe neu." },
     { sel: ".pt-panel, .pt-show", t: "Ihre Punkte", x: "Für jede Aufgabe, die ByteBach prüft, gibt es Punkte. Jede Aufgabe zählt einmal. Tipps kosten nichts, die Lösung ansehen bringt nur wenige Punkte. Ab " + ((((window.COURSE || {}).belohnung) || {}).schwelle || 90) + " % gibt es eine kleine Belohnung von Ihrer Lehrkraft. Die Punkte sind keine Note. Mit „ausblenden“ verstecken Sie die Anzeige." },
     { sel: "section[id$='-R'], section[id$='-K']", t: "Am Ende der Stunde", x: "Machen Sie den Blitzcheck und füllen Sie das Exit-Ticket aus. Klicken Sie dann auf 📨 in Moodle abgeben." },
     { sel: ".solo-hilfe", t: "Alles gespeichert", x: "Ihre Antworten speichert Moodle automatisch. Auch an einem anderen Computer sind sie wieder da. Diese Tour finden Sie jederzeit hier unter ❓ Anleitung." }];
@@ -4442,7 +4494,7 @@
   ACT.ptshow = function () { S.ui = S.ui || {}; S.ui.pz = 0; save(); var id = currentSheet(); if (id) refreshToc(id); };
   ACT.ptinfo = function () {
     modal('<h3>So funktionieren die Punkte</h3><ul class="pt-rules">' +
-      "<li>Punkte gibt es für Aufgaben, die ByteBach selbst prüft (▶ Prüfen), und für den Blitzcheck. Jede Aufgabe zählt nur einmal.</li>" +
+      "<li>Punkte gibt es für Aufgaben, die ByteBach selbst prüft (✓ Prüfen), und für den Blitzcheck. Jede Aufgabe zählt nur einmal.</li>" +
       "<li>Tipps kosten nichts. Nutzen Sie sie!</li>" +
       "<li>Wer die Lösung ansieht, bekommt für diese Aufgabe nur noch " + PT.lsg + " von " + PT.voll + " Punkten.</li>" +
       "<li>Raten lohnt sich nicht: Jeder falsche Versuch kostet einen Punkt, bei Auswahlaufgaben drei.</li>" +
@@ -4457,10 +4509,10 @@
     var h = '<div class="pt-sum"><div class="pt-sum-head"><b>⭐ Ihre Punkte in dieser Lerneinheit</b><button class="btn small ghost" data-act="ptinfo">So funktionieren die Punkte</button></div>';
     h += ptBar(id, true) + '<p class="pt-big"><span class="pt-stars">' + ptStars(s.pct) + "</span> " + s.p + " von " + s.m + " Punkten (" + s.pct + " %)" + (s.x ? " + " + s.x + " Extrapunkte" : "") + " · Niveau " + NIV[S.p.n] + "</p>";
     if (s.pct >= BEL.schwelle) h += '<p class="pt-win">🎟 <b>Belohnung erreicht!</b> Zeigen Sie diese Seite Ihrer Lehrkraft. Prüfcode: <code class="pt-code">' + code + "</code>" + (nm ? " · " + esc(nm) : "") + (S.p.n === 3 ? ' <span class="pt-badge">🧪 Experten-Abzeichen</span>' : "") + "</p>";
-    else h += '<p class="tier-note">Bis zur Belohnung fehlen noch ' + (BEL.schwelle - s.pct) + " Prozentpunkte. Bonus-Aufgaben und der Blitzcheck helfen. Prüfcode für Ihre Lehrkraft: <code>" + code + "</code></p>";
+    else h += '<p class="tier-note">Bis zur Belohnung fehlen noch ' + (BEL.schwelle - s.pct) + " Prozentpunkte. Bonus-Aufgaben und der Blitzcheck helfen.</p>";
     return h + "</div>";
   }
-  function ptExitField(id) { var s = ptStand(id); return s.p + " von " + s.m + " (" + s.pct + " %)" + (s.x ? " + " + s.x + " extra" : "") + ", Niveau " + NIV[S.p.n] + ", Prüfcode " + pruefcode(id, studentName(), s.pct, S.p.n); }
+  function ptExitField(id) { var s = ptStand(id); return s.p + " von " + s.m + " (" + s.pct + " %)" + (s.x ? " + " + s.x + " extra" : "") + ", Niveau " + NIV[S.p.n] + (s.pct >= BEL.schwelle ? ", Prüfcode " + pruefcode(id, studentName(), s.pct, S.p.n) : " (noch keine Belohnung)"); }
 
   /* ---------- Aufgabe darstellen: mit Tipp-Leiter und Punkten ---------- */
   function renderTask(id, t, optional) {
@@ -4472,8 +4524,8 @@
       h += vhBadge(id, t);
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
-      if (t.pa) h += '<span class="meta">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta">💻 am Rechner</span>';
+      if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
+      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       if (ptOn() && ptKind(t)) {
         var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
@@ -4488,7 +4540,7 @@
     var hasAuto = items.some(function (it) { return AUTO[it.type]; });
     var hasOpen = items.some(function (it) { return it.type === "open" || it.type === "code" || it.type === "show"; });
     h += '<div class="actions">';
-    if (hasAuto) h += '<button class="btn primary" data-act="check" data-t="' + t.id + '">▶ Prüfen</button>';
+    if (hasAuto) h += '<button class="btn primary" data-act="check" data-t="' + t.id + '">✓ Prüfen</button>';
     var hints = tipList(t), lvl = hintLvl(id, t);
     if (hints.length || t.solution) {
       var next = "", tt = "";
@@ -4802,7 +4854,7 @@
     // Java-Labor und Java-Blöcke: wirklich übersetzen, Ausgabe vergleichen, Rückmeldung der Blöcke (vor der Punktvergabe)
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
-    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "$ javac + code-check" : "$ code-check (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
+    taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "Prüfung: übersetzen und testen" : "Prüfung (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
       (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
       (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
@@ -5130,7 +5182,7 @@
       if (fs.kind !== "class" || fs.files[0].wrapNote || p.file !== fs.files[0].name) return null;
       // fehlt nur eine Klasse, die es im Projekt nicht gibt, sagt der Übersetzer nichts Verlässliches
       if (/symbol:\s+class/.test(e.msg) && !/import/.test(e.de)) return null;
-      return { ok: false, block: fs.kind === "class", errFile: p.file, errLine: p.line, errInfo: e.de || e.msg.split("\n")[0], line: '<span class="bad">✗</span> ' + esc("Übersetzen: " + (p.file === "Ihr Code" ? "" : p.file + ", ") + "Zeile " + p.line + ": " + e.msg.split("\n")[0]) + '\n<span class="fbk">  → ' + esc(e.de) + "</span>" };
+      return { ok: false, block: fs.kind === "class", errFile: p.file, errLine: p.line, errInfo: e.de || e.msg.split("\n")[0], line: '<span class="bad">✗</span> ' + esc("Übersetzen klappt noch nicht – " + (p.file === "Ihr Code" ? "" : p.file + ", ") + "Zeile " + p.line + ": " + (e.de || e.msg.split("\n")[0])) + (e.de && !(S.p.s === 1 && !teacher()) ? '\n<span class="dim">  Meldung von Java: ' + esc(e.msg.split("\n")[0]) + "</span>" : "") }; // Version 13: Deutsch zuerst
     }
     var res = { ok: true, line: '<span class="ok">✓</span> Lässt sich übersetzen (javac im Browser)' };
     // Erwartete Ausgabe: verbindlich aus run.expect, sonst als Hinweis aus „So soll die Ausgabe aussehen“ (nur ohne Eingaben)
@@ -5752,10 +5804,10 @@
   function fbHtml12(id, t) {
     var n = Math.min(3, Math.max(1, +val(id, "V.fb.n") || 1)), kr = fbKrit12(praesArt12(t)), h = '<div class="fb12-cards">';
     for (var i = 1; i <= n; i++) {
-      h += '<div class="fb12-card"><div class="fb12-h">Feedback zur Präsentation' + (n > 1 || i > 1 ? " " + i : "") + '</div><div class="fb12-t" role="table">';
+      h += '<div class="fb12-card"><div class="fb12-h">Feedback zur Präsentation' + (n > 1 || i > 1 ? " " + i : "") + '</div><div class="fb12-t">';
       kr.forEach(function (c) {
         var k = "V.fb." + i + "." + c[0], v = +val(id, k) || 0;
-        h += '<div class="fb12-row" role="row"><span class="fb12-k" role="cell">' + esc(c[1]) + '</span><span class="fb12-seg" role="group" aria-label="' + esc(c[1]) + '">' + [1, 2, 3].map(function (w) { return '<button class="fb12-b fb12-' + w + '" data-act="fbset" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '">' + FBW12[w] + "</button>"; }).join("") + "</span></div>";
+        h += '<div class="fb12-row"><span class="fb12-k">' + esc(c[1]) + '</span><span class="fb12-seg" role="group" aria-label="' + esc(c[1]) + '">' + [1, 2, 3].map(function (w) { return '<button class="fb12-b fb12-' + w + '" data-act="fbset" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '">' + FBW12[w] + "</button>"; }).join("") + "</span></div>";
       });
       h += '</div><div class="fb12-txt"><label>Besonders gut fand ich …<textarea class="ans" data-k="V.fb.' + i + '.gut" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".gut")) + '</textarea></label><label>Ich würde noch …<textarea class="ans" data-k="V.fb.' + i + '.noch" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".noch")) + "</textarea></label></div></div>";
     }
@@ -5821,8 +5873,8 @@
         var mus = pre && pre.msrc ? pre.msrc : jbSolution(t, it);
         // Vorlage ist die ganze Klasse, die Musterlösung nur die Methode (z. B. E22): Methode an ihrer Stelle in die Vorlage setzen
         var ownC = typeof own === "string" ? own : "";
-        if (!pre && mus && it.starter && jlIsFull(it.starter) && !jlIsFull(mus) && jlIsMethods(mus.trim()) && JLAB.replaceInPlace) {
-          mus = JLAB.replaceInPlace(it.starter, mus);
+        if (it.starter && jlIsFull(it.starter) && JLAB.replaceInPlace) {
+          if (mus && !jlIsFull(mus) && jlIsMethods(mus.trim())) mus = JLAB.replaceInPlace(it.starter, mus);
           if (ownC.trim() && !jlIsFull(ownC) && jlIsMethods(ownC.trim())) ownC = JLAB.replaceInPlace(it.starter, ownC); // nur die Methode geschrieben
         }
         if (mus) parts.push({ art: "java", k: k, q: it.q, own: ownC, mus: mus });
@@ -5947,7 +5999,7 @@
     }
     if (val(id, "V.lv.seen")) {
       var st = lvStand12(id, t);
-      L.push("Lösungsvergleich zu Aufgabe " + t.nr + ": " + (st.n ? lvWas12(st) + " (" + st.g + " gleichwertig, " + st.w + " anderer Weg, " + st.f + " Fehler bei mir" + (st.offen ? ", " + st.offen + " nicht eingeordnet" : "") + ")" : st.code ? "keine Unterschiede zur Musterlösung" : "Musterlösung angesehen"));
+      L.push("Lösungsvergleich zu Aufgabe " + (t.nr0 || t.nr) + ": " + (st.n ? lvWas12(st) + " (" + st.g + " gleichwertig, " + st.w + " anderer Weg, " + st.f + " Fehler bei mir" + (st.offen ? ", " + st.offen + " nicht eingeordnet" : "") + ")" : st.code ? "keine Unterschiede zur Musterlösung" : "Musterlösung angesehen"));
     }
     return L;
   }
@@ -5971,16 +6023,17 @@
     var meta = sheetMeta(id), sh = prepare(id);
     document.title = id + " " + meta.titel + " – " + NAME;
     if (!sh) return renderPlaceholder(id);
+    nr13(id, sh); // Version 13: Aufgaben fortlaufend nummerieren (Lernende)
     linked = { _h: id.slice(0, 4) };
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
     h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
-    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
+    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
-    h += '<span class="seg status-seg no-print" role="group" aria-label="Lernstand">' + ["offen", "ueben", "sitzt"].map(function (s) {
-      return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '">' + STATUS[s] + "</button>"; }).join("") + "</span>" + headActions(id) + "</div>";
+    h += '<span class="status13 no-print"><span class="status13-l" id="' + id + '-stl">Mein Stand:</span><span class="seg status-seg" role="group" aria-labelledby="' + id + '-stl" title="Schätzen Sie selbst ein, wie gut Sie das Thema dieser Lerneinheit können. Nur Sie sehen das.">' + ["offen", "ueben", "sitzt"].map(function (s) {
+      return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '" title="' + STATUS13[s] + '">' + STATUS[s] + "</button>"; }).join("") + "</span></span>" + headActions(id) + "</div>";
     h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieser Lerneinheit">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
     if (teacher() && lk) h += '<details class="tpanel no-print" data-mem="L"' + (memOpen(id, "L", false) ? " open" : "") + '><summary>🧑‍🏫 Planung, Regiekarte und QA-Check <span class="tier-note">(nur Lehrkraft, Klick öffnet)</span></summary>' + teacherPanel(id, sh, lk) + "</details>";
     h += sectionStart(id, sh);
@@ -6076,6 +6129,7 @@
     ["S", "E", "I", "A", "V", "K", "R", "X"].forEach(function (k) { var s = document.getElementById(id + "-" + k); if (s && s.tagName === "SECTION") { s.classList.add("ph", "ph-" + k); s.dataset.ph = k; } });
     quizMark12(id);
     nav12Scroll();
+    v13After(id); // Version 13
   }
 
   /* ---------- Anleitung an die neue Leiste angepasst ---------- */
@@ -6090,7 +6144,7 @@
   // Ergänzungsaufgaben: Die ganze Klasse steht im Editor, die Stelle zum Ergänzen ist markiert.
   function cwPrefill(id, t, it, k, ignoreAnswer) {
     var a = ignoreAnswer ? "" : val(id, k);
-    if (it.starter) return null;
+    if (it.starter) return cwPrefillStarter(id, t, it, k, a);
     var sol = jbSolution(t, it); if (!sol || !jlIsMethods(sol.trim())) return null;
     if (a && !jlIsFull(a)) return null; // ältere Antwort als Code-Stück: so lassen
     var ti = jlTaskIndex(id, t), st = cwBaseState(id, ti, k), codes = {}, n;
@@ -6217,6 +6271,7 @@
       }
     });
     cwLabs[lk] = lab;
+    cw13Btn(id, t, host); // Version 13: „Code prüfen“ direkt neben „Ausführen“
     // Antwortfeld von außen geändert (Lösung zeigen, Zurücksetzen, Prüfskripte): Fenster nachziehen
     ta.addEventListener("input", function () {
       var up = upgrade(ta.value); if (up !== ta.value) ta.value = up;
@@ -6402,6 +6457,7 @@
   /* ---------- Paket 3: BlueJ-Ecke (Lehrerversion bei der Reihenübersicht, eigenes verborgenes Moodle-Paket) ---------- */
   function bluejOk() { return !!window.BLUEJ; }
   function route() {
+    NR13 = null; // Version 13: Nummernzuordnung gilt nur auf der Seite der Lerneinheit (renderSheet setzt sie neu)
     if (S.p.u === 3) S.p.u = 2; // Paket 5: „Mehr üben“ steht immer bei den Bonusaufgaben, Umfang hat zwei Stufen
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     var q = "";
@@ -6483,5 +6539,406 @@
     if (solo && window.SCORM && SCORM.active()) SCORM.set("cmi.core.lesson_status", "completed");
   }
   /* ==== v12 END ==== */
+  /* ==== v13 BEGIN ==== */
+  /* Version 13 (21.12.2026): Umsetzung der Usability-Prüfung vom 20.12.2026 (17 Befunde, alle freigegeben)
+     sowie weiche Aufklapp-Animation und funktionierende Begriffe in „Hilfe zur Sprache“.
+     Eingesetzt mit tools/splice_v13.py zwischen „v13 BEGIN“ und „v13 END“ (nicht direkt in app.js ändern). */
+
+  function zf13() { var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 && isFinite(z) ? z : 1; }
+  function rm13() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function cssq13(v) { return window.CSS && CSS.escape ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, "\\$&"); }
+  /* Ansage für Bildschirmleser (unsichtbar) */
+  function say13(msg) {
+    var el = document.getElementById("sr13");
+    if (!el) { el = document.createElement("div"); el.id = "sr13"; el.className = "sr13"; el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.textContent = ""; setTimeout(function () { el.textContent = msg; }, 40);
+  }
+
+  /* ---------- Befund 9: Aufgaben fortlaufend nummerieren, Marken erklären ----------
+     Lernende sehen ihre Aufgaben in der Reihenfolge der Seite als 1, 2, 3 … (vorher Lücken wie 1, 2, 4, 7).
+     Die ID der Aufgabe (A1, A2 …) bleibt intern gleich; Abgabe in Moodle und Lehrkraft-Ansichten nutzen die feste Nummer.
+     Verweise im Text („wie in Aufgabe 4“) übersetzt fmt() mit derselben Zuordnung. */
+  var NR13 = null;
+  var ART13 = { K: "Kern: Diese Lerneinheit gehört zum Pflichtstoff der Reihe.", V: "Vertiefung: Hier üben und erweitern Sie, was Sie schon können.", S: "Selbstlernblatt: Sie arbeiten selbstständig.", A: "Abnahme: Sie zeigen, dass das Produkt der Reihe fertig ist." };
+  var STATUS13 = { offen: "offen: Damit habe ich noch nicht angefangen.", ueben: "üben: Das muss ich noch üben.", sitzt: "sitzt: Das kann ich sicher." };
+  function nr13(id, sh) {
+    var A = sh.aufgaben || [], map = {}, n = 0;
+    A.forEach(function (t) { if (t.nr0 == null) t.nr0 = t.nr; t.nr = t.nr0; delete t.nrS; });
+    NR13 = null;
+    if (!A.length) return;
+    var plan = taskPlan(sh), order = plan.warm.slice();
+    TIERS12.forEach(function (tr) { plan.pflicht.forEach(function (t) { if ((t.tier || "basis") === tr[0]) order.push(t); }); });
+    order = order.concat(plan.later, plan.bonus, A);
+    order.forEach(function (t) { var k = String(t.nr0); if (t.plain || t.nr0 == null || map.hasOwnProperty(k)) return; map[k] = String(++n); });
+    var same = Object.keys(map).every(function (k) { return map[k] === k; });
+    if (same) return;
+    if (teacher()) { A.forEach(function (t) { if (map[String(t.nr0)] !== String(t.nr0)) t.nrS = map[String(t.nr0)]; }); return; }
+    A.forEach(function (t) { var k = String(t.nr0); if (map[k]) t.nr = map[k]; });
+    NR13 = map;
+  }
+  function nrText13(s) {
+    return s.replace(/\b(Aufgaben?)((?:\s+\d+(?:\s*(?:,|und|oder|bis|–)\s*(?=\d))?)+)/g, function (m, w, nums) {
+      return w + nums.replace(/\d+/g, function (d) { return NR13[d] || d; });
+    });
+  }
+  // Lehrkraft-Modus: Hinweis, wie die Aufgabe bei den Lernenden heißt (bei den aktuellen Einstellungen)
+  function nrTeacher13(id) {
+    var sh = D[id]; if (!sh) return;
+    (sh.aufgaben || []).forEach(function (t) {
+      if (!t.nrS) return;
+      var h = document.querySelector('#' + cssq13(taskDomId(id, t.id)) + " > .task-head");
+      if (!h || h.querySelector(".nr13t")) return;
+      var s = document.createElement("span"); s.className = "meta nr13t"; s.textContent = "Lernende: Aufgabe " + t.nrS;
+      s.title = "Lernende sehen ihre Aufgaben fortlaufend nummeriert. Mit den aktuellen Einstellungen (Niveau, Umfang, Dauer) heißt diese Aufgabe bei ihnen Aufgabe " + t.nrS + ".";
+      var h4 = h.querySelector("h4"); if (h4 && h4.nextSibling) h.insertBefore(s, h4.nextSibling); else h.appendChild(s);
+    });
+  }
+
+  /* ---------- Befund 3: Blöcke für Aufgaben, deren Vorgabe die ganze Klasse ist (z. B. 12.1-E22 Aufgabe 3 und 5) ----------
+     Bisher entstanden die Blöcke nur aus der Musterlösung (einzelne Methoden). Die Vorgabe im Code-Fenster ist aber die ganze
+     Klasse – sie ließ sich nicht als Blöcke darstellen, und die Blockansicht meldete „von Hand geändert“, obwohl niemand etwas
+     geändert hatte. Jetzt entstehen die Blöcke aus Vorgabe + Lösung (Methoden an ihrer Stelle). Lässt sich die ganze Klasse
+     nicht als Blöcke bauen (z. B. Fenster mit Swing in E22), gibt es für diese Aufgabe nur die Code-Ansicht – ohne Fehlwarnung. */
+  function cwPrefillStarter(id, t, it, k, a) {
+    var st = String(it.starter || ""), sol = jbSolution(t, it);
+    if (!sol || !jlIsFull(st.trim()) || !jlIsMethods(sol.trim())) return null;
+    var host = (/\bclass\s+(\w+)/.exec(st) || [])[1], msrc = JLAB.replaceInPlace ? JLAB.replaceInPlace(st, sol) : JLAB.mergeInto(st, sol), model = null;
+    try { model = JB_OK ? JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
+    var bstart = st; if (model) JLAB.methodNames(sol).forEach(function (nm) { bstart = JLAB.removeMethod(bstart, nm); });
+    return { host: host, code: a || st, fresh: st, bstart: bstart, model: model, msrc: msrc };
+  }
+
+  /* ---------- Befund 10: „Code prüfen“ direkt neben „Ausführen“ im Code-Fenster ---------- */
+  function cw13Btn(id, t, host) {
+    var bar = host.querySelector(".jl-bar"), task = host.closest(".task");
+    if (!bar || !task || bar.querySelector(".cw13-check")) return;
+    var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
+    if (!src || !/Code prüfen/.test(src.textContent)) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
+    b.title = "ByteBach prüft Ihren Code. Das Ergebnis steht unter der Aufgabe.";
+    b.addEventListener("click", function () {
+      var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
+      s2.click();
+      setTimeout(function () {
+        var c = task.querySelector(".console-slot .console"); if (!c) return;
+        var r = c.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) c.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
+      }, 60);
+    });
+    var run = bar.querySelector('[data-jl="run"]');
+    if (run && run.nextSibling) bar.insertBefore(b, run.nextSibling); else bar.appendChild(b);
+  }
+
+  /* ---------- Befund 7: Ziehaufgaben mit der Tastatur ----------
+     Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */
+  function dd13(id) {
+    document.querySelectorAll(".dd-zone:not([data-kb13])").forEach(function (z) {
+      z.setAttribute("data-kb13", "1"); z.setAttribute("tabindex", "0"); z.setAttribute("role", "group");
+      var pool = z.classList.contains("dd-pool");
+      z.setAttribute("aria-label", pool ? "Auswahl der Bausteine: Enter legt den gewählten Baustein zurück" : (z.dataset.ph ? "Ablage „" + z.dataset.ph + "“" : "Ablagefeld") + ": Enter legt den gewählten Baustein hier ab");
+    });
+    document.querySelectorAll(".dd-poolwrap .dd-cap:not([data-kb13])").forEach(function (c) {
+      c.setAttribute("data-kb13", "1");
+      c.insertAdjacentHTML("beforeend", '<span class="dd13-kb">Mit der Tastatur: Baustein mit Enter wählen, mit Tab zur Stelle gehen, Enter drücken.</span>');
+    });
+  }
+  app.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = e.target; if (!el || !el.classList) return;
+    if (el.classList.contains("dd-card")) { // Auswahl ansagen (das Anklicken selbst erledigt der ältere Tastatur-Handler)
+      setTimeout(function () { if (ddSel) say13("Baustein gewählt. Gehen Sie mit Tab zur passenden Stelle und drücken Sie Enter."); }, 0);
+      return;
+    }
+    if (!el.classList.contains("dd-zone") || el !== e.target) return;
+    e.preventDefault();
+    var k = el.dataset.dd, z = el.dataset.z, had = !!ddSel;
+    el.click();
+    if (!had) { say13("Wählen Sie zuerst einen Baustein mit Enter."); return; }
+    setTimeout(function () {
+      dd13(currentSheet()); // die Aufgabe wurde eben neu gezeichnet
+      var nz = document.querySelector('.dd-zone[data-dd="' + cssq13(k) + '"][data-z="' + cssq13(z) + '"]'); if (nz) nz.focus();
+      say13("Baustein abgelegt.");
+    }, 0);
+  });
+
+  /* ---------- Befund 8: Dialoge (z. B. Überblick): Fokus hinein, darin halten, danach zurück ---------- */
+  var modalRet13 = null;
+  function modal(html) {
+    var open = document.querySelector(".lightbox, .modal-back, .plan-back");
+    var ret = open ? modalRet13 : document.activeElement;
+    closeOverlays(true);
+    modalRet13 = ret && ret !== document.body && ret !== document.documentElement ? ret : null;
+    var m = document.createElement("div"); m.className = "modal-back";
+    m.innerHTML = '<div class="modal" role="dialog" aria-modal="true" tabindex="-1">' + html + "</div>";
+    m.addEventListener("click", function (e) { if (e.target === m) closeOverlays(); });
+    document.body.appendChild(m);
+    var dlg = m.firstChild, hd = dlg.querySelector("h1, h2, h3");
+    if (hd) { if (!hd.id) hd.id = "dlg13-" + Date.now(); dlg.setAttribute("aria-labelledby", hd.id); }
+    setTimeout(function () { if (document.body.contains(dlg) && !dlg.contains(document.activeElement)) { try { dlg.focus({ preventScroll: true }); } catch (e) { dlg.focus(); } } }, 0);
+    return m;
+  }
+  function closeOverlays(keep) {
+    var had = document.querySelector(".lightbox, .modal-back, .plan-back");
+    document.querySelectorAll(".lightbox, .modal-back, .plan-back").forEach(function (x) { x.remove(); });
+    document.body.classList.remove("noscroll");
+    if (had && keep !== true) {
+      var r = modalRet13; modalRet13 = null;
+      if (r && document.body.contains(r) && r.focus) { try { r.focus({ preventScroll: true }); } catch (e) { r.focus(); } }
+    }
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var all = document.querySelectorAll(".modal-back > .modal"), m = all[all.length - 1]; if (!m) return;
+    var f = [].slice.call(m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter(function (x) { return x.offsetWidth > 0 || x.offsetHeight > 0 || x === document.activeElement; });
+    if (!f.length) { e.preventDefault(); m.focus(); return; }
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!m.contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+    if (e.shiftKey && (a === first || a === m)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Befund 12 und 4: Kopfzeile der Schülerversion ----------
+     Überblick, Einstellungen und Anleitung stehen in einer Zeile mit der Reihenleiste; die vier Regler liegen hinter
+     „⚙️ Einstellungen“. Beim Scrollen bleibt nur diese Zeile stehen (die oberste Zeile mit Logo und Titel scrollt weg). */
+  var SET13 = { open: false };
+  function set13Sum() { return NIV[S.p.n] + " · " + SPR[S.p.s] + " · " + UMF[S.p.u] + " · " + (D45() ? "45" : "90") + " Min."; }
+  function set13Btn() {
+    return '<button class="set13-btn" data-act="set13" aria-expanded="' + SET13.open + '" aria-controls="set13-pop" title="Niveau, Sprache, Umfang und Dauer einstellen">' +
+      '<span class="set13-i" aria-hidden="true">⚙️</span><span class="set13-t"><b>Einstellungen</b><small>' + esc(set13Sum()) + "</small></span></button>";
+  }
+  var SET13_ROWS = [
+    ["n", "Niveau", [1, 2, 3], NIV, ["Basis: Pflichtaufgaben zu den Grundlagen", "Standard: Pflichtaufgaben zum Ziel der Stunde", "Experte: Pflichtaufgaben für alle, die mehr wollen"]],
+    ["s", "Sprache", [1, 2], SPR, ["vereinfacht: kurze Sätze, einfache Wörter, Fachbegriffe erklärt, Hilfen zur Sprache", "standard: Fachsprache, so wie sie im Beruf nötig ist"]],
+    ["u", "Umfang", [1, 2], UMF, ["kompakt: weniger Pflichtaufgaben, in der Information nur das Wichtigste", "normal: der ganze Umfang"]],
+    ["d", "Dauer", [45, 90], { 45: "45 Min.", 90: "90 Min." }, ["45 Min.: eine Einzelstunde", "90 Min.: eine Doppelstunde"]]];
+  function set13Pop() {
+    var h = '<div class="set13-pop" id="set13-pop" role="dialog" aria-label="Einstellungen: So arbeiten Sie heute"><div class="set13-h"><b>So arbeiten Sie heute</b><button class="iconbtn set13-x" data-act="set13zu" aria-label="Einstellungen schließen" title="Schließen">✕</button></div>';
+    SET13_ROWS.forEach(function (r) {
+      var cur = r[2].indexOf(S.p[r[0]]);
+      h += '<div class="set13-row"><span class="set13-l" id="set13-l-' + r[0] + '">' + r[1] + '</span><span class="seg" role="group" aria-labelledby="set13-l-' + r[0] + '">' + r[2].map(function (v, i) {
+        return '<button data-act="pref" data-k="' + r[0] + '" data-v="' + v + '" aria-pressed="' + (S.p[r[0]] === v) + '" title="' + esc(r[4][i]) + '">' + esc(r[3][v]) + "</button>";
+      }).join("") + '</span><span class="set13-d">' + esc(cur >= 0 ? r[4][cur].replace(/^[^:]+:\s*/, "") : "") + "</span></div>";
+    });
+    return h + '<p class="tier-note set13-n">Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.</p></div>';
+  }
+  function set13Open() {
+    var row = document.querySelector(".solo-reihe"); if (!row) return;
+    SET13.open = true;
+    if (!row.querySelector(".set13-pop")) row.insertAdjacentHTML("beforeend", set13Pop());
+    var b = row.querySelector(".set13-btn"); if (b) b.setAttribute("aria-expanded", "true");
+    var f = row.querySelector('.set13-pop [aria-pressed="true"]'); if (f) f.focus();
+  }
+  function set13Close(focusBtn) {
+    SET13.open = false;
+    var p = document.querySelector(".set13-pop"); if (p) p.remove();
+    var b = document.querySelector(".set13-btn"); if (b) { b.setAttribute("aria-expanded", "false"); if (focusBtn) b.focus(); }
+  }
+  ACT.set13 = function () { if (SET13.open) set13Close(false); else set13Open(); };
+  ACT.set13zu = function () { set13Close(true); };
+  document.addEventListener("click", function (e) {
+    if (!SET13.open) return;
+    var t = e.target, pb = t.closest && t.closest('.set13-pop [data-act="pref"]');
+    if (pb) { // die Seite wurde neu aufgebaut: Fokus auf denselben Knopf im neuen Fenster
+      var k = pb.dataset.k, v = pb.dataset.v;
+      setTimeout(function () { var nb = document.querySelector('.set13-pop [data-k="' + k + '"][data-v="' + v + '"]'); if (nb) nb.focus(); say13("Eingestellt: " + set13Sum()); }, 0);
+      return;
+    }
+    if (t.closest && (t.closest(".set13-pop") || t.closest(".set13-btn"))) return;
+    set13Close(false);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && SET13.open) set13Close(true); });
+
+  function soloRow(id) {
+    var ro = reiheOf(id); if (!ro) return "";
+    var r = ro.r, ls = DK.haupt[r.id] || {}, regular = r.blaetter.filter(function (b) { return sheetMeta(b).ds !== "Reserve"; }), k = regular.indexOf(id) + 1;
+    var h = '<div class="hb-row3 solo-reihe"><div class="hb-prog" style="--c:var(--' + r.farbe + ')">';
+    h += '<button class="iconbtn ueb13" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span class="hide-sm">Überblick</span></button>';
+    h += '<span class="hb-ls solo-ls" title="' + esc(rLong(r) + ": " + (ls.titel || r.titel)) + '"><span class="hb-r">' + rName(r) + '</span><span class="hb-lt">' + esc(ls.titel || r.titel) + "</span></span>";
+    h += '<div class="hb-track" role="group" aria-label="Lerneinheiten dieser Reihe">' + r.blaetter.map(function (b) {
+      var cur = b === id, res = sheetMeta(b).ds === "Reserve";
+      return '<button class="hb-seg' + (cur ? " now cur" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
+    }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
+    h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + regular.length : sheetMeta(id).ds === "Reserve" ? "Reserve" : "") + "</span>";
+    h += set13Btn();
+    if (CFG.tour) h += '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button>';
+    return h + "</div>" + (SET13.open ? set13Pop() : "") + "</div>";
+  }
+  var _topbarV12 = topbar;
+  topbar = function (crumbs, id) {
+    if (!soloMode() || !id) return _topbarV12(crumbs, id);
+    var hc = S.ui.hc, h; S.ui.hc = 1; // ohne die alte Reglerzeile bauen
+    try { h = _topbarV12(crumbs, id); } finally { S.ui.hc = hc; }
+    h = h.replace('<header class="topbar no-print compact"', '<header class="topbar no-print solo13"');
+    return h.replace(/<button class="iconbtn hb-collapse"[^>]*>[^<]*<\/button>/, "");
+  };
+  // Höhe der Kopfzeile: --hb-r1 (oberste Zeile, scrollt in der Schülerversion weg), --header-h (was beim Scrollen stehen bleibt)
+  function headerHeight() {
+    var tb = document.getElementById("topbar"); if (!tb) return;
+    var r1 = tb.querySelector(".hb-row1"), de = document.documentElement;
+    de.style.setProperty("--hb-r1", (r1 ? r1.offsetHeight : 0) + "px");
+    var cs = getComputedStyle(tb), top = parseFloat(cs.top) || 0;
+    de.style.setProperty("--header-h", (cs.position === "sticky" || cs.position === "fixed" ? Math.max(0, tb.offsetHeight + Math.min(0, top)) : 0) + "px");
+    if (window.ResizeObserver && !tb.__ro13) { tb.__ro13 = new ResizeObserver(function () { if (document.body.contains(tb)) headerHeight(); }); tb.__ro13.observe(tb); }
+  }
+
+  /* ---------- Befund 13: Anleitung zeigt den Knopf „Einstellungen“ statt nur den Regler „Niveau“ ---------- */
+  TOUR.forEach(function (st) {
+    if (/ueberblick/.test(st.sel || "")) st.sel = ".solo-reihe [data-act='ueberblick'], .hb-row2 [data-act='ueberblick']";
+    if (st.t === "So arbeiten Sie heute") {
+      st.sel = ".set13-btn, .hb-row2 .controls";
+      st.x = "Mit ⚙️ <b>Einstellungen</b> legen Sie fest, wie Sie heute arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
+    }
+  });
+
+  /* ---------- Befund 17: Klick auf eine andere Lerneinheit der Reihe ----------
+     Statt einer kurzen Einblendung ein kleines Fenster: wo die Lerneinheit in Moodle liegt, und auf Wunsch Fenster schließen. */
+  ACT.soloseg = function (el) {
+    var b = el.dataset.id, ro = reiheOf(b), m = sheetMeta(b);
+    if (b === CFG.sheet) { toast("Hier sind Sie gerade: " + b.split("-")[1] + " " + m.titel); return; }
+    var pop = false; try { pop = !!window.opener && !window.opener.closed; } catch (e) { pop = false; }
+    var h = '<div class="so13"><h3>' + esc(b.split("-")[1] + " " + m.titel) + (m.ds === "Reserve" ? ' <span class="res13">Reserve</span>' : "") + "</h3>" +
+      "<p>Diese Lerneinheit öffnen Sie in Moodle im Abschnitt <b>„" + esc(ro ? moodleAbschnitt(ro) : "") + "“</b>, sobald Ihre Lehrkraft sie freigibt.</p>" +
+      (m.ds === "Reserve" ? '<p class="tier-note">Diese Lerneinheit ist eine Reserve. Sie kommt nur dran, wenn im Schuljahr Zeit bleibt.</p>' : "") +
+      '<p class="tier-note">Ihre Antworten in dieser Lerneinheit sind gespeichert.</p><div class="actions">' +
+      (pop ? '<button class="btn primary" data-act="close13">Fenster schließen und zurück zu Moodle</button>' : "") +
+      '<button class="btn' + (pop ? "" : " primary") + '" data-act="closemodal">Hier bleiben</button></div></div>';
+    modal(h);
+  };
+  ACT.close13 = function () {
+    try { saveNow(); } catch (e) { /* weiter */ }
+    try { if (window.SCORM && SCORM.active()) SCORM.flush(); } catch (e) { /* weiter */ }
+    window.close(); // Moodle hat das Fenster geöffnet, daher darf es sich selbst schließen; Moodle beendet die Sitzung beim Schließen
+    setTimeout(function () { if (!window.closed) { closeOverlays(); toast("Das Fenster ließ sich nicht selbst schließen. Bitte oben rechts mit ✕ schließen."); } }, 500);
+  };
+
+  /* ---------- Befund 5: Prozentwert als Bewertung an Moodle ----------
+     Moodle trägt den Prozentwert der Punkte (0 bis 100) in die Bewertungen ein (für Lernende verborgen). So sieht die
+     Lehrkraft dort, wer die Belohnungsschwelle erreicht hat, ohne Prüfcodes nachzurechnen. */
+  var score13Last = null;
+  function score13() {
+    if (!window.SCORM || !SCORM.active() || !CFG.sheet || !D[CFG.sheet] || !ptOn()) return;
+    var pct; try { pct = ptStand(CFG.sheet).pct; } catch (e) { return; }
+    if (typeof pct !== "number" || pct === score13Last) return;
+    if (score13Last === null) {
+      // Wer das Paket nur öffnet, bekommt noch keine 0 im Bewertungsbuch (dort steht dann „–“).
+      var alt = SCORM.get("cmi.core.score.raw");
+      if (pct === 0 && (alt === "" || alt == null)) return;
+      if (alt !== "" && alt != null && +alt === pct) { score13Last = pct; return; }
+      SCORM.set("cmi.core.score.min", "0"); SCORM.set("cmi.core.score.max", "100");
+    }
+    if (SCORM.set("cmi.core.score.raw", String(pct))) score13Last = pct;
+  }
+
+  /* ---------- Neu B: Fachbegriffe (Glossar) ----------
+     Auf Bildschirmen ab 1650 Pixel Breite ist die Seite vergrößert (html { zoom }). Die Erklärung landete dort weit unter dem
+     Begriff, also praktisch unsichtbar – es „passierte nichts“. Jetzt sitzt sie direkt am Begriff (bei Platzmangel darüber).
+     Überfahren zeigt die Erklärung, ein Klick (oder Enter) hält sie offen; Esc, ✕ oder ein Klick daneben schließt sie. */
+  var popEl13 = null, popPin13 = false, popQuiet13 = null; // popQuiet13: gerade geschlossen – Fokus darauf öffnet nicht gleich wieder
+  function showPop(el, pin) {
+    if (!pin && el === popQuiet13) return;
+    popQuiet13 = null;
+    if (pop && popEl13 === el) { if (pin && !popPin13) { popPin13 = true; pop.classList.add("pinned"); } return; }
+    popClose13();
+    var term = el.dataset.term, txt = C.glossar[term]; if (!txt) return;
+    pop = document.createElement("div"); pop.className = "term-pop" + (pin ? " pinned" : ""); pop.id = "term-pop"; pop.setAttribute("role", "tooltip");
+    pop.innerHTML = "<b>" + esc(term) + ":</b> " + esc(txt) + '<button class="tp13-x" data-act="popzu" aria-label="Erklärung schließen" title="Schließen">✕</button>';
+    document.body.appendChild(pop); popAt = Date.now(); popEl13 = el; popPin13 = !!pin;
+    el.setAttribute("aria-describedby", "term-pop");
+    var z = zf13(), r = el.getBoundingClientRect(), pw = pop.offsetWidth * z, ph = pop.offsetHeight * z, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var left = Math.max(8, Math.min(r.left, vw - pw - 8)), top = r.bottom + 6;
+    if (top + ph > vh - 8 && r.top - ph - 6 >= 8) top = r.top - ph - 6;
+    pop.style.left = ((left + window.scrollX) / z) + "px"; pop.style.top = ((top + window.scrollY) / z) + "px";
+  }
+  function popClose13() {
+    if (popEl13) popEl13.removeAttribute("aria-describedby");
+    if (pop) pop.remove();
+    pop = null; popEl13 = null; popPin13 = false;
+  }
+  function hidePop() { if (popPin13) return; popClose13(); }
+  function popZu13() { var el = popEl13; popClose13(); popQuiet13 = el; if (el && document.activeElement !== el && el.focus) el.focus(); }
+  ACT.popzu = popZu13;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".term");
+    if (t) { showPop(t, true); return; }
+    if (popPin13 && !(e.target.closest && e.target.closest(".term-pop"))) popClose13();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pop) { popZu13(); return; }
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("term")) { e.preventDefault(); showPop(e.target, true); }
+  });
+  document.addEventListener("focusout", function (e) {
+    if (e.target === popQuiet13) popQuiet13 = null;
+    if (popEl13 && e.target === popEl13 && !popPin13) popClose13();
+  });
+  document.addEventListener("mouseout", function (e) {
+    if (popQuiet13 && e.target === popQuiet13 && !popQuiet13.contains(e.relatedTarget)) popQuiet13 = null;
+  });
+
+  /* ---------- Neu A: weiche Aufklapp-Animation ----------
+     Auf- und Zuklappen (alle <details>) gleitet in gut einer Viertelsekunde statt zu springen. Wer in den Systemeinstellungen
+     „Bewegung reduzieren“ gewählt hat, bekommt wie bisher sofortiges Auf- und Zuklappen. */
+  function anim13(d, want) {
+    var from = d.offsetHeight;
+    if (d.__a13) { d.__a13.onfinish = null; d.__a13.cancel(); d.__a13 = null; }
+    var wasOpen = d.open;
+    d.open = false; var closedH = d.offsetHeight;
+    d.open = true; var openH = d.offsetHeight;
+    if (!wasOpen && !want) { d.open = false; return; }
+    if (!closedH || !openH || openH === closedH) { d.open = want; return; }
+    var to = want ? openH : closedH;
+    if (!d.__a13run) from = want ? closedH : openH;
+    d.__a13want = want; d.__a13run = true;
+    d.style.overflow = "hidden";
+    var a = d.animate([{ height: from + "px" }, { height: to + "px" }], { duration: Math.round(Math.min(360, 170 + Math.abs(to - from) * 0.12)), easing: "cubic-bezier(.25,.8,.25,1)" });
+    d.__a13 = a;
+    a.onfinish = function () { d.__a13 = null; d.__a13run = false; d.__a13want = null; d.style.overflow = ""; if (!want) d.open = false; };
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
+    var s = e.target.closest && e.target.closest("summary"); if (!s) return;
+    var d = s.parentElement; if (!d || d.tagName !== "DETAILS" || d.querySelector(":scope > summary") !== s) return;
+    var ia = e.target.closest("a, button, input, select, textarea, label, [data-act], .term"); if (ia && s.contains(ia)) return;
+    if (rm13() || printing || !d.animate || d.classList.contains("anim13-aus")) return;
+    e.preventDefault();
+    anim13(d, d.__a13run ? !d.__a13want : !d.open);
+  });
+
+  /* ---------- nach jedem Aufbau der Lerneinheit ---------- */
+  /* Zugänglichkeit (aus der Prüfung mit axe): Eingabefelder ohne Beschriftung bekommen die Frage als Namen,
+     Ausgabefelder mit Bildlaufleiste sind mit der Tastatur erreichbar */
+  function a11y13() {
+    document.querySelectorAll("main textarea:not([aria-label]):not([aria-labelledby]), main input:not([type=hidden]):not([aria-label]):not([aria-labelledby])").forEach(function (el) {
+      if (el.labels && el.labels.length) return;
+      var nm = "";
+      if (el.classList.contains("jl-ta")) nm = "Java-Code";
+      else {
+        var it = el.closest(".item"), q = it && it.querySelector(".q");
+        nm = (q ? q.textContent : "") || el.getAttribute("placeholder") || "";
+        if (!nm) { var t = el.closest(".task"), h4 = t && t.querySelector(".task-head h4"); nm = h4 ? h4.textContent : "Antwort"; }
+      }
+      el.setAttribute("aria-label", nm.replace(/\s+/g, " ").trim().slice(0, 140));
+    });
+    document.querySelectorAll(".terminal > pre:not([tabindex]), main .tbl:not([tabindex])").forEach(function (p) {
+      if (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2) { p.setAttribute("tabindex", "0"); if (p.classList.contains("tbl")) { p.setAttribute("role", "region"); p.setAttribute("aria-label", "Tabelle, mit den Pfeiltasten verschiebbar"); } }
+    });
+  }
+  function v13After(id) {
+    if (window.JLAB) JLAB.einfach = S.p.s === 1 && !teacher(); // Befund 11: Fehlermeldungen zuerst auf Deutsch
+    dd13(id);
+    a11y13();
+    setTimeout(a11y13, 400); // Code-Fenster entstehen kurz nach dem Aufbau
+    if (teacher()) nrTeacher13(id);
+    headerHeight();
+  }
+  // Einzelne Aufgaben werden nach jeder Eingabe neu gezeichnet (rerenderTask). Damit Tastaturbedienung, Beschriftungen und
+  // die Lehrkraft-Nummern danach nicht fehlen, laufen dd13/a11y13/nrTeacher13 nach jeder Änderung im Inhalt kurz noch einmal.
+  if (typeof MutationObserver !== "undefined") {
+    var mo13 = null;
+    new MutationObserver(function () {
+      clearTimeout(mo13);
+      mo13 = setTimeout(function () { var id = currentSheet(); if (!id) return; dd13(id); a11y13(); if (teacher()) nrTeacher13(id); }, 80);
+    }).observe(app, { childList: true, subtree: true });
+  }
+  /* ==== v13 END ==== */
   route();
 })();
