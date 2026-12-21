@@ -1,15 +1,32 @@
+// PK=/tmp/pk node pflicht.js – Pflichtaufgaben je Niveau (Basis, Standard, Experte) für 45 und 90 Minuten.
+// Prüft: Seite ohne Programmfehler, Schalter offen bedienbar, Kernaufgabe (Präsentationsaufgabe) ist Pflicht,
+// Pflicht-Minuten passen ins Zeitbudget der Erarbeitung. Ergebnis zusätzlich in pflicht.json.
 const {chromium}=require('playwright'); const API=require('./api.js'); const fs=require('fs');
-const sets={B45:{n:1,s:1,u:1,d:45},B90:{n:1,s:1,u:2,d:90}};
-(async()=>{ const b=await chromium.launch({args:['--allow-file-access-from-files']}); const out={};
- const pk=fs.readdirSync(process.env.PK||'/tmp/pk').filter(x=>!/BlueJ/.test(x));
- for(const p of pk){ out[p]={}; for(const [nm,set] of Object.entries(sets)){
+const PK=process.env.PK||'/tmp/pk';
+const sets={}; for(const [n,nm] of [[1,'B'],[2,'S'],[3,'X']]) for(const d of [45,90]) sets[nm+d]={n,u:2,d};
+(async()=>{ const b=await chromium.launch({args:['--allow-file-access-from-files']}); const out={}; let bad=0;
+ const pk=fs.readdirSync(PK).filter(x=>/^(WI-)?12\.[12]-E/.test(x)).sort();
+ for(const p of pk){ const id=p.replace(/^WI-/,''); out[id]={};
   const ctx=await b.newContext({viewport:{width:1536,height:864}}); await ctx.addInitScript(API);
   await ctx.addInitScript(()=>{try{localStorage.setItem('bytebach-tour-gesehen','1')}catch(e){}});
-  const pg=await ctx.newPage(); await pg.goto('file://'+(process.env.PK||'/tmp/pk')+'/'+p+'/index.html'); await pg.waitForTimeout(900);
+  const pg=await ctx.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
+  await pg.goto('file://'+PK+'/'+p+'/index.html'); await pg.waitForTimeout(900);
   await pg.evaluate(()=>document.querySelector('[data-act=tourzu]')?.click());
-  await require('./prefs.js')(pg, set);
-  out[p][nm]=await pg.evaluate(s=>{const e=document.getElementById(s); if(!e) return null; const t=e.innerText.split('\n').map(x=>x.trim()).filter(Boolean);
-    const r=[]; let tier=''; for(const l of t){ if(/^(Für später|⭐ Bonusaufgaben|Hier geht es zu den Bonus)/.test(l)) break; if(/^(BASIS|STANDARD|EXPERTE)$/.test(l)) tier=l[0]; const m=l.match(/^Aufgabe (\S+) – (.*)/); if(m) r.push(tier+':'+m[1]); if(/Zum Aufwärmen/.test(l)) r.push('[Aufw]'); } return r.join(' ');}, p+'-A');
+  const praes=await pg.evaluate(i=>{const D=window.DIDAKTIK||{};return ((D.blatt||D)[i]||{}).praes||null}, id);
+  for(const [nm,set] of Object.entries(sets)){
+   let fehler='';
+   try{ await require('./prefs.js')(pg, set); }catch(e){ fehler=e.message; }
+   const r=await pg.evaluate(s=>{const e=document.getElementById(s); if(!e) return null;
+     // Pflicht = Aufgaben, die nicht in einem aufklappbaren Bereich stehen (Zum Aufwärmen, Für später, Bonus)
+     const tasks=[...e.querySelectorAll('.task[data-task]')].filter(t=>{const d=t.closest('details'); return !d||!e.contains(d);});
+     const ids=tasks.map(t=>t.dataset.task), nr=tasks.map(t=>((t.querySelector('h4')||{}).textContent||'').replace(/^Aufgabe (\S+).*/,'$1'));
+     return {ids, nr};}, id+'-A');
+   const pz = praes && (typeof praes==='object' ? praes[set.n] : praes);
+   const kern = pz ? ((r&&r.ids||[]).includes(String(pz)) ? 'Pflicht' : 'optional ('+pz+')') : '–';
+   out[id][nm]={pflicht:r&&r.ids, nr:r&&r.nr, kern, fehler};
+   if(fehler || !r || !r.ids.length || /^optional/.test(kern)) bad++;
+  }
+  if(errs.length) bad++;
+  console.log(id.padEnd(10), Object.entries(out[id]).map(([k,v])=>k+':'+(v.nr||[]).join(',')+(v.kern==='Pflicht'||v.kern==='–'?'':' [Kern '+v.kern+']')+(v.fehler?' FEHLER '+v.fehler:'')).join('  '), errs.length?' JS: '+errs[0]:'');
   await ctx.close(); }
-  console.log(p.padEnd(11), 'B45:', (out[p].B45||'').padEnd(30), 'B90:', out[p].B90); }
- fs.writeFileSync('pflicht.json',JSON.stringify(out,null,1)); await b.close();})();
+ fs.writeFileSync('pflicht.json',JSON.stringify(out,null,1)); console.log('Auffällig:', bad); await b.close();})();

@@ -11,7 +11,7 @@ API = open(os.path.join(HIER, "..", "stud_all.py")).read().split('API = """')[1]
 SOLVE = open(os.path.join(HIER, "solve.js")).read()
 async def main(base, sids, mode, niv):
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
+        b = await p.chromium.launch(args=["--allow-file-access-from-files"])
         for sid in sids:
             ctx = await b.new_context(viewport={"width": 1536, "height": 864}); await ctx.add_init_script(API)
             pg = await ctx.new_page(); errs=[]; pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
