@@ -295,7 +295,7 @@ Grundlage: Claude Doc „ByteBach – Usability-Prüfung (Stand 20.12.2026)“ (
 
 ## 15. Version 14 (21.12.2026 abends): Sammlung „Animationen, Zeiten, Schülerversion aufgeräumt“ – was wo steckt
 
-Lieferung `stand-2026-12-21c/`, Pull Request 7 (Zweig `claude/project-thread-29x11d`), auf Wunsch der Lehrkraft in `main` zusammengeführt.
+Lieferung `stand-2026-12-21d/` (ersetzt `stand-2026-12-21c/`, dort war die Kennung jeder Aufgabe kaputt: `id=""…` in `renderTask`, Links auf Aufgaben liefen ins Leere; Pull Request 8), Pull Request 7 (Zweig `claude/project-thread-29x11d`), auf Wunsch der Lehrkraft in `main` zusammengeführt.
 
 - **Phasenzeiten (Entscheidung der Lehrkraft):** Doppelstunde = 75 Minuten Inhalt (Laptops holen/einräumen kosten real 10–14 Min.): Problem-Werkstatt 8, Information 15, Erarbeitung 39, Präsentation 7, Sicherung 3, Reflexion 3 (Reihenstart 15/13/34/7/3/3). Einzelstunde = 45 Minuten wie bisher, als Mindestumfang des Themas. Anknüpfen zählt nicht mit (optionaler Block). Pflichtaufgaben werden nach Zeitbudget gewählt; was nicht passt, wandert in den optionalen Bereich, dieser ist aufsteigend sortiert (Basis, Standard, Experte, Zusatz). Code: `ablauf()`/`mins()`/`taskPlan` in `src/js/app.js`.
 - **Partnerschritt** der Problem-Werkstatt auch bei 45 Minuten (`pwHtml`).
@@ -313,3 +313,4 @@ Lieferung `stand-2026-12-21c/`, Pull Request 7 (Zweig `claude/project-thread-29x
 - **Aufklappen ohne Springen:** `keepPlace14`/`fadeIn14`; in Safari von der Lehrkraft als „sehr gut gelöst“ bestätigt – so lassen.
 - **Bewusst gelassen (Lehrkraft):** doppelter Rand der zusammengefassten Bausteine (Stapel-Darstellung `jb-multi`).
 - **Geprüft (21.12. abends):** ganze Erzeugungskette, alle 43 Pakete ohne Programmfehler (`smoke.js`, eigene Durchläufe mit allen Animationen, Vorhersagen und Vergleichen), Java-Tests 45/45, `jrun.js` gleich, Lehrerversion stichprobenartig in beiden Modi ohne Fehler. `pflicht.js` und `prefs.js` aus `pruefung/v13` setzen das frühere Einstellungen-Fenster voraus und laufen deshalb nicht mehr (anzupassen). Nicht prüfbar hier: Safari, echtes Einspielen in LOGINEO.
+- **Nachprüfung (21.12. spät):** `prefs.js`/`pflicht.js` an die offenen Schalter angepasst (alle Niveaus, 45/90 Min.), neues `links.js` (jeder Link auf eine Aufgabe findet sein Ziel, alle Pakete und Niveaus), `pruefung/aufgaben/run_solve.js` (Node-Fassung, löst alle Aufgaben über „Ausführen und prüfen“). Bekannte Grenzen des Lösers: Lückentexte, Sortieraufgaben, offene Aufgaben. Präsentationsaufgabe auf Experte in 12.1-E01 und E20 ist eine Basis-Aufgabe und daher dort nicht Pflicht (schon vorher so).

@@ -4946,7 +4946,7 @@
   function renderTask(id, t, optional) {
     var st = SB(id), full = taskDomId(id, t.id), done = st.c[t.id] === 1, items = visibleItems(t), rec = (st.pt || {})[t.id];
     var aidHtml = langAid(t, id), aidHas = !!aidHtml, aidOpen = !!(SB(id).a["aid." + t.id]);
-    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + (aidOpen ? " aid-open" : "") + '" id=""' + full + '" data-task="' + t.id + '">';
+    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + (aidOpen ? " aid-open" : "") + '" id="' + full + '" data-task="' + t.id + '">';
     if (!t.plain) {
       h += '<div class="task-head"><h4>' + esc(t.kind || "Aufgabe") + " " + esc(t.nr) + " – " + fmt(t.title) + "</h4>" + pid(full);
       if (t.tier === "zusatz") h += '<span class="tier zusatz">Zusatz</span>';
