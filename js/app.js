@@ -440,6 +440,14 @@
     if (b.lk && !teacher()) return false;
     return true;
   }
+  // 21.12.2026: Zusatzstoff (b.more) steht eingeklappt unter „Mehr dazu“; aufeinanderfolgende Blöcke kommen in einen Kasten
+  function renderMore(id, blocks) {
+    var h = "", grp = [];
+    function flush() { if (!grp.length) return; h += '<details class="more mehr"><summary>' + esc(grp[0].moreLabel || "Mehr dazu") + "</summary>" + renderBlocks(id, grp) + "</details>"; grp = []; }
+    (blocks || []).forEach(function (b) { if (b.more) grp.push(b); else { flush(); h += renderBlocks(id, [b]); } });
+    flush();
+    return h;
+  }
   function renderBlocks(id, blocks) { return (blocks || []).filter(visibleBlock).map(function (b) { return renderBlock(id, b); }).join(""); }
   function hashStr(x) { var h = 5381; x = String(x); for (var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function renderBlock(id, b) {
@@ -3785,7 +3793,7 @@
       var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
-      } else h += renderBlocks(id, sec.blocks);
+      } else h += renderMore(id, sec.blocks);
       h += "</details>";
     });
     return h + "</section>";

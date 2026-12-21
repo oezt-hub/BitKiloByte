@@ -96,6 +96,8 @@ function writeSheet(id, c, lk, quelle) {
   // 21.12.2026: Schritt-Animation aus tools/anims.js einsetzen (als letzten Block des angegebenen Abschnitts, damit die Pfade der vereinfachten Texte gleich bleiben)
   const AN = require("./anims.js")[id];
   if (AN && Array.isArray(c.info) && c.info[AN.sec] && !JSON.stringify(c.info).includes('"t":"anim"')) c.info[AN.sec].blocks.push(AN.block);
+  const MEHR = require("./mehr.js")[id] || [];
+  MEHR.forEach(([si, bi, lab]) => { const b = c.info && c.info[si] && c.info[si].blocks[bi]; if (b) { b.more = true; if (lab) b.moreLabel = lab; } });
   c.eigen = true; const alt = bildOf(id), b = c.bild ? Object.assign({}, alt || {}, c.bild) : alt; if (b) c.bild = b;
   fs.writeFileSync(path.join(OUT, id + ".js"), "/* " + id + " (erzeugt mit " + (quelle || "tools/make_reihen.js") + ") */\nwindow.CONTENT = window.CONTENT || {};\nwindow.CONTENT[\"" + id + "\"] = " + JSON.stringify(c, null, 1) + ";\n");
   fs.writeFileSync(path.join(OUT, id + ".lk.js"), "/* " + id + " – Hinweise für die Lehrkraft */\nwindow.LEHRKRAFT = window.LEHRKRAFT || {};\nwindow.LEHRKRAFT[\"" + id + "\"] = " + JSON.stringify(lk, null, 1) + ";\n");

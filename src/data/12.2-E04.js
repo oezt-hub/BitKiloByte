@@ -307,7 +307,9 @@ window.CONTENT["12.2-E04"] = {
       "e": "Die Tabellen fahrt und berechtigung mit Daten:",
       "s": "Ausschnitt aus den Tabellen fahrt und berechtigung:",
       "f": "Ausschnitt aus den Tabellen fahrt und berechtigung:"
-     }
+     },
+     "more": true,
+     "moreLabel": "Ausschnitt aus den Tabellen fahrt und berechtigung"
     },
     {
      "t": "table",
@@ -360,7 +362,8 @@ window.CONTENT["12.2-E04"] = {
        "204",
        "3"
       ]
-     ]
+     ],
+     "more": true
     },
     {
      "t": "table",
@@ -395,7 +398,8 @@ window.CONTENT["12.2-E04"] = {
        "3",
        "10.10.2026"
       ]
-     ]
+     ],
+     "more": true
     }
    ]
   },
@@ -601,7 +605,8 @@ window.CONTENT["12.2-E04"] = {
        "204",
        "3"
       ]
-     ]
+     ],
+     "more": true
     },
     {
      "t": "table",
@@ -626,7 +631,9 @@ window.CONTENT["12.2-E04"] = {
        "K-WS 12",
        "Ford Transit"
       ]
-     ]
+     ],
+     "more": true,
+     "moreLabel": "Die drei Tabellen mit allen Zeilen"
     },
     {
      "t": "table",
@@ -656,7 +663,8 @@ window.CONTENT["12.2-E04"] = {
        "Paul Richter",
        "Support"
       ]
-     ]
+     ],
+     "more": true
     }
    ],
    "items": [

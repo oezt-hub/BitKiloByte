@@ -163,7 +163,9 @@ window.CONTENT["12.1-E03"] = {
        "ja",
        "nein"
       ]
-     ]
+     ],
+     "more": true,
+     "moreLabel": "Attribut oder lokale Variable?"
     },
     {
      "t": "box",
