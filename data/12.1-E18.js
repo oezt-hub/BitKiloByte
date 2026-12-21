@@ -302,6 +302,10 @@ window.CONTENT["12.1-E18"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "public class Privatkunde extends Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        super(kundennr, name, ort);\n        this.ersteBestellung = ersteBestellung;\n    }\n\n    // Ergänzen: berechneRabattProzent() überschreiben\n    // Erste Bestellung: 5 Prozent, sonst 0 Prozent\n}"
+   },
    "x": {
     "e": "Machen Sie Kunde abstrakt. Schreiben Sie `berechneRabattProzent()` in beide Unterklassen und `berechnePreis` in Kunde.",
     "s": "Machen Sie Kunde abstrakt, ergänzen Sie `berechnePreis` und die abstrakte Methode und überschreiben Sie `berechneRabattProzent()` in beiden Unterklassen.",

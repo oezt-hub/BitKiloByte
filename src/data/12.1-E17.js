@@ -331,6 +331,10 @@ window.CONTENT["12.1-E17"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "public class Privatkunde   // Ergänzen: erbt von Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        // Ergänzen: 1. den Konstruktor von Kunde aufrufen\n        // Ergänzen: 2. ersteBestellung speichern\n    }\n}"
+   },
    "x": {
     "e": "Kunde und Firmenkunde stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Klasse Privatkunde. Klicken Sie dann auf **🔍 Code prüfen**.",
     "s": "Die Klassen Kunde und Firmenkunde aus der Information stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Unterklasse Privatkunde und klicken Sie auf **🔍 Code prüfen**.",

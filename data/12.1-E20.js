@@ -301,6 +301,10 @@ window.CONTENT["12.1-E20"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 8,
+    "starter": "import javax.swing.JOptionPane;\n\npublic class BuchungsFenster\n{\n    public static void main(String[] args)\n    {\n        String[] kurse = {\"Excel Grundlagen\", \"Kassensystem Start\", \"Datenschutz kompakt\"};\n        double[] preise = {340.0, 680.0, 190.0};\n        String kurs = (String) JOptionPane.showInputDialog(null, \"Welche Schulung?\", \"Schulungsbuchung\",\n                JOptionPane.QUESTION_MESSAGE, null, kurse, kurse[0]);\n        if (kurs == null)\n        {\n            return;   // Abbrechen gedrückt\n        }\n        int nr = 0;\n        // Ergänzen: Schleife, die die Nummer nr des gewählten Kurses sucht\n\n        String eingabe = JOptionPane.showInputDialog(\"Wie viele Teilnehmende?\");\n        // Ergänzen: Zahl umwandeln und Preis anzeigen,\n        // bei falscher Eingabe „Bitte eine ganze Zahl eingeben.“ zeigen\n    }\n}"
+   },
    "x": {
     "e": "Schreiben Sie BuchungsFenster aus der Information. Testen Sie: Kassensystem Start, 2 Personen.",
     "s": "Schreiben Sie `BuchungsFenster` aus der Information und testen Sie: Kassensystem Start, 2 Teilnehmende – und einmal mit „zwei“.",

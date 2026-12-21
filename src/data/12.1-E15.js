@@ -368,6 +368,10 @@ window.CONTENT["12.1-E15"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = new ArrayList<Artikel>();\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public int getAnzahl()\n    {\n        return artikelListe.size();\n    }\n\n    // Ergänzen: alleAnzeigen() – jeder Artikel zeigt sich an\n\n    // Ergänzen: gesamtBestand() – zählt den Bestand aller Artikel zusammen\n}"
+   },
    "x": {
     "e": "Schreiben Sie die Klasse `Lager` aus der Information. Zum Testen ist `LagerTest` fertig und steht als Reiter im Code-Fenster. Starten Sie es mit **▶ Ausführen**.",
     "s": "Schreiben Sie die Klasse `Lager` aus der Information im Code-Fenster. Zum Testen steht die fertige Klasse `LagerTest` als Reiter bereit. Starten Sie main mit **▶ Ausführen**: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",

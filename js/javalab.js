@@ -58,7 +58,7 @@
       var h = '<div class="jl-bar">' +
         '<button class="btn small primary" data-jl="run" title="Übersetzen und main ausführen (Strg + Enter)">▶ Ausführen</button>' +
         (this.o.debug !== false ? '<button class="btn small" data-jl="debug" title="Das Programm Zeile für Zeile ausführen und dabei Variablen beobachten">' + esc(this.o.debugLabel || "👣 Schritt für Schritt") + "</button>" : "") +
-        '<span class="jl-dbgbtns" hidden><button class="btn small" data-jl="over" title="Nächste Zeile (Methoden werden ganz ausgeführt)">⤵ Nächste Zeile</button><button class="btn small" data-jl="into" title="In die aufgerufene Methode hineingehen">↘ Hinein</button><button class="btn small" data-jl="out" title="Bis zum Ende der aktuellen Methode">↗ Heraus</button><button class="btn small" data-jl="cont" title="Weiter bis zum nächsten Haltepunkt">⏭ Weiter</button></span>' +
+        '<span class="jl-dbgbtns" hidden><button class="btn small" data-jl="over" title="Nächste Zeile (Methoden werden ganz ausgeführt)">⤵ Nächste Zeile</button><button class="btn small" data-jl="into" title="In die aufgerufene Methode hineingehen">↘ Hinein</button><button class="btn small" data-jl="out" title="Bis zum Ende der aktuellen Methode">↗ Heraus</button><button class="btn small" data-jl="cont" title="Weiter bis zum nächsten Haltepunkt">⏭ Weiter</button><button class="btn small" data-jl="auto" title="Schritt für Schritt automatisch ablaufen lassen">⏵ Abspielen</button></span>' +
         '<button class="btn small" data-jl="stop" hidden>⏹ Stopp</button>' +
         (this.o.bench !== false ? '<button class="btn small" data-jl="bench" title="Objekte erzeugen und Methoden aufrufen wie in BlueJ">🧪 Objekt-Werkbank</button>' : "") +
         '<span class="jl-sp"></span><span class="jl-status" aria-live="polite"></span></div>';
@@ -228,8 +228,11 @@
       var el = this.root.querySelector(".jl-marks"), f = this.files[this.cur], h = "";
       if (!el || !f) return;
       var mk = this.marks || {};
-      Object.keys(mk).forEach(function (k) { var m = mk[k]; if (m.file === f.name && m.line > 0) h += '<div class="jl-mk ' + k + '" style="top:' + (PAD + (m.line - 1) * LH) + 'px"></div>'; });
+      // 21.12.: Die Markierung der aktuellen Zeile bleibt dasselbe Element und gleitet zur nächsten Zeile
+      var cur = el.querySelector(".jl-mk.cur"), c = mk.cur && mk.cur.file === f.name && mk.cur.line > 0 ? mk.cur : null;
+      Object.keys(mk).forEach(function (k) { var m = mk[k]; if (k !== "cur" && m.file === f.name && m.line > 0) h += '<div class="jl-mk ' + k + '" style="top:' + (PAD + (m.line - 1) * LH) + 'px"></div>'; });
       el.innerHTML = h;
+      if (c) { if (!cur) { cur = document.createElement("div"); cur.className = "jl-mk cur"; } cur.style.top = (PAD + (c.line - 1) * LH) + "px"; el.appendChild(cur); }
       if (this.o.onMarks) this.o.onMarks(mk); // Version 12, Paket 4: auch die Blöcke markieren
     },
     showFile: function (name) {
@@ -361,6 +364,7 @@
       var m = J.machine(r.prog, { out: function (s, k) { self.out(s, k); }, gui: function (f, mm) { self.guiDraw(mm); } });
       this.run = J.runMain(m, main, { breakpoints: this.bpMap(r) });
       this.runM = m; this.dbg = dbg; this.mainName = main; this.outRun = 0; this.outWarned = false;
+      this.prevSnap = null; this.newStep = true; this.capHtml = '';
       this.out("", "sys"); var o = this.root.querySelector(".jl-out"); if (o.textContent) this.out("\n", "sys");
       this.out("▶ " + main + ".main()\n", "sys");
       this.ui(true);
@@ -412,7 +416,9 @@
           this.msg('<b>⏳ Das Programm läuft schon sehr lange.</b> Vielleicht eine Endlosschleife? Prüfen Sie, ob sich die Bedingung der Schleife ändert. <button class="btn small" data-jl="cont">weiterlaufen lassen</button> <button class="btn small" data-jl="stop">stoppen</button>', "warn");
           this.dbg = true; this.ui(true); this.showDebug(); return;
         }
-        this.dbg = true; this.ui(true); this.showDebug(); this.status(run.why === "bp" ? "Haltepunkt erreicht" : "angehalten – nächste Zeile ist markiert"); return;
+        this.dbg = true; this.newStep = true; this.ui(true); this.showDebug(); this.status(run.why === "bp" ? "Haltepunkt erreicht" : "angehalten – nächste Zeile ist markiert");
+        if (this.autoT) { var me = this; clearTimeout(this.autoT); this.autoT = setTimeout(function () { me.autoT = null; if (me.run && me.dbg) { me.autoT = -1; me.step("into"); } }, me.autoMs()); }
+        return;
       }
       if (st === "done") { this.finish("✓ Programm beendet."); return; }
       if (st === "error") {
@@ -426,6 +432,7 @@
     finish: function (note) {
       if (note) this.out(note + "\n", "sys");
       this.root.querySelector(".jl-inrow").hidden = true;
+      this.autoStop();
       var wasDbg = this.dbg;
       this.run = null; this.dbg = false; this.ui(false); this.clearMarks("cur");
       if (note) this.objView();
@@ -447,6 +454,7 @@
       else if (hadWin && silent !== true) this.out("⏹ Fenster geschlossen, Programm beendet\n", "sys");
       this.guiClose(true);
       this.root.querySelector(".jl-inrow").hidden = true; this.closeDialog();
+      this.autoStop();
       var wasDbg = this.dbg;
       this.dbg = false; this.ui(false); this.clearMarks("cur"); this.status("gestoppt");
       if (wasDbg) this.applyView();
@@ -482,9 +490,153 @@
       var ins = this.inspect ? this.inspHtml(m, this.inspect) : "";
       var side = this.root.querySelector(".jl-side");
       side.hidden = false;
-      side.innerHTML = '<div class="jl-pk"><b>Aufrufe</b><ul class="jl-calls">' + calls + "</ul></div>" +
+      if (this.newStep) { this.newStep = false; var sn = this.snap(); this.capHtml = this.explain(this.prevSnap, sn); this.prevSnap = sn; }
+      side.innerHTML = '<div class="jl-cap" aria-live="polite">' + this.capHtml + "</div>" + this.memHtml(m) + '<div class="jl-pk"><b>Aufrufe</b><ul class="jl-calls">' + calls + "</ul></div>" +
         '<div class="jl-pk"><b>Lokale Variablen</b><table>' + vh + "</table></div>" + th + ins +
         '<p class="jl-dim">Klick auf die Zeilennummer setzt einen Haltepunkt (●).</p>';
+    },
+    // ---- Schritt-Modus mit Erklärsätzen und Objektkarten (21.12.2026) ----
+    autoMs: function () { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 2600 : 1700; },
+    autoStop: function () { if (this.autoT && this.autoT !== -1) clearTimeout(this.autoT); this.autoT = null; var b = this.root.querySelector('[data-jl="auto"]'); if (b) b.textContent = "⏵ Abspielen"; },
+    a_auto: function () {
+      if (!this.run) return;
+      if (this.autoT) { this.autoStop(); return; }
+      var b = this.root.querySelector('[data-jl="auto"]'); if (b) b.textContent = "⏸ Anhalten";
+      this.autoT = -1; this.step("into");
+    },
+    lineText: function (pos) {
+      if (!pos || !pos.line) return "";
+      var f = this.files.filter(function (x) { return x.name === pos.file; })[0];
+      return f ? (f.code.split("\n")[pos.line - 1] || "") : "";
+    },
+    // alle erreichbaren eigenen Objekte mit einem Namen aus Sicht des Programms
+    memObjs: function (m) {
+      var run = this.run, st = m.stack, objs = [], names = [];
+      function user(v) { return v && typeof v === "object" && !J.isS(v) && !v.arr && v.cls && m.cl[v.cls] && !m.cl[v.cls].pad; }
+      function add(v, name) {
+        if (!v || typeof v !== "object" || J.isS(v) || objs.length >= 12) return;
+        if (v.arr) { v.a.forEach(function (x, i) { add(x, name + "[" + i + "]"); }); return; }
+        if (v.cls === "ArrayList" && v.list) { v.list.forEach(function (x, i) { add(x, name + ".get(" + i + ")"); }); return; }
+        if (!user(v) || objs.indexOf(v) >= 0) return;
+        objs.push(v); names.push(name);
+      }
+      for (var i = 0; i < st.length; i++) {
+        if (st[i].name === "<clinit>") continue;
+        run.vars(i).forEach(function (v) { add(v.v, v.name); });
+        if (st[i].self) add(st[i].self, i === st.length - 1 ? "this" : "(" + st[i].self.cls + ")");
+      }
+      for (var k = 0; k < objs.length; k++) J.fieldsOf(m, objs[k]).forEach(function (f) { add(f.v, names[k] + "." + f.name); });
+      return { objs: objs, names: names };
+    },
+    snap: function () {
+      var run = this.run, m = run.m, st = m.stack, top = st[st.length - 1], self = this;
+      var s = { frame: top, depth: st.length, fn: top ? top.name : "", cls: top ? top.cls : "", ctor: !!(top && (top.name === top.cls || top.name === "<init>")), vars: {}, flds: {}, objs: [], names: [],
+        out: (this.root.querySelector(".jl-out") || { textContent: "" }).textContent, pos: top ? this.mapLine(top.file, top.line) : null, selfName: "" };
+      if (top) run.vars(st.length - 1).forEach(function (v) { s.vars[v.name] = J.show(m, v.v, v.t); });
+      var mo = this.memObjs(m); s.objs = mo.objs; s.names = mo.names;
+      mo.objs.forEach(function (o, i) { J.fieldsOf(m, o).forEach(function (f) { s.flds[i + "|" + f.name] = { o: o, f: f.name, v: J.show(m, f.v, f.t) }; }); });
+      if (top && top.self) { var i = mo.objs.indexOf(top.self); s.selfName = i >= 0 ? mo.names[i] : ""; }
+      s.text = this.lineText(s.pos);
+      var cf = st.length > 1 ? st[st.length - 2] : null; s.callLine = cf ? this.mapLine(cf.file, cf.line).line : 0;
+      return s;
+    },
+    // Wie heißt ein Objekt aus Sicht von main? (nicht „this“)
+    oName: function (sn, o) {
+      var best = "";
+      sn.objs.forEach(function (x, i) { if (x === o && (!best || best === "this" || best.charAt(0) === "(")) best = sn.names[i]; });
+      return best && best !== "this" && best.charAt(0) !== "(" ? best : "";
+    },
+    explain: function (a, b) {
+      var L = [], self = this;
+      function q(v) { return "<code>" + esc(v) + "</code>"; }
+      if (!a) {
+        L.push("<b>Das Programm startet in " + q(b.fn + "()") + ".</b> Die markierte Zeile führt Java als Nächstes aus.");
+      } else {
+        var ln = a.pos && a.pos.line ? "Zeile " + a.pos.line : "Die Zeile";
+        var swap = b.depth === a.depth && b.frame !== a.frame;
+        if (swap) L.push("<b>" + (a.ctor ? "Der Konstruktor ist fertig." : "Die Methode " + q(a.fn + "()") + " ist fertig.") + "</b>");
+        if (b.depth > a.depth || swap) {
+          if (b.callLine) ln = "Zeile " + b.callLine; else if (swap) ln = "";
+          if (b.ctor) L.push("<b>" + (ln ? ln + ": " : "") + "Ein neues Objekt der Klasse " + esc(b.cls) + " entsteht.</b> Java führt jetzt den Konstruktor aus.");
+          else {
+            var on = b.selfName && b.selfName !== "this" && b.selfName.charAt(0) !== "(" ? b.selfName : "";
+            L.push("<b>" + (ln ? ln + ": " : "") + "Java springt in die Methode " + q(b.fn + "()") + (on ? " von " + q(on) : "") + ".</b>");
+          }
+          var ps = Object.keys(b.vars).map(function (k) { return q(k + " = " + b.vars[k]); });
+          if (ps.length) L.push("Die Parameter bekommen ihre Werte: " + ps.join(", ") + ".");
+        } else if (b.depth < a.depth) {
+          L.push("<b>" + (a.ctor ? "Der Konstruktor ist fertig." : "Die Methode " + q(a.fn + "()") + " ist fertig.") + "</b> Java kehrt zurück nach " + q(b.fn + "()") + ".");
+        } else {
+          var nv = [], cv = [];
+          Object.keys(b.vars).forEach(function (k) {
+            if (!(k in a.vars)) nv.push(q(k + " = " + b.vars[k]));
+            else if (a.vars[k] !== b.vars[k]) cv.push(q(k) + " ändert sich von " + q(a.vars[k]) + " auf " + q(b.vars[k]));
+          });
+          var bt = (b.text || "").trim(), cond = null, cl = 0, lines = [];
+          if (a.pos && b.pos && a.pos.file === b.pos.file && b.pos.line > a.pos.line) {
+            lines = (self.files.filter(function (x) { return x.name === a.pos.file; })[0] || { code: "" }).code.split("\n");
+            for (var li = a.pos.line; li < b.pos.line; li++) { var cm = /^\s*(}\s*)?(if|else\s+if|while|for)\b/.exec(lines[li - 1] || ""); if (cm) { cond = cm; cl = li; } }
+          }
+          if (cond) {
+            ln = "Zeile " + cl;
+            var gap = lines.slice(cl, b.pos.line - 1).every(function (x) { return /^\s*(\{\s*)?$/.test(x); });
+            var loop = cond[2] !== "if" && cond[2] !== "else if" && !/^else\s+if/.test(cond[2]);
+            if (b.pos.line > a.pos.line && gap) L.push("<b>" + ln + ": Die Bedingung ist wahr.</b> " + (loop ? "Die Schleife läuft (noch einmal) durch." : "Java führt den Block darunter aus."));
+            else if (b.pos.line > a.pos.line) L.push("<b>" + ln + ": Die Bedingung ist falsch.</b> " + (loop ? "Die Schleife ist zu Ende, Java macht danach weiter." : "Java überspringt den Block."));
+          } else if (a.pos && b.pos && a.pos.file === b.pos.file && b.pos.line < a.pos.line && /^(while|for)\b/.test(bt)) {
+            L.push("<b>Ende des Schleifenblocks:</b> Java springt zurück zum Schleifenkopf und prüft die Bedingung erneut.");
+          }
+          if (nv.length) L.push((L.length ? "" : "<b>" + ln + ":</b> ") + "Neue Variable: " + nv.join(", ") + ".");
+          cv.forEach(function (x) { L.push((L.length ? "" : "<b>" + ln + ":</b> ") + x + "."); });
+        }
+        // Attribute und neue Objekte
+        Object.keys(b.flds).forEach(function (k) {
+          var x = b.flds[k], old = null;
+          Object.keys(a.flds).forEach(function (j) { var y = a.flds[j]; if (y.o === x.o && y.f === x.f) old = y; });
+          var nm = self.oName(b, x.o) || "this";
+          if (!old) return;
+          if (old.v !== x.v) L.push("Das Attribut " + q(nm + "." + x.f) + " ändert sich von " + q(old.v) + " auf " + q(x.v) + ".");
+        });
+        b.objs.forEach(function (o, i) { if (a.objs.indexOf(o) < 0 && b.names[i] !== "this" && b.names[i].charAt(0) !== "(") L.push("Im Speicher liegt jetzt das Objekt " + q(b.names[i] + " : " + o.cls) + "."); });
+        if (b.out.length > a.out.length) {
+          var add = b.out.slice(a.out.length).replace(/\s+$/, "");
+          if (add && add.indexOf("▶") !== 0) L.push("Im Terminal erscheint: „" + esc(add.length > 70 ? add.slice(0, 70) + " …" : add) + "“.");
+        }
+        if (!L.length) L.push("<b>" + ln + " ist ausgeführt.</b>");
+      }
+      var nx = this.nextHint(b.text || "");
+      if (nx) L.push('<span class="jl-nx">Als Nächstes: ' + nx + "</span>");
+      return L.map(function (x) { return "<p>" + x + "</p>"; }).join("");
+    },
+    nextHint: function (t) {
+      t = t.trim(); var m;
+      function q(v) { return "<code>" + esc(v) + "</code>"; }
+      if (!t || t === "{" || t === "}") return "";
+      if ((m = /\bnew\s+([A-Z]\w*)\s*\(/.exec(t)) && !/^(ArrayList|Scanner|Random|String|StringBuilder)$/.test(m[1])) return "Ein neues Objekt der Klasse " + esc(m[1]) + " wird erzeugt.";
+      if (/^(}\s*)?(if|else\s+if)\b/.test(t)) return "Java prüft die Bedingung.";
+      if (/^(while|for)\b/.test(t)) return "Java prüft die Bedingung der Schleife.";
+      if (/^return\s*;/.test(t)) return "Die Methode endet.";
+      if (/^return\b/.test(t)) return "Die Methode gibt einen Wert zurück.";
+      if (/System\.out\.print/.test(t)) return "Java schreibt etwas ins Terminal.";
+      if ((m = /\b([a-z]\w*)\.([a-z]\w*)\s*\(/.exec(t)) && !/^(System|Math|JOptionPane|Integer|Double|String)$/.test(m[1]) && m[1] !== "this") return "Java ruft die Methode " + q(m[2] + "()") + " von " + q(m[1]) + " auf. Mit ↘ Hinein sehen Sie, was darin passiert.";
+      if ((m = /^(?:[\w<>\[\]]+\s+)?(this\.)?(\w+)\s*([+\-*\/]?=|\+\+|--)/.exec(t)) && !/^(public|private|protected|class)$/.test(m[2])) return q((m[1] || "") + m[2]) + " bekommt einen Wert.";
+      return "";
+    },
+    memHtml: function (m) {
+      var mo = this.memObjs(m), a = this.prevMem || {}, now = {}, self = this;
+      if (!mo.objs.length) { this.prevMem = now; return ""; }
+      var cards = mo.objs.map(function (o, i) {
+        var nm = mo.names[i], fs = J.fieldsOf(m, o), top = m.stack[m.stack.length - 1], isThis = top && top.self === o;
+        return '<div class="jl-ob' + (isThis ? " on" : "") + '"><div class="jl-obh"><u>' + esc(nm) + " : " + esc(o.cls) + "</u></div><div class=\"jl-obf\">" +
+          (fs.length ? fs.map(function (f) {
+            var ids = self.ids || (self.ids = new WeakMap()), v = J.show(m, f.v, f.t), key = ids.get(o);
+            if (!key) { self.oSeq = (self.oSeq || 0) + 1; key = "o" + self.oSeq; ids.set(o, key); }
+            key += "." + f.name; now[key] = v;
+            return '<div' + (key in a && a[key] !== v ? ' class="neu"' : "") + ">" + (f.priv ? "🔒 " : "") + esc(f.name) + " = " + esc(v) + "</div>";
+          }).join("") : '<div class="jl-dim">keine Attribute</div>') + "</div></div>";
+      }).join("");
+      this.prevMem = now;
+      return '<div class="jl-pk jl-mem"><b>Objekte im Speicher</b>' + cards + "</div>";
     },
     a_frame: function (b) { this.frameSel = +b.dataset.i; this.showDebug(); },
     valHtml: function (m, v, t) {

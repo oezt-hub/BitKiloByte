@@ -666,7 +666,7 @@
       });
     },
     joinRows: function (srcs, parent) {
-      var self = this, rows = [[]];
+      var self = this, rows = [[]], T = this._tr && this._trD === 1 ? this._tr : null;
       srcs.forEach(function (s, si) {
         var next = [];
         rows.forEach(function (left) {
@@ -690,11 +690,13 @@
           if (!matched && s.ref && s.ref.kind === "left") next.push(left.concat([null]));
         });
         rows = next;
+        if (T && si > 0) T.push({ ph: "join", si: si, rows: next.slice(), kind: s.ref.kind || "inner", on: s.ref.on || null });
       });
       return rows;
     },
     select: function (q, parent) {
-      var self = this, srcs = this.sources(q, parent);
+      var self = this, srcs = this.sources(q, parent), T = this._tr && this._trD === 1 ? this._tr : null;
+      if (T) T.push({ ph: "from", srcs: srcs });
       var rows = q.from ? this.joinRows(srcs, parent) : [[]];
       var mk = function (row, group) { return { sources: srcs, row: row, group: group || null, parent: parent, aliases: null }; };
       // Spaltenliste auflösen
@@ -715,7 +717,9 @@
       });
       if (q.where) {
         if (hasAgg(q.where)) throw new SQLError("misuse of aggregate function " + aggName(q.where) + "()", "Aggregatfunktionen wie COUNT, SUM oder AVG gehören nicht ins WHERE. Bedingungen auf Gruppen stehen im HAVING.");
+        var before = rows;
         rows = rows.filter(function (r) { return truthy(self.eval(q.where, withAliases(mk(r), outCols, self))) === true; });
+        if (T) T.push({ ph: "where", before: before, after: rows });
       }
       var aggregate = !!q.group || outCols.some(function (c) { return hasAgg(c.expr); }) || (q.having && hasAgg(q.having));
       if (q.having && !q.group && !aggregate) throw new SQLError("a GROUP BY clause is required before HAVING", "HAVING gehört zu GROUP BY. Ohne Gruppen verwenden Sie WHERE.");
@@ -744,12 +748,15 @@
           }
           return mk(pickRow, g);
         });
+        if (T) T.push({ ph: "group", groups: groups.slice(), by: !!q.group });
         if (q.having) units = units.filter(function (u) { return truthy(self.eval(resolveAlias(q.having, outCols), u)) === true; });
       } else units = rows.map(function (r) { return mk(r); });
       var out = units.map(function (u) { return { vals: outCols.map(function (c) { return self.eval(c.expr, u); }), ctx: u }; });
+      if (T) T.push({ ph: "out", out: out.slice(), agg: !!aggregate });
       if (q.distinct) {
         var seen = {};
         out = out.filter(function (o) { var k = JSON.stringify(o.vals.map(function (v) { return [typeRank(v), v instanceof Real ? v.v : v]; })); if (seen[k]) return false; seen[k] = 1; return true; });
+        if (T) T.push({ ph: "distinct", out: out.slice() });
       }
       if (q.order) {
         var keys = out.map(function (o) {
@@ -769,10 +776,12 @@
           return a - b;
         });
         out = idx.map(function (i) { return out[i]; });
+        if (T) T.push({ ph: "order", out: out.slice() });
       }
       if (q.limit) {
         var lim = nv(self.eval(q.limit, null)), off = q.offset ? nv(self.eval(q.offset, null)) : 0;
         out = out.slice(off, lim < 0 ? undefined : off + lim);
+        if (T) T.push({ ph: "limit", out: out.slice(), n: lim });
       }
       return { columns: outCols.map(function (c) { return c.name; }), rows: out.map(function (o) { return o.vals; }) };
     },
@@ -974,6 +983,21 @@
     return new RegExp(s + "$");
   }
   function globRe(p) { return new RegExp("^" + p.replace(/[.+^${}()|\\]/g, "\\$&").replace(/\*/g, "[\\s\\S]*").replace(/\?/g, "[\\s\\S]") + "$"); }
+
+  // Schritt-für-Schritt-Ansicht (21.12.2026): eine SELECT-Abfrage ausführen und dabei die Zwischenstände festhalten
+  var origSelect = DB.prototype.select;
+  DB.prototype.select = function (q, parent) {
+    if (!this._tr) return origSelect.call(this, q, parent);
+    this._trD = (this._trD || 0) + 1;
+    try { return origSelect.call(this, q, parent); } finally { this._trD--; }
+  };
+  DB.prototype.trace = function (sql) {
+    var st = new Parser(sql).statements();
+    if (st.length !== 1 || st[0].type !== "select") return null;
+    this._tr = []; this._trD = 0;
+    try { var r = this.select(st[0], null); return { q: st[0], tr: this._tr, res: r }; }
+    finally { this._tr = null; this._trD = 0; }
+  };
 
   DB.fromScript = function (script) { var d = new DB(); d.exec(script); return d; };
 

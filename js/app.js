@@ -472,6 +472,7 @@
       case "seq": return seqFigure(id, b);
       case "er": return erFigure(id, b);
       case "rel": return relSchema(b);
+      case "anim": return animFigure(id, b);
       default: return "";
     }
   }
@@ -481,6 +482,83 @@
     var h = '<div class="code' + (runnable ? " sql" : "") + '">' + (title ? '<div class="ttl">' + esc(title) + "</div>" : "") + '<button class="copy no-print" data-act="copycode">kopieren</button>' + (runnable ? '<button class="copy run no-print" data-act="runsql" title="Auf der Datenbank wheresoft ausführen">▶ Ausführen</button>' : "") + "<pre><code>" + body + "</code></pre>";
     if (out) h += '<div class="terminal"><div class="ttl">Ausgabe im Terminal</div><pre>' + esc(out) + "</pre></div>";
     return h + "</div>";
+  }
+
+  /* ---------- Schritt-Animationen (seit 21.12., Pilot E07 und 12.2-E13): kurze Erklärung ohne Video, Schritt für Schritt oder automatisch ----------
+     { t: "anim", kind: "java" | "sql", title, steps: [{ x: Text je Schritt, … }] }
+     java: files: [{ name, code }], objs: [{ name, cls, attrs: [[name, wert], …] }]; Schritt: f (Datei), l (Zeile ab 0), o (sichtbare Objekte), a (aktives Objekt), at (hervorgehobene Attribute), out (Anzahl Ausgabezeilen), outs: [Ausgaben]
+     sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
+  var ANIMS = [], ANIM_T = {};
+  function animFigure(id, b) {
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  function animInner(b, k, prev) {
+    var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
+    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + '</b><span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
+    h += '<div class="an-stage">' + (b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + fmt(st.x) + "</div>";
+    h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
+      '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
+      '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
+      '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
+    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + fmt(s.x) + "</li>"; }).join("") + "</ol></details>";
+    return h;
+  }
+  function animJava(b, st, ps) {
+    var h = '<div class="an-java"><div class="an-col">';
+    b.files.forEach(function (f, fi) {
+      h += '<div class="an-file' + (st.f === fi ? " act" : "") + '"><div class="ttl">' + esc(f.name) + "</div><pre>" + f.code.split("\n").map(function (l, li) {
+        return '<span class="an-ln' + (st.f === fi && st.l === li ? " on" : "") + '">' + (hl(l) || " ") + "</span>"; }).join("\n") + "</pre></div>";
+    });
+    h += '</div><div class="an-col"><div class="an-objs"><div class="ttl">Objekte im Speicher</div>';
+    var o = st.o || 0, po = ps ? ps.o || 0 : o;
+    if (!o) h += '<div class="an-empty">noch keine Objekte</div>';
+    b.objs.slice(0, o).forEach(function (ob, i) {
+      h += '<div class="an-obj' + (st.a === ob.name ? " on" : "") + (i >= po ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
+        ob.attrs.map(function (a) { return '<div class="an-at' + (st.a === ob.name && (st.at || []).indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
+    });
+    var out = st.out || 0, pout = ps ? ps.out || 0 : out;
+    h += '</div><div class="an-term"><div class="ttl">Ausgabe im Terminal</div><pre>' + b.outs.slice(0, out).map(function (x, i) { return '<span class="' + (i >= pout ? "neu" : "") + '">' + esc(x) + "</span>"; }).join("\n") + "</pre></div></div></div>";
+    return h;
+  }
+  function animSql(b, st, ps) {
+    var lines = b.sql.split("\n"), h = '<div class="an-sql"><pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>";
+    if (st.clause) h += '<div class="an-clause"><span>Jetzt:</span> <code>' + hlSql(st.clause) + "</code></div>";
+    h += '<div class="an-tabs">' + b.tables.map(function (t) {
+      var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
+      return '<table class="an-tab"><caption>' + esc(t.name) + "</caption><tr>" + t.cols.map(function (c) { return "<th" + (c === kc ? ' class="key"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>" +
+        t.rows.map(function (r, ri) { return '<tr class="' + (hlr.indexOf(ri) >= 0 ? "on" : "") + (dim.indexOf(ri) >= 0 ? " aus" : "") + '">' + r.map(function (v, ci) { return "<td" + (t.cols[ci] === kc ? ' class="key"' : "") + ">" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    }).join("") + "</div>";
+    var n = st.res || 0, pn = ps ? ps.res || 0 : n;
+    h += '<table class="an-tab an-res"><caption>Ergebnis</caption><tr>' + b.result.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+      (st.rows ? (n = st.rows.length, st.rows.map(function (r, i) { return '<tr class="' + ((st.neu || []).indexOf(i) >= 0 ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") || '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') :
+      n ? b.result.rows.slice(0, n).map(function (r, i) { return '<tr class="' + (i >= pn ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') + "</table></div>";
+    return h;
+  }
+  function animGo(fig, k) {
+    var b = ANIMS[+fig.dataset.n]; if (!b) return;
+    var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
+    fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
+  }
+  function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
+  function animAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.k, v = el.dataset.v;
+    if (v === "play") {
+      if (ANIM_T[fig.dataset.n]) { animStop(fig); return; }
+      if (k >= b.steps.length - 1) animGo(fig, 0);
+      fig.classList.add("playing");
+      ANIM_T[fig.dataset.n] = setInterval(function () {
+        var f = document.getElementById(fig.id); if (!f) { clearInterval(ANIM_T[fig.dataset.n]); return; }
+        var kk = +f.dataset.k; if (kk >= b.steps.length - 1) { animStop(f); animGo(f, kk); return; }
+        animGo(f, kk + 1); var pb = f.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      }, 3200);
+      var pb = fig.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      return;
+    }
+    animStop(fig);
+    animGo(fig, el.dataset.to != null ? +el.dataset.to : k + (+v));
   }
 
   /* ---------- Aufgaben ---------- */
@@ -596,7 +674,7 @@
         h += q + renderBlocks(id, it.blocks); break;
       case "sql":
         var sv = val(id, k) || it.starter || "", rows = Math.max(3, Math.min(10, (it.solution || "").split("\n").length + 1));
-        h += q + '<div class="code sqlbox"><textarea class="ans code-in sql-in" data-k="' + k + '" spellcheck="false" rows="' + rows + '" placeholder="SQL-Anweisung hier schreiben …">' + esc(sv) + '</textarea></div><div class="sql-actions no-print"><button class="btn small" data-act="sqlrun" data-k="' + k + '">▶ Ausführen</button><span class="tier-note">Strg + Enter · Prüfen vergleicht mit der Musterlösung</span></div><div class="sqlout"></div>';
+        h += q + '<div class="code sqlbox"><textarea class="ans code-in sql-in" data-k="' + k + '" spellcheck="false" rows="' + rows + '" placeholder="SQL-Anweisung hier schreiben …">' + esc(sv) + '</textarea></div><div class="sql-actions no-print"><button class="btn small" data-act="sqlrun" data-k="' + k + '">▶ Ausführen</button><button class="btn small" data-act="sqlstep" data-k="' + k + '" aria-expanded="false" title="Zeigt, was die Datenbank mit Ihrer SELECT-Abfrage nacheinander macht">👣 Schritt für Schritt</button><span class="tier-note">Strg + Enter · Prüfen vergleicht mit der Musterlösung</span></div><div class="sqlout"></div><div class="sqlstep"></div>';
         break;
       case "code":
         h += q + '<textarea class="ans code-in" data-k="' + k + '" spellcheck="false" placeholder="Code hier schreiben …">' + esc(val(id, k) || it.starter || "") + "</textarea>";
@@ -1125,6 +1203,7 @@
      Testgenerator: schriftliche Überprüfung per Klick
      ========================================================== */
   var ACT = {};
+  ACT.anim = animAct;
   function poolFor(ids) { var out = []; ids.forEach(function (id) { ((LK[id] && LK[id].pool) || []).forEach(function (p) { out.push(Object.assign({ sheet: id }, p)); }); }); return out; }
   function buildTest(ids, minutes, seed) {
     var pool = poolFor(ids), r = rng(seed), target = minutes, chosen = [], sum = 0;
@@ -1718,11 +1797,129 @@
     if (!out || !out.classList.contains("sqlout")) { out = document.createElement("div"); out.className = "sqlout"; box.after(out); }
     out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-E07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
   };
+  /* ---------- SQL Schritt für Schritt (21.12.2026): eigene SELECT-Abfrage als Schritt-Animation ---------- */
+  function sqlClauses(src) {
+    // Klauseln auf oberster Ebene (nicht in Klammern oder Texten) finden
+    var out = [], d = 0, q = null, re = /^(SELECT|FROM|(?:INNER\s+|LEFT\s+(?:OUTER\s+)?|CROSS\s+)?JOIN|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b/i, last = null;
+    for (var i = 0; i < src.length; i++) {
+      var c = src[i];
+      if (q) { if (c === q) q = null; continue; }
+      if (c === "'" || c === '"') { q = c; continue; }
+      if (c === "(") { d++; continue; }
+      if (c === ")") { d--; continue; }
+      if (d === 0 && (i === 0 || /[\s;)]/.test(src[i - 1]))) {
+        var m = re.exec(src.slice(i));
+        if (m) { if (last) last.text = src.slice(last.at, i).trim(); last = { kw: m[1].toUpperCase().replace(/\s+/g, " "), at: i }; out.push(last); i += m[0].length - 1; }
+      }
+    }
+    if (last) last.text = src.slice(last.at).replace(/;\s*$/, "").trim();
+    return out;
+  }
+  function sqlStepAnim(db, src) {
+    var t; try { t = db.trace(src); } catch (e) { return null; }
+    if (!t || !t.q.from) return null;
+    var tr = t.tr, cl = sqlClauses(src), F = MS.fmt;
+    function clause(kw, n) { var l = cl.filter(function (c) { return c.kw === kw || (kw === "JOIN" && /JOIN$/.test(c.kw)); }); return (l[n || 0] || {}).text || kw; }
+    var from = tr.filter(function (x) { return x.ph === "from"; })[0]; if (!from) return null;
+    var srcs = from.srcs, tabs = [], tix = [];
+    srcs.forEach(function (s, si) {
+      var nm = s.table.name + (s.alias && s.alias.toLowerCase() !== s.table.name.toLowerCase() ? " (" + s.alias + ")" : "");
+      tabs.push({ name: nm, cols: s.table.cols.map(function (c) { return c.name; }), rows: s.table.rows.map(function (r) { return r.map(F); }) });
+      tix.push(nm);
+    });
+    function ri(si, row) { return row && row[si] ? srcs[si].table.rows.indexOf(row[si]) : -1; }
+    function hlOf(rows, upto) { var h = {}; rows.forEach(function (r) { for (var si = 0; si <= (upto === undefined ? srcs.length - 1 : upto); si++) { var i = ri(si, r); if (i >= 0) { (h[tix[si]] = h[tix[si]] || []); if (h[tix[si]].indexOf(i) < 0) h[tix[si]].push(i); } } }); return h; }
+    function dimOf(hl, upto) { var d = {}; tabs.forEach(function (tb, si) { if (upto !== undefined && si > upto) return; var on = hl[tb.name] || []; d[tb.name] = tb.rows.map(function (_, i) { return i; }).filter(function (i) { return on.indexOf(i) < 0; }); }); return d; }
+    function rowsOf(out) { return out.map(function (o) { return o.vals.map(F); }); }
+    function keyOf(on, si) { // Spalten aus ON a.x = b.y
+      var k = {}; if (!on || on.k !== "cmp" || on.a.k !== "col" || on.b.k !== "col") return k;
+      [on.a, on.b].forEach(function (c) {
+        srcs.forEach(function (s, j) {
+          if (j > si) return;
+          var hit = c.table ? (s.alias.toLowerCase() === c.table.toLowerCase() || s.table.name.toLowerCase() === c.table.toLowerCase()) : s.table.cols.some(function (x) { return x.name.toLowerCase() === c.name.toLowerCase(); });
+          if (hit && !k[tix[j]]) { var col = s.table.cols.filter(function (x) { return x.name.toLowerCase() === c.name.toLowerCase(); })[0]; if (col) k[tix[j]] = col.name; }
+        });
+      });
+      return k;
+    }
+    var steps = [], cur = [], all = tabs.map(function (x) { return x.name; });
+    function code(s) { return "`" + s + "`"; }
+    function step(o) { steps.push(o); }
+    var n0 = srcs[0].table.rows.length;
+    step({ clause: clause("FROM"), x: "**FROM**: Die Datenbank nimmt die Tabelle **" + tix[0] + "** mit " + n0 + " Zeile" + (n0 === 1 ? "" : "n") + "." + (srcs.length > 1 ? " Danach verbindet sie sie mit " + tix.slice(1).map(function (x) { return "**" + x + "**"; }).join(" und ") + "." : ""), hl: hlOf(srcs[0].table.rows.map(function (r) { return [r]; }), 0) });
+    var rows = srcs[0].table.rows.map(function (r) { return [r]; });
+    tr.filter(function (x) { return x.ph === "join"; }).forEach(function (j, jn) {
+      var si = j.si, k = keyOf(j.on, si), cj = clause("JOIN", jn), kc = Object.keys(k).map(function (tb) { return k[tb]; });
+      var pairs = j.rows.filter(function (r) { return r[si]; }), lone = j.rows.filter(function (r) { return !r[si]; });
+      pairs.slice(0, 3).forEach(function (r, i) {
+        var a = ri(si - 1 >= 0 ? 0 : 0, r), b = ri(si, r), h = {}; h[tix[0]] = [a]; h[tix[si]] = [b];
+        for (var x = 1; x < si; x++) { var y = ri(x, r); if (y >= 0) h[tix[x]] = [y]; }
+        var kv = kc.length ? kc[0] + " = " + F(r[si][srcs[si].table.cols.findIndex(function (c) { return c.name === k[tix[si]]; })]) : "";
+        step({ clause: cj, k: k, hl: h, x: (i === 0 ? "**" + (j.kind === "left" ? "LEFT JOIN" : "JOIN") + " … ON**: Die Datenbank sucht zu jeder Zeile aus **" + tix[0] + "** die passende Zeile in **" + tix[si] + "**. " : "") + "Paar " + (i + 1) + ": " + (kv ? "Beide haben " + code(kv) + ", also passen sie zusammen." : "Die Bedingung im ON ist erfüllt.") });
+      });
+      var h = hlOf(pairs, si), d = dimOf(h, si), parts = [];
+      parts.push("Insgesamt entstehen **" + j.rows.length + " verbundene Zeile" + (j.rows.length === 1 ? "" : "n") + "**.");
+      var miss = (d[tix[si]] || []).length;
+      if (miss) parts.push(miss + " Zeile" + (miss === 1 ? "" : "n") + " aus **" + tix[si] + "** " + (miss === 1 ? "hat" : "haben") + " keinen Partner und " + (miss === 1 ? "fällt" : "fallen") + " weg (grau).");
+      if (j.kind === "left" && lone.length) parts.push(lone.length + " Zeile" + (lone.length === 1 ? "" : "n") + " links ohne Partner " + (lone.length === 1 ? "bleibt" : "bleiben") + " beim LEFT JOIN trotzdem, rechts steht dann NULL.");
+      else { var lm = (d[tix[0]] || []).length; if (lm && j.kind !== "left") parts.push(lm + " Zeile" + (lm === 1 ? "" : "n") + " aus **" + tix[0] + "** ohne Partner " + (lm === 1 ? "fällt" : "fallen") + " beim INNER JOIN weg."); }
+      if (j.kind === "left") { var hh = hlOf(j.rows, si); d = dimOf(hh, si); h = hh; }
+      step({ clause: cj, k: k, hl: h, dim: d, x: parts.join(" ") });
+      rows = j.rows;
+    });
+    var w = tr.filter(function (x) { return x.ph === "where"; })[0];
+    if (w) {
+      var hw = hlOf(w.after), dw = {};
+      var dropped = w.before.filter(function (r) { return w.after.indexOf(r) < 0; });
+      dropped.forEach(function (r) { var i = ri(0, r); if (i >= 0 && (hw[tix[0]] || []).indexOf(i) < 0) { (dw[tix[0]] = dw[tix[0]] || []).push(i); } });
+      step({ clause: clause("WHERE"), hl: hw, dim: dw, x: "**WHERE**: Die Datenbank prüft jede Zeile. **" + w.after.length + " von " + w.before.length + "** erfüllen die Bedingung " + code(clause("WHERE").replace(/^WHERE\s+/i, "")) + ". Die grauen Zeilen fallen weg." });
+      rows = w.after;
+    }
+    var g = tr.filter(function (x) { return x.ph === "group"; })[0], o = tr.filter(function (x) { return x.ph === "out"; })[0];
+    var res = t.res, outRows = o ? o.out : [];
+    if (g) {
+      var hv = cl.some(function (c) { return c.kw === "HAVING"; });
+      if (!g.by) {
+        step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: [0], x: "**Zusammenfassen**: Alle " + rows.length + " Zeilen werden zu **einer** Ergebniszeile. Die Funktion im SELECT rechnet über alle: " + code(res.columns.join(", ") + " = " + (res.rows[0] || []).map(F).join(", ")) + "." });
+      } else {
+        var shown = [], gs = g.groups;
+        gs.slice(0, 4).forEach(function (grp, gi) {
+          var oi = -1; outRows.forEach(function (x, i) { if (x.ctx.group === grp) oi = i; });
+          if (oi >= 0) shown.push(outRows[oi]);
+          var vals = oi >= 0 ? outRows[oi].vals.map(F).join(" | ") : "";
+          step({ clause: clause("GROUP BY"), hl: hlOf(grp), rows: rowsOf(shown), neu: oi >= 0 ? [shown.length - 1] : [],
+            x: (gi === 0 ? "**GROUP BY**: Zeilen mit gleichem Wert in " + code(clause("GROUP BY").replace(/^GROUP\s+BY\s+/i, "")) + " bilden eine Gruppe. " : "") + "Gruppe " + (gi + 1) + " von " + gs.length + ": " + grp.length + " Zeile" + (grp.length === 1 ? "" : "n") + (oi >= 0 ? " werden zu einer Ergebniszeile: " + code(vals) + "." : (hv ? " erfüllen das HAVING nicht und fallen weg." : ".")) });
+        });
+        if (gs.length > 4) step({ clause: clause("GROUP BY"), rows: rowsOf(outRows), neu: outRows.map(function (_, i) { return i; }).slice(shown.length), x: "Genauso mit den übrigen " + (gs.length - 4) + " Gruppen: Aus " + rows.length + " Zeilen werden " + outRows.length + " Ergebniszeilen." + (hv ? " Das HAVING hat Gruppen aussortiert." : "") });
+        else if (hv) step({ clause: clause("HAVING"), rows: rowsOf(outRows), x: "**HAVING** prüft die fertigen Gruppen: " + outRows.length + " von " + gs.length + " Gruppen bleiben übrig." });
+      }
+    } else if (o) {
+      step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: outRows.map(function (_, i) { return i; }), x: "**SELECT** wählt aus jeder Zeile die Spalten " + code(res.columns.join(", ")) + " aus. Das Ergebnis hat " + outRows.length + " Zeile" + (outRows.length === 1 ? "" : "n") + "." });
+    }
+    tr.forEach(function (x) {
+      if (x.ph === "distinct") step({ clause: clause("SELECT"), rows: rowsOf(x.out), x: "**DISTINCT** streicht doppelte Zeilen. Übrig bleiben " + x.out.length + "." });
+      if (x.ph === "order") step({ clause: clause("ORDER BY"), rows: rowsOf(x.out), x: "**ORDER BY** sortiert das Ergebnis nach " + code(clause("ORDER BY").replace(/^ORDER\s+BY\s+/i, "")) + (/\bDESC\b/i.test(clause("ORDER BY")) ? ", DESC heißt absteigend (größter Wert zuerst)." : ", ohne DESC aufsteigend (kleinster Wert zuerst).") });
+      if (x.ph === "limit") step({ clause: clause("LIMIT"), rows: rowsOf(x.out), x: "**LIMIT** behält nur die ersten " + x.out.length + " Zeilen." });
+    });
+    var last = steps[steps.length - 1]; last.x += " **Fertig.**";
+    steps.forEach(function (s) { if (!s.rows) s.rows = []; });
+    return { t: "anim", kind: "sql", title: "Ihre Abfrage Schritt für Schritt", sql: src.trim(), tables: tabs, result: { cols: res.columns, rows: [] }, steps: steps, live: true };
+  }
+  ACT.sqlstep = function (el) {
+    var item = el.closest(".item"), box = item.querySelector(".sqlstep");
+    if (box.innerHTML) { box.innerHTML = ""; el.setAttribute("aria-expanded", "false"); return; }
+    var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);
+    var it = (t.items || []).filter(function (x) { return x.id === k.split(".")[1]; })[0];
+    var a = sqlStepAnim(dbFor(id, t, it), item.querySelector("textarea").value);
+    box.innerHTML = a ? animFigure(id, a) : '<div class="sqlok">Schritt für Schritt geht nur bei einer einzelnen SELECT-Abfrage mit FROM, die ohne Fehler läuft.</div>';
+    el.setAttribute("aria-expanded", "true");
+  };
   ACT.sqlrun = function (el) {
     var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);
     var it = (t.items || []).filter(function (x) { return x.id === k.split(".")[1]; })[0], item = el.closest(".item");
     var src = item.querySelector("textarea").value;
     item.querySelector(".sqlout").innerHTML = runSqlHtml(dbFor(id, t, it), src);
+    var sb = item.querySelector(".sqlstep"); if (sb) sb.innerHTML = "";
   };
 
   /* ==========================================================
@@ -2192,7 +2389,7 @@
     var steps = ablauf(id, sh), total = steps.reduce(function (s, x) { return s + x.m; }, 0);
     return '<div class="timeline">' + steps.map(function (s, i) {
       return '<a class="tl-' + (i % 7) + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-ph="' + s.k + '" style="flex:' + s.m + '">' + esc(s.l) + "<small>" + s.m + " Min.</small></a>"; }).join("") +
-      '</div><div class="timeline-note">' + (D45() ? "Einzelstunde" : "Doppelstunde") + ": " + total + " Minuten. Ihr Aufgabenpfad heute: ca. " + pathMinutes(id, sh) + " Min.</div>";
+      '</div><div class="timeline-note">' + (D45() ? "Einzelstunde" : "Doppelstunde") + ": " + total + " Minuten" + (D45() ? "" : " Inhalt (dazu etwa 15 Minuten für die Laptops)") + ". Ihr Aufgabenpfad heute: ca. " + pathMinutes(id, sh) + " Min.</div>";
   }
 
   /* ---------- Kopfzeile ---------- */
@@ -2469,7 +2666,7 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1);
       h += '<h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + " " + pid(sid) + "</h3>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
       } else h += renderBlocks(id, sec.blocks);
@@ -3230,8 +3427,23 @@
   }
 
   /* ---------- Version 4: Pflichtaufgaben nach Zeitbudget (Komplexität senken) ---------- */
+  // 21.12.2026: In der Einzelstunde auf Basis-Niveau ist bei einigen Kernaufgaben ein Teil schon vorgegeben (kurz45),
+  // damit davor eine leichte Einstiegsaufgabe passt. Wechselt der Modus, gilt wieder die volle Fassung.
+  function applyKurz45(A) {
+    var on = D45() && S.p.n === 1;
+    A.forEach(function (t) {
+      if (!t.kurz45) return;
+      if (t.min0 === undefined) t.min0 = t.min;
+      t.min = on ? t.kurz45.min : t.min0;
+      var it = (t.items || []).filter(function (x) { return x.type === "code"; })[0]; if (!it) return;
+      if (it.starter0 === undefined) it.starter0 = it.starter || "";
+      it.starter = on ? t.kurz45.starter : it.starter0;
+      t.kurz = on;
+    });
+  }
   function taskPlan(sh) {
     var n = S.p.n, u = S.p.u, id = sh._id, pr = dk(id).praes, A = sh.aufgaben || [];
+    applyKurz45(A);
     var budget = Math.round((D45() ? 17 : mins(id, sh, "A")) * (u === 1 ? 0.75 : 0.85));
     var pf = [], bonus = [], warm = [], later = [], used = 0;
     var main = A.filter(function (t) { return t.tier !== "zusatz" && !(u === 1 && t.core === false && t.id !== pr); });
@@ -3258,7 +3470,10 @@
       if (D45() && prio.indexOf(tr) >= 0) { later.push(t); return; }
       bonus.push(t);
     });
-    return { pflicht: pf, bonus: bonus, warm: warm, later: later };
+    // 21.12.2026: Optionale Aufgaben aufsteigend nach Schwierigkeit (Basis, Standard, Experte, Zusatz)
+    var RANK = { basis: 0, standard: 1, experte: 2, zusatz: 3 };
+    function asc(l) { return l.map(function (t, i) { return [t, i]; }).sort(function (x, y) { return (RANK[x[0].tier || "basis"] - RANK[y[0].tier || "basis"]) || x[1] - y[1]; }).map(function (x) { return x[0]; }); }
+    return { pflicht: pf, bonus: asc(bonus), warm: warm, later: asc(later) };
   }
 
   /* ---------- Version 4: „Rechtschreibprüfung“ für Java und Übersetzer für BlueJ-Fehlermeldungen ---------- */
@@ -3516,7 +3731,7 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1), open = memOpen(id, "I" + (i + 1), i === 0);
       h += '<details class="sec" data-mem="I' + (i + 1) + '"' + (open ? " open" : "") + '><summary><h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + "</h3>" + secBadges(sec, id) + pid(sid) + "</summary>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
       } else h += renderBlocks(id, sec.blocks);
@@ -3665,9 +3880,11 @@
   /* ---------- Zeitansatz: erste Doppelstunde einer Reihe mit 15 Minuten Einstieg (Gesamthandlung gemeinsam lesen) ---------- */
   function isReiheStart(id) { var st = P ? stepOf(id) : null; return !!(st && st.k === 1); }
   function ablauf(id, sh) {
-    var T = { K: { 90: [8, 10, 17, 35, 10, 5, 5], 45: [4, 5, 8, 17, 5, 3, 3] }, A: { 90: [5, 5, 10, 50, 10, 5, 5], 45: [3, 4, 5, 23, 5, 3, 2] } };
+    // 21.12.2026: Doppelstunde = 75 Minuten Inhalt (Laptops holen, starten, einräumen kosten real etwa 15 Minuten);
+    // das Anknüpfen ist optional und zählt nicht mit (0). Einzelstunde = 45 Minuten als Mindestumfang des Themas, ohne Rüstzeit.
+    var T = { K: { 90: [8, 0, 15, 39, 7, 3, 3], 45: [9, 0, 8, 17, 5, 3, 3] }, A: { 90: [5, 0, 10, 45, 7, 4, 4], 45: [5, 0, 5, 24, 5, 3, 3] } };
     var kind = sheetKind(id), m = T[kind][S.p.d].slice(), d = dk(id);
-    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 5, 15, 35, 10, 5, 5] : [8, 2, 6, 17, 5, 4, 3];
+    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 0, 13, 34, 7, 3, 3] : [12, 0, 5, 17, 5, 3, 3];
     var keys = ["S", "E", "I", "A", "V", "K", "R"];
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
@@ -4066,8 +4283,8 @@
     var pw = d.pw, a = SB(id).a, st = pwState(id), T = teacher(), kurz = D45();
     var h = '<div class="pw" id="' + id + '-S-PW" data-sig="' + pwSig(st) + '">';
     h += '<div class="pw-q" id="' + id + '-S-P"><span class="pb-k">Problem</span>' + fmt(tri(d.frage)) + " " + pid(id + "-S-P") + "</div>";
-    h += '<p class="pw-intro">' + ES((kurz ? "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
-      (kurz ? "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
+    h += '<p class="pw-intro">' + ES("Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
+      "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
     h += '<ol class="pw-steps">';
     // 1 Stolpern
     var s1 = "";
@@ -4099,8 +4316,8 @@
     s3 += '</div><div class="pw-row"><button class="chip' + (a["W.wahl"] === -1 ? " on" : "") + '" data-act="pwwahl" data-v="-1">Meine Idee ist ganz anders</button></div>';
     if (a["W.haken"] != null) s3 += '<div class="item"><div class="q">Der Haken bei Idee ' + LET[a["W.haken"]] + ":</div><textarea class=\"ans\" data-k=\"W.hakentxt\" placeholder=\"Das Problem dabei ist, dass …\" style=\"min-height:46px\">" + esc(a["W.hakentxt"] || "") + "</textarea></div>";
     h += pwStep(3, "Vergleichen", pwT("allein", 1), st.s3 ? "done" : (st.s2 || T ? "now" : "lock"), s3, "Halten Sie zuerst Ihre eigene Idee fest (Schritt 2).");
-    // 4 Zu zweit (nur Doppelstunde)
-    if (!kurz) {
+    // 4 Zu zweit (seit 21.12. auch in der Einzelstunde)
+    {
       var s4 = '<div class="pw-sq">' + ES("Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee. Das darf auch eine eigene sein. Schreiben Sie einen Grund auf.", "Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee – das darf auch eine eigene sein – und auf einen Grund.") + '</div><div class="pw-row">' +
         pw.ideen.map(function (o, i) { return '<button class="chip' + (a["W.partner"] === i ? " on" : "") + '" data-act="pwpartner" data-v="' + i + '">Idee ' + LET[i] + "</button>"; }).join("") +
         '<button class="chip' + (a["W.partner"] === -1 ? " on" : "") + '" data-act="pwpartner" data-v="-1">eine eigene Idee</button></div>' +
@@ -4114,7 +4331,7 @@
         return "<li" + (i === pw.passt ? ' class="passt"' : "") + "><b>Idee " + LET[i] + ":</b> " + fmt(tri(o.k)) + "</li>"; }).join("") + "</ul></details>";
     }
     if (T) s5 += '<div class="pw-row"><button class="btn" data-act="pwplenum">📺 Plenum auf dem LFD zeigen</button></div>' + (d.ideen ? '<details class="teacher-sol"><summary class="tt">Erwartbare Ideen der Lernenden</summary><ul>' + d.ideen.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></details>" : "");
-    h += pwStep(kurz ? 4 : 5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
+    h += pwStep(5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
     h += "</ol>";
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
     if (st.offen) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
@@ -4524,6 +4741,7 @@
       h += vhBadge(id, t);
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
+      if (t.kurz) h += '<span class="meta" title="In der Einzelstunde ist ein Teil des Codes schon vorgegeben. Sie ergänzen die markierten Stellen.">✂️ gekürzte Fassung</span>';
       if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
       if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";

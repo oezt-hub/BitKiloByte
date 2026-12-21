@@ -2074,3 +2074,25 @@ figure.anim { margin: 14px 0; border: 2px solid var(--schritt); border-radius: v
 @media print { .anim .an-ctl, .anim .an-text { display: none; } }
 .anim .an-file .tok-k, .anim .an-q .tok-k { color: #ff9ac1; } .anim .an-file .tok-t, .anim .an-q .tok-t { color: #7cc7ff; }
 .anim .an-file .tok-s, .anim .an-q .tok-s { color: #ffd479; } .anim .an-file .tok-n, .anim .an-q .tok-n { color: #c9bbff; } .anim .an-file .tok-c, .anim .an-q .tok-c { color: #a9b3c1; }
+
+/* ---------- Java-Labor: Schritt-Modus wie die Schritt-Animationen (21.12.) ---------- */
+.jl-mk.cur { background: #fff1d6; box-shadow: inset 4px 0 0 #e8590c, 0 0 0 1px #f5b14c; transition: top .3s ease; }
+.jl-cap { background: #fff4e6; border-left: 4px solid #e8590c; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 13.5px; line-height: 1.45; }
+.jl-cap p { margin: 0 0 4px; }
+.jl-cap p:last-child { margin-bottom: 0; }
+.jl-cap code { font-size: 12px; background: #fff; padding: 0 3px; border-radius: 3px; }
+.jl-cap .jl-nx { color: #5c3b12; font-size: 12.5px; }
+.jl-mem .jl-ob { display: block; border: 1.5px solid #adb5bd; border-radius: 6px; margin: 4px 0 6px; background: #fff; font: 12px var(--mono); }
+.jl-mem .jl-ob.on { border-color: #e8590c; box-shadow: 0 0 0 2px #ffd8a8; }
+.jl-mem .jl-obh { padding: 3px 7px; border-bottom: 1px solid #dee2e6; font-weight: 700; }
+.jl-mem .jl-obf { padding: 3px 7px; }
+.jl-mem .jl-obf .neu { background: #ffe8a3; border-radius: 3px; animation: jlNeu 1.2s ease; }
+@keyframes jlNeu { from { background: #ffc45c; } to { background: #ffe8a3; } }
+@media (prefers-reduced-motion: reduce) { .jl-mk.cur { transition: none; } .jl-mem .jl-obf .neu { animation: none; } }
+.anim .an-clause { margin: 8px 0 4px; padding: 5px 9px; background: #fff4e6; border-left: 4px solid #e8590c; border-radius: 6px; font-size: 13px; }
+.anim .an-clause span { font-weight: 700; color: #5c3b12; }
+.anim .an-clause code { background: none; color: #1f2937; font: 13px var(--mono); }
+.anim .an-clause code [class^="tok-"] { color: inherit; }
+.sqlstep:empty { display: none; }
+.sqlstep { margin-top: 10px; }
+.sqlstep .an-q { white-space: pre-wrap; word-break: break-word; }

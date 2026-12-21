@@ -513,6 +513,10 @@ window.CONTENT["12.1-E13"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    // Ergänzen: Attribut für den Lieferanten\n\n    // Ergänzen: vierter Parameter für den Lieferanten\n    public Artikel(int artikelnr, String bezeichnung, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        // Ergänzen: den Lieferanten speichern\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public String getBezeichnung()\n    {\n        return bezeichnung;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public boolean istKnapp()\n    {\n        return bestand < 5;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n\n    public void anzeigen()\n    {\n        // Ergänzen: am Ende die Firma des Lieferanten anhängen\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück\");\n    }\n}"
+   },
    "x": {
     "e": "Die Klasse `Lieferant` ist fertig. Sie steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach erzeugt einen Lieferanten und einen Artikel und ruft `anzeigen()` auf.",
     "s": "Die fertige Klasse `Lieferant` aus der Information steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. **🔍 Code prüfen** erzeugt den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück und ruft `anzeigen()` am Artikel auf.",
