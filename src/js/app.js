@@ -2111,7 +2111,7 @@
     m.innerHTML = '<div class="plan" id="planbox"></div>';
     m.addEventListener("click", function (e) { if (e.target === m) closeOverlays(); });
     document.body.appendChild(m); document.body.classList.add("noscroll");
-    drawPlan();
+    planState.top = true; drawPlan();
   }
   function drawPlan() {
     var box = document.getElementById("planbox"); if (!box) return;
@@ -2149,7 +2149,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function seqRow(id, k, n, hsw) {
     var meta = sheetMeta(id), sc = P.schritte[id] || {}, w = weeksOf(id), fw = w.length ? Math.min.apply(null, w) : null;
@@ -3057,7 +3058,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function sheetsInWeek(sw) { return allSheets().filter(function (id) { return weeksOf(id).indexOf(sw) >= 0; }); }
   function yearTable() {
@@ -3292,7 +3294,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function vhReihe(r) { // Verteilung der Phasen über die Doppelstunden der Reihe
     var ds = reiheDS(r).planned; if (!ds.length) return "";
