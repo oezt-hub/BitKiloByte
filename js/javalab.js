@@ -63,7 +63,7 @@
         (this.o.bench !== false ? '<button class="btn small" data-jl="bench" title="Objekte erzeugen und Methoden aufrufen wie in BlueJ">🧪 Objekt-Werkbank</button>' : "") +
         '<span class="jl-sp"></span><span class="jl-status" aria-live="polite"></span></div>';
       h += '<div class="jl-tabrow"><div class="jl-tabs">' + tabsHtml + '</div><span class="jl-vw" role="group" aria-label="Ansicht" hidden><button data-jl="vw" data-v="b" title="Das Programm als Blöcke">🧩 Blöcke</button><button data-jl="vw" data-v="c" title="Das Programm als Java-Code">⌨️ Code</button></span></div>';
-      h += '<div class="jl-main"><div class="jl-left"><div class="jl-ed"><div class="jl-gut"><div class="jl-gin"></div></div><div class="jl-area"><div class="jl-hlw"><pre class="jl-hl"></pre></div><div class="jl-marks"></div><textarea class="jl-ta" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"' + (f.ro ? " readonly" : "") + "></textarea></div></div>" +
+      h += '<div class="jl-main"><div class="jl-left"><div class="jl-ed"><div class="jl-gut"><div class="jl-gin"></div></div><div class="jl-area"><div class="jl-hlw"><pre class="jl-hl"></pre></div><div class="jl-marks"></div><textarea class="jl-ta" aria-label="Java-Code" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"' + (f.ro ? " readonly" : "") + "></textarea></div></div>" +
         '<div class="jl-bks" style="display:none"></div><div class="jl-msg" hidden></div></div><div class="jl-side" hidden></div></div>' +
         '<div class="jl-term"' + (this.o.termLazy ? " hidden" : "") + '><div class="jl-th"><b>Terminal</b><span class="jl-sp"></span><button class="jl-clr" data-jl="clear" title="Terminal leeren">leeren</button></div><pre class="jl-out"></pre>' +
         '<div class="jl-inrow" hidden><span>⌨️ Eingabe:</span><input class="jl-in" autocomplete="off" spellcheck="false" placeholder="tippen und Enter drücken"><button class="btn small" data-jl="send">⏎</button></div></div>' +
@@ -315,7 +315,8 @@
       var shown = this.showFile(pos.file);
       this.setMark(pos.file, pos.line, "err", e.de || e.msg.split("\n")[0]); if (shown) this.scrollTo(pos.line);
       var more = r.errors.slice(1, 6).map(function (x) { var p = self.mapLine(x.file, x.line); return "<li>" + esc(p.file) + ", Zeile " + p.line + ": <code>" + esc(x.msg.split("\n")[0]) + "</code> – " + esc(x.de) + "</li>"; }).join("");
-      this.msg('<div class="jl-e1"><b>❌ Fehler beim Übersetzen</b> · ' + esc(pos.file) + ", Zeile " + pos.line + '</div><pre class="jl-jmsg">' + esc(e.msg) + "</pre>" + (e.de ? '<div class="jl-de">💡 ' + esc(e.de) + "</div>" : "") +
+      // Version 13: zuerst die deutsche Erklärung, dann die Meldung von Java (in der vereinfachten Sprache zugeklappt)
+      this.msg('<div class="jl-e1"><b>❌ Fehler beim Übersetzen</b> · ' + esc(pos.file) + ", Zeile " + pos.line + "</div>" + (e.de ? '<div class="jl-de">💡 ' + esc(e.de) + "</div>" : "") + jmsg13(e.msg, !e.de) +
         (more ? '<details class="jl-more"><summary>Weitere Meldungen (' + (r.errors.length - 1) + ")</summary><ul>" + more + "</ul></details>" : ""), "bad");
       this.status("Übersetzen fehlgeschlagen");
     },
@@ -418,7 +419,7 @@
         this.out(run.text + "\n", "err");
         var pos = this.mapLine(run.errFile, run.errLine);
         if (pos.line) { this.showFile(pos.file); this.setMark(pos.file, pos.line, "err", run.hint || "Hier bricht das Programm mit einer Ausnahme ab."); this.scrollTo(pos.line); }
-        this.msg('<b>❌ Ausnahme beim Ausführen</b>' + (pos.line ? " in " + esc(pos.file) + ", Zeile " + pos.line : "") + ':<pre class="jl-jmsg">' + esc(run.text.split("\n")[0].replace(/^Exception in thread "[^"]*" /, "")) + "</pre>" + (run.hint ? '<div class="jl-de">💡 ' + esc(run.hint) + "</div>" : ""), "bad");
+        this.msg('<b>❌ Ausnahme beim Ausführen</b>' + (pos.line ? " in " + esc(pos.file) + ", Zeile " + pos.line : "") + (run.hint ? '<div class="jl-de">💡 ' + esc(run.hint) + "</div>" : "") + jmsg13(run.text.split("\n")[0].replace(/^Exception in thread "[^"]*" /, ""), !run.hint), "bad");
         this.finish(null);
       }
     },
@@ -664,6 +665,12 @@
       loop();
     }
   };
+  // Meldung von Java (englisch): offen, wenn es keine deutsche Erklärung gibt; in der vereinfachten Sprache sonst zugeklappt
+  function jmsg13(msg, offen) {
+    var pre = '<pre class="jl-jmsg">' + esc(msg) + "</pre>";
+    if (offen || !(window.JLAB && window.JLAB.einfach)) return '<div class="jl-jk">Meldung von Java:</div>' + pre;
+    return '<details class="jl-orig"><summary>Meldung von Java (englisch)</summary>' + pre + "</details>";
+  }
   function removeMethod(code, name) {
     var re = new RegExp("(\\n[ \\t]*(?:(?:public|private|protected|static|final)\\s+)*[\\w<>\\[\\],]+\\s+" + name + "\\s*\\([^)]*\\)\\s*(?:throws[^{]*)?\\{)"), m = re.exec(code);
     if (!m) return code;

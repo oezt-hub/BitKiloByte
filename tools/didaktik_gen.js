@@ -1977,7 +1977,7 @@ window.DIDAKTIK_G = {
     "Ein Datenbankentwurf ist gut, wenn jede Angabe genau einmal gespeichert ist (redundanzfrei) und die Tabellen über Schlüssel widerspruchsfrei verbunden sind (konsistent)."
    ],
    "praes": {
-    "1": "A3",
+    "1": "A2",
     "2": "A4",
     "3": "A6"
    }

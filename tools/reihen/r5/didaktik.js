@@ -104,7 +104,7 @@ module.exports = function (H, D) {
     ideen: ["in den Schritten der Reihe vorgehen", "mit der Checkliste prüfen"],
     fehler: { x: "Ein Entwurf:", code: "kurs (kursnr, titel, beginn, tage, raumnr, teilnehmernr)", q: "Was stimmt nicht?", a: "Teilnehmer – Kurs ist n:m. Mit teilnehmernr in kurs kann ein Kurs nur einen Teilnehmer haben. Die Buchungen brauchen eine eigene Tabelle buchung (↑kursnr, ↑teilnehmernr, gebucht_am)." },
     kern: ["Ein guter Entwurf speichert jede Angabe einmal.", "Ein Datenbankentwurf ist gut, wenn jede Angabe genau einmal gespeichert ist (redundanzfrei) und die Tabellen über Schlüssel widerspruchsfrei verbunden sind (konsistent)."],
-    praes: { 1: "A3", 2: "A4", 3: "A6" }
+    praes: { 1: "A2", 2: "A4", 3: "A6" } // Version 13 (Befund 1): Basis präsentiert eine Basis-Aufgabe (vorher A3, Standard)
   };
   return { haupt: haupt, blatt: blatt };
 };

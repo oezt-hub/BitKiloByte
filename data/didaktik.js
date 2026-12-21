@@ -899,7 +899,11 @@ window.DIDAKTIK = {
     "Jede Angabe wird ein Attribut aus Sichtbarkeit, Datentyp und Name: `private int nummer`, `private String kunde`, `private double netto`, `private boolean bezahlt`.",
     "Attribute werden mit Sichtbarkeit, Datentyp und Bezeichner deklariert; der Datentyp legt Wertebereich und zulässige Operationen fest."
    ],
-   "praes": "A5",
+   "praes": {
+    "1": "A3",
+    "2": "A5",
+    "3": "A5"
+   },
    "material": [
     {
      "typ": "notiz",
@@ -1019,7 +1023,11 @@ window.DIDAKTIK = {
     "Ein Programm startet in der main-Methode. `println` gibt aus: Text in Anführungszeichen, Variablen ohne. Den Bruttobetrag rechnet das Programm selbst: `netto * 1.19`.",
     "Die main-Methode ist der Einstiegspunkt; Ausgaben erfolgen über System.out.println, Berechnungen über Variablen und Ausdrücke, deren Auswertungsreihenfolge Klammern steuern."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "material": [
     {
      "typ": "terminal",
@@ -1134,7 +1142,11 @@ window.DIDAKTIK = {
     "Eingaben laufen nach dem EVA-Prinzip. Der Scanner braucht import, ein Scanner-Objekt und die passende Methode: nextInt, nextDouble oder nextLine.",
     "Benutzereingaben werden zur Laufzeit über ein Scanner-Objekt auf System.in eingelesen; die Methode richtet sich nach dem Datentyp (nextInt, nextDouble, nextLine)."
    ],
-   "praes": "A5",
+   "praes": {
+    "1": "A3",
+    "2": "A5",
+    "3": "A5"
+   },
    "material": [
     {
      "typ": "mail",
@@ -1261,7 +1273,11 @@ window.DIDAKTIK = {
     "Der Konstruktor heißt wie die Klasse, hat keinen Rückgabetyp und setzt die Attribute. `new Rechnung(…)` erzeugt ein Objekt; `this.netto` meint das Attribut des Objekts.",
     "Ein parametrisierter Konstruktor initialisiert den Zustand eines Objekts bei der Instanziierung mit new; this referenziert das aktuelle Objekt."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "material": [
     {
      "typ": "tabelle",
@@ -2393,7 +2409,11 @@ window.DIDAKTIK = {
     "Ein Programm ist fertig, wenn es alle Anforderungen erfüllt – auch an den Grenzen – und man den Code erklären kann.",
     "Bei der Abnahme wird das Produkt gegen die vereinbarten Anforderungen geprüft, besonders an den Grenzwerten; Verzweigungen und Schleifen werden fachgerecht erklärt."
    ],
-   "praes": "A4",
+   "praes": {
+    "1": "A2",
+    "2": "A4",
+    "3": "A4"
+   },
    "material": [
     {
      "typ": "mail",
@@ -2958,7 +2978,11 @@ window.DIDAKTIK = {
     "Die Lagerverwaltung verwaltet Artikel mit ihren Lieferanten.",
     "Die Lagerverwaltung verbindet Artikel über Assoziationen mit ihren Lieferanten und verwaltet sie in einer ArrayList mit Summe, Suche und Filter."
    ],
-   "praes": "A2",
+   "praes": {
+    "1": "A3",
+    "2": "A2",
+    "3": "A2"
+   },
    "material": [
     {
      "typ": "mail",
@@ -3008,7 +3032,11 @@ window.DIDAKTIK = {
     "Ein Sequenzdiagramm zeigt den Ablauf zwischen Objekten.",
     "Ein Sequenzdiagramm zeigt Objekte mit Lebenslinien und ihre Methodenaufrufe und Rückgaben in zeitlicher Reihenfolge."
    ],
-   "praes": "A3",
+   "praes": {
+    "1": "A1",
+    "2": "A3",
+    "3": "A3"
+   },
    "erkunden": [
     "Welche Objekte machen bei auslagern(2001, 5) mit?",
     "Welche Objekte sind beteiligt, und welche Methoden rufen sie nacheinander auf?"
@@ -3122,7 +3150,11 @@ window.DIDAKTIK = {
     "Gemeinsame Attribute und Methoden stehen in der Oberklasse; Unterklassen erben sie mit `extends` und ergänzen ihr Besonderes. `super(…)` ruft zuerst den Oberklassenkonstruktor auf.",
     "Generalisierung bündelt Gemeinsamkeiten in der Oberklasse; Unterklassen erben und spezialisieren („ist-ein“-Beziehung)."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "erkunden": [
     "Markieren Sie im Material: Was ist in beiden Klassen gleich?",
     "Welche Zeilen sind in beiden Klassen gleich, welche verschieden?",
@@ -3237,7 +3269,11 @@ window.DIDAKTIK = {
     "Unterklassen überschreiben geerbte Methoden mit gleichem Kopf. Eine abstrakte Methode zwingt jede Unterklasse dazu. Beim Aufruf entscheidet das Objekt, welche Version läuft (Polymorphie).",
     "Überschreiben und abstrakte Methoden ermöglichen Polymorphie: Die Implementierung wird zur Laufzeit anhand der Objektklasse gewählt."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "erkunden": [
     "Wie viel zahlt jeder Kunde für die Schulung für 680 Euro?",
     "Welche Preise ergeben sich für die Schulung über 680 € bei den drei Testkunden?",
@@ -3349,7 +3385,11 @@ window.DIDAKTIK = {
     "Ausnahmen fängt man mit try/catch ab; zusammen mit einer Schleife wird die Eingabe wiederholt, bis sie gültig ist.",
     "Ausnahmebehandlung trennt Normal- und Fehlerfall; kombiniert mit einer Wiederholungsschleife entstehen robuste Eingaberoutinen."
    ],
-   "praes": "A6",
+   "praes": {
+    "1": "A3",
+    "2": "A6",
+    "3": "A6"
+   },
    "erkunden": [
     "Lesen Sie die rote Meldung. Welches Wort darin kennen Sie?",
     "Lesen Sie die Fehlermeldung genau: Welche Ausnahme ist aufgetreten, und bei welcher Eingabe?",
@@ -3588,7 +3628,11 @@ window.DIDAKTIK = {
     "Ein Klick löst ein Ereignis aus: Java ruft beim angemeldeten ActionListener `actionPerformed(e)` auf, und `e.getSource()` verrät, welche Schaltfläche es war. Das Programm wartet und reagiert – die Reihenfolge bestimmt die Person am Bildschirm.",
     "Ereignisgesteuerte Programme registrieren Listener; die Laufzeitumgebung ruft deren Behandlungsmethoden bei jedem Ereignis auf."
    ],
-   "praes": "A5",
+   "praes": {
+    "1": "A3",
+    "2": "A5",
+    "3": "A5"
+   },
    "material": [
     {
      "typ": "notiz",
@@ -4414,7 +4458,7 @@ window.DIDAKTIK = {
     "Ein Datenbankentwurf ist gut, wenn jede Angabe genau einmal gespeichert ist (redundanzfrei) und die Tabellen über Schlüssel widerspruchsfrei verbunden sind (konsistent)."
    ],
    "praes": {
-    "1": "A3",
+    "1": "A2",
     "2": "A4",
     "3": "A6"
    },

@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.1-E02"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Aufgabe 5 vorstellen, Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."
+   "x": "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
  "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
- "stolpersteine": "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus Stunde 1 nicht gefunden – Musterlösung von A4 bereithalten.",
+ "stolpersteine": "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus E01 nicht gefunden – Musterlösung von A4 bereithalten.",
  "qa": []
 };
