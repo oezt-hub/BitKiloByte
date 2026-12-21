@@ -523,7 +523,7 @@
       for (var i = 0; i < st.length; i++) {
         if (st[i].name === "<clinit>") continue;
         run.vars(i).forEach(function (v) { add(v.v, v.name); });
-        if (st[i].self) add(st[i].self, i === st.length - 1 ? "this" : "(" + st[i].self.cls + ")");
+        if (st[i].self) add(st[i].self, i === st.length - 1 ? "this" : "(neues Objekt)");
       }
       for (var k = 0; k < objs.length; k++) J.fieldsOf(m, objs[k]).forEach(function (f) { add(f.v, names[k] + "." + f.name); });
       return { objs: objs, names: names };

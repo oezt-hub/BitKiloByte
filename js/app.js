@@ -489,6 +489,7 @@
      java: files: [{ name, code }], objs: [{ name, cls, attrs: [[name, wert], …] }]; Schritt: f (Datei), l (Zeile ab 0), o (sichtbare Objekte), a (aktives Objekt), at (hervorgehobene Attribute), out (Anzahl Ausgabezeilen), outs: [Ausgaben]
      sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
   var ANIMS = [], ANIM_T = {};
+  window.BB_ANIMS = ANIMS; // für Vorschau und Tests
   function animFigure(id, b) {
     // 21.12.2026: automatisch erzeugte Animationen (Java: Beispielprogramm wird Schritt für Schritt ausgeführt; SQL: Abfrage auf der Datenbank der Lerneinheit)
     if (b.auto && !b.steps) {
