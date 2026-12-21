@@ -56,14 +56,14 @@
   /* ---------- Befund 3: Blöcke für Aufgaben, deren Vorgabe die ganze Klasse ist (z. B. 12.1-E22 Aufgabe 3 und 5) ----------
      Bisher entstanden die Blöcke nur aus der Musterlösung (einzelne Methoden). Die Vorgabe im Code-Fenster ist aber die ganze
      Klasse – sie ließ sich nicht als Blöcke darstellen, und die Blockansicht meldete „von Hand geändert“, obwohl niemand etwas
-     geändert hatte. Jetzt entstehen die Blöcke aus Vorgabe + Lösung (Methoden an ihrer Stelle). */
+     geändert hatte. Jetzt entstehen die Blöcke aus Vorgabe + Lösung (Methoden an ihrer Stelle). Lässt sich die ganze Klasse
+     nicht als Blöcke bauen (z. B. Fenster mit Swing in E22), gibt es für diese Aufgabe nur die Code-Ansicht – ohne Fehlwarnung. */
   function cwPrefillStarter(id, t, it, k, a) {
     var st = String(it.starter || ""), sol = jbSolution(t, it);
-    if (!JB_OK || !sol || !jlIsFull(st.trim()) || !jlIsMethods(sol.trim())) return null;
+    if (!sol || !jlIsFull(st.trim()) || !jlIsMethods(sol.trim())) return null;
     var host = (/\bclass\s+(\w+)/.exec(st) || [])[1], msrc = JLAB.replaceInPlace ? JLAB.replaceInPlace(st, sol) : JLAB.mergeInto(st, sol), model = null;
-    try { model = JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }); } catch (e) { model = null; }
-    if (!model) return null;
-    var bstart = st; JLAB.methodNames(sol).forEach(function (nm) { bstart = JLAB.removeMethod(bstart, nm); });
+    try { model = JB_OK ? JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
+    var bstart = st; if (model) JLAB.methodNames(sol).forEach(function (nm) { bstart = JLAB.removeMethod(bstart, nm); });
     return { host: host, code: a || st, fresh: st, bstart: bstart, model: model, msrc: msrc };
   }
 
@@ -91,7 +91,7 @@
      Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */
   function dd13(id) {
     document.querySelectorAll(".dd-zone:not([data-kb13])").forEach(function (z) {
-      z.setAttribute("data-kb13", "1"); z.setAttribute("tabindex", "0"); z.setAttribute("role", "button");
+      z.setAttribute("data-kb13", "1"); z.setAttribute("tabindex", "0"); z.setAttribute("role", "group");
       var pool = z.classList.contains("dd-pool");
       z.setAttribute("aria-label", pool ? "Auswahl der Bausteine: Enter legt den gewählten Baustein zurück" : (z.dataset.ph ? "Ablage „" + z.dataset.ph + "“" : "Ablagefeld") + ": Enter legt den gewählten Baustein hier ab");
     });
@@ -113,6 +113,7 @@
     el.click();
     if (!had) { say13("Wählen Sie zuerst einen Baustein mit Enter."); return; }
     setTimeout(function () {
+      dd13(currentSheet()); // die Aufgabe wurde eben neu gezeichnet
       var nz = document.querySelector('.dd-zone[data-dd="' + cssq13(k) + '"][data-z="' + cssq13(z) + '"]'); if (nz) nz.focus();
       say13("Baustein abgelegt.");
     }, 0);
@@ -285,8 +286,10 @@
      Auf Bildschirmen ab 1650 Pixel Breite ist die Seite vergrößert (html { zoom }). Die Erklärung landete dort weit unter dem
      Begriff, also praktisch unsichtbar – es „passierte nichts“. Jetzt sitzt sie direkt am Begriff (bei Platzmangel darüber).
      Überfahren zeigt die Erklärung, ein Klick (oder Enter) hält sie offen; Esc, ✕ oder ein Klick daneben schließt sie. */
-  var popEl13 = null, popPin13 = false;
+  var popEl13 = null, popPin13 = false, popQuiet13 = null; // popQuiet13: gerade geschlossen – Fokus darauf öffnet nicht gleich wieder
   function showPop(el, pin) {
+    if (!pin && el === popQuiet13) return;
+    popQuiet13 = null;
     if (pop && popEl13 === el) { if (pin && !popPin13) { popPin13 = true; pop.classList.add("pinned"); } return; }
     popClose13();
     var term = el.dataset.term, txt = C.glossar[term]; if (!txt) return;
@@ -305,18 +308,23 @@
     pop = null; popEl13 = null; popPin13 = false;
   }
   function hidePop() { if (popPin13) return; popClose13(); }
-  ACT.popzu = function () { var el = popEl13; popClose13(); if (el && el.focus) el.focus(); };
+  function popZu13() { var el = popEl13; popClose13(); popQuiet13 = el; if (el && document.activeElement !== el && el.focus) el.focus(); }
+  ACT.popzu = popZu13;
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest(".term");
     if (t) { showPop(t, true); return; }
     if (popPin13 && !(e.target.closest && e.target.closest(".term-pop"))) popClose13();
   }, true);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && pop) { var el = popEl13; popClose13(); if (el && document.activeElement !== el && el.focus) el.focus(); return; }
+    if (e.key === "Escape" && pop) { popZu13(); return; }
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("term")) { e.preventDefault(); showPop(e.target, true); }
   });
   document.addEventListener("focusout", function (e) {
+    if (e.target === popQuiet13) popQuiet13 = null;
     if (popEl13 && e.target === popEl13 && !popPin13) popClose13();
+  });
+  document.addEventListener("mouseout", function (e) {
+    if (popQuiet13 && e.target === popQuiet13 && !popQuiet13.contains(e.relatedTarget)) popQuiet13 = null;
   });
 
   /* ---------- Neu A: weiche Aufklapp-Animation ----------
@@ -349,10 +357,39 @@
   });
 
   /* ---------- nach jedem Aufbau der Lerneinheit ---------- */
+  /* Zugänglichkeit (aus der Prüfung mit axe): Eingabefelder ohne Beschriftung bekommen die Frage als Namen,
+     Ausgabefelder mit Bildlaufleiste sind mit der Tastatur erreichbar */
+  function a11y13() {
+    document.querySelectorAll("main textarea:not([aria-label]):not([aria-labelledby]), main input:not([type=hidden]):not([aria-label]):not([aria-labelledby])").forEach(function (el) {
+      if (el.labels && el.labels.length) return;
+      var nm = "";
+      if (el.classList.contains("jl-ta")) nm = "Java-Code";
+      else {
+        var it = el.closest(".item"), q = it && it.querySelector(".q");
+        nm = (q ? q.textContent : "") || el.getAttribute("placeholder") || "";
+        if (!nm) { var t = el.closest(".task"), h4 = t && t.querySelector(".task-head h4"); nm = h4 ? h4.textContent : "Antwort"; }
+      }
+      el.setAttribute("aria-label", nm.replace(/\s+/g, " ").trim().slice(0, 140));
+    });
+    document.querySelectorAll(".terminal > pre:not([tabindex]), main .tbl:not([tabindex])").forEach(function (p) {
+      if (p.scrollHeight > p.clientHeight + 2 || p.scrollWidth > p.clientWidth + 2) { p.setAttribute("tabindex", "0"); if (p.classList.contains("tbl")) { p.setAttribute("role", "region"); p.setAttribute("aria-label", "Tabelle, mit den Pfeiltasten verschiebbar"); } }
+    });
+  }
   function v13After(id) {
     if (window.JLAB) JLAB.einfach = S.p.s === 1 && !teacher(); // Befund 11: Fehlermeldungen zuerst auf Deutsch
     dd13(id);
+    a11y13();
+    setTimeout(a11y13, 400); // Code-Fenster entstehen kurz nach dem Aufbau
     if (teacher()) nrTeacher13(id);
     headerHeight();
+  }
+  // Einzelne Aufgaben werden nach jeder Eingabe neu gezeichnet (rerenderTask). Damit Tastaturbedienung, Beschriftungen und
+  // die Lehrkraft-Nummern danach nicht fehlen, laufen dd13/a11y13/nrTeacher13 nach jeder Änderung im Inhalt kurz noch einmal.
+  if (typeof MutationObserver !== "undefined") {
+    var mo13 = null;
+    new MutationObserver(function () {
+      clearTimeout(mo13);
+      mo13 = setTimeout(function () { var id = currentSheet(); if (!id) return; dd13(id); a11y13(); if (teacher()) nrTeacher13(id); }, 80);
+    }).observe(app, { childList: true, subtree: true });
   }
   /* ==== v13 END ==== */

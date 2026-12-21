@@ -232,10 +232,10 @@
   function fbHtml12(id, t) {
     var n = Math.min(3, Math.max(1, +val(id, "V.fb.n") || 1)), kr = fbKrit12(praesArt12(t)), h = '<div class="fb12-cards">';
     for (var i = 1; i <= n; i++) {
-      h += '<div class="fb12-card"><div class="fb12-h">Feedback zur Präsentation' + (n > 1 || i > 1 ? " " + i : "") + '</div><div class="fb12-t" role="table">';
+      h += '<div class="fb12-card"><div class="fb12-h">Feedback zur Präsentation' + (n > 1 || i > 1 ? " " + i : "") + '</div><div class="fb12-t">';
       kr.forEach(function (c) {
         var k = "V.fb." + i + "." + c[0], v = +val(id, k) || 0;
-        h += '<div class="fb12-row" role="row"><span class="fb12-k" role="cell">' + esc(c[1]) + '</span><span class="fb12-seg" role="group" aria-label="' + esc(c[1]) + '">' + [1, 2, 3].map(function (w) { return '<button class="fb12-b fb12-' + w + '" data-act="fbset" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '">' + FBW12[w] + "</button>"; }).join("") + "</span></div>";
+        h += '<div class="fb12-row"><span class="fb12-k">' + esc(c[1]) + '</span><span class="fb12-seg" role="group" aria-label="' + esc(c[1]) + '">' + [1, 2, 3].map(function (w) { return '<button class="fb12-b fb12-' + w + '" data-act="fbset" data-k="' + k + '" data-v="' + w + '" aria-pressed="' + (v === w) + '">' + FBW12[w] + "</button>"; }).join("") + "</span></div>";
       });
       h += '</div><div class="fb12-txt"><label>Besonders gut fand ich …<textarea class="ans" data-k="V.fb.' + i + '.gut" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".gut")) + '</textarea></label><label>Ich würde noch …<textarea class="ans" data-k="V.fb.' + i + '.noch" style="min-height:40px">' + esc(val(id, "V.fb." + i + ".noch")) + "</textarea></label></div></div>";
     }
