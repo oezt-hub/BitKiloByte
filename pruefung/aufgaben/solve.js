@@ -104,11 +104,16 @@ async (arg) => {
     }
     await sleep(30);
     el = document.getElementById(sid + '-' + t.id);
-    const chkB = el.querySelector('[data-act=check]'); if (chkB) { chkB.click(); await sleep(60); }
+    // Version 14: ein Knopf „▶ Ausführen und prüfen“ (Java: .cw13-check, SQL: .sql14-btn) – so wie die Lernenden ihn sehen
+    const one = el.querySelector('.cw13-check, .sql14-btn');
+    if (one) { one.click(); for (let i = 0; i < 40 && (one.disabled || !el.querySelector('.cr14, .sqlres, .fb')); i++) await sleep(100); await sleep(150); }
+    else {
+      const chkB = el.querySelector('[data-act=check]'); if (chkB) { chkB.click(); await sleep(60); }
+      el = document.getElementById(sid + '-' + t.id);
+      const sd = el.querySelector('[data-act=selfdone]'); if (sd) { sd.click(); await sleep(60); }
+    }
     el = document.getElementById(sid + '-' + t.id);
-    const sd = el.querySelector('[data-act=selfdone]'); if (sd) { sd.click(); await sleep(60); }
-    el = document.getElementById(sid + '-' + t.id);
-    const cons = el.querySelector('.console'); 
+    const cons = el.querySelector('.cr14') || el.querySelector('.console'); 
     out.push(t.id + ' [' + t.tier + '] ' + ptsBefore + ' -> ' + ((el.querySelector('.pts') || {}).innerText || '') + ' | ' + (cons ? cons.innerText.replace(/\n/g, ' ⏎ ').slice(0, 400) : 'keine Konsole'));
   }
   // Quiz
