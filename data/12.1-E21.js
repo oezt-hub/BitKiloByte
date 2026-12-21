@@ -1001,5 +1001,30 @@ window.CONTENT["12.1-E21"] = {
   "q": "Woran erkennen Sie, dass ein Array die richtige Wahl ist?",
   "a": "Wenn viele Werte desselben Datentyps zusammengehören und ihre Anzahl beim Anlegen feststeht."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Auswertung.java",
+     "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15};\n        for (int i = 0; i <= ausgaenge.length; i++)\n        {\n            System.out.println(ausgaenge[i]);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Auswertung"
+  },
+  "right": {
+   "files": [
+    [
+     "Auswertung.java",
+     "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15};\n        for (int i = 0; i < ausgaenge.length; i++)\n        {\n            System.out.println(ausgaenge[i]);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Auswertung"
+  },
+  "max": 60
+ },
  "eigen": true
 };

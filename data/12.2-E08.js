@@ -1091,6 +1091,15 @@ window.CONTENT["12.2-E08"] = {
   "q": "Welche Regel nehmen Sie aus heute mit, bevor Sie in einer echten Datenbank UPDATE oder DELETE ausführen?",
   "a": "Erst die Bedingung prüfen – am besten vorher mit SELECT und derselben WHERE-Bedingung schauen, welche Zeilen betroffen sind."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig: Was bleibt übrig?",
+  "wrong": "DELETE FROM buchung\nWHERE kursnr = 307",
+  "right": "DELETE FROM buchung\nWHERE kursnr = 307 AND teilnehmernr = 204",
+  "show": "SELECT * FROM buchung WHERE kursnr = 307"
+ },
  "eigen": true,
  "bild": {
   "id": "IMG-12.2-E08-01",

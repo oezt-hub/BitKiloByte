@@ -226,7 +226,17 @@ window.CONTENT["12.1-E10"] = {
       }
      ],
      "main": "VersandTest",
-     "max": 40
+     "max": 40,
+     "vary": {
+      "label": "Gewicht der ersten Sendung (kg)",
+      "find": "\"Café Morgenrot\", 2.0",
+      "tpl": "\"Café Morgenrot\", {v}",
+      "values": [
+       "2.0",
+       "1.5",
+       "2.1"
+      ]
+     }
     }
    ]
   },
@@ -1089,6 +1099,38 @@ window.CONTENT["12.1-E10"] = {
  "reflexion": {
   "q": "Warum reicht es nicht, ein Programm nur mit „normalen“ Werten wie 1 kg oder 8 kg zu testen?",
   "a": "Fehler wie < statt <= zeigen sich nur genau an der Grenze. Darum testet man den Grenzwert und knapp daneben."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "VersandTest.java",
+     "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s = new Sendung(2.0);\n        System.out.println(\"2,0 kg kosten \" + s.berechneKosten() + \" Euro\");\n    }\n}"
+    ],
+    [
+     "Sendung.java",
+     "public class Sendung\n{\n    private double gewicht;\n\n    public Sendung(double gewicht)\n    {\n        this.gewicht = gewicht;\n    }\n\n    public double berechneKosten()\n    {\n        if (gewicht < 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }\n}"
+    ]
+   ],
+   "main": "VersandTest"
+  },
+  "right": {
+   "files": [
+    [
+     "VersandTest.java",
+     "public class VersandTest\n{\n    public static void main(String[] args)\n    {\n        Sendung s = new Sendung(2.0);\n        System.out.println(\"2,0 kg kosten \" + s.berechneKosten() + \" Euro\");\n    }\n}"
+    ],
+    [
+     "Sendung.java",
+     "public class Sendung\n{\n    private double gewicht;\n\n    public Sendung(double gewicht)\n    {\n        this.gewicht = gewicht;\n    }\n\n    public double berechneKosten()\n    {\n        if (gewicht <= 2)\n        {\n            return 4.5;\n        }\n        else\n        {\n            return 7.5;\n        }\n    }\n}"
+    ]
+   ],
+   "main": "VersandTest"
+  }
  },
  "eigen": true,
  "bild": {

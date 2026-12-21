@@ -44,6 +44,42 @@ const ARTIKEL = `public class Artikel
     }
 }`;
 
+
+/* Version 14: Abläufe ohne Abfrage – Schritt für Schritt umbauen (kein SQL, kein Ergebnis) */
+const T = (name, cols, rows) => ({ name, cols, rows });
+const W1 = T("werkstattliste", ["auftragsnr", "datum", "fahrzeugnr", "kennzeichen", "modell", "leistungen"], [
+  ["7001", "12.11.2026", "3", "K-WS 12", "Ford Transit", "L1 Ölwechsel 89.00 (1×), L5 Wischerblatt 12.50 (2×)"],
+  ["7002", "20.11.2026", "1", "K-WS 101", "VW ID.3", "L2 Inspektion 240.00 (1×)"],
+  ["7003", "02.12.2026", "3", "K-WS 12", "Ford Transit", "L4 Reifenwechsel 60.00 (1×), L1 Ölwechsel 89.00 (1×)"]]);
+const NF1 = T("werkstattliste (1. NF)", ["auftragsnr", "datum", "fahrzeugnr", "kennzeichen", "modell", "leistungsnr", "bezeichnung", "preis", "menge"], [
+  ["7001", "12.11.2026", "3", "K-WS 12", "Ford Transit", "L1", "Ölwechsel", "89.00", "1"],
+  ["7001", "12.11.2026", "3", "K-WS 12", "Ford Transit", "L5", "Wischerblatt", "12.50", "2"],
+  ["7002", "20.11.2026", "1", "K-WS 101", "VW ID.3", "L2", "Inspektion", "240.00", "1"],
+  ["7003", "02.12.2026", "3", "K-WS 12", "Ford Transit", "L4", "Reifenwechsel", "60.00", "1"],
+  ["7003", "02.12.2026", "3", "K-WS 12", "Ford Transit", "L1", "Ölwechsel", "89.00", "1"]]);
+const AUF2 = T("auftrag", ["auftragsnr", "datum", "fahrzeugnr", "kennzeichen", "modell"], [["7001", "12.11.2026", "3", "K-WS 12", "Ford Transit"], ["7002", "20.11.2026", "1", "K-WS 101", "VW ID.3"], ["7003", "02.12.2026", "3", "K-WS 12", "Ford Transit"]]);
+const LEI = T("leistung", ["leistungsnr", "bezeichnung", "preis"], [["L1", "Ölwechsel", "89.00"], ["L2", "Inspektion", "240.00"], ["L4", "Reifenwechsel", "60.00"], ["L5", "Wischerblatt", "12.50"]]);
+const POS = T("auftragsposition", ["auftragsnr", "leistungsnr", "menge"], [["7001", "L1", "1"], ["7001", "L5", "2"], ["7002", "L2", "1"], ["7003", "L4", "1"], ["7003", "L1", "1"]]);
+const AUF3 = T("auftrag", ["auftragsnr", "datum", "fahrzeugnr"], [["7001", "12.11.2026", "3"], ["7002", "20.11.2026", "1"], ["7003", "02.12.2026", "3"]]);
+const FZ = T("fahrzeug", ["fahrzeugnr", "kennzeichen", "modell"], [["1", "K-WS 101", "VW ID.3"], ["3", "K-WS 12", "Ford Transit"]]);
+const E05 = { sec: 3, block: { t: "anim", kind: "sql", title: "Wie wird aus der Werkstattliste ein sauberes Tabellenmodell?", sql: "", noRes: true, tables: [W1], quiz: { 3: { q: "Gleich wird aufgeteilt. Wie oft steht der Ölwechsel L1 danach in der Tabelle leistung?", opts: ["einmal", "zweimal", "dreimal"], ok: 0, why: "L1 steht nur noch einmal da. Welche Aufträge ihn brauchen, steht in auftragsposition." } }, steps: [
+  { tables: [W1], hl: { werkstattliste: [0, 2] }, x: "Die Werkstattliste von Herrn Keller. In der Spalte leistungen stehen bei 7001 und 7003 mehrere Werte in einem Feld." },
+  { tables: [NF1], hl: { "werkstattliste (1. NF)": [0, 1, 3, 4] }, x: "1. Normalform: Jede Leistung bekommt ihre eigene Zeile. Jetzt steht in jedem Feld genau ein Wert. Dafür wiederholen sich Datum, Kennzeichen und Modell." },
+  { tables: [NF1], k: { "werkstattliste (1. NF)": "leistungsnr" }, hl: { "werkstattliste (1. NF)": [0, 4] }, x: "Der Ölwechsel L1 steht zweimal da, beide Male mit 89.00. Bezeichnung und Preis hängen nur an der leistungsnr, nicht am Auftrag." },
+  { tables: [AUF2, LEI, POS], k: { auftrag: "auftragsnr", leistung: "leistungsnr" }, hl: { leistung: [0] }, x: "2. Normalform: Was nur am Auftrag hängt, kommt nach auftrag. Was nur an der Leistung hängt, kommt nach leistung. Die menge hängt an beidem und kommt nach auftragsposition. L1 steht jetzt nur noch einmal da." },
+  { tables: [AUF2, LEI, POS], k: { auftrag: "fahrzeugnr" }, hl: { auftrag: [0, 2] }, x: "Noch ein Umweg: In auftrag hängen kennzeichen und modell an der fahrzeugnr, nicht an der Auftragsnummer. Deshalb steht „K-WS 12, Ford Transit“ zweimal da." },
+  { tables: [AUF3, FZ, LEI, POS], k: { fahrzeug: "fahrzeugnr", auftrag: "fahrzeugnr" }, hl: { fahrzeug: [1] }, x: "3. Normalform: Kennzeichen und Modell ziehen in die Tabelle fahrzeug. In auftrag bleibt nur fahrzeugnr als Fremdschlüssel. Jede Angabe steht jetzt genau einmal in der Datenbank." }] } };
+const FAHRER = T("mitarbeiter", ["persnr", "name"], [["201", "Lena Krüger"], ["202", "Murat Yilmaz"], ["203", "Sofia Wagner"]]);
+const FAHRZ = T("fahrzeug", ["fahrzeugnr", "kennzeichen"], [["1", "K-WS 101"], ["3", "K-WS 12"]]);
+const FAHRT0 = T("fahrt", ["fahrtnr", "datum", "km"], [["501", "04.11.2026", "46"], ["502", "05.11.2026", "112"], ["503", "11.11.2026", "38"]]);
+const FAHRT1 = T("fahrt", ["fahrtnr", "datum", "km", "persnr", "fahrzeugnr"], [["501", "04.11.2026", "46", "201", "1"], ["502", "05.11.2026", "112", "202", "3"], ["503", "11.11.2026", "38", "203", "1"]]);
+const BER = T("berechtigung", ["persnr", "fahrzeugnr", "seit"], [["201", "1", "01.03.2025"], ["202", "3", "15.06.2024"], ["203", "1", "01.09.2026"]]);
+const E04 = { sec: 1, block: { t: "anim", kind: "sql", title: "Wie wird aus dem ER-Modell eine Tabelle nach der anderen?", sql: "", noRes: true, tables: [FAHRER], quiz: { 2: { q: "Ein Mitarbeiter fährt viele Fahrten. In welche Tabelle kommt persnr als Fremdschlüssel?", opts: ["in fahrt", "in mitarbeiter", "in fahrzeug"], ok: 0, why: "Der Fremdschlüssel geht zu den Vielen, also in fahrt." } }, steps: [
+  { tables: [FAHRER, FAHRZ], k: { mitarbeiter: "persnr", fahrzeug: "fahrzeugnr" }, x: "Regel 1: Jeder Entitätstyp wird eine Tabelle. Aus Mitarbeiter und Fahrzeug entstehen zwei Tabellen. Das Schlüsselattribut wird Primärschlüssel." },
+  { tables: [FAHRER, FAHRZ, FAHRT0], k: { fahrt: "fahrtnr" }, x: "Auch Fahrt ist ein Entitätstyp und wird eine Tabelle. Noch weiß eine Fahrt aber nicht, wer gefahren ist und mit welchem Fahrzeug." },
+  { tables: [FAHRER, FAHRZ, FAHRT1], k: { fahrt: "persnr", mitarbeiter: "persnr" }, hl: { fahrt: [0, 1, 2] }, x: "Regel 2 (1:n): Ein Mitarbeiter fährt viele Fahrten. Deshalb wandert persnr als Fremdschlüssel in fahrt, also zu den Vielen. Genauso kommt fahrzeugnr in fahrt." },
+  { tables: [FAHRER, FAHRZ, FAHRT1, BER], k: { berechtigung: "persnr" }, hl: { berechtigung: [0, 1, 2] }, x: "Regel 3 (n:m): Ein Mitarbeiter darf mehrere Fahrzeuge fahren, ein Fahrzeug haben mehrere Fahrer. Dafür entsteht die neue Tabelle berechtigung mit beiden Schlüsseln. Das Beziehungsattribut seit kommt dazu." }] } };
+
 module.exports = {
   "12.1-E02": J("Was steht in einem neuen Objekt?", 3, [["RechnungTest.java", `public class RechnungTest
 {
@@ -141,7 +177,7 @@ public class Eingabe
         {
             System.out.println("Nicht genug Punkte.");
         }
-    }`)]], "BonusTest"),
+    }`)]], "BonusTest", { vary: { label: "Einlösen", find: "einloesen(300)", tpl: "einloesen({v})", values: ["300", "120", "50"] } }),
   "12.1-E10": J("Welcher Weg wird genommen?", 2, [["VersandTest.java", `public class VersandTest
 {
     public static void main(String[] args)
@@ -173,7 +209,7 @@ public class Eingabe
             return 7.5;
         }
     }
-}`]], "VersandTest", { max: 40 }),
+}`]], "VersandTest", { max: 40, vary: { label: "Gewicht der ersten Sendung (kg)", find: '"Café Morgenrot", 2.0', tpl: '"Café Morgenrot", {v}', values: ["2.0", "1.5", "2.1"] } }),
   "12.1-E11": J("Welcher Fall trifft zu?", 0, [["Preis.java", `public class Preis
 {
     public static void main(String[] args)
@@ -210,7 +246,7 @@ public class Eingabe
         }
         System.out.println("Kosten: " + kosten + " Euro");
     }
-}`]], "Preis"),
+}`]], "Preis", { vary: { label: "Gewicht (kg)", find: "double gewicht = 12.0;", tpl: "double gewicht = {v};", values: ["12.0", "1.0", "8.0", "40.0"] } }),
   "12.1-E12": J("Wie oft läuft die Schleife?", 1, [["Menue.java", `import java.util.Scanner;
 
 public class Menue
@@ -250,7 +286,7 @@ public class Menue
         }
         System.out.println("Fertig");
     }
-}`]], "Etiketten"),
+}`]], "Etiketten", { vary: { label: "Anzahl Pakete", find: "int anzahl = 3;", tpl: "int anzahl = {v};", values: ["3", "1", "5"] } }),
   "12.1-E13": J("Wie kennt der Artikel seinen Lieferanten?", 2, [["LagerTest.java", `public class LagerTest
 {
     public static void main(String[] args)
@@ -513,10 +549,12 @@ public class Buchung
     }
 }`]], "Auswertung", { max: 40 }),
 
+  "12.2-E04": E04,
+  "12.2-E05": E05,
   "12.2-E07": Q("Was passiert beim Anlegen?", 2, "", { base: "", stmts: ["CREATE TABLE raum (\n  raumnr VARCHAR(5) PRIMARY KEY,\n  bezeichnung VARCHAR(40) NOT NULL,\n  plaetze INTEGER\n)", "INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('1.05', 'Seminarraum Ost', 12)", "INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('2.14', 'EDV-Schulungsraum', 16)"] }),
   "12.2-E08": Q("Was passiert bei INSERT, UPDATE und DELETE?", 0, "", { stmts: ["INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('1.10', 'Seminarraum Nord', 14)", "UPDATE raum\nSET plaetze = 18\nWHERE raumnr = '1.10'", "DELETE FROM raum\nWHERE raumnr = '1.10'"] }),
-  "12.2-E09": Q("Was macht WHERE?", 1, "SELECT titel, kosten\nFROM kurs\nWHERE kosten > 150"),
-  "12.2-E10": Q("Was macht ORDER BY?", 0, "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC"),
+  "12.2-E09": Q("Was macht WHERE?", 1, "SELECT titel, kosten\nFROM kurs\nWHERE kosten > 150", { vary: { label: "Grenze", find: "kosten > 150", tpl: "kosten > {v}", values: ["150", "100", "300"] } }),
+  "12.2-E10": Q("Was macht ORDER BY?", 0, "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC", { vary: { label: "Richtung", find: "kosten DESC", tpl: "kosten {v}", values: ["DESC", "ASC"] } }),
   "12.2-E11": Q("Wie rechnen COUNT und SUM?", 1, "SELECT COUNT(*) AS anzahl, SUM(dauer_min) AS minuten\nFROM ticket\nWHERE status = 'erledigt'"),
   "12.2-E12": Q("Was macht GROUP BY?", 0, "SELECT kategorie, COUNT(*) AS anzahl\nFROM ticket\nGROUP BY kategorie\nORDER BY anzahl DESC"),
   "12.2-E14": Q("Was macht LEFT JOIN anders?", 1, "SELECT kunde.firma, ticket.ticketnr\nFROM kunde\nLEFT JOIN ticket ON kunde.kundennr = ticket.kundennr"),

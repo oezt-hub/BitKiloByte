@@ -227,7 +227,17 @@ window.CONTENT["12.1-E09"] = {
        "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Nicht genug Punkte.\");\n        }\n    }\n}"
       }
      ],
-     "main": "BonusTest"
+     "main": "BonusTest",
+     "vary": {
+      "label": "Einlösen",
+      "find": "einloesen(300)",
+      "tpl": "einloesen({v})",
+      "values": [
+       "300",
+       "120",
+       "50"
+      ]
+     }
     }
    ]
   }

@@ -86,7 +86,16 @@ window.CONTENT["12.2-E10"] = {
      "kind": "sql",
      "auto": true,
      "title": "Was macht ORDER BY?",
-     "sql": "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC"
+     "sql": "SELECT titel, kosten\nFROM kurs\nORDER BY kosten DESC",
+     "vary": {
+      "label": "Richtung",
+      "find": "kosten DESC",
+      "tpl": "kosten {v}",
+      "values": [
+       "DESC",
+       "ASC"
+      ]
+     }
     }
    ]
   },
@@ -1041,6 +1050,14 @@ window.CONTENT["12.2-E10"] = {
  "reflexion": {
   "q": "Welcher der neuen Befehle wird Frau Demir im Alltag am meisten helfen? Begründen Sie.",
   "a": "Individuell, z. B. ORDER BY für den Schulungsplan oder LIKE, wenn sie einen Kurstitel nicht genau kennt."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT titel\nFROM kurs\nWHERE raumnr = NULL",
+  "right": "SELECT titel\nFROM kurs\nWHERE raumnr IS NULL"
  },
  "eigen": true,
  "bild": {

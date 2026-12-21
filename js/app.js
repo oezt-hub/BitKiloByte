@@ -158,7 +158,6 @@
       h += '<a class="iconbtn" href="#karte" title="Zur Übersichtskarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
-    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     return h + "</header>";
   }
@@ -500,28 +499,160 @@
      sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
   var ANIMS = [], ANIM_T = {};
   window.BB_ANIMS = ANIMS; // für Vorschau und Tests
-  function animFigure(id, b) {
+  function fehlerAnimHtml(id) {
+    var fa = D[id] && D[id].fehlerAnim; if (!fa) return "";
+    var fig = animFigure(id, fa); if (!fig) return "";
+    return '<details class="more fehler-anim"><summary>🎬 Falsch und richtig im Ablauf ansehen <span class="tier-note">erst nach dem Aufdecken öffnen</span></summary>' + fig + "</details>";
+  }
+  function animBuild(id, b) {
     // 21.12.2026: automatisch erzeugte Animationen (Java: Beispielprogramm wird Schritt für Schritt ausgeführt; SQL: Abfrage auf der Datenbank der Lerneinheit)
-    if (b.auto && !b.steps) {
-      try {
-        if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return ""; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
-        else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return ""; Object.assign(b, ta, { title: b.title || ta.title }); }
-        else return "";
-      } catch (e) { if (window.console) console.warn("Animation", e); return ""; }
-    }
+    try {
+      if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return false; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
+      else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return false; Object.assign(b, ta, { title: b.title0 || b.title || ta.title }); }
+      else return false;
+    } catch (e) { if (window.console) console.warn("Animation", e); return false; }
+    return true;
+  }
+  function animFigure(id, b) {
+    if (b.kind === "vgl") return vglFigure(id, b);
+    if (b.auto && !b.steps) { b.title0 = b.title; if (b.vary) b.src0 = { files: JSON.parse(JSON.stringify(b.files || [])), sql: b.sql }; if (!animBuild(id, b)) return ""; }
+    if (!b.quiz) b.quiz = animQuiz(b);
     var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
     return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
   }
+  /* Version 14: Fehler der Stunde in Bewegung – falscher und richtiger Code laufen nebeneinander */
+  function vglFiles(x) { return (x.files || []).map(function (f) { return Array.isArray(f) ? { name: f[0], code: f[1] } : f; }); }
+  function vglFigure(id, b) {
+    if (!b.steps) {
+      try {
+        if (b.lang === "java") {
+          if (!window.JLAB || !JLAB.trace) return "";
+          var fw = vglFiles(b.wrong), fr = vglFiles(b.right), tw = JLAB.trace(fw, b.wrong.main, b.max || 50, b.wrong.input), tr = JLAB.trace(fr, b.right.main, b.max || 50, b.right.input);
+          if (!tw.steps.length || !tr.steps.length) return "";
+          b.wf = fw; b.rf = fr; b.steps = [];
+          for (var i = 0; i < Math.max(tw.steps.length, tr.steps.length); i++) b.steps.push({ w: tw.steps[Math.min(i, tw.steps.length - 1)], r: tr.steps[Math.min(i, tr.steps.length - 1)], wd: i >= tw.steps.length - 1, rd: i >= tr.steps.length - 1 });
+        } else {
+          if (!MS) return "";
+          var run = function (q) { var db = freshDb(baseScript(id)), r; try { r = db.exec(q); if (b.show) r = db.exec(b.show); } catch (e) { return { err: String(e.message || e) }; } r = Array.isArray(r) ? r[r.length - 1] : r; if (!r || !(r.columns || r.cols)) return { cols: [], rows: [] }; return { cols: r.columns || r.cols, rows: (r.rows || []).map(function (row) { return (Array.isArray(row) ? row : (r.columns || r.cols).map(function (c) { return row[c]; })).map(function (v) { return v === null ? null : MS.fmt(v); }); }) }; };
+          b.rw = run(b.wrong); b.rr = run(b.right);
+          var key = function (r) { return JSON.stringify(r); }, ks = (b.rr.rows || []).map(key), kw = (b.rw.rows || []).map(key);
+          b.wOnly = (b.rw.rows || []).map(function (r) { return ks.indexOf(key(r)) < 0; }); b.rOnly = (b.rr.rows || []).map(function (r) { return kw.indexOf(key(r)) < 0; });
+          b.steps = [{ x: "Links steht die falsche, rechts die richtige Fassung. Was liefert die Datenbank jeweils?" }, { x: b.show ? "Links: So sieht die Tabelle nach der falschen Anweisung aus." : "Links: das Ergebnis der falschen Abfrage." }, { x: "Rechts: das Ergebnis der richtigen Fassung. Markiert sind die Zeilen, die nur auf einer Seite vorkommen." }];
+        }
+      } catch (e) { if (window.console) console.warn("Vergleich", e); return ""; }
+      b.quiz = {};
+    }
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
+    return '<figure class="anim vgl" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  function vglStage(b, st, ps, k) {
+    var side = function (lab, cls, inner) { return '<div class="vgl-col ' + cls + '"><div class="vgl-h">' + lab + "</div>" + inner + "</div>"; };
+    if (b.lang === "java") {
+      var one = function (files, s, p2) { return animJava({ files: files, auto: true, objs: [], outs: [] }, s, p2); };
+      return '<div class="vgl-grid">' + side("✗ So war es", "w", one(b.wf, st.w, ps && ps.w) + '<div class="vgl-cap">' + (st.w.xh || "") + "</div>") +
+        side("✓ So ist es richtig", "r", one(b.rf, st.r, ps && ps.r) + '<div class="vgl-cap">' + (st.r.xh || "") + "</div>") + "</div>";
+    }
+    var tab = function (r, only, show) {
+      if (!show) return '<div class="an-empty">noch nicht ausgeführt</div>';
+      if (r.err) return '<div class="vgl-err">Fehler: ' + esc(r.err) + "</div>";
+      if (!r.rows.length) return '<div class="an-empty">leer – keine Zeile</div>';
+      return '<table class="an-tab"><tr>' + r.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" + r.rows.map(function (row, i) { return '<tr class="' + (only[i] ? "on" : "") + '">' + row.map(function (v) { return "<td>" + esc(v == null ? "NULL" : String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    };
+    return '<div class="vgl-grid">' + side("✗ So war es", "w", '<pre class="an-q">' + hlSql(b.wrong) + "</pre>" + tab(b.rw, b.wOnly, k >= 1)) + side("✓ So ist es richtig", "r", '<pre class="an-q">' + hlSql(b.right) + "</pre>" + tab(b.rr, b.rOnly, k >= 2)) + "</div>";
+  }
+  /* Version 14: Vorhersagen – an ein bis zwei Stellen hält die Animation an und fragt, was als Nächstes passiert */
+  function animTxt(h) { var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); }
+  function animOuts(b, st) { return st.outs || (b.outs || []).slice(0, st.out || 0); }
+  function animQuiz(b) {
+    var q = {}, n = (b.steps || []).length; if (n < 3) return q;
+    if (b.kind === "java") {
+      var all = animOuts(b, b.steps[n - 1]), cond = -1, outk = -1;
+      b.steps.forEach(function (st, k) {
+        if (!k) return;
+        var tx = animTxt(st.xh || fmt(st.x || ""));
+        if (cond < 0 && /Die Bedingung ist (wahr|falsch)\./.test(tx)) cond = k;
+        if (outk < 0 && animOuts(b, st).length > animOuts(b, b.steps[k - 1]).length) outk = k;
+      });
+      if (cond > 0) {
+        var tx = animTxt(b.steps[cond].xh || fmt(b.steps[cond].x || "")), m = /Die Bedingung ist (wahr|falsch)\.\s*(.+?) → (.+?)\.(\s|$)/.exec(tx);
+        if (m) q[cond] = { q: "Gleich prüft Java die Bedingung <code>" + esc(m[2]) + "</code>, mit den aktuellen Werten also <code>" + esc(m[3]) + "</code>. Ist sie wahr oder falsch?", opts: ["wahr", "falsch"], ok: m[1] === "wahr" ? 0 : 1, why: m[1] === "wahr" ? "Die Bedingung ist wahr." : "Die Bedingung ist falsch." };
+      }
+      if (outk > 0 && outk !== cond) {
+        var outs = animOuts(b, b.steps[outk]), line = outs[outs.length - 1], ds = [];
+        all.forEach(function (x) { if (x !== line && ds.indexOf(x) < 0) ds.push(x); });
+        if (/: /.test(line)) ds.push(line.replace(/: /, ""));
+        var mm = /\d+/.exec(line); if (mm && mm[0].length > 1) ds.push(line.replace(mm[0], mm[0].split("").reverse().join("")));
+        ds = ds.filter(function (x, i) { return x !== line && ds.indexOf(x) === i; }).slice(0, 2);
+        if (ds.length) {
+          var opts = [line].concat(ds), sh = (line.length + outk) % opts.length;
+          opts = opts.slice(sh).concat(opts.slice(0, sh));
+          q[outk] = { q: "Was schreibt das Programm gleich ins Terminal?", opts: opts, ok: opts.indexOf(line), code: true, why: "Im Terminal erscheint: „" + line + "“." };
+        }
+      }
+    } else if (b.kind === "sql" && !b.noRes && b.result && b.steps[n - 1]) {
+      var last = b.steps[n - 1], rows = last.rows ? last.rows.length : last.res || 0;
+      if (rows >= 0 && n >= 3) {
+        var o2 = [rows, rows + 1, rows > 1 ? rows - 1 : rows + 2].filter(function (x, i, a) { return a.indexOf(x) === i; }), sh2 = rows % o2.length;
+        o2 = o2.slice(sh2).concat(o2.slice(0, sh2));
+        q[n - 1] = { q: "Wie viele Zeilen hat das Ergebnis am Ende?", opts: o2.map(function (x) { return x === 1 ? "1 Zeile" : x + " Zeilen"; }), ok: o2.indexOf(rows), why: "Das Ergebnis hat " + (rows === 1 ? "1 Zeile" : rows + " Zeilen") + "." };
+      }
+    }
+    return q;
+  }
+  function animQuizHtml(b, k) {
+    var qz = b.quiz[k], a = (b.qa || {})[k];
+    var h = '<div class="an-quiz"><b>🤔 Kurz vorhersagen:</b> ' + qz.q + '<div class="an-qopts">' + qz.opts.map(function (o, i) {
+      var cls = a ? (i === qz.ok ? " ok" : i === a.i ? " bad" : "") : "";
+      return '<button class="an-qo' + cls + '" data-act="animq" data-i="' + i + '"' + (a ? " disabled" : "") + ">" + (qz.code ? "<code>" + esc(o) + "</code>" : esc(o)) + "</button>"; }).join("") + "</div>";
+    if (a) h += '<p class="an-qfb">' + (a.i === qz.ok ? "✓ Richtig! " : "Nicht ganz. ") + esc(qz.why) + ' <button class="btn small primary" data-act="anim" data-to="' + k + '">Weiter ▶</button></p>';
+    else h += '<p class="an-qskip"><button class="linkbtn" data-act="animq" data-i="-1">ohne Tipp weiter</button></p>';
+    return h + "</div>";
+  }
+  function animShowQuiz(fig, b, k) {
+    var prev = +fig.dataset.k;
+    fig.innerHTML = animInner(b, prev, prev - 1);
+    fig.dataset.q = k;
+    var cap = fig.querySelector(".an-cap"); if (cap) cap.innerHTML = animQuizHtml(b, k);
+    fig.querySelectorAll('.an-ctl [data-act="anim"]').forEach(function (x) { if (x.dataset.v !== "-1") x.disabled = true; });
+  }
+  function animQAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.q, i = +el.dataset.i; if (!b || !b.quiz[k]) return;
+    b.qa = b.qa || {};
+    if (i < 0) { b.qa[k] = { i: -1, skip: true }; delete fig.dataset.q; animGo(fig, k); return; }
+    b.qa[k] = { i: i }; animShowQuiz(fig, b, k);
+  }
+  /* Version 14: Ausprobieren – einen Wert ändern und sehen, welchen Weg das Programm jetzt nimmt */
+  function animVaryHtml(b) {
+    if (!b.vary || !b.src0) return "";
+    var v = b.vary, cur = b.varyV || v.values[0];
+    return '<label class="an-vary no-print">🔧 Ausprobieren: ' + esc(v.label) + ' <select class="an-vary-sel">' + v.values.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></label>";
+  }
+  document.addEventListener("change", function (e) {
+    var sel = e.target; if (!sel.classList || !sel.classList.contains("an-vary-sel")) return;
+    var fig = sel.closest("figure.anim"), b = fig && ANIMS[+fig.dataset.n]; if (!b || !b.vary) return;
+    var v = b.vary, val = sel.value, rep = function (t) { return t.split(v.find).join(v.tpl.split("{v}").join(val)); };
+    if (b.kind === "java") b.files = b.src0.files.map(function (f) { return { name: f.name, code: rep(f.code) }; });
+    else b.sql = rep(b.src0.sql);
+    b.varyV = val; b.steps = null; b.qa = {}; b.quiz = null;
+    animStop(fig);
+    if (!animBuild(b.sid, b)) { toast("Mit diesem Wert lässt sich das Beispiel nicht ausführen."); return; }
+    b.quiz = {}; // beim Ausprobieren ohne Vorhersage-Stopps
+    fig.dataset.k = 0; delete fig.dataset.q; fig.innerHTML = animInner(b, 0, -1);
+    say13 && say13("Neuer Wert: " + val);
+  });
   function animInner(b, k, prev) {
     var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
-    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + '</b><span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
-    h += '<div class="an-stage">' + (b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
-    h += '<div class="an-cap" aria-live="polite">' + (st.xh || fmt(st.x)) + "</div>";
+    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + "</b>" + animVaryHtml(b) + '<span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
+    h += '<div class="an-stage">' + (b.kind === "vgl" ? vglStage(b, st, ps, k) : b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + (b.kind === "vgl" ? (st.x ? fmt(st.x) : k === last ? "Vergleichen Sie: An welcher Stelle gehen die beiden Fassungen auseinander?" : "Links und rechts läuft je ein Schritt weiter.") : st.xh || fmt(st.x)) + "</div>";
     h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
       '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
       '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
       '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
-    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
+    if (b.kind !== "vgl") h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
     return h;
   }
   function animJava(b, st, ps) {
@@ -551,7 +682,7 @@
     return h;
   }
   function animSql(b, st, ps) {
-    var lines = b.sql.split("\n"), h = '<div class="an-sql"><pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>";
+    var lines = (b.sql || "").split("\n"), h = '<div class="an-sql">' + (b.sql ? '<pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>" : "");
     if (st.clause) h += '<div class="an-clause"><span>Jetzt:</span> <code>' + hlSql(st.clause) + "</code></div>";
     h += '<div class="an-tabs">' + (st.tables || b.tables).map(function (t) {
       var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
@@ -568,6 +699,8 @@
   function animGo(fig, k) {
     var b = ANIMS[+fig.dataset.n]; if (!b) return;
     var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
+    if (k > prev && b.quiz) for (var j = prev + 1; j <= k; j++) if (b.quiz[j] && !(b.qa && b.qa[j])) { animStop(fig); animShowQuiz(fig, b, j); return; }
+    delete fig.dataset.q;
     fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
   }
   function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
@@ -1063,7 +1196,7 @@
       ta.dispatchEvent(new Event("input", { bubbles: true }));
     }
     if ((e.key === "Enter" || e.key === " ") && (e.target.dataset.act === "bug" || e.target.dataset.act === "planrow" || (e.target.classList.contains("ls-banner")))) { e.preventDefault(); e.target.click(); }
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var rb = e.target.closest(".item").querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var it14 = e.target.closest(".item"), rb = it14.querySelector(".sql14-btn") || it14.querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
   });
 
   document.addEventListener("click", function (e) {
@@ -1102,7 +1235,7 @@
       case "selfdone":
         var t3 = findTask(id, el.dataset.t), te3 = el.closest(".task");
         if (!codeCheck(id, t3, te3)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); ptFrei(id, t3); }
-        else if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); }
+        else { if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); } cr14(id, t3, te3); }
         save(); refreshToc(id); break;
       case "bug":
         var bb = SB(id), k = el.dataset.k, l = +el.dataset.l, sel = bb.a[k] || [];
@@ -1231,6 +1364,7 @@
      ========================================================== */
   var ACT = {};
   ACT.anim = animAct;
+  ACT.animq = animQAct;
   function poolFor(ids) { var out = []; ids.forEach(function (id) { ((LK[id] && LK[id].pool) || []).forEach(function (p) { out.push(Object.assign({ sheet: id }, p)); }); }); return out; }
   function buildTest(ids, minutes, seed) {
     var pool = poolFor(ids), r = rng(seed), target = minutes, chosen = [], sum = 0;
@@ -2111,7 +2245,7 @@
     m.innerHTML = '<div class="plan" id="planbox"></div>';
     m.addEventListener("click", function (e) { if (e.target === m) closeOverlays(); });
     document.body.appendChild(m); document.body.classList.add("noscroll");
-    drawPlan();
+    planState.top = true; drawPlan();
   }
   function drawPlan() {
     var box = document.getElementById("planbox"); if (!box) return;
@@ -2149,7 +2283,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function seqRow(id, k, n, hsw) {
     var meta = sheetMeta(id), sc = P.schritte[id] || {}, w = weeksOf(id), fw = w.length ? Math.min.apply(null, w) : null;
@@ -2481,7 +2616,6 @@
       if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
-    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     h += '<button class="iconbtn hb-collapse" data-act="hbcollapse" title="' + (S.ui.hc ? "Kopfzeile ausklappen" : "Kopfzeile einklappen") + '" aria-label="Kopfzeile ein- oder ausklappen">' + (S.ui.hc ? "▾" : "▴") + "</button></div>";
     if (id && !S.ui.hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
@@ -2489,7 +2623,6 @@
     if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
     /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
     if (id && (P || solo)) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!S.ui.strip + '" title="' + (S.ui.strip ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (S.ui.strip ? "▴" : "▾") + "</button>";
-    document.body.classList.toggle("aid-on", !!S.ui.aid);
     return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + (id && !S.ui.strip ? " strip-zu" : "")) + "</header>";
   }
   function controls(id) {
@@ -2574,6 +2707,13 @@
   ACT.lstoggle = function () { S.ui.ls = !S.ui.ls; save(); rerenderKeep(); };
   ACT.hbcollapse = function () { S.ui.hc = !S.ui.hc; save(); rerenderKeep(); };
   ACT.striptg = function () { S.ui.strip = S.ui.strip ? 0 : 1; save(); rerenderKeep(); };
+  ACT.aidtask = function (el) {
+    var id = currentSheet(), task = el.closest(".task"); if (!id || !task) return;
+    var k = "aid." + task.dataset.task, on = !SB(id).a[k];
+    SB(id).a[k] = on ? 1 : 0; save();
+    task.classList.toggle("aid-open", on); el.setAttribute("aria-expanded", on);
+    el.innerHTML = "Hilfen zur Sprache " + (on ? "▴" : "▾"); el.title = "Satzanfänge und wichtige Wörter zu dieser Aufgabe " + (on ? "ausblenden" : "einblenden");
+  };
   ACT.aidtg = function (el) {
     S.ui.aid = S.ui.aid ? 0 : 1; save(); document.body.classList.toggle("aid-on", !!S.ui.aid);
     el.setAttribute("aria-pressed", !!S.ui.aid); el.title = "Hilfe zur Sprache " + (S.ui.aid ? "ausblenden" : "einblenden") + ": Satzanfänge und wichtige Wörter bei jeder Aufgabe";
@@ -3057,7 +3197,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function sheetsInWeek(sw) { return allSheets().filter(function (id) { return weeksOf(id).indexOf(sw) >= 0; }); }
   function yearTable() {
@@ -3292,7 +3433,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function vhReihe(r) { // Verteilung der Phasen über die Doppelstunden der Reihe
     var ds = reiheDS(r).planned; if (!ds.length) return "";
@@ -4803,7 +4945,8 @@
   /* ---------- Aufgabe darstellen: mit Tipp-Leiter und Punkten ---------- */
   function renderTask(id, t, optional) {
     var st = SB(id), full = taskDomId(id, t.id), done = st.c[t.id] === 1, items = visibleItems(t), rec = (st.pt || {})[t.id];
-    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + '" id="' + full + '" data-task="' + t.id + '">';
+    var aidHtml = langAid(t, id), aidHas = !!aidHtml, aidOpen = !!(SB(id).a["aid." + t.id]);
+    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + (aidOpen ? " aid-open" : "") + '" id=""' + full + '" data-task="' + t.id + '">';
     if (!t.plain) {
       h += '<div class="task-head"><h4>' + esc(t.kind || "Aufgabe") + " " + esc(t.nr) + " – " + fmt(t.title) + "</h4>" + pid(full);
       if (t.tier === "zusatz") h += '<span class="tier zusatz">Zusatz</span>';
@@ -4817,10 +4960,11 @@
         var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
         h += rec ? '<span class="meta pts got" title="' + (rec.k === "lsg" ? "Lösung angesehen" : "erhaltene Punkte") + '">⭐ ' + rec.p + " P.</span>" : '<span class="meta pts" title="So viele Punkte bringt diese Aufgabe höchstens">⭐ ' + mx + " P.</span>";
       }
+      if (aidHas) h += '<button class="aid-btn" data-act="aidtask" aria-expanded="' + aidOpen + '" title="Satzanfänge und wichtige Wörter zu dieser Aufgabe ' + (aidOpen ? "ausblenden" : "einblenden") + '">Hilfen zur Sprache ' + (aidOpen ? "▴" : "▾") + "</button>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
     }
     if (t.x) h += "<p>" + fmt(D[id] && D[id].auto ? linkTerms(pick(t.x)) : t.x) + "</p>";
-    h += langAid(t, id);
+    h += aidHtml;
     if (t.blocks) h += renderBlocks(id, t.blocks);
     h += items.map(function (it) { return renderItem(id, t, it); }).join("");
     var hasAuto = items.some(function (it) { return AUTO[it.type]; });
@@ -5141,7 +5285,7 @@
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "Prüfung: übersetzen und testen" : "Prüfung (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
-      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
+      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span>') : '<span class="warn">Noch nicht vollständig.</span>' +
       (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
@@ -6051,7 +6195,7 @@
     var parts = [], f = fehlerTask(id), mu = mehrUeben(id);
     if (plan.bonus.length) parts.push(["BB", "Bonus: " + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : ""), plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("")]);
     if (mu) parts.push(["BU", "Mehr üben", mu]);
-    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f)]);
+    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f) + fehlerAnimHtml(id)]);
     if (!parts.length) return "";
     var h = '<details class="bonus12" id="' + id + '-B" data-mem="BO"' + (memOpen(id, "BO", false) ? " open" : "") + '><summary><span class="b12-k">⭐ Bonusaufgaben</span><span class="b12-n">' + parts.map(function (p) { return p[1].replace(/^Bonus: /, ""); }).join(" · ") + "</span></summary>";
     h += '<p class="tier-note b12-intro">' + ES("Für alle, die schon fertig sind. Klappen Sie auf, was Sie machen möchten.", "Für alle, die mit den Aufgaben fertig sind und noch Zeit haben. Jeder Teil lässt sich einzeln aufklappen.") + "</p>";
@@ -6536,7 +6680,7 @@
       views: jbView[lk] ? { 0: jbView[lk] } : {},
       onMarks: function (mk) { jbMarksToBlocks(lab, mk); },
       defaultView: model ? (jbBlocksFirst(id) ? "b" : "c") : "c",
-      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ausführen startet immer die Methode <code>main</code>. Hier gibt es noch keine. Ob Ihr Code richtig arbeitet, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe.", "Ausführen startet immer die Methode <code>main</code>; in diesem Programm gibt es noch keine. Ob Ihre Methoden richtig arbeiten, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe."),
+      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ihre Klasse hat keine Methode <code>main</code>. Deshalb ruft ByteBach Ihre Methoden selbst auf. Was dabei herauskommt, steht direkt darunter.", "Ihre Klasse hat keine Methode <code>main</code>; ByteBach ruft Ihre Methoden deshalb zum Testen selbst auf. Ausgabe und Testergebnis stehen direkt darunter."),
       canBlocks: function (i, f) { return i === 0 ? !!model : !!(window.JBLK && JBLK.viewable && f.ro && JBLK.viewable(f.code)); },
       blocks: function (i, el, c, f) {
         if (i === 0) {
@@ -6627,8 +6771,9 @@
   }
   function probeHtml(id, t, it) {
     return '<div class="item probe" data-item="' + it.id + '"><div class="q">🧪 ' + fmt(it.q || "ByteBach testet Ihren Code:") + '</div><ul class="probe-list">' + probeListHtml(id, t, it) + "</ul>" +
-      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>🔍 Code prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>🔍 Code prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
+      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>▶ Ausführen und prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>▶ Ausführen und prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
   }
+  var probeGot14 = null, probeOuts14 = {}, probeRunGot14 = {};
   function probeVal(m, v) { return v && typeof v === "object" && JAVA.isS(v) ? JAVA.sv(v) : v; }
   function probeOne(id, t, codeIt, k, code, ts) {
     var ctx = JSON.stringify([t.title, t.x, t.text, (t.items || []).map(function (x) { return x.q; })]) + "\n" + (ts.code || "") + " " + (ts.main || "");
@@ -6654,6 +6799,7 @@
     if (ts.expect !== undefined && got.trim() !== String(ts.expect).trim()) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.re && !new RegExp(ts.re, "m").test(got)) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.lines !== undefined && got.trim().split("\n").filter(function (x) { return x.trim(); }).length !== ts.lines) return { ok: false, why: got.trim().split("\n").filter(function (x) { return x.trim(); }).length + " Zeilen statt " + ts.lines };
+    probeGot14 = got;
     if (ts.objs) {
       var kept = m.kept ? m.kept.v : {}, bad = null;
       Object.keys(ts.objs).some(function (vn) {
@@ -6711,7 +6857,8 @@
       if (pf) code = JLAB.mergeInto(pf.fresh, code);
       else if (codeIt.starter && jlIsFull(codeIt.starter)) code = JLAB.mergeInto(codeIt.starter, code); // E22: nur die Methode geschrieben, die Vorlage ist die ganze Klasse
     }
-    return it.tests.map(function (ts) { try { return probeOne(id, t, codeIt, k, code, ts); } catch (e) { if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
+    var gots = probeRunGot14[id + "|" + t.id] = [];
+    return it.tests.map(function (ts) { probeGot14 = null; try { var r14 = probeOne(id, t, codeIt, k, code, ts); gots.push(probeGot14); return r14; } catch (e) { gots.push(null); if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
   }
   function codeCheckExtra(id, t, items) {
     var out = { lines: [], block: false, javac: false };
@@ -6727,8 +6874,10 @@
       if (regexFails(id, t, it)) fail = true;
     });
     (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) {
+      probeOuts14[id + "|" + t.id] = [];
       var k = aKey(t, p), res = probeRun(id, t, p);
       SB(id).a[k] = res.map(function (x) { return x.ok ? "1" : "0"; }).join(""); probeDet[id + "|" + k] = res.map(function (x) { return x.why || ""; });
+      (probeRunGot14[id + "|" + t.id] || []).forEach(function (g, i) { if (g) probeOuts14[id + "|" + t.id].push({ t: p.tests[i], got: g }); });
       res.forEach(function (x, i) { out.lines.push((x.ok ? '<span class="ok">✓</span> Test: ' : '<span class="bad">✗</span> Test: ') + esc(p.tests[i].t.replace(/[`*]/g, "")) + (x.ok ? "" : " – " + esc(x.why))); if (!x.ok) out.block = true; });
       var li = document.querySelector('[id="' + id + "-" + t.id + '"] .item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p);
       save();
@@ -6908,20 +7057,83 @@
     if (!bar || !task || bar.querySelector(".cw13-check")) return;
     var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
     if (!src || !/Code prüfen/.test(src.textContent)) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
+    /* Version 14: ein einziger Knopf „Ausführen und prüfen“ direkt unter dem Code; der zweite Prüfknopf unter den Tipps entfällt */
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary cw13-check"; b.textContent = "▶ Ausführen und prüfen";
     b.title = "ByteBach führt Ihren Code aus und prüft ihn. Ausgabe und Ergebnis stehen direkt darunter.";
+    bar.classList.add("cw14"); task.classList.add("cw14-task");
     b.addEventListener("click", function () {
       var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
-      var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled && !rb.hidden) rb.click(); // Version 14: gleich mit ausführen
-      s2.click();
+      b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
       setTimeout(function () {
-        var c = task.querySelector(".console-slot .console"); if (!c) return;
-        var r = c.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) c.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
-      }, 60);
+        var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled) rb.click();
+        s2.click();
+        b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+        var res = task.querySelector(".cr14"); if (!res) return;
+        res.classList.remove("cr14-neu"); void res.offsetWidth; res.classList.add("cr14-neu");
+        var r = res.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.bottom < 0) res.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
+      }, 40);
     });
     var run = bar.querySelector('[data-jl="run"]');
-    if (run && run.nextSibling) bar.insertBefore(b, run.nextSibling); else bar.appendChild(b);
+    if (run) bar.insertBefore(b, run); else bar.insertBefore(b, bar.firstChild);
+    // Aufgabentexte nennen den neuen Knopf
+    Array.prototype.forEach.call(task.querySelectorAll(":scope > p, .item.probe .tier-note, .item > .q"), function (p) {
+      var h = p.innerHTML, n = h.replace(/🔍 Code prüfen/g, "▶ Ausführen und prüfen").replace(/<b>▶ Ausführen<\/b>/g, "<b>▶ Ausführen und prüfen</b>");
+      if (n !== h) p.innerHTML = n;
+    });
   }
+  /* Version 14: SQL-Aufgaben nach demselben Muster – ein Knopf „Ausführen und prüfen“ direkt unter der Abfrage */
+  function sql14() {
+    document.querySelectorAll(".task:not(.sql14-done)").forEach(function (task) {
+      task.classList.add("sql14-done");
+      var items = task.querySelectorAll(".item"), sqls = task.querySelectorAll(".sql-actions"), chk = task.querySelector('.actions [data-act="check"]');
+      if (!sqls.length || !chk || task.querySelectorAll("textarea:not(.sql-in), input:not([type=hidden]), .dd-zone, .ch").length) return;
+      task.classList.add("sql14");
+      sqls.forEach(function (bar) {
+        var run = bar.querySelector('[data-act="sqlrun"]'); if (!run) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary sql14-btn"; b.textContent = "▶ Ausführen und prüfen";
+        b.title = "Die Abfrage ausführen und mit der Musterlösung vergleichen";
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
+          setTimeout(function () {
+            run.click(); var c2 = task.querySelector('.actions [data-act="check"]'); if (c2) c2.click();
+            b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+            var cs = task.querySelector(".console-slot .console"); if (cs) { cs.classList.remove("cr14-neu"); void cs.offsetWidth; cs.classList.add("cr14-neu"); }
+          }, 40);
+        });
+        bar.insertBefore(b, run); run.classList.add("sql14-run");
+        var note = bar.querySelector(".tier-note"); if (note) note.textContent = "Strg + Enter führt aus und prüft.";
+      });
+      Array.prototype.forEach.call(task.querySelectorAll(":scope > p"), function (p) { var h = p.innerHTML, n = h.replace(/✓ Prüfen/g, "▶ Ausführen und prüfen"); if (n !== h) p.innerHTML = n; });
+    });
+  }
+  if (typeof MutationObserver !== "undefined") { var sql14T = null; new MutationObserver(function () { clearTimeout(sql14T); sql14T = setTimeout(sql14, 60); }).observe(app, { childList: true, subtree: true }); }
+  /* Version 14: Ergebnis nach „Ausführen und prüfen“: zuerst die Ausgabe, dann was noch fehlt, dann der nächste Schritt; das Protokoll eingeklappt */
+  function cr14(id, t, te) {
+    var slot = te.querySelector(".console-slot"), con = slot && slot.querySelector(".console"); if (!con) return;
+    var txt = con.textContent, ok = /Sieht gut aus|Die Tests laufen\./.test(txt);
+    (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) { var li = te.querySelector('.item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p); });
+    var fails = con.innerHTML.split("\n").filter(function (l) { return /class="(bad|fbk|warn)"/.test(l) && !/Noch nicht vollständig/.test(l); });
+    var outs = (probeOuts14[id + "|" + t.id] || []).filter(function (o) { return o.got && o.got.trim(); }), outH = "";
+    if (outs.length) {
+      outH = outs.slice(0, 3).map(function (o) {
+        return (o.t.code ? '<div class="cr14-call">ByteBach hat aufgerufen: <code>' + esc(o.t.code.replace(/\s*\n\s*/g, " ")) + "</code></div>" : "") + '<pre class="cr14-pre">' + esc(o.got.trim()) + "</pre>";
+      }).join("");
+    } else {
+      var jo = te.querySelector(".jl-out"), lines = jo ? jo.textContent.split("\n").filter(function (l) { return l.trim() && !/^▶ |^✓ Programm beendet|^⏹/.test(l); }) : [];
+      if (lines.length) outH = '<pre class="cr14-pre">' + esc(lines.slice(-12).join("\n")) + "</pre>";
+    }
+    var next = "", nx = te.nextElementSibling; while (nx && !nx.classList.contains("task")) nx = nx.nextElementSibling;
+    if (ok) next = nx ? 'Weiter geht es mit <a href="#' + nx.id + '" data-act="jump" data-to="' + nx.id + '">' + esc((nx.querySelector(".task-head h4") || nx).textContent.split(" – ")[0]) + "</a>." : "Diese Aufgabe ist geschafft.";
+    else next = ES("Verbessern Sie die Stellen oben. Klicken Sie dann wieder auf ▶ Ausführen und prüfen. Die 💡 Tipps helfen weiter.", "Verbessern Sie die genannten Stellen und klicken Sie erneut auf ▶ Ausführen und prüfen. Bei Bedarf helfen die 💡 Tipps.");
+    var h = '<div class="cr14 ' + (ok ? "ok" : "bad") + ' cr14-neu" role="status"><div class="cr14-h">' + (ok ? "✓ Alles richtig" : "✗ Noch nicht ganz") + "</div>";
+    h += '<div class="cr14-out"><b>Das zeigt Ihr Programm</b>' + (outH || '<p class="tier-note">' + ES("Ihr Programm gibt nichts aus.", "Ihr Programm erzeugt keine Ausgabe.") + "</p>") + "</div>";
+    if (!ok && fails.length) h += '<div class="cr14-fix"><b>Das fehlt noch</b><div class="console">' + fails.slice(0, 6).join("\n") + "</div></div>";
+    h += '<p class="cr14-next">' + next + "</p>";
+    h += '<details class="cr14-prot"><summary>Prüfprotokoll ansehen</summary></details></div>';
+    slot.insertAdjacentHTML("afterbegin", h);
+    slot.querySelector(".cr14-prot").appendChild(con);
+  }
+
 
   /* ---------- Befund 7: Ziehaufgaben mit der Tastatur ----------
      Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */

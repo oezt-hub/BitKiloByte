@@ -162,6 +162,366 @@ window.CONTENT["12.2-E04"] = {
       "f": "Bei 1:1 wird der Fremdschlüssel in eine der beiden Tabellen aufgenommen, üblicherweise in die abhängige: tankkarte (kartennr, anbieter, ↑fahrzeugnr)."
      },
      "title": "Und bei 1:1?"
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "title": "Wie wird aus dem ER-Modell eine Tabelle nach der anderen?",
+     "sql": "",
+     "noRes": true,
+     "tables": [
+      {
+       "name": "mitarbeiter",
+       "cols": [
+        "persnr",
+        "name"
+       ],
+       "rows": [
+        [
+         "201",
+         "Lena Krüger"
+        ],
+        [
+         "202",
+         "Murat Yilmaz"
+        ],
+        [
+         "203",
+         "Sofia Wagner"
+        ]
+       ]
+      }
+     ],
+     "quiz": {
+      "2": {
+       "q": "Ein Mitarbeiter fährt viele Fahrten. In welche Tabelle kommt persnr als Fremdschlüssel?",
+       "opts": [
+        "in fahrt",
+        "in mitarbeiter",
+        "in fahrzeug"
+       ],
+       "ok": 0,
+       "why": "Der Fremdschlüssel geht zu den Vielen, also in fahrt."
+      }
+     },
+     "steps": [
+      {
+       "tables": [
+        {
+         "name": "mitarbeiter",
+         "cols": [
+          "persnr",
+          "name"
+         ],
+         "rows": [
+          [
+           "201",
+           "Lena Krüger"
+          ],
+          [
+           "202",
+           "Murat Yilmaz"
+          ],
+          [
+           "203",
+           "Sofia Wagner"
+          ]
+         ]
+        },
+        {
+         "name": "fahrzeug",
+         "cols": [
+          "fahrzeugnr",
+          "kennzeichen"
+         ],
+         "rows": [
+          [
+           "1",
+           "K-WS 101"
+          ],
+          [
+           "3",
+           "K-WS 12"
+          ]
+         ]
+        }
+       ],
+       "k": {
+        "mitarbeiter": "persnr",
+        "fahrzeug": "fahrzeugnr"
+       },
+       "x": "Regel 1: Jeder Entitätstyp wird eine Tabelle. Aus Mitarbeiter und Fahrzeug entstehen zwei Tabellen. Das Schlüsselattribut wird Primärschlüssel."
+      },
+      {
+       "tables": [
+        {
+         "name": "mitarbeiter",
+         "cols": [
+          "persnr",
+          "name"
+         ],
+         "rows": [
+          [
+           "201",
+           "Lena Krüger"
+          ],
+          [
+           "202",
+           "Murat Yilmaz"
+          ],
+          [
+           "203",
+           "Sofia Wagner"
+          ]
+         ]
+        },
+        {
+         "name": "fahrzeug",
+         "cols": [
+          "fahrzeugnr",
+          "kennzeichen"
+         ],
+         "rows": [
+          [
+           "1",
+           "K-WS 101"
+          ],
+          [
+           "3",
+           "K-WS 12"
+          ]
+         ]
+        },
+        {
+         "name": "fahrt",
+         "cols": [
+          "fahrtnr",
+          "datum",
+          "km"
+         ],
+         "rows": [
+          [
+           "501",
+           "04.11.2026",
+           "46"
+          ],
+          [
+           "502",
+           "05.11.2026",
+           "112"
+          ],
+          [
+           "503",
+           "11.11.2026",
+           "38"
+          ]
+         ]
+        }
+       ],
+       "k": {
+        "fahrt": "fahrtnr"
+       },
+       "x": "Auch Fahrt ist ein Entitätstyp und wird eine Tabelle. Noch weiß eine Fahrt aber nicht, wer gefahren ist und mit welchem Fahrzeug."
+      },
+      {
+       "tables": [
+        {
+         "name": "mitarbeiter",
+         "cols": [
+          "persnr",
+          "name"
+         ],
+         "rows": [
+          [
+           "201",
+           "Lena Krüger"
+          ],
+          [
+           "202",
+           "Murat Yilmaz"
+          ],
+          [
+           "203",
+           "Sofia Wagner"
+          ]
+         ]
+        },
+        {
+         "name": "fahrzeug",
+         "cols": [
+          "fahrzeugnr",
+          "kennzeichen"
+         ],
+         "rows": [
+          [
+           "1",
+           "K-WS 101"
+          ],
+          [
+           "3",
+           "K-WS 12"
+          ]
+         ]
+        },
+        {
+         "name": "fahrt",
+         "cols": [
+          "fahrtnr",
+          "datum",
+          "km",
+          "persnr",
+          "fahrzeugnr"
+         ],
+         "rows": [
+          [
+           "501",
+           "04.11.2026",
+           "46",
+           "201",
+           "1"
+          ],
+          [
+           "502",
+           "05.11.2026",
+           "112",
+           "202",
+           "3"
+          ],
+          [
+           "503",
+           "11.11.2026",
+           "38",
+           "203",
+           "1"
+          ]
+         ]
+        }
+       ],
+       "k": {
+        "fahrt": "persnr",
+        "mitarbeiter": "persnr"
+       },
+       "hl": {
+        "fahrt": [
+         0,
+         1,
+         2
+        ]
+       },
+       "x": "Regel 2 (1:n): Ein Mitarbeiter fährt viele Fahrten. Deshalb wandert persnr als Fremdschlüssel in fahrt, also zu den Vielen. Genauso kommt fahrzeugnr in fahrt."
+      },
+      {
+       "tables": [
+        {
+         "name": "mitarbeiter",
+         "cols": [
+          "persnr",
+          "name"
+         ],
+         "rows": [
+          [
+           "201",
+           "Lena Krüger"
+          ],
+          [
+           "202",
+           "Murat Yilmaz"
+          ],
+          [
+           "203",
+           "Sofia Wagner"
+          ]
+         ]
+        },
+        {
+         "name": "fahrzeug",
+         "cols": [
+          "fahrzeugnr",
+          "kennzeichen"
+         ],
+         "rows": [
+          [
+           "1",
+           "K-WS 101"
+          ],
+          [
+           "3",
+           "K-WS 12"
+          ]
+         ]
+        },
+        {
+         "name": "fahrt",
+         "cols": [
+          "fahrtnr",
+          "datum",
+          "km",
+          "persnr",
+          "fahrzeugnr"
+         ],
+         "rows": [
+          [
+           "501",
+           "04.11.2026",
+           "46",
+           "201",
+           "1"
+          ],
+          [
+           "502",
+           "05.11.2026",
+           "112",
+           "202",
+           "3"
+          ],
+          [
+           "503",
+           "11.11.2026",
+           "38",
+           "203",
+           "1"
+          ]
+         ]
+        },
+        {
+         "name": "berechtigung",
+         "cols": [
+          "persnr",
+          "fahrzeugnr",
+          "seit"
+         ],
+         "rows": [
+          [
+           "201",
+           "1",
+           "01.03.2025"
+          ],
+          [
+           "202",
+           "3",
+           "15.06.2024"
+          ],
+          [
+           "203",
+           "1",
+           "01.09.2026"
+          ]
+         ]
+        }
+       ],
+       "k": {
+        "berechtigung": "persnr"
+       },
+       "hl": {
+        "berechtigung": [
+         0,
+         1,
+         2
+        ]
+       },
+       "x": "Regel 3 (n:m): Ein Mitarbeiter darf mehrere Fahrzeuge fahren, ein Fahrzeug haben mehrere Fahrer. Dafür entsteht die neue Tabelle berechtigung mit beiden Schlüsseln. Das Beziehungsattribut seit kommt dazu."
+      }
+     ]
     }
    ]
   },

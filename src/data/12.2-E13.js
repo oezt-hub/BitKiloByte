@@ -1196,6 +1196,14 @@ window.CONTENT["12.2-E13"] = {
   "q": "Erklären Sie mit eigenen Worten, wie INNER JOIN zu jedem Ticket die passende Firma findet – und warum dabei Zeilen verloren gehen können.",
   "a": "Der JOIN vergleicht den Fremdschlüssel kundennr in ticket mit dem Primärschlüssel in kunde und setzt passende Zeilen zusammen. Zeilen ohne Partner (z. B. Tickets ohne Bearbeiter) lässt INNER JOIN weg."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.ticketnr = k.kundennr",
+  "right": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr"
+ },
  "eigen": true,
  "bild": {
   "id": "IMG-12.2-E13-01",

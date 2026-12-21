@@ -154,7 +154,17 @@ window.CONTENT["12.2-E09"] = {
      "kind": "sql",
      "auto": true,
      "title": "Was macht WHERE?",
-     "sql": "SELECT titel, kosten\nFROM kurs\nWHERE kosten > 150"
+     "sql": "SELECT titel, kosten\nFROM kurs\nWHERE kosten > 150",
+     "vary": {
+      "label": "Grenze",
+      "find": "kosten > 150",
+      "tpl": "kosten > {v}",
+      "values": [
+       "150",
+       "100",
+       "300"
+      ]
+     }
     }
    ]
   },
@@ -1041,6 +1051,14 @@ window.CONTENT["12.2-E09"] = {
  "reflexion": {
   "q": "Erklären Sie mit eigenen Worten den Unterschied zwischen Projektion und Selektion.",
   "a": "Projektion wählt Spalten aus (SELECT …), Selektion wählt Zeilen aus (WHERE …). Meist braucht man beides."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT titel\nFROM kurs\nWHERE kategorie = 'Recht' OR 'Sicherheit'",
+  "right": "SELECT titel\nFROM kurs\nWHERE kategorie = 'Recht' OR kategorie = 'Sicherheit'"
  },
  "eigen": true,
  "bild": {

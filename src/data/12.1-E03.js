@@ -807,6 +807,30 @@ window.CONTENT["12.1-E03"] = {
   "q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?",
   "a": "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Anzeige.java",
+     "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        double netto = 200.0;\n        double steuer = netto * 0.19;\n        System.out.println(\"Brutto: \" + netto + steuer);\n    }\n}"
+    ]
+   ],
+   "main": "Anzeige"
+  },
+  "right": {
+   "files": [
+    [
+     "Anzeige.java",
+     "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        double netto = 200.0;\n        double steuer = netto * 0.19;\n        System.out.println(\"Brutto: \" + (netto + steuer));\n    }\n}"
+    ]
+   ],
+   "main": "Anzeige"
+  }
+ },
  "eigen": true,
  "bild": {
   "id": "IMG-12.1-E03-01",

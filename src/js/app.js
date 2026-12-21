@@ -499,28 +499,160 @@
      sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
   var ANIMS = [], ANIM_T = {};
   window.BB_ANIMS = ANIMS; // für Vorschau und Tests
-  function animFigure(id, b) {
+  function fehlerAnimHtml(id) {
+    var fa = D[id] && D[id].fehlerAnim; if (!fa) return "";
+    var fig = animFigure(id, fa); if (!fig) return "";
+    return '<details class="more fehler-anim"><summary>🎬 Falsch und richtig im Ablauf ansehen <span class="tier-note">erst nach dem Aufdecken öffnen</span></summary>' + fig + "</details>";
+  }
+  function animBuild(id, b) {
     // 21.12.2026: automatisch erzeugte Animationen (Java: Beispielprogramm wird Schritt für Schritt ausgeführt; SQL: Abfrage auf der Datenbank der Lerneinheit)
-    if (b.auto && !b.steps) {
-      try {
-        if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return ""; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
-        else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return ""; Object.assign(b, ta, { title: b.title || ta.title }); }
-        else return "";
-      } catch (e) { if (window.console) console.warn("Animation", e); return ""; }
-    }
+    try {
+      if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return false; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
+      else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return false; Object.assign(b, ta, { title: b.title0 || b.title || ta.title }); }
+      else return false;
+    } catch (e) { if (window.console) console.warn("Animation", e); return false; }
+    return true;
+  }
+  function animFigure(id, b) {
+    if (b.kind === "vgl") return vglFigure(id, b);
+    if (b.auto && !b.steps) { b.title0 = b.title; if (b.vary) b.src0 = { files: JSON.parse(JSON.stringify(b.files || [])), sql: b.sql }; if (!animBuild(id, b)) return ""; }
+    if (!b.quiz) b.quiz = animQuiz(b);
     var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
     return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
   }
+  /* Version 14: Fehler der Stunde in Bewegung – falscher und richtiger Code laufen nebeneinander */
+  function vglFiles(x) { return (x.files || []).map(function (f) { return Array.isArray(f) ? { name: f[0], code: f[1] } : f; }); }
+  function vglFigure(id, b) {
+    if (!b.steps) {
+      try {
+        if (b.lang === "java") {
+          if (!window.JLAB || !JLAB.trace) return "";
+          var fw = vglFiles(b.wrong), fr = vglFiles(b.right), tw = JLAB.trace(fw, b.wrong.main, b.max || 50, b.wrong.input), tr = JLAB.trace(fr, b.right.main, b.max || 50, b.right.input);
+          if (!tw.steps.length || !tr.steps.length) return "";
+          b.wf = fw; b.rf = fr; b.steps = [];
+          for (var i = 0; i < Math.max(tw.steps.length, tr.steps.length); i++) b.steps.push({ w: tw.steps[Math.min(i, tw.steps.length - 1)], r: tr.steps[Math.min(i, tr.steps.length - 1)], wd: i >= tw.steps.length - 1, rd: i >= tr.steps.length - 1 });
+        } else {
+          if (!MS) return "";
+          var run = function (q) { var db = freshDb(baseScript(id)), r; try { r = db.exec(q); if (b.show) r = db.exec(b.show); } catch (e) { return { err: String(e.message || e) }; } r = Array.isArray(r) ? r[r.length - 1] : r; if (!r || !(r.columns || r.cols)) return { cols: [], rows: [] }; return { cols: r.columns || r.cols, rows: (r.rows || []).map(function (row) { return (Array.isArray(row) ? row : (r.columns || r.cols).map(function (c) { return row[c]; })).map(function (v) { return v === null ? null : MS.fmt(v); }); }) }; };
+          b.rw = run(b.wrong); b.rr = run(b.right);
+          var key = function (r) { return JSON.stringify(r); }, ks = (b.rr.rows || []).map(key), kw = (b.rw.rows || []).map(key);
+          b.wOnly = (b.rw.rows || []).map(function (r) { return ks.indexOf(key(r)) < 0; }); b.rOnly = (b.rr.rows || []).map(function (r) { return kw.indexOf(key(r)) < 0; });
+          b.steps = [{ x: "Links steht die falsche, rechts die richtige Fassung. Was liefert die Datenbank jeweils?" }, { x: b.show ? "Links: So sieht die Tabelle nach der falschen Anweisung aus." : "Links: das Ergebnis der falschen Abfrage." }, { x: "Rechts: das Ergebnis der richtigen Fassung. Markiert sind die Zeilen, die nur auf einer Seite vorkommen." }];
+        }
+      } catch (e) { if (window.console) console.warn("Vergleich", e); return ""; }
+      b.quiz = {};
+    }
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
+    return '<figure class="anim vgl" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  function vglStage(b, st, ps, k) {
+    var side = function (lab, cls, inner) { return '<div class="vgl-col ' + cls + '"><div class="vgl-h">' + lab + "</div>" + inner + "</div>"; };
+    if (b.lang === "java") {
+      var one = function (files, s, p2) { return animJava({ files: files, auto: true, objs: [], outs: [] }, s, p2); };
+      return '<div class="vgl-grid">' + side("✗ So war es", "w", one(b.wf, st.w, ps && ps.w) + '<div class="vgl-cap">' + (st.w.xh || "") + "</div>") +
+        side("✓ So ist es richtig", "r", one(b.rf, st.r, ps && ps.r) + '<div class="vgl-cap">' + (st.r.xh || "") + "</div>") + "</div>";
+    }
+    var tab = function (r, only, show) {
+      if (!show) return '<div class="an-empty">noch nicht ausgeführt</div>';
+      if (r.err) return '<div class="vgl-err">Fehler: ' + esc(r.err) + "</div>";
+      if (!r.rows.length) return '<div class="an-empty">leer – keine Zeile</div>';
+      return '<table class="an-tab"><tr>' + r.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" + r.rows.map(function (row, i) { return '<tr class="' + (only[i] ? "on" : "") + '">' + row.map(function (v) { return "<td>" + esc(v == null ? "NULL" : String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    };
+    return '<div class="vgl-grid">' + side("✗ So war es", "w", '<pre class="an-q">' + hlSql(b.wrong) + "</pre>" + tab(b.rw, b.wOnly, k >= 1)) + side("✓ So ist es richtig", "r", '<pre class="an-q">' + hlSql(b.right) + "</pre>" + tab(b.rr, b.rOnly, k >= 2)) + "</div>";
+  }
+  /* Version 14: Vorhersagen – an ein bis zwei Stellen hält die Animation an und fragt, was als Nächstes passiert */
+  function animTxt(h) { var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); }
+  function animOuts(b, st) { return st.outs || (b.outs || []).slice(0, st.out || 0); }
+  function animQuiz(b) {
+    var q = {}, n = (b.steps || []).length; if (n < 3) return q;
+    if (b.kind === "java") {
+      var all = animOuts(b, b.steps[n - 1]), cond = -1, outk = -1;
+      b.steps.forEach(function (st, k) {
+        if (!k) return;
+        var tx = animTxt(st.xh || fmt(st.x || ""));
+        if (cond < 0 && /Die Bedingung ist (wahr|falsch)\./.test(tx)) cond = k;
+        if (outk < 0 && animOuts(b, st).length > animOuts(b, b.steps[k - 1]).length) outk = k;
+      });
+      if (cond > 0) {
+        var tx = animTxt(b.steps[cond].xh || fmt(b.steps[cond].x || "")), m = /Die Bedingung ist (wahr|falsch)\.\s*(.+?) → (.+?)\.(\s|$)/.exec(tx);
+        if (m) q[cond] = { q: "Gleich prüft Java die Bedingung <code>" + esc(m[2]) + "</code>, mit den aktuellen Werten also <code>" + esc(m[3]) + "</code>. Ist sie wahr oder falsch?", opts: ["wahr", "falsch"], ok: m[1] === "wahr" ? 0 : 1, why: m[1] === "wahr" ? "Die Bedingung ist wahr." : "Die Bedingung ist falsch." };
+      }
+      if (outk > 0 && outk !== cond) {
+        var outs = animOuts(b, b.steps[outk]), line = outs[outs.length - 1], ds = [];
+        all.forEach(function (x) { if (x !== line && ds.indexOf(x) < 0) ds.push(x); });
+        if (/: /.test(line)) ds.push(line.replace(/: /, ""));
+        var mm = /\d+/.exec(line); if (mm && mm[0].length > 1) ds.push(line.replace(mm[0], mm[0].split("").reverse().join("")));
+        ds = ds.filter(function (x, i) { return x !== line && ds.indexOf(x) === i; }).slice(0, 2);
+        if (ds.length) {
+          var opts = [line].concat(ds), sh = (line.length + outk) % opts.length;
+          opts = opts.slice(sh).concat(opts.slice(0, sh));
+          q[outk] = { q: "Was schreibt das Programm gleich ins Terminal?", opts: opts, ok: opts.indexOf(line), code: true, why: "Im Terminal erscheint: „" + line + "“." };
+        }
+      }
+    } else if (b.kind === "sql" && !b.noRes && b.result && b.steps[n - 1]) {
+      var last = b.steps[n - 1], rows = last.rows ? last.rows.length : last.res || 0;
+      if (rows >= 0 && n >= 3) {
+        var o2 = [rows, rows + 1, rows > 1 ? rows - 1 : rows + 2].filter(function (x, i, a) { return a.indexOf(x) === i; }), sh2 = rows % o2.length;
+        o2 = o2.slice(sh2).concat(o2.slice(0, sh2));
+        q[n - 1] = { q: "Wie viele Zeilen hat das Ergebnis am Ende?", opts: o2.map(function (x) { return x === 1 ? "1 Zeile" : x + " Zeilen"; }), ok: o2.indexOf(rows), why: "Das Ergebnis hat " + (rows === 1 ? "1 Zeile" : rows + " Zeilen") + "." };
+      }
+    }
+    return q;
+  }
+  function animQuizHtml(b, k) {
+    var qz = b.quiz[k], a = (b.qa || {})[k];
+    var h = '<div class="an-quiz"><b>🤔 Kurz vorhersagen:</b> ' + qz.q + '<div class="an-qopts">' + qz.opts.map(function (o, i) {
+      var cls = a ? (i === qz.ok ? " ok" : i === a.i ? " bad" : "") : "";
+      return '<button class="an-qo' + cls + '" data-act="animq" data-i="' + i + '"' + (a ? " disabled" : "") + ">" + (qz.code ? "<code>" + esc(o) + "</code>" : esc(o)) + "</button>"; }).join("") + "</div>";
+    if (a) h += '<p class="an-qfb">' + (a.i === qz.ok ? "✓ Richtig! " : "Nicht ganz. ") + esc(qz.why) + ' <button class="btn small primary" data-act="anim" data-to="' + k + '">Weiter ▶</button></p>';
+    else h += '<p class="an-qskip"><button class="linkbtn" data-act="animq" data-i="-1">ohne Tipp weiter</button></p>';
+    return h + "</div>";
+  }
+  function animShowQuiz(fig, b, k) {
+    var prev = +fig.dataset.k;
+    fig.innerHTML = animInner(b, prev, prev - 1);
+    fig.dataset.q = k;
+    var cap = fig.querySelector(".an-cap"); if (cap) cap.innerHTML = animQuizHtml(b, k);
+    fig.querySelectorAll('.an-ctl [data-act="anim"]').forEach(function (x) { if (x.dataset.v !== "-1") x.disabled = true; });
+  }
+  function animQAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.q, i = +el.dataset.i; if (!b || !b.quiz[k]) return;
+    b.qa = b.qa || {};
+    if (i < 0) { b.qa[k] = { i: -1, skip: true }; delete fig.dataset.q; animGo(fig, k); return; }
+    b.qa[k] = { i: i }; animShowQuiz(fig, b, k);
+  }
+  /* Version 14: Ausprobieren – einen Wert ändern und sehen, welchen Weg das Programm jetzt nimmt */
+  function animVaryHtml(b) {
+    if (!b.vary || !b.src0) return "";
+    var v = b.vary, cur = b.varyV || v.values[0];
+    return '<label class="an-vary no-print">🔧 Ausprobieren: ' + esc(v.label) + ' <select class="an-vary-sel">' + v.values.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></label>";
+  }
+  document.addEventListener("change", function (e) {
+    var sel = e.target; if (!sel.classList || !sel.classList.contains("an-vary-sel")) return;
+    var fig = sel.closest("figure.anim"), b = fig && ANIMS[+fig.dataset.n]; if (!b || !b.vary) return;
+    var v = b.vary, val = sel.value, rep = function (t) { return t.split(v.find).join(v.tpl.split("{v}").join(val)); };
+    if (b.kind === "java") b.files = b.src0.files.map(function (f) { return { name: f.name, code: rep(f.code) }; });
+    else b.sql = rep(b.src0.sql);
+    b.varyV = val; b.steps = null; b.qa = {}; b.quiz = null;
+    animStop(fig);
+    if (!animBuild(b.sid, b)) { toast("Mit diesem Wert lässt sich das Beispiel nicht ausführen."); return; }
+    b.quiz = {}; // beim Ausprobieren ohne Vorhersage-Stopps
+    fig.dataset.k = 0; delete fig.dataset.q; fig.innerHTML = animInner(b, 0, -1);
+    say13 && say13("Neuer Wert: " + val);
+  });
   function animInner(b, k, prev) {
     var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
-    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + '</b><span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
-    h += '<div class="an-stage">' + (b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
-    h += '<div class="an-cap" aria-live="polite">' + (st.xh || fmt(st.x)) + "</div>";
+    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + "</b>" + animVaryHtml(b) + '<span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
+    h += '<div class="an-stage">' + (b.kind === "vgl" ? vglStage(b, st, ps, k) : b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + (b.kind === "vgl" ? (st.x ? fmt(st.x) : k === last ? "Vergleichen Sie: An welcher Stelle gehen die beiden Fassungen auseinander?" : "Links und rechts läuft je ein Schritt weiter.") : st.xh || fmt(st.x)) + "</div>";
     h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
       '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
       '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
       '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
-    h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
+    if (b.kind !== "vgl") h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
     return h;
   }
   function animJava(b, st, ps) {
@@ -550,7 +682,7 @@
     return h;
   }
   function animSql(b, st, ps) {
-    var lines = b.sql.split("\n"), h = '<div class="an-sql"><pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>";
+    var lines = (b.sql || "").split("\n"), h = '<div class="an-sql">' + (b.sql ? '<pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>" : "");
     if (st.clause) h += '<div class="an-clause"><span>Jetzt:</span> <code>' + hlSql(st.clause) + "</code></div>";
     h += '<div class="an-tabs">' + (st.tables || b.tables).map(function (t) {
       var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
@@ -567,6 +699,8 @@
   function animGo(fig, k) {
     var b = ANIMS[+fig.dataset.n]; if (!b) return;
     var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
+    if (k > prev && b.quiz) for (var j = prev + 1; j <= k; j++) if (b.quiz[j] && !(b.qa && b.qa[j])) { animStop(fig); animShowQuiz(fig, b, j); return; }
+    delete fig.dataset.q;
     fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
   }
   function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
@@ -1230,6 +1364,7 @@
      ========================================================== */
   var ACT = {};
   ACT.anim = animAct;
+  ACT.animq = animQAct;
   function poolFor(ids) { var out = []; ids.forEach(function (id) { ((LK[id] && LK[id].pool) || []).forEach(function (p) { out.push(Object.assign({ sheet: id }, p)); }); }); return out; }
   function buildTest(ids, minutes, seed) {
     var pool = poolFor(ids), r = rng(seed), target = minutes, chosen = [], sum = 0;
@@ -6060,7 +6195,7 @@
     var parts = [], f = fehlerTask(id), mu = mehrUeben(id);
     if (plan.bonus.length) parts.push(["BB", "Bonus: " + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : ""), plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("")]);
     if (mu) parts.push(["BU", "Mehr üben", mu]);
-    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f)]);
+    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f) + fehlerAnimHtml(id)]);
     if (!parts.length) return "";
     var h = '<details class="bonus12" id="' + id + '-B" data-mem="BO"' + (memOpen(id, "BO", false) ? " open" : "") + '><summary><span class="b12-k">⭐ Bonusaufgaben</span><span class="b12-n">' + parts.map(function (p) { return p[1].replace(/^Bonus: /, ""); }).join(" · ") + "</span></summary>";
     h += '<p class="tier-note b12-intro">' + ES("Für alle, die schon fertig sind. Klappen Sie auf, was Sie machen möchten.", "Für alle, die mit den Aufgaben fertig sind und noch Zeit haben. Jeder Teil lässt sich einzeln aufklappen.") + "</p>";

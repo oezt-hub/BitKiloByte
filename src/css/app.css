@@ -2158,3 +2158,33 @@ details.fb-fold .tier-note { display: block; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .cr14-neu { animation: none; } }
 .task.sql14 .sql-actions .sql14-run { display: none; }
 .task.sql14 .actions [data-act="check"] { display: none; }
+
+/* Version 14: Vorhersagen, Ausprobieren, Fehler der Stunde in Bewegung */
+.anim .an-head { flex-wrap: wrap; }
+.an-vary { font-size: .85rem; display: inline-flex; gap: .35rem; align-items: center; margin-left: .6rem; background: var(--bg2, #f3f6fb); border: 1px solid var(--line); border-radius: 8px; padding: .1rem .45rem; }
+.an-vary select { font: inherit; padding: .05rem .25rem; }
+.an-quiz { border-left: 4px solid var(--acc, #2563eb); padding: .2rem .2rem .2rem .7rem; }
+.an-qopts { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0 .3rem; }
+.an-qo { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: .35rem .8rem; cursor: pointer; font: inherit; }
+.an-qo:hover:not([disabled]) { border-color: var(--acc, #2563eb); }
+.an-qo.ok { background: #e7f6ec; border-color: #2e9e5b; }
+.an-qo.bad { background: #fdecec; border-color: #d04545; }
+.an-qfb { margin: .3rem 0 0; }
+.an-qskip { margin: .2rem 0 0; font-size: .8rem; }
+.an-qskip .linkbtn { background: none; border: 0; color: var(--muted, #667); text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+.vgl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.vgl-col { border: 1px solid var(--line); border-radius: 10px; padding: .4rem; min-width: 0; overflow-x: auto; }
+.vgl-col.w { border-color: #e3a3a3; background: #fff8f8; }
+.vgl-col.r { border-color: #9fd3b2; background: #f6fcf8; }
+.vgl-h { font-weight: 700; margin-bottom: .3rem; }
+.vgl-col.w .vgl-h { color: #b03030; }
+.vgl-col.r .vgl-h { color: #1f7a45; }
+.vgl-cap { font-size: .85rem; margin-top: .35rem; }
+.vgl-err { color: #b03030; font-size: .85rem; }
+.vgl-col .an-tab tr.on td { background: #fff1b8; }
+.fehler-anim { margin-top: .6rem; }
+@media (max-width: 900px) { .vgl-grid { grid-template-columns: 1fr; } }
+.anim.vgl .an-java { grid-template-columns: 1fr; gap: 8px; }
+.anim.vgl .an-file:not(.act) { display: none; }
+.anim.vgl .an-java pre { font-size: 12px; }
+.anim.vgl .an-objs { display: none; }

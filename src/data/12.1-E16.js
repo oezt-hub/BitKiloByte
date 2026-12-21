@@ -1151,6 +1151,47 @@ window.CONTENT["12.1-E16"] = {
   "q": "Warum muss man nach einer Suche immer an den Fall „nicht gefunden“ denken?",
   "a": "Weil suche dann null liefert. Ruft man an null eine Methode auf, stürzt das Programm ab. Außerdem soll der Benutzer erfahren, dass er sich vertippt hat."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "LagerTest.java",
+     "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001));\n        lager.hinzufuegen(new Artikel(2002));\n        Artikel a = lager.suche(2002);\n        System.out.println(a == null ? \"nicht gefunden\" : \"gefunden: \" + a.getArtikelnr());\n    }\n}"
+    ],
+    [
+     "Lager.java",
+     "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n            return null;\n        }\n        return null;\n    }\n}"
+    ],
+    [
+     "Artikel.java",
+     "public class Artikel\n{\n    private int artikelnr;\n\n    public Artikel(int artikelnr)\n    {\n        this.artikelnr = artikelnr;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n}"
+    ]
+   ],
+   "main": "LagerTest"
+  },
+  "right": {
+   "files": [
+    [
+     "LagerTest.java",
+     "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001));\n        lager.hinzufuegen(new Artikel(2002));\n        Artikel a = lager.suche(2002);\n        System.out.println(a == null ? \"nicht gefunden\" : \"gefunden: \" + a.getArtikelnr());\n    }\n}"
+    ],
+    [
+     "Lager.java",
+     "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n        }\n        return null;\n    }\n}"
+    ],
+    [
+     "Artikel.java",
+     "public class Artikel\n{\n    private int artikelnr;\n\n    public Artikel(int artikelnr)\n    {\n        this.artikelnr = artikelnr;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n}"
+    ]
+   ],
+   "main": "LagerTest"
+  },
+  "max": 60
+ },
  "eigen": true,
  "bild": {
   "id": "IMG-12.1-E16-01",

@@ -151,7 +151,18 @@ window.CONTENT["12.1-E11"] = {
        "code": "public class Preis\n{\n    public static void main(String[] args)\n    {\n        double gewicht = 12.0;\n        String art = \"E\";\n        double kosten;\n        if (gewicht <= 2)\n        {\n            kosten = 4.5;\n        }\n        else if (gewicht <= 10)\n        {\n            kosten = 7.5;\n        }\n        else if (gewicht <= 31.5)\n        {\n            kosten = 12.0;\n        }\n        else\n        {\n            kosten = 45.0;\n        }\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n            default:\n                break;\n        }\n        System.out.println(\"Kosten: \" + kosten + \" Euro\");\n    }\n}"
       }
      ],
-     "main": "Preis"
+     "main": "Preis",
+     "vary": {
+      "label": "Gewicht (kg)",
+      "find": "double gewicht = 12.0;",
+      "tpl": "double gewicht = {v};",
+      "values": [
+       "12.0",
+       "1.0",
+       "8.0",
+       "40.0"
+      ]
+     }
     }
    ]
   },
@@ -1181,6 +1192,30 @@ window.CONTENT["12.1-E11"] = {
  "reflexion": {
   "q": "Erklären Sie an Herrn Nowaks Preisliste, warum die Reihenfolge der else-if-Bedingungen wichtig ist.",
   "a": "Java nimmt die erste wahre Bedingung. Stünde „bis 31,5 kg“ oben, würde auch ein Päckchen mit 1 kg 12 Euro kosten."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Preis.java",
+     "public class Preis\n{\n    public static void main(String[] args)\n    {\n        double kosten = 12.0;\n        String art = \"E\";\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n            case \"A\":\n                kosten = 0;\n                break;\n        }\n        System.out.println(\"Kosten: \" + kosten + \" Euro\");\n    }\n}"
+    ]
+   ],
+   "main": "Preis"
+  },
+  "right": {
+   "files": [
+    [
+     "Preis.java",
+     "public class Preis\n{\n    public static void main(String[] args)\n    {\n        double kosten = 12.0;\n        String art = \"E\";\n        switch (art)\n        {\n            case \"E\":\n                kosten = kosten + 7.5;\n                break;\n            case \"A\":\n                kosten = 0;\n                break;\n        }\n        System.out.println(\"Kosten: \" + kosten + \" Euro\");\n    }\n}"
+    ]
+   ],
+   "main": "Preis"
+  }
  },
  "eigen": true,
  "bild": {

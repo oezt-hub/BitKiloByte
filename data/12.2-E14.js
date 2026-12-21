@@ -1018,6 +1018,14 @@ window.CONTENT["12.2-E14"] = {
   "q": "Erklären Sie den Unterschied zwischen INNER JOIN und LEFT JOIN an einem Beispiel aus dem Monatsbericht.",
   "a": "INNER JOIN zeigt nur Zeilen mit Partner, z. B. Tickets mit Firma. LEFT JOIN behält alle Zeilen der linken Tabelle, z. B. alle Kunden – auch Optik Brenner ohne Ticket, dort steht NULL."
  },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr = NULL",
+  "right": "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr IS NULL"
+ },
  "eigen": true,
  "bild": {
   "id": "IMG-12.2-E14-01",
