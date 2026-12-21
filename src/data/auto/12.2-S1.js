@@ -325,7 +325,7 @@ window.CONTENT["12.2-S1"] = {
 "nr": "6",
 "tier": "standard",
 "title": "Ein ER-Diagramm zeichnen",
-"x": "In jedem Schulungsraum stehen mehrere Geräte (zum Beispiel Beamer und Rechner). Jedes Gerät steht in genau einem Raum. Zum Raum werden die Raumnummer und der Name gespeichert. Zum Gerät werden die Gerätenummer, die Bezeichnung und das Kaufdatum gespeichert.",
+"x": "In jedem Schulungsraum stehen mehrere Geräte (zum Beispiel LFD und Rechner). Jedes Gerät steht in genau einem Raum. Zum Raum werden die Raumnummer und der Name gespeichert. Zum Gerät werden die Gerätenummer, die Bezeichnung und das Kaufdatum gespeichert.",
 "items": [
 {
 "id": "f1",

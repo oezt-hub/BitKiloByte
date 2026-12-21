@@ -109,6 +109,27 @@ window.CONTENT["12.1-E17"] = {
        "f": "Geerbte Methoden sind ohne Neuimplementierung verfügbar."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert bei super(…)?",
+     "files": [
+      {
+       "name": "KundenTest.java",
+       "code": "public class KundenTest\n{\n    public static void main(String[] args)\n    {\n        Firmenkunde f = new Firmenkunde(601, \"Café Morgenrot\", \"Bonn\", \"DE123456789\");\n        f.anzeigen();\n    }\n}"
+      },
+      {
+       "name": "Kunde.java",
+       "code": "public class Kunde\n{\n    protected int kundennr;\n    protected String name;\n    protected String ort;\n\n    public Kunde(int kundennr, String name, String ort)\n    {\n        this.kundennr = kundennr;\n        this.name = name;\n        this.ort = ort;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(kundennr + \" \" + name + \", \" + ort);\n    }\n}"
+      },
+      {
+       "name": "Firmenkunde.java",
+       "code": "public class Firmenkunde extends Kunde\n{\n    private String ustId;\n\n    public Firmenkunde(int kundennr, String name, String ort, String ustId)\n    {\n        super(kundennr, name, ort);\n        this.ustId = ustId;\n    }\n}"
+      }
+     ],
+     "main": "KundenTest"
     }
    ]
   },
@@ -331,6 +352,10 @@ window.CONTENT["12.1-E17"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "public class Privatkunde   // Ergänzen: erbt von Kunde\n{\n    private boolean ersteBestellung;\n\n    public Privatkunde(int kundennr, String name, String ort, boolean ersteBestellung)\n    {\n        // Ergänzen: 1. den Konstruktor von Kunde aufrufen\n        // Ergänzen: 2. ersteBestellung speichern\n    }\n}"
+   },
    "x": {
     "e": "Kunde und Firmenkunde stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Klasse Privatkunde. Klicken Sie dann auf **🔍 Code prüfen**.",
     "s": "Die Klassen Kunde und Firmenkunde aus der Information stehen fertig als Reiter im Code-Fenster. Schreiben Sie die Unterklasse Privatkunde und klicken Sie auf **🔍 Code prüfen**.",

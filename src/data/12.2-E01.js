@@ -297,7 +297,8 @@ window.CONTENT["12.2-E01"] = {
     },
     {
      "t": "p",
-     "x": "**Tabelle fahrzeug**"
+     "x": "**Tabelle fahrzeug**",
+     "more": true
     },
     {
      "t": "table",
@@ -322,11 +323,14 @@ window.CONTENT["12.2-E01"] = {
        "K-WS 12",
        "Ford Transit"
       ]
-     ]
+     ],
+     "more": true,
+     "moreLabel": "Die drei Tabellen mit allen Zeilen"
     },
     {
      "t": "p",
-     "x": "**Tabelle mitarbeiter**"
+     "x": "**Tabelle mitarbeiter**",
+     "more": true
     },
     {
      "t": "table",
@@ -356,11 +360,13 @@ window.CONTENT["12.2-E01"] = {
        "Paul Richter",
        "Support"
       ]
-     ]
+     ],
+     "more": true
     },
     {
      "t": "p",
-     "x": "**Tabelle fahrt**"
+     "x": "**Tabelle fahrt**",
+     "more": true
     },
     {
      "t": "table",
@@ -413,7 +419,8 @@ window.CONTENT["12.2-E01"] = {
        "204",
        "3"
       ]
-     ]
+     ],
+     "more": true
     },
     {
      "t": "box",
@@ -504,7 +511,9 @@ window.CONTENT["12.2-E01"] = {
       "e": "In Java hatte ein Artikel ein Attribut `lieferant`. Es zeigte auf ein Lieferant-Objekt. In der Datenbank macht das der **Fremdschlüssel**.",
       "s": "In der Lagerverwaltung (12.1) hatte jeder Artikel ein Attribut `lieferant`, das auf ein Lieferant-Objekt verwies – die Lieferantendaten gab es nur einmal. In der Datenbank übernimmt diese Aufgabe der **Fremdschlüssel**: Die Fahrt verweist mit der fahrzeugnr auf genau ein Fahrzeug.",
       "f": "In der Lagerverwaltung (12.1) hatte jeder Artikel ein Attribut `lieferant`, das auf ein Lieferant-Objekt verwies – die Lieferantendaten gab es nur einmal. In der Datenbank übernimmt diese Aufgabe der **Fremdschlüssel**: Die Fahrt verweist mit der fahrzeugnr auf genau ein Fahrzeug."
-     }
+     },
+     "more": true,
+     "moreLabel": "Das kennen Sie schon aus 12.1"
     }
    ]
   }

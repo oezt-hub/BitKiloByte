@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E01"] = {
 "l": "Information",
 "m": 20,
 "so": "Plenum",
-"x": "Klasse und Objekt sowie das Klassendiagramm am Beamer besprechen, die sechs BlueJ-Schritte einmal vormachen."
+"x": "Klasse und Objekt sowie das Klassendiagramm am LFD besprechen, die sechs BlueJ-Schritte einmal vormachen."
 },
 {
 "l": "Arbeitsphase",
@@ -209,6 +209,6 @@ window.LEHRKRAFT["12.1-E01"] = {
 ],
 "ziel": "Die Lernenden unterscheiden Klasse, Objekt, Attribut, Attributwert und Methode, lesen und zeichnen ein UML-Klassendiagramm und legen in BlueJ ein Projekt mit einem Klassengerüst an.",
 "kopien": "Blatt M01 für alle (doppelseitig).",
-"vorbereitung": "BlueJ auf den Schulrechnern starten und Speicherort für Projekte klären (persönlicher Ordner oder Netzlaufwerk). Beamer.",
+"vorbereitung": "BlueJ auf den Schulrechnern starten und Speicherort für Projekte klären (persönlicher Ordner oder Netzlaufwerk). LFD.",
 "stolpersteine": "Die Beispielvorlage von BlueJ wird nicht vollständig gelöscht (doppelte Klammern). Klassenname wird klein geschrieben. Projekt wird auf dem lokalen Desktop gespeichert und ist in der nächsten Woche nicht mehr auffindbar."
 };

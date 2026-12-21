@@ -17,6 +17,12 @@ window.CONTENT["12.1-E09"] = {
   "Setter",
   "private"
  ],
+ "bild": {
+  "id": "IMG-12.1-E09-01",
+  "alt": "Eine Rechnung liegt in einem gläsernen Tresor. Der direkte Griff durch das Glas ist gesperrt, am Schalter daneben wird der Betrag ordnungsgemäß geändert.",
+  "cap": "Die Punkte sollen sicher sein, auch vor einer schnellen „Reparatur“.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der Mitte steht ein gläserner Tresor, in dem ein Blatt Papier mit angedeuteten Zeilen liegt (eine Rechnung, ohne lesbaren Text). Links versucht eine Person, mit einem langen Greifarm direkt durch das Glas an das Papier zu kommen; ein rundes rotes Verbotssymbol ohne Schrift zeigt, dass das nicht geht. Rechts am Tresor ist ein kleiner Bankschalter mit Fenster. Dort reicht eine freundliche Mitarbeiterin einer Bäckerin mit Schürze und Brötchenkorb ein Formular. Personen divers dargestellt. WICHTIG: keinerlei Text, Buchstaben, Zahlen oder Logos im Bild. Querformat 16:9."
+ },
  "einstieg": [
   {
    "id": "a",
@@ -205,6 +211,33 @@ window.CONTENT["12.1-E09"] = {
       "+ einloesen(anzahl : int) : void"
      ],
      "cap": "Die fertige Klasse Bonuskonto"
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert, wenn zu viele Punkte eingelöst werden?",
+     "files": [
+      {
+       "name": "BonusTest.java",
+       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k3 = new Bonuskonto(\"Blumenhaus Thelen\", 120);\n        k3.einloesen(300);\n        k3.einloesen(100);\n    }\n}"
+      },
+      {
+       "name": "Bonuskonto.java",
+       "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void einloesen(int anzahl)\n    {\n        if (anzahl <= punkte)\n        {\n            punkte = punkte - anzahl;\n        }\n        else\n        {\n            System.out.println(\"Nicht genug Punkte.\");\n        }\n    }\n}"
+      }
+     ],
+     "main": "BonusTest",
+     "vary": {
+      "label": "Einlösen",
+      "find": "einloesen(300)",
+      "tpl": "einloesen({v})",
+      "values": [
+       "300",
+       "120",
+       "50"
+      ]
+     }
     }
    ]
   }
@@ -1020,11 +1053,5 @@ window.CONTENT["12.1-E09"] = {
   "q": "Wie verhindert die Klasse Bonuskonto jetzt, dass ein Konto wie bei Blumenhaus Thelen ins Minus rutscht?",
   "a": "punkte ist private, also kann niemand den Wert direkt ändern. Punkte ändern sich nur über einloesen, und einloesen lehnt zu hohe Anzahlen ab."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-E09-01",
-  "alt": "Eine Rechnung liegt in einem gläsernen Tresor. Der direkte Griff durch das Glas ist gesperrt, am Schalter daneben wird der Betrag ordnungsgemäß geändert.",
-  "cap": "Datenkapselung: kein Griff durchs Glas, sondern über den Schalter.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD6E2), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der Mitte steht ein gläserner Tresor, in dem ein Blatt Papier mit angedeuteten Zeilen liegt (eine Rechnung, ohne lesbaren Text). Links versucht eine Person, mit einem langen Greifarm direkt durch das Glas an das Papier zu kommen; ein rundes rotes Verbotssymbol ohne Schrift zeigt, dass das nicht geht. Rechts am Tresor ist ein kleiner Bankschalter mit Fenster. Dort reicht eine freundliche Mitarbeiterin einer Bäckerin mit Schürze und Brötchenkorb ein Formular. Personen divers dargestellt. WICHTIG: keinerlei Text, Buchstaben, Zahlen oder Logos im Bild. Querformat 16:9."
- }
+ "eigen": true
 };

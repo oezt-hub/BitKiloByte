@@ -53,6 +53,6 @@ module.exports = function (H, D) {
   };
   const lk = lkA("Die Lernenden weisen mit SQL-Testfällen nach, dass Kennzahlen, Aufschlüsselungen und Listen des Service-Monatsberichts stimmen, und erläutern WHERE/HAVING, INNER/LEFT JOIN und NULL im Rahmen der Abnahme.",
     "Aggregatfunktion im WHERE. ORDER BY auf die falsche Spalte. INNER JOIN, wo LEFT JOIN nötig ist. = NULL statt IS NULL. COUNT(*) beim Zählen mit 0.",
-    "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.");
+    "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.");
   return { id: "12.2-A7", sheet: sheet, lk: lk };
 };

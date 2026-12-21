@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.1-A2"] = {
    "l": "Übergabe im Plenum",
    "m": 12,
    "so": "Plenum",
-   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+   "x": "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
   },
   {
    "l": "Mängelliste und Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A2"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
+ "vorbereitung": "LFD. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Code wird vorgelesen statt erklärt – Satzanfänge an die Tafel. Ganzzahldivision (punkte / 10) nachrechnen lassen. Argument und Parameter werden verwechselt.",
  "qa": []
 };

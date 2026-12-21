@@ -12,13 +12,13 @@ module.exports = function (H, D) {
         "Hallo,\n\ndas brauche ich:\n\n1. Jedes Fahrzeug und jede Person steht nur einmal drin.\n2. Ich sehe auf einen Blick, wer welche Fahrten gemacht hat.\n3. Ich weiß, wer welches Fahrzeug fahren darf – und seit wann.\n4. Jedes Fahrzeug hat eine Tankkarte.\n5. Die Werkstattaufträge kommen auch in die Datenbank.\n\nViele Grüße\nHerr Schröder",
         "Hallo,\n\nfür den Fuhrpark brauche ich Folgendes:\n\n1. Fahrzeuge und Mitarbeiter werden nur einmal gespeichert; Schreibfehler wie beim Transporter dürfen nicht mehr passieren.\n2. Zu jeder Fahrt ist klar, wer mit welchem Fahrzeug gefahren ist.\n3. Ich kann festhalten, wer welches Fahrzeug fahren darf und seit wann.\n4. Jedes Fahrzeug hat genau eine Tankkarte.\n5. Die Aufträge der Kfz-Service Brandt GmbH sollen ebenfalls in die Datenbank – ohne doppelte Angaben.\n\nViele Grüße\nHerr Schröder"] }],
     problem: ["Wie plant man eine Datenbank, in der jede Angabe nur einmal steht?", "Wie entwirft man eine Datenbank so, dass jede Angabe genau einmal gespeichert ist und sich die Daten nicht widersprechen können?"],
-    auftrag: ["Sie planen die Fuhrpark-Datenbank in fünf Schritten: Liste zerlegen, ER-Diagramm zeichnen, Kardinalitäten bestimmen, Tabellen festlegen, normalisieren. Danach entwerfen Sie allein eine Datenbank für Frau Demir.", "Entwerfen Sie die Fuhrpark-Datenbank in fünf Schritten: Redundanz erkennen und Liste zerlegen, ER-Modell erstellen, Kardinalitäten 1:1, 1:n, n:m bestimmen, Relationenmodell ableiten, bis zur 3. Normalform normalisieren. In der Abnahme entwerfen Sie eigenständig die Schulungsdatenbank für Frau Demir."],
+    auftrag: ["Sie planen die Fuhrpark-Datenbank in fünf Schritten: Liste zerlegen, einen Plan zeichnen, klären, wie viele zu wie vielen gehören, Tabellen festlegen, eine unordentliche Liste in Ordnung bringen. Danach entwerfen Sie allein eine Datenbank für Frau Demir.", "Entwerfen Sie die Fuhrpark-Datenbank in fünf Schritten: doppelte Angaben finden und die Liste zerlegen, einen Plan der Daten und ihrer Zusammenhänge zeichnen, klären, wie viele zu wie vielen gehören, aus dem Plan Tabellen ableiten und eine unübersichtliche Liste schrittweise bereinigen. In der Abnahme entwerfen Sie eigenständig die Schulungsdatenbank für Frau Demir."],
     fertig: [
       { id: "12.2-E01", t: "Die Probleme des Fahrtenbuchs sind benannt; die Liste ist in Tabellen zerlegt." },
-      { id: "12.2-E02", t: "Mitarbeiter, Fahrt und Fahrzeug stehen im ER-Diagramm." },
-      { id: "12.2-E03", t: "Alle Beziehungen haben die richtige Kardinalität, auch „darf fahren“." },
-      { id: "12.2-E04", t: "Das Relationenmodell mit Primär- und Fremdschlüsseln steht." },
-      { id: "12.2-E05", t: "Die Werkstattliste ist in der 3. Normalform." },
+      { id: "12.2-E02", t: "Mitarbeiter, Fahrt und Fahrzeug stehen in einem Plan der Datenbank." },
+      { id: "12.2-E03", t: "Für jede Beziehung ist geklärt, wie viele zu wie vielen gehören, auch bei „darf fahren“." },
+      { id: "12.2-E04", t: "Aus dem Plan sind Tabellen mit Schlüsseln geworden." },
+      { id: "12.2-E05", t: "Die Werkstattliste ist so zerlegt, dass keine vermeidbare doppelte Angabe bleibt." },
       { id: "12.2-A5", t: "Frau Demir hat den Entwurf der Schulungsdatenbank abgenommen." }]
   };
   const blatt = {};
@@ -38,8 +38,8 @@ module.exports = function (H, D) {
   };
   blatt["12.2-E02"] = {
     neu: true,
-    tls: ["Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Der Plan heißt ER-Diagramm. Heute zeichnen Sie Mitarbeiter, Fahrt und Fahrzeug.",
-      "Das Fahrtenbuch ist in Tabellen zerlegt – doch wie hängen sie zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. Dieser Plan heißt **ER-Diagramm**. Heute modellieren Sie Mitarbeiter, Fahrt und Fahrzeug und bestimmen die Kardinalität 1:n."],
+    tls: ["Die Liste ist zerlegt. Herr Okafor sagt: „Bevor wir Tabellen bauen, zeichnen wir einen Plan.“ Auf dem Plan soll man sehen, welche Daten es gibt und wie sie zusammenhängen.",
+      "Das Fahrtenbuch ist in Tabellen zerlegt – doch wie hängen sie zusammen? „Bevor wir eine einzige Tabelle anlegen, zeichnen wir einen Plan“, sagt Herr Okafor. Auf dem Plan soll das ganze Team sehen, welche Daten es gibt und wie Mitarbeiter, Fahrt und Fahrzeug zusammenhängen."],
     material: [{ typ: "notiz", von: "Herrn Okafor", text: ["**Was wir wissen:**\n– Ein Mitarbeiter hat persnr, Name und Abteilung.\n– Eine Fahrt hat fahrtnr, Datum, km und Zweck.\n– Ein Mitarbeiter unternimmt viele Fahrten.\n– Jede Fahrt unternimmt genau ein Mitarbeiter.",
       "**Fachliche Regeln:**\n– Ein Mitarbeiter wird durch persnr, Name und Abteilung beschrieben.\n– Eine Fahrt hat fahrtnr, Datum, Kilometer und Zweck.\n– Ein Mitarbeiter kann beliebig viele Fahrten unternehmen.\n– Jede Fahrt wird von genau einem Mitarbeiter unternommen."] }],
     erkunden: ["Welche Wörter in der Notiz sind „Dinge“? Welche sind Eigenschaften?", "Welche Begriffe der Notiz beschreiben Dinge, welche ihre Eigenschaften, welche eine Beziehung?"],
@@ -53,11 +53,11 @@ module.exports = function (H, D) {
   };
   blatt["12.2-E03"] = {
     neu: true,
-    tls: ["Herr Schröder fragt: „Wer darf eigentlich welches Fahrzeug fahren?“ Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Heute lernen Sie die Beziehung n:m kennen.",
-      "„Wer darf eigentlich welches Fahrzeug fahren – und seit wann?“, fragt Herr Schröder. Sabine Krüger darf zwei Fahrzeuge fahren, den Transporter dürfen zwei Personen fahren. Mit 1:n lässt sich das nicht darstellen. Heute unterscheiden Sie 1:1, 1:n und n:m und lernen das Beziehungsattribut kennen."],
+    tls: ["Herr Schröder fragt: „Wer darf eigentlich welches Fahrzeug fahren?“ Sabine Krüger darf zwei Fahrzeuge fahren. Den Transporter dürfen zwei Personen fahren. Auch das soll in den Plan.",
+      "„Wer darf eigentlich welches Fahrzeug fahren – und seit wann?“, fragt Herr Schröder. Sabine Krüger darf zwei Fahrzeuge fahren, den Transporter dürfen zwei Personen fahren. Mit 1:n lässt sich das nicht darstellen. Und auch das Datum „seit“ muss irgendwo in den Plan."],
     material: [{ typ: "tabelle", titel: "Fahrberechtigungen (von Hand notiert)", head: ["**Mitarbeiter**", "**darf fahren**", "**seit**"], rows: [["Sabine Krüger", "VW ID.3", "01.03.2025"], ["Sabine Krüger", "Škoda Octavia", "01.03.2025"], ["Murat Aydın", "Ford Transit", "15.06.2024"], ["Lena Vogt", "VW ID.3", "01.09.2026"], ["Paul Richter", "Ford Transit", "10.10.2026"]] }],
     erkunden: ["Wie viele Fahrzeuge darf eine Person fahren? Wie viele Personen ein Fahrzeug?", "Bestimmen Sie für Mitarbeiter und Fahrzeug beide Richtungen: Wie viele … je …? Wohin gehört das Datum „seit“?"],
-    frage: ["Wie zeichnet man „viele zu viele“?", "Wie modelliert man eine Beziehung, bei der in beide Richtungen „viele“ gilt – und wohin gehört eine Angabe, die von beiden abhängt?"],
+    frage: ["Wie zeigt der Plan, wer welches Fahrzeug fahren darf – und seit wann?", "Wie stellt man im Plan dar, wer welches Fahrzeug fahren darf – und wohin gehört das Datum „seit“?"],
     weg: ["Wir bestimmen die Kardinalität mit zwei Fragen und hängen „seit“ an die Raute.", "Wir unterscheiden 1:1, 1:n und n:m mit zwei Fragen, zeichnen das Gesamtmodell des Fuhrparks und modellieren „seit“ als Beziehungsattribut."],
     ideen: ["in beide Richtungen „viele“", "das Datum gehört zu beiden zusammen", "eine eigene Liste der Berechtigungen"],
     fehler: { x: "So hat ein Teammitglied „seit“ modelliert:", code: "Mitarbeiter (persnr, name, abteilung, seit)", q: "Warum passt „seit“ hier nicht?", a: "Sabine Krüger darf zwei Fahrzeuge fahren – eventuell seit verschiedenen Tagen. Beim Mitarbeiter ist aber nur ein Datum möglich. „seit“ hängt von Mitarbeiter **und** Fahrzeug ab und gehört an die Beziehung." },
@@ -68,10 +68,10 @@ module.exports = function (H, D) {
   blatt["12.2-E04"] = {
     neu: true,
     tls: ["Das ER-Modell ist fertig. Aber die Datenbank kennt keine Rauten, nur Tabellen. Herr Okafor fragt: „Wo kommt ‚seit‘ hin?“ Heute machen Sie aus dem Plan Tabellen.",
-      "Das ER-Modell des Fuhrparks steht. Eine Datenbank speichert aber keine Rechtecke und Rauten, sondern nur Tabellen. „Wo landet eigentlich ‚seit‘?“, fragt Herr Okafor. Heute überführen Sie das ER-Modell mit drei Regeln in ein Relationenmodell."],
+      "Das ER-Modell des Fuhrparks steht. Eine Datenbank speichert aber keine Rechtecke und Rauten, sondern nur Tabellen. „Wo landet eigentlich ‚seit‘?“, fragt Herr Okafor. Heute machen Sie aus dem Plan Tabellen."],
     material: [],
     erkunden: ["Welche Teile hat das ER-Modell? Was davon könnte eine Tabelle werden?", "Welche Elemente enthält das ER-Modell, und wie könnten sie in Tabellen abgebildet werden?"],
-    frage: ["Wie wird aus dem ER-Modell eine Tabelle?", "Nach welchen Regeln wird ein ER-Modell in Tabellen mit Primär- und Fremdschlüsseln überführt?"],
+    frage: ["Wie wird aus dem ER-Modell eine Tabelle?", "Wie wird aus dem ER-Modell des Fuhrparks eine Datenbank aus Tabellen – und wo landet „seit“?"],
     weg: ["Wir wenden drei Regeln an: Entitätstyp, 1:n, n:m.", "Wir wenden drei Regeln an (Entitätstyp → Tabelle, 1:n → Fremdschlüssel auf der n-Seite, n:m → eigene Tabelle) und schlagen über Fremdschlüssel nach."],
     ideen: ["jedes Rechteck eine Tabelle", "die Nummer der anderen Tabelle mitspeichern", "für „darf fahren“ eine eigene Tabelle"],
     fehler: { x: "So hat ein Teammitglied die Beziehung Fahrt – Fahrzeug umgesetzt:", code: "fahrzeug (fahrzeugnr, kennzeichen, modell, ↑fahrtnr)", q: "Was ist falsch?", a: "Der Fremdschlüssel steht auf der 1-Seite. Ein Fahrzeug hat viele Fahrten – in eine Spalte passt nur eine fahrtnr. Richtig: fahrzeugnr als Fremdschlüssel in fahrt." },
@@ -82,7 +82,7 @@ module.exports = function (H, D) {
   blatt["12.2-E05"] = {
     neu: true,
     tls: ["Die Werkstatt schickt alle Aufträge in einer Liste. Der Ölwechsel steht zweimal mit Preis drin. Jetzt wird er teurer. Heute bringen Sie die Liste Schritt für Schritt in Ordnung.",
-      "Die Kfz-Service Brandt GmbH schickt alle Werkstattaufträge in einer einzigen Liste – mehrere Leistungen in einem Feld, Preise und Fahrzeugdaten mehrfach. Ausgerechnet jetzt wird der Ölwechsel teurer. Heute normalisieren Sie die Liste schrittweise bis zur 3. Normalform."],
+      "Die Kfz-Service Brandt GmbH schickt alle Werkstattaufträge in einer einzigen Liste – mehrere Leistungen in einem Feld, Preise und Fahrzeugdaten mehrfach. Ausgerechnet jetzt wird der Ölwechsel teurer. Heute bringen Sie die Liste Schritt für Schritt in Ordnung."],
     material: [{ typ: "tabelle", titel: "Werkstattliste der Kfz-Service Brandt GmbH", head: D.WL_HEAD, rows: D.WL_ROWS }],
     erkunden: ["Was ist an der Werkstattliste anders als an einer guten Tabelle?", "Welche Felder enthalten mehrere Werte, welche Angaben stehen mehrfach in der Liste?"],
     frage: ["Wie bringt man die Liste Schritt für Schritt in Ordnung?", "Wie prüft man eine Tabelle systematisch und zerlegt sie, bis keine vermeidbare Redundanz mehr bleibt?"],

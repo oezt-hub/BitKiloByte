@@ -58,6 +58,6 @@ module.exports = function (H, C) {
   };
   const lk = LK("Die Lernenden lesen, ordnen und überführen UML-Sequenzdiagramme zu Abläufen in der Lagerverwaltung (Vertiefung, Reserve).",
     ablaufK(false, "Frau Yıldız' Frage: Wer redet mit wem bei auslagern(2001, 5)?", "Elemente des Sequenzdiagramms, Code → Diagramm in drei Schritten, Abgrenzung zum Klassendiagramm.", "Aufgaben 1–5; Aufgabe 3 zusätzlich auf Papier zeichnen.", "Diagramme vergleichen, Blitzcheck, Exit-Ticket."),
-    "Klassen statt Objekte oben eingetragen. Rückgaben vergessen. Reihenfolge der Aufrufe vertauscht (Zeit läuft nach unten). main fragt die Artikel direkt.", { vorbereitung: "Beamer; Papier für Skizzen." });
+    "Klassen statt Objekte oben eingetragen. Rückgaben vergessen. Reihenfolge der Aufrufe vertauscht (Zeit läuft nach unten). main fragt die Artikel direkt.", { vorbereitung: "LFD; Papier für Skizzen." });
   return { id: "12.1-E14", sheet: sheet, lk: lk };
 };

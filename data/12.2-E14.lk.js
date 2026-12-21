@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E14"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 6 am Beamer), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 6 am LFD), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
  "stolpersteine": "= NULL statt IS NULL. Tabellen im LEFT JOIN vertauscht. COUNT(*) statt COUNT(t.ticketnr) beim Zählen mit 0. LEFT JOIN, wo INNER JOIN reicht.",
  "qa": []
 };

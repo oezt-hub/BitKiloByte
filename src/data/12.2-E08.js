@@ -81,6 +81,18 @@ window.CONTENT["12.2-E08"] = {
        "f": "Texte und Datumswerte stehen in einfachen Anführungszeichen, Zahlen ohne."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was passiert bei INSERT, UPDATE und DELETE?",
+     "sql": "",
+     "stmts": [
+      "INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('1.10', 'Seminarraum Nord', 14)",
+      "UPDATE raum\nSET plaetze = 18\nWHERE raumnr = '1.10'",
+      "DELETE FROM raum\nWHERE raumnr = '1.10'"
+     ]
     }
    ]
   },
@@ -1078,6 +1090,15 @@ window.CONTENT["12.2-E08"] = {
  "reflexion": {
   "q": "Welche Regel nehmen Sie aus heute mit, bevor Sie in einer echten Datenbank UPDATE oder DELETE ausführen?",
   "a": "Erst die Bedingung prüfen – am besten vorher mit SELECT und derselben WHERE-Bedingung schauen, welche Zeilen betroffen sind."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig: Was bleibt übrig?",
+  "wrong": "DELETE FROM buchung\nWHERE kursnr = 307",
+  "right": "DELETE FROM buchung\nWHERE kursnr = 307 AND teilnehmernr = 204",
+  "show": "SELECT * FROM buchung WHERE kursnr = 307"
  },
  "eigen": true,
  "bild": {

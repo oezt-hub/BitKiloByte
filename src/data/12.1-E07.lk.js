@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E07"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klasse Bonuskonto wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 4 nicht schafft, übernimmt die Klasse aus der Information.",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klasse Bonuskonto wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 4 nicht schafft, übernimmt die Klasse aus der Information.",
  "stolpersteine": "void vergessen. Aufruf ohne Objekt in main (anzeigen(); statt k1.anzeigen();). Klammern beim Aufruf vergessen. Attributnamen in Anführungszeichen (\"kunde\") geben festen Text aus.",
  "qa": []
 };

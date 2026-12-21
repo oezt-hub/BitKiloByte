@@ -235,7 +235,9 @@ window.CONTENT["12.1-E01"] = {
       "**🔍 Code prüfen** übersetzt Ihren Code und testet ihn. Fehler meldet ByteBach mit Zeilennummer.",
       "**▶ Ausführen** startet ein Programm mit main. Die Ausgabe erscheint im Terminal, die Objekte darunter.",
       "Ihr Code wird automatisch gespeichert. In der nächsten Lerneinheit steht die Klasse Rechnung schon bereit."
-     ]
+     ],
+     "more": true,
+     "moreLabel": "So arbeiten Sie im Code-Fenster"
     }
    ]
   }

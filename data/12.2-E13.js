@@ -59,9 +59,9 @@ window.CONTENT["12.2-E13"] = {
     {
      "t": "p",
      "x": {
-      "e": "In ticket steht nur die Kundennummer. Der Name steht in kunde. Für den Bericht braucht man beides.",
-      "s": "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr. Der Firmenname steht in der Tabelle kunde. Für einen lesbaren Bericht müssen beide Tabellen verbunden werden.",
-      "f": "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr. Der Firmenname steht in der Tabelle kunde. Für einen lesbaren Bericht müssen beide Tabellen verbunden werden."
+      "e": "In ticket steht nur die Kundennummer. Der Name steht in kunde.",
+      "s": "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr, der Firmenname steht in kunde.",
+      "f": "Die Tabelle ticket enthält nur den Fremdschlüssel kundennr, der Firmenname steht in kunde."
      }
     },
     {
@@ -106,24 +106,218 @@ window.CONTENT["12.2-E13"] = {
    "title": "Tabellen verbinden: INNER JOIN … ON",
    "blocks": [
     {
+     "t": "anim",
+     "kind": "sql",
+     "title": "Was macht INNER JOIN … ON?",
+     "sql": "SELECT ticket.ticketnr, kunde.firma\nFROM ticket\nINNER JOIN kunde ON ticket.kundennr = kunde.kundennr;",
+     "tables": [
+      {
+       "name": "ticket",
+       "cols": [
+        "ticketnr",
+        "kategorie",
+        "kundennr"
+       ],
+       "rows": [
+        [
+         1001,
+         "Kasse",
+         501
+        ],
+        [
+         1002,
+         "Software",
+         502
+        ],
+        [
+         1003,
+         "Drucker",
+         501
+        ],
+        [
+         1004,
+         "Software",
+         503
+        ]
+       ]
+      },
+      {
+       "name": "kunde",
+       "cols": [
+        "kundennr",
+        "firma"
+       ],
+       "rows": [
+        [
+         501,
+         "Bäckerei Hoffmann GmbH"
+        ],
+        [
+         502,
+         "Autohaus Berger KG"
+        ],
+        [
+         503,
+         "Elektro Schmitz e.K."
+        ],
+        [
+         504,
+         "Getränkehandel Brück OHG"
+        ]
+       ]
+      }
+     ],
+     "result": {
+      "cols": [
+       "ticketnr",
+       "firma"
+      ],
+      "rows": [
+       [
+        1001,
+        "Bäckerei Hoffmann GmbH"
+       ],
+       [
+        1002,
+        "Autohaus Berger KG"
+       ],
+       [
+        1003,
+        "Bäckerei Hoffmann GmbH"
+       ],
+       [
+        1004,
+        "Elektro Schmitz e.K."
+       ]
+      ]
+     },
+     "steps": [
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "x": {
+        "e": "Links die Tickets, rechts die Kunden. Im Ticket steht nur die Kundennummer.",
+        "s": "Die Tabelle ticket kennt nur die Kundennummer. Den Firmennamen hat die Tabelle kunde. Beide haben die Spalte kundennr.",
+        "f": "Die Tabelle ticket kennt nur die Kundennummer. Den Firmennamen hat die Tabelle kunde. Beide haben die Spalte kundennr."
+       }
+      },
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "hl": {
+        "ticket": [
+         0
+        ],
+        "kunde": [
+         0
+        ]
+       },
+       "on": true,
+       "res": 1,
+       "x": {
+        "e": "Ticket 1001 hat Kunde 501. In kunde steht 501: Bäckerei Hoffmann. Das passt. Daraus wird eine Zeile im Ergebnis.",
+        "s": "ON vergleicht `ticket.kundennr = kunde.kundennr`. Für Ticket 1001 passt Kunde 501 – beide Zeilen werden zu einer Ergebniszeile.",
+        "f": "ON vergleicht `ticket.kundennr = kunde.kundennr`. Für Ticket 1001 passt Kunde 501 – beide Zeilen werden zu einer Ergebniszeile."
+       }
+      },
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "hl": {
+        "ticket": [
+         1
+        ],
+        "kunde": [
+         1
+        ]
+       },
+       "on": true,
+       "res": 2,
+       "x": {
+        "e": "Ticket 1002 hat Kunde 502: Autohaus Berger.",
+        "s": "Ticket 1002 findet seinen Partner: Kunde 502.",
+        "f": "Ticket 1002 findet seinen Partner: Kunde 502."
+       }
+      },
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "hl": {
+        "ticket": [
+         2
+        ],
+        "kunde": [
+         0
+        ]
+       },
+       "on": true,
+       "res": 3,
+       "x": {
+        "e": "Ticket 1003 hat wieder Kunde 501. Ein Kunde kann viele Tickets haben.",
+        "s": "Ticket 1003 gehört wieder zu Kunde 501 – ein Kunde kann in mehreren Ergebniszeilen stehen.",
+        "f": "Ticket 1003 gehört wieder zu Kunde 501 – ein Kunde kann in mehreren Ergebniszeilen stehen."
+       }
+      },
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "hl": {
+        "ticket": [
+         3
+        ],
+        "kunde": [
+         2
+        ]
+       },
+       "on": true,
+       "res": 4,
+       "x": {
+        "e": "Ticket 1004 hat Kunde 503: Elektro Schmitz.",
+        "s": "Ticket 1004 findet Kunde 503.",
+        "f": "Ticket 1004 findet Kunde 503."
+       }
+      },
+      {
+       "k": {
+        "ticket": "kundennr",
+        "kunde": "kundennr"
+       },
+       "dim": {
+        "kunde": [
+         3
+        ]
+       },
+       "res": 4,
+       "x": {
+        "e": "Kunde 504 hat hier kein Ticket. Er kommt im Ergebnis nicht vor.",
+        "s": "Kunde 504 hat in diesem Auszug kein Ticket. INNER JOIN zeigt nur Zeilen mit Partner – 504 fehlt im Ergebnis.",
+        "f": "Kunde 504 hat in diesem Auszug kein Ticket. INNER JOIN zeigt nur Zeilen mit Partner – 504 fehlt im Ergebnis."
+       }
+      }
+     ]
+    },
+    {
      "t": "code",
      "code": "SELECT ticket.ticketnr, kunde.firma\nFROM ticket\nINNER JOIN kunde ON ticket.kundennr = kunde.kundennr;",
      "title": "Jedes Ticket mit Firmennamen"
     },
     {
-     "t": "ul",
-     "items": [
-      {
-       "e": "Nach INNER JOIN steht die zweite Tabelle.",
-       "s": "INNER JOIN nennt die zweite Tabelle.",
-       "f": "INNER JOIN nennt die zweite Tabelle."
-      },
-      {
-       "e": "Nach ON steht, welche Spalten zusammenpassen: Fremdschlüssel = Primärschlüssel.",
-       "s": "ON gibt die Verbindung an: Fremdschlüssel der einen Tabelle = Primärschlüssel der anderen.",
-       "f": "ON gibt die Verbindung an: Fremdschlüssel der einen Tabelle = Primärschlüssel der anderen."
-      }
-     ]
+     "t": "p",
+     "x": {
+      "e": "Nach INNER JOIN steht die zweite Tabelle. Nach ON steht, welche Spalten zusammenpassen.",
+      "s": "INNER JOIN nennt die zweite Tabelle, ON die Verbindung: Fremdschlüssel = Primärschlüssel.",
+      "f": "INNER JOIN nennt die zweite Tabelle, ON die Verbindung: Fremdschlüssel = Primärschlüssel."
+     }
     },
     {
      "t": "box",
@@ -166,9 +360,9 @@ window.CONTENT["12.2-E13"] = {
     {
      "t": "p",
      "x": {
-      "e": "Nach dem JOIN geht alles wie gewohnt: WHERE, GROUP BY, ORDER BY.",
-      "s": "Nach dem JOIN arbeitet man mit der verbundenen Tabelle wie gewohnt weiter: WHERE, GROUP BY, HAVING, ORDER BY.",
-      "f": "Nach dem JOIN arbeitet man mit der verbundenen Tabelle wie gewohnt weiter: WHERE, GROUP BY, HAVING, ORDER BY."
+      "e": "Danach geht alles wie gewohnt: WHERE, GROUP BY, ORDER BY.",
+      "s": "Danach geht alles wie gewohnt: WHERE, GROUP BY, HAVING, ORDER BY.",
+      "f": "Danach geht alles wie gewohnt: WHERE, GROUP BY, HAVING, ORDER BY."
      }
     },
     {
@@ -1001,6 +1195,14 @@ window.CONTENT["12.2-E13"] = {
  "reflexion": {
   "q": "Erklären Sie mit eigenen Worten, wie INNER JOIN zu jedem Ticket die passende Firma findet – und warum dabei Zeilen verloren gehen können.",
   "a": "Der JOIN vergleicht den Fremdschlüssel kundennr in ticket mit dem Primärschlüssel in kunde und setzt passende Zeilen zusammen. Zeilen ohne Partner (z. B. Tickets ohne Bearbeiter) lässt INNER JOIN weg."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.ticketnr = k.kundennr",
+  "right": "SELECT t.ticketnr, k.firma\nFROM ticket t\nINNER JOIN kunde k ON t.kundennr = k.kundennr"
  },
  "eigen": true,
  "bild": {

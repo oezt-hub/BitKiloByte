@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E07"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 4 am Beamer im SQL-Labor), Fehler der Stunde (fehlendes Komma), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 4 am LFD im SQL-Labor), Fehler der Stunde (fehlendes Komma), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
  "stolpersteine": "Fehlendes Komma vor FOREIGN KEY. raumnr als INTEGER. buchung mit Primärschlüssel nur auf kursnr. Fremdschlüssel auf eine noch nicht angelegte Tabelle.",
  "qa": []
 };

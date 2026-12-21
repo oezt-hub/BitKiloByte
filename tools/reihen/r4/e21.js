@@ -48,6 +48,7 @@ for (int i = 0; i < liste.length; i++)
     ziel: { e: "Am Ende der Lerneinheit speichern Sie viele Werte in einem Array und rechnen ihre Summe aus.", s: "Am Ende der Lerneinheit können Sie viele Werte in einem Array speichern, über den Index darauf zugreifen und mit einer for-Schleife Summe, Durchschnitt, Höchstwert und Anzahl berechnen." },
     ichkann: ["Ich kann ein [[Array]] mit Startwerten anlegen.", "Ich kann über den [[Index]] einen Wert lesen und ändern.", "Ich kann mit for und length alle Werte durchlaufen und auswerten."],
     begriffe: ["Array", "Index", "for-Schleife", "Variable"],
+    bild: { cap: "Fünf Tage, fünf Zahlen – und bald ein ganzes Jahr." },
     einstieg: [
       fld("a", "a", L("Von Montag bis Freitag hat Herr Lindner die Warenausgänge notiert. Wie viele Variablen bräuchten Sie dafür mit Ihrem bisherigen Wissen?", "Herr Lindner hat die Warenausgänge von Montag bis Freitag notiert. Wie viele Variablen bräuchten Sie mit Ihrem bisherigen Wissen, um sie zu speichern?"), { num: 5 }),
       { id: "a2", type: "predict", lbl: "b", q: "Was gibt `for (int i = 0; i < 3; i++) { System.out.println(i); }` aus?", lines: ["0", "1", "2"] }],
@@ -128,6 +129,6 @@ for (int i = 0; i < liste.length; i++)
   const lk = LK("Die Lernenden speichern Tageswerte in einem Array und berechnen mit Zählschleifen Summe, Durchschnitt, Maximum und Anzahl.",
     ablaufK(false, "Herrn Lindners Frage: Wie viele Thermorollen gehen pro Tag raus? Fünf Variablen – und für ein ganzes Jahr?", "Array anlegen, Index ab 0, length, Summe/Maximum/Zähler als Muster, Ganzzahldivision und (double).", "Basis: Aufgaben 1–3. Standard: 4–6 (Aufgabe 6 am Rechner). Experte: 7 und 8.", "Aufgabe 6 vorstellen, Fehler der Stunde (i <= length), Kernsatz, Blitzcheck, Exit-Ticket."),
     "Index beginnt bei 1. i <= length führt zum Abbruch. length mit Klammern. max mit 0 begonnen. 47 / 5 ergibt 9 statt 9.4 (Ganzzahldivision).",
-    { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen Lieferant und Artikel aus E13 werden nur in Aufgabe 7 gebraucht." });
+    { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen Lieferant und Artikel aus E13 werden nur in Aufgabe 7 gebraucht." });
   return { id: "12.1-E21", sheet: sheet, lk: lk };
 };

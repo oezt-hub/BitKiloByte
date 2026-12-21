@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.2-A6"] = {
    "l": "Übergabe im Plenum",
    "m": 12,
    "so": "Plenum",
-   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+   "x": "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
   },
   {
    "l": "Mängelliste und Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-A6"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Schulungsdatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Schulungsdatenbank). Keine Installation nötig.",
  "stolpersteine": "DELETE bei buchung mit nur einer Schlüsselspalte. ORDER BY vor WHERE. OR-Bedingung verkürzt. Texte ohne Anführungszeichen (Raumnummer '1.05').",
  "qa": []
 };

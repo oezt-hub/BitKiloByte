@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E21"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen Lieferant und Artikel aus E13 werden nur in Aufgabe 7 gebraucht.",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen Lieferant und Artikel aus E13 werden nur in Aufgabe 7 gebraucht.",
  "stolpersteine": "Index beginnt bei 1. i <= length führt zum Abbruch. length mit Klammern. max mit 0 begonnen. 47 / 5 ergibt 9 statt 9.4 (Ganzzahldivision).",
  "qa": []
 };

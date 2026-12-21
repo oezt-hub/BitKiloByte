@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E14"] = {
 "l": "Information",
 "m": 30,
 "so": "Plenum",
-"x": "Dieselbe Abfrage zweimal am Beamer, einmal mit INNER JOIN (10 Zeilen), einmal mit LEFT JOIN (12 Zeilen). Die beiden zusätzlichen Zeilen suchen lassen. Dann IS NULL und das Zählen."
+"x": "Dieselbe Abfrage zweimal am LFD, einmal mit INNER JOIN (10 Zeilen), einmal mit LEFT JOIN (12 Zeilen). Die beiden zusätzlichen Zeilen suchen lassen. Dann IS NULL und das Zählen."
 },
 {
 "l": "Arbeitsphase",

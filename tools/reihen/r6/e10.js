@@ -78,8 +78,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Welcher der neuen Befehle wird Frau Demir im Alltag am meisten helfen? Begründen Sie.", a: "Individuell, z. B. ORDER BY für den Schulungsplan oder LIKE, wenn sie einen Kurstitel nicht genau kennt." }
   };
   const lk = LK("Die Lernenden sortieren Abfrageergebnisse, suchen mit LIKE nach Mustern, mit BETWEEN in Bereichen, blenden Doppelte aus und finden leere Felder mit IS NULL.",
-    ablaufK(false, "Problem-Werkstatt: Frau Demir sucht einen Kurs, dessen Titel sie nicht mehr genau weiß.", "ORDER BY (ASC/DESC, mehrere Spalten), LIKE mit % und _, BETWEEN, DISTINCT, NULL und IS NULL.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7 (Klammern bei AND/OR).", "Präsentation (Aufgabe 4 am Beamer), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Frau Demir sucht einen Kurs, dessen Titel sie nicht mehr genau weiß.", "ORDER BY (ASC/DESC, mehrere Spalten), LIKE mit % und _, BETWEEN, DISTINCT, NULL und IS NULL.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7 (Klammern bei AND/OR).", "Präsentation (Aufgabe 4 am LFD), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."),
     "LIKE ohne Platzhalter oder = statt LIKE. ORDER BY vor WHERE. = NULL statt IS NULL. AND/OR ohne Klammern.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
   return { id: "12.2-E10", sheet: sheet, lk: lk };
 };

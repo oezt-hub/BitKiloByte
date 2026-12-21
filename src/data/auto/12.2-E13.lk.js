@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E13"] = {
 "l": "Information",
 "m": 30,
 "so": "Plenum",
-"x": "Am Datenblatt mit zwei Fingern zeigen: linker Finger auf der Rechnung, rechter Finger sucht den Kunden mit derselben Nummer. Dann die Abfrage am Beamer. Die Bedingung hinter ON einmal weglassen und die 70 Zeilen zeigen."
+"x": "Am Datenblatt mit zwei Fingern zeigen: linker Finger auf der Rechnung, rechter Finger sucht den Kunden mit derselben Nummer. Dann die Abfrage am LFD. Die Bedingung hinter ON einmal weglassen und die 70 Zeilen zeigen."
 },
 {
 "l": "Arbeitsphase",

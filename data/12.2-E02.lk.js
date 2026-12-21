@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E02"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 4 am Beamer), Fehler der Stunde (Kardinalität vertauscht), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 4 am LFD), Fehler der Stunde (Kardinalität vertauscht), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Kein Rechner nötig.",
+ "vorbereitung": "LFD. Kein Rechner nötig.",
  "stolpersteine": "Kardinalitäten vertauscht (1 und n an der falschen Seite) – immer die zwei Fragen stellen. Entität und Entitätstyp verwechselt. Beziehung als Attribut gezeichnet.",
  "qa": []
 };

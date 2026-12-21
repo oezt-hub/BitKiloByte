@@ -217,6 +217,19 @@ window.CONTENT["12.2-E07"] = {
        "f": "Spalten werden durch Kommas getrennt, nach der letzten Angabe steht keines."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was passiert beim Anlegen?",
+     "sql": "",
+     "base": "",
+     "stmts": [
+      "CREATE TABLE raum (\n  raumnr VARCHAR(5) PRIMARY KEY,\n  bezeichnung VARCHAR(40) NOT NULL,\n  plaetze INTEGER\n)",
+      "INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('1.05', 'Seminarraum Ost', 12)",
+      "INSERT INTO raum (raumnr, bezeichnung, plaetze)\nVALUES ('2.14', 'EDV-Schulungsraum', 16)"
+     ]
     }
    ]
   },

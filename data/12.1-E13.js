@@ -221,6 +221,28 @@ window.CONTENT["12.1-E13"] = {
       "s": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *).",
       "f": "Eine **Assoziation** ist eine Beziehung zwischen Klassen. Im Code ist sie ein Attribut vom Typ der anderen Klasse, im Klassendiagramm eine Linie mit **Multiplizitäten** (1, *)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie kennt der Artikel seinen Lieferanten?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l = new Lieferant(72, \"Printwerk AG\");\n        Artikel a2 = new Artikel(2002, \"Etikettendrucker\", l);\n        Artikel a3 = new Artikel(2003, \"Thermorollen\", l);\n        a2.anzeigen();\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.lieferant = lieferant;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(bezeichnung + \" von \" + lieferant.getFirma());\n    }\n}"
+      },
+      {
+       "name": "Lieferant.java",
+       "code": "public class Lieferant\n{\n    private int nr;\n    private String firma;\n\n    public Lieferant(int nr, String firma)\n    {\n        this.nr = nr;\n        this.firma = firma;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 45
     }
    ]
   },
@@ -513,6 +535,10 @@ window.CONTENT["12.1-E13"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private int bestand;\n    // Ergänzen: Attribut für den Lieferanten\n\n    // Ergänzen: vierter Parameter für den Lieferanten\n    public Artikel(int artikelnr, String bezeichnung, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.bestand = bestand;\n        // Ergänzen: den Lieferanten speichern\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public String getBezeichnung()\n    {\n        return bezeichnung;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public boolean istKnapp()\n    {\n        return bestand < 5;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n\n    public void anzeigen()\n    {\n        // Ergänzen: am Ende die Firma des Lieferanten anhängen\n        System.out.println(artikelnr + \" | \" + bezeichnung + \" | \" + bestand + \" Stück\");\n    }\n}"
+   },
    "x": {
     "e": "Die Klasse `Lieferant` ist fertig. Sie steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. Klicken Sie dann auf **🔍 Code prüfen**. ByteBach erzeugt einen Lieferanten und einen Artikel und ruft `anzeigen()` auf.",
     "s": "Die fertige Klasse `Lieferant` aus der Information steht als Reiter im Code-Fenster. Schreiben Sie selbst die Klasse `Artikel`. **🔍 Code prüfen** erzeugt den Lieferanten 71 Scantec GmbH, Bielefeld, und den Artikel 2001 Barcode-Scanner mit 8 Stück und ruft `anzeigen()` am Artikel auf.",

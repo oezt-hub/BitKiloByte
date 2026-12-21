@@ -2651,7 +2651,10 @@
     // läuft bis zum Ende, bis zur Eingabe, bis zum Haltepunkt oder bis max Schritte (für die Oberfläche in Portionen)
     // mode: "run" | "into" | "over" | "out"
     go: function (mode, max) {
-      var m = this.m, depth0 = m.stack.length, n = 0, first = true;
+      // 21.12.2026: Nur beim allerersten Aufruf den Methodenkopf von main überspringen. Vorher wurde bei jedem
+      // Fortsetzen die nächste Anweisung übersprungen, „Nächste Zeile“ und „Hinein“ ließen also jede zweite Zeile aus.
+      var m = this.m, depth0 = m.stack.length, n = 0, first = !this.begun;
+      this.begun = true;
       max = max || 20000; mode = mode || "run";
       if (this.state === "done" || this.state === "error" || this.state === "stopped") return this.state;
       this.state = "running";

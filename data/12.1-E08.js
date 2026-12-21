@@ -17,6 +17,12 @@ window.CONTENT["12.1-E08"] = {
   "Rückgabewert",
   "Methode"
  ],
+ "bild": {
+  "id": "IMG-12.1-E08-01",
+  "alt": "Ein freundlicher Rechen-Automat: Oben werden ein Preisschild und ein Artikel eingeworfen, unten kommt ein fertiger Beleg heraus.",
+  "cap": "Mal 200 Punkte, mal 25: Das Konto soll mit jeder Zahl zurechtkommen.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In einem kleinen, hellen Büro eines Softwarehauses steht ein freundlicher, kastenförmiger Rechen-Automat mit zwei Einwurfschlitzen oben. Eine junge Buchhalterin wirft in den linken Schlitz eine Karte mit einem Paket-Symbol und in den rechten Schlitz eine Karte mit einem Preisschild-Symbol. Aus der Ausgabeschale unten kommt ein Kassenbon heraus. Pfeile deuten an: hinein und heraus. Die Person ist divers dargestellt. WICHTIG: keinerlei Text, Buchstaben, Zahlen oder Logos im Bild. Querformat 16:9."
+ },
  "einstieg": [
   {
    "id": "a",
@@ -107,6 +113,23 @@ window.CONTENT["12.1-E08"] = {
       "s": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl.",
       "f": "Beim Aufruf wird das **Argument** (200) in den **Parameter** (`anzahl`) kopiert. Datentyp und Anzahl müssen passen: `gutschreiben(int anzahl)` braucht genau eine ganze Zahl."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert mit Parameter und Rückgabewert?",
+     "files": [
+      {
+       "name": "BonusTest.java",
+       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        k1.gutschreiben(200);\n        double wert = k1.berechneWert();\n        System.out.println(\"Wert: \" + wert + \" Euro\");\n    }\n}"
+      },
+      {
+       "name": "Bonuskonto.java",
+       "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\n    public double berechneWert()\n    {\n        return punkte / 10.0;\n    }\n}"
+      }
+     ],
+     "main": "BonusTest"
     }
    ]
   },
@@ -1071,11 +1094,5 @@ window.CONTENT["12.1-E08"] = {
   "q": "Erklären Sie an `k1.gutschreiben(200)` und `k1.berechneWert()` den Unterschied zwischen Parameter und Rückgabewert.",
   "a": "Bei gutschreiben geht ein Wert in die Methode hinein (Argument 200 → Parameter anzahl). Bei berechneWert kommt ein Ergebnis aus der Methode heraus (return)."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-E08-01",
-  "alt": "Ein freundlicher Rechen-Automat: Oben werden ein Preisschild und ein Artikel eingeworfen, unten kommt ein fertiger Beleg heraus.",
-  "cap": "Eine Methode als Automat: Werte hinein, Ergebnis heraus.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In einem kleinen, hellen Büro eines Softwarehauses steht ein freundlicher, kastenförmiger Rechen-Automat mit zwei Einwurfschlitzen oben. Eine junge Buchhalterin wirft in den linken Schlitz eine Karte mit einem Paket-Symbol und in den rechten Schlitz eine Karte mit einem Preisschild-Symbol. Aus der Ausgabeschale unten kommt ein Kassenbon heraus. Pfeile deuten an: hinein und heraus. Die Person ist divers dargestellt. WICHTIG: keinerlei Text, Buchstaben, Zahlen oder Logos im Bild. Querformat 16:9."
- }
+ "eigen": true
 };

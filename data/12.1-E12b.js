@@ -106,6 +106,29 @@ window.CONTENT["12.1-E12b"] = {
       }
      ],
      "title": "druckeEtiketten(anzahl)"
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie zählt die for-Schleife?",
+     "files": [
+      {
+       "name": "Etiketten.java",
+       "code": "public class Etiketten\n{\n    public static void main(String[] args)\n    {\n        int anzahl = 3;\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl);\n        }\n        System.out.println(\"Fertig\");\n    }\n}"
+      }
+     ],
+     "main": "Etiketten",
+     "vary": {
+      "label": "Anzahl Pakete",
+      "find": "int anzahl = 3;",
+      "tpl": "int anzahl = {v};",
+      "values": [
+       "3",
+       "1",
+       "5"
+      ]
+     }
     }
    ]
   },
@@ -991,6 +1014,31 @@ window.CONTENT["12.1-E12b"] = {
  "reflexion": {
   "q": "Woran erkennen Sie, dass eine for-Schleife besser passt als while?",
   "a": "Wenn die Anzahl der Durchläufe vorher feststeht, zum Beispiel 4 Etiketten für 4 Pakete."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Etiketten.java",
+     "public class Etiketten\n{\n    public static void main(String[] args)\n    {\n        int anzahl = 4;\n        for (int i = 1; i < anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Etiketten"
+  },
+  "right": {
+   "files": [
+    [
+     "Etiketten.java",
+     "public class Etiketten\n{\n    public static void main(String[] args)\n    {\n        int anzahl = 4;\n        for (int i = 1; i <= anzahl; i++)\n        {\n            System.out.println(\"Paket \" + i + \" von \" + anzahl);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Etiketten"
+  },
+  "max": 60
  },
  "eigen": true,
  "bild": {

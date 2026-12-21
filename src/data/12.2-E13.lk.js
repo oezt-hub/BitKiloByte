@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E13"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (JOIN über die falsche Spalte), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (JOIN über die falsche Spalte), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
  "stolpersteine": "ON über die falsche Spalte (ticketnr = kundennr). Mehrdeutige Spalte ohne Tabellennamen. WHERE vor dem JOIN. Fehlende Zeilen beim INNER JOIN für einen Fehler gehalten.",
  "qa": []
 };

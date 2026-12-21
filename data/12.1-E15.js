@@ -108,6 +108,24 @@ window.CONTENT["12.1-E15"] = {
       "s": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`.",
       "f": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert in der Liste?",
+     "files": [
+      {
+       "name": "LagerTest.java",
+       "code": "import java.util.ArrayList;\n\npublic class LagerTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Artikel> liste = new ArrayList<Artikel>();\n        liste.add(new Artikel(2001, 8));\n        liste.add(new Artikel(2002, 3));\n        int summe = 0;\n        for (Artikel a : liste)\n        {\n            summe = summe + a.getBestand();\n        }\n        System.out.println(\"Gesamtbestand: \" + summe);\n    }\n}"
+      },
+      {
+       "name": "Artikel.java",
+       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+      }
+     ],
+     "main": "LagerTest",
+     "max": 50
     }
    ]
   },
@@ -368,6 +386,10 @@ window.CONTENT["12.1-E15"] = {
    ],
    "pc": true,
    "produkt": true,
+   "kurz45": {
+    "min": 7,
+    "starter": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe;\n\n    public Lager()\n    {\n        artikelListe = new ArrayList<Artikel>();\n    }\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public int getAnzahl()\n    {\n        return artikelListe.size();\n    }\n\n    // Ergänzen: alleAnzeigen() – jeder Artikel zeigt sich an\n\n    // Ergänzen: gesamtBestand() – zählt den Bestand aller Artikel zusammen\n}"
+   },
    "x": {
     "e": "Schreiben Sie die Klasse `Lager` aus der Information. Zum Testen ist `LagerTest` fertig und steht als Reiter im Code-Fenster. Starten Sie es mit **▶ Ausführen**.",
     "s": "Schreiben Sie die Klasse `Lager` aus der Information im Code-Fenster. Zum Testen steht die fertige Klasse `LagerTest` als Reiter bereit. Starten Sie main mit **▶ Ausführen**: Sie legt ein Lager an, fügt die drei Artikel hinzu, zeigt alle an und gibt Anzahl und Gesamtbestand aus.",

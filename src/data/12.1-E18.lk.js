@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E18"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "Abstrakte Methode mit Rumpf. Anderer Rückgabetyp beim Überschreiben. Objekt der abstrakten Klasse erzeugt. Überschreiben (gleiche Signatur) mit Überladen (andere Parameter) verwechselt.",
  "qa": []
 };

@@ -99,6 +99,6 @@ module.exports = function (H, C) {
   const lk = LK("Die Lernenden implementieren lineare Suche, Aktualisierung und gefilterte Ausgabe im Lager und behandeln den Fall null.",
     ablaufK(false, "Lieferschein: 5 × Artikel 2001 und 1 × Artikel 2099. Wie findet das Programm den Artikel – und was, wenn es ihn nicht gibt?", "Lineare Suche mit vorzeitigem return, null prüfen, auslagern(nummer, menge), Filter mit && und equals (Nachbestellliste).", "Basis: Aufgaben 1–3 (Suche verfolgen, Puzzle, Methoden schreiben). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (return null in der Schleife), Kernsatz, Blitzcheck, Exit-Ticket."),
     "return null in der Schleife. = statt ==. Ergebnis von suche ohne null-Prüfung benutzt. Strings mit == verglichen. remove(artikelnr) statt remove(a).",
-    { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen aus E15 stehen im Code-Fenster schon bereit." });
+    { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen aus E15 stehen im Code-Fenster schon bereit." });
   return { id: "12.1-E16", sheet: sheet, lk: lk };
 };

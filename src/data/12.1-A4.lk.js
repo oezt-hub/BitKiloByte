@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.1-A4"] = {
    "l": "Übergabe im Plenum",
    "m": 12,
    "so": "Plenum",
-   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+   "x": "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
   },
   {
    "l": "Mängelliste und Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-A4"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
+ "vorbereitung": "LFD. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
  "stolpersteine": "Bestand nach dem Auslagern falsch nachgerechnet (2099 doch abgezogen). Assoziation als „Kopie des Lieferanten“ erklärt – Verweis betonen. Negativer Bestand bei zu großer Menge wird nicht als Mangel erkannt.",
  "qa": []
 };

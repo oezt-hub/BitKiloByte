@@ -116,6 +116,13 @@ window.CONTENT["12.2-E14"] = {
       "s": "Die Reihenfolge der Tabellen ist entscheidend: Die Tabelle, deren Zeilen vollständig erhalten bleiben sollen, steht links – also nach FROM.",
       "f": "Die Reihenfolge der Tabellen ist entscheidend: Die Tabelle, deren Zeilen vollständig erhalten bleiben sollen, steht links – also nach FROM."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was macht LEFT JOIN anders?",
+     "sql": "SELECT kunde.firma, ticket.ticketnr\nFROM kunde\nLEFT JOIN ticket ON kunde.kundennr = ticket.kundennr"
     }
    ]
   },
@@ -1010,6 +1017,14 @@ window.CONTENT["12.2-E14"] = {
  "reflexion": {
   "q": "Erklären Sie den Unterschied zwischen INNER JOIN und LEFT JOIN an einem Beispiel aus dem Monatsbericht.",
   "a": "INNER JOIN zeigt nur Zeilen mit Partner, z. B. Tickets mit Firma. LEFT JOIN behält alle Zeilen der linken Tabelle, z. B. alle Kunden – auch Optik Brenner ohne Ticket, dort steht NULL."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "sql",
+  "title": "Falsch und richtig im Ergebnis",
+  "wrong": "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr = NULL",
+  "right": "SELECT k.firma\nFROM kunde k\nLEFT JOIN ticket t ON k.kundennr = t.kundennr\nWHERE t.ticketnr IS NULL"
  },
  "eigen": true,
  "bild": {

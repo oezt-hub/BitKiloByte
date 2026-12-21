@@ -122,6 +122,25 @@ window.CONTENT["12.1-E19"] = {
        "f": "`Integer.parseInt` konvertiert einen String in int und wirft bei ungültigem Format eine NumberFormatException."
       }
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert bei einer falschen Eingabe?",
+     "files": [
+      {
+       "name": "Buchung.java",
+       "code": "import java.util.Scanner;\n\npublic class Buchung\n{\n    public static void main(String[] args)\n    {\n        Scanner sc = new Scanner(System.in);\n        int teilnehmer = 0;\n        boolean ok = false;\n        do\n        {\n            System.out.println(\"Wie viele Teilnehmende?\");\n            String eingabe = sc.nextLine();\n            try\n            {\n                teilnehmer = Integer.parseInt(eingabe);\n                ok = true;\n            }\n            catch (NumberFormatException e)\n            {\n                System.out.println(\"Bitte eine ganze Zahl eingeben.\");\n            }\n        }\n        while (!ok);\n        System.out.println(\"Gebucht: \" + teilnehmer);\n    }\n}"
+      }
+     ],
+     "main": "Buchung",
+     "input": [
+      "drei",
+      "3"
+     ],
+     "max": 40,
+     "intro": "Im Beispiel tippt jemand zuerst **drei** und dann **3**."
     }
    ]
   },

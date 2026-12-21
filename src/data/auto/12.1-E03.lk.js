@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E03"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Main-Methode als fester Baustein, print und println live am Beamer zeigen, das Programm Rechnungsprogramm gemeinsam lesen, die Wertetabelle an der Tafel vormachen."
+"x": "Main-Methode als fester Baustein, print und println live am LFD zeigen, das Programm Rechnungsprogramm gemeinsam lesen, die Wertetabelle an der Tafel vormachen."
 },
 {
 "l": "Arbeitsphase",

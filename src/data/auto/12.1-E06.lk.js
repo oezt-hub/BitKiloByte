@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E06"] = {
 "l": "Problemaufriss",
 "m": 15,
 "so": "Plenum / Einzelarbeit",
-"x": "Das Programm Falle am Beamer starten. Die Lernenden vermuten die Ursache. Den Eingabespeicher an der Tafel zeichnen: 1 0 0 1 ↵."
+"x": "Das Programm Falle am LFD starten. Die Lernenden vermuten die Ursache. Den Eingabespeicher an der Tafel zeichnen: 1 0 0 1 ↵."
 },
 {
 "l": "Information",

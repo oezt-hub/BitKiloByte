@@ -76,8 +76,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie mit eigenen Worten den Unterschied zwischen Projektion und Selektion.", a: "Projektion wählt Spalten aus (SELECT …), Selektion wählt Zeilen aus (WHERE …). Meist braucht man beides." }
   };
   const lk = LK("Die Lernenden beantworten Fragen der Personalentwicklung mit SELECT, unterscheiden Projektion und Selektion und verknüpfen Bedingungen mit AND und OR.",
-    ablaufK(false, "Problem-Werkstatt: „Wer aus dem Vertrieb macht eine Schulung?“ – wie findet man das in der Tabelle?", "SELECT … FROM, Projektion, WHERE mit Vergleichsoperatoren, Selektion, AND und OR, Anführungszeichen bei Text und Datum.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (OR ohne zweites „kategorie =“), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: „Wer aus dem Vertrieb macht eine Schulung?“ – wie findet man das in der Tabelle?", "SELECT … FROM, Projektion, WHERE mit Vergleichsoperatoren, Selektion, AND und OR, Anführungszeichen bei Text und Datum.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (OR ohne zweites „kategorie =“), Kernsatz, Blitzcheck."),
     "Fehlende Anführungszeichen bei Text. > statt >= bei „mindestens“. OR-Bedingung verkürzt zu kategorie = 'Recht' OR 'Sicherheit'. Spalte und Tabelle vertauscht.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
   return { id: "12.2-E09", sheet: sheet, lk: lk };
 };

@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.1-E13"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Lagerverwaltung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information.",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Lagerverwaltung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information.",
  "stolpersteine": "Lieferant als String übergeben. getLieferant ohne Klammern. Firmenname in Anführungszeichen statt Lieferant-Objekt beim Erzeugen des Artikels. Multiplizitäten an der falschen Seite notiert.",
  "qa": []
 };

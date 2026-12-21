@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E22"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Das Fenster läuft im Code-Fenster von ByteBach unter dem Terminal (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Das Fenster läuft im Code-Fenster von ByteBach unter dem Terminal (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "addActionListener vergessen: Der Klick bewirkt nichts, Java meldet keinen Fehler. actionPerformed nicht public oder falsch geschrieben. getText() direkt als int. e.getSource() == \"Buchen\" statt == buchenKnopf. Ohne setLayout zeigt das Fenster nur den zuletzt hinzugefügten Teil. Nach einer Codeänderung das alte Fenster nicht geschlossen (in BlueJ).",
  "qa": []
 };

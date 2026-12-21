@@ -126,7 +126,9 @@ window.CONTENT["12.1-E22"] = {
        "s": "Erst `setVisible(true)` zeigt das Fenster an. Danach ist `main` fertig – das Fenster bleibt aber offen.",
        "f": "setVisible(true) macht das Fenster sichtbar; das Programm endet danach nicht, sondern wartet auf Ereignisse."
       }
-     ]
+     ],
+     "more": true,
+     "moreLabel": "Was die Zeilen im Einzelnen tun"
     },
     {
      "t": "box",

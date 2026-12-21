@@ -163,7 +163,9 @@ window.CONTENT["12.1-E03"] = {
        "ja",
        "nein"
       ]
-     ]
+     ],
+     "more": true,
+     "moreLabel": "Attribut oder lokale Variable?"
     },
     {
      "t": "box",
@@ -189,6 +191,19 @@ window.CONTENT["12.1-E03"] = {
      "t": "box",
      "kind": "tipp",
      "x": "In ByteBach starten: Klicken Sie auf **▶ Ausführen**. ByteBach startet immer die Methode main. Die Ausgabe erscheint im Terminal unter dem Code."
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Was passiert in main()?",
+     "files": [
+      {
+       "name": "Anzeige.java",
+       "code": "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        String kunde = \"Bäckerei Schmitz\";\n        double netto = 200.0;\n        double brutto = netto * 1.19;\n        System.out.println(\"Rechnung an \" + kunde);\n        System.out.println(\"Brutto: \" + brutto + \" Euro\");\n    }\n}"
+      }
+     ],
+     "main": "Anzeige"
     }
    ]
   },
@@ -791,6 +806,30 @@ window.CONTENT["12.1-E03"] = {
  "reflexion": {
   "q": "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?",
   "a": "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor."
+ },
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Anzeige.java",
+     "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        double netto = 200.0;\n        double steuer = netto * 0.19;\n        System.out.println(\"Brutto: \" + netto + steuer);\n    }\n}"
+    ]
+   ],
+   "main": "Anzeige"
+  },
+  "right": {
+   "files": [
+    [
+     "Anzeige.java",
+     "public class Anzeige\n{\n    public static void main(String[] args)\n    {\n        double netto = 200.0;\n        double steuer = netto * 0.19;\n        System.out.println(\"Brutto: \" + (netto + steuer));\n    }\n}"
+    ]
+   ],
+   "main": "Anzeige"
+  }
  },
  "eigen": true,
  "bild": {

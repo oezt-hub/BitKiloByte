@@ -29,7 +29,7 @@ window.LEHRKRAFT["12.2-E01"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Kein Rechner nötig; die Aufgaben laufen in ByteBach.",
+ "vorbereitung": "LFD. Kein Rechner nötig; die Aufgaben laufen in ByteBach.",
  "stolpersteine": "Kennzeichen als Primärschlüssel gewählt (kann sich ändern). Fremdschlüssel in die falsche Tabelle gelegt (fahrtnr in fahrzeug). Anomalien verwechselt – auf das Verb achten: ändern, einfügen, löschen.",
  "qa": []
 };

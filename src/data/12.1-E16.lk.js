@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E16"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen aus E15 stehen im Code-Fenster schon bereit.",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klassen aus E15 stehen im Code-Fenster schon bereit.",
  "stolpersteine": "return null in der Schleife. = statt ==. Ergebnis von suche ohne null-Prüfung benutzt. Strings mit == verglichen. remove(artikelnr) statt remove(a).",
  "qa": []
 };

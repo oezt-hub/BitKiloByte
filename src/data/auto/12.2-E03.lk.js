@@ -171,7 +171,7 @@ window.LEHRKRAFT["12.2-E03"] = {
 }
 ],
 "ziel": "Die Lernenden unterscheiden 1:1, 1:n und n:m, zeichnen eine n:m-Beziehung mit Beziehungsattribut und lesen das vollständige ER-Modell der wheresoft GmbH.",
-"kopien": "Blatt M03 für alle. Ein Rechnungsausdruck mit drei Positionen für den Beamer.",
+"kopien": "Blatt M03 für alle. Ein Rechnungsausdruck mit drei Positionen für den LFD.",
 "vorbereitung": "Das Gesamtmodell aus Abschnitt 3 als Plakat oder Folie. Es wird auf den Blättern M04, M05 und M07 wieder gebraucht.",
 "stolpersteine": "Bei n:m wird nur eine Richtung bedacht („eine Rechnung hat viele Artikel, also 1:n“). Das Beziehungsattribut wird an einen Entitätstyp gehängt. Das Beispiel Land und Hauptstadt (Aufgabe 1 f) dient nur als Alltagsbeispiel für 1:1."
 };

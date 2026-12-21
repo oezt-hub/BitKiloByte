@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E11"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Rabattstaffel am Beamer mit 6000.0, 2500.0 und 400.0 verfolgen. Struktogramm lesen. Danach die Reihenfolge der Bedingungen vertauschen und erneut starten (Aufgabe 5 vorbereiten). Wahrheitstabelle für && und || gemeinsam ausfüllen."
+"x": "Rabattstaffel am LFD mit 6000.0, 2500.0 und 400.0 verfolgen. Struktogramm lesen. Danach die Reihenfolge der Bedingungen vertauschen und erneut starten (Aufgabe 5 vorbereiten). Wahrheitstabelle für && und || gemeinsam ausfüllen."
 },
 {
 "l": "Arbeitsphase",

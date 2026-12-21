@@ -117,6 +117,6 @@ module.exports = function (H, D) {
   const lk = LK("Die Lernenden erkennen Redundanz und ihre Folgen (Inkonsistenz, Anomalien) am Fahrtenbuch und zerlegen die Liste in Tabellen mit Primär- und Fremdschlüsseln.",
     ablaufK(true, "Erste Lerneinheit der Reihe und des Halbjahrs 12.2: Gesamthandlung gemeinsam lesen – Herrn Schröders Fahrtenbuch und die Auswertung mit vier statt drei Fahrzeugen.", "Redundanz, Inkonsistenz, drei Anomalien; Zerlegung in fahrzeug, mitarbeiter, fahrt; Grundbegriffe Tabelle, Datensatz, Attribut, Primär- und Fremdschlüssel.", "Basis: Aufgaben 1–3. Standard: 4–6 (Aufgabe 6 ist der erste Baustein des Produkts). Experte: 7.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
     "Kennzeichen als Primärschlüssel gewählt (kann sich ändern). Fremdschlüssel in die falsche Tabelle gelegt (fahrtnr in fahrzeug). Anomalien verwechselt – auf das Verb achten: ändern, einfügen, löschen.",
-    { vorbereitung: "Beamer. Kein Rechner nötig; die Aufgaben laufen in ByteBach." });
+    { vorbereitung: "LFD. Kein Rechner nötig; die Aufgaben laufen in ByteBach." });
   return { id: "12.2-E01", sheet: sheet, lk: lk };
 };

@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E07"] = {
 "l": "Information",
 "m": 20,
 "so": "Plenum",
-"x": "Menü der Rechnungsverwaltung als Methode, Methodenkopf Wort für Wort, Ablauf mit dem Finger am Beamer verfolgen."
+"x": "Menü der Rechnungsverwaltung als Methode, Methodenkopf Wort für Wort, Ablauf mit dem Finger am LFD verfolgen."
 },
 {
 "l": "Arbeitsphase",

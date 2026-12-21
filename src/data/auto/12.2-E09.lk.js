@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E09"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Die erste Abfrage am Beamer in drei Schritten aufbauen: erst SELECT * FROM kunde;, dann Spalten einschränken (Projektion), dann Zeilen einschränken (Selektion). Auf dem Datenblatt die ausgewählten Spalten und Zeilen farbig markieren lassen."
+"x": "Die erste Abfrage am LFD in drei Schritten aufbauen: erst SELECT * FROM kunde;, dann Spalten einschränken (Projektion), dann Zeilen einschränken (Selektion). Auf dem Datenblatt die ausgewählten Spalten und Zeilen farbig markieren lassen."
 },
 {
 "l": "Arbeitsphase",

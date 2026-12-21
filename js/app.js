@@ -72,6 +72,7 @@
   function fmt(t) {
     t = esc(pick(t));
     if (NR13) t = nrText13(t);
+    if (!teacher()) t = phText14(t);
     t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (m, term, label) { return '<span class="term" tabindex="0" data-term="' + term + '">' + (label || term) + "</span>"; });
     t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
     t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
@@ -299,7 +300,7 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id)) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">Doppelstunde · 90 Min.</span>';
     if (teacher()) { var fw0 = P ? weeksOf(id) : []; h += '<span class="chip">' + (fw0.length ? "Plan: SW " + fw0.join(", ") + " · " + esc(fw0.map(function (x) { return weekLabel(x); }).join(", ")) : "Vertiefung / Reserve") + "</span>"; }
@@ -328,7 +329,7 @@
   function renderPlaceholder(id) {
     var meta = sheetMeta(id), ro = reiheOf(id);
     var h = topbar(crumbsFor(id)) + "<main>";
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt" }[meta.art] || "Begleitblatt") + "</span><span class=\"chip\">geplant: DS " + esc(meta.ds) + (meta.kw ? " · " + esc(meta.kw) : "") + "</span></div>";
     h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div>';
     h += "<p>Die interaktive Fassung entsteht gerade. Die Lerneinheit können Sie schon jetzt als Word-Datei herunterladen.</p>";
@@ -355,7 +356,7 @@
   function headActions(id) {
     var h = '<span class="head-actions no-print">' + dlButton(id, "Lerneinheit (Word)");
     if (!soloMode()) { /* Schülerversion: nur der Word-Download */
-      h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den Beamer)">▦ QR</button>';
+      h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den LFD)">▦ QR</button>';
       h += '<button class="iconbtn" data-act="print" title="Drucken oder als PDF speichern">🖨️ Drucken</button>';
     }
     if (teacher() || CFG.mode === "github") h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
@@ -440,6 +441,14 @@
     if (b.lk && !teacher()) return false;
     return true;
   }
+  // 21.12.2026: Zusatzstoff (b.more) steht eingeklappt unter „Mehr dazu“; aufeinanderfolgende Blöcke kommen in einen Kasten
+  function renderMore(id, blocks) {
+    var h = "", grp = [];
+    function flush() { if (!grp.length) return; h += '<details class="more mehr"><summary>' + esc(grp[0].moreLabel || "Mehr dazu") + "</summary>" + renderBlocks(id, grp) + "</details>"; grp = []; }
+    (blocks || []).forEach(function (b) { if (b.more) grp.push(b); else { flush(); h += renderBlocks(id, [b]); } });
+    flush();
+    return h;
+  }
   function renderBlocks(id, blocks) { return (blocks || []).filter(visibleBlock).map(function (b) { return renderBlock(id, b); }).join(""); }
   function hashStr(x) { var h = 5381; x = String(x); for (var i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
   function renderBlock(id, b) {
@@ -472,6 +481,7 @@
       case "seq": return seqFigure(id, b);
       case "er": return erFigure(id, b);
       case "rel": return relSchema(b);
+      case "anim": return animFigure(id, b);
       default: return "";
     }
   }
@@ -481,6 +491,236 @@
     var h = '<div class="code' + (runnable ? " sql" : "") + '">' + (title ? '<div class="ttl">' + esc(title) + "</div>" : "") + '<button class="copy no-print" data-act="copycode">kopieren</button>' + (runnable ? '<button class="copy run no-print" data-act="runsql" title="Auf der Datenbank wheresoft ausführen">▶ Ausführen</button>' : "") + "<pre><code>" + body + "</code></pre>";
     if (out) h += '<div class="terminal"><div class="ttl">Ausgabe im Terminal</div><pre>' + esc(out) + "</pre></div>";
     return h + "</div>";
+  }
+
+  /* ---------- Schritt-Animationen (seit 21.12., Pilot E07 und 12.2-E13): kurze Erklärung ohne Video, Schritt für Schritt oder automatisch ----------
+     { t: "anim", kind: "java" | "sql", title, steps: [{ x: Text je Schritt, … }] }
+     java: files: [{ name, code }], objs: [{ name, cls, attrs: [[name, wert], …] }]; Schritt: f (Datei), l (Zeile ab 0), o (sichtbare Objekte), a (aktives Objekt), at (hervorgehobene Attribute), out (Anzahl Ausgabezeilen), outs: [Ausgaben]
+     sql:  sql (Abfrage), tables: [{ name, cols, rows }], result: { cols, rows }; Schritt: hl: { tabelle: [Zeilen] }, k: { tabelle: Spalte }, dim: { tabelle: [Zeilen] }, res (Ergebniszeilen), on (ON-Zeile hervorheben) */
+  var ANIMS = [], ANIM_T = {};
+  window.BB_ANIMS = ANIMS; // für Vorschau und Tests
+  function fehlerAnimHtml(id) {
+    var fa = D[id] && D[id].fehlerAnim; if (!fa) return "";
+    var fig = animFigure(id, fa); if (!fig) return "";
+    return '<details class="more fehler-anim"><summary>🎬 Falsch und richtig im Ablauf ansehen <span class="tier-note">erst nach dem Aufdecken öffnen</span></summary>' + fig + "</details>";
+  }
+  function animBuild(id, b) {
+    // 21.12.2026: automatisch erzeugte Animationen (Java: Beispielprogramm wird Schritt für Schritt ausgeführt; SQL: Abfrage auf der Datenbank der Lerneinheit)
+    try {
+      if (b.kind === "java" && window.JLAB && JLAB.trace) { var tj = JLAB.trace(b.files, b.main, b.max, b.input); if (!tj.steps.length) return false; b.steps = tj.steps; b.objs = []; b.outs = []; if (b.intro) b.steps[0].xh = "<p>" + fmt(b.intro) + "</p>" + b.steps[0].xh; }
+      else if (b.kind === "sql" && MS) { var db = freshDb(b.base === "" ? "" : baseScript(id)); if (b.pre) db.exec(b.pre); var ta = b.stmts ? sqlSeqAnim(db, b.stmts, b.title) : sqlStepAnim(db, b.sql); if (!ta) return false; Object.assign(b, ta, { title: b.title0 || b.title || ta.title }); }
+      else return false;
+    } catch (e) { if (window.console) console.warn("Animation", e); return false; }
+    return true;
+  }
+  function animFigure(id, b) {
+    if (b.kind === "vgl") return vglFigure(id, b);
+    if (b.auto && !b.steps) { b.title0 = b.title; if (b.vary) b.src0 = { files: JSON.parse(JSON.stringify(b.files || [])), sql: b.sql }; if (!animBuild(id, b)) return ""; }
+    if (!b.quiz) b.quiz = animQuiz(b);
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
+    return '<figure class="anim" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  /* Version 14: Fehler der Stunde in Bewegung – falscher und richtiger Code laufen nebeneinander */
+  function vglFiles(x) { return (x.files || []).map(function (f) { return Array.isArray(f) ? { name: f[0], code: f[1] } : f; }); }
+  function vglFigure(id, b) {
+    if (!b.steps) {
+      try {
+        if (b.lang === "java") {
+          if (!window.JLAB || !JLAB.trace) return "";
+          var fw = vglFiles(b.wrong), fr = vglFiles(b.right), tw = JLAB.trace(fw, b.wrong.main, b.max || 50, b.wrong.input), tr = JLAB.trace(fr, b.right.main, b.max || 50, b.right.input);
+          if (!tw.steps.length || !tr.steps.length) return "";
+          b.wf = fw; b.rf = fr; b.steps = [];
+          for (var i = 0; i < Math.max(tw.steps.length, tr.steps.length); i++) b.steps.push({ w: tw.steps[Math.min(i, tw.steps.length - 1)], r: tr.steps[Math.min(i, tr.steps.length - 1)], wd: i >= tw.steps.length - 1, rd: i >= tr.steps.length - 1 });
+        } else {
+          if (!MS) return "";
+          var run = function (q) { var db = freshDb(baseScript(id)), r; try { r = db.exec(q); if (b.show) r = db.exec(b.show); } catch (e) { return { err: String(e.message || e) }; } r = Array.isArray(r) ? r[r.length - 1] : r; if (!r || !(r.columns || r.cols)) return { cols: [], rows: [] }; return { cols: r.columns || r.cols, rows: (r.rows || []).map(function (row) { return (Array.isArray(row) ? row : (r.columns || r.cols).map(function (c) { return row[c]; })).map(function (v) { return v === null ? null : MS.fmt(v); }); }) }; };
+          b.rw = run(b.wrong); b.rr = run(b.right);
+          var key = function (r) { return JSON.stringify(r); }, ks = (b.rr.rows || []).map(key), kw = (b.rw.rows || []).map(key);
+          b.wOnly = (b.rw.rows || []).map(function (r) { return ks.indexOf(key(r)) < 0; }); b.rOnly = (b.rr.rows || []).map(function (r) { return kw.indexOf(key(r)) < 0; });
+          b.steps = [{ x: "Links steht die falsche, rechts die richtige Fassung. Was liefert die Datenbank jeweils?" }, { x: b.show ? "Links: So sieht die Tabelle nach der falschen Anweisung aus." : "Links: das Ergebnis der falschen Abfrage." }, { x: "Rechts: das Ergebnis der richtigen Fassung. Markiert sind die Zeilen, die nur auf einer Seite vorkommen." }];
+        }
+      } catch (e) { if (window.console) console.warn("Vergleich", e); return ""; }
+      b.quiz = {};
+    }
+    var n = ANIMS.indexOf(b); if (n < 0) { ANIMS.push(b); n = ANIMS.length - 1; }
+    b.sid = id;
+    return '<figure class="anim vgl" id="anim-' + n + '" data-n="' + n + '" data-k="0">' + animInner(b, 0, -1) + "</figure>";
+  }
+  function vglStage(b, st, ps, k) {
+    var side = function (lab, cls, inner) { return '<div class="vgl-col ' + cls + '"><div class="vgl-h">' + lab + "</div>" + inner + "</div>"; };
+    if (b.lang === "java") {
+      var one = function (files, s, p2) { return animJava({ files: files, auto: true, objs: [], outs: [] }, s, p2); };
+      return '<div class="vgl-grid">' + side("✗ So war es", "w", one(b.wf, st.w, ps && ps.w) + '<div class="vgl-cap">' + (st.w.xh || "") + "</div>") +
+        side("✓ So ist es richtig", "r", one(b.rf, st.r, ps && ps.r) + '<div class="vgl-cap">' + (st.r.xh || "") + "</div>") + "</div>";
+    }
+    var tab = function (r, only, show) {
+      if (!show) return '<div class="an-empty">noch nicht ausgeführt</div>';
+      if (r.err) return '<div class="vgl-err">Fehler: ' + esc(r.err) + "</div>";
+      if (!r.rows.length) return '<div class="an-empty">leer – keine Zeile</div>';
+      return '<table class="an-tab"><tr>' + r.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" + r.rows.map(function (row, i) { return '<tr class="' + (only[i] ? "on" : "") + '">' + row.map(function (v) { return "<td>" + esc(v == null ? "NULL" : String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    };
+    return '<div class="vgl-grid">' + side("✗ So war es", "w", '<pre class="an-q">' + hlSql(b.wrong) + "</pre>" + tab(b.rw, b.wOnly, k >= 1)) + side("✓ So ist es richtig", "r", '<pre class="an-q">' + hlSql(b.right) + "</pre>" + tab(b.rr, b.rOnly, k >= 2)) + "</div>";
+  }
+  /* Version 14: Vorhersagen – an ein bis zwei Stellen hält die Animation an und fragt, was als Nächstes passiert */
+  function animTxt(h) { var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.replace(/\s+/g, " ").trim(); }
+  function animOuts(b, st) { return st.outs || (b.outs || []).slice(0, st.out || 0); }
+  function animQuiz(b) {
+    var q = {}, n = (b.steps || []).length; if (n < 3) return q;
+    if (b.kind === "java") {
+      var all = animOuts(b, b.steps[n - 1]), cond = -1, outk = -1;
+      b.steps.forEach(function (st, k) {
+        if (!k) return;
+        var tx = animTxt(st.xh || fmt(st.x || ""));
+        if (cond < 0 && /Die Bedingung ist (wahr|falsch)\./.test(tx)) cond = k;
+        if (outk < 0 && animOuts(b, st).length > animOuts(b, b.steps[k - 1]).length) outk = k;
+      });
+      if (cond > 0) {
+        var tx = animTxt(b.steps[cond].xh || fmt(b.steps[cond].x || "")), m = /Die Bedingung ist (wahr|falsch)\.\s*(.+?) → (.+?)\.(\s|$)/.exec(tx);
+        if (m) q[cond] = { q: "Gleich prüft Java die Bedingung <code>" + esc(m[2]) + "</code>, mit den aktuellen Werten also <code>" + esc(m[3]) + "</code>. Ist sie wahr oder falsch?", opts: ["wahr", "falsch"], ok: m[1] === "wahr" ? 0 : 1, why: m[1] === "wahr" ? "Die Bedingung ist wahr." : "Die Bedingung ist falsch." };
+      }
+      if (outk > 0 && outk !== cond) {
+        var outs = animOuts(b, b.steps[outk]), line = outs[outs.length - 1], ds = [];
+        all.forEach(function (x) { if (x !== line && ds.indexOf(x) < 0) ds.push(x); });
+        if (/: /.test(line)) ds.push(line.replace(/: /, ""));
+        var mm = /\d+/.exec(line); if (mm && mm[0].length > 1) ds.push(line.replace(mm[0], mm[0].split("").reverse().join("")));
+        ds = ds.filter(function (x, i) { return x !== line && ds.indexOf(x) === i; }).slice(0, 2);
+        if (ds.length) {
+          var opts = [line].concat(ds), sh = (line.length + outk) % opts.length;
+          opts = opts.slice(sh).concat(opts.slice(0, sh));
+          q[outk] = { q: "Was schreibt das Programm gleich ins Terminal?", opts: opts, ok: opts.indexOf(line), code: true, why: "Im Terminal erscheint: „" + line + "“." };
+        }
+      }
+    } else if (b.kind === "sql" && !b.noRes && b.result && b.steps[n - 1]) {
+      var last = b.steps[n - 1], rows = last.rows ? last.rows.length : last.res || 0;
+      if (rows >= 0 && n >= 3) {
+        var o2 = [rows, rows + 1, rows > 1 ? rows - 1 : rows + 2].filter(function (x, i, a) { return a.indexOf(x) === i; }), sh2 = rows % o2.length;
+        o2 = o2.slice(sh2).concat(o2.slice(0, sh2));
+        q[n - 1] = { q: "Wie viele Zeilen hat das Ergebnis am Ende?", opts: o2.map(function (x) { return x === 1 ? "1 Zeile" : x + " Zeilen"; }), ok: o2.indexOf(rows), why: "Das Ergebnis hat " + (rows === 1 ? "1 Zeile" : rows + " Zeilen") + "." };
+      }
+    }
+    return q;
+  }
+  function animQuizHtml(b, k) {
+    var qz = b.quiz[k], a = (b.qa || {})[k];
+    var h = '<div class="an-quiz"><b>🤔 Kurz vorhersagen:</b> ' + qz.q + '<div class="an-qopts">' + qz.opts.map(function (o, i) {
+      var cls = a ? (i === qz.ok ? " ok" : i === a.i ? " bad" : "") : "";
+      return '<button class="an-qo' + cls + '" data-act="animq" data-i="' + i + '"' + (a ? " disabled" : "") + ">" + (qz.code ? "<code>" + esc(o) + "</code>" : esc(o)) + "</button>"; }).join("") + "</div>";
+    if (a) h += '<p class="an-qfb">' + (a.i === qz.ok ? "✓ Richtig! " : "Nicht ganz. ") + esc(qz.why) + ' <button class="btn small primary" data-act="anim" data-to="' + k + '">Weiter ▶</button></p>';
+    else h += '<p class="an-qskip"><button class="linkbtn" data-act="animq" data-i="-1">ohne Tipp weiter</button></p>';
+    return h + "</div>";
+  }
+  function animShowQuiz(fig, b, k) {
+    var prev = +fig.dataset.k;
+    fig.innerHTML = animInner(b, prev, prev - 1);
+    fig.dataset.q = k;
+    var cap = fig.querySelector(".an-cap"); if (cap) cap.innerHTML = animQuizHtml(b, k);
+    fig.querySelectorAll('.an-ctl [data-act="anim"]').forEach(function (x) { if (x.dataset.v !== "-1") x.disabled = true; });
+  }
+  function animQAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.q, i = +el.dataset.i; if (!b || !b.quiz[k]) return;
+    b.qa = b.qa || {};
+    if (i < 0) { b.qa[k] = { i: -1, skip: true }; delete fig.dataset.q; animGo(fig, k); return; }
+    b.qa[k] = { i: i }; animShowQuiz(fig, b, k);
+  }
+  /* Version 14: Ausprobieren – einen Wert ändern und sehen, welchen Weg das Programm jetzt nimmt */
+  function animVaryHtml(b) {
+    if (!b.vary || !b.src0) return "";
+    var v = b.vary, cur = b.varyV || v.values[0];
+    return '<label class="an-vary no-print">🔧 Ausprobieren: ' + esc(v.label) + ' <select class="an-vary-sel">' + v.values.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></label>";
+  }
+  document.addEventListener("change", function (e) {
+    var sel = e.target; if (!sel.classList || !sel.classList.contains("an-vary-sel")) return;
+    var fig = sel.closest("figure.anim"), b = fig && ANIMS[+fig.dataset.n]; if (!b || !b.vary) return;
+    var v = b.vary, val = sel.value, rep = function (t) { return t.split(v.find).join(v.tpl.split("{v}").join(val)); };
+    if (b.kind === "java") b.files = b.src0.files.map(function (f) { return { name: f.name, code: rep(f.code) }; });
+    else b.sql = rep(b.src0.sql);
+    b.varyV = val; b.steps = null; b.qa = {}; b.quiz = null;
+    animStop(fig);
+    if (!animBuild(b.sid, b)) { toast("Mit diesem Wert lässt sich das Beispiel nicht ausführen."); return; }
+    b.quiz = {}; // beim Ausprobieren ohne Vorhersage-Stopps
+    fig.dataset.k = 0; delete fig.dataset.q; fig.innerHTML = animInner(b, 0, -1);
+    say13 && say13("Neuer Wert: " + val);
+  });
+  function animInner(b, k, prev) {
+    var st = b.steps[k], ps = prev >= 0 ? b.steps[prev] : null, last = b.steps.length - 1;
+    var h = '<div class="an-head"><span class="an-ic">🎬</span><b>' + esc(b.title || "Schritt für Schritt") + "</b>" + animVaryHtml(b) + '<span class="an-cnt">Schritt ' + (k + 1) + " von " + b.steps.length + "</span></div>";
+    h += '<div class="an-stage">' + (b.kind === "vgl" ? vglStage(b, st, ps, k) : b.kind === "sql" ? animSql(b, st, ps) : animJava(b, st, ps)) + "</div>";
+    h += '<div class="an-cap" aria-live="polite">' + (b.kind === "vgl" ? (st.x ? fmt(st.x) : k === last ? "Vergleichen Sie: An welcher Stelle gehen die beiden Fassungen auseinander?" : "Links und rechts läuft je ein Schritt weiter.") : st.xh || fmt(st.x)) + "</div>";
+    h += '<div class="an-ctl no-print"><button class="btn small" data-act="anim" data-v="-1"' + (k ? "" : " disabled") + '>◀ Zurück</button>' +
+      '<span class="an-dots">' + b.steps.map(function (s, i) { return '<button class="an-dot' + (i === k ? " on" : i < k ? " done" : "") + '" data-act="anim" data-to="' + i + '" aria-label="Schritt ' + (i + 1) + '"></button>'; }).join("") + "</span>" +
+      '<button class="btn small" data-act="anim" data-v="1"' + (k < last ? "" : " disabled") + ">Weiter ▶</button>" +
+      '<button class="btn small ghost" data-act="anim" data-v="play">' + (k < last ? "⏵ Abspielen" : "↺ Von vorn") + "</button></div>";
+    if (b.kind !== "vgl") h += '<details class="an-text"><summary>Alle Schritte zum Nachlesen</summary><ol>' + b.steps.map(function (s) { return "<li>" + (s.xh || fmt(s.x)) + "</li>"; }).join("") + "</ol></details>";
+    return h;
+  }
+  function animJava(b, st, ps) {
+    var h = '<div class="an-java"><div class="an-col">';
+    b.files.forEach(function (f, fi) {
+      h += '<div class="an-file' + (st.f === fi ? " act" : "") + '"><div class="ttl">' + esc(f.name) + "</div><pre>" + f.code.split("\n").map(function (l, li) {
+        return '<span class="an-ln' + (st.f === fi && st.l === li ? " on" : "") + '">' + (b.auto ? '<i class="an-nr">' + (li + 1) + "</i>" : "") + (hl(l) || " ") + "</span>"; }).join("\n") + "</pre></div>";
+    });
+    h += '</div><div class="an-col"><div class="an-objs"><div class="ttl">Objekte im Speicher</div>';
+    var o = st.o || 0, po = ps ? ps.o || 0 : o;
+    if (st.objs) {
+      if (!st.objs.length) h += '<div class="an-empty">noch keine Objekte</div>';
+      st.objs.forEach(function (ob) {
+        h += '<div class="an-obj' + (ob.on ? " on" : "") + (ob.neu && ps ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
+          ob.attrs.map(function (a) { return '<div class="an-at' + (ob.ch.indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
+      });
+      o = 0;
+    } else if (!o) h += '<div class="an-empty">noch keine Objekte</div>';
+    b.objs.slice(0, o).forEach(function (ob, i) {
+      h += '<div class="an-obj' + (st.a === ob.name ? " on" : "") + (i >= po ? " neu" : "") + '"><div class="an-on"><u>' + esc(ob.name) + " : " + esc(ob.cls) + "</u></div>" +
+        ob.attrs.map(function (a) { return '<div class="an-at' + (st.a === ob.name && (st.at || []).indexOf(a[0]) >= 0 ? " on" : "") + '">' + esc(a[0]) + " = " + esc(a[1]) + "</div>"; }).join("") + "</div>";
+    });
+    var vh = "";
+    if (st.vars && st.fn) vh = '<div class="an-vars"><div class="ttl">Variablen in ' + esc(st.fn) + "</div>" + (st.vars.length ? st.vars.map(function (v) { return '<div class="an-at' + ((st.vch || []).indexOf(v[0]) >= 0 ? " on" : "") + '">' + esc(v[0]) + " = " + esc(v[1]) + "</div>"; }).join("") : '<div class="an-empty">keine</div>') + "</div>";
+    var out = st.outs ? st.outs.length : st.out || 0, pout = ps ? (ps.outs ? ps.outs.length : ps.out || 0) : out;
+    h += "</div>" + vh + '<div class="an-term"><div class="ttl">Ausgabe im Terminal</div><pre>' + (st.outs || b.outs).slice(0, out).map(function (x, i) { return '<span class="' + (i >= pout ? "neu" : "") + '">' + esc(x) + "</span>"; }).join("\n") + "</pre></div></div></div>";
+    return h;
+  }
+  function animSql(b, st, ps) {
+    var lines = (b.sql || "").split("\n"), h = '<div class="an-sql">' + (b.sql ? '<pre class="an-q">' + lines.map(function (l) { return '<span class="an-ln' + (st.on && /^\s*(INNER |LEFT )?JOIN|\bON\b/.test(l) ? " on" : "") + '">' + hlSql(l) + "</span>"; }).join("\n") + "</pre>" : "");
+    if (st.clause) h += '<div class="an-clause"><span>Jetzt:</span> <code>' + hlSql(st.clause) + "</code></div>";
+    h += '<div class="an-tabs">' + (st.tables || b.tables).map(function (t) {
+      var hlr = (st.hl || {})[t.name] || [], dim = (st.dim || {})[t.name] || [], kc = (st.k || {})[t.name];
+      return '<table class="an-tab"><caption>' + esc(t.name) + "</caption><tr>" + t.cols.map(function (c) { return "<th" + (c === kc ? ' class="key"' : "") + ">" + esc(c) + "</th>"; }).join("") + "</tr>" +
+        t.rows.map(function (r, ri) { return '<tr class="' + (hlr.indexOf(ri) >= 0 ? "on" : "") + (dim.indexOf(ri) >= 0 ? " aus" : "") + '">' + r.map(function (v, ci) { return "<td" + (t.cols[ci] === kc ? ' class="key"' : "") + ">" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    }).join("") + "</div>";
+    if (b.noRes) return h + "</div>";
+    var n = st.res || 0, pn = ps ? ps.res || 0 : n;
+    h += '<table class="an-tab an-res"><caption>Ergebnis</caption><tr>' + b.result.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+      (st.rows ? (n = st.rows.length, st.rows.map(function (r, i) { return '<tr class="' + ((st.neu || []).indexOf(i) >= 0 ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") || '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') :
+      n ? b.result.rows.slice(0, n).map(function (r, i) { return '<tr class="' + (i >= pn ? "neu" : "") + '">' + r.map(function (v) { return "<td>" + esc(String(v)) + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + b.result.cols.length + '" class="an-empty">noch leer</td></tr>') + "</table></div>";
+    return h;
+  }
+  function animGo(fig, k) {
+    var b = ANIMS[+fig.dataset.n]; if (!b) return;
+    var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
+    if (k > prev && b.quiz) for (var j = prev + 1; j <= k; j++) if (b.quiz[j] && !(b.qa && b.qa[j])) { animStop(fig); animShowQuiz(fig, b, j); return; }
+    delete fig.dataset.q;
+    fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
+  }
+  function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
+  function animAct(el) {
+    var fig = el.closest("figure.anim"); if (!fig) return;
+    var b = ANIMS[+fig.dataset.n], k = +fig.dataset.k, v = el.dataset.v;
+    if (v === "play") {
+      if (ANIM_T[fig.dataset.n]) { animStop(fig); return; }
+      if (k >= b.steps.length - 1) animGo(fig, 0);
+      fig.classList.add("playing");
+      ANIM_T[fig.dataset.n] = setInterval(function () {
+        var f = document.getElementById(fig.id); if (!f) { clearInterval(ANIM_T[fig.dataset.n]); return; }
+        var kk = +f.dataset.k; if (kk >= b.steps.length - 1) { animStop(f); animGo(f, kk); return; }
+        animGo(f, kk + 1); var pb = f.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      }, 3200);
+      var pb = fig.querySelector('[data-v="play"]'); if (pb) pb.textContent = "⏸ Anhalten";
+      return;
+    }
+    animStop(fig);
+    animGo(fig, el.dataset.to != null ? +el.dataset.to : k + (+v));
   }
 
   /* ---------- Aufgaben ---------- */
@@ -540,7 +780,6 @@
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
       if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
       h += '<span class="print-qr print-only" style="display:none;float:right"></span>';
@@ -596,7 +835,7 @@
         h += q + renderBlocks(id, it.blocks); break;
       case "sql":
         var sv = val(id, k) || it.starter || "", rows = Math.max(3, Math.min(10, (it.solution || "").split("\n").length + 1));
-        h += q + '<div class="code sqlbox"><textarea class="ans code-in sql-in" data-k="' + k + '" spellcheck="false" rows="' + rows + '" placeholder="SQL-Anweisung hier schreiben …">' + esc(sv) + '</textarea></div><div class="sql-actions no-print"><button class="btn small" data-act="sqlrun" data-k="' + k + '">▶ Ausführen</button><span class="tier-note">Strg + Enter · Prüfen vergleicht mit der Musterlösung</span></div><div class="sqlout"></div>';
+        h += q + '<div class="code sqlbox"><textarea class="ans code-in sql-in" data-k="' + k + '" spellcheck="false" rows="' + rows + '" placeholder="SQL-Anweisung hier schreiben …">' + esc(sv) + '</textarea></div><div class="sql-actions no-print"><button class="btn small" data-act="sqlrun" data-k="' + k + '">▶ Ausführen</button><button class="btn small" data-act="sqlstep" data-k="' + k + '" aria-expanded="false" title="Zeigt, was die Datenbank mit Ihrer SELECT-Abfrage nacheinander macht">👣 Schritt für Schritt</button><span class="tier-note">Strg + Enter · Prüfen vergleicht mit der Musterlösung</span></div><div class="sqlout"></div><div class="sqlstep"></div>';
         break;
       case "code":
         h += q + '<textarea class="ans code-in" data-k="' + k + '" spellcheck="false" placeholder="Code hier schreiben …">' + esc(val(id, k) || it.starter || "") + "</textarea>";
@@ -835,7 +1074,6 @@
         h += '<a class="sub" href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '"><span class="t">' + esc(t.nr) + " " + esc(String(pick(t.title)).replace(/[*`]/g, "")) + "</span>" + (b.c[t.id] === 1 ? '<span class="done">✓</span>' : '<span class="m">' + (t.min || "") + "′</span>") + "</a>";
       });
     });
-    if (!(CFG.mode === "scorm" && CFG.sheet)) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
   function refreshToc(id) { var t = document.getElementById("toc"); if (t) t.innerHTML = tocHtml(id); spy(); }
@@ -887,7 +1125,7 @@
     h += "</tbody></table></div>";
     h += '<h3 class="sub">Anforderungsbereiche der Aufgaben</h3><p style="margin:0">' + ["I", "II", "III"].map(function (a) {
       return "<b>AFB " + a + "</b> (" + C.afb[a] + "): " + (sh.aufgaben || []).filter(function (t) { return t.afb === a; }).map(function (t) { return t.nr; }).join(", "); }).join(" · ") + "</p>";
-    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button><a class="btn" href="#bilder">🖼️ Bildaufträge</a></div>';
+    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den LFD</button><a class="btn" href="#bilder">🖼️ Bildaufträge</a></div>';
     return h + "</section>";
   }
 
@@ -958,7 +1196,7 @@
       ta.dispatchEvent(new Event("input", { bubbles: true }));
     }
     if ((e.key === "Enter" || e.key === " ") && (e.target.dataset.act === "bug" || e.target.dataset.act === "planrow" || (e.target.classList.contains("ls-banner")))) { e.preventDefault(); e.target.click(); }
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var rb = e.target.closest(".item").querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var it14 = e.target.closest(".item"), rb = it14.querySelector(".sql14-btn") || it14.querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
   });
 
   document.addEventListener("click", function (e) {
@@ -997,7 +1235,7 @@
       case "selfdone":
         var t3 = findTask(id, el.dataset.t), te3 = el.closest(".task");
         if (!codeCheck(id, t3, te3)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); ptFrei(id, t3); }
-        else if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); }
+        else { if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); } cr14(id, t3, te3); }
         save(); refreshToc(id); break;
       case "bug":
         var bb = SB(id), k = el.dataset.k, l = +el.dataset.l, sel = bb.a[k] || [];
@@ -1082,7 +1320,7 @@
     document.body.appendChild(m); return m;
   }
 
-  /* QR-Code für den Beamer */
+  /* QR-Code für den LFD */
   function openQr(id) {
     var target = id || "karte";
     function draw(presets) {
@@ -1125,6 +1363,8 @@
      Testgenerator: schriftliche Überprüfung per Klick
      ========================================================== */
   var ACT = {};
+  ACT.anim = animAct;
+  ACT.animq = animQAct;
   function poolFor(ids) { var out = []; ids.forEach(function (id) { ((LK[id] && LK[id].pool) || []).forEach(function (p) { out.push(Object.assign({ sheet: id }, p)); }); }); return out; }
   function buildTest(ids, minutes, seed) {
     var pool = poolFor(ids), r = rng(seed), target = minutes, chosen = [], sum = 0;
@@ -1718,11 +1958,161 @@
     if (!out || !out.classList.contains("sqlout")) { out = document.createElement("div"); out.className = "sqlout"; box.after(out); }
     out.innerHTML = runSqlHtml(freshDb(baseScript(id || "")), code) + '<div class="tier-note">Ausgeführt auf einer frischen Datenbank' + (id === "12.2-E07" ? " (leer)" : " mit den Startdaten") + '. <a href="#sql">Im SQL-Labor weiterprobieren</a></div>';
   };
+  /* ---------- SQL Schritt für Schritt (21.12.2026): eigene SELECT-Abfrage als Schritt-Animation ---------- */
+  function sqlClauses(src) {
+    // Klauseln auf oberster Ebene (nicht in Klammern oder Texten) finden
+    var out = [], d = 0, q = null, re = /^(SELECT|FROM|(?:INNER\s+|LEFT\s+(?:OUTER\s+)?|CROSS\s+)?JOIN|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT)\b/i, last = null;
+    for (var i = 0; i < src.length; i++) {
+      var c = src[i];
+      if (q) { if (c === q) q = null; continue; }
+      if (c === "'" || c === '"') { q = c; continue; }
+      if (c === "(") { d++; continue; }
+      if (c === ")") { d--; continue; }
+      if (d === 0 && (i === 0 || /[\s;)]/.test(src[i - 1]))) {
+        var m = re.exec(src.slice(i));
+        if (m) { if (last) last.text = src.slice(last.at, i).trim(); last = { kw: m[1].toUpperCase().replace(/\s+/g, " "), at: i }; out.push(last); i += m[0].length - 1; }
+      }
+    }
+    if (last) last.text = src.slice(last.at).replace(/;\s*$/, "").trim();
+    return out;
+  }
+  function sqlStepAnim(db, src) {
+    var t; try { t = db.trace(src); } catch (e) { return null; }
+    if (!t || !t.q.from) return null;
+    var tr = t.tr, cl = sqlClauses(src), F = MS.fmt;
+    function clause(kw, n) { var l = cl.filter(function (c) { return c.kw === kw || (kw === "JOIN" && /JOIN$/.test(c.kw)); }); return (l[n || 0] || {}).text || kw; }
+    var from = tr.filter(function (x) { return x.ph === "from"; })[0]; if (!from) return null;
+    var srcs = from.srcs, tabs = [], tix = [];
+    srcs.forEach(function (s, si) {
+      var nm = s.table.name + (s.alias && s.alias.toLowerCase() !== s.table.name.toLowerCase() ? " (" + s.alias + ")" : "");
+      tabs.push({ name: nm, cols: s.table.cols.map(function (c) { return c.name; }), rows: s.table.rows.map(function (r) { return r.map(F); }) });
+      tix.push(nm);
+    });
+    function ri(si, row) { return row && row[si] ? srcs[si].table.rows.indexOf(row[si]) : -1; }
+    function hlOf(rows, upto) { var h = {}; rows.forEach(function (r) { for (var si = 0; si <= (upto === undefined ? srcs.length - 1 : upto); si++) { var i = ri(si, r); if (i >= 0) { (h[tix[si]] = h[tix[si]] || []); if (h[tix[si]].indexOf(i) < 0) h[tix[si]].push(i); } } }); return h; }
+    function dimOf(hl, upto) { var d = {}; tabs.forEach(function (tb, si) { if (upto !== undefined && si > upto) return; var on = hl[tb.name] || []; d[tb.name] = tb.rows.map(function (_, i) { return i; }).filter(function (i) { return on.indexOf(i) < 0; }); }); return d; }
+    function rowsOf(out) { return out.map(function (o) { return o.vals.map(F); }); }
+    function keyOf(on, si) { // Spalten aus ON a.x = b.y
+      var k = {}; if (!on || on.k !== "cmp" || on.a.k !== "col" || on.b.k !== "col") return k;
+      [on.a, on.b].forEach(function (c) {
+        srcs.forEach(function (s, j) {
+          if (j > si) return;
+          var hit = c.table ? (s.alias.toLowerCase() === c.table.toLowerCase() || s.table.name.toLowerCase() === c.table.toLowerCase()) : s.table.cols.some(function (x) { return x.name.toLowerCase() === c.name.toLowerCase(); });
+          if (hit && !k[tix[j]]) { var col = s.table.cols.filter(function (x) { return x.name.toLowerCase() === c.name.toLowerCase(); })[0]; if (col) k[tix[j]] = col.name; }
+        });
+      });
+      return k;
+    }
+    var steps = [], cur = [], all = tabs.map(function (x) { return x.name; });
+    function code(s) { return "`" + s + "`"; }
+    function step(o) { steps.push(o); }
+    var n0 = srcs[0].table.rows.length;
+    step({ clause: clause("FROM"), x: "**FROM**: Die Datenbank nimmt die Tabelle **" + tix[0] + "** mit " + n0 + " Zeile" + (n0 === 1 ? "" : "n") + "." + (srcs.length > 1 ? " Danach verbindet sie sie mit " + tix.slice(1).map(function (x) { return "**" + x + "**"; }).join(" und ") + "." : ""), hl: hlOf(srcs[0].table.rows.map(function (r) { return [r]; }), 0) });
+    var rows = srcs[0].table.rows.map(function (r) { return [r]; });
+    tr.filter(function (x) { return x.ph === "join"; }).forEach(function (j, jn) {
+      var si = j.si, k = keyOf(j.on, si), cj = clause("JOIN", jn), kc = Object.keys(k).map(function (tb) { return k[tb]; });
+      var pairs = j.rows.filter(function (r) { return r[si]; }), lone = j.rows.filter(function (r) { return !r[si]; });
+      pairs.slice(0, 3).forEach(function (r, i) {
+        var a = ri(si - 1 >= 0 ? 0 : 0, r), b = ri(si, r), h = {}; h[tix[0]] = [a]; h[tix[si]] = [b];
+        for (var x = 1; x < si; x++) { var y = ri(x, r); if (y >= 0) h[tix[x]] = [y]; }
+        var kv = kc.length ? kc[0] + " = " + F(r[si][srcs[si].table.cols.findIndex(function (c) { return c.name === k[tix[si]]; })]) : "";
+        step({ clause: cj, k: k, hl: h, x: (i === 0 ? "**" + (j.kind === "left" ? "LEFT JOIN" : "JOIN") + " … ON**: Die Datenbank sucht zu jeder Zeile aus **" + tix[0] + "** die passende Zeile in **" + tix[si] + "**. " : "") + "Paar " + (i + 1) + ": " + (kv ? "Beide haben " + code(kv) + ", also passen sie zusammen." : "Die Bedingung im ON ist erfüllt.") });
+      });
+      var h = hlOf(pairs, si), d = dimOf(h, si), parts = [];
+      parts.push("Insgesamt entstehen **" + j.rows.length + " verbundene Zeile" + (j.rows.length === 1 ? "" : "n") + "**.");
+      var miss = (d[tix[si]] || []).length;
+      if (miss) parts.push(miss + " Zeile" + (miss === 1 ? "" : "n") + " aus **" + tix[si] + "** " + (miss === 1 ? "hat" : "haben") + " keinen Partner und " + (miss === 1 ? "fällt" : "fallen") + " weg (grau).");
+      if (j.kind === "left" && lone.length) parts.push(lone.length + " Zeile" + (lone.length === 1 ? "" : "n") + " links ohne Partner " + (lone.length === 1 ? "bleibt" : "bleiben") + " beim LEFT JOIN trotzdem, rechts steht dann NULL.");
+      else { var lm = (d[tix[0]] || []).length; if (lm && j.kind !== "left") parts.push(lm + " Zeile" + (lm === 1 ? "" : "n") + " aus **" + tix[0] + "** ohne Partner " + (lm === 1 ? "fällt" : "fallen") + " beim INNER JOIN weg."); }
+      if (j.kind === "left") { var hh = hlOf(j.rows, si); d = dimOf(hh, si); h = hh; }
+      step({ clause: cj, k: k, hl: h, dim: d, x: parts.join(" ") });
+      rows = j.rows;
+    });
+    var w = tr.filter(function (x) { return x.ph === "where"; })[0];
+    if (w) {
+      var hw = hlOf(w.after), dw = {};
+      var dropped = w.before.filter(function (r) { return w.after.indexOf(r) < 0; });
+      dropped.forEach(function (r) { var i = ri(0, r); if (i >= 0 && (hw[tix[0]] || []).indexOf(i) < 0) { (dw[tix[0]] = dw[tix[0]] || []).push(i); } });
+      step({ clause: clause("WHERE"), hl: hw, dim: dw, x: "**WHERE**: Die Datenbank prüft jede Zeile. **" + w.after.length + " von " + w.before.length + "** erfüllen die Bedingung " + code(clause("WHERE").replace(/^WHERE\s+/i, "")) + ". Die grauen Zeilen fallen weg." });
+      rows = w.after;
+    }
+    var g = tr.filter(function (x) { return x.ph === "group"; })[0], o = tr.filter(function (x) { return x.ph === "out"; })[0];
+    var res = t.res, outRows = o ? o.out : [];
+    if (g) {
+      var hv = cl.some(function (c) { return c.kw === "HAVING"; });
+      if (!g.by) {
+        step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: [0], x: "**Zusammenfassen**: Alle " + rows.length + " Zeilen werden zu **einer** Ergebniszeile. Die Funktion im SELECT rechnet über alle: " + code(res.columns.map(function (c, i) { return c + " = " + F((res.rows[0] || [])[i]); }).join(", ")) + "." });
+      } else {
+        var shown = [], gs = g.groups;
+        gs.slice(0, 4).forEach(function (grp, gi) {
+          var oi = -1; outRows.forEach(function (x, i) { if (x.ctx.group === grp) oi = i; });
+          if (oi >= 0) shown.push(outRows[oi]);
+          var vals = oi >= 0 ? outRows[oi].vals.map(F).join(" | ") : "";
+          step({ clause: clause("GROUP BY"), hl: hlOf(grp), rows: rowsOf(shown), neu: oi >= 0 ? [shown.length - 1] : [],
+            x: (gi === 0 ? "**GROUP BY**: Zeilen mit gleichem Wert in " + code(clause("GROUP BY").replace(/^GROUP\s+BY\s+/i, "")) + " bilden eine Gruppe. " : "") + "Gruppe " + (gi + 1) + " von " + gs.length + ": " + grp.length + " Zeile" + (grp.length === 1 ? "" : "n") + (oi >= 0 ? " werden zu einer Ergebniszeile: " + code(vals) + "." : (hv ? " erfüllen das HAVING nicht und fallen weg." : ".")) });
+        });
+        if (gs.length > 4) step({ clause: clause("GROUP BY"), rows: rowsOf(outRows), neu: outRows.map(function (_, i) { return i; }).slice(shown.length), x: "Genauso mit den übrigen " + (gs.length - 4) + " Gruppen: Aus " + rows.length + " Zeilen werden " + outRows.length + " Ergebniszeilen." + (hv ? " Das HAVING hat Gruppen aussortiert." : "") });
+        else if (hv) step({ clause: clause("HAVING"), rows: rowsOf(outRows), x: "**HAVING** prüft die fertigen Gruppen: " + outRows.length + " von " + gs.length + " Gruppen bleiben übrig." });
+      }
+    } else if (o) {
+      step({ clause: clause("SELECT"), hl: hlOf(rows), rows: rowsOf(outRows), neu: outRows.map(function (_, i) { return i; }), x: "**SELECT** wählt aus jeder Zeile die Spalten " + code(res.columns.join(", ")) + " aus. Das Ergebnis hat " + outRows.length + " Zeile" + (outRows.length === 1 ? "" : "n") + "." });
+    }
+    tr.forEach(function (x) {
+      if (x.ph === "distinct") step({ clause: clause("SELECT"), rows: rowsOf(x.out), x: "**DISTINCT** streicht doppelte Zeilen. Übrig bleiben " + x.out.length + "." });
+      if (x.ph === "order") step({ clause: clause("ORDER BY"), rows: rowsOf(x.out), x: "**ORDER BY** sortiert das Ergebnis nach " + code(clause("ORDER BY").replace(/^ORDER\s+BY\s+/i, "")) + (/\bDESC\b/i.test(clause("ORDER BY")) ? ", DESC heißt absteigend (größter Wert zuerst)." : ", ohne DESC aufsteigend (kleinster Wert zuerst).") });
+      if (x.ph === "limit") step({ clause: clause("LIMIT"), rows: rowsOf(x.out), x: "**LIMIT** behält nur die ersten " + x.out.length + " Zeilen." });
+    });
+    var last = steps[steps.length - 1]; last.x += " **Fertig.**";
+    steps.forEach(function (s) { if (!s.rows) s.rows = []; });
+    return { t: "anim", kind: "sql", title: "Ihre Abfrage Schritt für Schritt", sql: src.trim(), tables: tabs, result: { cols: res.columns, rows: [] }, steps: steps, live: true };
+  }
+  // 21.12.2026: Änderungen an Tabellen (CREATE, INSERT, UPDATE, DELETE) als Schritt-Animation
+  function sqlSeqAnim(db, stmts, title) {
+    var F = MS.fmt, steps = [];
+    function snap(name) { var t = db.tables[name.toLowerCase()]; if (!t) return null; return { name: t.name, cols: t.cols.map(function (c) { return c.name; }), rows: t.rows.map(function (r) { return r.map(F); }) }; }
+    function key(r) { return JSON.stringify(r); }
+    stmts.forEach(function (sq) {
+      var m = /^\s*(CREATE\s+TABLE|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+(\w+)/i.exec(sq); if (!m) { db.exec(sq); return; }
+      var kind = m[1].toUpperCase().replace(/\s+/g, " "), tn = m[2], before = snap(tn);
+      db.exec(sq);
+      var after = snap(tn), cl = sq.replace(/\s+/g, " ").trim(), one = function (n) { return n === 1 ? "eine Zeile" : n + " Zeilen"; };
+      if (kind === "CREATE TABLE") { steps.push({ clause: cl, tables: [after], x: "**CREATE TABLE** legt die leere Tabelle **" + after.name + "** an. Sie hat die Spalten " + after.cols.map(function (c) { return "`" + c + "`"; }).join(", ") + ", aber noch keine Zeile." }); return; }
+      var bk = before.rows.map(key), ak = after.rows.map(key);
+      if (kind === "INSERT INTO") {
+        var nw = []; ak.forEach(function (k, i) { if (bk.indexOf(k) < 0) nw.push(i); });
+        var h = {}; h[after.name] = nw; steps.push({ clause: cl, tables: [after], hl: h, x: "**INSERT INTO** fügt " + one(nw.length) + " in **" + after.name + "** ein. Die Tabelle hat jetzt " + one(after.rows.length) + "." });
+      } else if (kind === "UPDATE") {
+        var ch = []; before.rows.forEach(function (r, i) { if (after.rows[i] && key(after.rows[i]) !== key(r)) ch.push(i); });
+        var h1 = {}; h1[before.name] = ch;
+        steps.push({ clause: cl, tables: [before], hl: h1, x: "**UPDATE … WHERE** sucht zuerst die passenden Zeilen: " + one(ch.length) + "." });
+        var cols = []; ch.forEach(function (i) { before.rows[i].forEach(function (v, c) { if (after.rows[i][c] !== v && cols.indexOf(c) < 0) cols.push(c); }); });
+        steps.push({ clause: cl, tables: [after], hl: h1, k: cols.length === 1 ? (function () { var k = {}; k[after.name] = after.cols[cols[0]]; return k; })() : null, x: "**SET** ändert dort " + cols.map(function (c) { return "`" + after.cols[c] + "`"; }).join(", ") + (ch.length === 1 && cols.length === 1 ? ": vorher " + before.rows[ch[0]][cols[0]] + ", jetzt " + after.rows[ch[0]][cols[0]] + "." : ".") + " Alle anderen Zeilen bleiben, wie sie sind." });
+      } else if (kind === "DELETE FROM") {
+        var gone = []; bk.forEach(function (k, i) { if (ak.indexOf(k) < 0) gone.push(i); });
+        var h2 = {}; h2[before.name] = gone;
+        steps.push({ clause: cl, tables: [before], hl: h2, x: "**DELETE … WHERE** sucht die passenden Zeilen: " + one(gone.length) + "." });
+        steps.push({ clause: cl, tables: [after], x: "Die Zeile" + (gone.length === 1 ? " ist" : "n sind") + " gelöscht. **" + after.name + "** hat jetzt " + one(after.rows.length) + ". Ohne WHERE wären alle Zeilen weg!" });
+      }
+    });
+    if (!steps.length) return null;
+    steps[steps.length - 1].x += " **Fertig.**";
+    return { t: "anim", kind: "sql", title: title || "Schritt für Schritt", sql: stmts.join(";\n\n") + ";", tables: [], result: { cols: [], rows: [] }, noRes: true, steps: steps };
+  }
+  ACT.sqlstep = function (el) {
+    var item = el.closest(".item"), box = item.querySelector(".sqlstep");
+    if (box.innerHTML) { box.innerHTML = ""; el.setAttribute("aria-expanded", "false"); return; }
+    var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);
+    var it = (t.items || []).filter(function (x) { return x.id === k.split(".")[1]; })[0];
+    var a = sqlStepAnim(dbFor(id, t, it), item.querySelector("textarea").value);
+    box.innerHTML = a ? animFigure(id, a) : '<div class="sqlok">Schritt für Schritt geht nur bei einer einzelnen SELECT-Abfrage mit FROM, die ohne Fehler läuft.</div>';
+    el.setAttribute("aria-expanded", "true");
+  };
   ACT.sqlrun = function (el) {
     var id = currentSheet(), k = el.dataset.k, tid = k.split(".")[0], t = findTask(id, tid);
     var it = (t.items || []).filter(function (x) { return x.id === k.split(".")[1]; })[0], item = el.closest(".item");
     var src = item.querySelector("textarea").value;
     item.querySelector(".sqlout").innerHTML = runSqlHtml(dbFor(id, t, it), src);
+    var sb = item.querySelector(".sqlstep"); if (sb) sb.innerHTML = "";
   };
 
   /* ==========================================================
@@ -1855,7 +2245,7 @@
     m.innerHTML = '<div class="plan" id="planbox"></div>';
     m.addEventListener("click", function (e) { if (e.target === m) closeOverlays(); });
     document.body.appendChild(m); document.body.classList.add("noscroll");
-    drawPlan();
+    planState.top = true; drawPlan();
   }
   function drawPlan() {
     var box = document.getElementById("planbox"); if (!box) return;
@@ -1893,7 +2283,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function seqRow(id, k, n, hsw) {
     var meta = sheetMeta(id), sc = P.schritte[id] || {}, w = weeksOf(id), fw = w.length ? Math.min.apply(null, w) : null;
@@ -2182,7 +2573,7 @@
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
@@ -2192,7 +2583,7 @@
     var steps = ablauf(id, sh), total = steps.reduce(function (s, x) { return s + x.m; }, 0);
     return '<div class="timeline">' + steps.map(function (s, i) {
       return '<a class="tl-' + (i % 7) + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-ph="' + s.k + '" style="flex:' + s.m + '">' + esc(s.l) + "<small>" + s.m + " Min.</small></a>"; }).join("") +
-      '</div><div class="timeline-note">' + (D45() ? "Einzelstunde" : "Doppelstunde") + ": " + total + " Minuten. Ihr Aufgabenpfad heute: ca. " + pathMinutes(id, sh) + " Min.</div>";
+      '</div><div class="timeline-note">' + (D45() ? "Einzelstunde" : "Doppelstunde") + ": " + total + " Minuten" + (D45() ? "" : " Inhalt (dazu etwa 15 Minuten für die Laptops)") + ". Ihr Aufgabenpfad heute: ca. " + pathMinutes(id, sh) + " Min.</div>";
   }
 
   /* ---------- Kopfzeile ---------- */
@@ -2222,7 +2613,7 @@
       : '<a class="iconbtn" href="#sql" title="SQL-Labor: die Datenbank dieser Reihe im Browser ausprobieren">🗄️ <span class="hide-sm">SQL-Labor</span></a>';
     if (!solo) {
       if (MS) h += '<a class="iconbtn hide-xs" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
-      h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
+      if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
@@ -2230,7 +2621,9 @@
     if (id && !S.ui.hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
     if (P && !solo) h += '<div class="hb-row3">' + progressBar(id) + "</div>";
     if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
-    return h + "</header>";
+    /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
+    if (id && (P || solo)) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!S.ui.strip + '" title="' + (S.ui.strip ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (S.ui.strip ? "▴" : "▾") + "</button>";
+    return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + (id && !S.ui.strip ? " strip-zu" : "")) + "</header>";
   }
   function controls(id) {
     function seg(key, labels, title, vals) {
@@ -2239,7 +2632,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '">' + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print">' + planButton(id) + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
     if (teacher()) h += clockHtml(id);
     return h + "</div>";
   }
@@ -2313,6 +2706,19 @@
   ACT.hbseg = function (el) { if (hbPin && hbPop && hbPop.style.display === "block" && hbPop.dataset.i === el.dataset.i) { hideSegPop(); return; } showSegPop(el, true); if (hbPop) hbPop.dataset.i = el.dataset.i; };
   ACT.lstoggle = function () { S.ui.ls = !S.ui.ls; save(); rerenderKeep(); };
   ACT.hbcollapse = function () { S.ui.hc = !S.ui.hc; save(); rerenderKeep(); };
+  ACT.striptg = function () { S.ui.strip = S.ui.strip ? 0 : 1; save(); rerenderKeep(); };
+  ACT.aidtask = function (el) {
+    var id = currentSheet(), task = el.closest(".task"); if (!id || !task) return;
+    var k = "aid." + task.dataset.task, on = !SB(id).a[k];
+    SB(id).a[k] = on ? 1 : 0; save();
+    task.classList.toggle("aid-open", on); el.setAttribute("aria-expanded", on);
+    el.innerHTML = "Hilfen zur Sprache " + (on ? "▴" : "▾"); el.title = "Satzanfänge und wichtige Wörter zu dieser Aufgabe " + (on ? "ausblenden" : "einblenden");
+  };
+  ACT.aidtg = function (el) {
+    S.ui.aid = S.ui.aid ? 0 : 1; save(); document.body.classList.toggle("aid-on", !!S.ui.aid);
+    el.setAttribute("aria-pressed", !!S.ui.aid); el.title = "Hilfe zur Sprache " + (S.ui.aid ? "ausblenden" : "einblenden") + ": Satzanfänge und wichtige Wörter bei jeder Aufgabe";
+    toast(S.ui.aid ? "Hilfe zur Sprache ist eingeblendet." : "Hilfe zur Sprache ist ausgeblendet. Sie finden sie oben unter 🗣️ Sprachhilfe.");
+  };
   ACT.kurs = function (el) { S.k = el.dataset.k; save(); toast("Kurs " + S.k + ": Plan und Fortschritt"); rerenderKeep(); if (document.getElementById("planbox")) drawPlan(); };
   function rerenderKeep() { var id = currentSheet(); if (id) renderSheetKeep(id); else { var y = window.scrollY; route(); window.scrollTo(0, y); } }
   function headerHeight() {
@@ -2332,7 +2738,7 @@
   }
   function clockHtml(id) {
     var c = clockState(id);
-    if (!c) return '<button class="btn small clockbtn" data-act="clock" title="Stundenuhr: zeigt Phase und Restzeit, z. B. am Beamer">▶ Stunde starten</button>';
+    if (!c) return '<button class="btn small clockbtn" data-act="clock" title="Stundenuhr: zeigt Phase und Restzeit, z. B. am LFD">▶ Stunde starten</button>';
     return '<button class="btn small clockbtn on" data-act="clock" title="Stundenuhr anhalten">' + (c.ph ? "⏱ " + esc(c.ph.l) + " · noch " + c.rest + " Min." + (c.next ? " · dann " + esc(c.next.l) : "") : "⏱ Stunde beendet") + " ■</button>";
   }
   ACT.clock = function () {
@@ -2361,7 +2767,7 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">' + (D45() ? "Einzelstunde · 45 Min." : "Doppelstunde · 90 Min.") + "</span>";
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
@@ -2389,7 +2795,7 @@
   function renderPlaceholder(id) {
     var meta = sheetMeta(id), ro = reiheOf(id);
     var h = topbar(crumbsFor(id)) + "<main>";
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
     h += '<section class="block"><div class="block-head"><h2>Diese Lerneinheit wird gerade aufbereitet</h2></div><p>Die Lerneinheit können Sie als Word-Datei herunterladen.</p>';
     if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Lerneinheit ' + esc(id) + " herunterladen (Word)</a></p>";
     if (ro) h += "<p>Es gehört zur <b>Reihe " + esc(ro.r.nr) + ": " + esc(ro.r.titel) + "</b>.</p>";
@@ -2469,7 +2875,7 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1);
       h += '<h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + " " + pid(sid) + "</h3>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
       } else h += renderBlocks(id, sec.blocks);
@@ -2575,7 +2981,7 @@
     var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
     if (t) {
       h += '<h3 class="sub" style="margin-top:0">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
-      h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + '</b> ihre Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+      h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + '</b> ihre Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
       h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>stellt eine Rückfrage oder gibt ein Feedback,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
       h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
       h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
@@ -2671,7 +3077,6 @@
         h += '<a class="sub" href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '"><span class="t">' + esc(t.nr) + " " + esc(String(pick(t.title)).replace(/[*`]/g, "")) + "</span>" + (b.c[t.id] === 1 ? '<span class="done">✓</span>' : '<span class="m">' + (t.min || "") + "′</span>") + "</a>";
       });
     });
-    if (!(CFG.mode === "scorm" && CFG.sheet)) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
 
@@ -2681,9 +3086,9 @@
     var R = {
       S: [(isReiheStart(id) ? "Start der Reihe: Gesamthandlung (Lernsituation) gemeinsam lesen und das Material besprechen (Was ist schiefgelaufen? Was soll am Ende entstehen?). Danach " : "") + "Teilhandlung der Stunde (Lernsituation) vorlesen lassen. Problemfrage an die Tafel: „" + (pick(tri(d.frage)) || "") + "“", "Denken – Austauschen – Vorstellen: 2–3 Ideen sammeln, dann „So gehen wir heute vor“ aufdecken und das Ziel nennen.", "1.1, 1.2, 1.3, 3.3, 3.7, 3.8"],
       E: ["Wiederholungsfragen allein, dann Vergleich mit dem Sitznachbarn. Selbsteinschätzung ausfüllen lassen.", "Kurz nachfragen: Was hilft uns heute beim Problem?", "3.7, 3.6, 2.4"],
-      I: ["Information lesen lassen oder kurz am Beamer zeigen. Fachbegriffe einfordern (Glossar, Wortspeicher).", "Höchstens 5 Minuten Lehrervortrag, dann in die Erarbeitung.", "4.1, 4.2, 1.6"],
+      I: ["Information lesen lassen oder kurz am LFD zeigen. Fachbegriffe einfordern (Glossar, Wortspeicher).", "Höchstens 5 Minuten Lehrervortrag, dann in die Erarbeitung.", "4.1, 4.2, 1.6"],
       A: ["Partnerarbeit mit Rollen (" + rollenPaar(id) + "). Niveau-Empfehlung ansprechen.", "Herumgehen, Tipps statt Lösungen, zwei Teams für die Präsentation auswählen" + (pr ? " (Aufgabe " + pr.nr + ")" : "") + ".", "2.1, 2.4, 2.5, 3.3, 3.4, 3.5, 6.1–6.4"],
-      V: ["Team stellt am Beamer vor, Zuhörende geben Feedback mit Satzbausteinen.", "Fehler der Stunde gemeinsam analysieren: Was ist falsch? Warum? Wie richtig?", "3.1, 4.1, 6.5–6.9"],
+      V: ["Team stellt am LFD vor (Bildschirm aufschalten, alle bleiben sitzen), Zuhörende geben Feedback mit Satzbausteinen.", "Fehler der Stunde gemeinsam analysieren: Was ist falsch? Warum? Wie richtig?", "3.1, 4.1, 6.5–6.9"],
       K: ["Zurück zur Problemfrage: 2–3 Antworten vorlesen lassen, mit dem Kernsatz vergleichen.", "Blitzcheck einzeln, Ergebnis kurz besprechen.", "6.9, 1.4"],
       R: ["Selbsteinschätzung „Und jetzt?“ und Exit-Ticket.", "Ausblick: Was fehlt noch bis zum Handlungsprodukt?", "3.6, 1.3"]
     };
@@ -2719,7 +3124,7 @@
     if (d.fehler) add("3.1", "„Fehler der Stunde“: Fehler als Lerngelegenheit", ["A"]);
     add("4.2", "Satzbausteine für Präsentation und Feedback, Fachbegriffe im Glossar", ["V"]);
     add("4.3", "Regler „Sprache“: standard und vereinfacht (sprachsensibel aufbereitete Materialien)", ["S", "A"]);
-    if (d.praes) { add("6.5", "Lernende präsentieren ihre Lösung am Beamer", ["V"]); add("6.7", "Zuhörauftrag und Feedback mit Satzbausteinen", ["V"]); }
+    if (d.praes) { add("6.5", "Lernende präsentieren ihre Lösung am LFD", ["V"]); add("6.7", "Zuhörauftrag und Feedback mit Satzbausteinen", ["V"]); }
     add("6.9", "Sicherung: Rückbezug auf die Problemfrage, Kernsatz, Blitzcheck", ["K"]);
     return Object.keys(q).sort(function (a, b) { var x = a.split(".").map(Number), y = b.split(".").map(Number); return x[0] - y[0] || x[1] - y[1]; }).map(function (k) { return q[k]; });
   }
@@ -2745,7 +3150,7 @@
     h += "</tbody></table></div>";
     h += '<h3 class="sub">Anforderungsbereiche der Aufgaben</h3><p style="margin:0">' + ["I", "II", "III"].map(function (a) {
       return "<b>AFB " + a + "</b> (" + C.afb[a] + "): " + (sh.aufgaben || []).filter(function (t) { return t.afb === a; }).map(function (t) { return t.nr; }).join(", "); }).join(" · ") + "</p>";
-    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit dieser Lerneinheit</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button></div>';
+    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit dieser Lerneinheit</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den LFD</button></div>';
     return h + "</section>";
   }
 
@@ -2792,7 +3197,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function sheetsInWeek(sw) { return allSheets().filter(function (id) { return weeksOf(id).indexOf(sw) >= 0; }); }
   function yearTable() {
@@ -3027,7 +3433,8 @@
     h += "</div></div>";
     box.innerHTML = h + planFooter();
     var cur = box.querySelector(".seq-row.open") || box.querySelector(".seq-row.now");
-    if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
+    if (planState.top) { planState.top = false; box.scrollTop = 0; if (box.parentNode) box.parentNode.scrollTop = 0; } // Version 14: beim Öffnen oben landen
+    else if (cur) setTimeout(function () { cur.scrollIntoView({ block: "center" }); }, 40);
   }
   function vhReihe(r) { // Verteilung der Phasen über die Doppelstunden der Reihe
     var ds = reiheDS(r).planned; if (!ds.length) return "";
@@ -3223,15 +3630,30 @@
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
   }
 
   /* ---------- Version 4: Pflichtaufgaben nach Zeitbudget (Komplexität senken) ---------- */
+  // 21.12.2026: In der Einzelstunde auf Basis-Niveau ist bei einigen Kernaufgaben ein Teil schon vorgegeben (kurz45),
+  // damit davor eine leichte Einstiegsaufgabe passt. Wechselt der Modus, gilt wieder die volle Fassung.
+  function applyKurz45(A) {
+    var on = D45() && S.p.n === 1;
+    A.forEach(function (t) {
+      if (!t.kurz45) return;
+      if (t.min0 === undefined) t.min0 = t.min;
+      t.min = on ? t.kurz45.min : t.min0;
+      var it = (t.items || []).filter(function (x) { return x.type === "code"; })[0]; if (!it) return;
+      if (it.starter0 === undefined) it.starter0 = it.starter || "";
+      it.starter = on ? t.kurz45.starter : it.starter0;
+      t.kurz = on;
+    });
+  }
   function taskPlan(sh) {
     var n = S.p.n, u = S.p.u, id = sh._id, pr = dk(id).praes, A = sh.aufgaben || [];
+    applyKurz45(A);
     var budget = Math.round((D45() ? 17 : mins(id, sh, "A")) * (u === 1 ? 0.75 : 0.85));
     var pf = [], bonus = [], warm = [], later = [], used = 0;
     var main = A.filter(function (t) { return t.tier !== "zusatz" && !(u === 1 && t.core === false && t.id !== pr); });
@@ -3258,7 +3680,10 @@
       if (D45() && prio.indexOf(tr) >= 0) { later.push(t); return; }
       bonus.push(t);
     });
-    return { pflicht: pf, bonus: bonus, warm: warm, later: later };
+    // 21.12.2026: Optionale Aufgaben aufsteigend nach Schwierigkeit (Basis, Standard, Experte, Zusatz)
+    var RANK = { basis: 0, standard: 1, experte: 2, zusatz: 3 };
+    function asc(l) { return l.map(function (t, i) { return [t, i]; }).sort(function (x, y) { return (RANK[x[0].tier || "basis"] - RANK[y[0].tier || "basis"]) || x[1] - y[1]; }).map(function (x) { return x[0]; }); }
+    return { pflicht: pf, bonus: asc(bonus), warm: warm, later: asc(later) };
   }
 
   /* ---------- Version 4: „Rechtschreibprüfung“ für Java und Übersetzer für BlueJ-Fehlermeldungen ---------- */
@@ -3507,6 +3932,8 @@
   /* ---------- Information: jeder Abschnitt auf Klick ---------- */
   function sectionInfo(id, sh) {
     var h = '<section class="block" id="' + id + '-I">' + sectionHead(id, "I", "Erarbeitung", "Information", mins(id, sh, "I"));
+    /* Version 14: In der Schülerversion steht das Ziel der Stunde hier – erst nach der Problem-Werkstatt, damit es nichts verrät */
+    if (!teacher() && sh.ziel) h += '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>";
     if (S.p.s === 1 && sh.begriffe && sh.begriffe.length) {
       h += '<details class="sec wortfold" data-mem="W"' + (memOpen(id, "W", true) ? " open" : "") + '><summary><h3 class="sub">Wortspeicher für heute</h3></summary><div class="box wort"><dl class="wortspeicher">' + sh.begriffe.map(function (b) {
         return "<dt>" + esc(b) + "</dt><dd>" + esc(C.glossar[b] || "") + "</dd>"; }).join("") + "</dl></div></details>";
@@ -3516,10 +3943,10 @@
     (sh.info || []).forEach(function (sec, i) {
       var sid = id + "-I" + (i + 1), open = memOpen(id, "I" + (i + 1), i === 0);
       h += '<details class="sec" data-mem="I' + (i + 1) + '"' + (open ? " open" : "") + '><summary><h3 class="sub" id="' + sid + '">' + (i + 1) + ". " + fmt(sec.title) + "</h3>" + secBadges(sec, id) + pid(sid) + "</summary>";
-      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || (D45() && b.t === "code"); });
+      var key = (sec.blocks || []).filter(function (b) { return (b.t === "box" && /merke|achtung/.test(b.kind)) || b.t === "fig" || b.t === "pic" || b.t === "anim" || (D45() && b.t === "code"); });
       if (cond && key.length && key.length < (sec.blocks || []).length) {
         h += renderBlocks(id, key) + '<details class="more"><summary>Ganzen Abschnitt lesen</summary>' + renderBlocks(id, sec.blocks.filter(function (b) { return key.indexOf(b) < 0; })) + "</details>";
-      } else h += renderBlocks(id, sec.blocks);
+      } else h += renderMore(id, sec.blocks);
       h += "</details>";
     });
     return h + "</section>";
@@ -3651,7 +4078,7 @@
     var steps = [
       ["Klasse wählen", "Oben zwischen <b>WG12a</b> und <b>WG12b</b> umschalten. Plan, „Hier sind wir“ und Fortschritt gelten je Klasse."],
       ["Stand setzen", "Im <b>🧭 Reihenplan</b> oder oben auf jeder Lerneinheit „📍 Hier sind wir“ anklicken. Reihenfolge mit ▲▼ ändern, ins freie Feld eintragen, was Sie möchten (z. B. einen Termin)."],
-      ["Stunde zeigen", "Lerneinheit am Beamer öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
+      ["Stunde zeigen", "Lerneinheit am LFD öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
       ["Lernende stellen ihre Ansicht ein", "Unter <b>👁 Ansicht</b>: Niveau, Sprache, Umfang, Dauer. Gesamthandlung und Informationsabschnitte öffnen und schließen sich per Klick."],
       ["Ergebnisse einsammeln", "Am Ende jeder Stunde speichern die Lernenden ihr <b>Exit-Ticket als Word-Datei</b> und laden es in Moodle hoch. Klausuren erstellen Sie im Lehrkraft-Menü unter „Klausur erstellen“."]];
     modal('<h3>So arbeiten Sie mit ByteBach</h3><ol class="guide">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><br>" + s[1] + "</li>"; }).join("") + '</ol><div class="actions"><button class="btn primary" data-act="closemodal">Los geht’s</button></div>');
@@ -3665,14 +4092,16 @@
   /* ---------- Zeitansatz: erste Doppelstunde einer Reihe mit 15 Minuten Einstieg (Gesamthandlung gemeinsam lesen) ---------- */
   function isReiheStart(id) { var st = P ? stepOf(id) : null; return !!(st && st.k === 1); }
   function ablauf(id, sh) {
-    var T = { K: { 90: [8, 10, 17, 35, 10, 5, 5], 45: [4, 5, 8, 17, 5, 3, 3] }, A: { 90: [5, 5, 10, 50, 10, 5, 5], 45: [3, 4, 5, 23, 5, 3, 2] } };
+    // 21.12.2026: Doppelstunde = 75 Minuten Inhalt (Laptops holen, starten, einräumen kosten real etwa 15 Minuten);
+    // das Anknüpfen ist optional und zählt nicht mit (0). Einzelstunde = 45 Minuten als Mindestumfang des Themas, ohne Rüstzeit.
+    var T = { K: { 90: [8, 0, 15, 39, 7, 3, 3], 45: [9, 0, 8, 17, 5, 3, 3] }, A: { 90: [5, 0, 10, 45, 7, 4, 4], 45: [5, 0, 5, 24, 5, 3, 3] } };
     var kind = sheetKind(id), m = T[kind][S.p.d].slice(), d = dk(id);
-    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 5, 15, 35, 10, 5, 5] : [8, 2, 6, 17, 5, 4, 3];
+    if (kind === "K" && isReiheStart(id)) m = S.p.d === 90 ? [15, 0, 13, 34, 7, 3, 3] : [12, 0, 5, 17, 5, 3, 3];
     var keys = ["S", "E", "I", "A", "V", "K", "R"];
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
@@ -3821,7 +4250,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '"' + (tips ? ' title="' + tips[i] + '"' : "") + ">" + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print">' + planButton(id) +
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" +
       seg("n", NIV, "Niveau", null, ["Pflichtaufgaben auf Basis-Niveau", "Pflichtaufgaben auf Standard-Niveau", "Pflichtaufgaben auf Experten-Niveau"]) +
       seg("s", SPR, "Sprache", [1, 2], ["Vereinfacht: kurze Sätze, einfache Wörter, Fachbegriffe erklärt, Hilfen zur Sprache", "Standard: Fachsprache, so wie sie nötig ist"]) +
       seg("u", UMF, "Umfang", [1, 2], ["Weniger Pflichtaufgaben; in der Information nur das Wichtigste, der Rest zum Aufklappen", "Normaler Umfang. „Mehr üben“ steht immer bei den Bonusaufgaben."]) +
@@ -4066,8 +4495,8 @@
     var pw = d.pw, a = SB(id).a, st = pwState(id), T = teacher(), kurz = D45();
     var h = '<div class="pw" id="' + id + '-S-PW" data-sig="' + pwSig(st) + '">';
     h += '<div class="pw-q" id="' + id + '-S-P"><span class="pb-k">Problem</span>' + fmt(tri(d.frage)) + " " + pid(id + "-S-P") + "</div>";
-    h += '<p class="pw-intro">' + ES((kurz ? "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
-      (kurz ? "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen. Im Plenum lösen Sie gemeinsam auf." : "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf.") + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
+    h += '<p class="pw-intro">' + ES("Zuerst denken Sie allein nach. Dann vergleichen Sie mit anderen Ideen. Danach einigen Sie sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachwörter brauchen Sie noch nicht. Ihre eigenen Worte reichen.",
+      "Erst denken Sie allein nach, dann vergleichen Sie mit anderen Ideen und einigen sich zu zweit. Im Plenum lösen Sie gemeinsam auf." + " Fachbegriffe brauchen Sie dafür noch nicht – Ihre eigenen Worte reichen.") + "</p>";
     h += '<ol class="pw-steps">';
     // 1 Stolpern
     var s1 = "";
@@ -4099,8 +4528,8 @@
     s3 += '</div><div class="pw-row"><button class="chip' + (a["W.wahl"] === -1 ? " on" : "") + '" data-act="pwwahl" data-v="-1">Meine Idee ist ganz anders</button></div>';
     if (a["W.haken"] != null) s3 += '<div class="item"><div class="q">Der Haken bei Idee ' + LET[a["W.haken"]] + ":</div><textarea class=\"ans\" data-k=\"W.hakentxt\" placeholder=\"Das Problem dabei ist, dass …\" style=\"min-height:46px\">" + esc(a["W.hakentxt"] || "") + "</textarea></div>";
     h += pwStep(3, "Vergleichen", pwT("allein", 1), st.s3 ? "done" : (st.s2 || T ? "now" : "lock"), s3, "Halten Sie zuerst Ihre eigene Idee fest (Schritt 2).");
-    // 4 Zu zweit (nur Doppelstunde)
-    if (!kurz) {
+    // 4 Zu zweit (seit 21.12. auch in der Einzelstunde)
+    {
       var s4 = '<div class="pw-sq">' + ES("Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee. Das darf auch eine eigene sein. Schreiben Sie einen Grund auf.", "Zeigen Sie sich gegenseitig Ihre Idee und Ihre Markierungen. Einigen Sie sich auf die beste Idee – das darf auch eine eigene sein – und auf einen Grund.") + '</div><div class="pw-row">' +
         pw.ideen.map(function (o, i) { return '<button class="chip' + (a["W.partner"] === i ? " on" : "") + '" data-act="pwpartner" data-v="' + i + '">Idee ' + LET[i] + "</button>"; }).join("") +
         '<button class="chip' + (a["W.partner"] === -1 ? " on" : "") + '" data-act="pwpartner" data-v="-1">eine eigene Idee</button></div>' +
@@ -4114,11 +4543,11 @@
         return "<li" + (i === pw.passt ? ' class="passt"' : "") + "><b>Idee " + LET[i] + ":</b> " + fmt(tri(o.k)) + "</li>"; }).join("") + "</ul></details>";
     }
     if (T) s5 += '<div class="pw-row"><button class="btn" data-act="pwplenum">📺 Plenum auf dem LFD zeigen</button></div>' + (d.ideen ? '<details class="teacher-sol"><summary class="tt">Erwartbare Ideen der Lernenden</summary><ul>' + d.ideen.map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></details>" : "");
-    h += pwStep(kurz ? 4 : 5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
+    h += pwStep(5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
     h += "</ol>";
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
-    if (st.offen) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
-    else h += '<div class="pw-weg wait">💡 Weg und 🎯 Ziel der Stunde erscheinen hier, sobald Sie Schritt 3 erledigt haben.</div>';
+    if (st.offen && teacher()) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
+    else if (teacher()) h += '<div class="pw-weg wait">💡 Weg und 🎯 Ziel der Stunde erscheinen hier, sobald Sie Schritt 3 erledigt haben.</div>';
     if (T) h += '<div class="pw-reset no-print"><button class="btn ghost small" data-act="pwreset" title="Löscht Hinschauen, Idee, Vergleich, Partnerwahl und die Plenums-Stimmen dieser Lerneinheit">↺ Problematisierung zurücksetzen</button><span class="tier-note">nur in der Lehrkraft-Ansicht</span></div>';
     return h + "</div>";
   }
@@ -4247,7 +4676,6 @@
   topbar = function (crumbs, id) {
     var h = _topbarV8(crumbs, id);
     if (!soloMode() || !id) return h;
-    h = h.replace('data-act="plan" title="Reihenplan als Sequenzdiagramm öffnen">🧭 <span>Reihenplan</span>', 'data-act="ueberblick" title="Alle Reihen des Schuljahres">🗺️ <span>Überblick</span>');
     var i = h.lastIndexOf("</header>");
     return h.slice(0, i) + soloRow(id) + h.slice(i);
   };
@@ -4301,7 +4729,7 @@
   var TOUR = [
     { t: "Willkommen bei ByteBach!", x: "Sie sind Azubi bei der wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Diese kurze Tour zeigt Ihnen die wichtigsten Knöpfe. Sie dauert eine Minute." },
     { sel: ".solo-reihe", t: "Ihre Reihe", x: "Hier sehen Sie alle Lerneinheiten Ihrer Reihe. Das dunkle Feld ist die Lerneinheit von heute. Die anderen Lerneinheiten öffnen Sie in Moodle." },
-    { sel: ".hb-row2 [data-act='ueberblick']", t: "Der Überblick", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen." },
+    { sel: ".hb-row2 .navgrp", t: "Überblick und Reihenplan", x: "Mit 🗺️ Überblick sehen Sie alle Reihen des Schuljahres – und wo Sie gerade stehen. Der 🧭 Reihenplan zeigt, wie die Stunden Ihrer Reihe aufeinander aufbauen." },
     { sel: ".hb-row2 .ctl, .hb-row2", t: "So arbeiten Sie heute", x: "<b>Niveau:</b> Basis, Standard oder Experte. <b>Sprache:</b> „vereinfacht“ erklärt alles in kurzen Sätzen. <b>Umfang:</b> kompakt heißt weniger, ausführlich heißt mehr Übungen. Bei allen Reglern gilt: links einfacher oder weniger, rechts mehr. Ihre Lehrkraft sagt Ihnen, was heute gilt." },
     { sel: ".toc", t: "Der Ablauf der Stunde", x: "Links steht der Ablauf der Doppelstunde. Ein Klick springt zum Abschnitt. Erledigte Schritte bekommen einen Haken." },
     { sel: ".pw, section[id$='-S']", t: "Zuerst das Problem", x: "Jede Stunde beginnt mit einem Problem. Denken Sie zuerst selbst nach und schreiben Sie Ihre Idee auf. Erst danach sehen Sie die Ideen der anderen." },
@@ -4517,24 +4945,26 @@
   /* ---------- Aufgabe darstellen: mit Tipp-Leiter und Punkten ---------- */
   function renderTask(id, t, optional) {
     var st = SB(id), full = taskDomId(id, t.id), done = st.c[t.id] === 1, items = visibleItems(t), rec = (st.pt || {})[t.id];
-    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + '" id="' + full + '" data-task="' + t.id + '">';
+    var aidHtml = langAid(t, id), aidHas = !!aidHtml, aidOpen = !!(SB(id).a["aid." + t.id]);
+    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + (aidOpen ? " aid-open" : "") + '" id=""' + full + '" data-task="' + t.id + '">';
     if (!t.plain) {
       h += '<div class="task-head"><h4>' + esc(t.kind || "Aufgabe") + " " + esc(t.nr) + " – " + fmt(t.title) + "</h4>" + pid(full);
       if (t.tier === "zusatz") h += '<span class="tier zusatz">Zusatz</span>';
       h += vhBadge(id, t);
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
+      if (t.kurz) h += '<span class="meta" title="In der Einzelstunde ist ein Teil des Codes schon vorgegeben. Sie ergänzen die markierten Stellen.">✂️ gekürzte Fassung</span>';
       if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       if (ptOn() && ptKind(t)) {
         var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
         h += rec ? '<span class="meta pts got" title="' + (rec.k === "lsg" ? "Lösung angesehen" : "erhaltene Punkte") + '">⭐ ' + rec.p + " P.</span>" : '<span class="meta pts" title="So viele Punkte bringt diese Aufgabe höchstens">⭐ ' + mx + " P.</span>";
       }
+      if (aidHas) h += '<button class="aid-btn" data-act="aidtask" aria-expanded="' + aidOpen + '" title="Satzanfänge und wichtige Wörter zu dieser Aufgabe ' + (aidOpen ? "ausblenden" : "einblenden") + '">Hilfen zur Sprache ' + (aidOpen ? "▴" : "▾") + "</button>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
     }
     if (t.x) h += "<p>" + fmt(D[id] && D[id].auto ? linkTerms(pick(t.x)) : t.x) + "</p>";
-    h += langAid(t, id);
+    h += aidHtml;
     if (t.blocks) h += renderBlocks(id, t.blocks);
     h += items.map(function (it) { return renderItem(id, t, it); }).join("");
     var hasAuto = items.some(function (it) { return AUTO[it.type]; });
@@ -4855,7 +5285,7 @@
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "Prüfung: übersetzen und testen" : "Prüfung (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
-      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
+      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span>') : '<span class="warn">Noch nicht vollständig.</span>' +
       (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
@@ -5580,13 +6010,22 @@
      – Schülerversion ohne IDs, Minuten und Zeitstrahl
      ========================================================== */
   var PH12 = { S: "Einstieg", E: "Anknüpfen", I: "Information", A: "Erarbeitung", V: "Präsentation & Auswertung", K: "Sicherung", R: "Reflexion", X: "Karteikarten" };
+  /* Schülerversion: Phasennamen in der Sprache der Lernenden (die Lehrkraft-Ansicht behält die Fachbegriffe) */
+  var PH12S = { S: "Das Problem", E: "Auffrischen", I: "So wird es gemacht", A: "Selbst machen", V: "Zeigen & vergleichen", K: "Das Wichtigste", R: "Wie lief es?", X: "Karteikarten" };
+  function ph12(k) { return (!teacher() && PH12S[k]) || PH12[k]; }
+  /* Verweise in Aufgaben und Tipps auf die Phasen nutzen in der Schülerversion die neuen Namen */
+  function phText14(t) {
+    return t.replace(/\b(aus|in|von|mit) der Information\b/g, "$1 „So wird es gemacht“").replace(/\bder Information\b/g, "aus „So wird es gemacht“")
+      .replace(/\b(dem|im) Informationsteil\b/g, "„So wird es gemacht“").replace(/\bim Einstieg\b/g, "bei „Das Problem“")
+      .replace(/\bam Ende der Erarbeitung\b/g, "am Ende von „Selbst machen“");
+  }
   var TI12 = { E: "Was wissen Sie schon? (optional)", I: "Das Neue für heute", V: "Ergebnisse vorstellen und auswerten", K: "Zurück zum Problem", R: "Rückblick und Exit-Ticket", X: "Karteikarten zum Üben" };
   PH_LABEL.V = "Präsentation & Auswertung";
 
   /* Kopf eines Abschnitts: Phase in der Phasenfarbe, Minuten nur für die Lehrkraft */
   function sectionHead(id, key, phase, title, minutes) {
     var vh = P ? (/-A\d$/.test(id) ? ({ S: [1], E: [1], I: [1], A: [4, 5], V: [4], K: [5], R: [5] })[key] : P.phasenImBlatt[key]) || [] : [];
-    var ph = PH12[key] || phase, ti = TI12[key] || title;
+    var ph = ph12(key) || phase, ti = TI12[key] || title;
     return '<div class="block-head"><span class="phase">' + esc(ph) + "</span><h2>" + esc(ti) + "</h2>" + (minutes && !soloMode() ? '<span class="time">ca. ' + minutes + " Min.</span>" : "") +
       (vh.length ? '<span class="vh-mini" title="Phase der vollständigen Handlung">' + vh.map(function (n) { return '<i style="background:' + VHC[n - 1] + '"></i>' + esc(P.phasen[n - 1].kurz); }).join(" / ") + "</span>" : "") +
       '<span class="spacer"></span>' + pid(id + "-" + key) + "</div>";
@@ -5647,7 +6086,7 @@
     h += '<div class="sit-clear"></div>';
     if (d.material) h += materialHtml(id, d.material);
     h += problemHtml(id, sh, d);
-    if (!soloMode()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
+    if (teacher()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
     return h + "</div></section>";
   }
 
@@ -5756,7 +6195,7 @@
     var parts = [], f = fehlerTask(id), mu = mehrUeben(id);
     if (plan.bonus.length) parts.push(["BB", "Bonus: " + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : ""), plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("")]);
     if (mu) parts.push(["BU", "Mehr üben", mu]);
-    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f)]);
+    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f) + fehlerAnimHtml(id)]);
     if (!parts.length) return "";
     var h = '<details class="bonus12" id="' + id + '-B" data-mem="BO"' + (memOpen(id, "BO", false) ? " open" : "") + '><summary><span class="b12-k">⭐ Bonusaufgaben</span><span class="b12-n">' + parts.map(function (p) { return p[1].replace(/^Bonus: /, ""); }).join(" · ") + "</span></summary>";
     h += '<p class="tier-note b12-intro">' + ES("Für alle, die schon fertig sind. Klappen Sie auf, was Sie machen möchten.", "Für alle, die mit den Aufgaben fertig sind und noch Zeit haben. Jeder Teil lässt sich einzeln aufklappen.") + "</p>";
@@ -5975,12 +6414,12 @@
     var d = dk(id), t = d.praes ? findTask(id, d.praes) : null;
     if (!t) return '<section class="block" id="' + id + '-V" hidden></section>';
     var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
-    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
+    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Zum Aufklappen, wenn Sie es brauchen: Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
     h += '<h3 class="sub" id="' + id + '-V-P">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
-    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
     h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>gibt mit der Feedback-Karte eine Rückmeldung,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
     h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
-    h += '<h3 class="sub" id="' + id + '-V-FB">Feedback-Karte ' + pid(id + "-V-FB") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Für alle, die zuhören. Die Karte bleibt bei Ihnen. Sagen Sie dem Team Ihr Feedback.", "Für alle, die zuhören. Die Karte bleibt bei Ihnen: Geben Sie dem Team Ihr Feedback mündlich, mit den Satzanfängen.") + "</p>" + fbHtml12(id, t);
+    h += '<details class="fb-fold" id="' + id + '-V-FB" data-mem="FB"' + (memOpen(id, "FB", false) ? " open" : "") + '><summary><b>📝 Feedback-Karte</b> ' + pid(id + "-V-FB") + ' <span class="tier-note">Für alle, die zuhören. Die Karte bleibt bei Ihnen. Aufklappen, um die Feedback-Karte zu verwenden (optional).</span></summary><div class="fb-fold-in">' + fbHtml12(id, t) + "</div></details>";
     h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
     h += '<h3 class="sub">Lösungsvergleich ' + pid(id + "-V-L") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Nach der Präsentation: Legen Sie Ihre Lösung neben die Musterlösung. Ordnen Sie jeden Unterschied ein.", "Nach der Präsentation: Vergleichen Sie Ihre Lösung mit der Musterlösung und ordnen Sie jeden Unterschied ein.") + "</p>" + lvHtml12(id, t);
     if (teacher() && d.fehler) h += '<div class="teacher-note no-print">🧑‍🏫 Fürs Plenum: Der <a href="#' + id + '-BF" data-act="gofehler">Fehler der Stunde</a> steht bei den Bonusaufgaben am Ende der Erarbeitung.</div>';
@@ -6028,9 +6467,9 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
-    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
-    h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
+    h += '<div class="chips">' + (meta.art === "K" && !teacher() ? "" : '<span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>");
+
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
     h += '<span class="status13 no-print"><span class="status13-l" id="' + id + '-stl">Mein Stand:</span><span class="seg status-seg" role="group" aria-labelledby="' + id + '-stl" title="Schätzen Sie selbst ein, wie gut Sie das Thema dieser Lerneinheit können. Nur Sie sehen das.">' + ["offen", "ueben", "sitzt"].map(function (s) {
       return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '" title="' + STATUS13[s] + '">' + STATUS[s] + "</button>"; }).join("") + "</span></span>" + headActions(id) + "</div>";
@@ -6069,13 +6508,12 @@
     var h = '<div class="pnav-h">Ihr Weg durch die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + '</div><div class="pnav">';
     steps.forEach(function (s, i) {
       var dn = phDone12(id, s.k);
-      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(PH12[s.k]) +
+      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(ph12(s.k)) +
         (s.k === "E" ? ' <small class="opt">(optional)</small>' : "") + '<span class="hier">● Sie sind hier</span></span></a>';
     });
     var f = kkFaellig12(id);
-    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">Karteikarten zum Üben<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
+    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">' + (teacher() ? "Karteikarten zum Üben" : "Karteikarten") + '<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
     h += "</div>";
-    if (!soloMode()) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
   function navSwitch12() {
@@ -6242,7 +6680,7 @@
       views: jbView[lk] ? { 0: jbView[lk] } : {},
       onMarks: function (mk) { jbMarksToBlocks(lab, mk); },
       defaultView: model ? (jbBlocksFirst(id) ? "b" : "c") : "c",
-      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ausführen startet immer die Methode <code>main</code>. Hier gibt es noch keine. Ob Ihr Code richtig arbeitet, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe.", "Ausführen startet immer die Methode <code>main</code>; in diesem Programm gibt es noch keine. Ob Ihre Methoden richtig arbeiten, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe."),
+      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ihre Klasse hat keine Methode <code>main</code>. Deshalb ruft ByteBach Ihre Methoden selbst auf. Was dabei herauskommt, steht direkt darunter.", "Ihre Klasse hat keine Methode <code>main</code>; ByteBach ruft Ihre Methoden deshalb zum Testen selbst auf. Ausgabe und Testergebnis stehen direkt darunter."),
       canBlocks: function (i, f) { return i === 0 ? !!model : !!(window.JBLK && JBLK.viewable && f.ro && JBLK.viewable(f.code)); },
       blocks: function (i, el, c, f) {
         if (i === 0) {
@@ -6333,8 +6771,9 @@
   }
   function probeHtml(id, t, it) {
     return '<div class="item probe" data-item="' + it.id + '"><div class="q">🧪 ' + fmt(it.q || "ByteBach testet Ihren Code:") + '</div><ul class="probe-list">' + probeListHtml(id, t, it) + "</ul>" +
-      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>🔍 Code prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>🔍 Code prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
+      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>▶ Ausführen und prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>▶ Ausführen und prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
   }
+  var probeGot14 = null, probeOuts14 = {}, probeRunGot14 = {};
   function probeVal(m, v) { return v && typeof v === "object" && JAVA.isS(v) ? JAVA.sv(v) : v; }
   function probeOne(id, t, codeIt, k, code, ts) {
     var ctx = JSON.stringify([t.title, t.x, t.text, (t.items || []).map(function (x) { return x.q; })]) + "\n" + (ts.code || "") + " " + (ts.main || "");
@@ -6360,6 +6799,7 @@
     if (ts.expect !== undefined && got.trim() !== String(ts.expect).trim()) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.re && !new RegExp(ts.re, "m").test(got)) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.lines !== undefined && got.trim().split("\n").filter(function (x) { return x.trim(); }).length !== ts.lines) return { ok: false, why: got.trim().split("\n").filter(function (x) { return x.trim(); }).length + " Zeilen statt " + ts.lines };
+    probeGot14 = got;
     if (ts.objs) {
       var kept = m.kept ? m.kept.v : {}, bad = null;
       Object.keys(ts.objs).some(function (vn) {
@@ -6417,7 +6857,8 @@
       if (pf) code = JLAB.mergeInto(pf.fresh, code);
       else if (codeIt.starter && jlIsFull(codeIt.starter)) code = JLAB.mergeInto(codeIt.starter, code); // E22: nur die Methode geschrieben, die Vorlage ist die ganze Klasse
     }
-    return it.tests.map(function (ts) { try { return probeOne(id, t, codeIt, k, code, ts); } catch (e) { if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
+    var gots = probeRunGot14[id + "|" + t.id] = [];
+    return it.tests.map(function (ts) { probeGot14 = null; try { var r14 = probeOne(id, t, codeIt, k, code, ts); gots.push(probeGot14); return r14; } catch (e) { gots.push(null); if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
   }
   function codeCheckExtra(id, t, items) {
     var out = { lines: [], block: false, javac: false };
@@ -6433,8 +6874,10 @@
       if (regexFails(id, t, it)) fail = true;
     });
     (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) {
+      probeOuts14[id + "|" + t.id] = [];
       var k = aKey(t, p), res = probeRun(id, t, p);
       SB(id).a[k] = res.map(function (x) { return x.ok ? "1" : "0"; }).join(""); probeDet[id + "|" + k] = res.map(function (x) { return x.why || ""; });
+      (probeRunGot14[id + "|" + t.id] || []).forEach(function (g, i) { if (g) probeOuts14[id + "|" + t.id].push({ t: p.tests[i], got: g }); });
       res.forEach(function (x, i) { out.lines.push((x.ok ? '<span class="ok">✓</span> Test: ' : '<span class="bad">✗</span> Test: ') + esc(p.tests[i].t.replace(/[`*]/g, "")) + (x.ok ? "" : " – " + esc(x.why))); if (!x.ok) out.block = true; });
       var li = document.querySelector('[id="' + id + "-" + t.id + '"] .item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p);
       save();
@@ -6614,19 +7057,83 @@
     if (!bar || !task || bar.querySelector(".cw13-check")) return;
     var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
     if (!src || !/Code prüfen/.test(src.textContent)) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
-    b.title = "ByteBach prüft Ihren Code. Das Ergebnis steht unter der Aufgabe.";
+    /* Version 14: ein einziger Knopf „Ausführen und prüfen“ direkt unter dem Code; der zweite Prüfknopf unter den Tipps entfällt */
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary cw13-check"; b.textContent = "▶ Ausführen und prüfen";
+    b.title = "ByteBach führt Ihren Code aus und prüft ihn. Ausgabe und Ergebnis stehen direkt darunter.";
+    bar.classList.add("cw14"); task.classList.add("cw14-task");
     b.addEventListener("click", function () {
       var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
-      s2.click();
+      b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
       setTimeout(function () {
-        var c = task.querySelector(".console-slot .console"); if (!c) return;
-        var r = c.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) c.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
-      }, 60);
+        var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled) rb.click();
+        s2.click();
+        b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+        var res = task.querySelector(".cr14"); if (!res) return;
+        res.classList.remove("cr14-neu"); void res.offsetWidth; res.classList.add("cr14-neu");
+        var r = res.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.bottom < 0) res.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
+      }, 40);
     });
     var run = bar.querySelector('[data-jl="run"]');
-    if (run && run.nextSibling) bar.insertBefore(b, run.nextSibling); else bar.appendChild(b);
+    if (run) bar.insertBefore(b, run); else bar.insertBefore(b, bar.firstChild);
+    // Aufgabentexte nennen den neuen Knopf
+    Array.prototype.forEach.call(task.querySelectorAll(":scope > p, .item.probe .tier-note, .item > .q"), function (p) {
+      var h = p.innerHTML, n = h.replace(/🔍 Code prüfen/g, "▶ Ausführen und prüfen").replace(/<b>▶ Ausführen<\/b>/g, "<b>▶ Ausführen und prüfen</b>");
+      if (n !== h) p.innerHTML = n;
+    });
   }
+  /* Version 14: SQL-Aufgaben nach demselben Muster – ein Knopf „Ausführen und prüfen“ direkt unter der Abfrage */
+  function sql14() {
+    document.querySelectorAll(".task:not(.sql14-done)").forEach(function (task) {
+      task.classList.add("sql14-done");
+      var items = task.querySelectorAll(".item"), sqls = task.querySelectorAll(".sql-actions"), chk = task.querySelector('.actions [data-act="check"]');
+      if (!sqls.length || !chk || task.querySelectorAll("textarea:not(.sql-in), input:not([type=hidden]), .dd-zone, .ch").length) return;
+      task.classList.add("sql14");
+      sqls.forEach(function (bar) {
+        var run = bar.querySelector('[data-act="sqlrun"]'); if (!run) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary sql14-btn"; b.textContent = "▶ Ausführen und prüfen";
+        b.title = "Die Abfrage ausführen und mit der Musterlösung vergleichen";
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
+          setTimeout(function () {
+            run.click(); var c2 = task.querySelector('.actions [data-act="check"]'); if (c2) c2.click();
+            b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+            var cs = task.querySelector(".console-slot .console"); if (cs) { cs.classList.remove("cr14-neu"); void cs.offsetWidth; cs.classList.add("cr14-neu"); }
+          }, 40);
+        });
+        bar.insertBefore(b, run); run.classList.add("sql14-run");
+        var note = bar.querySelector(".tier-note"); if (note) note.textContent = "Strg + Enter führt aus und prüft.";
+      });
+      Array.prototype.forEach.call(task.querySelectorAll(":scope > p"), function (p) { var h = p.innerHTML, n = h.replace(/✓ Prüfen/g, "▶ Ausführen und prüfen"); if (n !== h) p.innerHTML = n; });
+    });
+  }
+  if (typeof MutationObserver !== "undefined") { var sql14T = null; new MutationObserver(function () { clearTimeout(sql14T); sql14T = setTimeout(sql14, 60); }).observe(app, { childList: true, subtree: true }); }
+  /* Version 14: Ergebnis nach „Ausführen und prüfen“: zuerst die Ausgabe, dann was noch fehlt, dann der nächste Schritt; das Protokoll eingeklappt */
+  function cr14(id, t, te) {
+    var slot = te.querySelector(".console-slot"), con = slot && slot.querySelector(".console"); if (!con) return;
+    var txt = con.textContent, ok = /Sieht gut aus|Die Tests laufen\./.test(txt);
+    (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) { var li = te.querySelector('.item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p); });
+    var fails = con.innerHTML.split("\n").filter(function (l) { return /class="(bad|fbk|warn)"/.test(l) && !/Noch nicht vollständig/.test(l); });
+    var outs = (probeOuts14[id + "|" + t.id] || []).filter(function (o) { return o.got && o.got.trim(); }), outH = "";
+    if (outs.length) {
+      outH = outs.slice(0, 3).map(function (o) {
+        return (o.t.code ? '<div class="cr14-call">ByteBach hat aufgerufen: <code>' + esc(o.t.code.replace(/\s*\n\s*/g, " ")) + "</code></div>" : "") + '<pre class="cr14-pre">' + esc(o.got.trim()) + "</pre>";
+      }).join("");
+    } else {
+      var jo = te.querySelector(".jl-out"), lines = jo ? jo.textContent.split("\n").filter(function (l) { return l.trim() && !/^▶ |^✓ Programm beendet|^⏹/.test(l); }) : [];
+      if (lines.length) outH = '<pre class="cr14-pre">' + esc(lines.slice(-12).join("\n")) + "</pre>";
+    }
+    var next = "", nx = te.nextElementSibling; while (nx && !nx.classList.contains("task")) nx = nx.nextElementSibling;
+    if (ok) next = nx ? 'Weiter geht es mit <a href="#' + nx.id + '" data-act="jump" data-to="' + nx.id + '">' + esc((nx.querySelector(".task-head h4") || nx).textContent.split(" – ")[0]) + "</a>." : "Diese Aufgabe ist geschafft.";
+    else next = ES("Verbessern Sie die Stellen oben. Klicken Sie dann wieder auf ▶ Ausführen und prüfen. Die 💡 Tipps helfen weiter.", "Verbessern Sie die genannten Stellen und klicken Sie erneut auf ▶ Ausführen und prüfen. Bei Bedarf helfen die 💡 Tipps.");
+    var h = '<div class="cr14 ' + (ok ? "ok" : "bad") + ' cr14-neu" role="status"><div class="cr14-h">' + (ok ? "✓ Alles richtig" : "✗ Noch nicht ganz") + "</div>";
+    h += '<div class="cr14-out"><b>Das zeigt Ihr Programm</b>' + (outH || '<p class="tier-note">' + ES("Ihr Programm gibt nichts aus.", "Ihr Programm erzeugt keine Ausgabe.") + "</p>") + "</div>";
+    if (!ok && fails.length) h += '<div class="cr14-fix"><b>Das fehlt noch</b><div class="console">' + fails.slice(0, 6).join("\n") + "</div></div>";
+    h += '<p class="cr14-next">' + next + "</p>";
+    h += '<details class="cr14-prot"><summary>Prüfprotokoll ansehen</summary></details></div>';
+    slot.insertAdjacentHTML("afterbegin", h);
+    slot.querySelector(".cr14-prot").appendChild(con);
+  }
+
 
   /* ---------- Befund 7: Ziehaufgaben mit der Tastatur ----------
      Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */
@@ -6752,23 +7259,22 @@
     var ro = reiheOf(id); if (!ro) return "";
     var r = ro.r, ls = DK.haupt[r.id] || {}, regular = r.blaetter.filter(function (b) { return sheetMeta(b).ds !== "Reserve"; }), k = regular.indexOf(id) + 1;
     var h = '<div class="hb-row3 solo-reihe"><div class="hb-prog" style="--c:var(--' + r.farbe + ')">';
-    h += '<button class="iconbtn ueb13" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span class="hide-sm">Überblick</span></button>';
     h += '<span class="hb-ls solo-ls" title="' + esc(rLong(r) + ": " + (ls.titel || r.titel)) + '"><span class="hb-r">' + rName(r) + '</span><span class="hb-lt">' + esc(ls.titel || r.titel) + "</span></span>";
     h += '<div class="hb-track" role="group" aria-label="Lerneinheiten dieser Reihe">' + r.blaetter.map(function (b) {
       var cur = b === id, res = sheetMeta(b).ds === "Reserve";
       return '<button class="hb-seg' + (cur ? " now cur" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
     }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
     h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + regular.length : sheetMeta(id).ds === "Reserve" ? "Reserve" : "") + "</span>";
-    h += set13Btn();
-    if (CFG.tour) h += '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button>';
     return h + "</div>" + (SET13.open ? set13Pop() : "") + "</div>";
   }
   var _topbarV12 = topbar;
   topbar = function (crumbs, id) {
     if (!soloMode() || !id) return _topbarV12(crumbs, id);
-    var hc = S.ui.hc, h; S.ui.hc = 1; // ohne die alte Reglerzeile bauen
+    /* Version 14: Niveau, Sprache, Umfang und Dauer stehen wieder offen in der Kopfzeile (ein Klick genügt) */
+    var hc = S.ui.hc, h; S.ui.hc = 0;
     try { h = _topbarV12(crumbs, id); } finally { S.ui.hc = hc; }
-    h = h.replace('<header class="topbar no-print compact"', '<header class="topbar no-print solo13"');
+    h = h.replace('<header class="topbar no-print', '<header class="topbar no-print solo13');
+    if (CFG.tour) h = h.replace('<img class="schullogo', '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button><img class="schullogo');
     return h.replace(/<button class="iconbtn hb-collapse"[^>]*>[^<]*<\/button>/, "");
   };
   // Höhe der Kopfzeile: --hb-r1 (oberste Zeile, scrollt in der Schülerversion weg), --header-h (was beim Scrollen stehen bleibt)
@@ -6783,10 +7289,10 @@
 
   /* ---------- Befund 13: Anleitung zeigt den Knopf „Einstellungen“ statt nur den Regler „Niveau“ ---------- */
   TOUR.forEach(function (st) {
-    if (/ueberblick/.test(st.sel || "")) st.sel = ".solo-reihe [data-act='ueberblick'], .hb-row2 [data-act='ueberblick']";
+    if (/ueberblick/.test(st.sel || "")) st.sel = ".hb-row2 .navgrp";
     if (st.t === "So arbeiten Sie heute") {
-      st.sel = ".set13-btn, .hb-row2 .controls";
-      st.x = "Mit ⚙️ <b>Einstellungen</b> legen Sie fest, wie Sie heute arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
+      st.sel = ".hb-row2 .controls";
+      st.x = "Oben in der Leiste stellen Sie jederzeit mit einem Klick ein, wie Sie arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
     }
   });
 
@@ -6900,8 +7406,29 @@
     var ia = e.target.closest("a, button, input, select, textarea, label, [data-act], .term"); if (ia && s.contains(ia)) return;
     if (rm13() || printing || !d.animate || d.classList.contains("anim13-aus")) return;
     e.preventDefault();
-    anim13(d, d.__a13run ? !d.__a13want : !d.open);
+    var want = d.__a13run ? !d.__a13want : !d.open;
+    anim13(d, want);
+    keepPlace14(s);
+    if (want) fadeIn14(d);
   });
+  /* Version 14: Die angeklickte Überschrift bleibt beim Auf- und Zuklappen an ihrer Stelle im Fenster.
+     Verschiebt sich die Seite (z. B. weil sich die Kopfzeile ändert oder Inhalt darüber neu gezeichnet wird), wird nachgeführt. */
+  function keepPlace14(s) {
+    var t0 = s.getBoundingClientRect().top, t1 = performance.now();
+    (function f() {
+      if (!document.contains(s)) return;
+      var dy = s.getBoundingClientRect().top - t0;
+      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+      if (performance.now() - t1 < 520) requestAnimationFrame(f);
+    })();
+  }
+  /* Der neue Inhalt blendet sanft ein, statt plötzlich dazustehen */
+  function fadeIn14(d) {
+    Array.prototype.forEach.call(d.children, function (c) {
+      if (c.tagName === "SUMMARY" || !c.animate) return;
+      c.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    });
+  }
 
   /* ---------- nach jedem Aufbau der Lerneinheit ---------- */
   /* Zugänglichkeit (aus der Prüfung mit axe): Eingabefelder ohne Beschriftung bekommen die Frage als Namen,

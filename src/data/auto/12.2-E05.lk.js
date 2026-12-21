@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E05"] = {
 "l": "Information",
 "m": 35,
 "so": "Plenum",
-"x": "Die Tabelle des Praktikanten am Beamer. Für jede Normalform dieselbe Schrittfolge: Prüffrage stellen, Verstoß zeigen, Tabelle zerlegen. Die Prüffragen als Plakat aufhängen. Am Ende das Ergebnis neben das Relationenmodell von Blatt M04 halten: Es ist dasselbe."
+"x": "Die Tabelle des Praktikanten am LFD. Für jede Normalform dieselbe Schrittfolge: Prüffrage stellen, Verstoß zeigen, Tabelle zerlegen. Die Prüffragen als Plakat aufhängen. Am Ende das Ergebnis neben das Relationenmodell von Blatt M04 halten: Es ist dasselbe."
 },
 {
 "l": "Arbeitsphase",

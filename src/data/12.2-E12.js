@@ -103,6 +103,13 @@ window.CONTENT["12.2-E12"] = {
       "s": "Jede Spalte im SELECT, die nicht in einer Aggregatfunktion steht, gehört auch ins GROUP BY.",
       "f": "Jede Spalte im SELECT, die nicht in einer Aggregatfunktion steht, gehört auch ins GROUP BY."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "sql",
+     "auto": true,
+     "title": "Was macht GROUP BY?",
+     "sql": "SELECT kategorie, COUNT(*) AS anzahl\nFROM ticket\nGROUP BY kategorie\nORDER BY anzahl DESC"
     }
    ]
   },

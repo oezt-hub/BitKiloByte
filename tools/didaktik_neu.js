@@ -6,7 +6,7 @@ window.DIDAKTIK_NEU = {
     "12.2": "Sie sind Auszubildende oder Auszubildender bei der wheresoft GmbH. In diesem Halbjahr arbeiten Sie in der Datenbankentwicklung bei Herrn Okafor."
   },
   haupt: {
-    "12.1-R1": { titel: "Rechnungen als Objekte", auftraggeber: "Buchhaltung (Herr Brandt)", produkt: "Klasse Rechnung",
+    "12.1-R1": { titel: "Das Rechnungsprogramm", auftraggeber: "Buchhaltung (Herr Brandt)", produkt: "Klasse Rechnung",
       kurz: ["Wir bauen eine Java-Klasse für Rechnungen.", "Ziel der Reihe: eine Java-Klasse Rechnung, die Nummer, Kunde und Betrag speichert und eine Rechnung anzeigt."],
       lage: ["Sie sind Azubi bei der wheresoft GmbH. Die Buchhaltung schreibt Rechnungen von Hand. Dabei passieren Fehler. Ihre Ausbilderin Frau Petersen sagt: Bauen Sie eine Java-Klasse für Rechnungen.",
         "Sie sind Auszubildende oder Auszubildender bei der wheresoft GmbH. Die Buchhaltung schreibt jede Rechnung von Hand, dabei passieren Rechenfehler. Ihre Ausbilderin, Frau Petersen, gibt Ihnen den ersten Auftrag: Bauen Sie eine Java-Klasse, die eine Rechnung speichert und anzeigt.",
@@ -14,7 +14,7 @@ window.DIDAKTIK_NEU = {
       problem: ["Wie speichert ein Programm eine Rechnung?", "Wie speichert ein Programm eine Rechnung so, dass es sie anzeigen und mit ihr rechnen kann?"],
       auftrag: ["Sie bauen die Klasse Schritt für Schritt.", "Sie bauen die Klasse Rechnung Schritt für Schritt: Bauplan, Attribute, Ausgabe, Eingabe, Objekte."],
       fertig: [
-        { id: "12.1-E01", t: "Es gibt ein Klassendiagramm und die Klasse Rechnung als Java-Code." },
+        { id: "12.1-E01", t: "Es gibt eine Beschreibung der Rechnung, die das ganze Team lesen kann, und die Klasse Rechnung als Java-Code." },
         { id: "12.1-E02", t: "Die Klasse speichert Nummer, Kunde, Betrag und ob bezahlt ist." },
         { id: "12.1-E03", t: "Ein Programm zeigt den Rechnungskopf und den Bruttobetrag an." },
         { id: "12.1-E04", t: "Der Betrag lässt sich über die Tastatur eingeben." },

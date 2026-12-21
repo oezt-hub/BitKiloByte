@@ -17,6 +17,12 @@ window.CONTENT["12.1-E21"] = {
   "for-Schleife",
   "Variable"
  ],
+ "bild": {
+  "id": "IMG-12.1-E21-01",
+  "alt": "Ein Auszubildender ordnet vier Belege in ein Regal mit vier nebeneinanderliegenden Fächern.",
+  "cap": "Fünf Tage, fünf Zahlen – und bald ein ganzes Jahr.",
+  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der hellen Buchhaltung eines kleinen Softwarehauses sitzt ein junger Auszubildender am Schreibtisch. Links von ihm liegen vier Belege durcheinander auf dem Tisch. Rechts steht ein langes, schmales Sortierregal mit genau vier gleich großen Fächern nebeneinander; in drei Fächern steckt schon je ein Beleg, den vierten Beleg schiebt er gerade hinein. Ein freundlicher älterer Buchhalter mit Brille beugt sich über die Schulter und nickt. Ein dezenter Bogenpfeil führt von den losen Belegen zum Regal (von Unordnung zu Ordnung). Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
+ },
  "einstieg": [
   {
    "id": "a",
@@ -138,6 +144,20 @@ window.CONTENT["12.1-E21"] = {
       "s": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert.",
       "f": "Die Zählschleife läuft mit `i` von 0 bis `length − 1`. In jedem Durchlauf wird ein Tageswert zur Summe addiert."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "java",
+     "auto": true,
+     "title": "Wie wird das Array durchlaufen?",
+     "files": [
+      {
+       "name": "Auswertung.java",
+       "code": "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15, 4, 9};\n        int summe = 0;\n        for (int i = 0; i < ausgaenge.length; i++)\n        {\n            summe = summe + ausgaenge[i];\n        }\n        System.out.println(\"Summe: \" + summe + \" Stück\");\n    }\n}"
+      }
+     ],
+     "main": "Auswertung",
+     "max": 40
     }
    ]
   },
@@ -981,11 +1001,30 @@ window.CONTENT["12.1-E21"] = {
   "q": "Woran erkennen Sie, dass ein Array die richtige Wahl ist?",
   "a": "Wenn viele Werte desselben Datentyps zusammengehören und ihre Anzahl beim Anlegen feststeht."
  },
- "eigen": true,
- "bild": {
-  "id": "IMG-12.1-E21-01",
-  "alt": "Ein Auszubildender ordnet vier Belege in ein Regal mit vier nebeneinanderliegenden Fächern.",
-  "cap": "Viele Werte, ein Regal: So ordnet ein Array Beträge.",
-  "prompt": "Flache Vektor-Illustration im freundlichen Lehrbuchstil, Pastellfarben (Gelb #FFF1A8, Hellblau #CFE3FF, Mintgrün #D3F2D9, Rosa #FFD9E1), klare dunkle Konturen, leicht verspielt, heller Hintergrund (#FBFAF6). Motiv: In der hellen Buchhaltung eines kleinen Softwarehauses sitzt ein junger Auszubildender am Schreibtisch. Links von ihm liegen vier Belege durcheinander auf dem Tisch. Rechts steht ein langes, schmales Sortierregal mit genau vier gleich großen Fächern nebeneinander; in drei Fächern steckt schon je ein Beleg, den vierten Beleg schiebt er gerade hinein. Ein freundlicher älterer Buchhalter mit Brille beugt sich über die Schulter und nickt. Ein dezenter Bogenpfeil führt von den losen Belegen zum Regal (von Unordnung zu Ordnung). Alle Personen sind divers dargestellt (Alter, Geschlecht, Herkunft). WICHTIG: keinerlei Text, Buchstaben, Ziffern, Zahlen oder Logos im Bild, auch nicht auf Bildschirmen, Papieren oder Schildern. Querformat 16:9."
- }
+ "fehlerAnim": {
+  "t": "anim",
+  "kind": "vgl",
+  "lang": "java",
+  "title": "Falsch und richtig im Ablauf",
+  "wrong": {
+   "files": [
+    [
+     "Auswertung.java",
+     "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15};\n        for (int i = 0; i <= ausgaenge.length; i++)\n        {\n            System.out.println(ausgaenge[i]);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Auswertung"
+  },
+  "right": {
+   "files": [
+    [
+     "Auswertung.java",
+     "public class Auswertung\n{\n    public static void main(String[] args)\n    {\n        int[] ausgaenge = {12, 7, 15};\n        for (int i = 0; i < ausgaenge.length; i++)\n        {\n            System.out.println(ausgaenge[i]);\n        }\n    }\n}"
+    ]
+   ],
+   "main": "Auswertung"
+  },
+  "max": 60
+ },
+ "eigen": true
 };

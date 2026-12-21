@@ -114,8 +114,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Vergleichen Sie: Fahrtenbuch zerlegen (E01) und Werkstattliste normalisieren (heute). Was ist gleich, was kommt neu hinzu?", a: "Gleich: Redundanz erkennen und Angaben auf Tabellen verteilen. Neu: feste Prüffragen (1. bis 3. NF) und zusammengesetzte Schlüssel, mit denen man den Entwurf Schritt für Schritt prüfen kann." }
   };
   const lk = LK("Die Lernenden prüfen Tabellen mit den Prüffragen der 1. bis 3. Normalform und zerlegen eine Auftragsliste schrittweise in redundanzfreie Tabellen.",
-    ablaufK(false, "Problem-Werkstatt: Die Werkstatt schickt alle Aufträge in einer Liste. Der Ölwechsel wird teurer – wo ändern?", "Werkstattliste, 1. NF (atomare Werte, zusammengesetzter Schlüssel), 2. NF (voll funktionale Abhängigkeit), 3. NF (transitive Abhängigkeit), drei Prüffragen.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (Normalform bestimmen, zerlegen in 2. und 3. NF, Änderungsanomalie). Experte: 7.", "Präsentation (Aufgabe 4 am Beamer), Fehler der Stunde (menge in leistung), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Die Werkstatt schickt alle Aufträge in einer Liste. Der Ölwechsel wird teurer – wo ändern?", "Werkstattliste, 1. NF (atomare Werte, zusammengesetzter Schlüssel), 2. NF (voll funktionale Abhängigkeit), 3. NF (transitive Abhängigkeit), drei Prüffragen.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (Normalform bestimmen, zerlegen in 2. und 3. NF, Änderungsanomalie). Experte: 7.", "Präsentation (Aufgabe 4 am LFD), Fehler der Stunde (menge in leistung), Kernsatz, Blitzcheck."),
     "menge wird zur Leistung gelegt statt zur Auftragsposition. In der 3. NF fehlt der Fremdschlüssel fahrzeugnr in auftrag. 2. NF und 3. NF werden verwechselt – die Prüffragen helfen.",
-    { vorbereitung: "Beamer. Kein Rechner nötig." });
+    { vorbereitung: "LFD. Kein Rechner nötig." });
   return { id: "12.2-E05", sheet: sheet, lk: lk };
 };
