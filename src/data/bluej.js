@@ -111,7 +111,7 @@ window.BLUEJ = {
   {
    "id": "12.1-R1",
    "kurz": "R1",
-   "titel": "Reihe 1: Rechnungen als Objekte",
+   "titel": "Reihe 1: Das Rechnungsprogramm",
    "projekt": "wheresoft-rechnung",
    "tipps": [
     "E01: Projekt `wheresoft-rechnung` anlegen, Klasse `Rechnung` anlegen, Vorlage bis auf das Grundgerüst löschen, übersetzen.",
@@ -123,7 +123,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E01",
-     "titel": "Vom UML-Klassendiagramm zur Java-Klasse",
+     "titel": "Eine Rechnung für das ganze Team beschreiben",
      "start": [],
      "aufgaben": [
       {
@@ -160,7 +160,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E02",
-     "titel": "Attribute und Datentypen",
+     "titel": "Rechnungsangaben so speichern, dass das Programm rechnen kann",
      "start": [
       {
        "name": "Rechnung",
@@ -193,7 +193,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E03",
-     "titel": "Die main-Methode und die Ausgabe im Terminal",
+     "titel": "Die Rechnung anzeigen und das Brutto berechnen lassen",
      "start": [
       {
        "name": "Rechnung",
@@ -235,7 +235,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E04",
-     "titel": "Eingabe über die Tastatur",
+     "titel": "Den Nettobetrag selbst eintippen",
      "start": [
       {
        "name": "Rechnung",
@@ -269,7 +269,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E05",
-     "titel": "Objekte und Konstruktoren",
+     "titel": "Viele Rechnungen mit eigenen Werten anlegen",
      "start": [
       {
        "name": "Rechnung",
@@ -370,7 +370,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E07",
-     "titel": "Methoden programmieren",
+     "titel": "Alle Konten einheitlich anzeigen",
      "start": [],
      "aufgaben": [
       {
@@ -426,7 +426,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E08",
-     "titel": "Parameter und Rückgabewerte",
+     "titel": "Beliebige Punktzahlen buchen und den Euro-Wert nennen",
      "start": [
       {
        "name": "BonusTest",
@@ -499,7 +499,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E09",
-     "titel": "Getter, Setter und Datenkapselung",
+     "titel": "Ein Minus auf dem Konto verhindern",
      "start": [
       {
        "name": "BonusTest",
@@ -612,7 +612,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E10",
-     "titel": "Die Auswahlstruktur if und else",
+     "titel": "Den richtigen Preis an der 2-kg-Grenze finden",
      "start": [],
      "aufgaben": [
       {
@@ -675,7 +675,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E11",
-     "titel": "Mehrere Fälle: else if und switch-case",
+     "titel": "Die ganze Preisliste mit Versandarten abbilden",
      "start": [
       {
        "name": "Sendung",
@@ -754,7 +754,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E12",
-     "titel": "Wiederholen mit while und do-while",
+     "titel": "Viele Sendungen ohne Neustart berechnen",
      "start": [
       {
        "name": "Sendung",
@@ -843,7 +843,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E12b",
-     "titel": "Die Zählschleife for",
+     "titel": "Für jedes Paket ein Etikett drucken",
      "start": [
       {
        "name": "Sendung",
@@ -971,7 +971,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E13",
-     "titel": "Der Artikel kennt seinen Lieferanten",
+     "titel": "Lieferantenadressen nur an einer Stelle ändern",
      "start": [],
      "aufgaben": [
       {
@@ -1023,7 +1023,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E21",
-     "titel": "Arrays: viele Werte in einer Variablen",
+     "titel": "Die Warenausgänge einer Woche auswerten",
      "start": [
       {
        "name": "Artikel",
@@ -1077,7 +1077,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E15",
-     "titel": "Objektsammlungen: ArrayList und for-each",
+     "titel": "Beliebig viele Artikel im Lager führen",
      "start": [
       {
        "name": "Artikel",
@@ -1161,7 +1161,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E16",
-     "titel": "Listen durchsuchen und aktualisieren",
+     "titel": "Artikel finden und Nachbestellungen planen",
      "start": [
       {
        "name": "Artikel",
@@ -1336,7 +1336,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E17",
-     "titel": "Vererbung: Generalisierung und Spezialisierung",
+     "titel": "Zwei Kundenarten ohne doppelten Code verwalten",
      "start": [],
      "aufgaben": [
       {
@@ -1392,7 +1392,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E18",
-     "titel": "Methoden überschreiben und abstrakte Klassen",
+     "titel": "Für jede Kundenart den richtigen Rabatt berechnen",
      "start": [
       {
        "name": "Firmenkunde",
@@ -1482,7 +1482,7 @@ window.BLUEJ = {
    "einheiten": [
     {
      "id": "12.1-E19",
-     "titel": "Eingabefehler abfangen mit try und catch",
+     "titel": "Abstürze bei Tippfehlern verhindern",
      "start": [],
      "aufgaben": [
       {
@@ -1511,7 +1511,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E20",
-     "titel": "Grafische Oberfläche: Dialogfenster und Auswahlliste",
+     "titel": "Mit Fenstern und Auswahlliste buchen",
      "start": [
       {
        "name": "Buchung",
@@ -1561,7 +1561,7 @@ window.BLUEJ = {
     },
     {
      "id": "12.1-E22",
-     "titel": "Ein Fenster mit Schaltflächen: Ereignissteuerung",
+     "titel": "Ein Buchungsfenster bauen, das offen bleibt",
      "start": [
       {
        "name": "Begruessung",

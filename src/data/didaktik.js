@@ -7,7 +7,7 @@ window.DIDAKTIK = {
  },
  "haupt": {
   "12.1-R1": {
-   "titel": "Rechnungen als Objekte",
+   "titel": "Das Rechnungsprogramm",
    "auftraggeber": "Buchhaltung (Herr Brandt)",
    "produkt": "Klasse Rechnung mit Testprogramm",
    "kurz": [

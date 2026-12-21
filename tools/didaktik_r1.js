@@ -3,7 +3,7 @@
 window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
 (function (R) {
   R.haupt["12.1-R1"] = {
-    titel: "Rechnungen als Objekte", auftraggeber: "Buchhaltung (Herr Brandt)", produkt: "Klasse Rechnung mit Testprogramm",
+    titel: "Das Rechnungsprogramm", auftraggeber: "Buchhaltung (Herr Brandt)", produkt: "Klasse Rechnung mit Testprogramm",
     kurz: ["Die Buchhaltung macht Fehler bei den Rechnungen. Sie bauen eine Java-Klasse Rechnung. Sie speichert Rechnungen, zeigt sie an und rechnet das Brutto selbst.",
       "Die Buchhaltung schreibt Rechnungen von Hand und verrechnet sich dabei. Ziel der Reihe: eine Java-Klasse Rechnung, die Rechnungen speichert, anzeigt und den Bruttobetrag selbst berechnet.",
       "Die manuelle Fakturierung ist fehleranfällig. Ziel der Reihe ist eine Java-Klasse Rechnung, die Rechnungsdaten speichert, ausgibt und den Bruttobetrag berechnet."],
