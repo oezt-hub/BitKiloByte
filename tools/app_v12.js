@@ -301,8 +301,8 @@
         var mus = pre && pre.msrc ? pre.msrc : jbSolution(t, it);
         // Vorlage ist die ganze Klasse, die Musterlösung nur die Methode (z. B. E22): Methode an ihrer Stelle in die Vorlage setzen
         var ownC = typeof own === "string" ? own : "";
-        if (!pre && mus && it.starter && jlIsFull(it.starter) && !jlIsFull(mus) && jlIsMethods(mus.trim()) && JLAB.replaceInPlace) {
-          mus = JLAB.replaceInPlace(it.starter, mus);
+        if (it.starter && jlIsFull(it.starter) && JLAB.replaceInPlace) {
+          if (mus && !jlIsFull(mus) && jlIsMethods(mus.trim())) mus = JLAB.replaceInPlace(it.starter, mus);
           if (ownC.trim() && !jlIsFull(ownC) && jlIsMethods(ownC.trim())) ownC = JLAB.replaceInPlace(it.starter, ownC); // nur die Methode geschrieben
         }
         if (mus) parts.push({ art: "java", k: k, q: it.q, own: ownC, mus: mus });
@@ -427,7 +427,7 @@
     }
     if (val(id, "V.lv.seen")) {
       var st = lvStand12(id, t);
-      L.push("Lösungsvergleich zu Aufgabe " + t.nr + ": " + (st.n ? lvWas12(st) + " (" + st.g + " gleichwertig, " + st.w + " anderer Weg, " + st.f + " Fehler bei mir" + (st.offen ? ", " + st.offen + " nicht eingeordnet" : "") + ")" : st.code ? "keine Unterschiede zur Musterlösung" : "Musterlösung angesehen"));
+      L.push("Lösungsvergleich zu Aufgabe " + (t.nr0 || t.nr) + ": " + (st.n ? lvWas12(st) + " (" + st.g + " gleichwertig, " + st.w + " anderer Weg, " + st.f + " Fehler bei mir" + (st.offen ? ", " + st.offen + " nicht eingeordnet" : "") + ")" : st.code ? "keine Unterschiede zur Musterlösung" : "Musterlösung angesehen"));
     }
     return L;
   }
@@ -451,16 +451,17 @@
     var meta = sheetMeta(id), sh = prepare(id);
     document.title = id + " " + meta.titel + " – " + NAME;
     if (!sh) return renderPlaceholder(id);
+    nr13(id, sh); // Version 13: Aufgaben fortlaufend nummerieren (Lernende)
     linked = { _h: id.slice(0, 4) };
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
     h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
-    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
+    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
     h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
-    h += '<span class="seg status-seg no-print" role="group" aria-label="Lernstand">' + ["offen", "ueben", "sitzt"].map(function (s) {
-      return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '">' + STATUS[s] + "</button>"; }).join("") + "</span>" + headActions(id) + "</div>";
+    h += '<span class="status13 no-print"><span class="status13-l" id="' + id + '-stl">Mein Stand:</span><span class="seg status-seg" role="group" aria-labelledby="' + id + '-stl" title="Schätzen Sie selbst ein, wie gut Sie das Thema dieser Lerneinheit können. Nur Sie sehen das.">' + ["offen", "ueben", "sitzt"].map(function (s) {
+      return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '" title="' + STATUS13[s] + '">' + STATUS[s] + "</button>"; }).join("") + "</span></span>" + headActions(id) + "</div>";
     h += '<div class="sheet-layout"><nav class="toc" id="toc" aria-label="Inhalt dieser Lerneinheit">' + tocHtml(id) + "</nav><div class=\"sheet-body\">";
     if (teacher() && lk) h += '<details class="tpanel no-print" data-mem="L"' + (memOpen(id, "L", false) ? " open" : "") + '><summary>🧑‍🏫 Planung, Regiekarte und QA-Check <span class="tier-note">(nur Lehrkraft, Klick öffnet)</span></summary>' + teacherPanel(id, sh, lk) + "</details>";
     h += sectionStart(id, sh);
@@ -556,6 +557,7 @@
     ["S", "E", "I", "A", "V", "K", "R", "X"].forEach(function (k) { var s = document.getElementById(id + "-" + k); if (s && s.tagName === "SECTION") { s.classList.add("ph", "ph-" + k); s.dataset.ph = k; } });
     quizMark12(id);
     nav12Scroll();
+    v13After(id); // Version 13
   }
 
   /* ---------- Anleitung an die neue Leiste angepasst ---------- */
@@ -570,7 +572,7 @@
   // Ergänzungsaufgaben: Die ganze Klasse steht im Editor, die Stelle zum Ergänzen ist markiert.
   function cwPrefill(id, t, it, k, ignoreAnswer) {
     var a = ignoreAnswer ? "" : val(id, k);
-    if (it.starter) return null;
+    if (it.starter) return cwPrefillStarter(id, t, it, k, a);
     var sol = jbSolution(t, it); if (!sol || !jlIsMethods(sol.trim())) return null;
     if (a && !jlIsFull(a)) return null; // ältere Antwort als Code-Stück: so lassen
     var ti = jlTaskIndex(id, t), st = cwBaseState(id, ti, k), codes = {}, n;
@@ -697,6 +699,7 @@
       }
     });
     cwLabs[lk] = lab;
+    cw13Btn(id, t, host); // Version 13: „Code prüfen“ direkt neben „Ausführen“
     // Antwortfeld von außen geändert (Lösung zeigen, Zurücksetzen, Prüfskripte): Fenster nachziehen
     ta.addEventListener("input", function () {
       var up = upgrade(ta.value); if (up !== ta.value) ta.value = up;
@@ -882,6 +885,7 @@
   /* ---------- Paket 3: BlueJ-Ecke (Lehrerversion bei der Reihenübersicht, eigenes verborgenes Moodle-Paket) ---------- */
   function bluejOk() { return !!window.BLUEJ; }
   function route() {
+    NR13 = null; // Version 13: Nummernzuordnung gilt nur auf der Seite der Lerneinheit (renderSheet setzt sie neu)
     if (S.p.u === 3) S.p.u = 2; // Paket 5: „Mehr üben“ steht immer bei den Bonusaufgaben, Umfang hat zwei Stufen
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     var q = "";
