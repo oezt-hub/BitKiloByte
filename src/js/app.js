@@ -158,7 +158,6 @@
       h += '<a class="iconbtn" href="#karte" title="Zur Übersichtskarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
-    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     return h + "</header>";
   }
@@ -1063,7 +1062,7 @@
       ta.dispatchEvent(new Event("input", { bubbles: true }));
     }
     if ((e.key === "Enter" || e.key === " ") && (e.target.dataset.act === "bug" || e.target.dataset.act === "planrow" || (e.target.classList.contains("ls-banner")))) { e.preventDefault(); e.target.click(); }
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var rb = e.target.closest(".item").querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.classList.contains("sql-in") && e.target.dataset.k) { e.preventDefault(); var it14 = e.target.closest(".item"), rb = it14.querySelector(".sql14-btn") || it14.querySelector('[data-act="sqlrun"]'); if (rb) rb.click(); }
   });
 
   document.addEventListener("click", function (e) {
@@ -1102,7 +1101,7 @@
       case "selfdone":
         var t3 = findTask(id, el.dataset.t), te3 = el.closest(".task");
         if (!codeCheck(id, t3, te3)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); ptFrei(id, t3); }
-        else if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); }
+        else { if (/Sieht gut aus/.test(te3.querySelector(".console").textContent)) { SB(id).c[t3.id] = 1; te3.classList.add("done"); } cr14(id, t3, te3); }
         save(); refreshToc(id); break;
       case "bug":
         var bb = SB(id), k = el.dataset.k, l = +el.dataset.l, sel = bb.a[k] || [];
@@ -2482,7 +2481,6 @@
       if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
-    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     h += '<button class="iconbtn hb-collapse" data-act="hbcollapse" title="' + (S.ui.hc ? "Kopfzeile ausklappen" : "Kopfzeile einklappen") + '" aria-label="Kopfzeile ein- oder ausklappen">' + (S.ui.hc ? "▾" : "▴") + "</button></div>";
     if (id && !S.ui.hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
@@ -2490,7 +2488,6 @@
     if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
     /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
     if (id && (P || solo)) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!S.ui.strip + '" title="' + (S.ui.strip ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (S.ui.strip ? "▴" : "▾") + "</button>";
-    document.body.classList.toggle("aid-on", !!S.ui.aid);
     return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + (id && !S.ui.strip ? " strip-zu" : "")) + "</header>";
   }
   function controls(id) {
@@ -2575,6 +2572,13 @@
   ACT.lstoggle = function () { S.ui.ls = !S.ui.ls; save(); rerenderKeep(); };
   ACT.hbcollapse = function () { S.ui.hc = !S.ui.hc; save(); rerenderKeep(); };
   ACT.striptg = function () { S.ui.strip = S.ui.strip ? 0 : 1; save(); rerenderKeep(); };
+  ACT.aidtask = function (el) {
+    var id = currentSheet(), task = el.closest(".task"); if (!id || !task) return;
+    var k = "aid." + task.dataset.task, on = !SB(id).a[k];
+    SB(id).a[k] = on ? 1 : 0; save();
+    task.classList.toggle("aid-open", on); el.setAttribute("aria-expanded", on);
+    el.innerHTML = "Hilfen zur Sprache " + (on ? "▴" : "▾"); el.title = "Satzanfänge und wichtige Wörter zu dieser Aufgabe " + (on ? "ausblenden" : "einblenden");
+  };
   ACT.aidtg = function (el) {
     S.ui.aid = S.ui.aid ? 0 : 1; save(); document.body.classList.toggle("aid-on", !!S.ui.aid);
     el.setAttribute("aria-pressed", !!S.ui.aid); el.title = "Hilfe zur Sprache " + (S.ui.aid ? "ausblenden" : "einblenden") + ": Satzanfänge und wichtige Wörter bei jeder Aufgabe";
@@ -4806,7 +4810,8 @@
   /* ---------- Aufgabe darstellen: mit Tipp-Leiter und Punkten ---------- */
   function renderTask(id, t, optional) {
     var st = SB(id), full = taskDomId(id, t.id), done = st.c[t.id] === 1, items = visibleItems(t), rec = (st.pt || {})[t.id];
-    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + '" id="' + full + '" data-task="' + t.id + '">';
+    var aidHtml = langAid(t, id), aidHas = !!aidHtml, aidOpen = !!(SB(id).a["aid." + t.id]);
+    var h = '<div class="task' + (done ? " done" : "") + (optional ? " optional" : "") + (aidOpen ? " aid-open" : "") + '" id=""' + full + '" data-task="' + t.id + '">';
     if (!t.plain) {
       h += '<div class="task-head"><h4>' + esc(t.kind || "Aufgabe") + " " + esc(t.nr) + " – " + fmt(t.title) + "</h4>" + pid(full);
       if (t.tier === "zusatz") h += '<span class="tier zusatz">Zusatz</span>';
@@ -4820,10 +4825,11 @@
         var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
         h += rec ? '<span class="meta pts got" title="' + (rec.k === "lsg" ? "Lösung angesehen" : "erhaltene Punkte") + '">⭐ ' + rec.p + " P.</span>" : '<span class="meta pts" title="So viele Punkte bringt diese Aufgabe höchstens">⭐ ' + mx + " P.</span>";
       }
+      if (aidHas) h += '<button class="aid-btn" data-act="aidtask" aria-expanded="' + aidOpen + '" title="Satzanfänge und wichtige Wörter zu dieser Aufgabe ' + (aidOpen ? "ausblenden" : "einblenden") + '">Hilfen zur Sprache ' + (aidOpen ? "▴" : "▾") + "</button>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
     }
     if (t.x) h += "<p>" + fmt(D[id] && D[id].auto ? linkTerms(pick(t.x)) : t.x) + "</p>";
-    h += langAid(t, id);
+    h += aidHtml;
     if (t.blocks) h += renderBlocks(id, t.blocks);
     h += items.map(function (it) { return renderItem(id, t, it); }).join("");
     var hasAuto = items.some(function (it) { return AUTO[it.type]; });
@@ -5144,7 +5150,7 @@
     var ex = codeCheckExtra(id, t, items);
     if (ex.block) all = false;
     taskEl.querySelector(".console-slot").innerHTML = '<div class="console"><span class="dim">' + (ex.javac ? "Prüfung: übersetzen und testen" : "Prüfung (ohne Ausführung)") + "</span>\n" + lines.concat(ex.lines).join("\n") + "\n" +
-      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span> ' + (ex.javac ? "Probieren Sie es mit ▶ Ausführen aus." : "Probieren Sie es mit ▶ Ausführen aus.")) : '<span class="warn">Noch nicht vollständig.</span>' +
+      (all ? (ex.hint ? '<span class="ok">Die Tests laufen.</span> Schauen Sie sich den gestrichelt umrandeten Block trotzdem noch einmal an.' : '<span class="ok">Sieht gut aus.</span>') : '<span class="warn">Noch nicht vollständig.</span>' +
       (nurTipp ? '\n<span class="dim">' + ES("Ändern Sie Ihren Code. Prüfen Sie dann noch einmal. Fehlt die Stelle immer noch, zeigt die Prüfung genauer, wie es geht.", "Ändern Sie Ihren Code und prüfen Sie erneut. Fehlt eine Stelle dann immer noch, zeigt die Prüfung genauer, wie sie aussehen kann.") + "</span>" : "")) + "</div>";
     if (all) ptSolved(id, t); else ptFailed(id, t);
     return true;
@@ -6539,7 +6545,7 @@
       views: jbView[lk] ? { 0: jbView[lk] } : {},
       onMarks: function (mk) { jbMarksToBlocks(lab, mk); },
       defaultView: model ? (jbBlocksFirst(id) ? "b" : "c") : "c",
-      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ausführen startet immer die Methode <code>main</code>. Hier gibt es noch keine. Ob Ihr Code richtig arbeitet, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe.", "Ausführen startet immer die Methode <code>main</code>; in diesem Programm gibt es noch keine. Ob Ihre Methoden richtig arbeiten, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe."),
+      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ihre Klasse hat keine Methode <code>main</code>. Deshalb ruft ByteBach Ihre Methoden selbst auf. Was dabei herauskommt, steht direkt darunter.", "Ihre Klasse hat keine Methode <code>main</code>; ByteBach ruft Ihre Methoden deshalb zum Testen selbst auf. Ausgabe und Testergebnis stehen direkt darunter."),
       canBlocks: function (i, f) { return i === 0 ? !!model : !!(window.JBLK && JBLK.viewable && f.ro && JBLK.viewable(f.code)); },
       blocks: function (i, el, c, f) {
         if (i === 0) {
@@ -6630,8 +6636,9 @@
   }
   function probeHtml(id, t, it) {
     return '<div class="item probe" data-item="' + it.id + '"><div class="q">🧪 ' + fmt(it.q || "ByteBach testet Ihren Code:") + '</div><ul class="probe-list">' + probeListHtml(id, t, it) + "</ul>" +
-      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>🔍 Code prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>🔍 Code prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
+      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>▶ Ausführen und prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>▶ Ausführen und prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
   }
+  var probeGot14 = null, probeOuts14 = {}, probeRunGot14 = {};
   function probeVal(m, v) { return v && typeof v === "object" && JAVA.isS(v) ? JAVA.sv(v) : v; }
   function probeOne(id, t, codeIt, k, code, ts) {
     var ctx = JSON.stringify([t.title, t.x, t.text, (t.items || []).map(function (x) { return x.q; })]) + "\n" + (ts.code || "") + " " + (ts.main || "");
@@ -6657,6 +6664,7 @@
     if (ts.expect !== undefined && got.trim() !== String(ts.expect).trim()) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.re && !new RegExp(ts.re, "m").test(got)) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.lines !== undefined && got.trim().split("\n").filter(function (x) { return x.trim(); }).length !== ts.lines) return { ok: false, why: got.trim().split("\n").filter(function (x) { return x.trim(); }).length + " Zeilen statt " + ts.lines };
+    probeGot14 = got;
     if (ts.objs) {
       var kept = m.kept ? m.kept.v : {}, bad = null;
       Object.keys(ts.objs).some(function (vn) {
@@ -6714,7 +6722,8 @@
       if (pf) code = JLAB.mergeInto(pf.fresh, code);
       else if (codeIt.starter && jlIsFull(codeIt.starter)) code = JLAB.mergeInto(codeIt.starter, code); // E22: nur die Methode geschrieben, die Vorlage ist die ganze Klasse
     }
-    return it.tests.map(function (ts) { try { return probeOne(id, t, codeIt, k, code, ts); } catch (e) { if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
+    var gots = probeRunGot14[id + "|" + t.id] = [];
+    return it.tests.map(function (ts) { probeGot14 = null; try { var r14 = probeOne(id, t, codeIt, k, code, ts); gots.push(probeGot14); return r14; } catch (e) { gots.push(null); if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
   }
   function codeCheckExtra(id, t, items) {
     var out = { lines: [], block: false, javac: false };
@@ -6730,8 +6739,10 @@
       if (regexFails(id, t, it)) fail = true;
     });
     (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) {
+      probeOuts14[id + "|" + t.id] = [];
       var k = aKey(t, p), res = probeRun(id, t, p);
       SB(id).a[k] = res.map(function (x) { return x.ok ? "1" : "0"; }).join(""); probeDet[id + "|" + k] = res.map(function (x) { return x.why || ""; });
+      (probeRunGot14[id + "|" + t.id] || []).forEach(function (g, i) { if (g) probeOuts14[id + "|" + t.id].push({ t: p.tests[i], got: g }); });
       res.forEach(function (x, i) { out.lines.push((x.ok ? '<span class="ok">✓</span> Test: ' : '<span class="bad">✗</span> Test: ') + esc(p.tests[i].t.replace(/[`*]/g, "")) + (x.ok ? "" : " – " + esc(x.why))); if (!x.ok) out.block = true; });
       var li = document.querySelector('[id="' + id + "-" + t.id + '"] .item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p);
       save();
@@ -6911,20 +6922,83 @@
     if (!bar || !task || bar.querySelector(".cw13-check")) return;
     var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
     if (!src || !/Code prüfen/.test(src.textContent)) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
+    /* Version 14: ein einziger Knopf „Ausführen und prüfen“ direkt unter dem Code; der zweite Prüfknopf unter den Tipps entfällt */
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary cw13-check"; b.textContent = "▶ Ausführen und prüfen";
     b.title = "ByteBach führt Ihren Code aus und prüft ihn. Ausgabe und Ergebnis stehen direkt darunter.";
+    bar.classList.add("cw14"); task.classList.add("cw14-task");
     b.addEventListener("click", function () {
       var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
-      var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled && !rb.hidden) rb.click(); // Version 14: gleich mit ausführen
-      s2.click();
+      b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
       setTimeout(function () {
-        var c = task.querySelector(".console-slot .console"); if (!c) return;
-        var r = c.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) c.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
-      }, 60);
+        var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled) rb.click();
+        s2.click();
+        b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+        var res = task.querySelector(".cr14"); if (!res) return;
+        res.classList.remove("cr14-neu"); void res.offsetWidth; res.classList.add("cr14-neu");
+        var r = res.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.bottom < 0) res.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
+      }, 40);
     });
     var run = bar.querySelector('[data-jl="run"]');
-    if (run && run.nextSibling) bar.insertBefore(b, run.nextSibling); else bar.appendChild(b);
+    if (run) bar.insertBefore(b, run); else bar.insertBefore(b, bar.firstChild);
+    // Aufgabentexte nennen den neuen Knopf
+    Array.prototype.forEach.call(task.querySelectorAll(":scope > p, .item.probe .tier-note, .item > .q"), function (p) {
+      var h = p.innerHTML, n = h.replace(/🔍 Code prüfen/g, "▶ Ausführen und prüfen").replace(/<b>▶ Ausführen<\/b>/g, "<b>▶ Ausführen und prüfen</b>");
+      if (n !== h) p.innerHTML = n;
+    });
   }
+  /* Version 14: SQL-Aufgaben nach demselben Muster – ein Knopf „Ausführen und prüfen“ direkt unter der Abfrage */
+  function sql14() {
+    document.querySelectorAll(".task:not(.sql14-done)").forEach(function (task) {
+      task.classList.add("sql14-done");
+      var items = task.querySelectorAll(".item"), sqls = task.querySelectorAll(".sql-actions"), chk = task.querySelector('.actions [data-act="check"]');
+      if (!sqls.length || !chk || task.querySelectorAll("textarea:not(.sql-in), input:not([type=hidden]), .dd-zone, .ch").length) return;
+      task.classList.add("sql14");
+      sqls.forEach(function (bar) {
+        var run = bar.querySelector('[data-act="sqlrun"]'); if (!run) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary sql14-btn"; b.textContent = "▶ Ausführen und prüfen";
+        b.title = "Die Abfrage ausführen und mit der Musterlösung vergleichen";
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
+          setTimeout(function () {
+            run.click(); var c2 = task.querySelector('.actions [data-act="check"]'); if (c2) c2.click();
+            b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+            var cs = task.querySelector(".console-slot .console"); if (cs) { cs.classList.remove("cr14-neu"); void cs.offsetWidth; cs.classList.add("cr14-neu"); }
+          }, 40);
+        });
+        bar.insertBefore(b, run); run.classList.add("sql14-run");
+        var note = bar.querySelector(".tier-note"); if (note) note.textContent = "Strg + Enter führt aus und prüft.";
+      });
+      Array.prototype.forEach.call(task.querySelectorAll(":scope > p"), function (p) { var h = p.innerHTML, n = h.replace(/✓ Prüfen/g, "▶ Ausführen und prüfen"); if (n !== h) p.innerHTML = n; });
+    });
+  }
+  if (typeof MutationObserver !== "undefined") { var sql14T = null; new MutationObserver(function () { clearTimeout(sql14T); sql14T = setTimeout(sql14, 60); }).observe(app, { childList: true, subtree: true }); }
+  /* Version 14: Ergebnis nach „Ausführen und prüfen“: zuerst die Ausgabe, dann was noch fehlt, dann der nächste Schritt; das Protokoll eingeklappt */
+  function cr14(id, t, te) {
+    var slot = te.querySelector(".console-slot"), con = slot && slot.querySelector(".console"); if (!con) return;
+    var txt = con.textContent, ok = /Sieht gut aus|Die Tests laufen\./.test(txt);
+    (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) { var li = te.querySelector('.item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p); });
+    var fails = con.innerHTML.split("\n").filter(function (l) { return /class="(bad|fbk|warn)"/.test(l) && !/Noch nicht vollständig/.test(l); });
+    var outs = (probeOuts14[id + "|" + t.id] || []).filter(function (o) { return o.got && o.got.trim(); }), outH = "";
+    if (outs.length) {
+      outH = outs.slice(0, 3).map(function (o) {
+        return (o.t.code ? '<div class="cr14-call">ByteBach hat aufgerufen: <code>' + esc(o.t.code.replace(/\s*\n\s*/g, " ")) + "</code></div>" : "") + '<pre class="cr14-pre">' + esc(o.got.trim()) + "</pre>";
+      }).join("");
+    } else {
+      var jo = te.querySelector(".jl-out"), lines = jo ? jo.textContent.split("\n").filter(function (l) { return l.trim() && !/^▶ |^✓ Programm beendet|^⏹/.test(l); }) : [];
+      if (lines.length) outH = '<pre class="cr14-pre">' + esc(lines.slice(-12).join("\n")) + "</pre>";
+    }
+    var next = "", nx = te.nextElementSibling; while (nx && !nx.classList.contains("task")) nx = nx.nextElementSibling;
+    if (ok) next = nx ? 'Weiter geht es mit <a href="#' + nx.id + '" data-act="jump" data-to="' + nx.id + '">' + esc((nx.querySelector(".task-head h4") || nx).textContent.split(" – ")[0]) + "</a>." : "Diese Aufgabe ist geschafft.";
+    else next = ES("Verbessern Sie die Stellen oben. Klicken Sie dann wieder auf ▶ Ausführen und prüfen. Die 💡 Tipps helfen weiter.", "Verbessern Sie die genannten Stellen und klicken Sie erneut auf ▶ Ausführen und prüfen. Bei Bedarf helfen die 💡 Tipps.");
+    var h = '<div class="cr14 ' + (ok ? "ok" : "bad") + ' cr14-neu" role="status"><div class="cr14-h">' + (ok ? "✓ Alles richtig" : "✗ Noch nicht ganz") + "</div>";
+    h += '<div class="cr14-out"><b>Das zeigt Ihr Programm</b>' + (outH || '<p class="tier-note">' + ES("Ihr Programm gibt nichts aus.", "Ihr Programm erzeugt keine Ausgabe.") + "</p>") + "</div>";
+    if (!ok && fails.length) h += '<div class="cr14-fix"><b>Das fehlt noch</b><div class="console">' + fails.slice(0, 6).join("\n") + "</div></div>";
+    h += '<p class="cr14-next">' + next + "</p>";
+    h += '<details class="cr14-prot"><summary>Prüfprotokoll ansehen</summary></details></div>';
+    slot.insertAdjacentHTML("afterbegin", h);
+    slot.querySelector(".cr14-prot").appendChild(con);
+  }
+
 
   /* ---------- Befund 7: Ziehaufgaben mit der Tastatur ----------
      Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */
