@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E14"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer; Papier für Skizzen.",
+ "vorbereitung": "LFD; Papier für Skizzen.",
  "stolpersteine": "Klassen statt Objekte oben eingetragen. Rückgaben vergessen. Reihenfolge der Aufrufe vertauscht (Zeit läuft nach unten). main fragt die Artikel direkt.",
  "qa": []
 };

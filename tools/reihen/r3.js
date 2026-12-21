@@ -239,7 +239,7 @@ public class VersandMenue
     reflexion: { q: "Warum reicht es nicht, ein Programm nur mit „normalen“ Werten wie 1 kg oder 8 kg zu testen?", a: "Fehler wie < statt <= zeigen sich nur genau an der Grenze. Darum testet man den Grenzwert und knapp daneben." }
   }, LK("Die Lernenden programmieren eine Verzweigung mit if und else in der Klasse Sendung, formulieren Bedingungen mit Vergleichsoperatoren und testen Grenzwerte.",
     ablaufK(true, "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen, Herrn Nowaks Preisliste und die falsch berechnete Sendung (genau 2,0 kg) zeigen.", "if und else, Struktogramm, Vergleichsoperatoren, Grenzwerte testen.", "Basis: Aufgaben 1–3 (Sortieren, Puzzle, Klasse schreiben). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (< statt <=), Kernsatz, Blitzcheck, Exit-Ticket."),
-    "< statt <= an der Grenze. else mit Bedingung. Semikolon nach if (…). = statt == in der Bedingung. =< statt <=.", { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klasse Sendung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information." })];
+    "< statt <= an der Grenze. else mit Bedingung. Semikolon nach if (…). = statt == in der Bedingung. =< statt <=.", { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Klasse Sendung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klasse aus der Information." })];
 
   /* ===================== E11 else if und switch ===================== */
   sheets["12.1-E11"] = [{

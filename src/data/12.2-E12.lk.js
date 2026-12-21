@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E12"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 6 am Beamer), Fehler der Stunde (COUNT im WHERE), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 6 am LFD), Fehler der Stunde (COUNT im WHERE), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
  "stolpersteine": "Spalte im SELECT fehlt im GROUP BY. Aggregatfunktion im WHERE. HAVING vor GROUP BY. Gruppieren nach dem Primärschlüssel (jede Gruppe = 1 Zeile). NULL-Gruppe für einen Fehler gehalten.",
  "qa": []
 };

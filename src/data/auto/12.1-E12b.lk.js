@@ -12,13 +12,13 @@ window.LEHRKRAFT["12.1-E12b"] = {
 "l": "Information",
 "m": 17,
 "so": "Plenum",
-"x": "Die while-Schleife des Ratenplans an die Tafel schreiben und die drei Zutaten farbig markieren (Startwert grün, Bedingung blau, Veränderung rot). Dann die drei farbigen Teile in den Kopf der for-Schleife „hochziehen“. Den Ablauf in vier Schritten am Code verfolgen. Abschnitte 3 bis 5 lesen die Lernenden selbst, die Lehrkraft zeigt den Achtung-Kasten in Abschnitt 4 am Beamer (einmal mit, einmal ohne Klammer um i + 1)."
+"x": "Die while-Schleife des Ratenplans an die Tafel schreiben und die drei Zutaten farbig markieren (Startwert grün, Bedingung blau, Veränderung rot). Dann die drei farbigen Teile in den Kopf der for-Schleife „hochziehen“. Den Ablauf in vier Schritten am Code verfolgen. Abschnitte 3 bis 5 lesen die Lernenden selbst, die Lehrkraft zeigt den Achtung-Kasten in Abschnitt 4 am LFD (einmal mit, einmal ohne Klammer um i + 1)."
 },
 {
 "l": "Einrichten in BlueJ",
 "m": 5,
 "so": "Plenum / Einzelarbeit",
-"x": "Den Kasten „In BlueJ einrichten“ gemeinsam am Beamer umsetzen, bis bei allen die Klasse Aufgabe1 läuft."
+"x": "Den Kasten „In BlueJ einrichten“ gemeinsam am LFD umsetzen, bis bei allen die Klasse Aufgabe1 läuft."
 },
 {
 "l": "Arbeitsphase",

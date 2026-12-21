@@ -98,6 +98,6 @@ module.exports = function (H, C) {
   const lk = LK("Die Lernenden modellieren und implementieren die Assoziation Artikel → Lieferant und navigieren über die Beziehung.",
     ablaufK(true, "Erste Lerneinheit der Reihe: Gesamthandlung gemeinsam lesen – Herrn Lindners Bestandsliste mit doppelten Lieferantendaten und die Nachbestellung an die alte Adresse.", "Assoziation im Klassendiagramm (Pfeil, 1, *), Referenzattribut, Lieferant im Konstruktor übergeben, Navigation a.getLieferant().getFirma().", "Basis: Aufgaben 1–3 (Zuordnen, Lücken, Klasse schreiben). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Lieferant als Text übergeben), Kernsatz, Blitzcheck, Exit-Ticket."),
     "Lieferant als String übergeben. getLieferant ohne Klammern. Firmenname in Anführungszeichen statt Lieferant-Objekt beim Erzeugen des Artikels. Multiplizitäten an der falschen Seite notiert.",
-    { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Lagerverwaltung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information." });
+    { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Die Lagerverwaltung wächst von Lerneinheit zu Lerneinheit mit. Wer Aufgabe 3 nicht schafft, übernimmt die Klassen aus der Information." });
   return { id: "12.1-E13", sheet: sheet, lk: lk };
 };

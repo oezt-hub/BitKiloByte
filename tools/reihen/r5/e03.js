@@ -105,8 +105,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Wie erkennen Sie eine n:m-Beziehung, und warum braucht sie oft ein eigenes Attribut?", a: "Bei n:m ist die Antwort in beide Richtungen „viele“. Angaben, die von beiden Seiten zusammen abhängen (z. B. „seit“), gehören zur Beziehung selbst." }
   };
   const lk = LK("Die Lernenden unterscheiden die Kardinalitäten 1:1, 1:n und n:m, bestimmen sie mit zwei Fragen an Daten und ordnen Beziehungsattribute richtig zu.",
-    ablaufK(false, "Problem-Werkstatt: Wer darf welches Fahrzeug fahren? Das Fahrtenbuch zeigt nur, wer schon gefahren ist.", "Drei Arten von Beziehungen, zwei Fragen mit drei Ergebnissen, Beziehungsattribut, Gesamtmodell der Fuhrpark-Datenbank.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 5 (Kardinalitäten im Diagramm, Attribute zuordnen, Modell erweitern). Experte: 6.", "Präsentation (Gesamtmodell am Beamer), Fehler der Stunde („seit“ beim Mitarbeiter), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Wer darf welches Fahrzeug fahren? Das Fahrtenbuch zeigt nur, wer schon gefahren ist.", "Drei Arten von Beziehungen, zwei Fragen mit drei Ergebnissen, Beziehungsattribut, Gesamtmodell der Fuhrpark-Datenbank.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 5 (Kardinalitäten im Diagramm, Attribute zuordnen, Modell erweitern). Experte: 6.", "Präsentation (Gesamtmodell am LFD), Fehler der Stunde („seit“ beim Mitarbeiter), Kernsatz, Blitzcheck."),
     "n:m wird als 1:n gezeichnet, weil nur eine Richtung gefragt wird. Beziehungsattribut „seit“ beim Mitarbeiter oder beim Fahrzeug. 1:1 und 1:n verwechselt, weil „ein“ und „genau ein“ nicht unterschieden werden.",
-    { vorbereitung: "Beamer. Kein Rechner nötig." });
+    { vorbereitung: "LFD. Kein Rechner nötig." });
   return { id: "12.2-E03", sheet: sheet, lk: lk };
 };

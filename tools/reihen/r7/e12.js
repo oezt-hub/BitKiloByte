@@ -76,8 +76,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie den Unterschied zwischen WHERE und HAVING an einem Beispiel aus dem Monatsbericht.", a: "WHERE filtert einzelne Zeilen vor dem Gruppieren (z. B. nur offene Tickets), HAVING filtert Gruppen danach (z. B. nur Kunden mit mindestens drei Tickets)." }
   };
   const lk = LK("Die Lernenden schlüsseln Kennzahlen des Service-Monatsberichts mit GROUP BY nach Kategorie, Kunde und Mitarbeiter auf, filtern Gruppen mit HAVING und grenzen WHERE von HAVING ab.",
-    ablaufK(false, "Problem-Werkstatt: „In welcher Kategorie gibt es die meisten Tickets?“ – eine Zahl reicht nicht mehr.", "GROUP BY, Spalten im SELECT und im GROUP BY, Sortieren von Gruppen, HAVING, WHERE vs. HAVING, Reihenfolge der Klauseln.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 6 am Beamer), Fehler der Stunde (COUNT im WHERE), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: „In welcher Kategorie gibt es die meisten Tickets?“ – eine Zahl reicht nicht mehr.", "GROUP BY, Spalten im SELECT und im GROUP BY, Sortieren von Gruppen, HAVING, WHERE vs. HAVING, Reihenfolge der Klauseln.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 6 am LFD), Fehler der Stunde (COUNT im WHERE), Kernsatz, Blitzcheck."),
     "Spalte im SELECT fehlt im GROUP BY. Aggregatfunktion im WHERE. HAVING vor GROUP BY. Gruppieren nach dem Primärschlüssel (jede Gruppe = 1 Zeile). NULL-Gruppe für einen Fehler gehalten.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
   return { id: "12.2-E12", sheet: sheet, lk: lk };
 };

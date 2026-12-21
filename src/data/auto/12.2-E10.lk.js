@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E10"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Jede der fünf Neuerungen an einer Abfrage am Beamer zeigen, jeweils erst ohne und dann mit dem Zusatz."
+"x": "Jede der fünf Neuerungen an einer Abfrage am LFD zeigen, jeweils erst ohne und dann mit dem Zusatz."
 },
 {
 "l": "Arbeitsphase",

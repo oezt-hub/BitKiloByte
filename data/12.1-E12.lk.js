@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E12"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "Semikolon nach while (…) bei while-Schleife. Fehlendes Semikolon bei do-while. Eingabe nur vor der Schleife gelesen (Endlosschleife). if statt while bei der Eingabeprüfung. Zähler in der Schleife initialisiert. Kommazahlen mit Punkt im deutschen Terminal (InputMismatchException).",
  "qa": []
 };

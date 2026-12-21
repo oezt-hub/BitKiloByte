@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E12b"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "Kommas statt Semikolons im for-Kopf. i < anzahl statt i <= anzahl (ein Durchlauf zu wenig). Semikolon nach dem for-Kopf. Rückwärts zählen mit i++.",
  "qa": []
 };

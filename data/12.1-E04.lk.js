@@ -19,7 +19,7 @@ window.LEHRKRAFT["12.1-E04"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "EVA, Scanner in vier Schritten, Programm am Beamer mit Eingabe 350 starten, Stolperfallen zeigen."
+   "x": "EVA, Scanner in vier Schritten, Programm am LFD mit Eingabe 350 starten, Stolperfallen zeigen."
   },
   {
    "l": "Erarbeitung",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E04"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "Vorab auf einem Schulrechner testen, ob nextDouble() Komma oder Punkt erwartet (hängt an der Ländereinstellung des Rechners). import vergessen. Falsches Dezimalzeichen bei der Eingabe (InputMismatchException). nextLine nach nextInt liest leere Zeile. int netto = sc.nextDouble().",
  "qa": []
 };

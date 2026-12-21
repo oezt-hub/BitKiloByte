@@ -102,8 +102,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie einer Mitschülerin, warum der Fremdschlüssel bei 1:n auf die n-Seite kommt.", a: "Jede Fahrt hat genau ein Fahrzeug – das passt in eine Spalte. Ein Fahrzeug hat viele Fahrten – die passen nicht in eine Spalte. Deshalb merkt sich die Fahrt ihr Fahrzeug." }
   };
   const lk = LK("Die Lernenden überführen ein ER-Modell mit den drei Regeln in ein Relationenmodell, setzen Primär- und Fremdschlüssel begründet und nutzen Fremdschlüssel zum Nachschlagen.",
-    ablaufK(false, "Problem-Werkstatt: Die Datenbank kennt keine Rauten. Wo kommt „seit“ hin?", "Relationenmodell und Schreibweise, drei Regeln (Entitätstyp, 1:n, n:m), 1:1 als Profi-Wissen, Nachschlagen über Fremdschlüssel.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 5 (Tabellen aufteilen, Fehler finden, neue Fahrt). Experte: 6.", "Präsentation (Aufgabe 3 am Beamer), Fehler der Stunde (Fremdschlüssel auf der 1-Seite), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Die Datenbank kennt keine Rauten. Wo kommt „seit“ hin?", "Relationenmodell und Schreibweise, drei Regeln (Entitätstyp, 1:n, n:m), 1:1 als Profi-Wissen, Nachschlagen über Fremdschlüssel.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 5 (Tabellen aufteilen, Fehler finden, neue Fahrt). Experte: 6.", "Präsentation (Aufgabe 3 am LFD), Fehler der Stunde (Fremdschlüssel auf der 1-Seite), Kernsatz, Blitzcheck."),
     "Fremdschlüssel auf der 1-Seite (fahrtnr in fahrzeug). n:m-Tabelle mit nur einem Schlüssel. Beziehungsattribut in einer der Entitätstabellen. Name oder Kennzeichen zusätzlich in fahrt.",
-    { vorbereitung: "Beamer. Kein Rechner nötig." });
+    { vorbereitung: "LFD. Kein Rechner nötig." });
   return { id: "12.2-E04", sheet: sheet, lk: lk };
 };

@@ -82,8 +82,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Welche Regel nehmen Sie aus heute mit, bevor Sie in einer echten Datenbank UPDATE oder DELETE ausführen?", a: "Erst die Bedingung prüfen – am besten vorher mit SELECT und derselben WHERE-Bedingung schauen, welche Zeilen betroffen sind." }
   };
   const lk = LK("Die Lernenden pflegen die Schulungsdatenbank mit INSERT, UPDATE und DELETE, formulieren gezielte WHERE-Bedingungen und erklären den Schutz durch Primär- und Fremdschlüssel.",
-    ablaufK(false, "Problem-Werkstatt: Absage von Paul Richter – was darf gelöscht werden, was nicht?", "INSERT INTO … VALUES, UPDATE … SET … WHERE, DELETE FROM … WHERE, Gefahr ohne WHERE, Schutz durch Schlüssel, PRAGMA foreign_keys.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (einfügen, ändern, stornieren, Zeilen vorhersagen). Experte: 7.", "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (DELETE ohne zweite Bedingung), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Absage von Paul Richter – was darf gelöscht werden, was nicht?", "INSERT INTO … VALUES, UPDATE … SET … WHERE, DELETE FROM … WHERE, Gefahr ohne WHERE, Schutz durch Schlüssel, PRAGMA foreign_keys.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (einfügen, ändern, stornieren, Zeilen vorhersagen). Experte: 7.", "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (DELETE ohne zweite Bedingung), Kernsatz, Blitzcheck."),
     "Texte ohne Anführungszeichen. UPDATE oder DELETE ohne WHERE. Bei buchung nur eine der beiden Schlüsselspalten in der Bedingung. Löschen des Kurses vor den Buchungen.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
   return { id: "12.2-E08", sheet: sheet, lk: lk };
 };

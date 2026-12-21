@@ -56,6 +56,6 @@ module.exports = function (H, D) {
   };
   const lk = lkA("Die Lernenden weisen mit SQL-Testfällen nach, dass die Schulungsdatenbank angelegt, gepflegt und abgefragt werden kann, und erklären Schlüssel und WHERE-Bedingungen im Rahmen der Abnahme.",
     "DELETE bei buchung mit nur einer Schlüsselspalte. ORDER BY vor WHERE. OR-Bedingung verkürzt. Texte ohne Anführungszeichen (Raumnummer '1.05').",
-    "Beamer, Rechner mit Browser (SQL-Labor mit der Schulungsdatenbank). Keine Installation nötig.");
+    "LFD, Rechner mit Browser (SQL-Labor mit der Schulungsdatenbank). Keine Installation nötig.");
   return { id: "12.2-A6", sheet: sheet, lk: lk };
 };

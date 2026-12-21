@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E04"] = {
 "l": "Information",
 "m": 20,
 "so": "Plenum",
-"x": "EVA-Prinzip, vier Schritte, Beispielprogramm am Beamer starten und die Eingabezeile im Terminal zeigen. Kommazahl einmal mit Komma und einmal mit Punkt eingeben."
+"x": "EVA-Prinzip, vier Schritte, Beispielprogramm am LFD starten und die Eingabezeile im Terminal zeigen. Kommazahl einmal mit Komma und einmal mit Punkt eingeben."
 },
 {
 "l": "Arbeitsphase",

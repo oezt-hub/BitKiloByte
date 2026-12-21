@@ -19,7 +19,7 @@ window.LEHRKRAFT["12.1-E03"] = {
    "l": "Information",
    "m": 17,
    "so": "Plenum",
-   "x": "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am Beamer starten; Runden auf Cent zeigen."
+   "x": "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am LFD starten; Runden auf Cent zeigen."
   },
   {
    "l": "Erarbeitung",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E03"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "main außerhalb der Klasse. string/system klein. Komma in 1,19. Brutto-Text in Anführungszeichen statt Rechnung. In main Attribute benutzen ohne lokale Variable („non-static variable … static context“) – Tabelle Attribut/lokale Variable zeigen. `/ 100` statt `/ 100.0` beim Runden ergibt eine ganze Zahl.",
  "qa": []
 };

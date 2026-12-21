@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E08"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (DELETE ohne zweite Bedingung), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (DELETE ohne zweite Bedingung), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
  "stolpersteine": "Texte ohne Anführungszeichen. UPDATE oder DELETE ohne WHERE. Bei buchung nur eine der beiden Schlüsselspalten in der Bedingung. Löschen des Kurses vor den Buchungen.",
  "qa": []
 };

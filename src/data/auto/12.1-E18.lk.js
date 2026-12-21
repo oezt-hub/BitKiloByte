@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E18"] = {
 "l": "Information",
 "m": 35,
 "so": "Plenum",
-"x": "Abschnitt 1 am Beamer: anzeigen() an einem Firmenkunden und an einem Privatkunden aufrufen und die Ausgaben vergleichen. Abschnitt 2: In BlueJ zeigen, dass new Kunde(…) nach dem Einfügen von abstract im Rechtsklick-Menü fehlt. Abschnitt 3: Die Schleife über die gemischte Liste starten."
+"x": "Abschnitt 1 am LFD: anzeigen() an einem Firmenkunden und an einem Privatkunden aufrufen und die Ausgaben vergleichen. Abschnitt 2: In BlueJ zeigen, dass new Kunde(…) nach dem Einfügen von abstract im Rechtsklick-Menü fehlt. Abschnitt 3: Die Schleife über die gemischte Liste starten."
 },
 {
 "l": "Arbeitsphase",

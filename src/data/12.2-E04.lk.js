@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E04"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 3 am Beamer), Fehler der Stunde (Fremdschlüssel auf der 1-Seite), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 3 am LFD), Fehler der Stunde (Fremdschlüssel auf der 1-Seite), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Kein Rechner nötig.",
+ "vorbereitung": "LFD. Kein Rechner nötig.",
  "stolpersteine": "Fremdschlüssel auf der 1-Seite (fahrtnr in fahrzeug). n:m-Tabelle mit nur einem Schlüssel. Beziehungsattribut in einer der Entitätstabellen. Name oder Kennzeichen zusätzlich in fahrt.",
  "qa": []
 };

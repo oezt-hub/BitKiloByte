@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.1-E12"] = {
 "l": "Information",
 "m": 30,
 "so": "Plenum",
-"x": "Erste Schleife am Beamer starten. Die drei Zutaten (Startwert, Bedingung, Veränderung) farbig markieren. Die Wertetabelle zum zweiten Beispiel gemeinsam an der Tafel entwickeln: Eine Person liest die Zeile vor, eine zweite trägt ein. Danach die Zeile mit der Veränderung auskommentieren und die Endlosschleife zeigen (Java-Maschine zurücksetzen)."
+"x": "Erste Schleife am LFD starten. Die drei Zutaten (Startwert, Bedingung, Veränderung) farbig markieren. Die Wertetabelle zum zweiten Beispiel gemeinsam an der Tafel entwickeln: Eine Person liest die Zeile vor, eine zweite trägt ein. Danach die Zeile mit der Veränderung auskommentieren und die Endlosschleife zeigen (Java-Maschine zurücksetzen)."
 },
 {
 "l": "Arbeitsphase",

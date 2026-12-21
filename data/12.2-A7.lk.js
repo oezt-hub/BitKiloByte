@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.2-A7"] = {
    "l": "Übergabe im Plenum",
    "m": 12,
    "so": "Plenum",
-   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+   "x": "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
   },
   {
    "l": "Mängelliste und Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-A7"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
  "stolpersteine": "Aggregatfunktion im WHERE. ORDER BY auf die falsche Spalte. INNER JOIN, wo LEFT JOIN nötig ist. = NULL statt IS NULL. COUNT(*) beim Zählen mit 0.",
  "qa": []
 };

@@ -72,6 +72,7 @@
   function fmt(t) {
     t = esc(pick(t));
     if (NR13) t = nrText13(t);
+    if (!teacher()) t = phText14(t);
     t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function (m, term, label) { return '<span class="term" tabindex="0" data-term="' + term + '">' + (label || term) + "</span>"; });
     t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
     t = t.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
@@ -157,6 +158,7 @@
       h += '<a class="iconbtn" href="#karte" title="Zur Übersichtskarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
+    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     return h + "</header>";
   }
@@ -355,7 +357,7 @@
   function headActions(id) {
     var h = '<span class="head-actions no-print">' + dlButton(id, "Lerneinheit (Word)");
     if (!soloMode()) { /* Schülerversion: nur der Word-Download */
-      h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den Beamer)">▦ QR</button>';
+      h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den LFD)">▦ QR</button>';
       h += '<button class="iconbtn" data-act="print" title="Drucken oder als PDF speichern">🖨️ Drucken</button>';
     }
     if (teacher() || CFG.mode === "github") h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
@@ -645,7 +647,6 @@
       if (t.produkt) h += '<span class="meta prod" title="Diese Aufgabe baut am Handlungsprodukt der Reihe weiter">🧩 Baustein fürs Produkt</span>';
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
       if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       h += (done ? '<span class="badge" style="background:#d5f2e3;color:#13694a">✓ erledigt</span>' : "") + "</div>";
       h += '<span class="print-qr print-only" style="display:none;float:right"></span>';
@@ -940,7 +941,6 @@
         h += '<a class="sub" href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '"><span class="t">' + esc(t.nr) + " " + esc(String(pick(t.title)).replace(/[*`]/g, "")) + "</span>" + (b.c[t.id] === 1 ? '<span class="done">✓</span>' : '<span class="m">' + (t.min || "") + "′</span>") + "</a>";
       });
     });
-    if (!(CFG.mode === "scorm" && CFG.sheet)) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
   function refreshToc(id) { var t = document.getElementById("toc"); if (t) t.innerHTML = tocHtml(id); spy(); }
@@ -992,7 +992,7 @@
     h += "</tbody></table></div>";
     h += '<h3 class="sub">Anforderungsbereiche der Aufgaben</h3><p style="margin:0">' + ["I", "II", "III"].map(function (a) {
       return "<b>AFB " + a + "</b> (" + C.afb[a] + "): " + (sh.aufgaben || []).filter(function (t) { return t.afb === a; }).map(function (t) { return t.nr; }).join(", "); }).join(" · ") + "</p>";
-    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button><a class="btn" href="#bilder">🖼️ Bildaufträge</a></div>';
+    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den LFD</button><a class="btn" href="#bilder">🖼️ Bildaufträge</a></div>';
     return h + "</section>";
   }
 
@@ -1187,7 +1187,7 @@
     document.body.appendChild(m); return m;
   }
 
-  /* QR-Code für den Beamer */
+  /* QR-Code für den LFD */
   function openQr(id) {
     var target = id || "karte";
     function draw(presets) {
@@ -2438,7 +2438,7 @@
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
@@ -2478,15 +2478,19 @@
       : '<a class="iconbtn" href="#sql" title="SQL-Labor: die Datenbank dieser Reihe im Browser ausprobieren">🗄️ <span class="hide-sm">SQL-Labor</span></a>';
     if (!solo) {
       if (MS) h += '<a class="iconbtn hide-xs" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
-      h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
+      if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
+    if (id && S.p.s === 1) h += '<button class="iconbtn aid-tg" data-act="aidtg" aria-pressed="' + !!S.ui.aid + '" title="Hilfe zur Sprache ' + (S.ui.aid ? "ausblenden" : "einblenden") + ': Satzanfänge und wichtige Wörter bei jeder Aufgabe">🗣️ <span class="hide-sm">Sprachhilfe</span></button>';
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
     h += '<button class="iconbtn hb-collapse" data-act="hbcollapse" title="' + (S.ui.hc ? "Kopfzeile ausklappen" : "Kopfzeile einklappen") + '" aria-label="Kopfzeile ein- oder ausklappen">' + (S.ui.hc ? "▾" : "▴") + "</button></div>";
     if (id && !S.ui.hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
     if (P && !solo) h += '<div class="hb-row3">' + progressBar(id) + "</div>";
     if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
-    return h + "</header>";
+    /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
+    if (id && (P || solo)) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!S.ui.strip + '" title="' + (S.ui.strip ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (S.ui.strip ? "▴" : "▾") + "</button>";
+    document.body.classList.toggle("aid-on", !!S.ui.aid);
+    return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + (id && !S.ui.strip ? " strip-zu" : "")) + "</header>";
   }
   function controls(id) {
     function seg(key, labels, title, vals) {
@@ -2495,7 +2499,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '">' + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print">' + planButton(id) + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? "" : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
     if (teacher()) h += clockHtml(id);
     return h + "</div>";
   }
@@ -2569,6 +2573,12 @@
   ACT.hbseg = function (el) { if (hbPin && hbPop && hbPop.style.display === "block" && hbPop.dataset.i === el.dataset.i) { hideSegPop(); return; } showSegPop(el, true); if (hbPop) hbPop.dataset.i = el.dataset.i; };
   ACT.lstoggle = function () { S.ui.ls = !S.ui.ls; save(); rerenderKeep(); };
   ACT.hbcollapse = function () { S.ui.hc = !S.ui.hc; save(); rerenderKeep(); };
+  ACT.striptg = function () { S.ui.strip = S.ui.strip ? 0 : 1; save(); rerenderKeep(); };
+  ACT.aidtg = function (el) {
+    S.ui.aid = S.ui.aid ? 0 : 1; save(); document.body.classList.toggle("aid-on", !!S.ui.aid);
+    el.setAttribute("aria-pressed", !!S.ui.aid); el.title = "Hilfe zur Sprache " + (S.ui.aid ? "ausblenden" : "einblenden") + ": Satzanfänge und wichtige Wörter bei jeder Aufgabe";
+    toast(S.ui.aid ? "Hilfe zur Sprache ist eingeblendet." : "Hilfe zur Sprache ist ausgeblendet. Sie finden sie oben unter 🗣️ Sprachhilfe.");
+  };
   ACT.kurs = function (el) { S.k = el.dataset.k; save(); toast("Kurs " + S.k + ": Plan und Fortschritt"); rerenderKeep(); if (document.getElementById("planbox")) drawPlan(); };
   function rerenderKeep() { var id = currentSheet(); if (id) renderSheetKeep(id); else { var y = window.scrollY; route(); window.scrollTo(0, y); } }
   function headerHeight() {
@@ -2588,7 +2598,7 @@
   }
   function clockHtml(id) {
     var c = clockState(id);
-    if (!c) return '<button class="btn small clockbtn" data-act="clock" title="Stundenuhr: zeigt Phase und Restzeit, z. B. am Beamer">▶ Stunde starten</button>';
+    if (!c) return '<button class="btn small clockbtn" data-act="clock" title="Stundenuhr: zeigt Phase und Restzeit, z. B. am LFD">▶ Stunde starten</button>';
     return '<button class="btn small clockbtn on" data-act="clock" title="Stundenuhr anhalten">' + (c.ph ? "⏱ " + esc(c.ph.l) + " · noch " + c.rest + " Min." + (c.next ? " · dann " + esc(c.next.l) : "") : "⏱ Stunde beendet") + " ■</button>";
   }
   ACT.clock = function () {
@@ -2831,7 +2841,7 @@
     var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
     if (t) {
       h += '<h3 class="sub" style="margin-top:0">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
-      h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + '</b> ihre Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+      h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + '</b> ihre Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
       h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>stellt eine Rückfrage oder gibt ein Feedback,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
       h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
       h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
@@ -2927,7 +2937,6 @@
         h += '<a class="sub" href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '"><span class="t">' + esc(t.nr) + " " + esc(String(pick(t.title)).replace(/[*`]/g, "")) + "</span>" + (b.c[t.id] === 1 ? '<span class="done">✓</span>' : '<span class="m">' + (t.min || "") + "′</span>") + "</a>";
       });
     });
-    if (!(CFG.mode === "scorm" && CFG.sheet)) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
 
@@ -2937,9 +2946,9 @@
     var R = {
       S: [(isReiheStart(id) ? "Start der Reihe: Gesamthandlung (Lernsituation) gemeinsam lesen und das Material besprechen (Was ist schiefgelaufen? Was soll am Ende entstehen?). Danach " : "") + "Teilhandlung der Stunde (Lernsituation) vorlesen lassen. Problemfrage an die Tafel: „" + (pick(tri(d.frage)) || "") + "“", "Denken – Austauschen – Vorstellen: 2–3 Ideen sammeln, dann „So gehen wir heute vor“ aufdecken und das Ziel nennen.", "1.1, 1.2, 1.3, 3.3, 3.7, 3.8"],
       E: ["Wiederholungsfragen allein, dann Vergleich mit dem Sitznachbarn. Selbsteinschätzung ausfüllen lassen.", "Kurz nachfragen: Was hilft uns heute beim Problem?", "3.7, 3.6, 2.4"],
-      I: ["Information lesen lassen oder kurz am Beamer zeigen. Fachbegriffe einfordern (Glossar, Wortspeicher).", "Höchstens 5 Minuten Lehrervortrag, dann in die Erarbeitung.", "4.1, 4.2, 1.6"],
+      I: ["Information lesen lassen oder kurz am LFD zeigen. Fachbegriffe einfordern (Glossar, Wortspeicher).", "Höchstens 5 Minuten Lehrervortrag, dann in die Erarbeitung.", "4.1, 4.2, 1.6"],
       A: ["Partnerarbeit mit Rollen (" + rollenPaar(id) + "). Niveau-Empfehlung ansprechen.", "Herumgehen, Tipps statt Lösungen, zwei Teams für die Präsentation auswählen" + (pr ? " (Aufgabe " + pr.nr + ")" : "") + ".", "2.1, 2.4, 2.5, 3.3, 3.4, 3.5, 6.1–6.4"],
-      V: ["Team stellt am Beamer vor, Zuhörende geben Feedback mit Satzbausteinen.", "Fehler der Stunde gemeinsam analysieren: Was ist falsch? Warum? Wie richtig?", "3.1, 4.1, 6.5–6.9"],
+      V: ["Team stellt am LFD vor (Bildschirm aufschalten, alle bleiben sitzen), Zuhörende geben Feedback mit Satzbausteinen.", "Fehler der Stunde gemeinsam analysieren: Was ist falsch? Warum? Wie richtig?", "3.1, 4.1, 6.5–6.9"],
       K: ["Zurück zur Problemfrage: 2–3 Antworten vorlesen lassen, mit dem Kernsatz vergleichen.", "Blitzcheck einzeln, Ergebnis kurz besprechen.", "6.9, 1.4"],
       R: ["Selbsteinschätzung „Und jetzt?“ und Exit-Ticket.", "Ausblick: Was fehlt noch bis zum Handlungsprodukt?", "3.6, 1.3"]
     };
@@ -2975,7 +2984,7 @@
     if (d.fehler) add("3.1", "„Fehler der Stunde“: Fehler als Lerngelegenheit", ["A"]);
     add("4.2", "Satzbausteine für Präsentation und Feedback, Fachbegriffe im Glossar", ["V"]);
     add("4.3", "Regler „Sprache“: standard und vereinfacht (sprachsensibel aufbereitete Materialien)", ["S", "A"]);
-    if (d.praes) { add("6.5", "Lernende präsentieren ihre Lösung am Beamer", ["V"]); add("6.7", "Zuhörauftrag und Feedback mit Satzbausteinen", ["V"]); }
+    if (d.praes) { add("6.5", "Lernende präsentieren ihre Lösung am LFD", ["V"]); add("6.7", "Zuhörauftrag und Feedback mit Satzbausteinen", ["V"]); }
     add("6.9", "Sicherung: Rückbezug auf die Problemfrage, Kernsatz, Blitzcheck", ["K"]);
     return Object.keys(q).sort(function (a, b) { var x = a.split(".").map(Number), y = b.split(".").map(Number); return x[0] - y[0] || x[1] - y[1]; }).map(function (k) { return q[k]; });
   }
@@ -3001,7 +3010,7 @@
     h += "</tbody></table></div>";
     h += '<h3 class="sub">Anforderungsbereiche der Aufgaben</h3><p style="margin:0">' + ["I", "II", "III"].map(function (a) {
       return "<b>AFB " + a + "</b> (" + C.afb[a] + "): " + (sh.aufgaben || []).filter(function (t) { return t.afb === a; }).map(function (t) { return t.nr; }).join(", "); }).join(" · ") + "</p>";
-    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit dieser Lerneinheit</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den Beamer</button></div>';
+    h += '<div class="actions"><a class="btn primary" href="#test?b=' + id + '">📝 Überprüfung erstellen</a><a class="btn" href="#klausur?b=' + id + '">📄 Klausur mit dieser Lerneinheit</a><button class="btn" data-act="print">🖨️ Drucken</button><button class="btn" data-act="qr">▦ QR für den LFD</button></div>';
     return h + "</section>";
   }
 
@@ -3479,7 +3488,7 @@
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
@@ -3925,7 +3934,7 @@
     var steps = [
       ["Klasse wählen", "Oben zwischen <b>WG12a</b> und <b>WG12b</b> umschalten. Plan, „Hier sind wir“ und Fortschritt gelten je Klasse."],
       ["Stand setzen", "Im <b>🧭 Reihenplan</b> oder oben auf jeder Lerneinheit „📍 Hier sind wir“ anklicken. Reihenfolge mit ▲▼ ändern, ins freie Feld eintragen, was Sie möchten (z. B. einen Termin)."],
-      ["Stunde zeigen", "Lerneinheit am Beamer öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
+      ["Stunde zeigen", "Lerneinheit am LFD öffnen, <b>▶ Stunde starten</b>: Die Kopfzeile zeigt Phase und Restzeit. Die Regiekarte (Lehrkraft-Menü) sagt, was in jeder Phase zu tun ist."],
       ["Lernende stellen ihre Ansicht ein", "Unter <b>👁 Ansicht</b>: Niveau, Sprache, Umfang, Dauer. Gesamthandlung und Informationsabschnitte öffnen und schließen sich per Klick."],
       ["Ergebnisse einsammeln", "Am Ende jeder Stunde speichern die Lernenden ihr <b>Exit-Ticket als Word-Datei</b> und laden es in Moodle hoch. Klausuren erstellen Sie im Lehrkraft-Menü unter „Klausur erstellen“."]];
     modal('<h3>So arbeiten Sie mit ByteBach</h3><ol class="guide">' + steps.map(function (s) { return "<li><b>" + s[0] + "</b><br>" + s[1] + "</li>"; }).join("") + '</ol><div class="actions"><button class="btn primary" data-act="closemodal">Los geht’s</button></div>');
@@ -3948,7 +3957,7 @@
     var has = { S: true, E: !!((sh.einstieg || []).length || (sh.ichkann || []).length || d.cdt), I: !!(sh.info || []).length, A: !!(sh.aufgaben || []).length,
       V: !!(d.praes || d.fehler), K: !!((sh.quiz || []).length || d.kern), R: true };
     var out = [], spare = 0;
-    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: PH_LABEL[k], m: m[i] }); });
+    keys.forEach(function (k, i) { if (!m[i]) return; if (!has[k]) { spare += m[i]; return; } out.push({ k: k, l: (!teacher() && PH12S[k]) || PH_LABEL[k], m: m[i] }); });
     var a = out.filter(function (x) { return x.k === "A"; })[0] || out.filter(function (x) { return x.k === "I"; })[0];
     if (a) a.m += spare;
     return out;
@@ -4097,7 +4106,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '"' + (tips ? ' title="' + tips[i] + '"' : "") + ">" + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print">' + planButton(id) +
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? "" : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" +
       seg("n", NIV, "Niveau", null, ["Pflichtaufgaben auf Basis-Niveau", "Pflichtaufgaben auf Standard-Niveau", "Pflichtaufgaben auf Experten-Niveau"]) +
       seg("s", SPR, "Sprache", [1, 2], ["Vereinfacht: kurze Sätze, einfache Wörter, Fachbegriffe erklärt, Hilfen zur Sprache", "Standard: Fachsprache, so wie sie nötig ist"]) +
       seg("u", UMF, "Umfang", [1, 2], ["Weniger Pflichtaufgaben; in der Information nur das Wichtigste, der Rest zum Aufklappen", "Normaler Umfang. „Mehr üben“ steht immer bei den Bonusaufgaben."]) +
@@ -4393,8 +4402,8 @@
     h += pwStep(5, "Plenum", "mit Ihrer Lehrkraft", st.offen ? "now" : "lock", s5, "Erst nach Schritt 3.");
     h += "</ol>";
     // Weg und Ziel: sichtbar, sobald selbst gedacht wurde
-    if (st.offen) h += '<div class="pw-weg">' + (d.weg ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
-    else h += '<div class="pw-weg wait">💡 Weg und 🎯 Ziel der Stunde erscheinen hier, sobald Sie Schritt 3 erledigt haben.</div>';
+    if (st.offen) h += '<div class="pw-weg">' + (d.weg && teacher() ? "<p><b>💡 So gehen wir heute vor:</b> " + fmt(tri(d.weg)) + "</p>" : "") + (sh.ziel ? '<div class="goal"><b>🎯 Ziel der Stunde:</b> ' + fmt(sh.ziel) + "</div>" : "") + "</div>";
+    else h += '<div class="pw-weg wait">' + (teacher() ? "💡 Weg und 🎯 Ziel der Stunde erscheinen" : "🎯 Das Ziel der Stunde erscheint") + ' hier, sobald Sie Schritt 3 erledigt haben.</div>';
     if (T) h += '<div class="pw-reset no-print"><button class="btn ghost small" data-act="pwreset" title="Löscht Hinschauen, Idee, Vergleich, Partnerwahl und die Plenums-Stimmen dieser Lerneinheit">↺ Problematisierung zurücksetzen</button><span class="tier-note">nur in der Lehrkraft-Ansicht</span></div>';
     return h + "</div>";
   }
@@ -4802,7 +4811,6 @@
       if (t.min && !soloMode()) h += '<span class="meta">⏱ ca. ' + t.min + " Min.</span>";
       if (t.kurz) h += '<span class="meta" title="In der Einzelstunde ist ein Teil des Codes schon vorgegeben. Sie ergänzen die markierten Stellen.">✂️ gekürzte Fassung</span>';
       if (t.pa) h += '<span class="meta" title="Bearbeiten Sie diese Aufgabe zu zweit.">👥 Partnerarbeit</span>';
-      if (t.pc) h += '<span class="meta" title="Diese Aufgabe lösen Sie am Rechner.">💻 am Rechner</span>';
       if (teacher() && t.afb) h += '<span class="badge afb">AFB ' + t.afb + "</span>";
       if (ptOn() && ptKind(t)) {
         var mx = ptBonus(id, t) ? Math.min(PT.bonus, ptMaxTask(t)) : ptMaxTask(t);
@@ -5857,13 +5865,22 @@
      – Schülerversion ohne IDs, Minuten und Zeitstrahl
      ========================================================== */
   var PH12 = { S: "Einstieg", E: "Anknüpfen", I: "Information", A: "Erarbeitung", V: "Präsentation & Auswertung", K: "Sicherung", R: "Reflexion", X: "Karteikarten" };
+  /* Schülerversion: Phasennamen in der Sprache der Lernenden (die Lehrkraft-Ansicht behält die Fachbegriffe) */
+  var PH12S = { S: "Das Problem", E: "Auffrischen", I: "So wird es gemacht", A: "Selbst machen", V: "Zeigen & vergleichen", K: "Das Wichtigste", R: "Wie lief es?", X: "Karteikarten" };
+  function ph12(k) { return (!teacher() && PH12S[k]) || PH12[k]; }
+  /* Verweise in Aufgaben und Tipps auf die Phasen nutzen in der Schülerversion die neuen Namen */
+  function phText14(t) {
+    return t.replace(/\b(aus|in|von|mit) der Information\b/g, "$1 „So wird es gemacht“").replace(/\bder Information\b/g, "aus „So wird es gemacht“")
+      .replace(/\b(dem|im) Informationsteil\b/g, "„So wird es gemacht“").replace(/\bim Einstieg\b/g, "bei „Das Problem“")
+      .replace(/\bam Ende der Erarbeitung\b/g, "am Ende von „Selbst machen“");
+  }
   var TI12 = { E: "Was wissen Sie schon? (optional)", I: "Das Neue für heute", V: "Ergebnisse vorstellen und auswerten", K: "Zurück zum Problem", R: "Rückblick und Exit-Ticket", X: "Karteikarten zum Üben" };
   PH_LABEL.V = "Präsentation & Auswertung";
 
   /* Kopf eines Abschnitts: Phase in der Phasenfarbe, Minuten nur für die Lehrkraft */
   function sectionHead(id, key, phase, title, minutes) {
     var vh = P ? (/-A\d$/.test(id) ? ({ S: [1], E: [1], I: [1], A: [4, 5], V: [4], K: [5], R: [5] })[key] : P.phasenImBlatt[key]) || [] : [];
-    var ph = PH12[key] || phase, ti = TI12[key] || title;
+    var ph = ph12(key) || phase, ti = TI12[key] || title;
     return '<div class="block-head"><span class="phase">' + esc(ph) + "</span><h2>" + esc(ti) + "</h2>" + (minutes && !soloMode() ? '<span class="time">ca. ' + minutes + " Min.</span>" : "") +
       (vh.length ? '<span class="vh-mini" title="Phase der vollständigen Handlung">' + vh.map(function (n) { return '<i style="background:' + VHC[n - 1] + '"></i>' + esc(P.phasen[n - 1].kurz); }).join(" / ") + "</span>" : "") +
       '<span class="spacer"></span>' + pid(id + "-" + key) + "</div>";
@@ -5924,7 +5941,7 @@
     h += '<div class="sit-clear"></div>';
     if (d.material) h += materialHtml(id, d.material);
     h += problemHtml(id, sh, d);
-    if (!soloMode()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
+    if (teacher()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
     return h + "</div></section>";
   }
 
@@ -6252,12 +6269,12 @@
     var d = dk(id), t = d.praes ? findTask(id, d.praes) : null;
     if (!t) return '<section class="block" id="' + id + '-V" hidden></section>';
     var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
-    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
+    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Zum Aufklappen, wenn Sie es brauchen: Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
     h += '<h3 class="sub" id="' + id + '-V-P">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
-    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
     h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>gibt mit der Feedback-Karte eine Rückmeldung,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
     h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
-    h += '<h3 class="sub" id="' + id + '-V-FB">Feedback-Karte ' + pid(id + "-V-FB") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Für alle, die zuhören. Die Karte bleibt bei Ihnen. Sagen Sie dem Team Ihr Feedback.", "Für alle, die zuhören. Die Karte bleibt bei Ihnen: Geben Sie dem Team Ihr Feedback mündlich, mit den Satzanfängen.") + "</p>" + fbHtml12(id, t);
+    h += '<details class="fb-fold" id="' + id + '-V-FB" data-mem="FB"' + (memOpen(id, "FB", false) ? " open" : "") + '><summary><b>📝 Feedback-Karte</b> ' + pid(id + "-V-FB") + ' <span class="tier-note">Für alle, die zuhören. Die Karte bleibt Ihnen. Aufklappen, um die Feedback-Karte zu verwenden (optional).</span></summary><div class="fb-fold-in">' + fbHtml12(id, t) + "</div></details>";
     h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
     h += '<h3 class="sub">Lösungsvergleich ' + pid(id + "-V-L") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Nach der Präsentation: Legen Sie Ihre Lösung neben die Musterlösung. Ordnen Sie jeden Unterschied ein.", "Nach der Präsentation: Vergleichen Sie Ihre Lösung mit der Musterlösung und ordnen Sie jeden Unterschied ein.") + "</p>" + lvHtml12(id, t);
     if (teacher() && d.fehler) h += '<div class="teacher-note no-print">🧑‍🏫 Fürs Plenum: Der <a href="#' + id + '-BF" data-act="gofehler">Fehler der Stunde</a> steht bei den Bonusaufgaben am Ende der Erarbeitung.</div>';
@@ -6346,13 +6363,12 @@
     var h = '<div class="pnav-h">Ihr Weg durch die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + '</div><div class="pnav">';
     steps.forEach(function (s, i) {
       var dn = phDone12(id, s.k);
-      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(PH12[s.k]) +
+      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(ph12(s.k)) +
         (s.k === "E" ? ' <small class="opt">(optional)</small>' : "") + '<span class="hier">● Sie sind hier</span></span></a>';
     });
     var f = kkFaellig12(id);
-    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">Karteikarten zum Üben<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
+    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">' + (teacher() ? "Karteikarten zum Üben" : "Karteikarten") + '<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
     h += "</div>";
-    if (!soloMode()) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
   function navSwitch12() {
@@ -7177,8 +7193,29 @@
     var ia = e.target.closest("a, button, input, select, textarea, label, [data-act], .term"); if (ia && s.contains(ia)) return;
     if (rm13() || printing || !d.animate || d.classList.contains("anim13-aus")) return;
     e.preventDefault();
-    anim13(d, d.__a13run ? !d.__a13want : !d.open);
+    var want = d.__a13run ? !d.__a13want : !d.open;
+    anim13(d, want);
+    keepPlace14(s);
+    if (want) fadeIn14(d);
   });
+  /* Version 14: Die angeklickte Überschrift bleibt beim Auf- und Zuklappen an ihrer Stelle im Fenster.
+     Verschiebt sich die Seite (z. B. weil sich die Kopfzeile ändert oder Inhalt darüber neu gezeichnet wird), wird nachgeführt. */
+  function keepPlace14(s) {
+    var t0 = s.getBoundingClientRect().top, t1 = performance.now();
+    (function f() {
+      if (!document.contains(s)) return;
+      var dy = s.getBoundingClientRect().top - t0;
+      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+      if (performance.now() - t1 < 520) requestAnimationFrame(f);
+    })();
+  }
+  /* Der neue Inhalt blendet sanft ein, statt plötzlich dazustehen */
+  function fadeIn14(d) {
+    Array.prototype.forEach.call(d.children, function (c) {
+      if (c.tagName === "SUMMARY" || !c.animate) return;
+      c.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    });
+  }
 
   /* ---------- nach jedem Aufbau der Lerneinheit ---------- */
   /* Zugänglichkeit (aus der Prüfung mit axe): Eingabefelder ohne Beschriftung bekommen die Frage als Namen,

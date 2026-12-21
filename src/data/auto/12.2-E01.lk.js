@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E01"] = {
 "l": "Information",
 "m": 30,
 "so": "Plenum",
-"x": "Die Rechnungsliste als Tabellenblatt am Beamer zeigen. Den Umzug der Bäckerei live durchführen und absichtlich eine Zeile vergessen. Dann die Liste gemeinsam in die Tabellen kunde und rechnung zerlegen. Begriffe an der Tafel sammeln."
+"x": "Die Rechnungsliste als Tabellenblatt am LFD zeigen. Den Umzug der Bäckerei live durchführen und absichtlich eine Zeile vergessen. Dann die Liste gemeinsam in die Tabellen kunde und rechnung zerlegen. Begriffe an der Tafel sammeln."
 },
 {
 "l": "Arbeitsphase",

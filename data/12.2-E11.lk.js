@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E11"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (SUM statt COUNT zum Zählen), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (SUM statt COUNT zum Zählen), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig.",
  "stolpersteine": "SUM zum Zählen. Spalte ohne Klammern (SUM dauer_min). Aggregatfunktion im WHERE. COUNT(spalte) und NULL verwechselt. Kunden mehrfach gezählt.",
  "qa": []
 };

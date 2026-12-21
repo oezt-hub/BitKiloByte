@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E08"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).",
  "stolpersteine": "void trotz return. return vergessen. Datentyp beim Parameter vergessen. Aufruf ohne Argument. `punkte / 10` statt `10.0`. Ergebnis berechnet, aber nicht gespeichert oder ausgegeben.",
  "qa": []
 };

@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E12"] = {
 "l": "Information",
 "m": 30,
 "so": "Plenum",
-"x": "Neun Karteikarten mit den Artikeln (Bezeichnung, Kategorie, Preis) an die Tafel. Drei Lernende sortieren sie nach der Kategorie auf drei Stapel und zählen. Dann fragen: „Welche Bezeichnung soll ich neben den Stapel schreiben?“ Daraus folgt die Regel für SELECT. Erst danach die Abfrage am Beamer."
+"x": "Neun Karteikarten mit den Artikeln (Bezeichnung, Kategorie, Preis) an die Tafel. Drei Lernende sortieren sie nach der Kategorie auf drei Stapel und zählen. Dann fragen: „Welche Bezeichnung soll ich neben den Stapel schreiben?“ Daraus folgt die Regel für SELECT. Erst danach die Abfrage am LFD."
 },
 {
 "l": "Arbeitsphase",

@@ -111,7 +111,7 @@ W("12.1-E01", {
     "Klasse – Objekt – Attribut an den Rechnungen. Klassendiagramm gemeinsam an der Tafel entwickeln.", "Aufgaben 1–6. Aufgabe 4 am Rechner: Projekt wheresoft-rechnung anlegen und speichern – darauf baut die Reihe auf.",
     "Aufgabe 3 vorstellen (Klassendiagramm), Aufgabe 6 begründen lassen, Fehler der Stunde (Werte statt Attribute im Diagramm), Kernsatz, Blitzcheck, Exit-Ticket."),
   "Werte statt Attribute im Diagramm („Bäckerei Schmitz“ statt kunde). Bruttobetrag als Attribut. Umlaute und Leerzeichen in Namen. Projekt nicht gespeichert – dann fehlt es in E02.",
-  { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit." }));
+  { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach im Browser, BlueJ wird nicht gebraucht (Anleitungen dafür: BlueJ-Ecke). ByteBach speichert den Stand selbst; in der nächsten Lerneinheit steht die Klasse Rechnung schon bereit." }));
 
 /* ===================== M02 ===================== */
 W("12.1-E02", {
@@ -188,7 +188,7 @@ W("12.1-E02", {
     mq("Wie schreibt man 238,50 im Code?", ["238,50", "238.50", "\"238,50\"", "238_50"], 1, "Im Code mit Punkt.")],
   reflexion: { q: "Warum ist es wichtig, für den Nettobetrag double und nicht String zu wählen?", a: "Mit double kann das Programm rechnen, zum Beispiel den Bruttobetrag. Mit Text ginge das nicht." }
 }, LK("Die Lernenden deklarieren die Attribute der Klasse Rechnung mit passendem Datentyp, ergänzen das Klassendiagramm und prüfen die Startwerte in der Objektansicht von ByteBach.",
-  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
+  ablaufK(false, "Notiz von Herrn Brandt: Angaben nach Zahl, Kommazahl, Text, ja/nein sortieren.", "Datentypen-Tabelle, Deklaration an der Klasse Rechnung, Datentypen im Klassendiagramm, Objektansicht nach ▶ Ausführen am LFD vorführen.", "Aufgaben 1–6; Aufgabe 3 am Rechner im Code-Fenster.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Betrag als String), Blitzcheck, Exit-Ticket."),
   "string klein. Komma statt Punkt im Code. Betrag als String. Attribute außerhalb der Klammern. Projekt aus E01 nicht gefunden – Musterlösung von A4 bereithalten."));
 
 /* ===================== M03 ===================== */
@@ -276,7 +276,7 @@ W("12.1-E03", {
     mq("Was bedeutet `=` in `double brutto = netto * 1.19;`?", ["Der Wert rechts wird links gespeichert.", "Beide Seiten sind gleich.", "Java prüft, ob es stimmt.", "Es ist ein Vergleich."], 0, "= ist eine Zuweisung.")],
   reflexion: { q: "Welcher Fehler aus der Fehlersuche passiert Ihnen am ehesten, und woran erkennen Sie ihn an der Fehlermeldung?", a: "Individuell. Zum Beispiel: fehlendes Semikolon – Java meldet „';' expected“ in dieser oder der Zeile davor." }
 }, LK("Die Lernenden implementieren die main-Methode, erzeugen die Rechnungsanzeige nach der Skizze des Auftraggebers, berechnen den Bruttobetrag mit lokalen Variablen und runden auf Cent.",
-  ablaufK(false, "Skizze von Herrn Brandt: Welche Zeile muss das Programm rechnen? Von Hand nachrechnen.", "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am Beamer starten; Runden auf Cent zeigen.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6: Runden), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
+  ablaufK(false, "Skizze von Herrn Brandt: Welche Zeile muss das Programm rechnen? Von Hand nachrechnen.", "main, println, Variablen; Tabelle Attribut vs. lokale Variable besprechen; Programm am LFD starten; Runden auf Cent zeigen.", "Aufgaben 1–6; Aufgabe 3 und 6 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6: Runden), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
   "main außerhalb der Klasse. string/system klein. Komma in 1,19. Brutto-Text in Anführungszeichen statt Rechnung. In main Attribute benutzen ohne lokale Variable („non-static variable … static context“) – Tabelle Attribut/lokale Variable zeigen. `/ 100` statt `/ 100.0` beim Runden ergibt eine ganze Zahl."));
 
 /* ===================== M04 ===================== */
@@ -344,7 +344,7 @@ W("12.1-E04", {
     mq("Wofür steht das V im EVA-Prinzip?", ["Verarbeitung", "Variable", "Vorlage", "Version"], 0, "Eingabe – Verarbeitung – Ausgabe.")],
   reflexion: { q: "Was ist für Herrn Brandt jetzt besser als vorher? Erklären Sie es ihm in einem Satz ohne Fachwörter.", a: "Er kann jeden Betrag selbst eintippen und sieht sofort das richtige Brutto, ohne dass jemand das Programm ändern muss." }
 }, LK("Die Lernenden lesen Eingaben zur Laufzeit mit dem Scanner ein und erweitern das Rechnungsprogramm nach dem EVA-Prinzip.",
-  ablaufK(false, "E-Mail „Betrag ändern?“ und Code-Ausschnitt: Welche Zeile müsste man ändern?", "EVA, Scanner in vier Schritten, Programm am Beamer mit Eingabe 350 starten, Stolperfallen zeigen.", "Aufgaben 1–6; 3 und 5 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5: nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
+  ablaufK(false, "E-Mail „Betrag ändern?“ und Code-Ausschnitt: Welche Zeile müsste man ändern?", "EVA, Scanner in vier Schritten, Programm am LFD mit Eingabe 350 starten, Stolperfallen zeigen.", "Aufgaben 1–6; 3 und 5 am Rechner im Projekt wheresoft-rechnung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5: nextLine-Falle), Fehler der Stunde, Blitzcheck, Exit-Ticket."),
   "Vorab auf einem Schulrechner testen, ob nextDouble() Komma oder Punkt erwartet (hängt an der Ländereinstellung des Rechners). import vergessen. Falsches Dezimalzeichen bei der Eingabe (InputMismatchException). nextLine nach nextInt liest leere Zeile. int netto = sc.nextDouble()."));
 
 /* ===================== M05 ===================== */
@@ -425,6 +425,6 @@ W("12.1-E05", {
     mq("Wozu dient `this.netto = netto;`?", ["Der Parameter wird im Attribut gespeichert.", "netto wird verdoppelt.", "netto wird ausgegeben.", "Es ist ein Vergleich."], 0, "this.netto ist das Attribut.")],
   reflexion: { q: "Herr Brandt fragt: „Warum ist es mit dem Konstruktor sicherer als vorher?“ Antworten Sie ihm.", a: "Weil jede Rechnung schon beim Erzeugen alle Werte bekommt und automatisch als nicht bezahlt startet. Man kann nichts mehr vergessen." }
 }, LK("Die Lernenden implementieren den Konstruktor der Klasse Rechnung, notieren ihn im Klassendiagramm, erzeugen mehrere Objekte und schreiben das Testprogramm, das Herr Brandt bei der Abnahme nutzt.",
-  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am Beamer.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
+  ablaufK(false, "Rechnungsliste November: Was ist gleich, was verschieden?", "Konstruktor, new, Konstruktor im Klassendiagramm, Objektansicht nach ▶ Ausführen am LFD.", "Aufgaben 1–6; 3 und 6 am Rechner. Aufgabe 6 ist das Testprogramm für die Abnahme.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (this vergessen), Blitzcheck, Exit-Ticket. Hinweis auf die Abnahme in der nächsten Stunde."),
   "void vor dem Konstruktor. this vergessen (Werte bleiben 0/null). new vergessen. Argumente in falscher Reihenfolge. Text beim Erzeugen ohne Anführungszeichen. „Wo ist new Rechnung()?“ – der Standardkonstruktor entfällt."));
 console.log("Reihe 1 geschrieben.");

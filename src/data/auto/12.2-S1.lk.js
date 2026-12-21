@@ -158,7 +158,7 @@ window.LEHRKRAFT["12.2-S1"] = {
 "afb": "II",
 "p": 1,
 "type": "open",
-"q": "**Ein ER-Diagramm zeichnen**. In jedem Schulungsraum stehen mehrere Geräte (zum Beispiel Beamer und Rechner). Jedes Gerät steht in genau einem Raum. Zum Raum werden die Raumnummer und der Name gespeichert. Zum Gerät werden die Gerätenummer, die Bezeichnung und das Kaufdatum gespeichert.",
+"q": "**Ein ER-Diagramm zeichnen**. In jedem Schulungsraum stehen mehrere Geräte (zum Beispiel LFD und Rechner). Jedes Gerät steht in genau einem Raum. Zum Raum werden die Raumnummer und der Name gespeichert. Zum Gerät werden die Gerätenummer, die Bezeichnung und das Kaufdatum gespeichert.",
 "loesung": "Erklärung: In einem Raum stehen mehrere Geräte, deshalb steht das n bei Gerät. Ein Gerät steht in genau einem Raum, deshalb steht die 1 bei Schulungsraum.",
 "eh": [
 {

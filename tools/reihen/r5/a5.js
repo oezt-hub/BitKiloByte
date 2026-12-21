@@ -80,6 +80,6 @@ module.exports = function (H, D) {
   };
   const lk = lkA("Die Lernenden durchlaufen den Datenbankentwurf eigenständig (Liste analysieren → ER-Modell → Relationenmodell → Normalformen prüfen) und begründen Redundanzfreiheit und Konsistenz im Rahmen der Abnahme durch Frau Demir.",
     "n:m-Beziehung ohne eigene Tabelle. Beziehungsattribut gebucht_am beim Teilnehmer oder beim Kurs. Fremdschlüssel raumnr in raum statt in kurs. Direkte Beziehung Raum – Teilnehmer.",
-    "Beamer. Kein Rechner nötig. Die Schulungsdatenbank wird in Reihe 6 mit SQL gebaut – der Entwurf ist die Grundlage dafür.");
+    "LFD. Kein Rechner nötig. Die Schulungsdatenbank wird in Reihe 6 mit SQL gebaut – der Entwurf ist die Grundlage dafür.");
   return { id: "12.2-A5", sheet: sheet, lk: lk };
 };

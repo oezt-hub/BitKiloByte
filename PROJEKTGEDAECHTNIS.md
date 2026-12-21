@@ -190,6 +190,10 @@ Stand: 21.12.2026 vormittags (Version 13b: Einstiege, Problemfragen und Gesamtha
 
 ## 10. Offene Punkte – hier geht es weiter
 
+**Auf Eis gelegt (21.12., Entscheidung der Lehrkraft):**
+- **SOL / Planungsinstrument für Lernende:** möglich, aber auf Eis. Nur wieder aufgreifen, wenn die Lehrkraft es selbst anspricht. Die Idee: ByteBach als strukturierte Lernumgebung mit SOL-Elementen weiterentwickeln, mit einem kleinen, einklappbaren Lernplan in drei Schritten: vorher „Das nehme ich mir heute vor“ (Niveau, Aufgaben, Ziel zum Anklicken), währenddessen hakt sich der Plan selbst ab, nachher in „Wie lief es?“ Plan neben Ergebnis plus „Was machst du nächstes Mal anders?“ (Antwort erscheint zu Beginn der nächsten Stunde; ob das in Moodle zwischen Paketen geht, ist ungeprüft). Nichts davon ist gebaut.
+- **Eigenes Projekt am Ende jeder Reihe:** von der Lehrkraft gestrichen.
+
 **Version 13 (21.12.):**
 - **Rückmeldung der Lehrkraft zu Version 13 steht aus** (Lieferung `stand-2026-12-21/`; Pull Request 6 ist am 21.12. zusammengeführt, die Lehrerversion auf GitHub zeigt Version 13). Noch offen: Einspielen in LOGINEO (zuerst WG12b).
 - **Nicht geprüft:** echtes Einspielen der Kurssicherung mit verborgenen Abschnitten und das Bewertungsbuch in LOGINEO. Ein lokales Test-Moodle ließ sich in dieser Umgebung nicht aufsetzen (die automatische Freigabe hat die Installation abgelehnt); geprüft wurde gegen den Quelltext von Moodle 4.5 (Wiederherstellen von Abschnitten und Aktivitäten, `set_section_visible`, `cmactions::set_visibility`, SCORM-1.2-Datenmodell und Bewertung). Die Lehrkraft soll es in WG12b (leerer Kurs) zuerst ausprobieren.

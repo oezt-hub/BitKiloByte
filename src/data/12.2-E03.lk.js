@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E03"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Gesamtmodell am Beamer), Fehler der Stunde („seit“ beim Mitarbeiter), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Gesamtmodell am LFD), Fehler der Stunde („seit“ beim Mitarbeiter), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Kein Rechner nötig.",
+ "vorbereitung": "LFD. Kein Rechner nötig.",
  "stolpersteine": "n:m wird als 1:n gezeichnet, weil nur eine Richtung gefragt wird. Beziehungsattribut „seit“ beim Mitarbeiter oder beim Fahrzeug. 1:1 und 1:n verwechselt, weil „ein“ und „genau ein“ nicht unterschieden werden.",
  "qa": []
 };

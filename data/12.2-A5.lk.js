@@ -25,7 +25,7 @@ window.LEHRKRAFT["12.2-A5"] = {
    "l": "Übergabe im Plenum",
    "m": 12,
    "so": "Plenum",
-   "x": "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
+   "x": "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen."
   },
   {
    "l": "Mängelliste und Reflexion",
@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.2-A5"] = {
   }
  ],
  "kopien": "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
- "vorbereitung": "Beamer. Kein Rechner nötig. Die Schulungsdatenbank wird in Reihe 6 mit SQL gebaut – der Entwurf ist die Grundlage dafür.",
+ "vorbereitung": "LFD. Kein Rechner nötig. Die Schulungsdatenbank wird in Reihe 6 mit SQL gebaut – der Entwurf ist die Grundlage dafür.",
  "stolpersteine": "n:m-Beziehung ohne eigene Tabelle. Beziehungsattribut gebucht_am beim Teilnehmer oder beim Kurs. Fremdschlüssel raumnr in raum statt in kurs. Direkte Beziehung Raum – Teilnehmer.",
  "qa": []
 };

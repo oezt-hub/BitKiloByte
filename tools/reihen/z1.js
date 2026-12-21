@@ -66,7 +66,7 @@ module.exports = function (H) {
     reflexion: { q: "Was spart die Oberklasse, wenn sich das Format von anzeigen() ändert?", a: "Man ändert es nur einmal in Kunde – alle Unterklassen erben die Änderung." }
   }, LK("Die Lernenden lagern gemeinsamen Code in die Oberklasse Kunde aus und bilden Unterklassen mit extends und super.",
     ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; zwei Klassen mit doppeltem Code vergleichen.", "Generalisierung/Spezialisierung, extends, super, protected, Vererbungspfeil im Klassendiagramm.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-kunden.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (super nicht zuerst), Kernsatz, Blitzcheck, Exit-Ticket."),
-    "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).", { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
+    "extend statt extends. super nicht als erste Anweisung. private Attribute in der Oberklasse – Unterklasse kommt nicht heran. Vererbung, wo eine Assoziation richtig wäre (Artikel extends Lieferant).", { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
   sheets["12.1-E18"] = [{
     situation: "Jede Kundenart bekommt einen anderen Rabatt.",

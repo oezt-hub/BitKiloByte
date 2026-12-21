@@ -66,7 +66,7 @@ module.exports = function (H) {
     reflexion: { q: "Erklären Sie Frau Demir in einem Satz, was sich für ihre Kunden ändert.", a: "Wer sich vertippt, bekommt einen freundlichen Hinweis und kann es noch einmal versuchen – das Programm stürzt nicht mehr ab." }
   }, LK("Die Lernenden fangen Eingabefehler mit try und catch ab und wiederholen die Eingabe, bis sie gültig ist.",
     ablaufK(true, "Erste Stunde der Zusatzreihe: Gesamthandlung gemeinsam lesen; Absturz bei „drei“ vorführen.", "Ausnahmen-Tabelle, try/catch, Integer.parseInt, Wiederholung mit ok.", "Aufgaben 1–6; 3 und 6 am Rechner im neuen Projekt wheresoft-buchung.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde, Kernsatz, Blitzcheck, Exit-Ticket."),
-    "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).", { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
+    "catch ohne Variable. Falsche Ausnahmeklasse. Double.parseDouble mit Komma. ok nicht auf true gesetzt (Endlosschleife). nextInt statt nextLine + parseInt (Eingabe bleibt im Puffer).", { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
   sheets["12.1-E20"] = [{
     situation: "Frau Demir möchte Fenster statt Terminal.",
@@ -207,7 +207,7 @@ module.exports = function (H) {
   }, LK("Die Lernenden erklären das Prinzip der Ereignissteuerung und programmieren die Reaktionen eines Fensters mit ActionListener, actionPerformed und getSource.",
     ablaufK(false, "Frau Demirs Wunsch: alles in einem Fenster, das offen bleibt.", "Fensterteile (JFrame, JLabel, JTextField, JComboBox, JButton), GridLayout, Ereigniskette Klick → actionPerformed → getSource → Methode.", "Aufgaben 1–6; 3 und 5 am Rechner im Code-Fenster (das Fenster erscheint unter dem Terminal).", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 5), Fehler der Stunde (Vergleich mit der Aufschrift statt mit der Schaltfläche), Kernsatz, Blitzcheck, Exit-Ticket."),
     "addActionListener vergessen: Der Klick bewirkt nichts, Java meldet keinen Fehler. actionPerformed nicht public oder falsch geschrieben. getText() direkt als int. e.getSource() == \"Buchen\" statt == buchenKnopf. Ohne setLayout zeigt das Fenster nur den zuletzt hinzugefügten Teil. Nach einer Codeänderung das alte Fenster nicht geschlossen (in BlueJ).",
-    { vorbereitung: "Beamer. Das Fenster läuft im Code-Fenster von ByteBach unter dem Terminal (BlueJ-Anleitungen: BlueJ-Ecke)." })];
+    { vorbereitung: "LFD. Das Fenster läuft im Code-Fenster von ByteBach unter dem Terminal (BlueJ-Anleitungen: BlueJ-Ecke)." })];
 
   const haupt = {
     titel: "Eine Schulungsbuchung, die nicht abstürzt", auftraggeber: "Schulungen (Frau Demir)", produkt: "Robuste Schulungsbuchung mit einem Buchungsfenster",

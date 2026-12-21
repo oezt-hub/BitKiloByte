@@ -25,7 +25,7 @@ const sec = (title, blocks) => ({ title: title, blocks: blocks });
 const mq = (q, opts, a, expl) => ({ type: "mc", q: q, opts: opts, a: [a], expl: expl });
 
 function LK(ziel, ablauf, stolper, o) {
-  return Object.assign({ ziel: ziel, ablauf: ablauf, kopien: "Keine; bei Bedarf Druckfassung über „Drucken“.", vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).", stolpersteine: stolper, qa: [] }, o || {});
+  return Object.assign({ ziel: ziel, ablauf: ablauf, kopien: "Keine; bei Bedarf Druckfassung über „Drucken“.", vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke).", stolpersteine: stolper, qa: [] }, o || {});
 }
 /* Standard-Ablauf einer Doppelstunde (passt zur Zeitleiste der Plattform) */
 function ablaufK(start, einstieg, info, erarb, ausw) {
@@ -49,10 +49,10 @@ function lkA(ziel, stolper, vorbereitung) {
       { l: "Code des Tages", m: 5, so: "Partnerarbeit", x: "Ein früheres Thema wiederholen und erklären." },
       { l: "Ablauf der Abnahme", m: 10, so: "Plenum", x: "Checkliste „Fertig ist es, wenn …“ zeigen. Ablauf an die Tafel: testen – Mängel notieren – übergeben – Rückfragen beantworten – nachbessern. Klarstellen: Die Abnahme ist keine Klassenarbeit und gibt keine Note." },
       { l: "Abnahme im Rollenspiel", m: 55, so: "Partnerarbeit: Entwickler/in und Auftraggeber/in", x: "Aufgaben 1 bis 5. Nach jedem Abschnitt Rollen tauschen. Die Lehrkraft spielt bei zwei oder drei Paaren kurz den Auftraggeber und stellt eine Rückfrage aus Aufgabe 5." },
-      { l: "Übergabe im Plenum", m: 12, so: "Plenum", x: "Ein Paar übergibt sein Produkt am Beamer an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen." },
+      { l: "Übergabe im Plenum", m: 12, so: "Plenum", x: "Ein Paar übergibt sein Produkt am LFD an den „Auftraggeber“ (Lehrkraft). Die anderen prüfen mit der Checkliste. Fehler der Stunde besprechen." },
       { l: "Mängelliste und Reflexion", m: 8, so: "Einzelarbeit", x: "Jede und jeder notiert, was bis zur nächsten Reihe nachgearbeitet wird. Exit-Ticket." }],
     kopien: "Keine. Wer mag, druckt die Checkliste über „Drucken“.",
-    vorbereitung: vorbereitung || "Beamer. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
+    vorbereitung: vorbereitung || "LFD. Der Code des Produkts steht in ByteBach schon bereit (die Lernenden können auch ihren eigenen Stand nutzen).",
     stolpersteine: stolper, qa: [] };
 }
 function ablA(java, wer) {

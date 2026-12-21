@@ -93,8 +93,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Woran erkennen Sie in einem Text Entitätstypen und Beziehungen?", a: "Entitätstypen sind oft Nomen (Fahrzeug, Fahrt), Beziehungen oft Verben (nutzt, unternimmt). Die Kardinalität bestimmt man mit zwei Fragen in beide Richtungen." }
   };
   const lk = LK("Die Lernenden lesen und erstellen ER-Diagramme mit zwei Entitätstypen und bestimmen die Kardinalität 1:n mit zwei Fragen.",
-    ablaufK(false, "Problem-Werkstatt: Wie plant man eine Datenbank, bevor man Tabellen anlegt?", "Bausteine des ER-Diagramms (Chen-Notation), Entitätstyp und Entität, Kardinalität mit zwei Fragen, vier Schritte, Vergleich mit dem Klassendiagramm.", "Basis: Aufgaben 1–3. Standard: 4 und 5 (Aufgabe 4: Beziehung im Diagramm anlegen). Experte: 6.", "Präsentation (Aufgabe 4 am Beamer), Fehler der Stunde (Kardinalität vertauscht), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Wie plant man eine Datenbank, bevor man Tabellen anlegt?", "Bausteine des ER-Diagramms (Chen-Notation), Entitätstyp und Entität, Kardinalität mit zwei Fragen, vier Schritte, Vergleich mit dem Klassendiagramm.", "Basis: Aufgaben 1–3. Standard: 4 und 5 (Aufgabe 4: Beziehung im Diagramm anlegen). Experte: 6.", "Präsentation (Aufgabe 4 am LFD), Fehler der Stunde (Kardinalität vertauscht), Kernsatz, Blitzcheck."),
     "Kardinalitäten vertauscht (1 und n an der falschen Seite) – immer die zwei Fragen stellen. Entität und Entitätstyp verwechselt. Beziehung als Attribut gezeichnet.",
-    { vorbereitung: "Beamer. Kein Rechner nötig." });
+    { vorbereitung: "LFD. Kein Rechner nötig." });
   return { id: "12.2-E02", sheet: sheet, lk: lk };
 };

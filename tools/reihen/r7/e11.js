@@ -80,8 +80,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie mit eigenen Worten, was eine Aggregatfunktion macht, und nennen Sie ein Beispiel aus dem Monatsbericht.", a: "Eine Aggregatfunktion fasst viele Zeilen zu einem Wert zusammen, z. B. COUNT(*) für die Zahl der Tickets oder SUM(dauer_min) für die Gesamtzeit." }
   };
   const lk = LK("Die Lernenden ermitteln Kennzahlen für den Service-Monatsbericht mit COUNT, SUM, AVG, MIN und MAX, benennen Ergebnisspalten mit AS und unterscheiden COUNT(*) von COUNT(spalte).",
-    ablaufK(false, "Problem-Werkstatt: „Wie viele Tickets hatten wir?“ – Herr Kaya will Zahlen statt Listen.", "COUNT(*), SUM, AVG, MIN, MAX, Alias mit AS, Aggregatfunktion mit WHERE, COUNT(spalte) und NULL, COUNT(DISTINCT).", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (SUM statt COUNT zum Zählen), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: „Wie viele Tickets hatten wir?“ – Herr Kaya will Zahlen statt Listen.", "COUNT(*), SUM, AVG, MIN, MAX, Alias mit AS, Aggregatfunktion mit WHERE, COUNT(spalte) und NULL, COUNT(DISTINCT).", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (SUM statt COUNT zum Zählen), Kernsatz, Blitzcheck."),
     "SUM zum Zählen. Spalte ohne Klammern (SUM dauer_min). Aggregatfunktion im WHERE. COUNT(spalte) und NULL verwechselt. Kunden mehrfach gezählt.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
   return { id: "12.2-E11", sheet: sheet, lk: lk };
 };

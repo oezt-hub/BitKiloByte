@@ -85,6 +85,6 @@ module.exports = function (H, C) {
   const lk = LK("Die Lernenden verwalten Artikel in einer ArrayList, durchlaufen sie mit for-each und berechnen Gesamtbestand und Anzahl knapper Artikel.",
     ablaufK(false, "Herr Lindner nimmt neue Artikel ins Sortiment – das Array aus der letzten Stunde ist voll.", "ArrayList anlegen (import, new, add, size, get), for-each, Klasse Lager mit gesamtBestand().", "Basis: Aufgaben 1–3 (Sortieren, Vorhersage, Klasse schreiben). Standard: 4–6. Experte: 7 und 8.", "Präsentation (Basis: Aufgabe 3, sonst Aufgabe 6), Fehler der Stunde (Liste im Konstruktor nicht angelegt), Kernsatz, Blitzcheck, Exit-Ticket."),
     "import vergessen. Liste im Konstruktor nicht mit new angelegt (NullPointerException). Klammern hinter new ArrayList<Artikel> vergessen. Strichpunkt statt Doppelpunkt in for-each. a.bestand statt a.getBestand(). return in der Schleife.",
-    { vorbereitung: "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Lieferant und Artikel aus E13 stehen im Code-Fenster schon bereit." });
+    { vorbereitung: "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Lieferant und Artikel aus E13 stehen im Code-Fenster schon bereit." });
   return { id: "12.1-E15", sheet: sheet, lk: lk };
 };

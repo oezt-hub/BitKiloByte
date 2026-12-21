@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E11"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Erst die neun Preise an der Tafel sammeln und von Hand den kleinsten und größten Wert suchen lassen. Dann die Abfragen am Beamer. Die Reihenfolge „erst auswählen, dann zusammenfassen“ am Datenblatt mit einem Lineal zeigen (Zeilen abdecken, die nicht zur Bedingung passen)."
+"x": "Erst die neun Preise an der Tafel sammeln und von Hand den kleinsten und größten Wert suchen lassen. Dann die Abfragen am LFD. Die Reihenfolge „erst auswählen, dann zusammenfassen“ am Datenblatt mit einem Lineal zeigen (Zeilen abdecken, die nicht zur Bedingung passen)."
 },
 {
 "l": "Arbeitsphase",

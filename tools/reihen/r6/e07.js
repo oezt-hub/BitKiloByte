@@ -88,8 +88,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Was hat Ihnen das Relationenmodell beim Anlegen der Tabellen geholfen?", a: "Es nennt alle Tabellen, Spalten und Schlüssel. Man muss es nur noch in SQL übersetzen – und an den Fremdschlüsseln sieht man die Reihenfolge." }
   };
   const lk = LK("Die Lernenden setzen das Relationenmodell der Schulungsdatenbank mit CREATE TABLE um, wählen Datentypen, legen Primär- und Fremdschlüssel fest und begründen die Reihenfolge.",
-    ablaufK(false, "Problem-Werkstatt: Der Plan steht – aber die Datenbank ist leer. Womit fängt man an?", "SQL-Befehlsgruppen, Datentypen, CREATE TABLE mit PRIMARY KEY und NOT NULL, FOREIGN KEY … REFERENCES, Reihenfolge, zusammengesetzter Schlüssel. Datenblatt der Schulungsdatenbank.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (teilnehmer und kurs anlegen, Fehler finden, Reihenfolge). Experte: 7.", "Präsentation (Aufgabe 4 am Beamer im SQL-Labor), Fehler der Stunde (fehlendes Komma), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: Der Plan steht – aber die Datenbank ist leer. Womit fängt man an?", "SQL-Befehlsgruppen, Datentypen, CREATE TABLE mit PRIMARY KEY und NOT NULL, FOREIGN KEY … REFERENCES, Reihenfolge, zusammengesetzter Schlüssel. Datenblatt der Schulungsdatenbank.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6 (teilnehmer und kurs anlegen, Fehler finden, Reihenfolge). Experte: 7.", "Präsentation (Aufgabe 4 am LFD im SQL-Labor), Fehler der Stunde (fehlendes Komma), Kernsatz, Blitzcheck."),
     "Fehlendes Komma vor FOREIGN KEY. raumnr als INTEGER. buchung mit Primärschlüssel nur auf kursnr. Fremdschlüssel auf eine noch nicht angelegte Tabelle.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig." });
   return { id: "12.2-E07", sheet: sheet, lk: lk };
 };

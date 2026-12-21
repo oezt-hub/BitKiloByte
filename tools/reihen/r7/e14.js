@@ -75,8 +75,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie den Unterschied zwischen INNER JOIN und LEFT JOIN an einem Beispiel aus dem Monatsbericht.", a: "INNER JOIN zeigt nur Zeilen mit Partner, z. B. Tickets mit Firma. LEFT JOIN behält alle Zeilen der linken Tabelle, z. B. alle Kunden – auch Optik Brenner ohne Ticket, dort steht NULL." }
   };
   const lk = LK("Die Lernenden ergänzen den Service-Monatsbericht um Datensätze ohne Partner: Sie verwenden LEFT JOIN, finden fehlende Partner mit IS NULL und zählen mit COUNT(spalte) auch Gruppen mit 0.",
-    ablaufK(false, "Problem-Werkstatt: „Welche Kunden haben sich nie gemeldet?“ – der INNER JOIN zeigt sie nicht.", "INNER JOIN verliert Zeilen, LEFT JOIN, NULL bei fehlendem Partner, Reihenfolge der Tabellen, IS NULL statt = NULL, COUNT(spalte) vs. COUNT(*), SUM ohne Werte.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 6 am Beamer), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: „Welche Kunden haben sich nie gemeldet?“ – der INNER JOIN zeigt sie nicht.", "INNER JOIN verliert Zeilen, LEFT JOIN, NULL bei fehlendem Partner, Reihenfolge der Tabellen, IS NULL statt = NULL, COUNT(spalte) vs. COUNT(*), SUM ohne Werte.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 6 am LFD), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."),
     "= NULL statt IS NULL. Tabellen im LEFT JOIN vertauscht. COUNT(*) statt COUNT(t.ticketnr) beim Zählen mit 0. LEFT JOIN, wo INNER JOIN reicht.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
   return { id: "12.2-E14", sheet: sheet, lk: lk };
 };

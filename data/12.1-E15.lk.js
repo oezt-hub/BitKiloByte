@@ -35,7 +35,7 @@ window.LEHRKRAFT["12.1-E15"] = {
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Lieferant und Artikel aus E13 stehen im Code-Fenster schon bereit.",
+ "vorbereitung": "LFD. Programmiert wird im Code-Fenster von ByteBach (BlueJ-Anleitungen: BlueJ-Ecke). Lieferant und Artikel aus E13 stehen im Code-Fenster schon bereit.",
  "stolpersteine": "import vergessen. Liste im Konstruktor nicht mit new angelegt (NullPointerException). Klammern hinter new ArrayList<Artikel> vergessen. Strichpunkt statt Doppelpunkt in for-each. a.bestand statt a.getBestand(). return in der Schleife.",
  "qa": []
 };

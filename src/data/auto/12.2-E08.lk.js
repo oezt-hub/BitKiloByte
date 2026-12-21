@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E08"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Alle führen gemeinsam das Startskript aus. Dann am Beamer: Kunde einfügen, mit SELECT kontrollieren, doppelte Kundennummer versuchen (Fehlermeldung lesen), Umzug mit UPDATE, Löschen mit DELETE. Zum Schluss absichtlich UPDATE artikel SET preis = 0; ausführen und die Tabelle zeigen. Danach das Startskript neu ausführen."
+"x": "Alle führen gemeinsam das Startskript aus. Dann am LFD: Kunde einfügen, mit SELECT kontrollieren, doppelte Kundennummer versuchen (Fehlermeldung lesen), Umzug mit UPDATE, Löschen mit DELETE. Zum Schluss absichtlich UPDATE artikel SET preis = 0; ausführen und die Tabelle zeigen. Danach das Startskript neu ausführen."
 },
 {
 "l": "Arbeitsphase",

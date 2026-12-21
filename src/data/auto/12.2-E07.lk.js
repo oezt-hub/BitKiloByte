@@ -12,7 +12,7 @@ window.LEHRKRAFT["12.2-E07"] = {
 "l": "Information",
 "m": 25,
 "so": "Plenum",
-"x": "Das SQL-Werkzeug am Beamer zeigen. Die Tabelle kunde gemeinsam anlegen, Zeile für Zeile mit dem Relationenmodell vergleichen. Dann die Tabelle rechnung mit Fremdschlüssel."
+"x": "Das SQL-Werkzeug am LFD zeigen. Die Tabelle kunde gemeinsam anlegen, Zeile für Zeile mit dem Relationenmodell vergleichen. Dann die Tabelle rechnung mit Fremdschlüssel."
 },
 {
 "l": "Arbeitsphase",

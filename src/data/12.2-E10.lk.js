@@ -31,11 +31,11 @@ window.LEHRKRAFT["12.2-E10"] = {
    "l": "Auswertung, Sicherung, Reflexion",
    "m": 20,
    "so": "Plenum",
-   "x": "Präsentation (Aufgabe 4 am Beamer), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."
+   "x": "Präsentation (Aufgabe 4 am LFD), Fehler der Stunde (= NULL statt IS NULL), Kernsatz, Blitzcheck."
   }
  ],
  "kopien": "Keine; bei Bedarf Druckfassung über „Drucken“.",
- "vorbereitung": "Beamer, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
+ "vorbereitung": "LFD, Rechner mit Browser (SQL-Labor). Keine Installation nötig.",
  "stolpersteine": "LIKE ohne Platzhalter oder = statt LIKE. ORDER BY vor WHERE. = NULL statt IS NULL. AND/OR ohne Klammern.",
  "qa": []
 };

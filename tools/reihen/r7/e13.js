@@ -91,8 +91,8 @@ module.exports = function (H, D) {
     reflexion: { q: "Erklären Sie mit eigenen Worten, wie INNER JOIN zu jedem Ticket die passende Firma findet – und warum dabei Zeilen verloren gehen können.", a: "Der JOIN vergleicht den Fremdschlüssel kundennr in ticket mit dem Primärschlüssel in kunde und setzt passende Zeilen zusammen. Zeilen ohne Partner (z. B. Tickets ohne Bearbeiter) lässt INNER JOIN weg." }
   };
   const lk = LK("Die Lernenden verbinden die Tabellen der Servicedatenbank mit INNER JOIN über Fremd- und Primärschlüssel, verwenden Tabellen-Kurznamen und werten verbundene Daten mit WHERE und GROUP BY aus.",
-    ablaufK(false, "Problem-Werkstatt: „Kundennummer 503 – wer ist das?“ – Der Bericht soll Namen statt Nummern zeigen.", "INNER JOIN … ON, Fremdschlüssel = Primärschlüssel, Kurznamen (Alias), mehrdeutige Spalten, JOIN mit WHERE und GROUP BY, drei Tabellen.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am Beamer), Fehler der Stunde (JOIN über die falsche Spalte), Kernsatz, Blitzcheck."),
+    ablaufK(false, "Problem-Werkstatt: „Kundennummer 503 – wer ist das?“ – Der Bericht soll Namen statt Nummern zeigen.", "INNER JOIN … ON, Fremdschlüssel = Primärschlüssel, Kurznamen (Alias), mehrdeutige Spalten, JOIN mit WHERE und GROUP BY, drei Tabellen.", "Basis: Aufgaben 1 und 2. Standard: 3 bis 6. Experte: 7.", "Präsentation (Aufgabe 5 am LFD), Fehler der Stunde (JOIN über die falsche Spalte), Kernsatz, Blitzcheck."),
     "ON über die falsche Spalte (ticketnr = kundennr). Mehrdeutige Spalte ohne Tabellennamen. WHERE vor dem JOIN. Fehlende Zeilen beim INNER JOIN für einen Fehler gehalten.",
-    { vorbereitung: "Beamer, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
+    { vorbereitung: "LFD, Rechner mit Browser (SQL-Labor mit der Servicedatenbank). Keine Installation nötig." });
   return { id: "12.2-E13", sheet: sheet, lk: lk };
 };
