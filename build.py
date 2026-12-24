@@ -6,14 +6,18 @@
                    WI-<Blatt>.zip            ein Paket je Doppelstunde, OHNE Lehrkraft-Daten
                    WI-Lehrkraft-Zentrale.zip alle Blätter mit Lösungen, QA-Check und Testgenerator
                                              (in Moodle verborgen anlegen)
+  dist/schueler/ Schülerversion zum Durchklicken ohne Moodle (mit --moodle), dazu dist/ByteBach-Schuelerversion-komplett.zip
 
 Aufruf:  python3 build.py [--base-url https://name.github.io/repo/] [--ohne-loesungen]
   --base-url        Adresse der GitHub-Fassung; damit führen QR-Codes in den Moodle-Paketen dorthin.
   --ohne-loesungen  In den Moodle-Paketen für Lernende gibt es nur Tipps, keine „Lösung zeigen“.
 """
-import argparse, json, re, shutil, subprocess, zipfile
+import argparse, json, re, shutil, subprocess, sys, zipfile
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from paketpruefung import pruefe_schuelerpaket
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
@@ -63,8 +67,8 @@ def sprache_files(dst):
     return out
 
 
-# Kürzung A (16.12.2026): Lernpakete brauchen weder Klausurvorlage noch Klausurgenerator noch QR-Codes.
-NUR_LEHRKRAFT_DATA = ["klausur_vorlage.js"]
+# Kürzung A (16.12.2026, ergänzt 24.12.2026): Lernpakete bekommen keine Dateien des Klausurgenerators und keine QR-Codes.
+NUR_LEHRKRAFT_DATA = ["klausur_vorlage.js", "klausurpool.js"]
 NUR_LEHRKRAFT_JS = ["klausur.js", "qr.js"]
 
 
@@ -230,6 +234,7 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
         ident = "WI-" + s.replace(".", "-")
         zp = out / f"WI-{s}.zip"
         zip_scorm(folder, zp, ident, title)
+        pruefe_schuelerpaket(zp)
         made.append(zp)
     # BlueJ-Ecke (Version 12): eigenes Paket, in Moodle verborgen anlegen; nur wenn Java-Lerneinheiten dabei sind
     if any(s.startswith("12.1") for s in all_sheets) and (SRC / "data" / "bluej.js").exists():
@@ -249,6 +254,7 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
         write_config(folder, {"name": "ByteBach", "mode": "scorm", "lehrkraft": False, "loesungen": loesungen, "baseUrl": base_url, "sheet": "bluej", "version": VERSION, "tour": False})
         zp = out / "WI-12.1-BlueJ-Ecke.zip"
         zip_scorm(folder, zp, "WI-12-1-BlueJ", title)
+        pruefe_schuelerpaket(zp)
         made.append(zp)
     if not zentrale:
         shutil.rmtree(tmp)
@@ -276,6 +282,30 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
     return made
 
 
+def build_schueler(all_sheets):
+    """Schülerversion zum Durchklicken: alle Lerneinheiten in einem Ordner, ohne Lehrkraft-Modus und Lehrkraft-Dateien."""
+    dst = DIST / "schueler" / "ByteBach-Schuelerversion"
+    dst.mkdir(parents=True)
+    copy_common(dst, downloads=set())
+    files = [f"{s}.js" for s in all_sheets]   # bewusst OHNE .lk.js
+    for s in all_sheets:
+        shutil.copy(data_file(s, ".js"), dst / "data" / f"{s}.js")
+    if (SRC / "data" / "bluej.js").exists():
+        shutil.copy(SRC / "data" / "bluej.js", dst / "data" / "bluej.js")
+        files.append("bluej.js")
+    write_index(dst, files, "ByteBach – Wirtschaftsinformatik")
+    html = (dst / "index.html").read_text(encoding="utf-8")
+    for f in [f"data/{x}" for x in NUR_LEHRKRAFT_DATA] + ["js/klausur.js"]:   # qr.js bleibt: Die App zeigt damit Links als QR-Code
+        (dst / f).unlink()
+        html = html.replace(f'<script src="{f}"></script>\n', "")
+    (dst / "index.html").write_text(html, encoding="utf-8")
+    write_config(dst, {"name": "ByteBach", "mode": "github", "lehrkraft": False, "loesungen": True, "baseUrl": "", "sheet": None, "version": VERSION, "tour": True})
+    (dst / ".nojekyll").write_text("")
+    zp = Path(shutil.make_archive(str(DIST / "ByteBach-Schuelerversion-komplett"), "zip", dst.parent))
+    pruefe_schuelerpaket(zp)
+    return zp
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="")
@@ -291,6 +321,8 @@ def main():
     shutil.make_archive(str(DIST / "ByteBach-GitHub"), "zip", gh)
     ms = [x for x in ss if x in a.blaetter.split(",")] if a.blaetter else ss
     made = build_moodle(ms, a.base_url, not a.ohne_loesungen, not a.ohne_zentrale) if a.moodle else []
+    if a.moodle and not a.blaetter:
+        made.append(build_schueler(ss))
     print("Blätter:", ", ".join(ss))
     print("GitHub:", gh)
     for m in made:

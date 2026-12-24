@@ -18,6 +18,7 @@ Standard: eigenes Fenster nach Klick auf „Betreten“ (Klick des Nutzers, dahe
 import argparse, hashlib, io, json, mimetypes, re, tarfile, time, zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
+from paketpruefung import pruefe_schuelerpaket
 
 ROOT = Path(__file__).resolve().parent.parent
 NULL = "$@NULL@$"
@@ -286,6 +287,7 @@ def main():
         for sid in ids:
             if sid == "LEER":
                 continue  # Platzhalter: Abschnitt ohne Pakete (für Teildateien mit gleicher Nummerierung)
+            pruefe_schuelerpaket(Path(a.pakete) / f"WI-{sid}.zip")
             b.add_scorm(s, Path(a.pakete) / f"WI-{sid}.zip", f"{sid} {sheet_title(sid)}")
     out = b.write(Path(a.out), a.kurz)
     print("Sicherung:", out, f"{out.stat().st_size // 1024} KB,", len(b.activities), "Lernpakete,", len(b.file_recs), "Dateieinträge")
