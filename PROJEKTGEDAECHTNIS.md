@@ -326,3 +326,11 @@ Wunsch der Lehrkraft: Schaubilder wie auf ihrem Foto (Aufruf und Methodenkopf, f
 - **Werte** in den Bildern sind die Werte der Beispiele daneben. Ändert sich ein Beispiel, das Bild mit ändern.
 - **Befund:** Die älteren Schaubilder in `make_figs.py` (z. B. Normalformen-Treppe, GROUP BY, JOIN, ArrayList) wurden seit dem Umbau der Reihen nicht mehr angezeigt, weil neu geschriebene Lerneinheiten (`eigen`) nur Bilder zeigen, die sie selbst nennen. Sie zeigen außerdem das alte Szenario. Sie sind durch neue Bilder mit den heutigen Beispielen ersetzt und bleiben im Code.
 - **Prüfung:** `pruefung/schaubilder/bilder.js` (Überlappungen, Ränder, zwei Schriften) und `pruefung/schaubilder/pakete.js` (jedes Bild in jedem Paket an seiner Stelle, drei Einstellungen).
+
+## 17. Schülerpakete: Umfang und Prüfung beim Bauen (24.12.2026)
+
+- **Aufteilung:** Alles rund um den Klausurgenerator gehört nur in die Lehrerversion und die Lehrkraft-Zentrale (`NUR_LEHRKRAFT_DATA`, `NUR_LEHRKRAFT_JS` in `build.py`). „Mehr üben“ (`src/data/ueben.js`) kommt ohne diese Dateien aus.
+- **Prüfung:** `tools/paketpruefung.py` (`pruefe_schuelerpaket`) prüft jedes Schülerpaket. `build.py`, `make_mbz.py` und `make_update.py` brechen ab, wenn etwas enthalten ist, das nur für Lehrkräfte gedacht ist. Neue Lehrkraft-Dateien dort in `NUR_LEHRKRAFT` und in `build.py` eintragen.
+- **Schülerversion zum Durchklicken:** entsteht jetzt mit `python3 build.py --moodle` (`build_schueler`) als `dist/ByteBach-Schuelerversion-komplett.zip`, bisher von Hand zusammengestellt.
+- **Geprüft:** alle 43 Pakete in drei Einstellungen ohne Programmfehler, 138 Bildansichten richtig; „Mehr üben“ in allen 42 Lerneinheiten in den Paketen und in der Durchklick-Fassung, mit je 40 Aufgabensätzen gleich wie vorher (Skript `pruefung/moodle/mehrueben.js`).
+- **Bekannt (schon vorher so):** In 12.1-E03, E14, E17 und 12.2-E04, E07 zeigt der erste Klick auf „🔀 Neue Übungen“ dieselben Übungen noch einmal (die ersten beiden Zufallsreihen ergeben dort zufällig dasselbe); weitere Klicks bringen andere.

@@ -24,6 +24,7 @@ Bei zwei Kursen (WG12a, WG12b) gilt dasselbe Update für beide Kurse; der Kursst
 import argparse, hashlib, json, re, shutil, subprocess, sys, tempfile, zipfile
 from datetime import date
 from pathlib import Path
+from paketpruefung import pruefe_schuelerpaket
 
 ROOT = Path(__file__).resolve().parent.parent
 NEU = ROOT / "dist" / "moodle"
@@ -147,6 +148,7 @@ def vergleichen(nur=None):
         neu = {k: v for k, v in neu.items() if k[3:-4] in nur}
     geaendert, warnungen, hinzu = [], [], []
     for name, p in sorted(neu.items()):
+        pruefe_schuelerpaket(p)
         sid = name[3:-4]
         if name not in alt:
             hinzu.append(sid); continue

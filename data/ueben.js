@@ -1,7 +1,6 @@
 /* „Mehr üben“ (Umfang ausführlich): 2–3 kurze Übungen, die sich selbst prüfen, und 1 Aufgabe „Code erklären“. Zahlen und Firmen wechseln mit „Neue Übungen“.
    Selbstprüfend heißt: richtig oder falsch wird angezeigt, eine Musterlösung gibt es für Lernende nicht. */
 (function () {
-  var K = window.KPOOL;
   function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function pick(R, a) { return a[Math.floor(R() * a.length)]; }
