@@ -5,6 +5,7 @@ Die SVGs sind eigenständig (keine CSS-Variablen), damit man sie als PNG/SVG spe
 import json
 from pathlib import Path
 from html import escape
+from schaubilder import SCHAUBILDER
 
 OUT = Path(__file__).resolve().parent.parent / "src" / "data" / "figs.js"
 INK = "#1f2a37"
@@ -352,10 +353,12 @@ FIGS = {
     "12.1-E15": [{"after": 0, "pos": "end", "key": "arraylist", "cap": "Eine ArrayList sammelt Objekte. Jedes Element hat einen Index, die Liste wächst mit add().", "svg": arraylist()}],
     "12.1-E19": [{"after": 1, "pos": "end", "key": "trycatch", "cap": "Tritt im try-Block eine Ausnahme auf, springt das Programm in den catch-Block und läuft danach weiter.", "svg": trycatch()}],
 }
-OUT.write_text("/* Zusätzliche Abbildungen (erzeugt von tools/make_figs.py). after = Nummer des Informationsabschnitts (ab 0). */\n"
+for sid, liste in SCHAUBILDER.items():  # Schaubilder mit Kästen und Pfeilen (tools/schaubilder.py)
+    FIGS[sid] = FIGS.get(sid, []) + liste
+OUT.write_text("/* Zusätzliche Abbildungen (erzeugt von tools/make_figs.py). after = Nummer des Informationsabschnitts (ab 0), nach = Baustein im Abschnitt, hinter dem das Bild steht. */\n"
                "window.FIGS_COMMON = " + json.dumps({"schema": SCHEMA}, ensure_ascii=False) + ";\n"
                "window.FIGS = " + json.dumps(FIGS, ensure_ascii=False) + ";\n", encoding="utf-8")
 # Vorschau-Seite zum Prüfen
 prev = Path("/tmp/figs_preview.html")
-prev.write_text("<html><body style='background:#ddd'>" + "".join(f"<h3>{k}</h3><div style='background:#fff;width:920px'>{v[0]['svg']}</div>" for k, v in FIGS.items()) + "</body></html>", encoding="utf-8")
+prev.write_text("<html><body style='background:#ddd'>" + "".join(f"<h3>{k} {x['key']}</h3><div style='background:#fff;width:{780 if 'nach' in x else 920}px'>{x['svg']}</div>" for k, v in FIGS.items() for x in v) + "</body></html>", encoding="utf-8")
 print("Abbildungen:", sum(len(v) for v in FIGS.values()))

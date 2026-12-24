@@ -1652,10 +1652,15 @@
       sh._figs = true; sh.fig = sh.fig || {};
       F.forEach(function (f) {
         sh.fig[f.key] = f.svg;
-        if (sh.eigen) return; // neu geschriebene Lerneinheiten setzen ihre Abbildungen selbst ({ t: "fig", key })
+        if (sh.eigen && !f.nach) return; // neu geschriebene Lerneinheiten setzen ihre Abbildungen selbst ({ t: "fig", key })
         var sec = (sh.info || [])[Math.min(f.after || 0, (sh.info || []).length - 1)];
         if (!sec) return;
         var blk = { t: "fig", key: f.key, cap: f.cap };
+        if (f.nach) { // Schaubilder (tools/schaubilder.py): "code:2" = hinter dem zweiten Baustein dieser Art
+          var an = f.nach.split(":"), nr = +(an[1] || 1), pos = sec.blocks.length;
+          sec.blocks.some(function (b, i) { if ((b.t === "box" ? b.kind : b.t) === an[0] && --nr === 0) { pos = i + 1; return true; } return false; });
+          sec.blocks.splice(pos, 0, blk); return;
+        }
         if (f.pos === "start") sec.blocks.unshift(blk); else sec.blocks.push(blk);
       });
     }

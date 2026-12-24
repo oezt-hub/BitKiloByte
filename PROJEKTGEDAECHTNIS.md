@@ -314,3 +314,15 @@ Lieferung `stand-2026-12-21d/` (ersetzt `stand-2026-12-21c/`, dort war die Kennu
 - **Bewusst gelassen (Lehrkraft):** doppelter Rand der zusammengefassten Bausteine (Stapel-Darstellung `jb-multi`).
 - **Geprüft (21.12. abends):** ganze Erzeugungskette, alle 43 Pakete ohne Programmfehler (`smoke.js`, eigene Durchläufe mit allen Animationen, Vorhersagen und Vergleichen), Java-Tests 45/45, `jrun.js` gleich, Lehrerversion stichprobenartig in beiden Modi ohne Fehler. `pflicht.js` und `prefs.js` aus `pruefung/v13` setzen das frühere Einstellungen-Fenster voraus und laufen deshalb nicht mehr (anzupassen). Nicht prüfbar hier: Safari, echtes Einspielen in LOGINEO.
 - **Nachprüfung (21.12. spät):** `prefs.js`/`pflicht.js` an die offenen Schalter angepasst (alle Niveaus, 45/90 Min.), neues `links.js` (jeder Link auf eine Aufgabe findet sein Ziel, alle Pakete und Niveaus), `pruefung/aufgaben/run_solve.js` (Node-Fassung, löst alle Aufgaben über „Ausführen und prüfen“). Bekannte Grenzen des Lösers: Lückentexte, Sortieraufgaben, offene Aufgaben. Präsentationsaufgabe auf Experte in 12.1-E01 und E20 ist eine Basis-Aufgabe und daher dort nicht Pflicht (schon vorher so).
+
+## 16. Schaubilder mit Kästen und Pfeilen (24.12.2026) – was wo steckt
+
+Wunsch der Lehrkraft: Schaubilder wie auf ihrem Foto (Aufruf und Methodenkopf, farbige Kästen, Pfeile vom Argument zum Parameter) überall ergänzen, wo es sinnvoll ist. Nichts Vorhandenes entfernen.
+
+- **46 Schaubilder** in 34 Lerneinheiten: 28 in 12.1, 18 in 12.2. Sie stehen in der Information, direkt hinter dem Code, der Tabelle oder dem Text, den sie zeigen. 12.1-E19 behält sein vorhandenes Bild. Die Abnahmen haben keine.
+- **Dateien:** `tools/schaubild_stil.py` (Bausteine und Farben), `tools/schaubilder.py` (eine Funktion je Bild, `@schaubild(Lerneinheit, Abschnitt, Anker, Schlüssel, Bildunterschrift)`), `tools/make_figs.py` schreibt alles nach `src/data/figs.js`. **Nach jeder Änderung:** `python3 tools/make_figs.py`, dann `build.py`. Die übrige Erzeugungskette ist davon unabhängig.
+- **Anker:** `code:2` heißt „hinter dem zweiten Code-Baustein im Abschnitt“ (Art wie im Inhalt; bei Kästen `merke`, `achtung`, `tipp`). Eingehängt wird in `prepare` in `src/js/app.js` (Feld `nach`). Fehlt der Anker, landet das Bild am Ende des Abschnitts.
+- **Farben mit fester Bedeutung:** Orange = konkreter Wert, Argument; Blau = Bauplan, Parameter, Tabelle; Grün = Ergebnis, trifft zu; Rot = gesperrt, gibt es nicht; Grau = Nebensache.
+- **Werte** in den Bildern sind die Werte der Beispiele daneben. Ändert sich ein Beispiel, das Bild mit ändern.
+- **Befund:** Die älteren Schaubilder in `make_figs.py` (z. B. Normalformen-Treppe, GROUP BY, JOIN, ArrayList) wurden seit dem Umbau der Reihen nicht mehr angezeigt, weil neu geschriebene Lerneinheiten (`eigen`) nur Bilder zeigen, die sie selbst nennen. Sie zeigen außerdem das alte Szenario. Sie sind durch neue Bilder mit den heutigen Beispielen ersetzt und bleiben im Code.
+- **Prüfung:** `pruefung/schaubilder/bilder.js` (Überlappungen, Ränder, zwei Schriften) und `pruefung/schaubilder/pakete.js` (jedes Bild in jedem Paket an seiner Stelle, drei Einstellungen).
