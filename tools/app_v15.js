@@ -5,7 +5,7 @@
      – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
      – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
      – Überblick der Schülerversion: Problem und Person je Reihe, ein Bild nur bei der aktuellen Reihe.
-       Keine Häkchen: Ein Paket kennt in SCORM 1.2 nur seinen eigenen Stand. Die Kopie im Browser (localStorage) fehlt an einem anderen Rechner
+       Häkchen: alle Lerneinheiten vor der geöffneten (erledigtSolo). Was wirklich abgegeben ist, weiß nur Moodle: Ein Paket kennt in SCORM 1.2 nur seinen eigenen Stand
      Bild, Problem, Person und Fachbegriffe stehen in src/data/course.js im Feld „karte“ jeder Reihe.
      Eingesetzt mit tools/splice_v15.py (nicht direkt in app.js ändern). */
   function kurzId(id) { return id.split("-")[1]; }
@@ -42,7 +42,7 @@
     document.title = NAME + " – Wirtschaftsinformatik";
     var hier = hier15(), id = wahl15 || hier.id, da = id === hier.id, meta = sheetMeta(id), r = reiheOf(id).r, k = r.karte || {}, sc = (P && P.schritte[id]) || {};
     var lauf = r.blaetter.indexOf(hier.id) >= 0;
-    var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
+    var h = topbar([]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
     h += '<section class="s15-hero" id="s15-hero"><div class="s15-hb"><img src="' + bild15("IMG-" + id + "-01", k.bild) + '" alt=""></div><div class="s15-ht"><div>';
     h += '<p class="s15-k">' + (da ? "📍 " + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") : "Ausgewählt: " + esc(rLong(r) + " · " + kurzId(id))) + "</p>";
@@ -109,16 +109,17 @@
   /* ---------- Überblick der Schülerversion ---------- */
   ACT.ueberblick = function () {
     var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
-    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt. Erledigte Lerneinheiten erkennen Sie in Moodle auf der Kursseite.</p>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt. <b class="ueb-ok">✓</b> heißt: Diese Lerneinheit war schon dran. Ob Sie Ihr Exit-Ticket abgegeben haben, sehen Sie in Moodle auf der Kursseite.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<h3 class="ueb-hj">' + esc(hj.titel) + '</h3><div class="ueb-grid ueb15">';
       hj.reihen.forEach(function (r) {
         var ls = DK.haupt[r.id] || {}, k = r.karte || {}, hier = r.blaetter.indexOf(cur) >= 0;
-        h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : "") + "</div>";
+        var regel = r.blaetter.filter(function (b) { return r.optional || sheetMeta(b).ds !== "Reserve"; }), fertig = regel.length && regel.every(erledigtSolo);
+        h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : fertig ? ' <span class="ueb-fertig">✓ erledigt</span>' : "") + "</div>";
         if (hier) h += '<img class="ueb-img" src="img/reihen/' + r.id + '.webp" alt="" width="440" height="248">';
         h += '<div class="ueb-rt">' + esc(reiheTitel15(r)) + '</div><div class="ueb-pb">' + esc(k.problem) + '</div><div class="ueb-wer">' + esc(k.wer) + "</div>";
         if (ls.produkt) h += '<div class="ueb-prod">🏁 ' + esc(ls.produkt) + "</div>";
-        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + reserve15(b) + "</li>"; }).join("") + "</ol></div>";
+        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : erledigtSolo(b) ? ' class="ok"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + (erledigtSolo(b) ? ' <b class="ueb-ok" title="erledigt" role="img" aria-label="erledigt">✓</b>' : "") + reserve15(b) + "</li>"; }).join("") + "</ol></div>";
       });
       h += "</div>";
     });
