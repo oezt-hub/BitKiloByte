@@ -741,7 +741,11 @@ window.DIDAKTIK = {
     "Die Klasse Rechnung ist der Bauplan mit den Attributen nummer, kunde, netto und bezahlt. Jede einzelne Rechnung ist ein Objekt nach diesem Bauplan.",
     "Eine Klasse modelliert die gemeinsame Struktur (Attribute) und das Verhalten (Methoden) gleichartiger Objekte; das UML-Klassendiagramm dokumentiert sie implementierungsunabhängig."
    ],
-   "praes": "A3",
+   "praes": {
+    "1": "A3",
+    "2": "A3",
+    "3": "A7"
+   },
    "material": [
     {
      "typ": "beleg",
@@ -3502,7 +3506,11 @@ window.DIDAKTIK = {
     "JOptionPane bietet Eingabe-, Auswahl- und Meldungsfenster. Eingaben kommen als Text (oder null) zurück und müssen umgewandelt und geprüft werden.",
     "Dialoge liefern String-Werte bzw. null; Konvertierung und Ausnahmebehandlung bleiben erforderlich."
    ],
-   "praes": "A3",
+   "praes": {
+    "1": "A3",
+    "2": "A3",
+    "3": "A4"
+   },
    "material": [
     {
      "typ": "notiz",

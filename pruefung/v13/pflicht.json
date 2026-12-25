@@ -12,7 +12,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -40,7 +68,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -65,7 +121,17 @@
     "4",
     "5"
    ],
-   "kern": "optional (A3)",
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A7"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
    "fehler": ""
   },
   "X90": {
@@ -79,12 +145,38 @@
     "5",
     "6"
    ],
-   "kern": "optional (A3)",
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A4",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
    "fehler": ""
   }
  },
  "12.1-E02": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -114,7 +206,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A4",
     "A5"
@@ -144,7 +266,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A5",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A5",
     "A8"
@@ -173,10 +325,38 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E03": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -206,7 +386,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A1",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A1",
     "A6"
@@ -236,6 +444,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A6",
@@ -248,7 +472,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A4",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A4",
     "A6",
@@ -278,7 +528,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -306,6 +586,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A5"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -324,7 +614,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A5"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A5"
    ],
@@ -349,10 +665,36 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A5",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E05": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -382,7 +724,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -410,7 +778,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -435,10 +829,38 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A5",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E07": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A4"
@@ -468,7 +890,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -494,6 +942,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A6"
@@ -504,7 +968,31 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A6",
     "A7",
@@ -534,7 +1022,39 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -562,6 +1082,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -580,7 +1110,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -605,10 +1161,36 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E09": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A4"
@@ -638,7 +1220,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -666,7 +1276,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -691,10 +1327,36 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E10": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -722,7 +1384,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -748,6 +1436,20 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A6"
@@ -758,7 +1460,31 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A6",
     "A7",
@@ -786,6 +1512,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -804,7 +1542,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -830,7 +1594,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -852,6 +1642,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -870,81 +1674,7 @@
    "kern": "Pflicht",
    "fehler": ""
   },
-  "B90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S45": {
-   "pflicht": [
-    "A6"
-   ],
-   "nr": [
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X45": {
-   "pflicht": [
-    "A6"
-   ],
-   "nr": [
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X90": {
-   "pflicht": [
-    "A4",
-    "A6",
-    "A7",
-    "A8"
-   ],
-   "nr": [
-    "4",
-    "5",
-    "6",
-    "7"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  }
- },
- "12.1-E12b": {
-  "B45": {
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -974,7 +1704,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -1002,7 +1758,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -1027,10 +1809,200 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  }
+ },
+ "12.1-E12b": {
+  "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90": {
+   "pflicht": [
+    "A4",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E13": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -1058,6 +2030,20 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
    "pflicht": [
     "A1",
@@ -1070,7 +2056,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
    "pflicht": [
     "A1",
     "A4",
@@ -1096,6 +2108,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
    "pflicht": [
     "A4",
@@ -1111,10 +2133,36 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E14": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A2"
@@ -1142,6 +2190,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
    "pflicht": [
     "A3",
@@ -1154,7 +2218,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -1182,7 +2274,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -1210,7 +2328,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -1238,6 +2384,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -1256,6 +2412,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A6"
@@ -1266,7 +2438,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A4",
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A4",
     "A6",
@@ -1296,6 +2494,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -1314,6 +2524,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
    "pflicht": [
     "A1",
@@ -1321,6 +2547,16 @@
    ],
    "nr": [
     "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
     "4"
    ],
    "kern": "Pflicht",
@@ -1344,7 +2580,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -1366,6 +2628,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1384,6 +2660,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -1400,7 +2688,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A1",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A1",
     "A6"
@@ -1428,7 +2742,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -1450,6 +2790,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1468,7 +2822,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -1496,6 +2878,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -1514,7 +2906,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -1536,6 +2954,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1554,7 +2986,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -1582,7 +3042,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
    "pflicht": [
     "A1",
     "A4",
@@ -1608,6 +3094,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
    "pflicht": [
     "A4",
@@ -1620,6 +3116,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1638,6 +3148,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -1654,7 +3176,31 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3"
+   ],
+   "nr": [
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3"
    ],
@@ -1680,6 +3226,22 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A4",
@@ -1689,7 +3251,19 @@
     "4",
     "5"
    ],
-   "kern": "optional (A3)",
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A4",
+    "A7"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
    "fehler": ""
   },
   "X90": {
@@ -1705,7 +3279,23 @@
     "6",
     "7"
    ],
-   "kern": "optional (A3)",
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
    "fehler": ""
   }
  },
@@ -1720,6 +3310,18 @@
     "1",
     "2",
     "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1742,7 +3344,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A6"
    ],
@@ -1768,7 +3398,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A6"
    ],
@@ -1793,10 +3449,36 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A6",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.1-E22": {
   "B45": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
    "pflicht": [
     "A1",
     "A3"
@@ -1826,7 +3508,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A5"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A5"
    ],
@@ -1854,7 +3562,33 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A5"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A5"
    ],
@@ -1876,6 +3610,20 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A5",
+    "A7",
+    "A8"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -1896,7 +3644,39 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -1926,6 +3706,16 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A6"
+   ],
+   "nr": [
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -1936,6 +3726,22 @@
    ],
    "nr": [
     "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
     "3",
     "4",
     "5",
@@ -1956,7 +3762,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A4",
+    "A7"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A4",
     "A5",
@@ -1988,83 +3822,7 @@
    "kern": "Pflicht",
    "fehler": ""
   },
-  "B90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S45": {
-   "pflicht": [
-    "A4",
-    "A5"
-   ],
-   "nr": [
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X45": {
-   "pflicht": [
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X90": {
-   "pflicht": [
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  }
- },
- "12.2-E03": {
-  "B45": {
+  "B45k": {
    "pflicht": [
     "A1",
     "A2",
@@ -2096,7 +3854,215 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45": {
+   "pflicht": [
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  }
+ },
+ "12.2-E03": {
+  "B45": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45": {
+   "pflicht": [
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A4"
@@ -2126,6 +4092,24 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A3",
@@ -2138,7 +4122,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A3",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -2170,7 +4182,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -2200,7 +4242,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A1",
+    "A3"
+   ],
+   "nr": [
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
    "pflicht": [
     "A1",
     "A2",
@@ -2230,7 +4302,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -2262,279 +4362,7 @@
    "kern": "Pflicht",
    "fehler": ""
   },
-  "B90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S45": {
-   "pflicht": [
-    "A3",
-    "A4"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X45": {
-   "pflicht": [
-    "A3",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X90": {
-   "pflicht": [
-    "A3",
-    "A4",
-    "A5",
-    "A6",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  }
- },
- "12.2-E07": {
-  "B45": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "B90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S45": {
-   "pflicht": [
-    "A4",
-    "A6"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S90": {
-   "pflicht": [
-    "A3",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X45": {
-   "pflicht": [
-    "A5",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X90": {
-   "pflicht": [
-    "A3",
-    "A4",
-    "A6",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  }
- },
- "12.2-E08": {
-  "B45": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A5"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "B90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S45": {
-   "pflicht": [
-    "A3",
-    "A5"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "S90": {
-   "pflicht": [
-    "A1",
-    "A2",
-    "A3",
-    "A4",
-    "A5",
-    "A6"
-   ],
-   "nr": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X45": {
-   "pflicht": [
-    "A5",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  },
-  "X90": {
-   "pflicht": [
-    "A3",
-    "A4",
-    "A5",
-    "A6",
-    "A7"
-   ],
-   "nr": [
-    "3",
-    "4",
-    "5",
-    "6",
-    "7"
-   ],
-   "kern": "Pflicht",
-   "fehler": ""
-  }
- },
- "12.2-E09": {
-  "B45": {
+  "B45k": {
    "pflicht": [
     "A1",
     "A2",
@@ -2568,7 +4396,399 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  }
+ },
+ "12.2-E07": {
+  "B45": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45": {
+   "pflicht": [
+    "A4",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A4",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45": {
+   "pflicht": [
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  }
+ },
+ "12.2-E08": {
+  "B45": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A5"
@@ -2600,6 +4820,212 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45": {
+   "pflicht": [
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
+   "pflicht": [
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  }
+ },
+ "12.2-E09": {
+  "B45": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A3",
@@ -2612,7 +5038,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -2646,6 +5102,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -2666,7 +5134,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3",
+    "A4"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A4"
@@ -2698,7 +5196,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A3",
     "A7"
@@ -2727,6 +5255,22 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.2-E11": {
@@ -2744,6 +5288,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -2751,6 +5307,24 @@
     "A3",
     "A4",
     "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6"
    ],
    "nr": [
     "1",
@@ -2774,6 +5348,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S45k": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S90": {
    "pflicht": [
     "A1",
@@ -2792,7 +5378,35 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A3",
     "A7"
@@ -2821,6 +5435,22 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.2-E12": {
@@ -2834,6 +5464,18 @@
     "1",
     "2",
     "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -2858,7 +5500,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A6"
@@ -2890,6 +5562,24 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
    "pflicht": [
     "A3",
@@ -2902,7 +5592,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "X45k": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X90": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
    "pflicht": [
     "A3",
     "A4",
@@ -2936,6 +5656,18 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "B90": {
    "pflicht": [
     "A1",
@@ -2956,7 +5688,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3",
+    "A5"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A5"
@@ -2988,7 +5750,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A3",
     "A7"
@@ -3017,6 +5809,22 @@
    ],
    "kern": "Pflicht",
    "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
   }
  },
  "12.2-E14": {
@@ -3030,6 +5838,18 @@
     "1",
     "2",
     "3"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "B45k": {
+   "pflicht": [
+    "A1",
+    "A2"
+   ],
+   "nr": [
+    "1",
+    "2"
    ],
    "kern": "Pflicht",
    "fehler": ""
@@ -3054,7 +5874,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "B90k": {
+   "pflicht": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+   ],
+   "nr": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "S45": {
+   "pflicht": [
+    "A3",
+    "A6"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "S45k": {
    "pflicht": [
     "A3",
     "A6"
@@ -3086,7 +5936,37 @@
    "kern": "Pflicht",
    "fehler": ""
   },
+  "S90k": {
+   "pflicht": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+   ],
+   "nr": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
   "X45": {
+   "pflicht": [
+    "A3",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X45k": {
    "pflicht": [
     "A3",
     "A7"
@@ -3112,6 +5992,22 @@
     "5",
     "6",
     "7"
+   ],
+   "kern": "Pflicht",
+   "fehler": ""
+  },
+  "X90k": {
+   "pflicht": [
+    "A3",
+    "A4",
+    "A5",
+    "A7"
+   ],
+   "nr": [
+    "3",
+    "4",
+    "5",
+    "6"
    ],
    "kern": "Pflicht",
    "fehler": ""
