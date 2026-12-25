@@ -120,6 +120,7 @@ def copy_common(dst, img_ids=None, downloads=None):
     if img_ids is None:
         shutil.copytree(SRC / "img" / "doc", dst / "img" / "doc")
     else:  # Lernpaket für ein Blatt: nur die Bilder aus den Word-Vorlagen, die dieses Blatt wirklich zeigt
+        shutil.copytree(SRC / "img" / "reihen", dst / "img" / "reihen")  # kleine Bilder je Reihe für den Überblick
         (dst / "img" / "doc").mkdir()
         for f in sorted((SRC / "img" / "doc").glob("*")):
             if any(f"img/doc/{f.name}" in t for t in img_ids.get("_texte", [])):

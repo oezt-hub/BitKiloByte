@@ -303,7 +303,7 @@
     var B = window.BB, app = B.app, esc = B.esc;
     document.title = "Klausur generieren – ByteBach";
     if (q && q.get("b")) { st.sel = {}; q.get("b").split(",").forEach(function (s) { st.sel[s] = 1; }); }
-    var h = B.topbar([["Karte", "#karte"], ["Klausur generieren", "#klausur"]]) + '<main><div class="page-head"><h1>Klausur generieren</h1>' + B.pid("KLAUSUR") + "</div>";
+    var h = B.topbar([["Start", "#karte"], ["Klausur generieren", "#klausur"]]) + '<main><div class="page-head"><h1>Klausur generieren</h1>' + B.pid("KLAUSUR") + "</div>";
     if (!B.teacher()) { app.innerHTML = h + '<section class="block"><p>Der Klausurgenerator steht im Lehrkraft-Modus zur Verfügung (⚙️ Einstellungen).</p></section></main>'; B.headerHeight(); return; }
     h += '<p class="lead">Kreuzen Sie die Blätter an, die die Klausur abdecken soll. Der Generator stellt daraus eine Klausur über ' + DAUER + " Minuten und " + PUNKTE + " Punkte zusammen: alle drei Anforderungsbereiche (Ziel: AFB I 30 %, II 45 %, III 25 %), verschiedene Aufgabenarten, lösbar mit Stift und Papier. Sie erhalten die Klausur und die Musterlösung mit Erwartungshorizont und Notenschlüssel als Word-Dateien im Aufbau Ihrer Vorlage.</p>";
     h += '<section class="block"><div class="block-head"><h2>1. Angaben</h2></div><div class="kl-form"><label>Klausur Nr. <input type="number" min="1" max="9" id="klNr" value="' + st.nr + '"></label><label>Kurs <b>' + esc(B.kurs()) + '</b></label><label>Prüfungszeit <b>' + DAUER + ' Minuten</b></label><label>Punkte <b>' + PUNKTE + "</b></label></div></section>";

@@ -155,7 +155,7 @@
     if (!(CFG.mode === "scorm" && CFG.sheet)) {
       if (P) h += '<button class="iconbtn" data-act="plan" title="Reihenplan öffnen">🧭 <span class="hide-sm">Plan</span></button>';
       if (MS) h += '<a class="iconbtn" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
-      h += '<a class="iconbtn" href="#karte" title="Zur Übersichtskarte">🗺️ <span class="hide-sm">Karte</span></a>';
+      h += '<a class="iconbtn" href="#karte" title="Zur Startseite">🏠 <span class="hide-sm">Start</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
@@ -188,10 +188,10 @@
   /* ==========================================================
      Karte im Stil eines Klassendiagramms
      ========================================================== */
-  function renderMap() {
+  function renderMapUml() { // bisherige Startseite, seit Version 15 unter #karte-uml
     document.title = NAME + " – Wirtschaftsinformatik";
     var all = allSheets(), built = all.filter(isBuilt), sitzt = built.filter(function (id) { return SB(id).st === "sitzt"; });
-    var h = topbar([["Karte", "#karte"]]) + "<main>";
+    var h = topbar([["Start", "#karte"]]) + "<main>";
     var here = P ? hereSheets() : { ids: [] };
     h += '<div class="map-intro"><div><div class="page-head"><h1><span class="bb">' + esc(NAME) + "</span> Lernlandkarte</h1>" + pid("KARTE") + "</div>";
     h += '<p class="lead">' + esc(C.untertitel) + ". " + esc(C.kontext) + " Jede Reihe ist eine Klasse, jede Doppelstunde eine Methode. Ein Klick auf eine Methode öffnet die Lerneinheit.</p>";
@@ -223,6 +223,12 @@
     h += '<div class="legend"><span class="lg"><svg viewBox="0 0 46 16"><line x1="2" y1="8" x2="43" y2="8" stroke="#2b3240" stroke-width="2"/><polyline points="33,2 43,8 33,14" fill="none" stroke="#2b3240" stroke-width="2"/></svg> Lernweg: danach geht es hier weiter</span>';
     h += '<span class="lg"><b class="mono">+ M08</b> Doppelstunde</span><span class="lg"><span class="mono">«interface»</span> begleitet das ganze Halbjahr</span></div>';
 
+    h += mapTools(built, here) + "</main>";
+    app.innerHTML = h;
+    requestAnimationFrame(drawWires);
+  }
+  function mapTools(built, here) { // Werkzeug-Kacheln und Fußzeile der Startseite
+    var h = "";
     h += '<h2 style="margin-top:34px">Werkzeuge</h2><div class="tiles">';
     var first = built[0];
     if (here.ids.length) h += '<a class="tile" href="#' + here.ids[0] + '"><b>📍 Diese Woche</b><span>' + esc(here.ids[0].split("-")[1] + " " + sheetMeta(here.ids[0]).titel) + "</span></a>";
@@ -236,9 +242,7 @@
     if (teacher()) h += '<a class="tile" href="#bilder"><b>🖼️ Bildaufträge</b><span>Prompts für Illustrationen mit Bild-ID</span></a>';
     h += '<a class="tile" href="#einstellungen"><b>⚙️ Einstellungen</b><span>Lehrkraft-Modus, Lernstand sichern, QR-Adresse</span></a></div>';
     h += '<div class="schoolfoot"><img src="img/schullogo.png" alt="Berufskolleg Bachstraße"><span>' + esc(NAME) + " · Wirtschaftsinformatik am Berufskolleg Bachstraße · Schuljahr " + esc(P ? P.schuljahr : "") + "</span></div>";
-    h += "</main>";
-    app.innerHTML = h;
-    requestAnimationFrame(drawWires);
+    return h;
   }
   function nextOpen() { var b = allSheets().filter(isBuilt); for (var i = 0; i < b.length; i++) if (SB(b[i]).st !== "sitzt") return b[i]; return b[0]; }
 
@@ -285,7 +289,7 @@
      Lerneinheit (eine Doppelstunde)
      ========================================================== */
   function crumbsFor(id) {
-    var ro = reiheOf(id), c = [["Karte", "#karte"]];
+    var ro = reiheOf(id), c = [["Start", "#karte"]];
     if (ro) { c.push([ro.h.id, "#karte"]); c.push([/^Wenn Zeit bleibt/.test(ro.r.titel) ? ro.r.titel : rLong(ro.r) + ": " + ro.r.titel, "#karte"]); } // Z-Reihen: „Wenn Zeit bleibt“ nicht doppelt
     c.push([id.split("-")[1] + " " + sheetMeta(id).titel, "#" + id]);
     if (CFG.mode === "scorm" && CFG.sheet) return [[sheetMeta(id).titel, "#" + id]];
@@ -335,7 +339,7 @@
     h += "<p>Die interaktive Fassung entsteht gerade. Die Lerneinheit können Sie schon jetzt als Word-Datei herunterladen.</p>";
     if (dl(id)) h += '<p><a class="btn primary" href="' + dl(id) + '" download>⬇ Lerneinheit ' + esc(id) + " herunterladen (Word)</a></p>";
     if (ro) h += "<p>Es gehört zur <b>Reihe " + esc(ro.r.nr) + ": " + esc(ro.r.titel) + "</b> im Halbjahr " + esc(ro.h.id) + ".</p>";
-    h += '<p><a class="btn" href="#karte">🗺️ Zur Karte</a></p></section>' + pager(id) + "</main>";
+    h += '<p><a class="btn" href="#karte">🏠 Zur Startseite</a></p></section>' + pager(id) + "</main>";
     app.innerHTML = h; afterRender(null); window.scrollTo(0, 0);
   }
 
@@ -1396,7 +1400,7 @@
     if (!pre.length) pre = (S.gen && S.gen.ids && S.gen.ids.length) ? S.gen.ids : built.slice(0, 1);
     if (q.get("b") && (!S.gen || JSON.stringify(S.gen.ids) !== JSON.stringify(pre))) S.genOut = false;
     var st = S.gen || { min: 45, v: "A", seed: 1, titel: "Schriftliche Lernerfolgsüberprüfung" };
-    var h = topbar([["Karte", "#karte"], ["Überprüfung erstellen", "#test"]]) + "<main>";
+    var h = topbar([["Start", "#karte"], ["Überprüfung erstellen", "#test"]]) + "<main>";
     h += '<div class="page-head"><h1>Überprüfung erstellen</h1>' + pid("TEST") + "</div>";
     h += '<p class="lead no-print">Wählen Sie die Lerneinheiten und die Dauer. Die Aufgaben werden nach den Anforderungsbereichen I bis III gemischt (etwa 30 / 45 / 25 %), mit Punkten, Erwartungshorizont und Notenschlüssel wie im Abitur.</p>';
     if (!built.length) { app.innerHTML = h + "<p>Noch keine Aufgabenpools vorhanden.</p></main>"; return; }
@@ -1924,9 +1928,9 @@
   function scormLab() { return !!(MS && CFG.mode === "scorm" && CFG.sheet && CFG.sheet.indexOf("12.2-") === 0); }
   function renderSqlLab() {
     document.title = "SQL-Labor – " + NAME;
-    if (!MS) { app.innerHTML = topbar([["Karte", "#karte"], ["SQL-Labor", "#sql"]]) + "<main><p>Das SQL-Modul ist nicht geladen.</p></main>"; return; }
+    if (!MS) { app.innerHTML = topbar([["Start", "#karte"], ["SQL-Labor", "#sql"]]) + "<main><p>Das SQL-Modul ist nicht geladen.</p></main>"; return; }
     var db = labDb(), lk = LAB_K, info = LAB_DBINFO[lk] || LAB_DBINFO[""], bsp = LAB_BSPS[lk] || LAB_BSP, last = (S.lab && S.lab.k === lk && S.lab.code) || info.first;
-    var h = topbar(scormLab() ? [[CFG.sheet, "#" + CFG.sheet], ["SQL-Labor", "#sql"]] : [["Karte", "#karte"], ["SQL-Labor", "#sql"]]) + "<main>";
+    var h = topbar(scormLab() ? [[CFG.sheet, "#" + CFG.sheet], ["SQL-Labor", "#sql"]] : [["Start", "#karte"], ["SQL-Labor", "#sql"]]) + "<main>";
     h += '<div class="page-head"><h1>SQL-Labor: ' + esc(info.t) + "</h1>" + pid("SQL") + "</div>";
     var ks = labKeys();
     if (ks.length > 1) h += '<p class="no-print"><label class="tier-note" for="labdb">Datenbank: </label><select class="ans" id="labdb" style="width:auto;max-width:100%">' + ks.map(function (k) { return '<option value="' + esc(k) + '"' + (k === lk ? " selected" : "") + ">" + esc(LAB_DBINFO[k].n) + "</option>"; }).join("") + "</select></p>";
@@ -2400,7 +2404,7 @@
   function renderImages() {
     document.title = "Bildaufträge";
     var list = allPrompts();
-    var h = topbar([["Karte", "#karte"], ["Bildaufträge", "#bilder"]]) + "<main><div class=\"page-head\"><h1>Bildaufträge</h1>" + pid("BILDER") + "</div>";
+    var h = topbar([["Start", "#karte"], ["Bildaufträge", "#bilder"]]) + "<main><div class=\"page-head\"><h1>Bildaufträge</h1>" + pid("BILDER") + "</div>";
     h += '<p class="lead">Jeder Prompt hat eine feste Bild-ID. Lassen Sie das Bild von einer Bild-KI erzeugen und speichern Sie es unter genau diesem Namen im Ordner <code>img/</code>, zum Beispiel <code>img/IMG-12.1-E08-01.png</code>. Die Plattform setzt es dann automatisch an die richtige Stelle. Erlaubt sind .png, .jpg und .webp.</p>';
     h += '<div class="actions"><a class="btn primary" href="downloads/Bildauftraege.docx" download>⬇ Liste als Word-Datei</a><button class="btn" data-act="copyallprompts">Alle Prompts kopieren</button></div>';
     h += '<div class="box tipp"><span class="bt">So kommen die Bilder in die Plattform</span><ol><li>Liste herunterladen und die Prompts in einem Bildwerkzeug Ihrer Wahl verwenden.</li><li>Jedes Bild unter seiner ID speichern, zum Beispiel <code>IMG-12.2-E09-01.png</code>.</li><li>Die Bilder mit ihren IDs zurückgeben (an Claude oder direkt in den Ordner <code>img/</code> hochladen). Die Plattform setzt sie automatisch an die richtige Stelle.</li></ol></div>';
@@ -2417,7 +2421,7 @@
   function renderDownloads() {
     document.title = "Lerneinheiten";
     var L = window.DOWNLOADS || {};
-    var h = topbar([["Karte", "#karte"], ["Lerneinheiten", "#downloads"]]) + '<main><div class="page-head"><h1>Lerneinheiten zum Herunterladen</h1>' + pid("DOWNLOADS") + "</div>";
+    var h = topbar([["Start", "#karte"], ["Lerneinheiten", "#downloads"]]) + '<main><div class="page-head"><h1>Lerneinheiten zum Herunterladen</h1>' + pid("DOWNLOADS") + "</div>";
     h += '<p class="lead">Jede Lerneinheit als Word-Datei, genau wie in der gedruckten Mappe. Die interaktive Fassung auf dieser Seite weicht an manchen Stellen ab, zum Beispiel durch zusätzliche Tipps und den Kurztest.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<section class="block"><div class="block-head"><h2>' + esc(hj.titel) + "</h2></div>";
@@ -2435,14 +2439,14 @@
   }
   function renderGlossary() {
     document.title = "Glossar";
-    var h = topbar([["Karte", "#karte"], ["Glossar", "#glossar"]]) + '<main><div class="page-head"><h1>Glossar</h1>' + pid("GLOSSAR") + "</div><section class=\"block\"><dl class=\"wortspeicher\" style=\"font-size:17px\">";
+    var h = topbar([["Start", "#karte"], ["Glossar", "#glossar"]]) + '<main><div class="page-head"><h1>Glossar</h1>' + pid("GLOSSAR") + "</div><section class=\"block\"><dl class=\"wortspeicher\" style=\"font-size:17px\">";
     Object.keys(C.glossar).sort(function (a, b) { return a.localeCompare(b, "de"); }).forEach(function (k) { h += "<dt>" + esc(k) + "</dt><dd>" + esc(C.glossar[k]) + "</dd>"; });
     app.innerHTML = h + "</dl></section></main>";
   }
 
   function renderSettings() {
     document.title = "Einstellungen";
-    var h = topbar([["Karte", "#karte"], ["Einstellungen", "#einstellungen"]]) + '<main><div class="page-head"><h1>Einstellungen</h1>' + pid("EINSTELLUNGEN") + "</div>";
+    var h = topbar([["Start", "#karte"], ["Einstellungen", "#einstellungen"]]) + '<main><div class="page-head"><h1>Einstellungen</h1>' + pid("EINSTELLUNGEN") + "</div>";
     if (CFG.lehrkraft) {
       h += '<section class="block"><div class="block-head"><h2>Lehrkraft-Modus</h2></div><p>Zeigt Planung, Ablauf, QA-Check, Lösungen, Anforderungsbereiche und Bildaufträge.' + (CFG.mode === "github" ? " <b>Hinweis:</b> In der GitHub-Version kann jede Person mit dem Link diesen Modus einschalten. Für Klassenarbeiten nutzen Sie bitte die Moodle-Fassung oder drucken die Überprüfung vorher aus." : "") + "</p>";
       h += '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="setT"' + (S.p.t ? " checked" : "") + "> Lehrkraft-Modus einschalten</label></section>";
@@ -2618,7 +2622,7 @@
       : '<a class="iconbtn" href="#sql" title="SQL-Labor: die Datenbank dieser Reihe im Browser ausprobieren">🗄️ <span class="hide-sm">SQL-Labor</span></a>';
     if (!solo) {
       if (MS) h += '<a class="iconbtn hide-xs" href="#sql" title="SQL-Labor: Datenbanken im Browser ausprobieren">🗄️ <span class="hide-sm">SQL</span></a>';
-      if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Lernlandkarte">🗺️ <span class="hide-sm">Karte</span></a>';
+      if (!id) h += '<a class="iconbtn hide-xs" href="#karte" title="Zur Startseite">🏠 <span class="hide-sm">Start</span></a>';
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
@@ -2637,7 +2641,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '">' + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Startseite: aktuelle Lerneinheit und alle Aufträge des Schuljahres">🏠 <span>Startseite</span></a>') + planButton(id) + "</span>" + seg("n", NIV, "Niveau") + seg("s", SPR, "Sprache") + seg("u", UMF, "Umfang") + seg("d", DUR, "Dauer", [90, 45]);
     if (teacher()) h += clockHtml(id);
     return h + "</div>";
   }
@@ -3253,7 +3257,7 @@
   /* ---------- Die Beispielfirma ---------- */
   function renderWheresoft() {
     document.title = "wheresoft GmbH – " + NAME;
-    var h = topbar([["Karte", "#karte"], ["wheresoft GmbH", "#wheresoft"]]) + '<main><div class="page-head"><h1>Die wheresoft GmbH</h1>' + pid("WHERESOFT") + "</div>";
+    var h = topbar([["Start", "#karte"], ["wheresoft GmbH", "#wheresoft"]]) + '<main><div class="page-head"><h1>Die wheresoft GmbH</h1>' + pid("WHERESOFT") + "</div>";
     h += '<section class="block ws-page"><img src="img/wheresoft-logo.png" alt="Logo der wheresoft GmbH" width="160" height="160"><div><p class="lead">Die wheresoft GmbH ist ein kleines Softwarehaus. Sie verkauft Software, Kassensysteme und Schulungen und entwickelt eigene Programme. Sie arbeiten im Entwicklungsteam mit: Jede Reihe ist ein Auftrag einer Abteilung, jede Stunde löst ein Teilproblem.</p><p class="tier-note">Die Firma und alle Daten sind erfunden.</p></div></section>';
     C.halbjahre.forEach(function (hj) {
       h += '<section class="block"><div class="block-head"><h2>' + esc(hj.titel || hj.id) + "</h2></div>";
@@ -4225,7 +4229,7 @@
   function renderWiederholen(q) {
     document.title = "Wiederholen";
     var nurOffen = q && q.get("f") === "offen", rSel = q && q.get("r");
-    var h = topbar([["Karte", "#karte"], ["Wiederholen", "#wiederholen"]]) + '<main><div class="page-head"><h1>🔁 Wiederholen</h1>' + pid("WIEDERHOLEN") + "</div>";
+    var h = topbar([["Start", "#karte"], ["Wiederholen", "#wiederholen"]]) + '<main><div class="page-head"><h1>🔁 Wiederholen</h1>' + pid("WIEDERHOLEN") + "</div>";
     h += '<p class="lead">Das Wichtigste aus allen Doppelstunden, nach Themen geordnet – ohne Gesamthandlung: Kernsatz, Merkkästen, Fachbegriffe und der Code des Tages zum Erklären. Gut zur Vorbereitung auf Klausuren und auf das Abitur.</p>';
     h += '<div class="fold-bar no-print"><a class="btn small' + (nurOffen ? "" : " primary") + '" href="#wiederholen' + (rSel ? "?r=" + esc(rSel) : "") + '">Alle Themen</a><a class="btn small' + (nurOffen ? " primary" : "") + '" href="#wiederholen?f=offen' + (rSel ? "&r=" + esc(rSel) : "") + '">Nur, was noch nicht sitzt</a>' +
       (rSel ? '<a class="btn small" href="#wiederholen' + (nurOffen ? "?f=offen" : "") + '">alle Reihen zeigen</a>' : "") + '<button class="btn small" data-act="foldall" data-v="1">alle öffnen</button><button class="btn small" data-act="foldall" data-v="0">alle schließen</button><button class="btn small" onclick="window.print()">🖨 Drucken</button></div>';
@@ -4260,7 +4264,7 @@
         return '<button data-act="pref" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S.p[key] === v) + '"' + (tips ? ' title="' + tips[i] + '"' : "") + ">" + labels[v] + "</button>"; }).join("") + "</span></span>";
     }
     var DUR = {}; DUR[90] = "90 Min."; DUR[45] = "45 Min.";
-    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Lernlandkarte: alle Reihen und Lerneinheiten des Schuljahres">🗺️ <span>Zur Karte</span></a>') + planButton(id) + "</span>" +
+    var h = '<div class="controls no-print"><span class="navgrp">' + (soloMode() ? '<button class="planbtn kartebtn" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span>Überblick</span></button>' : '<a class="planbtn kartebtn" href="#karte" title="Zur Startseite: aktuelle Lerneinheit und alle Aufträge des Schuljahres">🏠 <span>Startseite</span></a>') + planButton(id) + "</span>" +
       seg("n", NIV, "Niveau", null, ["Pflichtaufgaben auf Basis-Niveau", "Pflichtaufgaben auf Standard-Niveau", "Pflichtaufgaben auf Experten-Niveau"]) +
       seg("s", SPR, "Sprache", [1, 2], ["Vereinfacht: kurze Sätze, einfache Wörter, Fachbegriffe erklärt, Hilfen zur Sprache", "Standard: Fachsprache, so wie sie nötig ist"]) +
       seg("u", UMF, "Umfang", [1, 2], ["Weniger Pflichtaufgaben; in der Information nur das Wichtigste, der Rest zum Aufklappen", "Normaler Umfang. „Mehr üben“ steht immer bei den Bonusaufgaben."]) +
@@ -6971,7 +6975,7 @@
   function renderBluej() {
     var B = window.BLUEJ, solo = CFG.mode === "scorm" && CFG.sheet === "bluej", lsg = CFG.loesungen !== false;
     document.title = "BlueJ-Ecke";
-    var h = topbar(solo ? [["BlueJ-Ecke", "#bluej"]] : [["Karte", "#karte"], ["BlueJ-Ecke", "#bluej"]]) + '<main class="bluej-ecke"><div class="page-head"><h1>☕ BlueJ-Ecke</h1></div>';
+    var h = topbar(solo ? [["BlueJ-Ecke", "#bluej"]] : [["Start", "#karte"], ["BlueJ-Ecke", "#bluej"]]) + '<main class="bluej-ecke"><div class="page-head"><h1>☕ BlueJ-Ecke</h1></div>';
     h += '<section class="block bj-intro"><p>ByteBach übersetzt, prüft und startet alle Programme aus 12.1 selbst. <b>BlueJ brauchen Sie dafür nicht.</b> Wer die Aufgaben zusätzlich in BlueJ lösen möchte, findet hier alles dafür: wie Code aus ByteBach nach BlueJ kommt, die wichtigsten Handgriffe in BlueJ, für jede Lerneinheit die Code-Aufgaben mit Testfällen' + (lsg ? " und den fertigen Code zum Vergleichen" : "") + ".</p></section>";
     h += '<details class="bj-sec" open><summary>Von ByteBach nach BlueJ</summary><div class="bj-body">' + bjSteps(B.vonByteBach);
     h += '<div class="tbl"><table class="bj-tab"><tr><th>In ByteBach</th><th>In BlueJ</th></tr>' + B.vergleich.map(function (r) { return "<tr><td>" + fmt(r[0]) + "</td><td>" + fmt(r[1]) + "</td></tr>"; }).join("") + "</table></div></div></details>";
@@ -7494,5 +7498,113 @@
     }).observe(app, { childList: true, subtree: true });
   }
   /* ==== v13 END ==== */
+  /* ==== v15 BEGIN ==== */
+  /* ==========================================================
+     Version 15 (25.12.2026): Startseite „Heute zuerst“, Auftragsbrett, Überblick mit Bildern
+     – #karte      Startseite: aktuelle Lerneinheit, laufender Auftrag, das ganze Schuljahr
+     – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
+     – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
+     – Überblick der Schülerversion: dieselben Angaben über der Liste der Lerneinheiten
+     Bild, Problem, Person und Fachbegriffe stehen in src/data/course.js im Feld „karte“ jeder Reihe.
+     Eingesetzt mit tools/splice_v15.py (nicht direkt in app.js ändern). */
+  function kurzId(id) { return id.split("-")[1]; }
+  function reiheTitel15(r) { return r.titel.replace(/^Wenn Zeit bleibt:\s*/, ""); }
+  function bild15(name, ersatz) { var I = window.IMAGES || {}; return "img/" + (I[name] || I[ersatz] || name + ".webp"); } // ohne eigenes Bild (12.2-A5) das Bild der Reihe
+  /* Aktuelle Lerneinheit laut Plan. Steht dort gerade ein Puffer oder eine Wiederholung, zählt die nächste Lerneinheit. */
+  function hier15() {
+    if (P) { var f = folge(); for (var i = hereIdx(); i < f.length; i++) if (f[i].typ === "blatt") return { id: f[i].id, idx: i, puffer: i > hereIdx() ? entryTitle(f[hereIdx()]) : "" }; }
+    var n = nextOpen(); return { id: n, idx: -1, puffer: "" };
+  }
+  function stand15(id, hier) {
+    if (id === hier.id) return "now";
+    if (P) { var f = folge(); for (var i = 0; i < f.length; i++) if (f[i].id === id && f[i].typ === "blatt") return i < hier.idx ? "past" : "next"; }
+    return SB(id).st === "sitzt" ? "past" : "next";
+  }
+  var STAND15 = { now: "hier sind wir", past: "schon behandelt", next: "kommt noch" };
+  function reserve15(id) { return sheetMeta(id).ds === "Reserve" ? ' <span class="res13" title="Nur, wenn im Schuljahr Zeit bleibt">Reserve</span>' : ""; }
+  function punkte15(r, hier) {
+    var past = r.blaetter.filter(function (b) { return stand15(b, hier) === "past"; }).length;
+    return '<span class="s15-dots" role="img" aria-label="' + past + " von " + r.blaetter.length + ' Lerneinheiten behandelt">' + r.blaetter.map(function (b) { return '<i class="' + stand15(b, hier) + '"></i>'; }).join("") + "</span>";
+  }
+  function renderMap() {
+    var ha = location.hash.replace(/^#\/?/, "");
+    if (ha === "karte-uml") { renderMapUml(); return; }
+    if (ha === "schuljahr") { renderSchuljahr15(); return; }
+    renderStart15();
+  }
+
+  /* ---------- Startseite ---------- */
+  function renderStart15() {
+    document.title = NAME + " – Wirtschaftsinformatik";
+    var hier = hier15(), meta = sheetMeta(hier.id), ro = reiheOf(hier.id), r = ro.r, k = r.karte || {}, lb = CFG.lehrkraft;
+    var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
+    if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
+    h += '<section class="s15-hero"><a class="s15-hb" href="#' + hier.id + '" tabindex="-1" aria-hidden="true"><img src="' + bild15("IMG-" + hier.id + "-01", k.bild) + '" alt=""></a><div class="s15-ht">';
+    h += '<p class="s15-k">📍 ' + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") + "</p>";
+    h += "<h2>" + esc(meta.titel) + "</h2><p class=\"s15-w\">Auftrag von " + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
+    if (lb && teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
+    if (hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
+    h += '<p class="s15-btns"><a class="s15-go" href="#' + hier.id + '">Lerneinheit ' + esc(kurzId(hier.id)) + " öffnen →</a>" + (P ? '<button class="btn" data-act="plan">🧭 Reihenplan</button>' : "") + "</p></div></section>";
+    h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : "Laufender Auftrag") + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
+      var s = stand15(b, hier);
+      return '<a class="s15-st ' + s + '" href="#' + b + '"' + (s === "now" ? ' aria-current="step"' : "") + '><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt="" loading="lazy"><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></a>"; }).join("") + "</div>";
+    h += '<div class="s15-hh"><h2 class="s15-h">Das ganze Schuljahr</h2><a class="btn" href="#schuljahr">Alle Aufträge ansehen →</a></div><div class="s15-year">';
+    C.halbjahre.forEach(function (hj) { hj.reihen.forEach(function (x) {
+      h += '<a class="s15-y' + (x.id === r.id ? " now" : "") + (x.optional ? " opt" : "") + '" style="--c:var(--' + x.farbe + ')" href="#schuljahr" data-r15="' + x.id + '"><small>' + esc(hj.id + " · " + (x.optional ? "Zusatz" : rLong(x))) + "</small><b>" + esc(reiheTitel15(x)) + "</b>" + punkte15(x, hier) + "</a>";
+    }); });
+    h += "</div>" + mapTools([], { ids: [] }) + "</main>";
+    app.innerHTML = h;
+  }
+
+  /* ---------- Auftragsbrett ---------- */
+  var ziel15 = null; // Reihe, die nach einem Klick auf der Startseite aufgeklappt erscheint
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-r15]"); if (a) ziel15 = a.dataset.r15; }, true);
+  function karte15(r, hier) {
+    var k = r.karte || {}, on = r.blaetter.indexOf(hier.id) >= 0, lb = CFG.lehrkraft;
+    var h = '<article class="s15-c' + (on ? " now" : "") + (r.optional ? " opt" : "") + '" id="auftrag-' + r.id + '" style="--c:var(--' + r.farbe + ')"><div class="s15-cb"><img src="' + bild15(k.bild) + '" alt="" loading="lazy">' + (on ? '<span class="s15-pin">📍 Hier sind wir</span>' : "") + "</div>";
+    h += '<div class="s15-ct"><small>' + esc(rLong(r)) + "</small><h3>" + esc(reiheTitel15(r)) + "</h3><p>" + esc(k.problem) + '</p><p class="s15-w">' + esc(k.wer) + "</p>" + punkte15(r, hier) + "</div>";
+    h += '<details class="s15-d"' + (ziel15 === r.id ? " open" : "") + "><summary>" + r.blaetter.length + " Lerneinheiten" + (lb ? " und Fachbegriffe" : "") + "</summary><ol>" + r.blaetter.map(function (b) {
+      var s = stand15(b, hier), m = sheetMeta(b), st = SB(b).st;
+      return '<li class="' + s + '"><a href="#' + b + '"><span class="mono">' + esc(kurzId(b)) + "</span><span>" + esc(m.titel) + (s === "past" ? ' <span class="s15-ok" title="' + STAND15.past + '">✓</span>' : s === "now" ? " 📍" : "") + (st !== "offen" ? ' <span class="s15-lst">' + esc(STATUS[st]) + "</span>" : "") + reserve15(b) + (lb && m.thema ? "<small>" + esc(m.thema) + "</small>" : "") + "</span></a></li>"; }).join("") + "</ol>";
+    if (lb && k.begriffe) h += '<p class="s15-bg"><b>Fachbegriffe</b> ' + k.begriffe.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" ") + "</p>";
+    return h + "</details></article>";
+  }
+  function renderSchuljahr15() {
+    document.title = "Das ganze Schuljahr – " + NAME;
+    var hier = hier15(), h = topbar([["Start", "#karte"], ["Das ganze Schuljahr", "#schuljahr"]]) + '<main class="s15"><div class="s15-hh top"><h1>Die Aufträge der wheresoft GmbH</h1><button class="btn" data-act="alle15">Alle aufklappen</button></div>';
+    C.halbjahre.forEach(function (hj) {
+      h += '<h2 class="s15-h">' + esc(hj.titel) + '</h2><div class="s15-board">' + hj.reihen.map(function (r) { return karte15(r, hier); }).join("") + "</div>";
+    });
+    h += '<p class="s15-alt no-print"><a href="#karte-uml">Bisherige Karte als Klassendiagramm ansehen</a></p></main>';
+    app.innerHTML = h;
+    var z = ziel15 && document.getElementById("auftrag-" + ziel15); ziel15 = null;
+    window.scrollTo(0, 0);
+    if (z) requestAnimationFrame(function () { z.scrollIntoView({ block: "start" }); });
+  }
+  ACT.alle15 = function (el) {
+    var ds = document.querySelectorAll(".s15-d"), auf = !Array.prototype.every.call(ds, function (d) { return d.open; });
+    ds.forEach(function (d) { d.open = auf; });
+    el.textContent = auf ? "Alle zuklappen" : "Alle aufklappen";
+  };
+
+  /* ---------- Überblick der Schülerversion ---------- */
+  ACT.ueberblick = function () {
+    var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
+    C.halbjahre.forEach(function (hj) {
+      h += '<h3 class="ueb-hj">' + esc(hj.titel) + '</h3><div class="ueb-grid ueb15">';
+      hj.reihen.forEach(function (r) {
+        var ls = DK.haupt[r.id] || {}, k = r.karte || {}, hier = r.blaetter.indexOf(cur) >= 0;
+        h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : "") + "</div>";
+        h += '<img class="ueb-img" src="img/reihen/' + r.id + '.webp" alt="" width="440" height="248">';
+        h += '<div class="ueb-rt">' + esc(reiheTitel15(r)) + '</div><div class="ueb-pb">' + esc(k.problem) + '</div><div class="ueb-wer">' + esc(k.wer) + "</div>";
+        if (ls.produkt) h += '<div class="ueb-prod">🏁 ' + esc(ls.produkt) + "</div>";
+        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + reserve15(b) + "</li>"; }).join("") + "</ol></div>";
+      });
+      h += "</div>";
+    });
+    modal(h + "</div>").classList.add("ueb-back");
+  };
+  /* ==== v15 END ==== */
   route();
 })();

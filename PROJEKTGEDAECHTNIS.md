@@ -347,3 +347,14 @@ Wunsch der Lehrkraft: Schaubilder wie auf ihrem Foto (Aufruf und Methodenkopf, f
 - **Neue Prüfungen:** `pruefung/v13/codeansicht.js [Niveau]` tippt in jeder Aufgabe mit Blöcken die Musterlösung und halben Code in der Code-Ansicht. `pflicht.js` prüft auch „kompakt“. `ONLY=<Muster>` begrenzt `pflicht.js` und `links.js` auf einzelne Pakete. `v13test.js` läuft nicht mehr, weil es das frühere Einstellungen-Fenster voraussetzt.
 - **Fächer-Vorlage 1.1:** enthält den Code-Fehler und die blassen Farben noch.
 - **GitHub-Repository bleibt öffentlich** (Entscheidung der Lehrkraft, 25.12.).
+
+## 19. Neue Startseite, Auftragsbrett und Überblick mit Bildern (25.12.2026) – Vorschau, noch nicht freigegeben
+
+Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine anschaulichere Startseite und sie sich „erst mal ansehen“. Liegt deshalb nur im Zweig, nicht in `main`; die oberste Ebene des Repos (GitHub Pages) ist unverändert.
+
+- **Startseite `#karte` (Lehrerversion):** aktuelle Lerneinheit der gewählten Klasse groß mit Bild und Knopf, darunter der laufende Auftrag mit allen Lerneinheiten, darunter das ganze Schuljahr und die Werkzeuge. Die Stelle kommt aus dem Reihenplan („📍 Hier sind wir“). Steht dort ein Puffer oder eine Wiederholung, zeigt sie die nächste Lerneinheit und nennt den Eintrag davor.
+- **Auftragsbrett `#schuljahr`:** je Reihe Bild, Problem, Person; Lerneinheiten mit Fachthema und Fachbegriffe zum Aufklappen. Fachthema und Fachbegriffe nur in der Lehrerversion.
+- **Bisherige Karte:** eingeklappt statt gelöscht, unter `#karte-uml` (Link unten auf dem Auftragsbrett, `renderMapUml`).
+- **Überblick der Schülerversion:** Liste der Lerneinheiten wie bisher, darüber je Reihe Bild, Problem und Person.
+- **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (nur in den Schülerpaketen, etwa 0,15 MB je Paket). Problemtexte nennen nie den Lösungsweg.
+- **Umbenannt:** „Karte“ heißt in Kopfzeile und Pfad jetzt „Start“.
