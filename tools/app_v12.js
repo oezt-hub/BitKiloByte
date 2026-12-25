@@ -955,7 +955,7 @@
   function renderBluej() {
     var B = window.BLUEJ, solo = CFG.mode === "scorm" && CFG.sheet === "bluej", lsg = CFG.loesungen !== false;
     document.title = "BlueJ-Ecke";
-    var h = topbar(solo ? [["BlueJ-Ecke", "#bluej"]] : [["Karte", "#karte"], ["BlueJ-Ecke", "#bluej"]]) + '<main class="bluej-ecke"><div class="page-head"><h1>☕ BlueJ-Ecke</h1></div>';
+    var h = topbar(solo ? [["BlueJ-Ecke", "#bluej"]] : [["Start", "#karte"], ["BlueJ-Ecke", "#bluej"]]) + '<main class="bluej-ecke"><div class="page-head"><h1>☕ BlueJ-Ecke</h1></div>';
     h += '<section class="block bj-intro"><p>ByteBach übersetzt, prüft und startet alle Programme aus 12.1 selbst. <b>BlueJ brauchen Sie dafür nicht.</b> Wer die Aufgaben zusätzlich in BlueJ lösen möchte, findet hier alles dafür: wie Code aus ByteBach nach BlueJ kommt, die wichtigsten Handgriffe in BlueJ, für jede Lerneinheit die Code-Aufgaben mit Testfällen' + (lsg ? " und den fertigen Code zum Vergleichen" : "") + ".</p></section>";
     h += '<details class="bj-sec" open><summary>Von ByteBach nach BlueJ</summary><div class="bj-body">' + bjSteps(B.vonByteBach);
     h += '<div class="tbl"><table class="bj-tab"><tr><th>In ByteBach</th><th>In BlueJ</th></tr>' + B.vergleich.map(function (r) { return "<tr><td>" + fmt(r[0]) + "</td><td>" + fmt(r[1]) + "</td></tr>"; }).join("") + "</table></div></div></details>";
