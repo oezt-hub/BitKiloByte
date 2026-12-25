@@ -197,7 +197,7 @@ Stand: 25.12.2026 (Korrekturen nach der Bewertung aus allen Rollen, Abschnitt 18
 **Version 13 (21.12.):**
 - **Rückmeldung der Lehrkraft zu Version 13 steht aus** (Lieferung `stand-2026-12-21/`; Pull Request 6 ist am 21.12. zusammengeführt, die Lehrerversion auf GitHub zeigt Version 13). Noch offen: Einspielen in LOGINEO (zuerst WG12b).
 - **Nicht geprüft:** echtes Einspielen der Kurssicherung mit verborgenen Abschnitten und das Bewertungsbuch in LOGINEO. Ein lokales Test-Moodle ließ sich in dieser Umgebung nicht aufsetzen (die automatische Freigabe hat die Installation abgelehnt); geprüft wurde gegen den Quelltext von Moodle 4.5 (Wiederherstellen von Abschnitten und Aktivitäten, `set_section_visible`, `cmactions::set_visibility`, SCORM-1.2-Datenmodell und Bewertung). Die Lehrkraft soll es in WG12b (leerer Kurs) zuerst ausprobieren.
-- **Aus der Usability-Prüfung nicht als Befund geführt, also offen:** Lehrkraft-Modus als Umschalter direkt in der Kopfzeile, Lernlandkarte mit Titeln statt Methodennamen, interne Kennungen (`#12.1-E03-V-P`) nur im Lehrkraft-Modus, „Ihr Stand“ in der Lehrerversion, Warnung „Inhalte löschen“ im LIESMICH an den Anfang, Kennzeichnung alter Stand-Ordner.
+- **Aus der Usability-Prüfung nicht als Befund geführt, also offen:** Lehrkraft-Modus als Umschalter direkt in der Kopfzeile, interne Kennungen (`#12.1-E03-V-P`) nur im Lehrkraft-Modus, „Ihr Stand“ in der Lehrerversion, Warnung „Inhalte löschen“ im LIESMICH an den Anfang, Kennzeichnung alter Stand-Ordner.
 - Die durchscheinende Kopfzeile (`rgba(…, .94)` mit Weichzeichner) lässt beim Scrollen Text schwach durchscheinen; Absicht seit Version 7, nicht geändert.
 
 **Version 12 (19./20.12.):**
@@ -348,14 +348,14 @@ Wunsch der Lehrkraft: Schaubilder wie auf ihrem Foto (Aufruf und Methodenkopf, f
 - **Fächer-Vorlage 1.1:** enthält den Code-Fehler und die blassen Farben noch.
 - **GitHub-Repository bleibt öffentlich** (Entscheidung der Lehrkraft, 25.12.).
 
-## 19. Neue Startseite, Auftragsbrett und Überblick mit Bildern (25.12.2026) – Vorschau, noch nicht freigegeben
+## 19. Neue Startseite, Auftragsbrett und Überblick mit Bildern (25.12.2026) – was wo steckt
 
-Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine anschaulichere Startseite und sie sich „erst mal ansehen“. Liegt deshalb nur im Zweig, nicht in `main`; die oberste Ebene des Repos (GitHub Pages) ist unverändert.
+Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine anschaulichere Startseite. Nach drei Vorschau-Runden am 25.12. freigegeben („setz die änderungen um. ich bin zufrieden“). Lieferung `stand-2026-12-25b/` (ersetzt `stand-2026-12-25/`).
 
 - **Startseite `#karte` (Lehrerversion):** aktuelle Lerneinheit der gewählten Klasse groß mit Bild und Knopf, darunter der laufende Auftrag mit allen Lerneinheiten, darunter das ganze Schuljahr und die Werkzeuge. Die Stelle kommt aus dem Reihenplan („📍 Hier sind wir“). Steht dort ein Puffer oder eine Wiederholung, zeigt sie die nächste Lerneinheit und nennt den Eintrag davor.
 - **Auftragsbrett `#schuljahr`:** je Reihe Bild, Problem, Person; Lerneinheiten mit Fachthema und Fachbegriffe zum Aufklappen. Fachthema und Fachbegriffe nur in der Lehrerversion.
 - **Bisherige Karte:** eingeklappt statt gelöscht, unter `#karte-uml` (Link unten auf dem Auftragsbrett, `renderMapUml`).
-- **Überblick der Schülerversion:** kompakte Liste wie bisher, dazu je Reihe Problem und Person; ein Bild nur bei der aktuellen Reihe.
+- **Überblick der Schülerversion:** kompakte Liste wie bisher, dazu je Reihe Problem und Person; ein Bild nur bei der aktuellen Reihe, die eine kräftige blaue Umrandung und das Schild „hier sind Sie“ hat.
 - **Keine Häkchen für erledigte Lerneinheiten im Überblick (geprüft 25.12.):** Jede Lerneinheit ist ein eigenes SCORM-1.2-Paket und bekommt von Moodle nur den eigenen Stand. Die Kopie im Browser fehlt an einem anderen Rechner, also wären Häkchen oft falsch. Den Abschluss zeigt Moodle selbst auf der Kursseite (nach dem Abgeben des Exit-Tickets); der Überblick weist darauf hin.
 - **Farben:** Reihe 7 hat jetzt `limette` statt `gelb` (Reihe 1).
 - **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (je Schülerpaket nur das Bild der eigenen Reihe). Problemtexte nennen nie den Lösungsweg.
