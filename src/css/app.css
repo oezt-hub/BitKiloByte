@@ -2246,6 +2246,7 @@ details.fb-fold .tier-note { display: block; margin-top: 2px; }
 .s15-alt { margin-top: 26px; font-size: 15px; } .s15 .s15-alt a { color: var(--accent); text-decoration: underline; }
 .ueb15 .ueb-r.hier { border-color: #2b3a8f; box-shadow: 0 0 0 3px #2b3a8f, 0 6px 18px rgba(43,58,143,.28); }
 .ueb15 .ueb-r.hier .ueb-pin { background: #2b3a8f; color: #fff; border-radius: 999px; padding: 2px 10px; }
+.ueb-ok { color: #176b46; font-weight: 800; } .ueb-fertig { background: #176b46; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; }
 .ueb15 .ueb-img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
 .ueb15 .ueb-pb { padding: 2px 12px 0; font-size: 14px; line-height: 1.4; } .ueb15 .ueb-wer { padding: 2px 12px 0; font-size: 13px; color: var(--ink-2); }
 @media (max-width: 1430px) { .s15-year { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }

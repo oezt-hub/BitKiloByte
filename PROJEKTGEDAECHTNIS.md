@@ -146,6 +146,7 @@ Stand: 25.12.2026 (Korrekturen nach der Bewertung aus allen Rollen, Abschnitt 18
 
 ## 7. Stand in den Moodle-Kursen (bitte bei der Lehrkraft bestätigen)
 
+- **Termin (Lehrkraft, 26.12.2026):** Die nächsten Inhalte kommen erst am **06.01.2027** in Moodle, vorher wird nichts hochgeladen. WG12a und WG12b starten dann mit Reihe 2, die Antworten der Lernenden dürfen zurückgesetzt werden. Bis dahin geänderte Pakete also in einer neuen Lieferung sammeln.
 - **WG12a:** Im Kurs liegen bereits Inhalte. Die Probe (Reihe 1) lief am 08.12. bei der Lehrkraft; ob danach die Komplett-Sicherung vom 08.12. eingespielt wurde, ist nicht ausdrücklich bestätigt. `kursstand.json` beschreibt die Pakete dieser Komplett-Sicherung vom 08.12. Am 09.12. wurden neue Dateien geliefert (Komplett, Teile, Update mit allen 41 Paketen). `kursstand-offen.json` enthält dieses Update vom 09.12. (inhaltlich identisch mit der Komplett-Datei vom 09.12.). Rückmeldung der Lehrkraft steht noch aus → bei Update `--uebernehmen`, bei komplettem Neueinspielen `--stand-setzen` (beides führt hier zum selben Stand).
 - **WG12b:** Neuer Kurs geplant, dort die Komplett-Datei einspielen. Ab dann jedes Update in beiden Kursen.
 - Reihe 1 wurde inzwischen im Unterricht durchgeführt (siehe Abschnitt 10).
@@ -356,7 +357,7 @@ Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine ans
 - **Auftragsbrett `#schuljahr`:** je Reihe Bild, Problem, Person; Lerneinheiten mit Fachthema und Fachbegriffe zum Aufklappen. Fachthema und Fachbegriffe nur in der Lehrerversion.
 - **Bisherige Karte:** eingeklappt statt gelöscht, unter `#karte-uml` (Link unten auf dem Auftragsbrett, `renderMapUml`).
 - **Überblick der Schülerversion:** kompakte Liste wie bisher, dazu je Reihe Problem und Person; ein Bild nur bei der aktuellen Reihe, die eine kräftige blaue Umrandung und das Schild „hier sind Sie“ hat.
-- **Keine Häkchen für erledigte Lerneinheiten im Überblick (geprüft 25.12.):** Jede Lerneinheit ist ein eigenes SCORM-1.2-Paket und bekommt von Moodle nur den eigenen Stand. Die Kopie im Browser fehlt an einem anderen Rechner, also wären Häkchen oft falsch. Den Abschluss zeigt Moodle selbst auf der Kursseite (nach dem Abgeben des Exit-Tickets); der Überblick weist darauf hin.
+- **Keine Häkchen für erledigte Lerneinheiten im Überblick (geprüft 25.12.; am 26.12. geändert, siehe Abschnitt 21):** Jede Lerneinheit ist ein eigenes SCORM-1.2-Paket und bekommt von Moodle nur den eigenen Stand. Die Kopie im Browser fehlt an einem anderen Rechner, also wären Häkchen oft falsch. Den Abschluss zeigt Moodle selbst auf der Kursseite (nach dem Abgeben des Exit-Tickets); der Überblick weist darauf hin.
 - **Farben:** Reihe 7 hat jetzt `limette` statt `gelb` (Reihe 1).
 - **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (je Schülerpaket nur das Bild der eigenen Reihe). Problemtexte nennen nie den Lösungsweg.
 - **Umbenannt:** „Karte“ heißt in Kopfzeile und Pfad jetzt „Start“.
@@ -375,3 +376,5 @@ Wünsche der Lehrkraft nach dem Durchklicken der Schülerversion. Lieferung `sta
 - **Navigation in der Lerneinheit:** farbige Phasen sind voreingestellt, „Klassisch“ bleibt wählbar (`S.ui.navk`; der alte Wert `S.ui.nav` wird nicht mehr gelesen). In den Moodle-Paketen gab es immer nur die Phasen.
 - **Schülerversion (`!CFG.lehrkraft`, Durchklick-Fassung und Moodle):** keine Kennungen (`pid`), keine Klassen (`KLASSEN` = nur „Kurs“, Plan = `P.folge`), kein Hinweis auf den Lehrkraft-Modus, kein „Überprüfung erstellen“, keine Bildaufträge, keine QR-Adresse in den Einstellungen.
 - **„Hier sind wir“ in der Schülerversion:** In der Durchklick-Fassung setzen die Lernenden es selbst (Startseite, Reihenplan; Start bei E01). Im Moodle-Paket ist es immer die geöffnete Lerneinheit (`soloKey`); vorher zeigte der Reihenplan dort in jedem Paket E05 und die Umschalter WG12a/WG12b.
+- **Häkchen im Moodle-Paket (Wunsch der Lehrkraft, 26.12.):** Öffnen die Lernenden ein Paket, gelten alle Lerneinheiten davor als erledigt (`erledigtSolo` in `src/js/app.js`): im Überblick, in der Reihenleiste und im Reihenplan. Das ist nur Anzeige, Abschluss und Punkte in Moodle ändern sich nicht. Reserve und „Wenn Zeit bleibt“ bekommen kein Häkchen, außer man arbeitet gerade in dieser Zusatzreihe.
+- **Kopfzeile:** Auf der Startseite steht neben „wheresoft GmbH“ kein „Start“ mehr. Auf Unterseiten bleibt „Start › …“ als Link zurück.

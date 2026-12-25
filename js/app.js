@@ -191,7 +191,7 @@
   function renderMapUml() { // bisherige Startseite, seit Version 15 unter #karte-uml
     document.title = NAME + " – Wirtschaftsinformatik";
     var all = allSheets(), built = all.filter(isBuilt), sitzt = built.filter(function (id) { return SB(id).st === "sitzt"; });
-    var h = topbar([["Start", "#karte"]]) + "<main>";
+    var h = topbar([["Start", "#karte"], ["Bisherige Karte", "#karte-uml"]]) + "<main>";
     var here = P ? hereSheets() : { ids: [] };
     h += '<div class="map-intro"><div><div class="page-head"><h1><span class="bb">' + esc(NAME) + "</span> Lernlandkarte</h1>" + pid("KARTE") + "</div>";
     h += '<p class="lead">' + esc(C.untertitel) + ". " + esc(C.kontext) + " Jede Reihe ist eine Klasse, jede Doppelstunde eine Methode. Ein Klick auf eine Methode öffnet die Lerneinheit.</p>";
@@ -2560,6 +2560,7 @@
     var ls = lsOf(rid), hsw = hereSW();
     return (ls.fertig || []).map(function (f) {
       var w = weeksOf(f.id), st = !w.length ? "res" : w.indexOf(hsw) >= 0 ? "now" : Math.max.apply(null, w) < hsw || SB(f.id).st === "sitzt" ? "done" : "open";
+      if (soloMode()) st = f.id === CFG.sheet ? "now" : erledigtSolo(f.id) ? "done" : !w.length || Math.max.apply(null, w) < hsw ? "res" : "open";
       return { id: f.id, t: f.t, st: st };
     });
   }
@@ -2611,9 +2612,10 @@
     if (solo) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></span>";
     else h += '<a class="brand" href="#karte">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></a>";
     h += wsBrand();
-    h += '<nav class="crumbs" aria-label="Pfad">' + (crumbs || []).map(function (c, i, arr) {
+    if ((crumbs || []).length) h += '<nav class="crumbs" aria-label="Pfad">' + (crumbs || []).map(function (c, i, arr) {
       return (i ? '<span class="sep">›</span>' : "") + (i === arr.length - 1 ? '<span class="here" title="' + esc(c[0]) + '">' + esc(c[0]) + "</span>" : '<a href="' + c[1] + '" title="' + esc(c[0]) + '">' + esc(c[0]) + "</a>");
-    }).join("") + '</nav><span class="spacer"></span>';
+    }).join("") + "</nav>";
+    h += '<span class="spacer"></span>';
     if (window.SCORM && SCORM.active() && SCORM.studentName()) h += '<span class="hello">Hallo, ' + esc(SCORM.studentName()) + "</span>";
     if (!solo) h += kursSeg();
     if (teacher()) h += solo ? '<span class="teacher-flag">Lehrkraft</span>' : lkMenu();
@@ -3328,6 +3330,16 @@
     var ro = reiheOf(CFG.sheet), da = ro ? ro.r.blaetter.filter(function (b) { return planPos(b) >= 0; }) : [];
     return da[da.length - 1];
   }
+  /* Moodle-Paket: Alle Lerneinheiten vor der geöffneten gelten als erledigt (nur Anzeige; Abschluss und Punkte in Moodle bleiben unberührt).
+     Reserve und „Wenn Zeit bleibt“ zählen nicht mit, außer man arbeitet gerade in dieser Zusatzreihe. */
+  function erledigtSolo(b) {
+    if (!soloMode() || b === CFG.sheet) return false;
+    var ro = reiheOf(b), cur = reiheOf(CFG.sheet); if (!ro || !cur) return false;
+    var gleich = ro.r.id === cur.r.id, p = planPos(b), q = planPos(CFG.sheet);
+    if (ro.r.optional ? !gleich : sheetMeta(b).ds === "Reserve") return false;
+    if (q < 0) return gleich ? ro.r.blaetter.indexOf(b) < ro.r.blaetter.indexOf(CFG.sheet) : p >= 0 && p < planPos(soloKey());
+    return p >= 0 && p < q;
+  }
   function hereKey() { var f = folge(), k = soloMode() ? soloKey() : PS().here || KL().here; return planPos(k) >= 0 ? k : (f[0] ? f[0].key : null); }
   function hereIdx() { return Math.max(0, planPos(hereKey())); }
   function planText(key) { var o = PS().txt || {}; return o[key] != null ? o[key] : ((KL().txt || {})[key] || ""); }
@@ -3359,7 +3371,7 @@
     });
     return out;
   }
-  function itemState(it, hsw) { var p = it.w - 1, h = (hsw || hereSW()) - 1; return p === h ? "now" : p < h ? "past" : "next"; }
+  function itemState(it, hsw) { if (soloMode() && it.typ === "blatt") return it.id === CFG.sheet ? "now" : erledigtSolo(it.id) ? "past" : "next"; var p = it.w - 1, h = (hsw || hereSW()) - 1; return p === h ? "now" : p < h ? "past" : "next"; }
   function curReihe(id) {
     var ro = id && reiheOf(id); if (ro) return ro.r;
     var e = folge()[hereIdx()], rid = e ? (e.typ === "blatt" ? (reiheOf(e.id) || {}).r : reiheById(e.z.r) && reiheById(e.z.r).r) : null;
@@ -3464,7 +3476,7 @@
   }
   function seqRow(id, k, n, hsw) {
     var meta = sheetMeta(id), sc = P.schritte[id] || {}, p = planPos(id);
-    var cls = p < 0 ? "reserve" : p + 1 === hsw ? "now" : p + 1 < hsw ? "past" : "next";
+    var cls = p < 0 ? "reserve" : soloMode() ? (id === CFG.sheet ? "now" : erledigtSolo(id) ? "past" : "next") : p + 1 === hsw ? "now" : p + 1 < hsw ? "past" : "next";
     if (planState.focus === id) cls += " focus";
     if (planState.open === id) cls += " open";
     var st = SB(id).st, txt = planText(id);
@@ -7303,8 +7315,8 @@
     var h = '<div class="hb-row3 solo-reihe"><div class="hb-prog" style="--c:var(--' + r.farbe + ')">';
     h += '<span class="hb-ls solo-ls" title="' + esc(rLong(r) + ": " + (ls.titel || r.titel)) + '"><span class="hb-r">' + rName(r) + '</span><span class="hb-lt">' + esc(ls.titel || r.titel) + "</span></span>";
     h += '<div class="hb-track" role="group" aria-label="Lerneinheiten dieser Reihe">' + r.blaetter.map(function (b) {
-      var cur = b === id, res = sheetMeta(b).ds === "Reserve";
-      return '<button class="hb-seg' + (cur ? " now cur" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
+      var cur = b === id, res = sheetMeta(b).ds === "Reserve", fertig = erledigtSolo(b);
+      return '<button class="hb-seg' + (cur ? " now cur" : fertig ? " past" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : fertig ? " – erledigt" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
     }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
     h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + regular.length : sheetMeta(id).ds === "Reserve" ? "Reserve" : "") + "</span>";
     return h + "</div>" + (SET13.open ? set13Pop() : "") + "</div>";
@@ -7516,7 +7528,7 @@
      – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
      – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
      – Überblick der Schülerversion: Problem und Person je Reihe, ein Bild nur bei der aktuellen Reihe.
-       Keine Häkchen: Ein Paket kennt in SCORM 1.2 nur seinen eigenen Stand. Die Kopie im Browser (localStorage) fehlt an einem anderen Rechner
+       Häkchen: alle Lerneinheiten vor der geöffneten (erledigtSolo). Was wirklich abgegeben ist, weiß nur Moodle: Ein Paket kennt in SCORM 1.2 nur seinen eigenen Stand
      Bild, Problem, Person und Fachbegriffe stehen in src/data/course.js im Feld „karte“ jeder Reihe.
      Eingesetzt mit tools/splice_v15.py (nicht direkt in app.js ändern). */
   function kurzId(id) { return id.split("-")[1]; }
@@ -7553,7 +7565,7 @@
     document.title = NAME + " – Wirtschaftsinformatik";
     var hier = hier15(), id = wahl15 || hier.id, da = id === hier.id, meta = sheetMeta(id), r = reiheOf(id).r, k = r.karte || {}, sc = (P && P.schritte[id]) || {};
     var lauf = r.blaetter.indexOf(hier.id) >= 0;
-    var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
+    var h = topbar([]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
     h += '<section class="s15-hero" id="s15-hero"><div class="s15-hb"><img src="' + bild15("IMG-" + id + "-01", k.bild) + '" alt=""></div><div class="s15-ht"><div>';
     h += '<p class="s15-k">' + (da ? "📍 " + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") : "Ausgewählt: " + esc(rLong(r) + " · " + kurzId(id))) + "</p>";
@@ -7620,16 +7632,17 @@
   /* ---------- Überblick der Schülerversion ---------- */
   ACT.ueberblick = function () {
     var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
-    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt. Erledigte Lerneinheiten erkennen Sie in Moodle auf der Kursseite.</p>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt. <b class="ueb-ok">✓</b> heißt: Diese Lerneinheit war schon dran. Ob Sie Ihr Exit-Ticket abgegeben haben, sehen Sie in Moodle auf der Kursseite.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<h3 class="ueb-hj">' + esc(hj.titel) + '</h3><div class="ueb-grid ueb15">';
       hj.reihen.forEach(function (r) {
         var ls = DK.haupt[r.id] || {}, k = r.karte || {}, hier = r.blaetter.indexOf(cur) >= 0;
-        h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : "") + "</div>";
+        var regel = r.blaetter.filter(function (b) { return r.optional || sheetMeta(b).ds !== "Reserve"; }), fertig = regel.length && regel.every(erledigtSolo);
+        h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : fertig ? ' <span class="ueb-fertig">✓ erledigt</span>' : "") + "</div>";
         if (hier) h += '<img class="ueb-img" src="img/reihen/' + r.id + '.webp" alt="" width="440" height="248">';
         h += '<div class="ueb-rt">' + esc(reiheTitel15(r)) + '</div><div class="ueb-pb">' + esc(k.problem) + '</div><div class="ueb-wer">' + esc(k.wer) + "</div>";
         if (ls.produkt) h += '<div class="ueb-prod">🏁 ' + esc(ls.produkt) + "</div>";
-        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + reserve15(b) + "</li>"; }).join("") + "</ol></div>";
+        h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : erledigtSolo(b) ? ' class="ok"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + (erledigtSolo(b) ? ' <b class="ueb-ok" title="erledigt" role="img" aria-label="erledigt">✓</b>' : "") + reserve15(b) + "</li>"; }).join("") + "</ol></div>";
       });
       h += "</div>";
     });
