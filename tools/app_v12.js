@@ -492,7 +492,8 @@
   }
 
   /* ---------- Phasen-Leiste: eine farbige Schaltfläche je Phase, ohne Unterpunkte und ohne Minuten ---------- */
-  function nav12Phasen() { return soloMode() || !!(S.ui && S.ui.nav === "p"); }
+  /* Voreinstellung seit 26.12.2026: farbige Phasen. „Klassisch“ gilt nur nach einem Klick (navk); der frühere Wert S.ui.nav zählt nicht mehr. */
+  function nav12Phasen() { return soloMode() || !(S.ui && S.ui.navk); }
   function phDone12(id, k) {
     var b = SB(id), sh = D[id];
     if (k === "A") { var pf = taskPlan(sh).pflicht; return pf.length > 0 && pf.every(function (t) { return b.c[t.id] === 1; }); }
@@ -519,7 +520,7 @@
     var p = nav12Phasen();
     return '<div class="navsw" role="group" aria-label="Navigation">Navigation <span class="seg"><button data-act="navsw" data-v="p" aria-pressed="' + p + '">Phasen</button><button data-act="navsw" data-v="k" aria-pressed="' + !p + '">Klassisch</button></span></div>';
   }
-  ACT.navsw = function (el) { S.ui = S.ui || {}; S.ui.nav = el.dataset.v; save(); var id = currentSheet(); if (id) { refreshToc(id); nav12Scroll(); } };
+  ACT.navsw = function (el) { S.ui = S.ui || {}; S.ui.navk = el.dataset.v === "k" ? 1 : 0; save(); var id = currentSheet(); if (id) { refreshToc(id); nav12Scroll(); } };
   function tocHtml(id) { return ptPanel(id) + navSwitch12() + (nav12Phasen() ? tocPhasen12(id) : tocHtmlV8(id)); }
 
   /* Laufender Balken in der aktuellen Phase, Haken für durchlaufene Phasen */
@@ -925,10 +926,10 @@
     }
     var m = h.match(/^(1[23]\.[12]-[A-Z]\d*b?)(?:-(.+))?$/);
     if (m && C.blaetter[m[1]]) return renderSheet(m[1], m[2] ? h : null);
-    if (h === "test") renderTestGen(new URLSearchParams(q));
+    if (h === "test" && CFG.lehrkraft) renderTestGen(new URLSearchParams(q));
     else if (h === "klausur" && window.KLAUSUR) window.KLAUSUR.render(new URLSearchParams(q));
     else if (h === "wheresoft") renderWheresoft();
-    else if (h === "bilder") renderImages();
+    else if (h === "bilder" && CFG.lehrkraft) renderImages();
     else if (h === "einstellungen") renderSettings();
     else if (h === "glossar") renderGlossary();
     else if (h === "wiederholen") renderWiederholen(new URLSearchParams(q));

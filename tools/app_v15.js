@@ -1,7 +1,7 @@
   /* ==== v15 BEGIN ==== */
   /* ==========================================================
      Version 15 (25.12.2026): Startseite „Heute zuerst“, Auftragsbrett, Überblick mit Bildern
-     – #karte      Startseite: aktuelle Lerneinheit, laufender Auftrag, das ganze Schuljahr
+     – #karte      Startseite: ausgewählte Lerneinheit (zuerst „Hier sind wir“), ihr Auftrag, das ganze Schuljahr
      – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
      – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
      – Überblick der Schülerversion: Problem und Person je Reihe, ein Bild nur bei der aktuellen Reihe.
@@ -34,37 +34,57 @@
     renderStart15();
   }
 
-  /* ---------- Startseite ---------- */
+  /* ---------- Startseite ----------
+     Ein Klick auf eine Lerneinheit oder eine Reihe wählt nur aus (wahl15): Der große Bereich oben passt sich an,
+     erst der blaue Knopf öffnet die Lerneinheit. „Hier sind wir“ ändert sich dabei nicht. */
+  var wahl15 = null; // ausgewählte Lerneinheit, null = „Hier sind wir“
   function renderStart15() {
     document.title = NAME + " – Wirtschaftsinformatik";
-    var hier = hier15(), meta = sheetMeta(hier.id), ro = reiheOf(hier.id), r = ro.r, k = r.karte || {}, lb = CFG.lehrkraft;
+    var hier = hier15(), id = wahl15 || hier.id, da = id === hier.id, meta = sheetMeta(id), r = reiheOf(id).r, k = r.karte || {}, sc = (P && P.schritte[id]) || {};
+    var lauf = r.blaetter.indexOf(hier.id) >= 0;
     var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
-    h += '<section class="s15-hero"><a class="s15-hb" href="#' + hier.id + '" tabindex="-1" aria-hidden="true"><img src="' + bild15("IMG-" + hier.id + "-01", k.bild) + '" alt=""></a><div class="s15-ht"><div>';
-    h += '<p class="s15-k">📍 ' + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") + "</p>";
-    h += "<h2>" + esc(meta.titel) + "</h2><p class=\"s15-w\">Auftrag von " + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
-    if (lb && teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
-    if (hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
-    h += '</div><p class="s15-btns"><a class="s15-go" href="#' + hier.id + '">Lerneinheit ' + esc(kurzId(hier.id)) + " öffnen →</a>" + (P ? '<button class="btn" data-act="plan">🧭 Reihenplan</button>' : "") + "</p></div></section>";
-    h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : "Laufender Auftrag") + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
+    h += '<section class="s15-hero" id="s15-hero"><div class="s15-hb"><img src="' + bild15("IMG-" + id + "-01", k.bild) + '" alt=""></div><div class="s15-ht"><div>';
+    h += '<p class="s15-k">' + (da ? "📍 " + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") : "Ausgewählt: " + esc(rLong(r) + " · " + kurzId(id))) + "</p>";
+    h += "<h2>" + esc(meta.titel) + reserve15(id) + "</h2>" + (sc.a ? '<p class="s15-p">„' + esc(sc.a) + "“</p>" : "") + '<p class="s15-w">Auftrag von ' + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
+    if (teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
+    if (da && hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
+    h += '</div><div class="s15-btns"><a class="s15-go" href="#' + id + '">Lerneinheit ' + esc(kurzId(id)) + ' öffnen →</a><span class="s15-b2">';
+    if (!da) h += (P && planPos(id) >= 0 ? '<button class="btn" data-act="phere" data-key="' + id + '" title="Diese Lerneinheit als aktuellen Stand setzen">📍 „Hier sind wir“ setzen</button>' : "") + '<button class="btn" data-act="wahl15" data-id="' + hier.id + '">↩ Zurück zu ' + esc(kurzId(hier.id)) + "</button>";
+    else if (P) h += '<button class="btn" data-act="plan">🧭 Reihenplan</button>';
+    h += "</span></div></div></section>";
+    h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : lauf ? "Laufender Auftrag" : "Auftrag aus " + esc(rLong(r))) + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
       var s = stand15(b, hier);
-      return '<a class="s15-st ' + s + '" href="#' + b + '"' + (s === "now" ? ' aria-current="step"' : "") + '><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt="" loading="lazy"><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></a>"; }).join("") + "</div>";
+      return '<button type="button" class="s15-st ' + s + '" data-act="wahl15" data-id="' + b + '" aria-pressed="' + (b === id) + '"><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt=""><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : s === "now" ? "📍 " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></button>"; }).join("") + "</div>";
     h += '<div class="s15-hh"><h2 class="s15-h">Das ganze Schuljahr</h2><a class="btn" href="#schuljahr">Alle Aufträge ansehen →</a></div><div class="s15-year">';
     C.halbjahre.forEach(function (hj) { hj.reihen.forEach(function (x) {
-      h += '<a class="s15-y' + (x.id === r.id ? " now" : "") + (x.optional ? " opt" : "") + '" style="--c:var(--' + x.farbe + ')" href="#schuljahr" data-r15="' + x.id + '"><small>' + esc(hj.id + " · " + (x.optional ? "Zusatz" : rLong(x))) + "</small><b>" + esc(reiheTitel15(x)) + "</b>" + punkte15(x, hier) + "</a>";
+      h += '<button type="button" class="s15-y' + (x.optional ? " opt" : "") + '" style="--c:var(--' + x.farbe + ')" data-act="reihe15" data-r="' + x.id + '" aria-pressed="' + (x.id === r.id) + '"><small>' + esc(hj.id + " · " + (x.optional ? "Zusatz" : rLong(x))) + "</small><b>" + esc(reiheTitel15(x)) + "</b>" + punkte15(x, hier) + "</button>";
     }); });
     h += "</div>" + mapTools([], { ids: [] }) + "</main>";
     app.innerHTML = h;
   }
+  function waehle15(id, fokus) {
+    var y = window.scrollY; wahl15 = id === hier15().id ? null : id;
+    renderStart15(); headerHeight(); window.scrollTo(0, y);
+    var f = document.querySelector(fokus) || document.querySelector('.s15-st[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
+    var go = document.querySelector(".s15-go"), tb = document.getElementById("topbar");
+    if (go && go.getBoundingClientRect().top < (tb ? tb.getBoundingClientRect().bottom : 0)) window.scrollTo({ top: 0, behavior: "smooth" }); // der große Bereich war schon nach oben weggescrollt
+    say13("Ausgewählt: " + kurzId(id) + " " + sheetMeta(id).titel);
+  }
+  ACT.wahl15 = function (el) { waehle15(el.dataset.id, '.s15-st[data-id="' + el.dataset.id + '"]'); };
+  ACT.reihe15 = function (el) { // die aktuelle Lerneinheit der Reihe, sonst ihre erste
+    var r = reiheById(el.dataset.r).r, hier = hier15();
+    waehle15(r.blaetter.indexOf(hier.id) >= 0 ? hier.id : r.blaetter[0], '.s15-y[data-r="' + r.id + '"]');
+  };
+  ["phere", "kurs"].forEach(function (a) { var alt = ACT[a]; ACT[a] = function (el) { wahl15 = null; alt(el); }; });
+  window.addEventListener("hashchange", function () { wahl15 = null; }, true);
 
   /* ---------- Auftragsbrett ---------- */
-  var ziel15 = null; // Reihe, die nach einem Klick auf der Startseite aufgeklappt erscheint
-  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-r15]"); if (a) ziel15 = a.dataset.r15; }, true);
   function karte15(r, hier) {
     var k = r.karte || {}, on = r.blaetter.indexOf(hier.id) >= 0, lb = CFG.lehrkraft;
     var h = '<article class="s15-c' + (on ? " now" : "") + (r.optional ? " opt" : "") + '" id="auftrag-' + r.id + '" style="--c:var(--' + r.farbe + ')"><div class="s15-cb"><img src="' + bild15(k.bild) + '" alt="" loading="lazy">' + (on ? '<span class="s15-pin">📍 Hier sind wir</span>' : "") + "</div>";
     h += '<div class="s15-ct"><small>' + esc(rLong(r)) + "</small><h3>" + esc(reiheTitel15(r)) + "</h3><p>" + esc(k.problem) + '</p><p class="s15-w">' + esc(k.wer) + "</p>" + punkte15(r, hier) + "</div>";
-    h += '<details class="s15-d"' + (ziel15 === r.id ? " open" : "") + "><summary>" + r.blaetter.length + " Lerneinheiten" + (lb ? " und Fachbegriffe" : "") + "</summary><ol>" + r.blaetter.map(function (b) {
+    h += '<details class="s15-d"><summary>' + r.blaetter.length + " Lerneinheiten" + (lb ? " und Fachbegriffe" : "") + "</summary><ol>" + r.blaetter.map(function (b) {
       var s = stand15(b, hier), m = sheetMeta(b), st = SB(b).st;
       return '<li class="' + s + '"><a href="#' + b + '"><span class="mono">' + esc(kurzId(b)) + "</span><span>" + esc(m.titel) + (s === "past" ? ' <span class="s15-ok" title="' + STAND15.past + '">✓</span>' : s === "now" ? " 📍" : "") + (st !== "offen" ? ' <span class="s15-lst">' + esc(STATUS[st]) + "</span>" : "") + reserve15(b) + (lb && m.thema ? "<small>" + esc(m.thema) + "</small>" : "") + "</span></a></li>"; }).join("") + "</ol>";
     if (lb && k.begriffe) h += '<p class="s15-bg"><b>Fachbegriffe</b> ' + k.begriffe.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" ") + "</p>";
@@ -78,9 +98,7 @@
     });
     h += '<p class="s15-alt no-print"><a href="#karte-uml">Bisherige Karte als Klassendiagramm ansehen</a></p></main>';
     app.innerHTML = h;
-    var z = ziel15 && document.getElementById("auftrag-" + ziel15); ziel15 = null;
     window.scrollTo(0, 0);
-    if (z) requestAnimationFrame(function () { z.scrollIntoView({ block: "start" }); });
   }
   ACT.alle15 = function (el) {
     var ds = document.querySelectorAll(".s15-d"), auf = !Array.prototype.every.call(ds, function (d) { return d.open; });

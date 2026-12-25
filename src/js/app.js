@@ -115,7 +115,7 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
     toast(msg || "Kopiert");
   }
-  function pid(id) { if (soloMode()) return ""; return '<button class="pid" data-act="pid" data-id="' + esc(id) + '" title="ID kopieren – für Änderungswünsche">' + esc(id) + "</button>"; }
+  function pid(id) { if (!CFG.lehrkraft) return ""; return '<button class="pid" data-act="pid" data-id="' + esc(id) + '" title="ID kopieren – für Änderungswünsche">' + esc(id) + "</button>"; }
   function isBuilt(id) { return !!D[id]; }
   function dl(id) { var L = window.DOWNLOADS || {}; return L[id] ? "downloads/" + L[id].datei : ""; }
   function dlButton(id, label) {
@@ -174,7 +174,7 @@
     }
     var m = h.match(/^(1[23]\.[12]-[A-Z]\d*b?)(?:-(.+))?$/);
     if (m && C.blaetter[m[1]]) return renderSheet(m[1], m[2] ? h : null);
-    if (h === "test") return renderTestGen(new URLSearchParams(q));
+    if (h === "test" && CFG.lehrkraft) return renderTestGen(new URLSearchParams(q));
     if (h === "bilder") return renderImages();
     if (h === "einstellungen") return renderSettings();
     if (h === "glossar") return renderGlossary();
@@ -196,7 +196,7 @@
     h += '<div class="map-intro"><div><div class="page-head"><h1><span class="bb">' + esc(NAME) + "</span> Lernlandkarte</h1>" + pid("KARTE") + "</div>";
     h += '<p class="lead">' + esc(C.untertitel) + ". " + esc(C.kontext) + " Jede Reihe ist eine Klasse, jede Doppelstunde eine Methode. Ein Klick auf eine Methode öffnet die Lerneinheit.</p>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
-    if (P) h += '<button class="herebtn" data-act="plan">📍 Hier sind wir (' + esc(S.k) + "): <b>" + esc(hereTitle()) + "</b> <span>Reihenplan öffnen →</span></button>";
+    if (P) h += '<button class="herebtn" data-act="plan">📍 Hier sind wir' + (CFG.lehrkraft ? " (" + esc(S.k) + ")" : "") + ": <b>" + esc(hereTitle()) + "</b> <span>Reihenplan öffnen →</span></button>";
     h += "</div>";
     h += '<div class="buildbar" aria-label="Fortschritt"><div><span class="dim">$</span> javac Lernpfad.java</div>';
     h += '<div><span class="ok">✓</span> ' + built.length + " von " + all.length + " Lerneinheiten online · " + sitzt.length + " sitzen</div>";
@@ -235,12 +235,12 @@
     else if (first) h += '<a class="tile" href="#' + (nextOpen() || first) + '"><b>▶ Weiterlernen</b><span>' + esc(sheetMeta(nextOpen() || first).titel) + "</span></a>";
     if (P) h += '<button class="tile" data-act="plan"><b>🧭 Reihenplan</b><span>Gesamthandlungen, Doppelstunden und Wochen als Sequenzdiagramm</span></button>';
     if (MS) h += '<a class="tile" href="#sql"><b>🗄️ SQL-Labor</b><span>Die Datenbank wheresoft mit Testdaten im Browser</span></a>';
-    if (teacher() || CFG.mode === "github") h += '<a class="tile" href="#test"><b>📝 Überprüfung erstellen</b><span>Test per Klick mit Punkten, Erwartungshorizont und Notenschlüssel</span></a>';
+    if (teacher() || (CFG.mode === "github" && CFG.lehrkraft)) h += '<a class="tile" href="#test"><b>📝 Überprüfung erstellen</b><span>Test per Klick mit Punkten, Erwartungshorizont und Notenschlüssel</span></a>';
     if (Object.keys(window.DOWNLOADS || {}).length) h += '<a class="tile" href="#downloads"><b>⬇ Lerneinheiten</b><span>Alle Lerneinheiten als Word-Datei zum Herunterladen</span></a>';
     h += '<a class="tile" href="#wiederholen"><b>🔁 Wiederholen</b><span>Kernsätze, Merkkästen und Code des Tages nach Themen – ohne Gesamthandlung</span></a>';
     h += '<a class="tile" href="#glossar"><b>📖 Glossar</b><span>Alle Fachbegriffe einfach erklärt</span></a>';
     if (teacher()) h += '<a class="tile" href="#bilder"><b>🖼️ Bildaufträge</b><span>Prompts für Illustrationen mit Bild-ID</span></a>';
-    h += '<a class="tile" href="#einstellungen"><b>⚙️ Einstellungen</b><span>Lehrkraft-Modus, Lernstand sichern, QR-Adresse</span></a></div>';
+    h += '<a class="tile" href="#einstellungen"><b>⚙️ Einstellungen</b><span>' + (CFG.lehrkraft ? "Lehrkraft-Modus, Lernstand sichern, QR-Adresse" : "Lernstand sichern und laden") + "</span></a></div>";
     h += '<div class="schoolfoot"><img src="img/schullogo.png" alt="Berufskolleg Bachstraße"><span>' + esc(NAME) + " · Wirtschaftsinformatik am Berufskolleg Bachstraße · Schuljahr " + esc(P ? P.schuljahr : "") + "</span></div>";
     return h;
   }
@@ -363,7 +363,7 @@
       h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den LFD)">▦ QR</button>';
       h += '<button class="iconbtn" data-act="print" title="Drucken oder als PDF speichern">🖨️ Drucken</button>';
     }
-    if (teacher() || CFG.mode === "github") h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
+    if (CFG.lehrkraft && (teacher() || CFG.mode === "github")) h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
     return h + "</span>";
   }
 
@@ -2451,7 +2451,7 @@
       h += '<section class="block"><div class="block-head"><h2>Lehrkraft-Modus</h2></div><p>Zeigt Planung, Ablauf, QA-Check, Lösungen, Anforderungsbereiche und Bildaufträge.' + (CFG.mode === "github" ? " <b>Hinweis:</b> In der GitHub-Version kann jede Person mit dem Link diesen Modus einschalten. Für Klassenarbeiten nutzen Sie bitte die Moodle-Fassung oder drucken die Überprüfung vorher aus." : "") + "</p>";
       h += '<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="setT"' + (S.p.t ? " checked" : "") + "> Lehrkraft-Modus einschalten</label></section>";
     }
-    h += '<section class="block"><div class="block-head"><h2>Adresse für QR-Codes</h2></div><p>QR-Codes auf Ausdrucken führen zu dieser Adresse. ' + (CFG.mode === "github" ? "Auf GitHub wird sie automatisch erkannt." : "") + '</p><input class="ans" id="setBase" placeholder="https://ihr-name.github.io/wi-plattform/" value="' + esc(S.p.base || "") + '"><p class="tier-note">Aktuell verwendet: ' + esc(baseUrl() || "keine") + "</p></section>";
+    if (CFG.lehrkraft) h += '<section class="block"><div class="block-head"><h2>Adresse für QR-Codes</h2></div><p>QR-Codes auf Ausdrucken führen zu dieser Adresse. ' + (CFG.mode === "github" ? "Auf GitHub wird sie automatisch erkannt." : "") + '</p><input class="ans" id="setBase" placeholder="https://ihr-name.github.io/wi-plattform/" value="' + esc(S.p.base || "") + '"><p class="tier-note">Aktuell verwendet: ' + esc(baseUrl() || "keine") + "</p></section>";
     h += '<section class="block"><div class="block-head"><h2>Lernstand</h2></div><p>Ihr Lernstand wird ' + (window.SCORM && SCORM.active() ? "in Moodle" : "nur in diesem Browser auf diesem Gerät") + " gespeichert. Sie können ihn sichern und auf einem anderen Gerät wieder laden.</p>";
     h += '<div class="actions"><button class="btn" data-act="exportstate">⬇ Lernstand sichern</button><label class="btn">⬆ Lernstand laden<input type="file" id="importstate" accept=".json" hidden></label><button class="btn" data-act="resetstate">Lernstand löschen</button></div></section>';
     if (CFG.lehrkraft) h += pcheckHtml();
@@ -2460,7 +2460,7 @@
     h += '<p class="tier-note">' + esc(NAME) + " · Version " + esc(CFG.version || "Prototyp") + " · " + esc(CFG.mode === "scorm" ? "Moodle" : "GitHub") + "</p></main>";
     app.innerHTML = h;
     var t = document.getElementById("setT"); if (t) t.addEventListener("change", function () { S.p.t = t.checked; save(); toast(t.checked ? "Lehrkraft-Modus an" : "Lehrkraft-Modus aus"); renderSettings(); });
-    document.getElementById("setBase").addEventListener("change", function (e) { S.p.base = e.target.value.trim(); save(); renderSettings(); });
+    if (CFG.lehrkraft) document.getElementById("setBase").addEventListener("change", function (e) { S.p.base = e.target.value.trim(); save(); renderSettings(); });
     document.getElementById("importstate").addEventListener("change", function (e) {
       var f = e.target.files[0]; if (!f) return; var r = new FileReader();
       r.onload = function () { try { var s = JSON.parse(r.result); if (s && s.b) { S = s; S.p = S.p || { n: 2, s: 2, u: 2 }; S.ui = S.ui || {}; initKurs(); save(); toast("Lernstand geladen"); renderSettings(); } } catch (x) { toast("Datei nicht lesbar"); } };
@@ -2481,7 +2481,8 @@
   var DK = window.DIDAKTIK || { haupt: {}, blatt: {} };
   S.p.d = S.p.d === 45 ? 45 : 90;
   (function () { var q = new URLSearchParams(location.search); if (q.get("d") === "45") S.p.d = 45; })();
-  var KLASSEN = P && P.klassen ? Object.keys(P.klassen) : [];
+  /* Schülerversion: keine Klassen (WG12a/WG12b), sondern ein gemeinsamer Plan in der Reihenfolge P.folge */
+  var KLASSEN = P && P.klassen ? (CFG.lehrkraft ? Object.keys(P.klassen) : ["Kurs"]) : [];
   function initKurs() {
     S.plans = S.plans || {};
     if (!S.k || KLASSEN.indexOf(S.k) < 0) S.k = KLASSEN[0] || "";
@@ -2631,8 +2632,9 @@
     if (P && !solo) h += '<div class="hb-row3">' + progressBar(id) + "</div>";
     if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
     /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
-    if (id && (P || solo)) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!S.ui.strip + '" title="' + (S.ui.strip ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (S.ui.strip ? "▴" : "▾") + "</button>";
-    return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + (id && !S.ui.strip ? " strip-zu" : "")) + "</header>";
+    var offen = id ? S.ui.strip : S.ui.strip0; // Lerneinheit und Startseite merken sich die Leiste getrennt; beide starten zugeklappt
+    if (P || solo) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!offen + '" title="' + (offen ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (offen ? "▴" : "▾") + "</button>";
+    return h.replace('<header class="topbar no-print', '<header class="topbar no-print' + ((P || solo) && !offen ? " strip-zu" : "")) + "</header>";
   }
   function controls(id) {
     function seg(key, labels, title, vals) {
@@ -2715,7 +2717,7 @@
   ACT.hbseg = function (el) { if (hbPin && hbPop && hbPop.style.display === "block" && hbPop.dataset.i === el.dataset.i) { hideSegPop(); return; } showSegPop(el, true); if (hbPop) hbPop.dataset.i = el.dataset.i; };
   ACT.lstoggle = function () { S.ui.ls = !S.ui.ls; save(); rerenderKeep(); };
   ACT.hbcollapse = function () { S.ui.hc = !S.ui.hc; save(); rerenderKeep(); };
-  ACT.striptg = function () { S.ui.strip = S.ui.strip ? 0 : 1; save(); rerenderKeep(); };
+  ACT.striptg = function () { var k = currentSheet() ? "strip" : "strip0"; S.ui[k] = S.ui[k] ? 0 : 1; save(); rerenderKeep(); };
   ACT.aidtask = function (el) {
     var id = currentSheet(), task = el.closest(".task"); if (!id || !task) return;
     var k = "aid." + task.dataset.task, on = !SB(id).a[k];
@@ -3283,10 +3285,10 @@
     }
     var m = h.match(/^(1[23]\.[12]-[A-Z]\d*b?)(?:-(.+))?$/);
     if (m && C.blaetter[m[1]]) return renderSheet(m[1], m[2] ? h : null);
-    if (h === "test") renderTestGen(new URLSearchParams(q));
+    if (h === "test" && CFG.lehrkraft) renderTestGen(new URLSearchParams(q));
     else if (h === "klausur" && window.KLAUSUR) window.KLAUSUR.render(new URLSearchParams(q));
     else if (h === "wheresoft") renderWheresoft();
-    else if (h === "bilder") renderImages();
+    else if (h === "bilder" && CFG.lehrkraft) renderImages();
     else if (h === "einstellungen") renderSettings();
     else if (h === "glossar") renderGlossary();
     else if (h === "wiederholen") renderWiederholen(new URLSearchParams(q));
@@ -3318,11 +3320,19 @@
     return out;
   }
   function planPos(key) { var f = folge(); for (var i = 0; i < f.length; i++) if (f[i].key === key) return i; return -1; }
-  function hereKey() { var f = folge(), k = PS().here || KL().here; return planPos(k) >= 0 ? k : (f[0] ? f[0].key : null); }
+  /* Wer „Hier sind wir“ setzen darf: die Lehrkraft und die Lernenden in der Schülerversion zum Durchklicken.
+     Im Moodle-Paket steht die Stelle fest: Es ist die Lerneinheit, die gerade offen ist. */
+  function darfSetzen() { return teacher() || (!CFG.lehrkraft && !soloMode()); }
+  function soloKey() { // nicht eingeplant (Reserve): die letzte eingeplante Lerneinheit derselben Reihe
+    if (planPos(CFG.sheet) >= 0) return CFG.sheet;
+    var ro = reiheOf(CFG.sheet), da = ro ? ro.r.blaetter.filter(function (b) { return planPos(b) >= 0; }) : [];
+    return da[da.length - 1];
+  }
+  function hereKey() { var f = folge(), k = soloMode() ? soloKey() : PS().here || KL().here; return planPos(k) >= 0 ? k : (f[0] ? f[0].key : null); }
   function hereIdx() { return Math.max(0, planPos(hereKey())); }
   function planText(key) { var o = PS().txt || {}; return o[key] != null ? o[key] : ((KL().txt || {})[key] || ""); }
   function entryTitle(e) { return e.typ === "blatt" ? e.id.split("-")[1] + " " + sheetMeta(e.id).titel : (e.z.typ === "wdh" ? "⟲ " : "◌ ") + e.z.t; }
-  function hereTitle() { var f = folge(), e = f[hereIdx()]; return e ? entryTitle(e) : "–"; }
+  function hereTitle() { if (soloMode() && C.blaetter[CFG.sheet]) return entryTitle({ typ: "blatt", id: CFG.sheet }); var f = folge(), e = f[hereIdx()]; return e ? entryTitle(e) : "–"; }
   function planLabel(id) { var p = planPos(id); if (p < 0) return "nicht eingeplant (Reserve)"; var t = planText(id); return "Nr. " + (p + 1) + " von " + folge().length + (t ? " · " + t : ""); }
   /* Ersatz für die früheren Wochenfunktionen: Position statt Schulwoche */
   function planBel() { var b = {}; folge().forEach(function (e, i) { if (e.typ === "blatt") b[e.id] = i + 1; }); return b; }
@@ -3373,7 +3383,7 @@
       h += '<div class="pop-s ' + s + '">' + stl + " · Lernstand: " + STATUS[SB(id).st] + "</div>";
     }
     if (it.typ !== "blatt") h += '<div class="pop-s ' + s + '">' + stl + "</div>";
-    h += '<div class="pop-a">' + (it.typ === "blatt" ? '<a class="btn small primary" href="#' + it.id + '">Lerneinheit öffnen</a>' : "") + (teacher() && s !== "now" ? '<button class="btn small" data-act="phere" data-key="' + esc(it.key) + '">📍 Hier sind wir</button>' : "") + "</div>";
+    h += '<div class="pop-a">' + (it.typ === "blatt" ? '<a class="btn small primary" href="#' + it.id + '">Lerneinheit öffnen</a>' : "") + (darfSetzen() && s !== "now" ? '<button class="btn small" data-act="phere" data-key="' + esc(it.key) + '">📍 Hier sind wir</button>' : "") + "</div>";
     return h;
   }
 
@@ -3416,11 +3426,11 @@
   function drawPlan() {
     var box = document.getElementById("planbox"); if (!box) return;
     var rr = reiheById(planState.r) || { h: C.halbjahre[0], r: C.halbjahre[0].reihen[0] }, r = rr.r, ls = lsOf(r.id), items = reiheItems(r), ds = reiheDS(r), hsw = hereSW();
-    var h = '<div class="plan-head"><div><span class="ls-kicker">🧭 Reihenplan · ' + esc(S.k) + " · Schuljahr " + esc(P.schuljahr) + '</span><h2>' + esc(rr.h.id) + " · " + esc(rLong(r)) + ": " + esc(r.titel) + "</h2></div>" + kursSeg() + pid("PLAN-" + r.id) + '<button class="btn small" data-act="closemodal">✕ Schließen</button></div>';
+    var h = '<div class="plan-head"><div><span class="ls-kicker">🧭 Reihenplan · ' + (CFG.lehrkraft ? esc(S.k) + " · " : "") + "Schuljahr " + esc(P.schuljahr) + '</span><h2>' + esc(rr.h.id) + " · " + esc(rLong(r)) + ": " + esc(r.titel) + "</h2></div>" + kursSeg() + pid("PLAN-" + r.id) + '<button class="btn small" data-act="closemodal">✕ Schließen</button></div>';
     h += '<div class="plan-tabs" role="tablist">' + C.halbjahre.map(function (hj) {
       return '<span class="pt-h">' + hj.id + "</span>" + hj.reihen.map(function (x) { return '<button role="tab" data-act="planreihe" data-r="' + x.id + '" aria-selected="' + (x.id === r.id && planState.view !== "jahr") + '" class="pt ' + x.farbe + (x.optional ? " opt" : "") + '" title="' + esc(x.titel) + '">' + esc(rName(x)) + "</button>"; }).join("");
     }).join("") + '<button class="pt jahr" data-act="planjahr" aria-selected="' + (planState.view === "jahr") + '">📋 ganzer Ablauf</button></div>';
-    h += '<div class="plan-here"><div><b>📍 Hier sind wir (' + esc(S.k) + "):</b> " + esc(hereTitle()) + " · Nr. " + hsw + " von " + folge().length + (teacher() ? ' <span class="tier-note">(per Klick auf 📍 in einer Zeile ändern)</span>' : "") + "</div>" + yearStrip(r) + "</div>";
+    h += '<div class="plan-here"><div><b>📍 ' + (soloMode() ? "Hier sind Sie" : "Hier sind wir") + (CFG.lehrkraft ? " (" + esc(S.k) + ")" : "") + ":</b> " + esc(hereTitle()) + (soloMode() && planPos(CFG.sheet) < 0 ? " (Reserve)" : " · Nr. " + hsw + " von " + folge().length) + (darfSetzen() ? ' <span class="tier-note">(per Klick auf 📍 in einer Zeile ändern)</span>' : "") + "</div>" + yearStrip(r) + "</div>";
     if (planState.view === "jahr") { box.innerHTML = h + yearTable() + planFooter(); return; }
     h += '<div class="plan-ls ' + r.farbe + '"><div class="ls-kicker">Gesamthandlung (Lernsituation) · Auftraggeber: ' + esc(ls.auftraggeber || "") + "</div><h3>" + esc(ls.titel || r.titel) + "</h3><p>" + fmt(tri(ls.lage) || "") + "</p>" +
       (ls.problem ? '<p class="ls-problem">❓ <b>Hauptproblem:</b> ' + fmt(tri(ls.problem)) + "</p>" : "") + (ls.auftrag ? "<p><b>Auftrag:</b> " + fmt(tri(ls.auftrag)) + "</p>" : "") +
@@ -3432,7 +3442,7 @@
     h += '<div class="plan-vh"><div class="ls-kicker">Vollständige Handlung über die Reihe' + (openId ? " – markiert: " + esc(openId.split("-")[1]) : "") + "</div>" + vhStrip(vh) + vhReihe(r) + "</div>";
     h += '<div class="seq" style="--c:var(--' + r.farbe + ')"><div class="seq-head"><div class="seq-time">Nr.</div><div class="seq-lane">' +
       '<div class="part" style="left:16.6%"><b>:wheresoft</b><small>' + esc(ls.auftraggeber || "Auftraggeber") + "</small></div>" +
-      '<div class="part kurs" style="left:50%"><b>:' + esc(S.k || "WG12") + "</b><small>Ihr Kurs</small></div>" +
+      '<div class="part kurs" style="left:50%"><b>:' + esc(CFG.lehrkraft ? S.k || "WG12" : "Kurs") + "</b><small>Ihr Kurs</small></div>" +
       '<div class="part prod" style="left:83.4%"><b>:' + esc((ls.produkt || "Produkt").split(" ")[0]) + "</b><small>" + esc(ls.produkt || "") + "</small></div></div></div>";
     h += '<div class="seq-body">';
     var kk = 0;
@@ -3482,7 +3492,7 @@
           h += ptextInput(id) + '<button class="btn small" data-act="pmove" data-key="' + id + '" data-d="-1" title="eine Stelle früher">▲ früher</button><button class="btn small" data-act="pmove" data-key="' + id + '" data-d="1" title="eine Stelle später">▼ später</button>';
           h += (cls.indexOf("now") < 0 ? '<button class="btn small" data-act="phere" data-key="' + id + '">📍 Hier sind wir</button>' : "") + '<button class="btn small" data-act="zadd" data-key="' + id + '">＋ Puffer danach</button><button class="btn small" data-act="punplan" data-key="' + id + '">aus dem Plan nehmen</button>';
         } else h += '<button class="btn small" data-act="pplan" data-id="' + id + '">einplanen</button>';
-      }
+      } else if (darfSetzen() && p >= 0 && cls.indexOf("now") < 0) h += '<button class="btn small" data-act="phere" data-key="' + id + '">📍 Hier sind wir</button>';
       h += "</div></div>";
     }
     return h;
@@ -3516,7 +3526,7 @@
   }
   function planFooter() {
     var h = '<div class="plan-foot">';
-    h += '<p class="tier-note" style="margin:0">Der Plan ist eine Reihenfolge ohne Datum. ' + (teacher() ? "Das freie Feld beschreiben Sie selbst oder lassen es leer. Mit 📍 setzen Sie „Hier sind wir“. Änderungen bleiben auf diesem Gerät; sichern Sie sie als Datei." : "Im Lehrkraft-Modus lässt sich der Plan anpassen.") + "</p>";
+    h += '<p class="tier-note" style="margin:0">Der Plan ist eine Reihenfolge ohne Datum. ' + (teacher() ? "Das freie Feld beschreiben Sie selbst oder lassen es leer. Mit 📍 setzen Sie „Hier sind wir“. Änderungen bleiben auf diesem Gerät; sichern Sie sie als Datei." : CFG.lehrkraft ? "Im Lehrkraft-Modus lässt sich der Plan anpassen." : darfSetzen() ? "Klicken Sie auf eine Zeile und dann auf „📍 Hier sind wir“, um Ihre Stelle zu setzen. Das bleibt auf diesem Gerät gespeichert." : "") + "</p>";
     if (teacher()) h += '<div class="actions"><button class="btn small" data-act="pexport">⬇ Plan sichern</button><label class="btn small">⬆ Plan laden<input type="file" id="pimport3" accept=".json" hidden></label><button class="btn small" data-act="preset">Vorschlag wiederherstellen</button></div>';
     return h + "</div>";
   }
@@ -4006,7 +4016,7 @@
     var sh = prepare(id), d = dk(id), b = SB(id), meta = sheetMeta(id), lab = ["–", "noch nicht", "ein bisschen", "ziemlich", "sicher"], name = (S.nm || "").trim() || (window.SCORM && SCORM.active() && SCORM.studentName()) || "";
     var heute = new Date(), dat = ("0" + heute.getDate()).slice(-2) + "." + ("0" + (heute.getMonth() + 1)).slice(-2) + "." + heute.getFullYear();
     var body = wP("Exit-Ticket", { b: true, sz: 36, after: 40 }) + wP("ByteBach · Wirtschaftsinformatik · Berufskolleg Bachstraße", { sz: 18, col: "4B5563", after: 200 });
-    body += wTable([2600, 7038], [["Name", name || "(bitte eintragen)"]].concat(soloMode() ? [] : [["Kurs", S.k || ""]]).concat([["Datum", dat], ["Doppelstunde", id + " · " + meta.titel], ["Lernstand", STATUS[b.st] || ""], ["Blitzcheck", b.q ? b.q.s + " von " + b.q.m + " richtig" : "nicht bearbeitet"]]));
+    body += wTable([2600, 7038], [["Name", name || "(bitte eintragen)"]].concat(!CFG.lehrkraft ? [] : [["Kurs", S.k || ""]]).concat([["Datum", dat], ["Doppelstunde", id + " · " + meta.titel], ["Lernstand", STATUS[b.st] || ""], ["Blitzcheck", b.q ? b.q.s + " von " + b.q.m + " richtig" : "nicht bearbeitet"]]));
     if (d.frage) body += wP("Problem der Stunde", { b: true, before: 120 }) + wP(plainTxt2(tri(d.frage))) + wP("Meine Antwort", { b: true }) + wP(val(id, "K.antwort") || "–", { shade: "F3F4F6" });
     if ((sh.ichkann || []).length) body += wP("Selbsteinschätzung", { b: true, before: 160 }) + wTable([5838, 1900, 1900], [["Ich kann …", "zu Beginn", "am Ende"]].concat(sh.ichkann.map(function (t, i) { return [plainTxt2(t), lab[(b.pre || [])[i] || 0], lab[(b.post || [])[i] || 0]]; })), "E5E7EB");
     var kr = [["ziel", "Ich habe das Ziel der Stunde erreicht."], ["hilfe", "Ich habe Hilfen genutzt, bevor ich aufgegeben habe."], ["team", "Wir haben die Rollen gewechselt und uns gegenseitig geholfen."]];
@@ -4031,7 +4041,7 @@
     var blob = exitDocx(id); if (!blob) { toast("Word-Datei konnte nicht erstellt werden"); return; }
     var b = SB(id); b.x = 1; save();
     var nm = (S.nm || "Name").replace(/[^A-Za-zÄÖÜäöüß0-9]+/g, "_");
-    download(blob, "Exit-Ticket_" + (S.k || "WG12") + "_" + id + "_" + nm + ".docx");
+    download(blob, "Exit-Ticket_" + (CFG.lehrkraft ? (S.k || "WG12") + "_" : "") + id + "_" + nm + ".docx");
     toast("Exit-Ticket als Word-Datei gespeichert.");
   };
   document.addEventListener("change", function (e) { if (e.target.id === "exitName") { S.nm = e.target.value.trim(); save(); } });
@@ -4185,7 +4195,7 @@
     var sh = prepare(id), d = dk(id), b = SB(id), meta = sheetMeta(id), lab = ["–", "noch nicht", "ein bisschen", "ziemlich", "sicher"];
     var name = (S.nm || "").trim() || (window.SCORM && SCORM.active() && SCORM.studentName()) || "";
     var heute = new Date(), dat = ("0" + heute.getDate()).slice(-2) + "." + ("0" + (heute.getMonth() + 1)).slice(-2) + "." + heute.getFullYear();
-    var L = ["EXIT-TICKET – " + id + " " + meta.titel, (name ? "Name: " + name + " · " : "") + (soloMode() ? "" : "Kurs: " + (S.k || "") + " · ") + "Datum: " + dat,
+    var L = ["EXIT-TICKET – " + id + " " + meta.titel, (name ? "Name: " + name + " · " : "") + (!CFG.lehrkraft ? "" : "Kurs: " + (S.k || "") + " · ") + "Datum: " + dat,
       "Lernstand: " + (STATUS[b.st] || "–") + " · Blitzcheck: " + (b.q ? b.q.s + " von " + b.q.m + " richtig" : "nicht bearbeitet"), ""];
     if (d.frage) L.push("PROBLEM DER STUNDE: " + plainTxt2(tri(d.frage)), (val(id, "W.idee") ? "Meine Idee am Anfang: " + val(id, "W.idee") : ""), "Meine Antwort: " + (val(id, "K.antwort") || "–"), "");
     if ((sh.ichkann || []).length) { L.push("SELBSTEINSCHÄTZUNG (zu Beginn → am Ende)"); sh.ichkann.forEach(function (t, i) { L.push("– " + plainTxt2(t) + ": " + lab[(b.pre || [])[i] || 0] + " → " + lab[(b.post || [])[i] || 0]); }); L.push(""); }
@@ -4612,7 +4622,7 @@
   ACT.pwplenum = function () {
     var id = currentSheet(), d = dk(id), pw = d.pw, pk = (S.k || "") + "|" + id; S.pl = S.pl || {}; var pl = S.pl[pk] = S.pl[pk] || { n: [], txt: "", br: false };
     function draw() {
-      return '<div class="pwp-head"><span class="pb-k">Problem</span><span>' + fmt(tri(d.frage)) + '</span><span class="pwp-kl">' + esc(S.k || "") + '</span><button class="btn small" data-x="reset" title="Stimmen, Notizen und Brücke für diese Klasse zurücksetzen">↺ neu</button><button class="btn small" data-x="close">✕ schließen</button></div><div class="pwp-cards">' +
+      return '<div class="pwp-head"><span class="pb-k">Problem</span><span>' + fmt(tri(d.frage)) + '</span><span class="pwp-kl">' + esc(CFG.lehrkraft ? S.k || "" : "") + '</span><button class="btn small" data-x="reset" title="Stimmen, Notizen und Brücke für diese Klasse zurücksetzen">↺ neu</button><button class="btn small" data-x="close">✕ schließen</button></div><div class="pwp-cards">' +
         pw.ideen.map(function (o, i) { return '<div class="pwp-card' + (pl.br && i === pw.passt ? " passt" : "") + '"><span class="pw-l">' + LET[i] + '</span><div class="pwp-x">' + fmt(tri(o.x)) + "</div>" +
           (pl.br ? '<div class="pwp-k">' + fmt(tri(o.k)) + "</div>" : "") + '<div class="pwp-n"><button class="btn small" data-x="m" data-i="' + i + '">−</button><b>' + (pl.n[i] || 0) + '</b><button class="btn small" data-x="p" data-i="' + i + '">+</button></div></div>'; }).join("") + "</div>" +
         '<div class="pwp-own"><b>Ideen der Klasse</b><textarea id="pwp-txt" placeholder="Hier tippen Sie Formulierungen der Schülerinnen und Schüler mit …">' + esc(pl.txt) + "</textarea></div>" +
@@ -4625,7 +4635,7 @@
       if (x === "p") pl.n[+b.dataset.i] = (pl.n[+b.dataset.i] || 0) + 1;
       if (x === "m") pl.n[+b.dataset.i] = Math.max(0, (pl.n[+b.dataset.i] || 0) - 1);
       if (x === "br") pl.br = true;
-      if (x === "reset") { if (!window.confirm("Stimmen, Notizen und Brücke für " + (S.k || "diese Klasse") + " zurücksetzen?")) return; pl.n = []; pl.txt = ""; pl.br = false; m.querySelector(".pwp").innerHTML = draw(); save(); return; }
+      if (x === "reset") { if (!window.confirm("Stimmen, Notizen und Brücke für " + (CFG.lehrkraft && S.k || "diese Klasse") + " zurücksetzen?")) return; pl.n = []; pl.txt = ""; pl.br = false; m.querySelector(".pwp").innerHTML = draw(); save(); return; }
       var t = m.querySelector("#pwp-txt"); if (t) pl.txt = t.value; save(); m.querySelector(".pwp").innerHTML = draw();
     });
     m.addEventListener("input", function (e) { if (e.target.id === "pwp-txt") { pl.txt = e.target.value; save(); } });
@@ -4736,7 +4746,7 @@
     var sid = allSheets().filter(function (x) { return h === x || h.indexOf(x + "-") === 0; })[0];
     e.preventDefault(); e.stopPropagation();
     if (sid) ACT.soloseg({ dataset: { id: sid } });
-    else toast("Diese Seite gibt es nur in der Fassung für Lehrkräfte.");
+    else toast("Diese Seite gehört nicht zu diesem Lernpaket.");
   }, true);
 
   /* ---------- Tour: die wichtigsten Bedienelemente in neun Schritten ---------- */
@@ -6512,7 +6522,8 @@
   }
 
   /* ---------- Phasen-Leiste: eine farbige Schaltfläche je Phase, ohne Unterpunkte und ohne Minuten ---------- */
-  function nav12Phasen() { return soloMode() || !!(S.ui && S.ui.nav === "p"); }
+  /* Voreinstellung seit 26.12.2026: farbige Phasen. „Klassisch“ gilt nur nach einem Klick (navk); der frühere Wert S.ui.nav zählt nicht mehr. */
+  function nav12Phasen() { return soloMode() || !(S.ui && S.ui.navk); }
   function phDone12(id, k) {
     var b = SB(id), sh = D[id];
     if (k === "A") { var pf = taskPlan(sh).pflicht; return pf.length > 0 && pf.every(function (t) { return b.c[t.id] === 1; }); }
@@ -6539,7 +6550,7 @@
     var p = nav12Phasen();
     return '<div class="navsw" role="group" aria-label="Navigation">Navigation <span class="seg"><button data-act="navsw" data-v="p" aria-pressed="' + p + '">Phasen</button><button data-act="navsw" data-v="k" aria-pressed="' + !p + '">Klassisch</button></span></div>';
   }
-  ACT.navsw = function (el) { S.ui = S.ui || {}; S.ui.nav = el.dataset.v; save(); var id = currentSheet(); if (id) { refreshToc(id); nav12Scroll(); } };
+  ACT.navsw = function (el) { S.ui = S.ui || {}; S.ui.navk = el.dataset.v === "k" ? 1 : 0; save(); var id = currentSheet(); if (id) { refreshToc(id); nav12Scroll(); } };
   function tocHtml(id) { return ptPanel(id) + navSwitch12() + (nav12Phasen() ? tocPhasen12(id) : tocHtmlV8(id)); }
 
   /* Laufender Balken in der aktuellen Phase, Haken für durchlaufene Phasen */
@@ -6945,10 +6956,10 @@
     }
     var m = h.match(/^(1[23]\.[12]-[A-Z]\d*b?)(?:-(.+))?$/);
     if (m && C.blaetter[m[1]]) return renderSheet(m[1], m[2] ? h : null);
-    if (h === "test") renderTestGen(new URLSearchParams(q));
+    if (h === "test" && CFG.lehrkraft) renderTestGen(new URLSearchParams(q));
     else if (h === "klausur" && window.KLAUSUR) window.KLAUSUR.render(new URLSearchParams(q));
     else if (h === "wheresoft") renderWheresoft();
-    else if (h === "bilder") renderImages();
+    else if (h === "bilder" && CFG.lehrkraft) renderImages();
     else if (h === "einstellungen") renderSettings();
     else if (h === "glossar") renderGlossary();
     else if (h === "wiederholen") renderWiederholen(new URLSearchParams(q));
@@ -7501,7 +7512,7 @@
   /* ==== v15 BEGIN ==== */
   /* ==========================================================
      Version 15 (25.12.2026): Startseite „Heute zuerst“, Auftragsbrett, Überblick mit Bildern
-     – #karte      Startseite: aktuelle Lerneinheit, laufender Auftrag, das ganze Schuljahr
+     – #karte      Startseite: ausgewählte Lerneinheit (zuerst „Hier sind wir“), ihr Auftrag, das ganze Schuljahr
      – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
      – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
      – Überblick der Schülerversion: Problem und Person je Reihe, ein Bild nur bei der aktuellen Reihe.
@@ -7534,37 +7545,57 @@
     renderStart15();
   }
 
-  /* ---------- Startseite ---------- */
+  /* ---------- Startseite ----------
+     Ein Klick auf eine Lerneinheit oder eine Reihe wählt nur aus (wahl15): Der große Bereich oben passt sich an,
+     erst der blaue Knopf öffnet die Lerneinheit. „Hier sind wir“ ändert sich dabei nicht. */
+  var wahl15 = null; // ausgewählte Lerneinheit, null = „Hier sind wir“
   function renderStart15() {
     document.title = NAME + " – Wirtschaftsinformatik";
-    var hier = hier15(), meta = sheetMeta(hier.id), ro = reiheOf(hier.id), r = ro.r, k = r.karte || {}, lb = CFG.lehrkraft;
+    var hier = hier15(), id = wahl15 || hier.id, da = id === hier.id, meta = sheetMeta(id), r = reiheOf(id).r, k = r.karte || {}, sc = (P && P.schritte[id]) || {};
+    var lauf = r.blaetter.indexOf(hier.id) >= 0;
     var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
-    h += '<section class="s15-hero"><a class="s15-hb" href="#' + hier.id + '" tabindex="-1" aria-hidden="true"><img src="' + bild15("IMG-" + hier.id + "-01", k.bild) + '" alt=""></a><div class="s15-ht"><div>';
-    h += '<p class="s15-k">📍 ' + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") + "</p>";
-    h += "<h2>" + esc(meta.titel) + "</h2><p class=\"s15-w\">Auftrag von " + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
-    if (lb && teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
-    if (hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
-    h += '</div><p class="s15-btns"><a class="s15-go" href="#' + hier.id + '">Lerneinheit ' + esc(kurzId(hier.id)) + " öffnen →</a>" + (P ? '<button class="btn" data-act="plan">🧭 Reihenplan</button>' : "") + "</p></div></section>";
-    h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : "Laufender Auftrag") + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
+    h += '<section class="s15-hero" id="s15-hero"><div class="s15-hb"><img src="' + bild15("IMG-" + id + "-01", k.bild) + '" alt=""></div><div class="s15-ht"><div>';
+    h += '<p class="s15-k">' + (da ? "📍 " + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") : "Ausgewählt: " + esc(rLong(r) + " · " + kurzId(id))) + "</p>";
+    h += "<h2>" + esc(meta.titel) + reserve15(id) + "</h2>" + (sc.a ? '<p class="s15-p">„' + esc(sc.a) + "“</p>" : "") + '<p class="s15-w">Auftrag von ' + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
+    if (teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
+    if (da && hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
+    h += '</div><div class="s15-btns"><a class="s15-go" href="#' + id + '">Lerneinheit ' + esc(kurzId(id)) + ' öffnen →</a><span class="s15-b2">';
+    if (!da) h += (P && planPos(id) >= 0 ? '<button class="btn" data-act="phere" data-key="' + id + '" title="Diese Lerneinheit als aktuellen Stand setzen">📍 „Hier sind wir“ setzen</button>' : "") + '<button class="btn" data-act="wahl15" data-id="' + hier.id + '">↩ Zurück zu ' + esc(kurzId(hier.id)) + "</button>";
+    else if (P) h += '<button class="btn" data-act="plan">🧭 Reihenplan</button>';
+    h += "</span></div></div></section>";
+    h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : lauf ? "Laufender Auftrag" : "Auftrag aus " + esc(rLong(r))) + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
       var s = stand15(b, hier);
-      return '<a class="s15-st ' + s + '" href="#' + b + '"' + (s === "now" ? ' aria-current="step"' : "") + '><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt="" loading="lazy"><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></a>"; }).join("") + "</div>";
+      return '<button type="button" class="s15-st ' + s + '" data-act="wahl15" data-id="' + b + '" aria-pressed="' + (b === id) + '"><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt=""><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : s === "now" ? "📍 " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></button>"; }).join("") + "</div>";
     h += '<div class="s15-hh"><h2 class="s15-h">Das ganze Schuljahr</h2><a class="btn" href="#schuljahr">Alle Aufträge ansehen →</a></div><div class="s15-year">';
     C.halbjahre.forEach(function (hj) { hj.reihen.forEach(function (x) {
-      h += '<a class="s15-y' + (x.id === r.id ? " now" : "") + (x.optional ? " opt" : "") + '" style="--c:var(--' + x.farbe + ')" href="#schuljahr" data-r15="' + x.id + '"><small>' + esc(hj.id + " · " + (x.optional ? "Zusatz" : rLong(x))) + "</small><b>" + esc(reiheTitel15(x)) + "</b>" + punkte15(x, hier) + "</a>";
+      h += '<button type="button" class="s15-y' + (x.optional ? " opt" : "") + '" style="--c:var(--' + x.farbe + ')" data-act="reihe15" data-r="' + x.id + '" aria-pressed="' + (x.id === r.id) + '"><small>' + esc(hj.id + " · " + (x.optional ? "Zusatz" : rLong(x))) + "</small><b>" + esc(reiheTitel15(x)) + "</b>" + punkte15(x, hier) + "</button>";
     }); });
     h += "</div>" + mapTools([], { ids: [] }) + "</main>";
     app.innerHTML = h;
   }
+  function waehle15(id, fokus) {
+    var y = window.scrollY; wahl15 = id === hier15().id ? null : id;
+    renderStart15(); headerHeight(); window.scrollTo(0, y);
+    var f = document.querySelector(fokus) || document.querySelector('.s15-st[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
+    var go = document.querySelector(".s15-go"), tb = document.getElementById("topbar");
+    if (go && go.getBoundingClientRect().top < (tb ? tb.getBoundingClientRect().bottom : 0)) window.scrollTo({ top: 0, behavior: "smooth" }); // der große Bereich war schon nach oben weggescrollt
+    say13("Ausgewählt: " + kurzId(id) + " " + sheetMeta(id).titel);
+  }
+  ACT.wahl15 = function (el) { waehle15(el.dataset.id, '.s15-st[data-id="' + el.dataset.id + '"]'); };
+  ACT.reihe15 = function (el) { // die aktuelle Lerneinheit der Reihe, sonst ihre erste
+    var r = reiheById(el.dataset.r).r, hier = hier15();
+    waehle15(r.blaetter.indexOf(hier.id) >= 0 ? hier.id : r.blaetter[0], '.s15-y[data-r="' + r.id + '"]');
+  };
+  ["phere", "kurs"].forEach(function (a) { var alt = ACT[a]; ACT[a] = function (el) { wahl15 = null; alt(el); }; });
+  window.addEventListener("hashchange", function () { wahl15 = null; }, true);
 
   /* ---------- Auftragsbrett ---------- */
-  var ziel15 = null; // Reihe, die nach einem Klick auf der Startseite aufgeklappt erscheint
-  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-r15]"); if (a) ziel15 = a.dataset.r15; }, true);
   function karte15(r, hier) {
     var k = r.karte || {}, on = r.blaetter.indexOf(hier.id) >= 0, lb = CFG.lehrkraft;
     var h = '<article class="s15-c' + (on ? " now" : "") + (r.optional ? " opt" : "") + '" id="auftrag-' + r.id + '" style="--c:var(--' + r.farbe + ')"><div class="s15-cb"><img src="' + bild15(k.bild) + '" alt="" loading="lazy">' + (on ? '<span class="s15-pin">📍 Hier sind wir</span>' : "") + "</div>";
     h += '<div class="s15-ct"><small>' + esc(rLong(r)) + "</small><h3>" + esc(reiheTitel15(r)) + "</h3><p>" + esc(k.problem) + '</p><p class="s15-w">' + esc(k.wer) + "</p>" + punkte15(r, hier) + "</div>";
-    h += '<details class="s15-d"' + (ziel15 === r.id ? " open" : "") + "><summary>" + r.blaetter.length + " Lerneinheiten" + (lb ? " und Fachbegriffe" : "") + "</summary><ol>" + r.blaetter.map(function (b) {
+    h += '<details class="s15-d"><summary>' + r.blaetter.length + " Lerneinheiten" + (lb ? " und Fachbegriffe" : "") + "</summary><ol>" + r.blaetter.map(function (b) {
       var s = stand15(b, hier), m = sheetMeta(b), st = SB(b).st;
       return '<li class="' + s + '"><a href="#' + b + '"><span class="mono">' + esc(kurzId(b)) + "</span><span>" + esc(m.titel) + (s === "past" ? ' <span class="s15-ok" title="' + STAND15.past + '">✓</span>' : s === "now" ? " 📍" : "") + (st !== "offen" ? ' <span class="s15-lst">' + esc(STATUS[st]) + "</span>" : "") + reserve15(b) + (lb && m.thema ? "<small>" + esc(m.thema) + "</small>" : "") + "</span></a></li>"; }).join("") + "</ol>";
     if (lb && k.begriffe) h += '<p class="s15-bg"><b>Fachbegriffe</b> ' + k.begriffe.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" ") + "</p>";
@@ -7578,9 +7609,7 @@
     });
     h += '<p class="s15-alt no-print"><a href="#karte-uml">Bisherige Karte als Klassendiagramm ansehen</a></p></main>';
     app.innerHTML = h;
-    var z = ziel15 && document.getElementById("auftrag-" + ziel15); ziel15 = null;
     window.scrollTo(0, 0);
-    if (z) requestAnimationFrame(function () { z.scrollIntoView({ block: "start" }); });
   }
   ACT.alle15 = function (el) {
     var ds = document.querySelectorAll(".s15-d"), auf = !Array.prototype.every.call(ds, function (d) { return d.open; });
