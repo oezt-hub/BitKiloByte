@@ -73,19 +73,83 @@
     if (!bar || !task || bar.querySelector(".cw13-check")) return;
     var src = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]');
     if (!src || !/Code prüfen/.test(src.textContent)) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "btn small cw13-check"; b.textContent = "🔍 Code prüfen";
-    b.title = "ByteBach prüft Ihren Code. Das Ergebnis steht unter der Aufgabe.";
+    /* Version 14: ein einziger Knopf „Ausführen und prüfen“ direkt unter dem Code; der zweite Prüfknopf unter den Tipps entfällt */
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary cw13-check"; b.textContent = "▶ Ausführen und prüfen";
+    b.title = "ByteBach führt Ihren Code aus und prüft ihn. Ausgabe und Ergebnis stehen direkt darunter.";
+    bar.classList.add("cw14"); task.classList.add("cw14-task");
     b.addEventListener("click", function () {
       var s2 = task.querySelector('.actions [data-act="selfdone"][data-t="' + cssq13(t.id) + '"]'); if (!s2) return;
-      s2.click();
+      b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
       setTimeout(function () {
-        var c = task.querySelector(".console-slot .console"); if (!c) return;
-        var r = c.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) c.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
-      }, 60);
+        var rb = bar.querySelector('[data-jl="run"]'); if (rb && !rb.disabled) rb.click();
+        s2.click();
+        b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+        var res = task.querySelector(".cr14"); if (!res) return;
+        res.classList.remove("cr14-neu"); void res.offsetWidth; res.classList.add("cr14-neu");
+        var r = res.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.bottom < 0) res.scrollIntoView({ block: "nearest", behavior: rm13() ? "auto" : "smooth" });
+      }, 40);
     });
     var run = bar.querySelector('[data-jl="run"]');
-    if (run && run.nextSibling) bar.insertBefore(b, run.nextSibling); else bar.appendChild(b);
+    if (run) bar.insertBefore(b, run); else bar.insertBefore(b, bar.firstChild);
+    // Aufgabentexte nennen den neuen Knopf
+    Array.prototype.forEach.call(task.querySelectorAll(":scope > p, .item.probe .tier-note, .item > .q"), function (p) {
+      var h = p.innerHTML, n = h.replace(/🔍 Code prüfen/g, "▶ Ausführen und prüfen").replace(/<b>▶ Ausführen<\/b>/g, "<b>▶ Ausführen und prüfen</b>");
+      if (n !== h) p.innerHTML = n;
+    });
   }
+  /* Version 14: SQL-Aufgaben nach demselben Muster – ein Knopf „Ausführen und prüfen“ direkt unter der Abfrage */
+  function sql14() {
+    document.querySelectorAll(".task:not(.sql14-done)").forEach(function (task) {
+      task.classList.add("sql14-done");
+      var items = task.querySelectorAll(".item"), sqls = task.querySelectorAll(".sql-actions"), chk = task.querySelector('.actions [data-act="check"]');
+      if (!sqls.length || !chk || task.querySelectorAll("textarea:not(.sql-in), input:not([type=hidden]), .dd-zone, .ch").length) return;
+      task.classList.add("sql14");
+      sqls.forEach(function (bar) {
+        var run = bar.querySelector('[data-act="sqlrun"]'); if (!run) return;
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn small primary sql14-btn"; b.textContent = "▶ Ausführen und prüfen";
+        b.title = "Die Abfrage ausführen und mit der Musterlösung vergleichen";
+        b.addEventListener("click", function () {
+          b.disabled = true; b.textContent = "⏳ Wird ausgeführt und geprüft …";
+          setTimeout(function () {
+            run.click(); var c2 = task.querySelector('.actions [data-act="check"]'); if (c2) c2.click();
+            b.disabled = false; b.textContent = "▶ Ausführen und prüfen";
+            var cs = task.querySelector(".console-slot .console"); if (cs) { cs.classList.remove("cr14-neu"); void cs.offsetWidth; cs.classList.add("cr14-neu"); }
+          }, 40);
+        });
+        bar.insertBefore(b, run); run.classList.add("sql14-run");
+        var note = bar.querySelector(".tier-note"); if (note) note.textContent = "Strg + Enter führt aus und prüft.";
+      });
+      Array.prototype.forEach.call(task.querySelectorAll(":scope > p"), function (p) { var h = p.innerHTML, n = h.replace(/✓ Prüfen/g, "▶ Ausführen und prüfen"); if (n !== h) p.innerHTML = n; });
+    });
+  }
+  if (typeof MutationObserver !== "undefined") { var sql14T = null; new MutationObserver(function () { clearTimeout(sql14T); sql14T = setTimeout(sql14, 60); }).observe(app, { childList: true, subtree: true }); }
+  /* Version 14: Ergebnis nach „Ausführen und prüfen“: zuerst die Ausgabe, dann was noch fehlt, dann der nächste Schritt; das Protokoll eingeklappt */
+  function cr14(id, t, te) {
+    var slot = te.querySelector(".console-slot"), con = slot && slot.querySelector(".console"); if (!con) return;
+    var txt = con.textContent, ok = /Sieht gut aus|Die Tests laufen\./.test(txt);
+    (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) { var li = te.querySelector('.item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p); });
+    var fails = con.innerHTML.split("\n").filter(function (l) { return /class="(bad|fbk|warn)"/.test(l) && !/Noch nicht vollständig/.test(l); });
+    var outs = (probeOuts14[id + "|" + t.id] || []).filter(function (o) { return o.got && o.got.trim(); }), outH = "";
+    if (outs.length) {
+      outH = outs.slice(0, 3).map(function (o) {
+        return (o.t.code ? '<div class="cr14-call">ByteBach hat aufgerufen: <code>' + esc(o.t.code.replace(/\s*\n\s*/g, " ")) + "</code></div>" : "") + '<pre class="cr14-pre">' + esc(o.got.trim()) + "</pre>";
+      }).join("");
+    } else {
+      var jo = te.querySelector(".jl-out"), lines = jo ? jo.textContent.split("\n").filter(function (l) { return l.trim() && !/^▶ |^✓ Programm beendet|^⏹/.test(l); }) : [];
+      if (lines.length) outH = '<pre class="cr14-pre">' + esc(lines.slice(-12).join("\n")) + "</pre>";
+    }
+    var next = "", nx = te.nextElementSibling; while (nx && !nx.classList.contains("task")) nx = nx.nextElementSibling;
+    if (ok) next = nx ? 'Weiter geht es mit <a href="#' + nx.id + '" data-act="jump" data-to="' + nx.id + '">' + esc((nx.querySelector(".task-head h4") || nx).textContent.split(" – ")[0]) + "</a>." : "Diese Aufgabe ist geschafft.";
+    else next = ES("Verbessern Sie die Stellen oben. Klicken Sie dann wieder auf ▶ Ausführen und prüfen. Die 💡 Tipps helfen weiter.", "Verbessern Sie die genannten Stellen und klicken Sie erneut auf ▶ Ausführen und prüfen. Bei Bedarf helfen die 💡 Tipps.");
+    var h = '<div class="cr14 ' + (ok ? "ok" : "bad") + ' cr14-neu" role="status"><div class="cr14-h">' + (ok ? "✓ Alles richtig" : "✗ Noch nicht ganz") + "</div>";
+    h += '<div class="cr14-out"><b>Das zeigt Ihr Programm</b>' + (outH || '<p class="tier-note">' + ES("Ihr Programm gibt nichts aus.", "Ihr Programm erzeugt keine Ausgabe.") + "</p>") + "</div>";
+    if (!ok && fails.length) h += '<div class="cr14-fix"><b>Das fehlt noch</b><div class="console">' + fails.slice(0, 6).join("\n") + "</div></div>";
+    h += '<p class="cr14-next">' + next + "</p>";
+    h += '<details class="cr14-prot"><summary>Prüfprotokoll ansehen</summary></details></div>';
+    slot.insertAdjacentHTML("afterbegin", h);
+    slot.querySelector(".cr14-prot").appendChild(con);
+  }
+
 
   /* ---------- Befund 7: Ziehaufgaben mit der Tastatur ----------
      Ablagefelder sind jetzt mit Tab erreichbar. Baustein mit Enter wählen, mit Tab zur Stelle, Enter legt ihn ab. */
@@ -211,23 +275,22 @@
     var ro = reiheOf(id); if (!ro) return "";
     var r = ro.r, ls = DK.haupt[r.id] || {}, regular = r.blaetter.filter(function (b) { return sheetMeta(b).ds !== "Reserve"; }), k = regular.indexOf(id) + 1;
     var h = '<div class="hb-row3 solo-reihe"><div class="hb-prog" style="--c:var(--' + r.farbe + ')">';
-    h += '<button class="iconbtn ueb13" data-act="ueberblick" title="Alle Reihen des Schuljahres – und wo Sie gerade stehen">🗺️ <span class="hide-sm">Überblick</span></button>';
     h += '<span class="hb-ls solo-ls" title="' + esc(rLong(r) + ": " + (ls.titel || r.titel)) + '"><span class="hb-r">' + rName(r) + '</span><span class="hb-lt">' + esc(ls.titel || r.titel) + "</span></span>";
     h += '<div class="hb-track" role="group" aria-label="Lerneinheiten dieser Reihe">' + r.blaetter.map(function (b) {
       var cur = b === id, res = sheetMeta(b).ds === "Reserve";
       return '<button class="hb-seg' + (cur ? " now cur" : "") + (res ? " reserve13" : "") + '" data-act="soloseg" data-id="' + b + '" title="' + esc(b.split("-")[1] + " " + sheetMeta(b).titel) + (res ? " (Reserve: nur, wenn Zeit bleibt)" : "") + (cur ? " – hier sind Sie" : "") + '"' + (cur ? ' aria-current="page"' : "") + "><span>" + esc(b.split("-")[1]) + "</span></button>";
     }).join("") + '<span class="hb-fin" title="Ziel der Reihe: ' + esc(ls.produkt || "") + '">🏁</span></div>';
     h += '<span class="hb-txt">' + (k ? "Lerneinheit " + k + " von " + regular.length : sheetMeta(id).ds === "Reserve" ? "Reserve" : "") + "</span>";
-    h += set13Btn();
-    if (CFG.tour) h += '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button>';
     return h + "</div>" + (SET13.open ? set13Pop() : "") + "</div>";
   }
   var _topbarV12 = topbar;
   topbar = function (crumbs, id) {
     if (!soloMode() || !id) return _topbarV12(crumbs, id);
-    var hc = S.ui.hc, h; S.ui.hc = 1; // ohne die alte Reglerzeile bauen
+    /* Version 14: Niveau, Sprache, Umfang und Dauer stehen wieder offen in der Kopfzeile (ein Klick genügt) */
+    var hc = S.ui.hc, h; S.ui.hc = 0;
     try { h = _topbarV12(crumbs, id); } finally { S.ui.hc = hc; }
-    h = h.replace('<header class="topbar no-print compact"', '<header class="topbar no-print solo13"');
+    h = h.replace('<header class="topbar no-print', '<header class="topbar no-print solo13');
+    if (CFG.tour) h = h.replace('<img class="schullogo', '<button class="iconbtn solo-hilfe" data-act="tour" title="Kurze Anleitung zu ByteBach">❓ <span class="hide-sm">Anleitung</span></button><img class="schullogo');
     return h.replace(/<button class="iconbtn hb-collapse"[^>]*>[^<]*<\/button>/, "");
   };
   // Höhe der Kopfzeile: --hb-r1 (oberste Zeile, scrollt in der Schülerversion weg), --header-h (was beim Scrollen stehen bleibt)
@@ -242,10 +305,10 @@
 
   /* ---------- Befund 13: Anleitung zeigt den Knopf „Einstellungen“ statt nur den Regler „Niveau“ ---------- */
   TOUR.forEach(function (st) {
-    if (/ueberblick/.test(st.sel || "")) st.sel = ".solo-reihe [data-act='ueberblick'], .hb-row2 [data-act='ueberblick']";
+    if (/ueberblick/.test(st.sel || "")) st.sel = ".hb-row2 .navgrp";
     if (st.t === "So arbeiten Sie heute") {
-      st.sel = ".set13-btn, .hb-row2 .controls";
-      st.x = "Mit ⚙️ <b>Einstellungen</b> legen Sie fest, wie Sie heute arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
+      st.sel = ".hb-row2 .controls";
+      st.x = "Oben in der Leiste stellen Sie jederzeit mit einem Klick ein, wie Sie arbeiten: <b>Niveau</b> (Basis, Standard oder Experte), <b>Sprache</b> („vereinfacht“ erklärt alles in kurzen Sätzen), <b>Umfang</b> (kompakt heißt weniger Pflichtaufgaben) und <b>Dauer</b>. Links steht immer das Einfachere. Ihre Lehrkraft sagt Ihnen, was heute gilt.";
     }
   });
 
@@ -359,8 +422,29 @@
     var ia = e.target.closest("a, button, input, select, textarea, label, [data-act], .term"); if (ia && s.contains(ia)) return;
     if (rm13() || printing || !d.animate || d.classList.contains("anim13-aus")) return;
     e.preventDefault();
-    anim13(d, d.__a13run ? !d.__a13want : !d.open);
+    var want = d.__a13run ? !d.__a13want : !d.open;
+    anim13(d, want);
+    keepPlace14(s);
+    if (want) fadeIn14(d);
   });
+  /* Version 14: Die angeklickte Überschrift bleibt beim Auf- und Zuklappen an ihrer Stelle im Fenster.
+     Verschiebt sich die Seite (z. B. weil sich die Kopfzeile ändert oder Inhalt darüber neu gezeichnet wird), wird nachgeführt. */
+  function keepPlace14(s) {
+    var t0 = s.getBoundingClientRect().top, t1 = performance.now();
+    (function f() {
+      if (!document.contains(s)) return;
+      var dy = s.getBoundingClientRect().top - t0;
+      if (Math.abs(dy) > 0.5) window.scrollBy(0, dy);
+      if (performance.now() - t1 < 520) requestAnimationFrame(f);
+    })();
+  }
+  /* Der neue Inhalt blendet sanft ein, statt plötzlich dazustehen */
+  function fadeIn14(d) {
+    Array.prototype.forEach.call(d.children, function (c) {
+      if (c.tagName === "SUMMARY" || !c.animate) return;
+      c.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    });
+  }
 
   /* ---------- nach jedem Aufbau der Lerneinheit ---------- */
   /* Zugänglichkeit (aus der Prüfung mit axe): Eingabefelder ohne Beschriftung bekommen die Frage als Namen,

@@ -3677,6 +3677,11 @@
       fb = main.filter(function (t) { return tier(t) === "basis"; })[0] || A.filter(function (t) { return tier(t) === "basis" && t.tier !== "zusatz"; })[0] || null;
       if (fb && main.indexOf(fb) >= 0) { chosen.push(fb); fb = null; }
     }
+    // Basis in der Einzelstunde: nie nur eine Code-Aufgabe, davor steht eine kurze Einstiegsaufgabe (auch bei „kompakt“)
+    if (n === 1 && D45() && chosen.length === 1 && (chosen[0].items || []).some(function (x) { return x.type === "code"; })) {
+      var ein = main.filter(function (t) { return tier(t) === "basis" && t !== chosen[0] && !(t.items || []).some(function (x) { return x.type === "code"; }); })[0];
+      if (ein && used + (ein.min || 8) <= 17) { chosen.push(ein); used += ein.min || 8; }
+    }
     if (fb) pf.push(fb);
     main.forEach(function (t) {
       if (chosen.indexOf(t) >= 0) { pf.push(t); return; }
@@ -5434,7 +5439,8 @@
   // Dateien für das Java-Labor: eigener Code + benötigte Klassen aus dem Projektstand
   // ctx: weiterer Text (Aufgabenstellung), dessen Klassennamen ebenfalls ins Labor kommen
   // own: Klassen, die in dieser Aufgabe selbst zu schreiben sind (nie unsichtbar aus der Lösung nachladen)
-  function jlFiles(id, code, ti, exceptKey, run, ctx, own) {
+  // anders(name, code): true, wenn die Klasse nicht als vorgegebener Reiter erscheinen soll
+  function jlFiles(id, code, ti, exceptKey, run, ctx, own, anders) {
     var st = jlState(id, ti, exceptKey), files = [], have = {}, main = run && run.main, kind, codes = {}, n;
     run = run || {}; own = own || [];
     for (n in st) codes[n] = st[n].code;
@@ -5456,6 +5462,7 @@
       Object.keys(st).forEach(function (x) {
         if (have[x] || !new RegExp("\\b" + x + "\\b").test(all)) return;
         if (st[x].hidden && own.indexOf(x) >= 0) return;
+        if (anders && anders(x, st[x].code)) return;
         have[x] = 1; added = true;
         files.push({ name: x + ".java", code: st[x].code, ro: true, hidden: st[x].hidden, note: st[x].src });
       });
@@ -5590,6 +5597,8 @@
   function jbFeedback(id, t, it) {
     var ta = document.querySelector('textarea.code-in[data-k="' + aKey(t, it) + '"]'), host = ta && (ta.closest(".item") || ta.parentNode).querySelector(".jb-host");
     if (!host || !host.__jblk || host.hidden) return [];
+    // In der Code-Ansicht ist nicht host, sondern der Rahmen .jl-bks ausgeblendet: Dann zählt nur der geschriebene Code
+    var bks = host.closest(".jl-bks"); if (bks && bks.style.display === "none") return [];
     return host.__jblk.feedback();
   }
   if (JB_OK && typeof MutationObserver !== "undefined") {
@@ -6601,10 +6610,17 @@
       var re = new RegExp("\\n([ \\t]*)((?:(?:public|private|protected|static|final|abstract)\\s+)*(?:[\\w<>\\[\\],]+\\s+)?" + nm + "\\s*\\([^)]*\\)\\s*(?:throws[^{]*)?\\{)"), m = re.exec(code);
       if (m) code = code.slice(0, m.index) + "\n" + m[1] + "// ▼ Hier ändern: " + nm + (/^[A-Z]/.test(nm) ? " (Konstruktor)" : "()") + code.slice(m.index);
     });
+    // Ein neuer Konstruktor gehört unter die Attribute und vor die erste Methode
+    var kon = add.filter(function (nm) { return nm === host; }), erste = kon.length ? /\n[ \t]*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws[^{]*)?\{/.exec(JLAB.mask(code)) : null;
+    if (erste) {
+      code = code.slice(0, erste.index).replace(/\s+$/, "") + "\n\n    // ▼ Hier ergänzen: Konstruktor " + host + "\n\n" + code.slice(erste.index).replace(/^\n+/, "");
+      add = add.filter(function (nm) { return nm !== host; });
+      if (!add.length) code += "\n";
+    }
     if (add.length) {
       var cut = code.lastIndexOf("}");
       code = code.slice(0, cut).replace(/\s+$/, "") + "\n\n    // ▼ Hier ergänzen: " + add.map(function (nm) { return /^[A-Z]/.test(nm) ? "Konstruktor " + nm : nm + "()"; }).join(", ") + "\n\n}\n";
-    } else code += "\n";
+    } else if (!erste) code += "\n";
     var model = null, msrc = JLAB.mergeInto(st[host].code, sol);
     try { model = JB_OK ? JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
     // Für die Blöcke: zu ändernde Methoden fehlen anfangs – sie werden aus Blöcken neu gebaut
@@ -6631,7 +6647,13 @@
   function cwFiles(id, t, it, k, code) {
     var ctx = JSON.stringify([t.title, t.x, t.text, t.blocks, t.material, (t.items || []).map(function (x) { return [x.q, x.out]; })]);
     var own = jlClassNames(typeof it.solution === "string" ? it.solution : "");
-    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own);
+    // Ist ein Testprogramm zu schreiben, stört ein älteres mit demselben Namen (z. B. BonusTest aus der letzten Lerneinheit)
+    var soll = {}; JLAB.splitClasses(jbSolution(t, it) || "").classes.forEach(function (c) { if (/\bstatic\s+void\s+main\s*\(/.test(c.code)) soll[c.name] = c.code.replace(/\s+/g, ""); });
+    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own, function (n, c) {
+      if (!soll[n]) return false;
+      var alt = JLAB.splitClasses(c).classes.filter(function (x) { return x.name === n; })[0];
+      return !!alt && /\bstatic\s+void\s+main\s*\(/.test(alt.code) && alt.code.replace(/\s+/g, "") !== soll[n];
+    });
     // vorgegebenes Testprogramm (run.test): eigener Reiter mit main, damit ▶ Ausführen die Objekte zeigt
     if (it.run && it.run.test) {
       var cn = (/class\s+(\w+)/.exec(it.run.test) || [])[1] || "Probelauf";

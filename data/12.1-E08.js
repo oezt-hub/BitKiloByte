@@ -748,8 +748,8 @@ window.CONTENT["12.1-E08"] = {
    "produkt": true,
    "x": {
     "e": "Schreiben Sie `BonusTest` für diese Buchungen: Zweirad Brenner hat 340 Punkte. Er bekommt 200 für eine Schulung und löst 100 ein. Zeigen Sie das Konto und den Wert an.",
-    "s": "Ergänzen Sie `einloesen(int anzahl)` (aus der Information) und schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an.",
-    "f": "Ergänzen Sie `einloesen(int anzahl)` (aus der Information) und schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an."
+    "s": "Die Methode `einloesen(int anzahl)` (aus der Information) steht schon in `Bonuskonto`. Schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an.",
+    "f": "Die Methode `einloesen(int anzahl)` (aus der Information) steht schon in `Bonuskonto`. Schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an."
    },
    "items": [
     {

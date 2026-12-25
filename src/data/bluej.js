@@ -465,7 +465,7 @@ window.BLUEJ = {
        "nr": "6",
        "titel": "Frau Roths Buchungen der Woche",
        "tier": "standard",
-       "x": "Ergänzen Sie `einloesen(int anzahl)` (aus der Information) und schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an.",
+       "x": "Die Methode `einloesen(int anzahl)` (aus der Information) steht schon in `Bonuskonto`. Schreiben Sie `BonusTest` für die Buchungen der Woche: Zweirad Brenner startet mit 340 Punkten, bekommt 200 Punkte für eine Schulung und löst 100 Punkte ein. Danach zeigen Sie Konto und Wert in Euro an.",
        "tests": [],
        "out": "Zweirad Brenner: 440 Punkte\nWert: 44.0 Euro"
       },

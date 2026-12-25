@@ -8,13 +8,22 @@
      – Schülerversion ohne IDs, Minuten und Zeitstrahl
      ========================================================== */
   var PH12 = { S: "Einstieg", E: "Anknüpfen", I: "Information", A: "Erarbeitung", V: "Präsentation & Auswertung", K: "Sicherung", R: "Reflexion", X: "Karteikarten" };
+  /* Schülerversion: Phasennamen in der Sprache der Lernenden (die Lehrkraft-Ansicht behält die Fachbegriffe) */
+  var PH12S = { S: "Das Problem", E: "Auffrischen", I: "So wird es gemacht", A: "Selbst machen", V: "Zeigen & vergleichen", K: "Das Wichtigste", R: "Wie lief es?", X: "Karteikarten" };
+  function ph12(k) { return (!teacher() && PH12S[k]) || PH12[k]; }
+  /* Verweise in Aufgaben und Tipps auf die Phasen nutzen in der Schülerversion die neuen Namen */
+  function phText14(t) {
+    return t.replace(/\b(aus|in|von|mit) der Information\b/g, "$1 „So wird es gemacht“").replace(/\bder Information\b/g, "aus „So wird es gemacht“")
+      .replace(/\b(dem|im) Informationsteil\b/g, "„So wird es gemacht“").replace(/\bim Einstieg\b/g, "bei „Das Problem“")
+      .replace(/\bam Ende der Erarbeitung\b/g, "am Ende von „Selbst machen“");
+  }
   var TI12 = { E: "Was wissen Sie schon? (optional)", I: "Das Neue für heute", V: "Ergebnisse vorstellen und auswerten", K: "Zurück zum Problem", R: "Rückblick und Exit-Ticket", X: "Karteikarten zum Üben" };
   PH_LABEL.V = "Präsentation & Auswertung";
 
   /* Kopf eines Abschnitts: Phase in der Phasenfarbe, Minuten nur für die Lehrkraft */
   function sectionHead(id, key, phase, title, minutes) {
     var vh = P ? (/-A\d$/.test(id) ? ({ S: [1], E: [1], I: [1], A: [4, 5], V: [4], K: [5], R: [5] })[key] : P.phasenImBlatt[key]) || [] : [];
-    var ph = PH12[key] || phase, ti = TI12[key] || title;
+    var ph = ph12(key) || phase, ti = TI12[key] || title;
     return '<div class="block-head"><span class="phase">' + esc(ph) + "</span><h2>" + esc(ti) + "</h2>" + (minutes && !soloMode() ? '<span class="time">ca. ' + minutes + " Min.</span>" : "") +
       (vh.length ? '<span class="vh-mini" title="Phase der vollständigen Handlung">' + vh.map(function (n) { return '<i style="background:' + VHC[n - 1] + '"></i>' + esc(P.phasen[n - 1].kurz); }).join(" / ") + "</span>" : "") +
       '<span class="spacer"></span>' + pid(id + "-" + key) + "</div>";
@@ -75,7 +84,7 @@
     h += '<div class="sit-clear"></div>';
     if (d.material) h += materialHtml(id, d.material);
     h += problemHtml(id, sh, d);
-    if (!soloMode()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
+    if (teacher()) h += '<details class="tl-fold" data-mem="T"' + (memOpen(id, "T", false) ? " open" : "") + '><summary>So läuft die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + " · Klick öffnet</summary>" + timeline(id, sh) + "</details>";
     return h + "</div></section>";
   }
 
@@ -184,7 +193,7 @@
     var parts = [], f = fehlerTask(id), mu = mehrUeben(id);
     if (plan.bonus.length) parts.push(["BB", "Bonus: " + plan.bonus.length + " weitere Aufgabe" + (plan.bonus.length > 1 ? "n" : ""), plan.bonus.map(function (t) { return renderTask(id, t, true); }).join("")]);
     if (mu) parts.push(["BU", "Mehr üben", mu]);
-    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f)]);
+    if (f) parts.push(["BF", "Fehler der Stunde", '<p style="margin-top:0">' + ES("Aus Fehlern lernt man. Finden Sie den Fehler. Erklären Sie ihn. Decken Sie erst danach die Lösung auf.", "Fehler sind Lerngelegenheiten. Finden und erklären Sie den Fehler, bevor Sie die Lösung aufdecken.") + "</p>" + renderTask(id, f) + fehlerAnimHtml(id)]);
     if (!parts.length) return "";
     var h = '<details class="bonus12" id="' + id + '-B" data-mem="BO"' + (memOpen(id, "BO", false) ? " open" : "") + '><summary><span class="b12-k">⭐ Bonusaufgaben</span><span class="b12-n">' + parts.map(function (p) { return p[1].replace(/^Bonus: /, ""); }).join(" · ") + "</span></summary>";
     h += '<p class="tier-note b12-intro">' + ES("Für alle, die schon fertig sind. Klappen Sie auf, was Sie machen möchten.", "Für alle, die mit den Aufgaben fertig sind und noch Zeit haben. Jeder Teil lässt sich einzeln aufklappen.") + "</p>";
@@ -403,12 +412,12 @@
     var d = dk(id), t = d.praes ? findTask(id, d.praes) : null;
     if (!t) return '<section class="block" id="' + id + '-V" hidden></section>';
     var h = '<section class="block" id="' + id + '-V">' + sectionHead(id, "V", "Auswertung", "Präsentation und Auswertung", mins(id, sh, "V"));
-    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
+    h += '<details class="pv12" id="' + id + '-V-PV" data-mem="PV"' + (memOpen(id, "PV", false) ? " open" : "") + '><summary>🎤 Vorbereitung der Präsentation <span class="tier-note">Zum Aufklappen, wenn Sie es brauchen: Checkliste mit Satzanfängen</span></summary><div class="pv12-in">' + pvHtml12(id, t) + "</div></details>";
     h += '<h3 class="sub" id="' + id + '-V-P">Ergebnisse vorstellen ' + pid(id + "-V-P") + "</h3>";
-    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> am Beamer vor." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
+    h += '<div class="box praes"><p><b>' + (D45() ? "Ein Team stellt" : "Zwei Teams stellen") + "</b> " + (D45() ? "seine" : "ihre") + ' Lösung zu <a href="#' + id + "-" + t.id + '" data-act="jump" data-to="' + id + "-" + t.id + '">Aufgabe ' + esc(t.nr) + " – " + fmt(t.title) + "</a> vor. Ihre Lehrkraft schaltet dafür Ihren Bildschirm auf den LFD, Sie bleiben an Ihrem Platz." + (D45() ? "" : " Das zweite Team ergänzt oder zeigt einen anderen Lösungsweg.") + "</p>";
     h += '<details class="more praes-more"><summary>So läuft das Vorstellen: Regeln und Satzbausteine</summary><div class="praes-grid"><div><b>Wer vorstellt …</b><ul><li>zeigt das Ergebnis,</li><li>erklärt den Weg mit Fachbegriffen,</li><li>nennt eine Stelle, die schwierig war.</li></ul></div><div><b>Wer zuhört …</b><ul><li>vergleicht mit der eigenen Lösung,</li><li>gibt mit der Feedback-Karte eine Rückmeldung,</li><li>notiert, was er oder sie übernimmt.</li></ul></div></div>';
     h += '<div class="satz"><b>Satzbausteine:</b> <span>„Mir ist aufgefallen, dass …“</span><span>„Bei uns sieht das anders aus, weil …“</span><span>„Könnt ihr erklären, warum …?“</span><span>„Eine Verbesserung wäre …“</span></div></details></div>';
-    h += '<h3 class="sub" id="' + id + '-V-FB">Feedback-Karte ' + pid(id + "-V-FB") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Für alle, die zuhören. Die Karte bleibt bei Ihnen. Sagen Sie dem Team Ihr Feedback.", "Für alle, die zuhören. Die Karte bleibt bei Ihnen: Geben Sie dem Team Ihr Feedback mündlich, mit den Satzanfängen.") + "</p>" + fbHtml12(id, t);
+    h += '<details class="fb-fold" id="' + id + '-V-FB" data-mem="FB"' + (memOpen(id, "FB", false) ? " open" : "") + '><summary><b>📝 Feedback-Karte</b> ' + pid(id + "-V-FB") + ' <span class="tier-note">Für alle, die zuhören. Die Karte bleibt bei Ihnen. Aufklappen, um die Feedback-Karte zu verwenden (optional).</span></summary><div class="fb-fold-in">' + fbHtml12(id, t) + "</div></details>";
     h += '<div class="item"><div class="q">Das übernehme ich aus der Präsentation:</div><textarea class="ans" data-k="V.mit" style="min-height:48px">' + esc(val(id, "V.mit")) + "</textarea></div>";
     h += '<h3 class="sub">Lösungsvergleich ' + pid(id + "-V-L") + '</h3><p class="tier-note" style="margin-top:0">' + ES("Nach der Präsentation: Legen Sie Ihre Lösung neben die Musterlösung. Ordnen Sie jeden Unterschied ein.", "Nach der Präsentation: Vergleichen Sie Ihre Lösung mit der Musterlösung und ordnen Sie jeden Unterschied ein.") + "</p>" + lvHtml12(id, t);
     if (teacher() && d.fehler) h += '<div class="teacher-note no-print">🧑‍🏫 Fürs Plenum: Der <a href="#' + id + '-BF" data-act="gofehler">Fehler der Stunde</a> steht bei den Bonusaufgaben am Ende der Erarbeitung.</div>';
@@ -456,9 +465,9 @@
     var st = SB(id), lk = LK[id];
     var h = topbar(crumbsFor(id), id) + "<main>";
     h += printHead(id, meta.titel);
-    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + "</div>";
-    h += '<div class="chips"><span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>";
-    h += '<span class="chip">' + (D45() ? "Einzelstunde" : "Doppelstunde") + (soloMode() ? "" : D45() ? " · 45 Min." : " · 90 Min.") + "</span>";
+    h += '<div class="page-head"><h1>' + esc(meta.titel) + "</h1>" + pid(id) + (teacher() && meta.thema ? '<div class="lk-thema">Fachthema: ' + esc(meta.thema) + "</div>" : "") + "</div>";
+    h += '<div class="chips">' + (meta.art === "K" && !teacher() ? "" : '<span class="chip ' + (meta.art === "K" ? "k" : meta.art === "V" ? "v" : meta.art === "A" ? "a" : "s") + '" title="' + (ART13[meta.art] || "") + '">' + ({ K: "Kern", V: "Vertiefung", S: "Selbstlernblatt", A: "Abnahme" }[meta.art] || meta.art) + "</span>");
+
     if (teacher() && P) h += '<span class="chip">' + esc(S.k) + ": " + esc(planLabel(id)) + "</span>" + (hereKey() === id ? '<span class="chip here-chip">📍 Hier sind wir</span>' : '<button class="chip btnchip" data-act="phere" data-key="' + id + '" title="Diese Doppelstunde als aktuelle Stelle markieren">📍 Hier sind wir setzen</button>');
     h += '<span class="status13 no-print"><span class="status13-l" id="' + id + '-stl">Mein Stand:</span><span class="seg status-seg" role="group" aria-labelledby="' + id + '-stl" title="Schätzen Sie selbst ein, wie gut Sie das Thema dieser Lerneinheit können. Nur Sie sehen das.">' + ["offen", "ueben", "sitzt"].map(function (s) {
       return '<button data-act="status" data-s="' + s + '" aria-pressed="' + (st.st === s) + '" title="' + STATUS13[s] + '">' + STATUS[s] + "</button>"; }).join("") + "</span></span>" + headActions(id) + "</div>";
@@ -497,13 +506,12 @@
     var h = '<div class="pnav-h">Ihr Weg durch die ' + (D45() ? "Einzelstunde" : "Doppelstunde") + '</div><div class="pnav">';
     steps.forEach(function (s, i) {
       var dn = phDone12(id, s.k);
-      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(PH12[s.k]) +
+      h += '<a class="pbtn ph-' + s.k + (dn ? " done" : "") + '" href="#' + id + "-" + s.k + '" data-act="jump" data-to="' + id + "-" + s.k + '" data-p12="' + s.k + '"><span class="n" data-n="' + (i + 1) + '">' + (dn ? "✓" : i + 1) + '</span><span class="lb">' + esc(ph12(s.k)) +
         (s.k === "E" ? ' <small class="opt">(optional)</small>' : "") + '<span class="hier">● Sie sind hier</span></span></a>';
     });
     var f = kkFaellig12(id);
-    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">Karteikarten zum Üben<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
+    if (f >= 0) h += '<a class="pbtn ph-X" href="#' + id + '-X" data-act="jump" data-to="' + id + '-X" data-p12="X"><span class="n" aria-hidden="true"></span><span class="lb">' + (teacher() ? "Karteikarten zum Üben" : "Karteikarten") + '<span class="kkn' + (f > 0 ? "" : " ok") + '">' + (f > 0 ? f + " fällig" : "alles wiederholt") + '</span><span class="hier">● Sie sind hier</span></span></a>';
     h += "</div>";
-    if (!soloMode()) h += '<h4 style="margin-top:14px">Navigation</h4><a href="#karte"><span class="t">🗺️ Zur Karte</span></a>';
     return h;
   }
   function navSwitch12() {
@@ -586,10 +594,17 @@
       var re = new RegExp("\\n([ \\t]*)((?:(?:public|private|protected|static|final|abstract)\\s+)*(?:[\\w<>\\[\\],]+\\s+)?" + nm + "\\s*\\([^)]*\\)\\s*(?:throws[^{]*)?\\{)"), m = re.exec(code);
       if (m) code = code.slice(0, m.index) + "\n" + m[1] + "// ▼ Hier ändern: " + nm + (/^[A-Z]/.test(nm) ? " (Konstruktor)" : "()") + code.slice(m.index);
     });
+    // Ein neuer Konstruktor gehört unter die Attribute und vor die erste Methode
+    var kon = add.filter(function (nm) { return nm === host; }), erste = kon.length ? /\n[ \t]*(?:(?:public|private|protected|static|final|abstract)\s+)*[\w<>\[\],]+\s+\w+\s*\([^)]*\)\s*(?:throws[^{]*)?\{/.exec(JLAB.mask(code)) : null;
+    if (erste) {
+      code = code.slice(0, erste.index).replace(/\s+$/, "") + "\n\n    // ▼ Hier ergänzen: Konstruktor " + host + "\n\n" + code.slice(erste.index).replace(/^\n+/, "");
+      add = add.filter(function (nm) { return nm !== host; });
+      if (!add.length) code += "\n";
+    }
     if (add.length) {
       var cut = code.lastIndexOf("}");
       code = code.slice(0, cut).replace(/\s+$/, "") + "\n\n    // ▼ Hier ergänzen: " + add.map(function (nm) { return /^[A-Z]/.test(nm) ? "Konstruktor " + nm : nm + "()"; }).join(", ") + "\n\n}\n";
-    } else code += "\n";
+    } else if (!erste) code += "\n";
     var model = null, msrc = JLAB.mergeInto(st[host].code, sol);
     try { model = JB_OK ? JBLK.derive(msrc, { seed: id + "|" + k + "|voll" }) : null; } catch (e) { model = null; }
     // Für die Blöcke: zu ändernde Methoden fehlen anfangs – sie werden aus Blöcken neu gebaut
@@ -616,7 +631,13 @@
   function cwFiles(id, t, it, k, code) {
     var ctx = JSON.stringify([t.title, t.x, t.text, t.blocks, t.material, (t.items || []).map(function (x) { return [x.q, x.out]; })]);
     var own = jlClassNames(typeof it.solution === "string" ? it.solution : "");
-    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own);
+    // Ist ein Testprogramm zu schreiben, stört ein älteres mit demselben Namen (z. B. BonusTest aus der letzten Lerneinheit)
+    var soll = {}; JLAB.splitClasses(jbSolution(t, it) || "").classes.forEach(function (c) { if (/\bstatic\s+void\s+main\s*\(/.test(c.code)) soll[c.name] = c.code.replace(/\s+/g, ""); });
+    var fs = jlFiles(id, code, jlTaskIndex(id, t), k, it.run, ctx, own, function (n, c) {
+      if (!soll[n]) return false;
+      var alt = JLAB.splitClasses(c).classes.filter(function (x) { return x.name === n; })[0];
+      return !!alt && /\bstatic\s+void\s+main\s*\(/.test(alt.code) && alt.code.replace(/\s+/g, "") !== soll[n];
+    });
     // vorgegebenes Testprogramm (run.test): eigener Reiter mit main, damit ▶ Ausführen die Objekte zeigt
     if (it.run && it.run.test) {
       var cn = (/class\s+(\w+)/.exec(it.run.test) || [])[1] || "Probelauf";
@@ -670,7 +691,7 @@
       views: jbView[lk] ? { 0: jbView[lk] } : {},
       onMarks: function (mk) { jbMarksToBlocks(lab, mk); },
       defaultView: model ? (jbBlocksFirst(id) ? "b" : "c") : "c",
-      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ausführen startet immer die Methode <code>main</code>. Hier gibt es noch keine. Ob Ihr Code richtig arbeitet, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe.", "Ausführen startet immer die Methode <code>main</code>; in diesem Programm gibt es noch keine. Ob Ihre Methoden richtig arbeiten, zeigt <b>🔍 Code prüfen</b> unter der Aufgabe."),
+      noMainHtml: "<b>✓ Übersetzt – ohne Fehler.</b> " + ES("Ihre Klasse hat keine Methode <code>main</code>. Deshalb ruft ByteBach Ihre Methoden selbst auf. Was dabei herauskommt, steht direkt darunter.", "Ihre Klasse hat keine Methode <code>main</code>; ByteBach ruft Ihre Methoden deshalb zum Testen selbst auf. Ausgabe und Testergebnis stehen direkt darunter."),
       canBlocks: function (i, f) { return i === 0 ? !!model : !!(window.JBLK && JBLK.viewable && f.ro && JBLK.viewable(f.code)); },
       blocks: function (i, el, c, f) {
         if (i === 0) {
@@ -761,8 +782,9 @@
   }
   function probeHtml(id, t, it) {
     return '<div class="item probe" data-item="' + it.id + '"><div class="q">🧪 ' + fmt(it.q || "ByteBach testet Ihren Code:") + '</div><ul class="probe-list">' + probeListHtml(id, t, it) + "</ul>" +
-      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>🔍 Code prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>🔍 Code prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
+      '<p class="tier-note">' + ES("Die Tests laufen, wenn Sie auf <b>▶ Ausführen und prüfen</b> klicken.", "Die Tests laufen beim Klick auf <b>▶ Ausführen und prüfen</b>: ByteBach führt Ihren Code aus und vergleicht das Ergebnis.") + "</p></div>";
   }
+  var probeGot14 = null, probeOuts14 = {}, probeRunGot14 = {};
   function probeVal(m, v) { return v && typeof v === "object" && JAVA.isS(v) ? JAVA.sv(v) : v; }
   function probeOne(id, t, codeIt, k, code, ts) {
     var ctx = JSON.stringify([t.title, t.x, t.text, (t.items || []).map(function (x) { return x.q; })]) + "\n" + (ts.code || "") + " " + (ts.main || "");
@@ -788,6 +810,7 @@
     if (ts.expect !== undefined && got.trim() !== String(ts.expect).trim()) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.re && !new RegExp(ts.re, "m").test(got)) return { ok: false, why: "Ausgabe: " + (got.trim() ? got.trim().split("\n").slice(-3).join(" / ") : "(keine)") };
     if (ts.lines !== undefined && got.trim().split("\n").filter(function (x) { return x.trim(); }).length !== ts.lines) return { ok: false, why: got.trim().split("\n").filter(function (x) { return x.trim(); }).length + " Zeilen statt " + ts.lines };
+    probeGot14 = got;
     if (ts.objs) {
       var kept = m.kept ? m.kept.v : {}, bad = null;
       Object.keys(ts.objs).some(function (vn) {
@@ -845,7 +868,8 @@
       if (pf) code = JLAB.mergeInto(pf.fresh, code);
       else if (codeIt.starter && jlIsFull(codeIt.starter)) code = JLAB.mergeInto(codeIt.starter, code); // E22: nur die Methode geschrieben, die Vorlage ist die ganze Klasse
     }
-    return it.tests.map(function (ts) { try { return probeOne(id, t, codeIt, k, code, ts); } catch (e) { if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
+    var gots = probeRunGot14[id + "|" + t.id] = [];
+    return it.tests.map(function (ts) { probeGot14 = null; try { var r14 = probeOne(id, t, codeIt, k, code, ts); gots.push(probeGot14); return r14; } catch (e) { gots.push(null); if (window.console) console.error(e); return { ok: false, why: "Test ließ sich nicht ausführen." }; } });
   }
   function codeCheckExtra(id, t, items) {
     var out = { lines: [], block: false, javac: false };
@@ -861,8 +885,10 @@
       if (regexFails(id, t, it)) fail = true;
     });
     (t.items || []).filter(function (x) { return x.type === "probe"; }).forEach(function (p) {
+      probeOuts14[id + "|" + t.id] = [];
       var k = aKey(t, p), res = probeRun(id, t, p);
       SB(id).a[k] = res.map(function (x) { return x.ok ? "1" : "0"; }).join(""); probeDet[id + "|" + k] = res.map(function (x) { return x.why || ""; });
+      (probeRunGot14[id + "|" + t.id] || []).forEach(function (g, i) { if (g) probeOuts14[id + "|" + t.id].push({ t: p.tests[i], got: g }); });
       res.forEach(function (x, i) { out.lines.push((x.ok ? '<span class="ok">✓</span> Test: ' : '<span class="bad">✗</span> Test: ') + esc(p.tests[i].t.replace(/[`*]/g, "")) + (x.ok ? "" : " – " + esc(x.why))); if (!x.ok) out.block = true; });
       var li = document.querySelector('[id="' + id + "-" + t.id + '"] .item.probe[data-item="' + p.id + '"] .probe-list'); if (li) li.innerHTML = probeListHtml(id, t, p);
       save();
