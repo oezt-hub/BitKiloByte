@@ -2247,3 +2247,4 @@ details.fb-fold .tier-note { display: block; margin-top: 2px; }
 @media (max-width: 1430px) { .s15-year { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
 @media (max-width: 800px) { .s15-hero { grid-template-columns: minmax(0, 1fr); } .s15-hb { min-height: 0; aspect-ratio: 16 / 9; } .s15-ht { padding: 20px; min-height: 0; } .s15-ht h2 { font-size: 27px; }
   .s15-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s15-year { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s15-hh h1 { font-size: 26px; } .s15-ct { min-height: 0; } .s15-y { padding: 9px; font-size: 13.5px; } }
+@media (max-width: 800px) { .ueb-back { padding: 8px !important; } .ueb-back .modal { width: 100%; min-width: 0; margin: 0 auto; padding: 16px; } .ueb-head h2 { font-size: 20px; } }
