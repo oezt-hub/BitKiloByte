@@ -360,3 +360,8 @@ Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine ans
 - **Farben:** Reihe 7 hat jetzt `limette` statt `gelb` (Reihe 1).
 - **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (je Schülerpaket nur das Bild der eigenen Reihe). Problemtexte nennen nie den Lösungsweg.
 - **Umbenannt:** „Karte“ heißt in Kopfzeile und Pfad jetzt „Start“.
+
+## 20. Präsentationsaufgabe Experte und Stand für Reihe 2 (25.12.2026 abends)
+
+- **12.1-E01:** `praes` = Basis/Standard A3 (Klassendiagramm), Experte A7 („Übertragen: die Klasse Kunde“) in `tools/didaktik_r1.js`. **12.1-E20:** Basis/Standard A3 (Buchungsfenster), Experte A4 („Abbrechen gedrückt“) in `tools/reihen/z2.js`. Vorher war auf Experte eine Basis-Aufgabe Präsentationsaufgabe und deshalb nicht Pflicht.
+- **Lieferung `stand-2026-12-25c/`** (ersetzt `stand-2026-12-25b/`), mit Anleitung für WG12a und WG12b: Beide starten nach den Ferien mit Reihe 2, Reihe 1 ist erledigt; die Lehrkraft hat erlaubt, die Antworten der Lernenden zurückzusetzen. In WG12a liegen eigene Inhalte, deshalb dort nur die Paketdateien austauschen; in einem Kurs nur mit ByteBach geht auch „Inhalte löschen und wiederherstellen“ (Rollen, Einschreibungen, Gruppen beibehalten = Ja).

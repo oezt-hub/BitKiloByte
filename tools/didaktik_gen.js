@@ -1599,7 +1599,11 @@ window.DIDAKTIK_G = {
     "JOptionPane bietet Eingabe-, Auswahl- und Meldungsfenster. Eingaben kommen als Text (oder null) zurück und müssen umgewandelt und geprüft werden.",
     "Dialoge liefern String-Werte bzw. null; Konvertierung und Ausnahmebehandlung bleiben erforderlich."
    ],
-   "praes": "A3",
+   "praes": {
+    "1": "A3",
+    "2": "A3",
+    "3": "A4"
+   },
    "cdt": {
     "code": "try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    ok = true;\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl.\");\n}",
     "q": "Was passiert bei „3“, was bei „drei“?",

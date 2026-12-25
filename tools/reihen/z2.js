@@ -244,7 +244,7 @@ module.exports = function (H) {
     ideen: ["ein Fenster mit Eingabefeld", "eine Liste zum Anklicken", "eine Meldung am Ende"],
     fehler: { x: "Java meldet „incompatible types: String cannot be converted to int“:", code: "int teilnehmer = JOptionPane.showInputDialog(\"Wie viele?\");", q: "Warum?", a: "showInputDialog liefert immer Text. Richtig: `String eingabe = JOptionPane.showInputDialog(\"Wie viele?\"); int teilnehmer = Integer.parseInt(eingabe);` – mit try/catch." },
     kern: ["JOptionPane zeigt Fenster. Eingaben kommen als Text.", "JOptionPane bietet Eingabe-, Auswahl- und Meldungsfenster. Eingaben kommen als Text (oder null) zurück und müssen umgewandelt und geprüft werden.", "Dialoge liefern String-Werte bzw. null; Konvertierung und Ausnahmebehandlung bleiben erforderlich."],
-    praes: "A3",
+    praes: { 1: "A3", 2: "A3", 3: "A4" }, // Experte präsentiert, was bei „Abbrechen“ passiert (25.12.2026)
     cdt: { code: "try\n{\n    teilnehmer = Integer.parseInt(eingabe);\n    ok = true;\n}\ncatch (NumberFormatException e)\n{\n    System.out.println(\"Bitte eine ganze Zahl.\");\n}", q: "Was passiert bei „3“, was bei „drei“?", a: "Bei „3“: teilnehmer = 3, ok = true. Bei „drei“: Ausnahme, Hinweis wird ausgegeben, ok bleibt false." }
   };
   blatt["12.1-E22"] = {

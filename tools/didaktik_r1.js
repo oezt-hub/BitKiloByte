@@ -105,7 +105,7 @@ window.DIDAKTIK_R = window.DIDAKTIK_R || { haupt: {}, blatt: {} };
 /* Reihe 1 neu: Fehler der Stunde, Kernsatz, Präsentationsaufgabe und Code des Tages passend zu den Aufgaben (Namen: nummer, kunde, netto, bezahlt) */
 (function (R) {
   function set(id, o) { R.blatt[id] = Object.assign(R.blatt[id] || {}, o); }
-  set("12.1-E01", { praes: "A3",
+  set("12.1-E01", { praes: { 1: "A3", 2: "A3", 3: "A7" }, // Experte präsentiert die Übertragung auf die Klasse Kunde (25.12.2026)
     fehler: { x: "So hat ein Teammitglied das Klassendiagramm gezeichnet:", code: "", uml: { name: "Rechnung", attrs: ["- 1001", "- Bäckerei Schmitz", "- Brutto Betrag"], meths: [] }, q: "Was ist an den Attributen falsch? Nennen Sie zwei Fehler.", a: "Im Diagramm stehen Werte einer einzelnen Rechnung (1001, Bäckerei Schmitz) statt der Attributnamen nummer und kunde. „Brutto Betrag“ enthält ein Leerzeichen und wird außerdem berechnet – es gehört nicht in den Bauplan. Richtig: nummer, kunde, netto, bezahlt." },
     kern: ["Die Klasse Rechnung ist der Bauplan. Jede einzelne Rechnung ist ein Objekt nach diesem Plan.", "Die Klasse Rechnung ist der Bauplan mit den Attributen nummer, kunde, netto und bezahlt. Jede einzelne Rechnung ist ein Objekt nach diesem Bauplan.", "Eine Klasse modelliert die gemeinsame Struktur (Attribute) und das Verhalten (Methoden) gleichartiger Objekte; das UML-Klassendiagramm dokumentiert sie implementierungsunabhängig."] });
   set("12.1-E02", { praes: { 1: "A3", 2: "A5", 3: "A5" }, // Basis präsentiert eine Basis-Aufgabe (21.12.2026)
