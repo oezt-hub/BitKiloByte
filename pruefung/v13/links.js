@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'); const API=require('./api.js'); const fs=require('fs');
 const PK=process.env.PK||'/tmp/pk';
 (async()=>{ const b=await chromium.launch({args:['--allow-file-access-from-files']}); let bad=0, links=0;
- for(const p of fs.readdirSync(PK).sort()){ const id=p.replace(/^WI-/,'');
+ for(const p of fs.readdirSync(PK).filter(x=>new RegExp(process.env.ONLY||'.').test(x)).sort()){ const id=p.replace(/^WI-/,'');
   for(const n of [1,2,3]){
    const ctx=await b.newContext({viewport:{width:1536,height:864}}); await ctx.addInitScript(API);
    await ctx.addInitScript(n=>{try{localStorage.setItem('bytebach-tour-gesehen','1')}catch(e){}},n);

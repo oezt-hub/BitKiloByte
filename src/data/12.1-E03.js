@@ -621,6 +621,16 @@ window.CONTENT["12.1-E03"] = {
         "e": "Das Brutto ist noch nicht auf Cent gerundet. Wie das geht, steht in der Information bei Math.round.",
         "s": "Der Bruttobetrag ist noch nicht auf Cent gerundet. Die Information zeigt, wie Sie mit Math.round auf zwei Nachkommastellen runden."
        }
+      },
+      {
+       "re": "print(ln)?\\s*\\([^;]*([Uu]msatzsteuer|[Uu][Ss][Tt]|[Mm][Ww][Ss][Tt])",
+       "ok": "Umsatzsteuer wird ausgegeben",
+       "bad": "Die Umsatzsteuer wird noch nicht ausgegeben."
+      },
+      {
+       "re": "print(ln)?\\s*\\([^;]*[Bb]rutto",
+       "ok": "Bruttobetrag wird ausgegeben",
+       "bad": "Der Bruttobetrag wird noch nicht ausgegeben."
       }
      ],
      "out": "Rechnung 1002 an Zweirad Brenner\nNetto: 637.5 Euro\nUmsatzsteuer: 121.125 Euro\nBrutto: 758.63 Euro"
@@ -729,6 +739,16 @@ window.CONTENT["12.1-E03"] = {
         "e": "Rechnen Sie das Skonto aus. Es ist 2 % vom Brutto.",
         "s": "Das Skonto wird noch nicht berechnet. Es beträgt 2 % vom Bruttobetrag."
        }
+      },
+      {
+       "re": "print(ln)?\\s*\\([^;]*[Ss]konto",
+       "ok": "Skonto wird ausgegeben",
+       "bad": "Das Skonto wird noch nicht ausgegeben."
+      },
+      {
+       "re": "print(ln)?\\s*\\([^;]*([Zz]ahlbetrag|[Zz]u zahlen)",
+       "ok": "Zahlbetrag wird ausgegeben",
+       "bad": "Der Zahlbetrag wird noch nicht ausgegeben."
       }
      ],
      "out": "Brutto: 1190.0 Euro\nSkonto: 23.8 Euro\nZahlbetrag: 1166.2 Euro"

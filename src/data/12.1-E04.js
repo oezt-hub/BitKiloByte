@@ -591,6 +591,16 @@ window.CONTENT["12.1-E04"] = {
        "re": "nextLine[\\s\\S]*nextInt[\\s\\S]*nextDouble",
        "ok": "drei Eingaben in der richtigen Reihenfolge",
        "bad": "Lesen Sie Artikel, Menge und Einzelpreis ein."
+      },
+      {
+       "re": "\\*[^;]*1\\.19|1\\.19[^;]*\\*|0\\.19",
+       "ok": "Bruttobetrag wird berechnet",
+       "bad": "Der Bruttobetrag wird noch nicht berechnet."
+      },
+      {
+       "re": "nextDouble[\\s\\S]*print(ln)?\\s*\\([^;]*[Bb]rutto",
+       "ok": "Ergebnis wird ausgegeben",
+       "bad": "Das Ergebnis mit Netto- und Bruttobetrag wird noch nicht ausgegeben."
       }
      ],
      "out": "Artikel:\n> Barcode-Scanner\nMenge:\n> 3\nEinzelpreis:\n> 129,5\nBarcode-Scanner: 388.5 Euro netto, 462.32 Euro brutto"

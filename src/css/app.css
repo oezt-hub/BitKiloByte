@@ -2026,7 +2026,7 @@ figure.anim { margin: 14px 0; border: 2px solid var(--schritt); border-radius: v
 .anim .an-java { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
 .anim .an-java pre { font-size: 13px; }
 .anim .an-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.anim .an-file { background: #1e2530; border-radius: 8px; padding: 8px 10px; opacity: .75; transition: opacity .3s; }
+.anim .an-file { background: #1e2530; border-radius: 8px; padding: 8px 10px; opacity: .92; transition: opacity .3s; }
 .anim .an-file.act { opacity: 1; box-shadow: 0 0 0 3px var(--schritt); }
 .anim .an-file .ttl { color: #c9d1dc; }
 .anim .an-file pre { color: #e7ebf0; }
@@ -2063,7 +2063,7 @@ figure.anim { margin: 14px 0; border: 2px solid var(--schritt); border-radius: v
 .anim .an-tab tr { transition: background-color .35s, opacity .35s; }
 .anim .an-tab tr.on td { background: #ffe3a8; }
 .anim .an-tab tr.aus td { opacity: .45; text-decoration: line-through; }
-.anim .an-res caption { color: var(--ok); }
+.anim .an-res caption { color: #1a7049; }
 .anim .an-res { min-width: 320px; margin-top: 4px; }
 .anim .neu { animation: anNeu .6s ease-out; }
 .anim tr.neu td { animation: anRow .7s ease-out; }
@@ -2096,7 +2096,7 @@ figure.anim { margin: 14px 0; border: 2px solid var(--schritt); border-radius: v
 .sqlstep:empty { display: none; }
 .sqlstep { margin-top: 10px; }
 .sqlstep .an-q { white-space: pre-wrap; word-break: break-word; }
-.anim .an-file .an-nr { display: inline-block; width: 2.2em; margin-right: .6em; text-align: right; color: #8b93a7; font-style: normal; user-select: none; }
+.anim .an-file .an-nr { display: inline-block; width: 2.2em; margin-right: .6em; text-align: right; color: #a3abbd; font-style: normal; user-select: none; }
 .anim .an-cap p { margin: 0 0 4px; }
 .anim .an-cap p:last-child { margin-bottom: 0; }
 .anim .an-cap .jl-nx { display: block; color: #5c3b12; font-size: .93em; }
@@ -2188,3 +2188,6 @@ details.fb-fold .tier-note { display: block; margin-top: 2px; }
 .anim.vgl .an-file:not(.act) { display: none; }
 .anim.vgl .an-java pre { font-size: 12px; }
 .anim.vgl .an-objs { display: none; }
+/* 25.12.2026: Der SQL-Vergleich „falsch/richtig“ steht auf hellem Grund, also dieselben dunklen Farben wie im Code-Fenster */
+.anim.vgl .an-q .tok-k { color: #7a3e9d; } .anim.vgl .an-q .tok-t { color: #0b6b5f; } .anim.vgl .an-q .tok-s { color: #8f4f0c; }
+.anim.vgl .an-q .tok-c { color: #5f6b7a; } .anim.vgl .an-q .tok-n { color: #1f55a6; }

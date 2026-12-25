@@ -3,9 +3,9 @@
 // Pflicht-Minuten passen ins Zeitbudget der Erarbeitung. Ergebnis zusätzlich in pflicht.json.
 const {chromium}=require('playwright'); const API=require('./api.js'); const fs=require('fs');
 const PK=process.env.PK||'/tmp/pk';
-const sets={}; for(const [n,nm] of [[1,'B'],[2,'S'],[3,'X']]) for(const d of [45,90]) sets[nm+d]={n,u:2,d};
+const sets={}; for(const [n,nm] of [[1,'B'],[2,'S'],[3,'X']]) for(const d of [45,90]) for(const u of [2,1]) sets[nm+d+(u===1?'k':'')]={n,u,d}; // k = kompakt
 (async()=>{ const b=await chromium.launch({args:['--allow-file-access-from-files']}); const out={}; let bad=0;
- const pk=fs.readdirSync(PK).filter(x=>/^(WI-)?12\.[12]-E/.test(x)).sort();
+ const pk=fs.readdirSync(PK).filter(x=>/^(WI-)?12\.[12]-E/.test(x)&&new RegExp(process.env.ONLY||'.').test(x)).sort();
  for(const p of pk){ const id=p.replace(/^WI-/,''); out[id]={};
   const ctx=await b.newContext({viewport:{width:1536,height:864}}); await ctx.addInitScript(API);
   await ctx.addInitScript(()=>{try{localStorage.setItem('bytebach-tour-gesehen','1')}catch(e){}});
@@ -24,7 +24,9 @@ const sets={}; for(const [n,nm] of [[1,'B'],[2,'S'],[3,'X']]) for(const d of [45
    const pz = praes && (typeof praes==='object' ? praes[set.n] : praes);
    const kern = pz ? ((r&&r.ids||[]).includes(String(pz)) ? 'Pflicht' : 'optional ('+pz+')') : '–';
    out[id][nm]={pflicht:r&&r.ids, nr:r&&r.nr, kern, fehler};
-   if(fehler || !r || !r.ids.length || /^optional/.test(kern)) bad++;
+   // Basis in der Einzelstunde: mindestens zwei Aufgaben, damit nie nur „Code schreiben“ Pflicht ist
+   const zuWenig = nm.startsWith('B45') && r && r.ids.length<2; if(zuWenig) out[id][nm].kern='nur eine Pflichtaufgabe';
+   if(zuWenig || fehler || !r || !r.ids.length || /^optional/.test(kern)) bad++;
   }
   if(errs.length) bad++;
   console.log(id.padEnd(10), Object.entries(out[id]).map(([k,v])=>k+':'+(v.nr||[]).join(',')+(v.kern==='Pflicht'||v.kern==='–'?'':' [Kern '+v.kern+']')+(v.fehler?' FEHLER '+v.fehler:'')).join('  '), errs.length?' JS: '+errs[0]:'');
