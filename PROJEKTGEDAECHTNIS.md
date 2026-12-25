@@ -365,3 +365,13 @@ Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine ans
 
 - **12.1-E01:** `praes` = Basis/Standard A3 (Klassendiagramm), Experte A7 („Übertragen: die Klasse Kunde“) in `tools/didaktik_r1.js`. **12.1-E20:** Basis/Standard A3 (Buchungsfenster), Experte A4 („Abbrechen gedrückt“) in `tools/reihen/z2.js`. Vorher war auf Experte eine Basis-Aufgabe Präsentationsaufgabe und deshalb nicht Pflicht.
 - **Lieferung `stand-2026-12-25c/`** (ersetzt `stand-2026-12-25b/`), mit Anleitung für WG12a und WG12b: Beide starten nach den Ferien mit Reihe 2, Reihe 1 ist erledigt; die Lehrkraft hat erlaubt, die Antworten der Lernenden zurückzusetzen. In WG12a liegen eigene Inhalte, deshalb dort nur die Paketdateien austauschen; in einem Kurs nur mit ByteBach geht auch „Inhalte löschen und wiederherstellen“ (Rollen, Einschreibungen, Gruppen beibehalten = Ja).
+
+## 21. Startseite zum Auswählen, Schülerversion ohne Klassen und Lehrermodus (26.12.2026)
+
+Wünsche der Lehrkraft nach dem Durchklicken der Schülerversion. Lieferung `stand-2026-12-26/` (ersetzt `stand-2026-12-25c/`). **Alle 43 Moodle-Pakete sind geändert**, siehe unten.
+
+- **Startseite (`renderStart15` in `tools/app_v15.js`):** Ein Klick auf eine Lerneinheit oder eine Reihe wählt nur aus (`wahl15`, nicht gespeichert). Der große Bereich oben zeigt Bild, Titel und Teilproblem dazu, erst der blaue Knopf öffnet. Ein Klick auf eine Reihe zeigt ihre Lerneinheiten und wählt die aktuelle, sonst die erste. „Hier sind wir“ ändert sich nur über den eigenen Knopf „📍 „Hier sind wir“ setzen“.
+- **Leiste E01, E02 …:** auf der Startseite und allen Seiten ohne Lerneinheit zugeklappt (`S.ui.strip0`), in der Lerneinheit wie bisher (`S.ui.strip`). Der kleine Pfeil in der Mitte klappt auf und zu.
+- **Navigation in der Lerneinheit:** farbige Phasen sind voreingestellt, „Klassisch“ bleibt wählbar (`S.ui.navk`; der alte Wert `S.ui.nav` wird nicht mehr gelesen). In den Moodle-Paketen gab es immer nur die Phasen.
+- **Schülerversion (`!CFG.lehrkraft`, Durchklick-Fassung und Moodle):** keine Kennungen (`pid`), keine Klassen (`KLASSEN` = nur „Kurs“, Plan = `P.folge`), kein Hinweis auf den Lehrkraft-Modus, kein „Überprüfung erstellen“, keine Bildaufträge, keine QR-Adresse in den Einstellungen.
+- **„Hier sind wir“ in der Schülerversion:** In der Durchklick-Fassung setzen die Lernenden es selbst (Startseite, Reihenplan; Start bei E01). Im Moodle-Paket ist es immer die geöffnete Lerneinheit (`soloKey`); vorher zeigte der Reihenplan dort in jedem Paket E05 und die Umschalter WG12a/WG12b.
