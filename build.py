@@ -42,6 +42,15 @@ def data_file(sid, suffix):
 COMMON_DATA = ["course.js", "plan.js", "didaktik.js", "sql_start.js", "figs.js", "klausurpool.js", "ueben.js", "ergaenzung.js", "klausur_vorlage.js", "jlbasis.js", "karten.js"]
 
 
+def reihe_von(sid):
+    """Kennung der Reihe, zu der eine Lerneinheit gehört (z. B. 12.1-R4)."""
+    course = (SRC / "data" / "course.js").read_text(encoding="utf-8")
+    for rid, blaetter in re.findall(r'\{ id: "([^"]+)", nr:.*?blaetter: \[(.*?)\]', course, re.S):
+        if f'"{sid}"' in blaetter:
+            return rid
+    raise SystemExit(f"Keine Reihe für {sid} gefunden")
+
+
 def sheet_title(sid):
     course = (SRC / "data" / "course.js").read_text(encoding="utf-8")
     m = re.search(r'"%s":\s*\{\s*titel:\s*"([^"]+)"' % re.escape(sid), course)
@@ -120,7 +129,6 @@ def copy_common(dst, img_ids=None, downloads=None):
     if img_ids is None:
         shutil.copytree(SRC / "img" / "doc", dst / "img" / "doc")
     else:  # Lernpaket für ein Blatt: nur die Bilder aus den Word-Vorlagen, die dieses Blatt wirklich zeigt
-        shutil.copytree(SRC / "img" / "reihen", dst / "img" / "reihen")  # kleine Bilder je Reihe für den Überblick
         (dst / "img" / "doc").mkdir()
         for f in sorted((SRC / "img" / "doc").glob("*")):
             if any(f"img/doc/{f.name}" in t for t in img_ids.get("_texte", [])):
@@ -229,6 +237,8 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
                 (folder / "js" / f).unlink(missing_ok=True)
         # Kürzung B: nur die Daten der eigenen Lerneinheit (Didaktik, Sprachfassungen, Abbildungen)
         subprocess.run(["node", str(ROOT / "tools" / "paketdaten.js"), s, str(SRC / "data"), str(folder / "data")], check=True)
+        (folder / "img" / "reihen").mkdir()   # Überblick: kleines Bild nur für die eigene Reihe
+        shutil.copy(SRC / "img" / "reihen" / f"{reihe_von(s)}.webp", folder / "img" / "reihen")
         title = f"{s} {sheet_title(s)}"
         write_index(folder, [f"{s}.js"], title, solo=s)
         write_config(folder, {"name": "ByteBach", "mode": "scorm", "lehrkraft": False, "loesungen": loesungen, "baseUrl": base_url, "sheet": s, "version": VERSION, "tour": True})

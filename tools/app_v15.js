@@ -4,7 +4,8 @@
      – #karte      Startseite: aktuelle Lerneinheit, laufender Auftrag, das ganze Schuljahr
      – #schuljahr  Auftragsbrett: je Reihe Bild, Problem und Person, Lerneinheiten und Fachbegriffe zum Aufklappen
      – #karte-uml  bisherige Karte als Klassendiagramm (renderMapUml)
-     – Überblick der Schülerversion: dieselben Angaben über der Liste der Lerneinheiten
+     – Überblick der Schülerversion: Problem und Person je Reihe, ein Bild nur bei der aktuellen Reihe.
+       Keine Häkchen: Ein Paket kennt in SCORM 1.2 nur seinen eigenen Stand. Die Kopie im Browser (localStorage) fehlt an einem anderen Rechner
      Bild, Problem, Person und Fachbegriffe stehen in src/data/course.js im Feld „karte“ jeder Reihe.
      Eingesetzt mit tools/splice_v15.py (nicht direkt in app.js ändern). */
   function kurzId(id) { return id.split("-")[1]; }
@@ -39,12 +40,12 @@
     var hier = hier15(), meta = sheetMeta(hier.id), ro = reiheOf(hier.id), r = ro.r, k = r.karte || {}, lb = CFG.lehrkraft;
     var h = topbar([["Start", "#karte"]]) + '<main class="s15"><h1 class="sr-only">' + esc(NAME) + " Startseite</h1>";
     if (teacher() && !(S.ui && S.ui.guide)) h += '<div class="guide-banner no-print">❓ Neu in ByteBach? <button class="btn small primary" data-act="guide">Kurzanleitung öffnen</button><button class="btn small" data-act="guideno">ausblenden</button></div>';
-    h += '<section class="s15-hero"><a class="s15-hb" href="#' + hier.id + '" tabindex="-1" aria-hidden="true"><img src="' + bild15("IMG-" + hier.id + "-01", k.bild) + '" alt=""></a><div class="s15-ht">';
+    h += '<section class="s15-hero"><a class="s15-hb" href="#' + hier.id + '" tabindex="-1" aria-hidden="true"><img src="' + bild15("IMG-" + hier.id + "-01", k.bild) + '" alt=""></a><div class="s15-ht"><div>';
     h += '<p class="s15-k">📍 ' + (P ? "Hier sind wir" + (KLASSEN.length > 1 ? " · " + esc(S.k) : "") : "Hier geht es weiter") + "</p>";
     h += "<h2>" + esc(meta.titel) + "</h2><p class=\"s15-w\">Auftrag von " + esc((k.wer || "").replace(/^Herr /, "Herrn ")) + "</p>";
     if (lb && teacher() && meta.thema) h += '<p class="s15-th">Fachthema: ' + esc(meta.thema) + "</p>";
     if (hier.puffer) h += '<p class="s15-th">Vorher im Plan: ' + esc(hier.puffer) + "</p>";
-    h += '<p class="s15-btns"><a class="s15-go" href="#' + hier.id + '">Lerneinheit ' + esc(kurzId(hier.id)) + " öffnen →</a>" + (P ? '<button class="btn" data-act="plan">🧭 Reihenplan</button>' : "") + "</p></div></section>";
+    h += '</div><p class="s15-btns"><a class="s15-go" href="#' + hier.id + '">Lerneinheit ' + esc(kurzId(hier.id)) + " öffnen →</a>" + (P ? '<button class="btn" data-act="plan">🧭 Reihenplan</button>' : "") + "</p></div></section>";
     h += '<h2 class="s15-h">' + (r.optional ? "Zusatzauftrag" : "Laufender Auftrag") + ": " + esc(reiheTitel15(r)) + '</h2><div class="s15-steps">' + r.blaetter.map(function (b) {
       var s = stand15(b, hier);
       return '<a class="s15-st ' + s + '" href="#' + b + '"' + (s === "now" ? ' aria-current="step"' : "") + '><img src="' + bild15("IMG-" + b + "-01", k.bild) + '" alt="" loading="lazy"><span class="s15-id" title="' + STAND15[s] + '">' + (s === "past" ? "✓ " : "") + esc(kurzId(b)) + '</span><span class="s15-t">' + esc(sheetMeta(b).titel) + reserve15(b) + "</span></a>"; }).join("") + "</div>";
@@ -90,13 +91,13 @@
   /* ---------- Überblick der Schülerversion ---------- */
   ACT.ueberblick = function () {
     var cur = CFG.sheet || currentSheet(), h = '<div class="ueb"><div class="ueb-head"><h2>🗺️ Ihr Weg durch das Schuljahr</h2><button class="btn small" data-act="ueberzu">✕ schließen</button></div>';
-    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt.</p>';
+    h += '<p class="tier-note">Jede Reihe ist ein Auftrag für die wheresoft GmbH. Jede Lerneinheit ist eine Unterrichtsstunde. Die Lerneinheiten öffnen Sie in Moodle, sobald Ihre Lehrkraft sie freigibt. Erledigte Lerneinheiten erkennen Sie in Moodle auf der Kursseite.</p>';
     C.halbjahre.forEach(function (hj) {
       h += '<h3 class="ueb-hj">' + esc(hj.titel) + '</h3><div class="ueb-grid ueb15">';
       hj.reihen.forEach(function (r) {
         var ls = DK.haupt[r.id] || {}, k = r.karte || {}, hier = r.blaetter.indexOf(cur) >= 0;
         h += '<div class="ueb-r' + (hier ? " hier" : "") + '" style="--c:var(--' + r.farbe + ')"><div class="ueb-rk"><b>' + esc(rLong(r)) + "</b>" + (hier ? ' <span class="ueb-pin">📍 hier sind Sie</span>' : "") + "</div>";
-        h += '<img class="ueb-img" src="img/reihen/' + r.id + '.webp" alt="" width="440" height="248">';
+        if (hier) h += '<img class="ueb-img" src="img/reihen/' + r.id + '.webp" alt="" width="440" height="248">';
         h += '<div class="ueb-rt">' + esc(reiheTitel15(r)) + '</div><div class="ueb-pb">' + esc(k.problem) + '</div><div class="ueb-wer">' + esc(k.wer) + "</div>";
         if (ls.produkt) h += '<div class="ueb-prod">🏁 ' + esc(ls.produkt) + "</div>";
         h += "<ol>" + r.blaetter.map(function (b) { return "<li" + (b === cur ? ' class="cur"' : "") + '><span class="mono">' + esc(kurzId(b)) + "</span> " + esc(sheetMeta(b).titel) + reserve15(b) + "</li>"; }).join("") + "</ol></div>";

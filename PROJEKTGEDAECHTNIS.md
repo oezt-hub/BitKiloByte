@@ -355,6 +355,8 @@ Die Lehrkraft wollte statt der Karte im Stil eines UML-Klassendiagramms eine ans
 - **Startseite `#karte` (Lehrerversion):** aktuelle Lerneinheit der gewählten Klasse groß mit Bild und Knopf, darunter der laufende Auftrag mit allen Lerneinheiten, darunter das ganze Schuljahr und die Werkzeuge. Die Stelle kommt aus dem Reihenplan („📍 Hier sind wir“). Steht dort ein Puffer oder eine Wiederholung, zeigt sie die nächste Lerneinheit und nennt den Eintrag davor.
 - **Auftragsbrett `#schuljahr`:** je Reihe Bild, Problem, Person; Lerneinheiten mit Fachthema und Fachbegriffe zum Aufklappen. Fachthema und Fachbegriffe nur in der Lehrerversion.
 - **Bisherige Karte:** eingeklappt statt gelöscht, unter `#karte-uml` (Link unten auf dem Auftragsbrett, `renderMapUml`).
-- **Überblick der Schülerversion:** Liste der Lerneinheiten wie bisher, darüber je Reihe Bild, Problem und Person.
-- **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (nur in den Schülerpaketen, etwa 0,15 MB je Paket). Problemtexte nennen nie den Lösungsweg.
+- **Überblick der Schülerversion:** kompakte Liste wie bisher, dazu je Reihe Problem und Person; ein Bild nur bei der aktuellen Reihe.
+- **Keine Häkchen für erledigte Lerneinheiten im Überblick (geprüft 25.12.):** Jede Lerneinheit ist ein eigenes SCORM-1.2-Paket und bekommt von Moodle nur den eigenen Stand. Die Kopie im Browser fehlt an einem anderen Rechner, also wären Häkchen oft falsch. Den Abschluss zeigt Moodle selbst auf der Kursseite (nach dem Abgeben des Exit-Tickets); der Überblick weist darauf hin.
+- **Farben:** Reihe 7 hat jetzt `limette` statt `gelb` (Reihe 1).
+- **Dateien:** `tools/app_v15.js` (einsetzen mit `tools/splice_v15.py`, nach v13), Angaben je Reihe im Feld `karte` in `src/data/course.js`, kleine Bilder für den Überblick in `src/img/reihen/` (je Schülerpaket nur das Bild der eigenen Reihe). Problemtexte nennen nie den Lösungsweg.
 - **Umbenannt:** „Karte“ heißt in Kopfzeile und Pfad jetzt „Start“.

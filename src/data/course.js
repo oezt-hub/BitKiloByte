@@ -55,7 +55,7 @@ window.COURSE = {
           karte: { bild: "IMG-12.2-E07-01", wer: "Frau Demir, Personalentwicklung", problem: "Kurse, Räume und Buchungen stehen bisher nur in einer Liste.",
             begriffe: ["CREATE TABLE", "INSERT", "UPDATE", "DELETE", "SELECT", "WHERE", "ORDER BY", "LIKE"] },
           blaetter: ["12.2-E07", "12.2-E08", "12.2-E09", "12.2-E10", "12.2-A6"] },
-        { id: "12.2-R7", nr: 7, kurz: "R7", klasse: "ServiceMonatsbericht", titel: "Der Service-Monatsbericht", farbe: "gelb", erbtVon: "12.2-R6",
+        { id: "12.2-R7", nr: 7, kurz: "R7", klasse: "ServiceMonatsbericht", titel: "Der Service-Monatsbericht", farbe: "limette", erbtVon: "12.2-R6",
           attribute: ["aggregat: COUNT | SUM | AVG | MIN | MAX", "groupBy: Gruppen | HAVING", "join: INNER | LEFT"],
           karte: { bild: "IMG-12.2-E11-01", wer: "Herr Kaya, Kundenservice", problem: "Der Monatsbericht entsteht mit Strichlisten und stimmt nicht immer.",
             begriffe: ["COUNT, SUM, AVG", "GROUP BY", "HAVING", "INNER JOIN", "LEFT JOIN"] },
