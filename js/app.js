@@ -360,7 +360,7 @@
   function headActions(id) {
     var h = '<span class="head-actions no-print">' + dlButton(id, "Lerneinheit (Word)");
     if (!soloMode()) { /* Schülerversion: nur der Word-Download */
-      h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den LFD)">▦ QR</button>';
+      if (CFG.lehrkraft) h += '<button class="iconbtn" data-act="qr" title="QR-Code für diese Seite (z. B. für den LFD)">▦ QR</button>';
       h += '<button class="iconbtn" data-act="print" title="Drucken oder als PDF speichern">🖨️ Drucken</button>';
     }
     if (CFG.lehrkraft && (teacher() || CFG.mode === "github")) h += '<a class="iconbtn" href="#test?b=' + id + '" title="Schriftliche Überprüfung zu dieser Lerneinheit erstellen">📝 Test</a>';
@@ -1935,9 +1935,9 @@
     var ks = labKeys();
     if (ks.length > 1) h += '<p class="no-print"><label class="tier-note" for="labdb">Datenbank: </label><select class="ans" id="labdb" style="width:auto;max-width:100%">' + ks.map(function (k) { return '<option value="' + esc(k) + '"' + (k === lk ? " selected" : "") + ">" + esc(LAB_DBINFO[k].n) + "</option>"; }).join("") + "</select></p>";
     h += '<p class="lead">Eine echte SQL-Datenbank direkt im Browser. Sie verhält sich wie SQLite und enthält genau die Daten vom Datenblatt. Probieren Sie alles aus: Mit „Zurücksetzen“ ist der Startzustand sofort wieder da.</p>';
-    h += '<div class="lab"><div class="lab-main"><div class="code sqlbox"><div class="ttl">SQL-Anweisung <span class="tier-note">Strg + Enter führt aus</span></div><textarea class="ans code-in sql-in" id="labin" spellcheck="false" rows="7">' + esc(last) + "</textarea></div>";
+    h += '<div class="lab"><div class="lab-main"><div class="code sqlbox"><div class="ttl">SQL-Anweisung <span class="tier-note">Strg + Enter führt aus</span></div><textarea class="ans code-in sql-in" id="labin" aria-label="SQL-Anweisung" spellcheck="false" rows="7">' + esc(last) + "</textarea></div>";
     h += '<div class="actions"><button class="btn primary" data-act="labrun">▶ Ausführen</button><button class="btn" data-act="labreset">↺ Datenbank zurücksetzen</button>';
-    h += '<select class="ans" id="labbsp" style="width:auto;max-width:100%"><option value="">Beispiel laden …</option>' + bsp.map(function (b, i) { return '<option value="' + i + '">' + esc(b[0]) + "</option>"; }).join("") + "</select></div>";
+    h += '<select class="ans" id="labbsp" aria-label="Beispiel laden" style="width:auto;max-width:100%"><option value="">Beispiel laden …</option>' + bsp.map(function (b, i) { return '<option value="' + i + '">' + esc(b[0]) + "</option>"; }).join("") + "</select></div>";
     h += '<div id="labout" class="sqlout"></div>';
     h += '<p class="tier-note">Fremdschlüsselprüfung: ' + (db.fk ? "eingeschaltet" : "ausgeschaltet (Standard bei SQLite, einschalten mit <code>PRAGMA foreign_keys = ON;</code>)") + ". Änderungen bleiben auf diesem Gerät gespeichert, bis Sie zurücksetzen.</p></div>";
     h += '<aside class="lab-side"><h3 style="margin-top:0">Tabellen</h3>' + schemaHtml(db) + "</aside></div>";
@@ -2608,7 +2608,8 @@
   }
   function topbar(crumbs, id) {
     var solo = CFG.mode === "scorm" && CFG.sheet;
-    var h = '<header class="topbar no-print' + (S.ui.hc ? " compact" : "") + '" id="topbar"><div class="hb-row1">';
+    var hc = id ? S.ui.hc : 0; // Kopfzeile einklappen gibt es nur in der Lerneinheit: Andere Seiten haben keine Einstellungszeile
+    var h = '<header class="topbar no-print' + (hc ? " compact" : "") + '" id="topbar"><div class="hb-row1">';
     if (solo) h += '<span class="brand">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></span>";
     else h += '<a class="brand" href="#karte">' + logo() + "<span>" + esc(NAME) + "<small>Wirtschaftsinformatik · WG12</small></span></a>";
     h += wsBrand();
@@ -2629,10 +2630,11 @@
       h += '<a class="iconbtn" href="#einstellungen" title="Einstellungen">⚙️</a>';
     }
     h += '<img class="schullogo hide-sm" src="img/schullogo.png" alt="Berufskolleg Bachstraße">';
-    h += '<button class="iconbtn hb-collapse" data-act="hbcollapse" title="' + (S.ui.hc ? "Kopfzeile ausklappen" : "Kopfzeile einklappen") + '" aria-label="Kopfzeile ein- oder ausklappen">' + (S.ui.hc ? "▾" : "▴") + "</button></div>";
-    if (id && !S.ui.hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
+    if (id) h += '<button class="iconbtn hb-collapse" data-act="hbcollapse" title="' + (hc ? "Kopfzeile ausklappen" : "Kopfzeile einklappen") + '" aria-label="Kopfzeile ein- oder ausklappen">' + (hc ? "▾" : "▴") + "</button>";
+    h += "</div>";
+    if (id && !hc) h += '<div class="hb-row2">' + controls(id) + "</div>";
     if (P && !solo) h += '<div class="hb-row3">' + progressBar(id) + "</div>";
-    if (P && !solo && S.ui.ls && !S.ui.hc) h += lsPanel(id);
+    if (P && !solo && S.ui.ls && !hc) h += lsPanel(id);
     /* Leiste mit den Lerneinheiten der Reihe: zugeklappt, ein flacher Pfeil in der Mitte klappt sie auf */
     var offen = id ? S.ui.strip : S.ui.strip0; // Lerneinheit und Startseite merken sich die Leiste getrennt; beide starten zugeklappt
     if (P || solo) h += '<button class="strip-tg no-print" data-act="striptg" aria-expanded="' + !!offen + '" title="' + (offen ? "Lerneinheiten der Reihe ausblenden" : "Lerneinheiten der Reihe einblenden") + '" aria-label="Lerneinheiten der Reihe ein- oder ausblenden">' + (offen ? "▴" : "▾") + "</button>";
@@ -3442,7 +3444,7 @@
     h += '<div class="plan-tabs" role="tablist">' + C.halbjahre.map(function (hj) {
       return '<span class="pt-h">' + hj.id + "</span>" + hj.reihen.map(function (x) { return '<button role="tab" data-act="planreihe" data-r="' + x.id + '" aria-selected="' + (x.id === r.id && planState.view !== "jahr") + '" class="pt ' + x.farbe + (x.optional ? " opt" : "") + '" title="' + esc(x.titel) + '">' + esc(rName(x)) + "</button>"; }).join("");
     }).join("") + '<button class="pt jahr" data-act="planjahr" aria-selected="' + (planState.view === "jahr") + '">📋 ganzer Ablauf</button></div>';
-    h += '<div class="plan-here"><div><b>📍 ' + (soloMode() ? "Hier sind Sie" : "Hier sind wir") + (CFG.lehrkraft ? " (" + esc(S.k) + ")" : "") + ":</b> " + esc(hereTitle()) + (soloMode() && planPos(CFG.sheet) < 0 ? " (Reserve)" : " · Nr. " + hsw + " von " + folge().length) + (darfSetzen() ? ' <span class="tier-note">(per Klick auf 📍 in einer Zeile ändern)</span>' : "") + "</div>" + yearStrip(r) + "</div>";
+    h += '<div class="plan-here"><div><b>📍 ' + (soloMode() ? "Hier sind Sie" : "Hier sind wir") + (CFG.lehrkraft ? " (" + esc(S.k) + ")" : "") + ":</b> " + esc(hereTitle()) + (soloMode() && planPos(CFG.sheet) < 0 ? " (Reserve)" : " · Nr. " + hsw + " von " + folge().length) + (teacher() ? ' <span class="tier-note">(per Klick auf 📍 in einer Zeile ändern)</span>' : "") + "</div>" + yearStrip(r) + "</div>";
     if (planState.view === "jahr") { box.innerHTML = h + yearTable() + planFooter(); return; }
     h += '<div class="plan-ls ' + r.farbe + '"><div class="ls-kicker">Gesamthandlung (Lernsituation) · Auftraggeber: ' + esc(ls.auftraggeber || "") + "</div><h3>" + esc(ls.titel || r.titel) + "</h3><p>" + fmt(tri(ls.lage) || "") + "</p>" +
       (ls.problem ? '<p class="ls-problem">❓ <b>Hauptproblem:</b> ' + fmt(tri(ls.problem)) + "</p>" : "") + (ls.auftrag ? "<p><b>Auftrag:</b> " + fmt(tri(ls.auftrag)) + "</p>" : "") +

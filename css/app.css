@@ -156,6 +156,7 @@ h3.sub { font-size: 19px; margin: 22px 0 8px; display: flex; flex-wrap: wrap; al
 .code .copy { position: absolute; top: 6px; right: 6px; font-size: 12px; background: #39404c; color: #dfe5ec; border: 0; border-radius: 6px; padding: 3px 8px; cursor: pointer; opacity: .8; }
 .code .copy:hover { opacity: 1; }
 .code .terminal { background: #0f1216; color: #9ff0b5; border-top: 1px dashed #3a4250; }
+.code .ttl .tier-note { color: #c9d1dc; }
 .code .terminal .ttl { background: #151a20; color: #7d8794; }
 .code .terminal pre { color: #b8f5c8; }
 .tok-k { color: #ff9ac1; } .tok-t { color: #7cc7ff; } .tok-s { color: #ffd479; } .tok-c { color: #8a96a6; font-style: italic; } .tok-n { color: #b7a3ff; }
