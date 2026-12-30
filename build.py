@@ -116,7 +116,7 @@ def copy_downloads(dst, only=None):
     (dst / "downloads" / "liste.js").write_text("window.DOWNLOADS = " + json.dumps(liste, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
-def copy_common(dst, img_ids=None, downloads=None):
+def copy_common(dst, img_ids=None, downloads=None, mal=None):
     copy_downloads(dst, downloads)
     for d in ("css", "js"):
         shutil.copytree(SRC / d, dst / d)
@@ -140,6 +140,12 @@ def copy_common(dst, img_ids=None, downloads=None):
         imgs = {k: v for k, v in imgs.items() if k in img_ids}
     for k, v in imgs.items():
         shutil.copy(SRC / "img" / v, dst / "img" / v)
+    # bewegliche Teile der gemalten Bilder (tools/malbilder): im Lernpaket nur die der eigenen Lerneinheit
+    teile = [f for f in sorted((SRC / "img" / "mal").glob("*.webp")) if img_ids is None or (mal and f.name.startswith(mal + "-"))]
+    if teile:
+        (dst / "img" / "mal").mkdir()
+        for f in teile:
+            shutil.copy(f, dst / "img" / "mal" / f.name)
     (dst / "img" / "bilder.js").write_text("window.IMAGES = " + json.dumps(imgs, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
@@ -226,7 +232,7 @@ def build_moodle(all_sheets, base_url, loesungen, zentrale=True):
     for s in all_sheets:
         folder = tmp / s
         folder.mkdir(parents=True)
-        copy_common(folder, sheet_image_ids(s), downloads={s})
+        copy_common(folder, sheet_image_ids(s), downloads={s}, mal=s)
         shutil.copy(data_file(s, ".js"), folder / "data" / f"{s}.js")   # bewusst OHNE .lk.js
         for f in NUR_LEHRKRAFT_DATA:
             (folder / "data" / f).unlink(missing_ok=True)

@@ -237,6 +237,213 @@ window.CONTENT["12.1-E11"] = {
       "s": "Die Versandart ist ein String, darum `case \"E\":` mit doppelten Anführungszeichen. Texte vergleicht man außerhalb von switch mit `equals`: `art.equals(\"E\")`, nicht mit `==`.",
       "f": "Die Versandart ist ein String, darum `case \"E\":` mit doppelten Anführungszeichen. Texte vergleicht man außerhalb von switch mit `equals`: `art.equals(\"E\")`, nicht mit `==`."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Jeder Fall hat seine Ausfahrt",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Ein Kreisverkehr mit drei Ausfahrten. Ein kleines Auto fährt hinein und nimmt die passende Ausfahrt.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.1-E11-01.webp\" width=\"1920\" height=\"1080\"/><image href=\"img/mal/12.1-E11-flicken0.webp\" x=\"683\" y=\"771\" width=\"238\" height=\"140\"/></g><g class=\"ma-s\" data-k=\"sw\"><rect x=\"1058.5\" y=\"1001.5\" width=\"313\" height=\"67\" rx=\"12\"/><text x=\"1215\" y=\"1037\" font-size=\"38\">switch (art)</text></g><g class=\"ma-s\" data-k=\"cE\"><rect x=\"1479.5\" y=\"1001.5\" width=\"221\" height=\"67\" rx=\"12\"/><text x=\"1590\" y=\"1037\" font-size=\"38\">case \"E\"</text></g><g class=\"ma-s\" data-k=\"cA\"><rect x=\"851.5\" y=\"256.5\" width=\"221\" height=\"67\" rx=\"12\"/><text x=\"962\" y=\"292\" font-size=\"38\">case \"A\"</text></g><g class=\"ma-s\" data-k=\"cS\"><rect x=\"319\" y=\"1001.5\" width=\"198\" height=\"67\" rx=\"12\"/><text x=\"418\" y=\"1037\" font-size=\"38\">default</text></g><g data-s=\"a\" data-c=\"831 838.5\"><image href=\"img/mal/12.1-E11-auto.webp\" x=\"750\" y=\"779\" width=\"162\" height=\"119\"/><g data-g><g class=\"ma-s\"><rect x=\"804\" y=\"720.5\" width=\"54\" height=\"60\" rx=\"12\"/><text x=\"831\" y=\"752.5\" font-size=\"34\">A</text></g></g></g><g data-s=\"s\" data-c=\"831 838.5\"><image href=\"img/mal/12.1-E11-auto.webp\" x=\"750\" y=\"779\" width=\"162\" height=\"119\"/><g data-g><g class=\"ma-s\"><rect x=\"804\" y=\"720.5\" width=\"54\" height=\"60\" rx=\"12\"/><text x=\"831\" y=\"752.5\" font-size=\"34\">S</text></g></g></g><g data-s=\"e\" data-c=\"831 838.5\"><image href=\"img/mal/12.1-E11-auto.webp\" x=\"750\" y=\"779\" width=\"162\" height=\"119\"/><g data-g><g class=\"ma-s\"><rect x=\"804\" y=\"720.5\" width=\"54\" height=\"60\" rx=\"12\"/><text x=\"831\" y=\"752.5\" font-size=\"34\">E</text></g></g></g></svg>",
+     "steps": [
+      {
+       "x": "Der Kreisverkehr steht für `switch (art)`. Für jeden Fall gibt es eine Ausfahrt: `case \"E\"`, `case \"A\"` und für alles andere `default`.",
+       "ort": {
+        "e": [
+         962,
+         975,
+         0.95,
+         0
+        ]
+       }
+      },
+      {
+       "x": "Das erste Auto hat die Versandart **E**. Gleich die erste Ausfahrt passt: Express, also 7,50 Euro Zuschlag. `break` heißt: abfahren, der switch ist zu Ende.",
+       "f": {
+        "cE": "g"
+       },
+       "ort": {
+        "e": [
+         1330,
+         838,
+         0.9
+        ]
+       },
+       "flug": [
+        {
+         "w": "e",
+         "ueber": [
+          [
+           1060,
+           868
+          ],
+          [
+           1190,
+           838
+          ]
+         ],
+         "dauer": 2300
+        }
+       ]
+      },
+      {
+       "x": "Das zweite Auto hat die Versandart **A**. An `case \"E\"` fährt es vorbei und nimmt die Ausfahrt `case \"A\"`: Abholung, die Kosten sind 0.",
+       "f": {
+        "cA": "g"
+       },
+       "ort": {
+        "e": [
+         1330,
+         838,
+         0.9
+        ],
+        "a": [
+         962,
+         572,
+         0.72
+        ]
+       },
+       "flug": [
+        {
+         "w": "a",
+         "ueber": [
+          [
+           1070,
+           868
+          ],
+          [
+           1195,
+           800
+          ],
+          [
+           1190,
+           690
+          ],
+          [
+           1060,
+           640
+          ]
+         ],
+         "dauer": 3000
+        }
+       ]
+      },
+      {
+       "x": "Das dritte Auto hat die Versandart **S**. Kein `case` passt, deshalb nimmt es die Ausfahrt `default`. Dort ändert sich an den Kosten nichts.",
+       "f": {
+        "cS": "g"
+       },
+       "ort": {
+        "e": [
+         1330,
+         838,
+         0.9
+        ],
+        "a": [
+         962,
+         572,
+         0.72
+        ],
+        "s": [
+         592,
+         838,
+         0.9,
+         0,
+         1,
+         -1
+        ]
+       },
+       "flug": [
+        {
+         "w": "s",
+         "ueber": [
+          [
+           1070,
+           868
+          ],
+          [
+           1200,
+           800
+          ],
+          [
+           1190,
+           690
+          ],
+          [
+           962,
+           632
+          ],
+          [
+           745,
+           690
+          ],
+          [
+           712,
+           790
+          ]
+         ],
+         "spiegelt": 0.5,
+         "dauer": 3800
+        }
+       ]
+      },
+      {
+       "x": "Der Wert von `art` entscheidet über die Ausfahrt. Fehlt das `break`, läuft Java einfach in den nächsten Fall weiter.",
+       "ort": {
+        "e": [
+         1330,
+         838,
+         0.9
+        ],
+        "a": [
+         962,
+         572,
+         0.72
+        ],
+        "s": [
+         592,
+         838,
+         0.9,
+         0,
+         1,
+         -1
+        ]
+       }
+      }
+     ],
+     "start": {
+      "e": [
+       962,
+       975,
+       0.95,
+       0,
+       0
+      ],
+      "a": [
+       962,
+       975,
+       0.95,
+       0,
+       0
+      ],
+      "s": [
+       962,
+       975,
+       0.95,
+       0,
+       0
+      ]
+     },
+     "quiz": {
+      "3": {
+       "q": "Das nächste Auto hat die Versandart <code>\"S\"</code>. Wohin fährt es?",
+       "opts": [
+        "zu case \"E\"",
+        "zu case \"A\"",
+        "zu default"
+       ],
+       "ok": 2,
+       "why": "Für S gibt es kein eigenes case. Dann gilt default."
+      }
+     }
     }
    ]
   },

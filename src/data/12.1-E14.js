@@ -137,6 +137,247 @@ window.CONTENT["12.1-E14"] = {
        "Das Objekt ruft eine eigene Methode auf."
       ]
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Wer schickt wem eine Nachricht?",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Drei Personen stehen im Büro nebeneinander und schicken sich nacheinander Briefe. Am Ende bleibt das Sequenzdiagramm übrig.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.1-E14-01.webp\" width=\"1920\" height=\"1080\"/><image href=\"img/mal/12.1-E14-flicken0.webp\" x=\"472\" y=\"307\" width=\"397\" height=\"173\"/><image href=\"img/mal/12.1-E14-flicken1.webp\" x=\"1036\" y=\"330\" width=\"420\" height=\"164\"/><image href=\"img/mal/12.1-E14-flicken2.webp\" x=\"819\" y=\"416\" width=\"49\" height=\"35\"/><image href=\"img/mal/12.1-E14-flicken3.webp\" x=\"604\" y=\"473\" width=\"25\" height=\"16\"/><image href=\"img/mal/12.1-E14-flicken4.webp\" x=\"992\" y=\"630\" width=\"527\" height=\"176\"/><image href=\"img/mal/12.1-E14-flicken5.webp\" x=\"1095\" y=\"642\" width=\"41\" height=\"34\"/><image href=\"img/mal/12.1-E14-flicken6.webp\" x=\"1048\" y=\"651\" width=\"21\" height=\"23\"/><image href=\"img/mal/12.1-E14-flicken7.webp\" x=\"1474\" y=\"722\" width=\"22\" height=\"24\"/><image href=\"img/mal/12.1-E14-flicken8.webp\" x=\"451\" y=\"746\" width=\"481\" height=\"148\"/></g><rect class=\"ma-glut\" data-k=\"gm1\" data-h x=\"361\" y=\"554\" width=\"46\" height=\"207\" rx=\"9\"/><rect class=\"ma-glut\" data-k=\"gl1\" data-h x=\"937\" y=\"486\" width=\"46\" height=\"175\" rx=\"9\"/><rect class=\"ma-glut\" data-k=\"ga1\" data-h x=\"1517\" y=\"554\" width=\"46\" height=\"233\" rx=\"9\"/><rect class=\"ma-glut\" data-k=\"gl2\" data-h x=\"937\" y=\"703\" width=\"46\" height=\"173\" rx=\"9\"/><rect class=\"ma-glut\" data-k=\"gm2\" data-h x=\"361\" y=\"767\" width=\"46\" height=\"175\" rx=\"9\"/><g data-k=\"pf0\" data-h><mask id=\"ma-e14-0\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><path class=\"ma-zug\" pathLength=\"1\" d=\"M480 470Q622 384 858 370\"/></mask><g mask=\"url(#ma-e14-0)\"><path class=\"ma-pf\" d=\"M480 470Q622 384 858 370\"/></g><path class=\"ma-pf ma-sp\" d=\"M836 354L860 370L838 387\"/></g><g class=\"ma-s\" data-k=\"t0\" data-h><rect x=\"481.5\" y=\"264.5\" width=\"361\" height=\"63\" rx=\"12\"/><text x=\"662\" y=\"298\" font-size=\"36\">gesamtBestand()</text></g><g data-k=\"pf1\" data-h><mask id=\"ma-e14-1\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><path class=\"ma-zug\" pathLength=\"1\" d=\"M1046 385Q1280 376 1446 465\"/></mask><g mask=\"url(#ma-e14-1)\"><path class=\"ma-pf\" d=\"M1046 385Q1280 376 1446 465\"/></g><path class=\"ma-pf ma-sp\" d=\"M1433 440L1447 466L1417 467\"/></g><g class=\"ma-s\" data-k=\"t1\" data-h><rect x=\"1114\" y=\"286.5\" width=\"296\" height=\"63\" rx=\"12\"/><text x=\"1262\" y=\"320\" font-size=\"36\">getBestand()</text></g><g data-k=\"pf2\" data-h><mask id=\"ma-e14-2\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><path class=\"ma-zug\" pathLength=\"1\" d=\"M1506 645Q1300 744 1004 750\"/></mask><g mask=\"url(#ma-e14-2)\"><path class=\"ma-pf\" d=\"M1506 645Q1300 744 1004 750\" stroke-dasharray=\"19 15\"/></g><path class=\"ma-pf ma-sp\" d=\"M1026 733L1002 750L1027 765\"/></g><g class=\"ma-s\" data-k=\"t2\" data-h><rect x=\"1233\" y=\"632.5\" width=\"58\" height=\"63\" rx=\"12\"/><text x=\"1262\" y=\"666\" font-size=\"36\">8</text></g><g data-k=\"pf3\" data-h><mask id=\"ma-e14-3\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"><path class=\"ma-zug\" pathLength=\"1\" d=\"M922 780Q730 850 472 844\"/></mask><g mask=\"url(#ma-e14-3)\"><path class=\"ma-pf\" d=\"M922 780Q730 850 472 844\" stroke-dasharray=\"19 15\"/></g><path class=\"ma-pf ma-sp\" d=\"M494 828L470 843L495 859\"/></g><g class=\"ma-s\" data-k=\"t3\" data-h><rect x=\"661\" y=\"732.5\" width=\"58\" height=\"63\" rx=\"12\"/><text x=\"690\" y=\"766\" font-size=\"36\">8</text></g><g data-k=\"plan\" data-h><path class=\"ma-pf\" style=\"stroke-width:5\" stroke-dasharray=\"18 14\" d=\"M384 201V1060\"/><path class=\"ma-pf\" style=\"stroke-width:5\" stroke-dasharray=\"18 14\" d=\"M960 166V1060\"/><path class=\"ma-pf\" style=\"stroke-width:5\" stroke-dasharray=\"18 14\" d=\"M1540 226V1060\"/><rect x=\"367\" y=\"380\" width=\"34\" height=\"560\" rx=\"4\" style=\"fill:#fff1a8;stroke:#2b3680;stroke-width:5\"/><rect x=\"943\" y=\"430\" width=\"34\" height=\"460\" rx=\"4\" style=\"fill:#fff1a8;stroke:#2b3680;stroke-width:5\"/><rect x=\"1523\" y=\"550\" width=\"34\" height=\"180\" rx=\"4\" style=\"fill:#fff1a8;stroke:#2b3680;stroke-width:5\"/><path class=\"ma-pf\" d=\"M406 430H936\"/><path class=\"ma-pf\" d=\"M912 413L936 430L912 447\"/><g class=\"ma-s\"><rect x=\"490.5\" y=\"346.5\" width=\"361\" height=\"63\" rx=\"12\"/><text x=\"671\" y=\"380\" font-size=\"36\">gesamtBestand()</text></g><path class=\"ma-pf\" d=\"M982 550H1516\"/><path class=\"ma-pf\" d=\"M1492 533L1516 550L1492 567\"/><g class=\"ma-s\"><rect x=\"1101\" y=\"466.5\" width=\"296\" height=\"63\" rx=\"12\"/><text x=\"1249\" y=\"500\" font-size=\"36\">getBestand()</text></g><path class=\"ma-pf\" d=\"M1518 730H984\" stroke-dasharray=\"19 15\"/><path class=\"ma-pf\" d=\"M1008 713L984 730L1008 747\"/><g class=\"ma-s\"><rect x=\"1222\" y=\"646.5\" width=\"58\" height=\"63\" rx=\"12\"/><text x=\"1251\" y=\"680\" font-size=\"36\">8</text></g><path class=\"ma-pf\" d=\"M938 890H408\" stroke-dasharray=\"19 15\"/><path class=\"ma-pf\" d=\"M432 873L408 890L432 907\"/><g class=\"ma-s\"><rect x=\"644\" y=\"806.5\" width=\"58\" height=\"63\" rx=\"12\"/><text x=\"673\" y=\"840\" font-size=\"36\">8</text></g></g><g class=\"ma-s\" data-k=\"n0\"><rect x=\"316\" y=\"130\" width=\"136\" height=\"70\" rx=\"12\"/><text x=\"384\" y=\"167\" font-size=\"40\">main</text></g><g class=\"ma-s\" data-k=\"n1\"><rect x=\"783.5\" y=\"95\" width=\"353\" height=\"70\" rx=\"12\"/><text x=\"960\" y=\"132\" font-size=\"40\">lager : Lager</text></g><g class=\"ma-s\" data-k=\"n2\"><rect x=\"1387.5\" y=\"155\" width=\"305\" height=\"70\" rx=\"12\"/><text x=\"1540\" y=\"192\" font-size=\"40\">a : Artikel</text></g><g data-s=\"b1\" data-c=\"676 391.5\"><g class=\"ma-fl\" style=\"transform-origin:609px 400px\"><image href=\"img/mal/12.1-E14-f1.webp\" x=\"560\" y=\"361\" width=\"57\" height=\"46\"/></g><image href=\"img/mal/12.1-E14-b1.webp\" x=\"607\" y=\"337\" width=\"138\" height=\"109\"/></g><g data-s=\"b2\" data-c=\"1267.5 412.5\"><g class=\"ma-fl\" style=\"transform-origin:1212px 385px\"><image href=\"img/mal/12.1-E14-f2.webp\" x=\"1172\" y=\"337\" width=\"45\" height=\"62\"/></g><image href=\"img/mal/12.1-E14-b2.webp\" x=\"1196\" y=\"355\" width=\"143\" height=\"115\"/></g><g data-s=\"b3\" data-c=\"1249.5 720\"><g class=\"ma-fl\" style=\"transform-origin:1309px 695px\"><image href=\"img/mal/12.1-E14-f3.webp\" x=\"1305\" y=\"649\" width=\"42\" height=\"60\"/></g><image href=\"img/mal/12.1-E14-b3.webp\" x=\"1180\" y=\"665\" width=\"139\" height=\"110\"/></g><g data-s=\"b4\" data-c=\"661.5 832.5\"><g class=\"ma-fl\" style=\"transform-origin:722px 810px\"><image href=\"img/mal/12.1-E14-f4.webp\" x=\"716\" y=\"762\" width=\"45\" height=\"60\"/></g><image href=\"img/mal/12.1-E14-b4.webp\" x=\"592\" y=\"779\" width=\"139\" height=\"107\"/></g></svg>",
+     "steps": [
+      {
+       "x": "Drei Beteiligte arbeiten zusammen: `main`, das Objekt `lager` und der Artikel `a`. Zur Vereinfachung liegt nur ein Artikel im Lager."
+      },
+      {
+       "x": "`main` möchte den gesamten Bestand wissen und ruft bei `lager` die Methode `gesamtBestand()` auf.",
+       "an": [
+        "pf0",
+        "t0",
+        "gm1",
+        "gl1"
+       ],
+       "f": {
+        "n1": "w"
+       },
+       "ort": {
+        "b1": [
+         960,
+         570,
+         0.4,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "b1",
+         "ueber": [
+          [
+           600,
+           400
+          ],
+          [
+           760,
+           335
+          ],
+          [
+           880,
+           400
+          ]
+         ],
+         "blitz": 1,
+         "bogen": 1.15,
+         "dreh": 6,
+         "dauer": 2300
+        }
+       ],
+       "treff": 0.75
+      },
+      {
+       "x": "`lager` kennt die Zahl nicht selbst. Es fragt beim Artikel nach: `getBestand()`.",
+       "an": [
+        "pf0",
+        "t0",
+        "pf1",
+        "t1",
+        "gl1",
+        "ga1"
+       ],
+       "f": {
+        "n2": "w"
+       },
+       "ort": {
+        "b2": [
+         1540,
+         650,
+         0.4,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "b2",
+         "ueber": [
+          [
+           1230,
+           375
+          ],
+          [
+           1420,
+           420
+          ],
+          [
+           1510,
+           540
+          ]
+         ],
+         "blitz": 1,
+         "bogen": 1.15,
+         "dreh": 6,
+         "dauer": 2300
+        }
+       ],
+       "treff": 0.75
+      },
+      {
+       "x": "Der Artikel kennt seinen Bestand. Die 8 geht als **Rückgabe** an `lager`. Der Pfeil ist gestrichelt.",
+       "an": [
+        "pf0",
+        "t0",
+        "pf1",
+        "t1",
+        "pf2",
+        "t2",
+        "gl2"
+       ],
+       "f": {
+        "n1": "w"
+       },
+       "ort": {
+        "b3": [
+         960,
+         785,
+         0.4,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "b3",
+         "ueber": [
+          [
+           1330,
+           735
+          ],
+          [
+           1120,
+           765
+          ]
+         ],
+         "blitz": 1,
+         "bogen": 1.15,
+         "dreh": 6,
+         "dauer": 2300
+        }
+       ],
+       "treff": 0.75
+      },
+      {
+       "x": "`lager` gibt die 8 an `main` zurück. Jetzt hat `main` die Antwort.",
+       "an": [
+        "pf0",
+        "t0",
+        "pf1",
+        "t1",
+        "pf2",
+        "t2",
+        "pf3",
+        "t3",
+        "gm2"
+       ],
+       "f": {
+        "n0": "w"
+       },
+       "ort": {
+        "b4": [
+         384,
+         850,
+         0.4,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "b4",
+         "ueber": [
+          [
+           780,
+           850
+          ],
+          [
+           560,
+           855
+          ]
+         ],
+         "blitz": 1,
+         "bogen": 1.15,
+         "dreh": 6,
+         "dauer": 2300
+        }
+       ],
+       "treff": 0.75
+      },
+      {
+       "x": "Ohne die Personen bleibt das **Sequenzdiagramm** übrig: Die Zeit läuft nach unten, Aufrufe sind durchgezogen, Rückgaben gestrichelt.",
+       "an": [
+        "plan"
+       ],
+       "blass": 1
+      }
+     ],
+     "start": {
+      "b1": [
+       622,
+       500,
+       0.5,
+       0,
+       0
+      ],
+      "b2": [
+       1200,
+       480,
+       0.5,
+       0,
+       0
+      ],
+      "b3": [
+       1540,
+       660,
+       0.5,
+       0,
+       0
+      ],
+      "b4": [
+       960,
+       790,
+       0.5,
+       0,
+       0
+      ]
+     },
+     "quiz": {
+      "3": {
+       "q": "An wen geht die Antwort des Artikels?",
+       "opts": [
+        "direkt an main",
+        "an lager"
+       ],
+       "ok": 1,
+       "why": "Eine Rückgabe geht immer an den, der die Methode aufgerufen hat. Das war lager."
+      }
+     }
     }
    ]
   },

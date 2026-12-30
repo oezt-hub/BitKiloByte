@@ -98,6 +98,7 @@ function writeSheet(id, c, lk, quelle) {
   const AN = BI && BI.ersetzt ? null : require("./anims.js")[id];
   if (AN && Array.isArray(c.info) && c.info[AN.sec] && !JSON.stringify(c.info).includes('"t":"anim"')) c.info[AN.sec].blocks.push(AN.block);
   if (BI && c.info && c.info[BI.sec]) c.info[BI.sec].blocks.push(BI.block);
+  const MI = require("./malanims.js")[id]; if (MI && c.info && c.info[MI.sec]) c.info[MI.sec].blocks.push(MI.block); // 30.12.2026: gemaltes Bild in Bewegung
   const FA = require("./fehleranims.js")[id]; if (FA) c.fehlerAnim = FA; // Version 14: Fehler der Stunde in Bewegung
   const MEHR = require("./mehr.js")[id] || [];
   MEHR.forEach(([si, bi, lab]) => { const b = c.info && c.info[si] && c.info[si].blocks[bi]; if (b) { b.more = true; if (lab) b.moreLabel = lab; } });

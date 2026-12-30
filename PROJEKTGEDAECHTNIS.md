@@ -394,3 +394,16 @@ Wunsch der Lehrkraft: Animationen, die zeigen, was sich bewegt, direkt in ByteBa
 - **Werkzeuge:** `sh tools/kette.sh` = ganze Erzeugungskette. `node tools/muster.js 12.1-E08 Ziel.html` = eine Animation als einzelne Datei (Vorlage für andere Projekte), `alle` statt der Kennung = Übersicht aller. `pruefung/v13/bildanim.js` prüft jede Animation (Fehler, Überlauf, gleiche Höhe, Sprung = Zustand).
 - **Datenbasis:** Das Ergebnis in 12.2-E12 (Kunden 501, 502, 504 mit je 3 erledigten Tickets) ist mit der Startdatenbank nachgerechnet. Neues Kennzeichen K-WS 40 in 12.2-E01 ist erfunden.
 - **Nicht geprüft:** Safari und LOGINEO.
+
+## 23. Gemalte Bilder in Bewegung (30.12.2026)
+
+Wunsch der Lehrkraft: auch die gemalten Bilder animieren, „überall wo möglich und sinnhaft“, dabei lieber wenige gute. Sieben Bilder zeigen einen echten Ablauf und sind umgesetzt, jedes mit einer Vorhersage-Frage. Sie stehen nur im Informationsteil, weil die Schritte Fachbegriffe nennen. Die ruhigen Einstiegsbilder bleiben unverändert.
+
+- **Stellen:** 12.1-E09 (Glaskasten, private), E10 (Weggabelung, if/else), E11 (Kreisverkehr, switch), E14 (Briefe, wird zum Sequenzdiagramm), E19 (Netz, catch); 12.2-E08 (Stempel, Stift, Radiergummi), E11 (Trichter, COUNT und WHERE).
+- **Bewusst nicht:** 12.1-E04, E12b und 12.2-E04, weil dort schon eine Animation dasselbe zeigt. Die übrigen Bilder zeigen keinen Ablauf oder vor allem Personen; Personen lassen sich ohne Neuzeichnen nicht bewegen.
+- **Inhalte:** `tools/malanims.js` (je Einheit `sec`, `block`), eingehängt in `tools/lib_sheet.js` nach den Bild-Animationen. Vorhandene Animationen bleiben. Jeder Schritt beschreibt den ganzen Zustand; ein Teil ohne `ort` geht auf seinen Startplatz zurück.
+- **Abspieler:** `src/js/malanim.js` (Art `mal` in `animFigure`), Gestaltung unter `.ma` am Ende von `src/css/app.css`.
+- **Bildteile:** `src/img/mal/` (zusammen rund 170 KB): ausgeschnittene Teile und kleine Flicken, die über dem unveränderten Bild liegen und die Stelle dahinter zeigen. Erzeugt mit `sh tools/malbilder/alle.sh` (braucht OpenCV). Nur nötig, wenn sich ein Bild ändert: Dann Koordinaten in `tools/malbilder/` neu bestimmen. `build.py` legt in jedes Moodle-Paket nur die Teile der eigenen Lerneinheit.
+- **Prüfung:** `node pruefung/v13/malanim.js 12.1-E14 [Breite]` (Fehler, fehlende Bilder, Schilder im Bild, Sprung = Zustand, Anhalten). „SEITE zu breit“ bei 390 px kommt von der Kopfzeile, nicht von den Animationen.
+- **Datenbasis:** 16 Tickets, davon 4 offen, und die Teilnehmer 204 bis 206 stimmen mit der Startdatenbank überein.
+- **Nicht geprüft:** Safari und LOGINEO. **Moodle-Pakete:** auf Wunsch der Lehrkraft noch nicht geliefert, Schlussstand am 06.01.2027.

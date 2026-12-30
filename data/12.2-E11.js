@@ -76,6 +76,349 @@ window.CONTENT["12.2-E11"] = {
       "s": "Eine **Aggregatfunktion** fasst die Werte vieler Zeilen zu einem einzigen Wert zusammen. WHERE legt vorher fest, welche Zeilen mitzählen.",
       "f": "Eine **Aggregatfunktion** fasst die Werte vieler Zeilen zu einem einzigen Wert zusammen. WHERE legt vorher fest, welche Zeilen mitzählen."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Viele Tickets hinein, eine Zahl heraus",
+     "szene": "<svg viewBox=\"0 0 1672 941\" role=\"img\" aria-label=\"Zettel fallen in einen großen Trichter. Unten zeigt ein Bildschirm eine einzige Zahl.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.2-E11-01.webp\" width=\"1672\" height=\"941\"/><image href=\"img/mal/12.2-E11-flicken0.webp\" x=\"657\" y=\"0\" width=\"501\" height=\"301\"/></g><g data-k=\"leer\" data-h><rect x=\"722\" y=\"708\" width=\"276\" height=\"154\" rx=\"14\" fill=\"#e3f1fd\"/><text x=\"860\" y=\"790\" font-size=\"130\">?</text></g><g data-k=\"n6\" data-h><rect x=\"722\" y=\"708\" width=\"276\" height=\"154\" rx=\"14\" fill=\"#e3f1fd\"/><text x=\"860\" y=\"790\" font-size=\"130\">6</text></g><g data-k=\"n2\" data-h><rect x=\"722\" y=\"708\" width=\"276\" height=\"154\" rx=\"14\" fill=\"#e3f1fd\"/><text x=\"860\" y=\"790\" font-size=\"130\">2</text></g><g class=\"ma-s\" data-k=\"q1\" data-h><rect x=\"619\" y=\"888.5\" width=\"482\" height=\"47\" rx=\"12\"/><text x=\"860\" y=\"914\" font-size=\"27\">SELECT COUNT(*) FROM ticket;</text></g><g class=\"ma-s\" data-k=\"q2\" data-h><rect x=\"432\" y=\"888.5\" width=\"856\" height=\"47\" rx=\"12\"/><text x=\"860\" y=\"914\" font-size=\"27\">SELECT COUNT(*) FROM ticket WHERE status = 'offen';</text></g><clipPath id=\"ma-e11-tr\"><path d=\"M0 0H1672V340H1086Q1040 362 862 364Q690 362 646 340H0Z\"/></clipPath><g clip-path=\"url(#ma-e11-tr)\"><g data-s=\"k1\" data-c=\"727 66.5\"><image href=\"img/mal/12.2-E11-k1.webp\" x=\"665\" y=\"0\" width=\"124\" height=\"133\"/><g class=\"ma-s \"><g><rect x=\"666\" y=\"70\" width=\"122\" height=\"37\" rx=\"12\"/><text x=\"727\" y=\"90.5\" font-size=\"21\">erledigt</text></g></g></g><g data-s=\"k2\" data-c=\"974 86.5\"><image href=\"img/mal/12.2-E11-k2.webp\" x=\"931\" y=\"44\" width=\"86\" height=\"85\"/><g class=\"ma-s \"><g><rect x=\"913\" y=\"90\" width=\"122\" height=\"37\" rx=\"12\"/><text x=\"974\" y=\"110.5\" font-size=\"21\">erledigt</text></g></g></g><g data-s=\"k3\" data-c=\"1086 101\"><image href=\"img/mal/12.2-E11-k3.webp\" x=\"1023\" y=\"33\" width=\"126\" height=\"136\"/><g class=\"ma-s w\"><g><rect x=\"1044\" y=\"104.5\" width=\"84\" height=\"37\" rx=\"12\"/><text x=\"1086\" y=\"125\" font-size=\"21\">offen</text></g></g></g><g data-s=\"k4\" data-c=\"817.5 176.5\"><image href=\"img/mal/12.2-E11-k4.webp\" x=\"756\" y=\"112\" width=\"123\" height=\"129\"/><g class=\"ma-s \"><g><rect x=\"756.5\" y=\"180\" width=\"122\" height=\"37\" rx=\"12\"/><text x=\"817.5\" y=\"200.5\" font-size=\"21\">erledigt</text></g></g></g><g data-s=\"k5\" data-c=\"943 190\"><image href=\"img/mal/12.2-E11-k5.webp\" x=\"882\" y=\"124\" width=\"122\" height=\"132\"/><g class=\"ma-s w\"><g><rect x=\"901\" y=\"193.5\" width=\"84\" height=\"37\" rx=\"12\"/><text x=\"943\" y=\"214\" font-size=\"21\">offen</text></g></g></g><g data-s=\"k6\" data-c=\"1044 232.5\"><image href=\"img/mal/12.2-E11-k6.webp\" x=\"986\" y=\"169\" width=\"116\" height=\"127\"/><g class=\"ma-s \"><g><rect x=\"983\" y=\"236\" width=\"122\" height=\"37\" rx=\"12\"/><text x=\"1044\" y=\"256.5\" font-size=\"21\">erledigt</text></g></g></g></g></svg>",
+     "steps": [
+      {
+       "x": "Jeder Zettel ist ein Ticket, also eine Zeile der Tabelle. Wir betrachten nur die sechs Zettel mit Schild: vier sind erledigt, zwei sind offen.",
+       "an": [
+        "leer"
+       ]
+      },
+      {
+       "x": "`COUNT(*)` wirft alle Zeilen in den Trichter. Unten kommt nur **ein** Wert heraus: 6. Die einzelnen Tickets sieht man im Ergebnis nicht mehr.",
+       "an": [
+        "n6",
+        "q1"
+       ],
+       "f": {
+        "q1": "w"
+       },
+       "ort": {
+        "k1": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k2": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k3": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k4": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k5": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k6": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "k1",
+         "ueber": [
+          [
+           792.5,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k2",
+         "ueber": [
+          [
+           916,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k3",
+         "ueber": [
+          [
+           972,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k4",
+         "ueber": [
+          [
+           837.75,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k5",
+         "ueber": [
+          [
+           900.5,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k6",
+         "ueber": [
+          [
+           951,
+           232.5
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        }
+       ],
+       "takt": 260
+      },
+      {
+       "x": "Jetzt kommt eine Bedingung dazu. `WHERE status = 'offen'` sortiert **vor** dem Trichter aus: Die erledigten Tickets zählen nicht mit.",
+       "an": [
+        "leer",
+        "q2"
+       ],
+       "f": {
+        "q2": "w"
+       },
+       "ort": {
+        "k1": [
+         727,
+         66.5,
+         1,
+         0,
+         0.28
+        ],
+        "k2": [
+         974,
+         86.5,
+         1,
+         0,
+         0.28
+        ],
+        "k4": [
+         817.5,
+         176.5,
+         1,
+         0,
+         0.28
+        ],
+        "k6": [
+         1044,
+         232.5,
+         1,
+         0,
+         0.28
+        ]
+       }
+      },
+      {
+       "x": "Nur die zwei offenen Tickets fallen in den Trichter. `COUNT(*)` liefert 2.",
+       "an": [
+        "n2",
+        "q2"
+       ],
+       "f": {
+        "q2": "g"
+       },
+       "ort": {
+        "k1": [
+         727,
+         66.5,
+         1,
+         0,
+         0.28
+        ],
+        "k2": [
+         974,
+         86.5,
+         1,
+         0,
+         0.28
+        ],
+        "k4": [
+         817.5,
+         176.5,
+         1,
+         0,
+         0.28
+        ],
+        "k6": [
+         1044,
+         232.5,
+         1,
+         0,
+         0.28
+        ],
+        "k3": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k5": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ]
+       },
+       "flug": [
+        {
+         "w": "k3",
+         "ueber": [
+          [
+           972,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        },
+        {
+         "w": "k5",
+         "ueber": [
+          [
+           900.5,
+           190
+          ],
+          [
+           858,
+           300
+          ]
+         ],
+         "dauer": 1500
+        }
+       ],
+       "takt": 450
+      },
+      {
+       "x": "Eine **Aggregatfunktion** macht aus vielen Zeilen einen Wert. In der ganzen Servicedatenbank sind es 16 Tickets, davon 4 offen.",
+       "an": [
+        "n2",
+        "q2"
+       ],
+       "ort": {
+        "k1": [
+         727,
+         66.5,
+         1,
+         0,
+         0.28
+        ],
+        "k2": [
+         974,
+         86.5,
+         1,
+         0,
+         0.28
+        ],
+        "k4": [
+         817.5,
+         176.5,
+         1,
+         0,
+         0.28
+        ],
+        "k6": [
+         1044,
+         232.5,
+         1,
+         0,
+         0.28
+        ],
+        "k3": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ],
+        "k5": [
+         858,
+         440,
+         0.5,
+         0,
+         0
+        ]
+       }
+      }
+     ],
+     "quiz": {
+      "3": {
+       "q": "Welche Zahl zeigt der Bildschirm gleich?",
+       "opts": [
+        "6",
+        "4",
+        "2"
+       ],
+       "ok": 2,
+       "why": "WHERE lässt nur die offenen Tickets durch, und davon gibt es zwei."
+      }
+     }
     }
    ]
   },

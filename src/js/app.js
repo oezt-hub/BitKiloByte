@@ -519,6 +519,7 @@
   }
   function animFigure(id, b) {
     if (b.kind === "bild") return window.BildAnim ? BildAnim.html(b, fmt) : "";
+    if (b.kind === "mal") return window.MalAnim ? MalAnim.html(b, fmt) : ""; // gemalte Bilder in Bewegung
     if (b.kind === "vgl") return vglFigure(id, b);
     if (b.auto && !b.steps) { b.title0 = b.title; if (b.vary) b.src0 = { files: JSON.parse(JSON.stringify(b.files || [])), sql: b.sql }; if (!animBuild(id, b)) return ""; }
     if (!b.quiz) b.quiz = animQuiz(b);

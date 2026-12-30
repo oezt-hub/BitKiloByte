@@ -1,0 +1,17 @@
+// node malanim.js 12.1-E09 [Breite] – gemaltes Bild in Bewegung in src/index.html ganz durchlaufen: Programmfehler, fehlende Bilder, Überlauf, Sprung = Zustand vorwärts, Anhalten hält. Bilder nach $ZIEL (Standard /tmp/malanim).
+const {chromium}=require('playwright');const Z0=process.env.ZIEL||'/tmp/malanim';require('fs').mkdirSync(Z0,{recursive:true});(async()=>{const [id,w='1300']=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:1000}});p.on('pageerror',e=>console.log(id,'ERR',e.message));p.on('requestfailed',r=>console.log(id,'FEHLT',r.url()));p.on('console',m=>/error|warn/.test(m.type())&&console.log(id,'C',m.text().slice(0,200)));
+await p.goto('file://'+require('path').resolve(__dirname,'../../src')+'/index.html#'+id);await p.waitForTimeout(1500);
+await p.evaluate(()=>{const f=document.querySelector('.ma');for(let e=f;e;e=e.parentElement)if(e.tagName=='DETAILS')e.open=true;f.scrollIntoView();scrollBy(0,-90)});await p.waitForTimeout(500);
+const f=p.locator('.ma').first();const bild=n=>f.screenshot({path:`${Z0}/${id}-${w}-${n}.png`});
+const N=await f.evaluate(e=>e.querySelectorAll('.ba-pk button').length);
+const Z=()=>f.evaluate(e=>[...e.querySelectorAll('[data-s],[data-k]')].map(x=>(x.dataset.s||x.dataset.k)+':'+[...x.classList].sort().join(' ')+':'+x.getAttribute('transform')+':'+x.style.opacity).join('|')+[...e.querySelector('svg').classList].filter(c=>c!='steht').join()+e.querySelector('.ba-sp>p.da').textContent);
+const still=async()=>{let a=await Z();for(let i=0;i<40;i++){await p.waitForTimeout(250);const c=await Z();if(a===c)break;a=c}await p.waitForTimeout(900)};
+const raus=()=>f.evaluate(e=>{const s=e.querySelector('svg').getBoundingClientRect();const o=[];e.querySelectorAll('[data-k] rect,[data-s] rect').forEach(r=>{const g=r.closest('[data-s]')||r.closest('[data-k]');if(+getComputedStyle(g).opacity<.05||getComputedStyle(g).visibility=='hidden')return;const q=r.getBoundingClientRect();if(q.left<s.left-1||q.right>s.right+1||q.top<s.top-1||q.bottom>s.bottom+1)o.push('AUSSERHALB '+r.parentNode.textContent)});if(document.documentElement.scrollWidth>innerWidth)o.push('SEITE zu breit');return o.join(';')});
+const A=[];await still();A[0]=await Z();await bild('0');let m=await raus();if(m)console.log(id,0,m);
+for(let i=1;i<N;i++){await f.locator('[data-ma-v="1"]').click();if(await f.locator('.ba-q.da .an-qo').count()){await p.waitForTimeout(400);await f.locator('.ba-q .an-qo').first().click();await p.waitForTimeout(400);await bild('frage');await f.locator('[data-ma-a="weiter"]').click()}
+await p.waitForTimeout(950);await bild(i+'m');await still();A[i]=await Z();await bild(i);m=await raus();if(m)console.log(id,i,m)}
+let ok=true;for(const i of [N-1,1,N-2,0,2]){await f.evaluate((e,i)=>e.querySelectorAll('.ba-pk button')[i].click(),i);await still();if(await Z()!==A[i]){ok=false;console.log(id,'ABWEICHUNG',i)}}
+// Abspielen und mitten im Flug anhalten
+await f.evaluate(e=>e.querySelectorAll('.ba-pk button')[0].click());await still();await f.locator('.ba-play').click();await p.waitForTimeout(700);await f.locator('.ba-play').click();const h=await Z();await p.waitForTimeout(700);const h2=await Z();
+const v=await p.evaluate(()=>[document.querySelectorAll('.anim').length,document.querySelectorAll('.ma').length]);
+console.log(id,w,'Schritte',N,'Sprung',ok,'Halt',h===h2,'Animationen',v.join('/'));await b.close()})()
