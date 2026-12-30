@@ -179,25 +179,182 @@ window.CONTENT["12.1-E14"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Welche Methoden rufen sich gegenseitig auf?",
-     "files": [
+     "kind": "bild",
+     "title": "Aus Aufrufen werden Pfeile",
+     "szene": "<div class=\"ba-2 ba-sq\"><div class=\"ba-sp2\"><div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"c1\">lager.auslagern(2001, 5);</div></div></div>\n<div><p class=\"ba-t p\">In der Klasse Lager</p><div class=\"ba-sp2\"><div class=\"ba-b\" data-m=\"la\"><div class=\"ba-z\" data-z=\"c2\">public void auslagern(int artikelnr, int menge)</div><div class=\"ba-z i1\" data-z=\"c3\">Artikel a = suche(artikelnr);</div><div class=\"ba-z i1\" data-z=\"c4\">if (a != null)</div><div class=\"ba-z i2\" data-z=\"c5\">a.auslagern(menge);</div></div><div class=\"ba-b\" data-m=\"su\"><div class=\"ba-z\" data-z=\"c6\">public Artikel suche(int artikelnr)</div><div class=\"ba-z i1\" data-z=\"c7\">if (a.getArtikelnr() == artikelnr)</div><div class=\"ba-z i2\" data-z=\"c8\">return a;</div></div></div></div>\n<div><p class=\"ba-t p\">In der Klasse Artikel</p><div class=\"ba-b\" data-m=\"ar\"><div class=\"ba-z\" data-z=\"c9\">public void auslagern(int menge)</div><div class=\"ba-z i1\" data-z=\"c10\">bestand = bestand - menge;</div></div></div></div>\n<div><p class=\"ba-t\">Sequenzdiagramm (nur der gefundene Artikel)</p><div class=\"ba-kopf\"><span class=\"k\" data-k=\"h0\">main</span><span class=\"k\" data-k=\"h1\">lager : Lager</span><span class=\"k\" data-k=\"h2\">a : Artikel</span></div><div class=\"ba-seq\"><div class=\"ba-mz\"><div class=\"ba-ms\" data-k=\"s1\" data-h=\"r\" style=\"left:16.67%;width:33.33%\"><b>auslagern(2001, 5)</b></div></div><div class=\"ba-mz\"><div class=\"ba-ms se\" data-k=\"s2\" data-h=\"r\" style=\"left:50.00%;width:50%\"><b>suche(2001)</b></div></div><div class=\"ba-mz\"><div class=\"ba-ms\" data-k=\"s3\" data-h=\"r\" style=\"left:50.00%;width:33.33%\"><b>getArtikelnr()</b></div></div><div class=\"ba-mz\"><div class=\"ba-ms rk li\" data-k=\"s4\" data-h=\"l\" style=\"left:50.00%;width:33.33%\"><b>2001</b></div></div><div class=\"ba-mz\"><div class=\"ba-ms\" data-k=\"s5\" data-h=\"r\" style=\"left:50.00%;width:33.33%\"><b>auslagern(5)</b></div></div><div class=\"ba-mz\"><div class=\"ba-ms rk li\" data-k=\"s6\" data-h=\"l\" style=\"left:50.00%;width:33.33%\"></div></div><div class=\"ba-mz\"><div class=\"ba-ms rk li\" data-k=\"s7\" data-h=\"l\" style=\"left:16.67%;width:33.33%\"></div></div></div>\n<div class=\"ba-o\"><p>bestand von a = <span class=\"k\" data-k=\"be\">8</span></p></div></div></div>",
+     "steps": [
       {
-       "name": "LagerTest.java",
-       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, 8));\n        lager.hinzufuegen(new Artikel(2002, 3));\n        lager.auslagern(2002, 2);\n    }\n}"
+       "x": "Links steht der Code, rechts entsteht das Sequenzdiagramm. Jeder Aufruf wird ein Pfeil. Die Zeit läuft von oben nach unten."
       },
       {
-       "name": "Lager.java",
-       "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n        }\n        return null;\n    }\n\n    public void auslagern(int artikelnr, int menge)\n    {\n        Artikel a = suche(artikelnr);\n        if (a != null)\n        {\n            a.auslagern(menge);\n        }\n    }\n}"
+       "x": "main ruft beim Objekt lager die Methode `auslagern` auf. Der erste Pfeil geht von main zu lager.",
+       "z": [
+        "c1",
+        "c2"
+       ],
+       "m": [
+        "la"
+       ],
+       "f": {
+        "h0": "w",
+        "h1": "w",
+        "s1": "w"
+       },
+       "an": [
+        "s1"
+       ]
       },
       {
-       "name": "Artikel.java",
-       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+       "x": "lager ruft seine **eigene** Methode `suche` auf. Der Pfeil geht von lager zu lager zurück.",
+       "z": [
+        "c1",
+        "c3",
+        "c6"
+       ],
+       "m": [
+        "la",
+        "su"
+       ],
+       "f": {
+        "h1": "w",
+        "s2": "w"
+       },
+       "an": [
+        "s1",
+        "s2"
+       ]
+      },
+      {
+       "x": "`suche` fragt den Artikel nach seiner Nummer. Der Pfeil geht von lager zum Artikel.",
+       "z": [
+        "c1",
+        "c3",
+        "c7"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "h1": "w",
+        "h2": "w",
+        "s3": "w"
+       },
+       "an": [
+        "s1",
+        "s2",
+        "s3"
+       ]
+      },
+      {
+       "x": "Der Artikel antwortet mit 2001. Eine Rückgabe ist ein **gestrichelter** Pfeil. Die Nummer passt, `suche` liefert den Artikel.",
+       "z": [
+        "c1",
+        "c3",
+        "c8"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "h1": "w",
+        "h2": "w",
+        "s4": "w"
+       },
+       "an": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+       ]
+      },
+      {
+       "x": "Der Artikel ist gefunden. lager ruft nun beim Artikel dessen Methode `auslagern` auf.",
+       "z": [
+        "c1",
+        "c5",
+        "c9"
+       ],
+       "m": [
+        "la",
+        "ar"
+       ],
+       "f": {
+        "h1": "w",
+        "h2": "w",
+        "s5": "w"
+       },
+       "an": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+       ]
+      },
+      {
+       "x": "Der Artikel ändert seinen Bestand selbst: 8 - 5 = 3. Danach geht es zurück zu lager.",
+       "z": [
+        "c1",
+        "c5",
+        "c10"
+       ],
+       "m": [
+        "ar"
+       ],
+       "f": {
+        "h1": "w",
+        "h2": "g",
+        "s6": "w",
+        "be": "g"
+       },
+       "t": {
+        "be": "3"
+       },
+       "an": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+       ]
+      },
+      {
+       "x": "Auch `auslagern` in lager ist fertig. Der letzte gestrichelte Pfeil führt zurück zu main.",
+       "z": [
+        "c1"
+       ],
+       "f": {
+        "h0": "w",
+        "h1": "w",
+        "s7": "w"
+       },
+       "t": {
+        "be": "3"
+       },
+       "an": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+       ]
       }
      ],
-     "main": "LagerTest",
-     "max": 60
+     "quiz": {
+      "6": {
+       "q": "Wer ändert gleich den Bestand?",
+       "opts": [
+        "main",
+        "das Objekt lager",
+        "das Objekt a"
+       ],
+       "ok": 2,
+       "why": "bestand ist ein Attribut des Artikels. Deshalb ändert ihn der Artikel in seiner eigenen Methode."
+      }
+     }
     }
    ]
   }

@@ -118,6 +118,147 @@ window.CONTENT["12.1-E01"] = {
       "f": "§ 14 Abs. 4 UStG nennt die Pflichtangaben einer Rechnung, u. a. eine fortlaufende, **einmalig vergebene Rechnungsnummer**, Steuernummer oder USt-IdNr., Leistungszeitpunkt, Entgelt sowie Steuersatz und Steuerbetrag. Das Modell der Reihe beschränkt sich bewusst auf vier Attribute."
      },
      "title": "Aus der Buchhaltung"
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Ein Bauplan, viele Objekte",
+     "szene": "<div class=\"ba-plan\"><p class=\"ba-t p\">Klasse Rechnung (der Bauplan)</p><div class=\"ba-o\" data-m=\"kl\"><p>nummer</p><p>kunde</p><p>netto</p><p>bezahlt</p></div></div>\n<div><p class=\"ba-t w\">Objekte (die Exemplare)</p><div class=\"ba-3\"><div class=\"ba-o\" data-k=\"o1\" data-h><p class=\"ba-t\">1. Objekt</p><p>nummer = <span class=\"k\" data-k=\"n1\">?</span></p><p>kunde = <span class=\"k\" data-k=\"k1\">?</span></p><p>netto = <span class=\"k\" data-k=\"e1\">?</span></p><p>bezahlt = <span class=\"k\" data-k=\"b1\">?</span></p></div><div class=\"ba-o\" data-k=\"o2\" data-h><p class=\"ba-t\">2. Objekt</p><p>nummer = <span class=\"k\" data-k=\"n2\">?</span></p><p>kunde = <span class=\"k\" data-k=\"k2\">?</span></p><p>netto = <span class=\"k\" data-k=\"e2\">?</span></p><p>bezahlt = <span class=\"k\" data-k=\"b2\">?</span></p></div><div class=\"ba-o\" data-k=\"o3\" data-h><p class=\"ba-t\">3. Objekt</p><p>nummer = <span class=\"k\" data-k=\"n3\">?</span></p><p>kunde = <span class=\"k\" data-k=\"k3\">?</span></p><p>netto = <span class=\"k\" data-k=\"e3\">?</span></p><p>bezahlt = <span class=\"k\" data-k=\"b3\">?</span></p></div></div></div>",
+     "steps": [
+      {
+       "x": "Die **Klasse** ist der Bauplan. Sie legt nur fest, welche Angaben jede Rechnung hat. Werte stehen hier noch nicht.",
+       "m": [
+        "kl"
+       ]
+      },
+      {
+       "x": "Nach dem Bauplan entsteht ein erstes **Objekt**. Es hat genau die vier Attribute aus dem Bauplan.",
+       "m": [
+        "kl"
+       ],
+       "f": {
+        "o1": "g"
+       },
+       "an": [
+        "o1"
+       ]
+      },
+      {
+       "x": "Jetzt bekommt das Objekt seine **Attributwerte**. Sie gelten nur für diese eine Rechnung.",
+       "f": {
+        "n1": "w",
+        "k1": "w",
+        "e1": "w",
+        "b1": "w"
+       },
+       "t": {
+        "n1": "1001",
+        "k1": "\"Bäckerei Schmitz\"",
+        "e1": "1030.0",
+        "b1": "false"
+       },
+       "an": [
+        "o1"
+       ]
+      },
+      {
+       "x": "Aus demselben Bauplan entsteht ein zweites Objekt. Die Attribute sind gleich, die Werte sind andere.",
+       "m": [
+        "kl"
+       ],
+       "f": {
+        "o2": "g",
+        "n2": "w",
+        "k2": "w",
+        "e2": "w",
+        "b2": "w"
+       },
+       "t": {
+        "n1": "1001",
+        "k1": "\"Bäckerei Schmitz\"",
+        "e1": "1030.0",
+        "b1": "false",
+        "n2": "1002",
+        "k2": "\"Zweirad Brenner\"",
+        "e2": "637.5",
+        "b2": "false"
+       },
+       "an": [
+        "o1",
+        "o2"
+       ]
+      },
+      {
+       "x": "Das geht beliebig oft. Der Bauplan verbraucht sich nicht und bleibt unverändert.",
+       "m": [
+        "kl"
+       ],
+       "f": {
+        "o3": "g",
+        "n3": "w",
+        "k3": "w",
+        "e3": "w",
+        "b3": "w"
+       },
+       "t": {
+        "n1": "1001",
+        "k1": "\"Bäckerei Schmitz\"",
+        "e1": "1030.0",
+        "b1": "false",
+        "n2": "1002",
+        "k2": "\"Zweirad Brenner\"",
+        "e2": "637.5",
+        "b2": "false",
+        "n3": "1003",
+        "k3": "\"Café Morgenrot\"",
+        "e3": "285.0",
+        "b3": "false"
+       },
+       "an": [
+        "o1",
+        "o2",
+        "o3"
+       ]
+      },
+      {
+       "x": "Die Bäckerei Schmitz bezahlt. Nur beim Objekt 1001 ändert sich der Wert. Die anderen Rechnungen und der Bauplan bleiben gleich.",
+       "f": {
+        "o1": "g",
+        "b1": "g"
+       },
+       "t": {
+        "n1": "1001",
+        "k1": "\"Bäckerei Schmitz\"",
+        "e1": "1030.0",
+        "b1": "true",
+        "n2": "1002",
+        "k2": "\"Zweirad Brenner\"",
+        "e2": "637.5",
+        "b2": "false",
+        "n3": "1003",
+        "k3": "\"Café Morgenrot\"",
+        "e3": "285.0",
+        "b3": "false"
+       },
+       "an": [
+        "o1",
+        "o2",
+        "o3"
+       ]
+      }
+     ],
+     "quiz": {
+      "5": {
+       "q": "Die Bäckerei Schmitz bezahlt die Rechnung 1001. Was ändert sich?",
+       "opts": [
+        "der Bauplan Rechnung",
+        "alle drei Objekte",
+        "nur das Objekt 1001"
+       ],
+       "ok": 2,
+       "why": "Jedes Objekt hat seine eigenen Attributwerte."
+      }
+     }
     }
    ]
   },

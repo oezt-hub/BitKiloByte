@@ -189,6 +189,157 @@ window.CONTENT["12.2-E02"] = {
       "s": "Die Antwort einer Frage steht beim Entitätstyp, nach dem gefragt wurde: „Wie viele **Fahrten** je Mitarbeiter?“ → **n** bei Fahrt.",
       "f": "Die Antwort einer Frage steht beim Entitätstyp, nach dem gefragt wurde: „Wie viele **Fahrten** je Mitarbeiter?“ → **n** bei Fahrt."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Zwei Fragen, eine Kardinalität",
+     "szene": "<div class=\"ba-2 ba-netz\"><div><p class=\"ba-t p\">Mitarbeiter</p><div class=\"ba-dinge\"><div class=\"ba-ding k\" data-k=\"m201\">Sabine Krüger<small>201</small></div><div class=\"ba-ding k\" data-k=\"m202\">Murat Aydın<small>202</small></div><div class=\"ba-ding k\" data-k=\"m203\">Lena Vogt<small>203</small></div><div class=\"ba-ding k\" data-k=\"m204\">Paul Richter<small>204</small></div></div></div>\n<div><p class=\"ba-t w\">Fahrt</p><div class=\"ba-dinge\"><div class=\"ba-ding k\" data-k=\"f501\">Fahrt 501<small>04.11., 46 km</small></div><div class=\"ba-ding k\" data-k=\"f502\">Fahrt 502<small>05.11., 112 km</small></div><div class=\"ba-ding k\" data-k=\"f503\">Fahrt 503<small>11.11., 38 km</small></div><div class=\"ba-ding k\" data-k=\"f504\">Fahrt 504<small>18.11., 95 km</small></div><div class=\"ba-ding k\" data-k=\"f505\">Fahrt 505<small>19.11., 60 km</small></div></div></div></div>\n<div class=\"ba-er\"><span class=\"k\" data-k=\"ea\">Mitarbeiter</span><i></i><span class=\"k\" data-k=\"ca\">?</span><i></i><span class=\"rt\">unternimmt</span><i></i><span class=\"k\" data-k=\"cb\">?</span><i></i><span class=\"k\" data-k=\"eb\">Fahrt</span></div>",
+     "steps": [
+      {
+       "x": "Links stehen Mitarbeiter, rechts Fahrten. Welche Zahl gehört an welche Seite der Beziehung? Das klären zwei Fragen."
+      },
+      {
+       "x": "**Frage 1:** Wie viele Fahrten kann **ein** Mitarbeiter unternehmen? Wir nehmen Murat Aydın.",
+       "f": {
+        "m202": "w"
+       }
+      },
+      {
+       "x": "Von Murat Aydın führen zwei Linien zu Fahrten. Es können auch noch mehr werden. Die Antwort heißt: **viele**.",
+       "f": {
+        "m202": "w",
+        "f502": "w",
+        "f504": "w"
+       },
+       "pf": [
+        "a2",
+        "a4"
+       ]
+      },
+      {
+       "x": "Gefragt war nach Fahrten. Deshalb steht das **n** bei Fahrt.",
+       "f": {
+        "cb": "w",
+        "eb": "w",
+        "f502": "w",
+        "f504": "w",
+        "m202": "w"
+       },
+       "pf": [
+        "a2",
+        "a4"
+       ],
+       "t": {
+        "cb": "n"
+       }
+      },
+      {
+       "x": "**Frage 2:** Wie viele Mitarbeiter unternehmen **eine** Fahrt? Wir nehmen die Fahrt 504.",
+       "f": {
+        "cb": "w",
+        "f504": "p"
+       },
+       "t": {
+        "cb": "n"
+       }
+      },
+      {
+       "x": "Von der Fahrt 504 führt nur eine Linie zurück. Die Antwort heißt: **genau einer**.",
+       "f": {
+        "cb": "w",
+        "f504": "p",
+        "m202": "p"
+       },
+       "pf": [
+        "b4"
+       ],
+       "t": {
+        "cb": "n"
+       }
+      },
+      {
+       "x": "Gefragt war nach Mitarbeitern. Deshalb steht die **1** bei Mitarbeiter.",
+       "f": {
+        "cb": "w",
+        "ca": "p",
+        "f504": "p",
+        "m202": "p",
+        "ea": "p"
+       },
+       "pf": [
+        "b4"
+       ],
+       "t": {
+        "cb": "n",
+        "ca": "1"
+       }
+      },
+      {
+       "x": "So sieht es bei allen aus: Jede Fahrt hat genau eine Linie, ein Mitarbeiter kann mehrere haben. Die Beziehung ist **1:n**.",
+       "f": {
+        "cb": "w",
+        "ca": "p",
+        "ea": "p",
+        "eb": "w"
+       },
+       "pf": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+       ],
+       "t": {
+        "cb": "n",
+        "ca": "1"
+       }
+      }
+     ],
+     "pfeile": {
+      "a1": [
+       "m201",
+       "f501",
+       "w"
+      ],
+      "a2": [
+       "m202",
+       "f502",
+       "w"
+      ],
+      "a3": [
+       "m203",
+       "f503",
+       "w"
+      ],
+      "a4": [
+       "m202",
+       "f504",
+       "w"
+      ],
+      "a5": [
+       "m204",
+       "f505",
+       "w"
+      ],
+      "b4": [
+       "f504",
+       "m202",
+       "p"
+      ]
+     },
+     "quiz": {
+      "5": {
+       "q": "Wie viele Linien führen gleich von der Fahrt 504 zu Mitarbeitern?",
+       "opts": [
+        "eine",
+        "zwei",
+        "beliebig viele"
+       ],
+       "ok": 0,
+       "why": "Jede Fahrt wird von genau einem Mitarbeiter unternommen."
+      }
+     }
     }
    ]
   },

@@ -185,6 +185,169 @@ window.CONTENT["12.1-E21"] = {
       "s": "Drei Grundmuster: **Summe** (bei 0 beginnen, addieren), **Maximum** (beim ersten Wert beginnen, vergleichen und ersetzen), **Zählen** (bei 0 beginnen, bei Treffer um 1 erhöhen).",
       "f": "Drei Grundmuster: **Summe** (bei 0 beginnen, addieren), **Maximum** (beim ersten Wert beginnen, vergleichen und ersetzen), **Zählen** (bei 0 beginnen, bei Treffer um 1 erhöhen)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Den höchsten Wert finden",
+     "szene": "<div><p class=\"ba-t\">ausgaenge</p><div class=\"ba-heim\"><span class=\"ba-zg\" data-w=\"i\" data-k=\"zg\" data-h>i</span></div><div class=\"ba-arr\"><div><div class=\"ba-platz\" data-p=\"p0\"></div><span class=\"k\" data-k=\"w0\">12</span><small>Index 0</small></div><div><div class=\"ba-platz\" data-p=\"p1\"></div><span class=\"k\" data-k=\"w1\">7</span><small>Index 1</small></div><div><div class=\"ba-platz\" data-p=\"p2\"></div><span class=\"k\" data-k=\"w2\">15</span><small>Index 2</small></div><div><div class=\"ba-platz\" data-p=\"p3\"></div><span class=\"k\" data-k=\"w3\">4</span><small>Index 3</small></div><div><div class=\"ba-platz\" data-p=\"p4\"></div><span class=\"k\" data-k=\"w4\">9</span><small>Index 4</small></div></div></div>\n<div class=\"ba-2\" style=\"align-items:center\"><div><p class=\"ba-t p\">Der Teil für das Maximum</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"c1\">int max = ausgaenge[0];</div><div class=\"ba-z\" data-z=\"c2\">for (int i = 0; i &lt; ausgaenge.length; i++)</div><div class=\"ba-z i1\" data-z=\"c3\">if (ausgaenge[i] &gt; max)</div><div class=\"ba-z i2\" data-z=\"c4\">max = ausgaenge[i];</div></div></div>\n<div class=\"ba-o gr\"><p>max = <span class=\"k\" data-k=\"mx\">–</span></p><p><small>Vergleich:&nbsp;</small><span class=\"k\" data-k=\"vg\">–</span></p></div></div>",
+     "steps": [
+      {
+       "x": "Gesucht ist der Tag mit den meisten Warenausgängen. Java sieht immer nur **einen** Wert, nie alle auf einmal."
+      },
+      {
+       "x": "`max` bekommt zuerst den ersten Wert. Bis jetzt ist 12 der höchste Wert.",
+       "z": [
+        "c1"
+       ],
+       "f": {
+        "w0": "w",
+        "mx": "g"
+       },
+       "t": {
+        "mx": "12"
+       },
+       "flug": [
+        [
+         "12",
+         "w0",
+         "mx",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Die Schleife beginnt beim Index 0. 12 ist nicht größer als 12, `max` bleibt.",
+       "z": [
+        "c3"
+       ],
+       "f": {
+        "w0": "w",
+        "vg": "r"
+       },
+       "t": {
+        "mx": "12",
+        "vg": "12 > 12 → falsch"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "i": "p0"
+       }
+      },
+      {
+       "x": "7 ist nicht größer als 12, `max` bleibt.",
+       "z": [
+        "c3"
+       ],
+       "f": {
+        "w1": "w",
+        "vg": "r"
+       },
+       "t": {
+        "mx": "12",
+        "vg": "7 > 12 → falsch"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "i": "p1"
+       }
+      },
+      {
+       "x": "15 ist größer als 12. Der neue Wert **ersetzt** den alten in `max`.",
+       "z": [
+        "c4"
+       ],
+       "f": {
+        "w2": "g",
+        "vg": "g",
+        "mx": "g"
+       },
+       "t": {
+        "mx": "15",
+        "vg": "15 > 12 → wahr"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "i": "p2"
+       },
+       "flug": [
+        [
+         "15",
+         "w2",
+         "mx",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Ab jetzt wird mit 15 verglichen. 4 ist nicht größer.",
+       "z": [
+        "c3"
+       ],
+       "f": {
+        "w3": "w",
+        "vg": "r"
+       },
+       "t": {
+        "mx": "15",
+        "vg": "4 > 15 → falsch"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "i": "p3"
+       }
+      },
+      {
+       "x": "Auch 9 ist nicht größer. Danach ist das Array zu Ende.",
+       "z": [
+        "c3"
+       ],
+       "f": {
+        "w4": "w",
+        "vg": "r"
+       },
+       "t": {
+        "mx": "15",
+        "vg": "9 > 15 → falsch"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "i": "p4"
+       }
+      },
+      {
+       "x": "In `max` steht 15. Das Muster: mit dem ersten Wert beginnen, vergleichen, bei einem größeren Wert ersetzen.",
+       "f": {
+        "mx": "g",
+        "w2": "g"
+       },
+       "t": {
+        "mx": "15"
+       }
+      }
+     ],
+     "quiz": {
+      "4": {
+       "q": "Gleich ist der Wert 15 an der Reihe. Was steht danach in <code>max</code>?",
+       "opts": [
+        "12",
+        "15",
+        "27"
+       ],
+       "ok": 1,
+       "why": "15 ist größer als 12 und ersetzt den alten Wert. Addiert wird hier nicht."
+      }
+     }
     }
    ]
   },

@@ -87,25 +87,259 @@ window.CONTENT["12.1-E16"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Wie findet suche() den Artikel?",
-     "files": [
+     "kind": "bild",
+     "title": "Wie suche() durch die Liste geht",
+     "szene": "<div><p class=\"ba-t\">artikelListe</p><div class=\"ba-liste\"><div class=\"ba-heim\"><span class=\"ba-zg\" data-w=\"a\" data-k=\"zg\" data-h>a</span></div><div class=\"ba-platz\" data-p=\"p0\" style=\"grid-column:1\"></div><div class=\"ba-platz\" data-p=\"p1\"></div><div class=\"ba-platz\" data-p=\"p2\"></div><div class=\"ba-o k\" data-k=\"k0\"><p>artikelnr = 2001</p><p>\"Barcode-Scanner\"</p></div><div class=\"ba-o k\" data-k=\"k1\"><p>artikelnr = 2002</p><p>\"Etikettendrucker\"</p></div><div class=\"ba-o k\" data-k=\"k2\"><p>artikelnr = 2003</p><p>\"Thermorollen\"</p></div></div></div>\n<div class=\"ba-2\"><div><p class=\"ba-t p\">In der Klasse Lager</p><div class=\"ba-b\" data-m=\"su\"><div class=\"ba-z\" data-z=\"s1\">public Artikel suche(int artikelnr)</div><div class=\"ba-z i1\" data-z=\"s2\">for (Artikel a : artikelListe)</div><div class=\"ba-z i2\" data-z=\"s3\">if (a.getArtikelnr() == artikelnr)</div><div class=\"ba-z i3\" data-z=\"s4\">return a;</div><div class=\"ba-z i1\" data-z=\"s5\">return <span class=\"k\" data-k=\"rn\">null</span>;</div></div></div>\n<div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"m1\">Artikel x = lager.suche(<span class=\"k\" data-k=\"g1\">2002</span>);  <span class=\"k g\" data-k=\"e1\" data-h>Artikel 2002</span></div><div class=\"ba-z\" data-z=\"m2\">Artikel y = lager.suche(<span class=\"k\" data-k=\"g2\">2099</span>);  <span class=\"k r\" data-k=\"e2\" data-h>null</span></div></div><div class=\"ba-o\" style=\"margin-top:10px\"><p>artikelnr = <span class=\"k\" data-k=\"nr\">–</span></p><p><small>Vergleich:&nbsp;</small><span class=\"k\" data-k=\"vg\">–</span></p></div></div></div>",
+     "steps": [
       {
-       "name": "LagerTest.java",
-       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lager lager = new Lager();\n        lager.hinzufuegen(new Artikel(2001, 8));\n        lager.hinzufuegen(new Artikel(2002, 3));\n        lager.hinzufuegen(new Artikel(2003, 40));\n        Artikel gefunden = lager.suche(2002);\n    }\n}"
+       "x": "Im Lager liegen drei Artikel. main sucht zuerst die Nummer 2002 und danach die Nummer 2099."
       },
       {
-       "name": "Lager.java",
-       "code": "import java.util.ArrayList;\n\npublic class Lager\n{\n    private ArrayList<Artikel> artikelListe = new ArrayList<Artikel>();\n\n    public void hinzufuegen(Artikel a)\n    {\n        artikelListe.add(a);\n    }\n\n    public Artikel suche(int artikelnr)\n    {\n        for (Artikel a : artikelListe)\n        {\n            if (a.getArtikelnr() == artikelnr)\n            {\n                return a;\n            }\n        }\n        return null;\n    }\n}"
+       "x": "main ruft `suche(2002)` auf. Die gesuchte Nummer steht jetzt im Parameter `artikelnr`.",
+       "z": [
+        "m1",
+        "s1"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "g1": "w",
+        "nr": "w"
+       },
+       "t": {
+        "nr": "2002"
+       },
+       "flug": [
+        [
+         "2002",
+         "g1",
+         "nr",
+         "w"
+        ]
+       ]
       },
       {
-       "name": "Artikel.java",
-       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
+       "x": "Die Schleife beginnt. `a` steht für den ersten Artikel. Seine Nummer passt nicht.",
+       "z": [
+        "m1",
+        "s3"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k0": "w",
+        "vg": "r"
+       },
+       "t": {
+        "nr": "2002",
+        "vg": "2001 == 2002 → falsch"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "a": "p0"
+       }
+      },
+      {
+       "x": "`a` rückt zum nächsten Artikel. Jetzt stimmen die Nummern überein.",
+       "z": [
+        "m1",
+        "s3"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k1": "g",
+        "vg": "g"
+       },
+       "t": {
+        "nr": "2002",
+        "vg": "2002 == 2002 → wahr"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "a": "p1"
+       }
+      },
+      {
+       "x": "`return a;` gibt den gefundenen Artikel zurück. Die Methode ist damit **sofort** fertig, 2003 wird nicht mehr geprüft.",
+       "z": [
+        "m1",
+        "s4"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k1": "g",
+        "k2": "aus"
+       },
+       "t": {
+        "nr": "2002",
+        "vg": "2002 == 2002 → wahr"
+       },
+       "an": [
+        "zg",
+        "e1"
+       ],
+       "ort": {
+        "a": "p1"
+       },
+       "flug": [
+        [
+         "Artikel 2002",
+         "k1",
+         "e1",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Zweite Suche: main ruft `suche(2099)` auf. Diese Nummer gibt es im Lager nicht.",
+       "z": [
+        "m2",
+        "s1"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "g2": "w",
+        "nr": "w"
+       },
+       "t": {
+        "nr": "2099"
+       },
+       "an": [
+        "e1"
+       ],
+       "flug": [
+        [
+         "2099",
+         "g2",
+         "nr",
+         "w"
+        ]
+       ]
+      },
+      {
+       "x": "Die Schleife beginnt wieder vorn. Der erste Artikel passt nicht.",
+       "z": [
+        "m2",
+        "s3"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k0": "w",
+        "vg": "r"
+       },
+       "t": {
+        "nr": "2099",
+        "vg": "2001 == 2099 → falsch"
+       },
+       "an": [
+        "zg",
+        "e1"
+       ],
+       "ort": {
+        "a": "p0"
+       }
+      },
+      {
+       "x": "Auch der zweite Artikel passt nicht.",
+       "z": [
+        "m2",
+        "s3"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k1": "w",
+        "vg": "r"
+       },
+       "t": {
+        "nr": "2099",
+        "vg": "2002 == 2099 → falsch"
+       },
+       "an": [
+        "zg",
+        "e1"
+       ],
+       "ort": {
+        "a": "p1"
+       }
+      },
+      {
+       "x": "Und der dritte passt ebenfalls nicht. Danach gibt es keinen weiteren Artikel.",
+       "z": [
+        "m2",
+        "s3"
+       ],
+       "m": [
+        "su"
+       ],
+       "f": {
+        "k2": "w",
+        "vg": "r"
+       },
+       "t": {
+        "nr": "2099",
+        "vg": "2003 == 2099 → falsch"
+       },
+       "an": [
+        "zg",
+        "e1"
+       ],
+       "ort": {
+        "a": "p2"
+       }
+      },
+      {
+       "x": "Erst **nach** der Schleife kommt `return null;`. Das heißt: Es wurde kein Artikel gefunden.",
+       "z": [
+        "m2",
+        "s5"
+       ],
+       "m": [
+        "su"
+       ],
+       "t": {
+        "nr": "2099"
+       },
+       "an": [
+        "e1",
+        "e2"
+       ],
+       "flug": [
+        [
+         "null",
+         "rn",
+         "e2",
+         "r"
+        ]
+       ]
       }
      ],
-     "main": "LagerTest",
-     "max": 60
+     "quiz": {
+      "4": {
+       "q": "Der Artikel 2002 ist gefunden. Prüft die Schleife danach noch den Artikel 2003?",
+       "opts": [
+        "Ja, die Schleife läuft immer bis zum Ende",
+        "Nein, return beendet die Methode"
+       ],
+       "ok": 1,
+       "why": "return beendet die ganze Methode, also auch die Schleife."
+      }
+     }
     }
    ]
   },
