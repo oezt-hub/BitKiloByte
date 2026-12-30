@@ -186,29 +186,218 @@ window.CONTENT["12.1-E18"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Welche Methode wird aufgerufen?",
-     "files": [
+     "kind": "bild",
+     "title": "Derselbe Aufruf, verschiedene Methoden",
+     "szene": "<div><p class=\"ba-t\">Liste kunden</p><div class=\"ba-heim\"><span class=\"ba-zg\" data-w=\"k\" data-k=\"zg\" data-h>k</span></div><div class=\"ba-3 ba-idx\"><div><div class=\"ba-platz\" data-p=\"p0\"></div><div class=\"ba-o k\" data-k=\"k0\"><p><b>Firmenkunde</b></p><p>name = \"Café Morgenrot\"</p><p><small>Preis:&nbsp;</small><span class=\"k g\" data-k=\"pr0\" data-h>659.6 Euro</span></p></div></div><div><div class=\"ba-platz\" data-p=\"p1\"></div><div class=\"ba-o k\" data-k=\"k1\"><p><b>Privatkunde</b></p><p>name = \"Lena Hoffmann\"</p><p><small>Preis:&nbsp;</small><span class=\"k g\" data-k=\"pr1\" data-h>646.0 Euro</span></p></div></div><div><div class=\"ba-platz\" data-p=\"p2\"></div><div class=\"ba-o k\" data-k=\"k2\"><p><b>Privatkunde</b></p><p>name = \"Tim Weber\"</p><p><small>Preis:&nbsp;</small><span class=\"k g\" data-k=\"pr2\" data-h>680.0 Euro</span></p></div></div></div></div>\n<div class=\"ba-2 ba-br\" style=\"column-gap:60px\"><div class=\"ba-sp2\"><div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"m1\">for (Kunde k : kunden)</div><div class=\"ba-z i1\" data-z=\"m2\">k.berechnePreis(680.0)</div></div></div><div><p class=\"ba-t p\">In der Klasse Kunde</p><div class=\"ba-b\" data-m=\"ku\"><div class=\"ba-z\" data-z=\"b1\">public double berechnePreis(double listenpreis)</div><div class=\"ba-z i1\" data-z=\"b2\">listenpreis minus <span class=\"k\" data-k=\"ruf\">berechneRabattProzent()</span></div></div></div></div>\n<div class=\"ba-sp2\"><div><p class=\"ba-t p\">In der Klasse Firmenkunde</p><div data-k=\"kf\"><div class=\"ba-b\" data-m=\"kf\"><div class=\"ba-z\" data-z=\"f1\">public double berechneRabattProzent()</div><div class=\"ba-z i1\" data-z=\"f2\">return <span class=\"k\" data-k=\"rf\">3</span>;</div></div></div></div><div><p class=\"ba-t p\">In der Klasse Privatkunde</p><div data-k=\"kp\"><div class=\"ba-b\" data-m=\"kp\"><div class=\"ba-z\" data-z=\"p1\">public double berechneRabattProzent()</div><div class=\"ba-z i1\" data-z=\"p2\">if (ersteBestellung) return <span class=\"k\" data-k=\"r5\">5</span>;</div><div class=\"ba-z i1\" data-z=\"p3\">return <span class=\"k\" data-k=\"r0\">0</span>;</div></div></div></div></div></div>",
+     "steps": [
       {
-       "name": "KundenTest.java",
-       "code": "import java.util.ArrayList;\n\npublic class KundenTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Kunde> kunden = new ArrayList<Kunde>();\n        kunden.add(new Firmenkunde(\"Café Morgenrot\"));\n        kunden.add(new Privatkunde(\"Lena Hoffmann\"));\n        for (Kunde k : kunden)\n        {\n            System.out.println(k.getName() + \": \" + k.berechneRabattProzent() + \" %\");\n        }\n    }\n}"
+       "x": "In der Liste stehen ein Firmenkunde und zwei Privatkunden. Für alle drei ruft main dieselbe Zeile auf: `k.berechnePreis(680.0)`."
       },
       {
-       "name": "Kunde.java",
-       "code": "public abstract class Kunde\n{\n    protected String name;\n\n    public Kunde(String name)\n    {\n        this.name = name;\n    }\n\n    public String getName()\n    {\n        return name;\n    }\n\n    public abstract double berechneRabattProzent();\n}"
+       "x": "`k` steht für den ersten Kunden. `berechnePreis` steht nur einmal da, in der Klasse Kunde. Sie braucht den Rabatt.",
+       "z": [
+        "m2",
+        "b2"
+       ],
+       "m": [
+        "ku"
+       ],
+       "f": {
+        "k0": "w",
+        "ruf": "w"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "k": "p0"
+       }
       },
       {
-       "name": "Firmenkunde.java",
-       "code": "public class Firmenkunde extends Kunde\n{\n    public Firmenkunde(String name)\n    {\n        super(name);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        return 3;\n    }\n}"
+       "x": "Das Objekt ist ein **Firmenkunde**. Deshalb läuft die Methode aus der Klasse Firmenkunde. Sie liefert 3 Prozent.",
+       "z": [
+        "m2",
+        "b2",
+        "f2"
+       ],
+       "m": [
+        "ku",
+        "kf"
+       ],
+       "f": {
+        "k0": "w",
+        "ruf": "w",
+        "rf": "g"
+       },
+       "an": [
+        "zg"
+       ],
+       "ort": {
+        "k": "p0"
+       },
+       "pf": [
+        "f"
+       ]
       },
       {
-       "name": "Privatkunde.java",
-       "code": "public class Privatkunde extends Kunde\n{\n    public Privatkunde(String name)\n    {\n        super(name);\n    }\n\n    @Override\n    public double berechneRabattProzent()\n    {\n        return 5;\n    }\n}"
+       "x": "680 Euro minus 3 Prozent sind 659.6 Euro.",
+       "z": [
+        "m2",
+        "b2"
+       ],
+       "m": [
+        "ku"
+       ],
+       "f": {
+        "k0": "g"
+       },
+       "an": [
+        "zg",
+        "pr0"
+       ],
+       "ort": {
+        "k": "p0"
+       },
+       "flug": [
+        [
+         "659.6 Euro",
+         "ruf",
+         "pr0",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Nun steht `k` für Lena Hoffmann, ein **Privatkunde**. Derselbe Aufruf landet jetzt in der anderen Klasse. Es ist die erste Bestellung, also 5 Prozent.",
+       "z": [
+        "m2",
+        "b2",
+        "p2"
+       ],
+       "m": [
+        "ku",
+        "kp"
+       ],
+       "f": {
+        "k1": "w",
+        "ruf": "w",
+        "r5": "g"
+       },
+       "an": [
+        "zg",
+        "pr0"
+       ],
+       "ort": {
+        "k": "p1"
+       },
+       "pf": [
+        "p"
+       ]
+      },
+      {
+       "x": "680 Euro minus 5 Prozent sind 646 Euro.",
+       "z": [
+        "m2",
+        "b2"
+       ],
+       "m": [
+        "ku"
+       ],
+       "f": {
+        "k1": "g"
+       },
+       "an": [
+        "zg",
+        "pr0",
+        "pr1"
+       ],
+       "ort": {
+        "k": "p1"
+       },
+       "flug": [
+        [
+         "646.0 Euro",
+         "ruf",
+         "pr1",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Auch Tim Weber ist ein Privatkunde, aber es ist nicht die erste Bestellung. Er bekommt 0 Prozent Rabatt und zahlt 680 Euro.",
+       "z": [
+        "m2",
+        "b2",
+        "p3"
+       ],
+       "m": [
+        "ku",
+        "kp"
+       ],
+       "f": {
+        "k2": "g",
+        "ruf": "w",
+        "r0": "g"
+       },
+       "an": [
+        "zg",
+        "pr0",
+        "pr1",
+        "pr2"
+       ],
+       "ort": {
+        "k": "p2"
+       },
+       "pf": [
+        "p"
+       ],
+       "flug": [
+        [
+         "680.0 Euro",
+         "ruf",
+         "pr2",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "**Polymorphie**: Der Aufruf ist immer gleich. Das Objekt entscheidet, welche Methode läuft.",
+       "an": [
+        "pr0",
+        "pr1",
+        "pr2"
+       ],
+       "f": {
+        "k0": "g",
+        "k1": "g",
+        "k2": "g"
+       }
       }
      ],
-     "main": "KundenTest",
-     "max": 50
+     "pfeile": {
+      "f": [
+       "ruf",
+       "kf",
+       "w"
+      ],
+      "p": [
+       "ruf",
+       "kp",
+       "w"
+      ]
+     },
+     "quiz": {
+      "4": {
+       "q": "Der nächste Kunde ist Lena Hoffmann, ein Privatkunde. In welcher Klasse läuft <code>berechneRabattProzent()</code>?",
+       "opts": [
+        "Kunde",
+        "Firmenkunde",
+        "Privatkunde"
+       ],
+       "ok": 2,
+       "why": "Es läuft immer die Version der Klasse, zu der das Objekt gehört."
+      }
+     }
     }
    ]
   }

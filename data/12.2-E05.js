@@ -386,51 +386,208 @@ window.CONTENT["12.2-E05"] = {
     },
     {
      "t": "anim",
-     "kind": "sql",
-     "title": "Wie wird aus der Werkstattliste ein sauberes Tabellenmodell?",
-     "sql": "",
-     "noRes": true,
-     "tables": [
+     "kind": "bild",
+     "title": "Spalten ziehen in eigene Tabellen um",
+     "szene": "<div class=\"ba-nf\"><div class=\"ba-lage\"><div data-k=\"li\" data-h><p class=\"ba-t w\">werkstattliste, so wie sie ankommt</p><table class=\"ba-erg\"><tr><th>auftragsnr</th><th>datum</th><th>fahrzeugnr</th><th>kennzeichen</th><th>modell</th><th>leistungen</th></tr><tr><td>7001</td><td>12.11.2026</td><td>3</td><td>K-WS 12</td><td>Ford Transit</td><td><span class=\"k\" data-k=\"l1\">L1 Ölwechsel 89.00 (1×), L5 Wischerblatt 12.50 (2×)</span></td></tr><tr><td>7002</td><td>20.11.2026</td><td>1</td><td>K-WS 101</td><td>VW ID.3</td><td>L2 Inspektion 240.00 (1×)</td></tr><tr><td>7003</td><td>02.12.2026</td><td>3</td><td>K-WS 12</td><td>Ford Transit</td><td><span class=\"k\" data-k=\"l3\">L4 Reifenwechsel 60.00 (1×), L1 Ölwechsel 89.00 (1×)</span></td></tr></table></div>\n<div data-k=\"t1\" data-h><p class=\"ba-t p\"><span class=\"k\" data-k=\"t1n\">werkstattliste (1. Normalform)</span></p><div class=\"ba-sps\" data-m=\"t1\"><div class=\"ba-spa k\" data-k=\"sA\" data-w=\"sA\" style=\"order:1\"><b>auftragsnr</b><span data-k=\"sA0\">7001</span><span data-k=\"sA1\">7001</span><span data-k=\"sA2\">7002</span><span data-k=\"sA3\">7003</span><span data-k=\"sA4\">7003</span></div><div class=\"ba-spa k\" data-k=\"sD\" data-w=\"sD\" style=\"order:2\"><b>datum</b><span data-k=\"sD0\">12.11.2026</span><span data-k=\"sD1\">12.11.2026</span><span data-k=\"sD2\">20.11.2026</span><span data-k=\"sD3\">02.12.2026</span><span data-k=\"sD4\">02.12.2026</span></div><div class=\"ba-spa k\" data-k=\"sF\" data-w=\"sF\" style=\"order:3\"><b>fahrzeugnr</b><span data-k=\"sF0\">3</span><span data-k=\"sF1\">3</span><span data-k=\"sF2\">1</span><span data-k=\"sF3\">3</span><span data-k=\"sF4\">3</span></div><div class=\"ba-spa k\" data-k=\"sK\" data-w=\"sK\" style=\"order:4\"><b>kennzeichen</b><span data-k=\"sK0\">K-WS 12</span><span data-k=\"sK1\">K-WS 12</span><span data-k=\"sK2\">K-WS 101</span><span data-k=\"sK3\">K-WS 12</span><span data-k=\"sK4\">K-WS 12</span></div><div class=\"ba-spa k\" data-k=\"sM\" data-w=\"sM\" style=\"order:5\"><b>modell</b><span data-k=\"sM0\">Ford Transit</span><span data-k=\"sM1\">Ford Transit</span><span data-k=\"sM2\">VW ID.3</span><span data-k=\"sM3\">Ford Transit</span><span data-k=\"sM4\">Ford Transit</span></div><div class=\"ba-spa k\" data-k=\"sL\" data-w=\"sL\" style=\"order:6\"><b>leistungsnr</b><span data-k=\"sL0\">L1</span><span data-k=\"sL1\">L5</span><span data-k=\"sL2\">L2</span><span data-k=\"sL3\">L4</span><span data-k=\"sL4\">L1</span></div><div class=\"ba-spa k\" data-k=\"sB\" data-w=\"sB\" style=\"order:7\"><b>bezeichnung</b><span data-k=\"sB0\">Ölwechsel</span><span data-k=\"sB1\">Wischerblatt</span><span data-k=\"sB2\">Inspektion</span><span data-k=\"sB3\">Reifenwechsel</span><span data-k=\"sB4\">Ölwechsel</span></div><div class=\"ba-spa k\" data-k=\"sP\" data-w=\"sP\" style=\"order:8\"><b>preis</b><span data-k=\"sP0\">89.00</span><span data-k=\"sP1\">12.50</span><span data-k=\"sP2\">240.00</span><span data-k=\"sP3\">60.00</span><span data-k=\"sP4\">89.00</span></div><div class=\"ba-spa k\" data-k=\"sG\" data-w=\"sG\" style=\"order:9\"><b>menge</b><span data-k=\"sG0\">1</span><span data-k=\"sG1\">2</span><span data-k=\"sG2\">1</span><span data-k=\"sG3\">1</span><span data-k=\"sG4\">1</span></div></div></div></div>\n<div class=\"ba-nf2\"><div data-k=\"ta\" data-h><p class=\"ba-t p\">auftrag</p><div class=\"ba-sps\" data-p=\"auf\"><div class=\"ba-spa k\" data-k=\"xA\" data-h style=\"order:1\"><b>auftragsnr</b><span data-k=\"xA0\">7001</span><span data-k=\"xA1\">7002</span><span data-k=\"xA2\">7003</span></div></div></div><div data-k=\"tl\" data-h><p class=\"ba-t p\">leistung</p><div class=\"ba-sps\" data-p=\"lei\"><div class=\"ba-spa k\" data-k=\"xL\" data-h style=\"order:1\"><b>leistungsnr</b><span data-k=\"xL0\">L1</span><span data-k=\"xL1\">L5</span><span data-k=\"xL2\">L2</span><span data-k=\"xL3\">L4</span></div></div></div><div data-k=\"tf\" data-h><p class=\"ba-t p\">fahrzeug</p><div class=\"ba-sps kl\" data-p=\"fah\"><div class=\"ba-spa k\" data-k=\"xF\" data-h style=\"order:1\"><b>fahrzeugnr</b><span data-k=\"xF0\">3</span><span data-k=\"xF1\">1</span></div></div></div></div></div>",
+     "steps": [
       {
-       "name": "werkstattliste",
-       "cols": [
-        "auftragsnr",
-        "datum",
-        "fahrzeugnr",
-        "kennzeichen",
-        "modell",
-        "leistungen"
-       ],
-       "rows": [
-        [
-         "7001",
-         "12.11.2026",
-         "3",
-         "K-WS 12",
-         "Ford Transit",
-         "L1 Ölwechsel 89.00 (1×), L5 Wischerblatt 12.50 (2×)"
-        ],
-        [
-         "7002",
-         "20.11.2026",
-         "1",
-         "K-WS 101",
-         "VW ID.3",
-         "L2 Inspektion 240.00 (1×)"
-        ],
-        [
-         "7003",
-         "02.12.2026",
-         "3",
-         "K-WS 12",
-         "Ford Transit",
-         "L4 Reifenwechsel 60.00 (1×), L1 Ölwechsel 89.00 (1×)"
-        ]
+       "x": "Die Werkstattliste von Herrn Schröder. In der Spalte leistungen stehen bei 7001 und 7003 **mehrere Werte in einem Feld**.",
+       "f": {
+        "l1": "r",
+        "l3": "r"
+       },
+       "an": [
+        "li"
        ]
+      },
+      {
+       "x": "**1. Normalform:** Jedes Feld enthält genau einen Wert. Eindeutig ist eine Zeile erst durch `auftragsnr` und `leistungsnr` zusammen.",
+       "f": {
+        "sA": "p",
+        "sL": "p"
+       },
+       "an": [
+        "t1"
+       ]
+      },
+      {
+       "x": "Dafür wiederholt sich jetzt viel: Der Ölwechsel L1 steht zweimal da, das Datum von 7001 ebenso.",
+       "f": {
+        "sB0": "r",
+        "sB4": "r",
+        "sP0": "r",
+        "sP4": "r",
+        "sD0": "r",
+        "sD1": "r"
+       },
+       "an": [
+        "t1"
+       ]
+      },
+      {
+       "x": "Diese vier Spalten hängen nur von der `auftragsnr` ab, `bezeichnung` und `preis` nur von der `leistungsnr`. Sie brauchen nicht den ganzen Schlüssel.",
+       "f": {
+        "sD": "w",
+        "sF": "w",
+        "sK": "w",
+        "sM": "w",
+        "sB": "g",
+        "sP": "g"
+       },
+       "an": [
+        "t1"
+       ]
+      },
+      {
+       "x": "**2. Normalform:** Die Spalten ziehen in eigene Tabellen um, und doppelte Zeilen fallen weg. Übrig bleibt nur, was den ganzen Schlüssel braucht.",
+       "f": {
+        "xA": "p",
+        "xL": "p",
+        "sD1": "zu",
+        "sD4": "zu",
+        "sF1": "zu",
+        "sF4": "zu",
+        "sK1": "zu",
+        "sK4": "zu",
+        "sM1": "zu",
+        "sM4": "zu",
+        "sB4": "zu",
+        "sP4": "zu"
+       },
+       "t": {
+        "t1n": "auftragsposition"
+       },
+       "an": [
+        "t1",
+        "ta",
+        "tl",
+        "xA",
+        "xL"
+       ],
+       "ort": {
+        "sD": "auf",
+        "sF": "auf",
+        "sK": "auf",
+        "sM": "auf",
+        "sB": "lei",
+        "sP": "lei"
+       }
+      },
+      {
+       "x": "In auftrag bestimmt die `fahrzeugnr` das Kennzeichen und das Modell. Das ist ein Umweg, der Transporter steht dort zweimal.",
+       "f": {
+        "sD1": "zu",
+        "sD4": "zu",
+        "sF1": "zu",
+        "sF4": "zu",
+        "sK1": "zu",
+        "sK4": "zu",
+        "sM1": "zu",
+        "sM4": "zu",
+        "sB4": "zu",
+        "sP4": "zu",
+        "sF": "p",
+        "sK": "w",
+        "sM": "w"
+       },
+       "t": {
+        "t1n": "auftragsposition"
+       },
+       "an": [
+        "t1",
+        "ta",
+        "tl",
+        "xA",
+        "xL"
+       ],
+       "ort": {
+        "sD": "auf",
+        "sF": "auf",
+        "sK": "auf",
+        "sM": "auf",
+        "sB": "lei",
+        "sP": "lei"
+       }
+      },
+      {
+       "x": "**3. Normalform:** Kennzeichen und Modell ziehen in die Tabelle fahrzeug um. In auftrag bleibt die `fahrzeugnr` als Fremdschlüssel.",
+       "f": {
+        "xF": "p",
+        "sF": "p",
+        "sD1": "zu",
+        "sD4": "zu",
+        "sF1": "zu",
+        "sF4": "zu",
+        "sK1": "zu",
+        "sK4": "zu",
+        "sM1": "zu",
+        "sM4": "zu",
+        "sB4": "zu",
+        "sP4": "zu",
+        "sK3": "zu",
+        "sM3": "zu"
+       },
+       "t": {
+        "t1n": "auftragsposition"
+       },
+       "an": [
+        "t1",
+        "ta",
+        "tl",
+        "tf",
+        "xA",
+        "xL",
+        "xF"
+       ],
+       "ort": {
+        "sD": "auf",
+        "sF": "auf",
+        "sK": "fah",
+        "sM": "fah",
+        "sB": "lei",
+        "sP": "lei"
+       }
+      },
+      {
+       "x": "Aus einer Liste sind vier Tabellen geworden. Jede Angabe steht nur noch einmal da, nur die Schlüssel verbinden die Tabellen.",
+       "f": {
+        "sD1": "zu",
+        "sD4": "zu",
+        "sF1": "zu",
+        "sF4": "zu",
+        "sK1": "zu",
+        "sK4": "zu",
+        "sM1": "zu",
+        "sM4": "zu",
+        "sB4": "zu",
+        "sP4": "zu",
+        "sK3": "zu",
+        "sM3": "zu"
+       },
+       "t": {
+        "t1n": "auftragsposition"
+       },
+       "an": [
+        "t1",
+        "ta",
+        "tl",
+        "tf",
+        "xA",
+        "xL",
+        "xF"
+       ],
+       "ort": {
+        "sD": "auf",
+        "sF": "auf",
+        "sK": "fah",
+        "sM": "fah",
+        "sB": "lei",
+        "sP": "lei"
+       }
       }
      ],
      "quiz": {
-      "3": {
+      "4": {
        "q": "Gleich wird aufgeteilt. Wie oft steht der Ölwechsel L1 danach in der Tabelle leistung?",
        "opts": [
         "einmal",
@@ -440,574 +597,7 @@ window.CONTENT["12.2-E05"] = {
        "ok": 0,
        "why": "L1 steht nur noch einmal da. Welche Aufträge ihn brauchen, steht in auftragsposition."
       }
-     },
-     "steps": [
-      {
-       "tables": [
-        {
-         "name": "werkstattliste",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell",
-          "leistungen"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L1 Ölwechsel 89.00 (1×), L5 Wischerblatt 12.50 (2×)"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1",
-           "K-WS 101",
-           "VW ID.3",
-           "L2 Inspektion 240.00 (1×)"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L4 Reifenwechsel 60.00 (1×), L1 Ölwechsel 89.00 (1×)"
-          ]
-         ]
-        }
-       ],
-       "hl": {
-        "werkstattliste": [
-         0,
-         2
-        ]
-       },
-       "x": "Die Werkstattliste von Herrn Keller. In der Spalte leistungen stehen bei 7001 und 7003 mehrere Werte in einem Feld."
-      },
-      {
-       "tables": [
-        {
-         "name": "werkstattliste (1. NF)",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell",
-          "leistungsnr",
-          "bezeichnung",
-          "preis",
-          "menge"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L1",
-           "Ölwechsel",
-           "89.00",
-           "1"
-          ],
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L5",
-           "Wischerblatt",
-           "12.50",
-           "2"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1",
-           "K-WS 101",
-           "VW ID.3",
-           "L2",
-           "Inspektion",
-           "240.00",
-           "1"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L4",
-           "Reifenwechsel",
-           "60.00",
-           "1"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L1",
-           "Ölwechsel",
-           "89.00",
-           "1"
-          ]
-         ]
-        }
-       ],
-       "hl": {
-        "werkstattliste (1. NF)": [
-         0,
-         1,
-         3,
-         4
-        ]
-       },
-       "x": "1. Normalform: Jede Leistung bekommt ihre eigene Zeile. Jetzt steht in jedem Feld genau ein Wert. Dafür wiederholen sich Datum, Kennzeichen und Modell."
-      },
-      {
-       "tables": [
-        {
-         "name": "werkstattliste (1. NF)",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell",
-          "leistungsnr",
-          "bezeichnung",
-          "preis",
-          "menge"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L1",
-           "Ölwechsel",
-           "89.00",
-           "1"
-          ],
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L5",
-           "Wischerblatt",
-           "12.50",
-           "2"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1",
-           "K-WS 101",
-           "VW ID.3",
-           "L2",
-           "Inspektion",
-           "240.00",
-           "1"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L4",
-           "Reifenwechsel",
-           "60.00",
-           "1"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit",
-           "L1",
-           "Ölwechsel",
-           "89.00",
-           "1"
-          ]
-         ]
-        }
-       ],
-       "k": {
-        "werkstattliste (1. NF)": "leistungsnr"
-       },
-       "hl": {
-        "werkstattliste (1. NF)": [
-         0,
-         4
-        ]
-       },
-       "x": "Der Ölwechsel L1 steht zweimal da, beide Male mit 89.00. Bezeichnung und Preis hängen nur an der leistungsnr, nicht am Auftrag."
-      },
-      {
-       "tables": [
-        {
-         "name": "auftrag",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1",
-           "K-WS 101",
-           "VW ID.3"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit"
-          ]
-         ]
-        },
-        {
-         "name": "leistung",
-         "cols": [
-          "leistungsnr",
-          "bezeichnung",
-          "preis"
-         ],
-         "rows": [
-          [
-           "L1",
-           "Ölwechsel",
-           "89.00"
-          ],
-          [
-           "L2",
-           "Inspektion",
-           "240.00"
-          ],
-          [
-           "L4",
-           "Reifenwechsel",
-           "60.00"
-          ],
-          [
-           "L5",
-           "Wischerblatt",
-           "12.50"
-          ]
-         ]
-        },
-        {
-         "name": "auftragsposition",
-         "cols": [
-          "auftragsnr",
-          "leistungsnr",
-          "menge"
-         ],
-         "rows": [
-          [
-           "7001",
-           "L1",
-           "1"
-          ],
-          [
-           "7001",
-           "L5",
-           "2"
-          ],
-          [
-           "7002",
-           "L2",
-           "1"
-          ],
-          [
-           "7003",
-           "L4",
-           "1"
-          ],
-          [
-           "7003",
-           "L1",
-           "1"
-          ]
-         ]
-        }
-       ],
-       "k": {
-        "auftrag": "auftragsnr",
-        "leistung": "leistungsnr"
-       },
-       "hl": {
-        "leistung": [
-         0
-        ]
-       },
-       "x": "2. Normalform: Was nur am Auftrag hängt, kommt nach auftrag. Was nur an der Leistung hängt, kommt nach leistung. Die menge hängt an beidem und kommt nach auftragsposition. L1 steht jetzt nur noch einmal da."
-      },
-      {
-       "tables": [
-        {
-         "name": "auftrag",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1",
-           "K-WS 101",
-           "VW ID.3"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3",
-           "K-WS 12",
-           "Ford Transit"
-          ]
-         ]
-        },
-        {
-         "name": "leistung",
-         "cols": [
-          "leistungsnr",
-          "bezeichnung",
-          "preis"
-         ],
-         "rows": [
-          [
-           "L1",
-           "Ölwechsel",
-           "89.00"
-          ],
-          [
-           "L2",
-           "Inspektion",
-           "240.00"
-          ],
-          [
-           "L4",
-           "Reifenwechsel",
-           "60.00"
-          ],
-          [
-           "L5",
-           "Wischerblatt",
-           "12.50"
-          ]
-         ]
-        },
-        {
-         "name": "auftragsposition",
-         "cols": [
-          "auftragsnr",
-          "leistungsnr",
-          "menge"
-         ],
-         "rows": [
-          [
-           "7001",
-           "L1",
-           "1"
-          ],
-          [
-           "7001",
-           "L5",
-           "2"
-          ],
-          [
-           "7002",
-           "L2",
-           "1"
-          ],
-          [
-           "7003",
-           "L4",
-           "1"
-          ],
-          [
-           "7003",
-           "L1",
-           "1"
-          ]
-         ]
-        }
-       ],
-       "k": {
-        "auftrag": "fahrzeugnr"
-       },
-       "hl": {
-        "auftrag": [
-         0,
-         2
-        ]
-       },
-       "x": "Noch ein Umweg: In auftrag hängen kennzeichen und modell an der fahrzeugnr, nicht an der Auftragsnummer. Deshalb steht „K-WS 12, Ford Transit“ zweimal da."
-      },
-      {
-       "tables": [
-        {
-         "name": "auftrag",
-         "cols": [
-          "auftragsnr",
-          "datum",
-          "fahrzeugnr"
-         ],
-         "rows": [
-          [
-           "7001",
-           "12.11.2026",
-           "3"
-          ],
-          [
-           "7002",
-           "20.11.2026",
-           "1"
-          ],
-          [
-           "7003",
-           "02.12.2026",
-           "3"
-          ]
-         ]
-        },
-        {
-         "name": "fahrzeug",
-         "cols": [
-          "fahrzeugnr",
-          "kennzeichen",
-          "modell"
-         ],
-         "rows": [
-          [
-           "1",
-           "K-WS 101",
-           "VW ID.3"
-          ],
-          [
-           "3",
-           "K-WS 12",
-           "Ford Transit"
-          ]
-         ]
-        },
-        {
-         "name": "leistung",
-         "cols": [
-          "leistungsnr",
-          "bezeichnung",
-          "preis"
-         ],
-         "rows": [
-          [
-           "L1",
-           "Ölwechsel",
-           "89.00"
-          ],
-          [
-           "L2",
-           "Inspektion",
-           "240.00"
-          ],
-          [
-           "L4",
-           "Reifenwechsel",
-           "60.00"
-          ],
-          [
-           "L5",
-           "Wischerblatt",
-           "12.50"
-          ]
-         ]
-        },
-        {
-         "name": "auftragsposition",
-         "cols": [
-          "auftragsnr",
-          "leistungsnr",
-          "menge"
-         ],
-         "rows": [
-          [
-           "7001",
-           "L1",
-           "1"
-          ],
-          [
-           "7001",
-           "L5",
-           "2"
-          ],
-          [
-           "7002",
-           "L2",
-           "1"
-          ],
-          [
-           "7003",
-           "L4",
-           "1"
-          ],
-          [
-           "7003",
-           "L1",
-           "1"
-          ]
-         ]
-        }
-       ],
-       "k": {
-        "fahrzeug": "fahrzeugnr",
-        "auftrag": "fahrzeugnr"
-       },
-       "hl": {
-        "fahrzeug": [
-         1
-        ]
-       },
-       "x": "3. Normalform: Kennzeichen und Modell ziehen in die Tabelle fahrzeug. In auftrag bleibt nur fahrzeugnr als Fremdschlüssel. Jede Angabe steht jetzt genau einmal in der Datenbank."
-      }
-     ]
+     }
     }
    ]
   },

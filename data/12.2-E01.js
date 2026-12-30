@@ -430,6 +430,163 @@ window.CONTENT["12.2-E01"] = {
       "s": "Ändert sich das Kennzeichen, ändert man genau **eine** Zeile in der Tabelle fahrzeug. Alle Fahrten verweisen über die fahrzeugnr darauf – Widersprüche sind nicht mehr möglich.",
       "f": "Ändert sich das Kennzeichen, ändert man genau **eine** Zeile in der Tabelle fahrzeug. Alle Fahrten verweisen über die fahrzeugnr darauf – Widersprüche sind nicht mehr möglich."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Ein neues Kennzeichen: drei Zeilen oder eine",
+     "szene": "<div class=\"ba-2\" style=\"align-items:center\"><div><p class=\"ba-t p\">Die große Liste (Auszug)</p><table class=\"ba-erg\"><tr><th>fahrtnr</th><th>fahrzeugnr</th><th>kennzeichen</th><th>name</th></tr><tr><td>501</td><td>1</td><td>K-WS 101</td><td>Sabine Krüger</td></tr><tr><td>502</td><td>3</td><td><span class=\"k\" data-k=\"l2\">K-WS 12</span></td><td>Murat Aydın</td></tr><tr><td>503</td><td>1</td><td>K-WS 101</td><td>Lena Vogt</td></tr><tr><td>504</td><td>3</td><td><span class=\"k\" data-k=\"l4\">K-WS 12</span></td><td>Murat Aydın</td></tr><tr><td>505</td><td>3</td><td><span class=\"k\" data-k=\"l5\">K-WS12</span></td><td>Paul Richter</td></tr></table></div>\n<div class=\"ba-o\"><p><small>Neues Kennzeichen für den Transporter:</small></p><p><span class=\"k\" data-k=\"neu\">K-WS 40</span></p><p><small>Zeilen geändert:&nbsp;</small><span class=\"k\" data-k=\"anz\">0</span></p></div></div>\n<div class=\"ba-2\" style=\"column-gap:90px;align-items:center\"><div><p class=\"ba-t p\">Tabelle fahrt (Auszug)</p><table class=\"ba-erg\"><tr><th>fahrtnr</th><th>persnr</th><th>fahrzeugnr</th></tr><tr><td>501</td><td>201</td><td>1</td></tr><tr><td>502</td><td>202</td><td><span class=\"k\" data-k=\"r2\">3</span></td></tr><tr><td>503</td><td>203</td><td>1</td></tr><tr><td>504</td><td>202</td><td><span class=\"k\" data-k=\"r4\">3</span></td></tr><tr><td>505</td><td>204</td><td><span class=\"k\" data-k=\"r5\">3</span></td></tr></table></div>\n<div><p class=\"ba-t p\">Tabelle fahrzeug</p><table class=\"ba-erg\"><tr><th>fahrzeugnr</th><th>kennzeichen</th><th>modell</th></tr><tr><td>1</td><td>K-WS 101</td><td>VW ID.3</td></tr><tr><td>2</td><td>K-WS 102</td><td>Škoda Octavia</td></tr><tr><td><span class=\"k\" data-k=\"z3\">3</span></td><td><span class=\"k\" data-k=\"fk\">K-WS 12</span></td><td>Ford Transit</td></tr></table></div></div>",
+     "steps": [
+      {
+       "x": "Oben steht die große Liste, unten stehen die Tabellen. Der Transporter bekommt ein neues Kennzeichen: K‑WS 40.",
+       "f": {
+        "neu": "w"
+       }
+      },
+      {
+       "x": "In der Liste steht das Kennzeichen in jeder Fahrt. Herr Schröder sucht nach „K-WS 12“ und ändert die erste Zeile.",
+       "f": {
+        "neu": "w",
+        "l2": "g"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "anz": "1"
+       },
+       "flug": [
+        [
+         "K-WS 40",
+         "neu",
+         "l2",
+         "g"
+        ]
+       ],
+       "halt": [
+        "anz"
+       ]
+      },
+      {
+       "x": "Dann ändert er die zweite Zeile.",
+       "f": {
+        "neu": "w",
+        "l4": "g"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "l4": "K-WS 40",
+        "anz": "2"
+       },
+       "flug": [
+        [
+         "K-WS 40",
+         "neu",
+         "l4",
+         "g"
+        ]
+       ],
+       "halt": [
+        "anz"
+       ]
+      },
+      {
+       "x": "In Fahrt 505 steht das Kennzeichen ohne Leerzeichen. Die Suche findet diese Zeile nicht, sie bleibt alt.",
+       "f": {
+        "l5": "r"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "l4": "K-WS 40",
+        "anz": "2"
+       }
+      },
+      {
+       "x": "Jetzt hat ein Fahrzeug zwei Kennzeichen. Die Daten sind **inkonsistent**. Das ist die Änderungsanomalie.",
+       "f": {
+        "l2": "r",
+        "l4": "r",
+        "l5": "r"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "l4": "K-WS 40",
+        "anz": "2"
+       }
+      },
+      {
+       "x": "In den Tabellen steht das Kennzeichen nur an einer Stelle. **Eine** Änderung genügt.",
+       "f": {
+        "neu": "w",
+        "fk": "g"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "l4": "K-WS 40",
+        "fk": "K-WS 40",
+        "anz": "1"
+       },
+       "flug": [
+        [
+         "K-WS 40",
+         "neu",
+         "fk",
+         "g"
+        ]
+       ],
+       "halt": [
+        "anz"
+       ]
+      },
+      {
+       "x": "Alle drei Fahrten verweisen mit der `fahrzeugnr` 3 auf diese Zeile. Sie passen damit sofort zum neuen Kennzeichen.",
+       "f": {
+        "r2": "w",
+        "r4": "w",
+        "r5": "w",
+        "z3": "w",
+        "fk": "g"
+       },
+       "t": {
+        "l2": "K-WS 40",
+        "l4": "K-WS 40",
+        "fk": "K-WS 40",
+        "anz": "1"
+       },
+       "pf": [
+        "p2",
+        "p4",
+        "p5"
+       ]
+      }
+     ],
+     "pfeile": {
+      "p2": [
+       "r2",
+       "z3",
+       "w"
+      ],
+      "p4": [
+       "r4",
+       "z3",
+       "w"
+      ],
+      "p5": [
+       "r5",
+       "z3",
+       "w"
+      ]
+     },
+     "quiz": {
+      "5": {
+       "q": "Nun dieselbe Änderung in den Tabellen. Wie viele Zeilen muss Herr Schröder ändern?",
+       "opts": [
+        "eine",
+        "drei",
+        "fünf"
+       ],
+       "ok": 0,
+       "why": "Das Kennzeichen steht nur in der Tabelle fahrzeug, und dort nur einmal."
+      }
+     }
     }
    ]
   },

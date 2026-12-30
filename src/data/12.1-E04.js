@@ -208,6 +208,196 @@ window.CONTENT["12.1-E04"] = {
       "s": "**nextLine nach nextInt:** Nach `nextInt()` bleibt der Zeilenwechsel liegen. Ein folgendes `nextLine()` liest dann eine leere Zeile. Abhilfe: einmal `sc.nextLine();` dazwischen schreiben.",
       "f": "**nextLine nach nextInt:** `nextInt()` konsumiert den Zeilenumbruch nicht; ein anschließendes `nextLine()` liefert daher einen Leerstring. Ein zusätzliches `sc.nextLine();` verwirft den Rest der Zeile."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Der liegen gebliebene Zeilenwechsel",
+     "szene": "<div class=\"ba-2\"><div><p class=\"ba-t p\">Ohne Abhilfe</p><div class=\"ba-b\" data-m=\"oh\"><div class=\"ba-z\" data-z=\"a1\">int nummer = sc.nextInt();</div><div class=\"ba-z\"> </div><div class=\"ba-z\" data-z=\"a3\">String kunde = sc.nextLine();</div></div></div>\n<div><p class=\"ba-t p\">Mit Abhilfe</p><div class=\"ba-b\" data-m=\"mi\"><div class=\"ba-z\" data-z=\"b1\">int nummer = sc.nextInt();</div><div class=\"ba-z\" data-z=\"b2\">sc.nextLine();</div><div class=\"ba-z\" data-z=\"b3\">String kunde = sc.nextLine();</div></div></div></div>\n<div class=\"ba-2\"><div class=\"ba-sp2\"><div><p class=\"ba-t w\">Getippt, aber noch nicht gelesen</p><div class=\"ba-heim\"><span class=\"ba-taste\" data-w=\"z1\" data-k=\"z1\" data-h style=\"order:0\">1003</span><span class=\"ba-taste\" data-w=\"z2\" data-k=\"z2\" data-h style=\"order:1\">↵ Enter</span><span class=\"ba-taste\" data-w=\"z3\" data-k=\"z3\" data-h style=\"order:2\">Blumenhaus Thelen</span><span class=\"ba-taste\" data-w=\"z4\" data-k=\"z4\" data-h style=\"order:3\">↵ Enter</span></div><div class=\"ba-puffer\" data-p=\"puf\"></div></div><div><p class=\"ba-t\">Schon gelesen</p><div class=\"ba-puffer\" data-p=\"weg\"></div></div></div>\n<div><p class=\"ba-t\">Variablen in main</p><div class=\"ba-o\"><p>nummer = <span class=\"k\" data-k=\"nr\">?</span></p><p>kunde = <span class=\"k\" data-k=\"ku\">?</span></p></div><p class=\"ba-t\" style=\"margin:12px 0 0\"><span class=\"k\" data-k=\"st\">&nbsp;</span></p></div></div>",
+     "steps": [
+      {
+       "x": "Links steht das Programm mit dem Fehler, rechts mit der Abhilfe. Zuerst läuft das linke Programm."
+      },
+      {
+       "x": "Sie tippen 1003 und drücken Enter. Beides kommt beim Programm an, auch der **Zeilenwechsel** der Enter-Taste.",
+       "z": [
+        "a1"
+       ],
+       "m": [
+        "oh"
+       ],
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "puf",
+        "z2": "puf"
+       }
+      },
+      {
+       "x": "`nextInt()` liest nur die Zahl. Der Zeilenwechsel bleibt liegen.",
+       "z": [
+        "a1"
+       ],
+       "m": [
+        "oh"
+       ],
+       "f": {
+        "nr": "g",
+        "z2": "r"
+       },
+       "t": {
+        "nr": "1003"
+       },
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "puf"
+       }
+      },
+      {
+       "x": "`nextLine()` liest bis zum nächsten Zeilenwechsel. Der liegt schon da, also ist die Zeile leer. Sie können den Namen gar nicht eintippen.",
+       "z": [
+        "a3"
+       ],
+       "m": [
+        "oh"
+       ],
+       "f": {
+        "ku": "r",
+        "st": "r",
+        "z2": "r"
+       },
+       "t": {
+        "nr": "1003",
+        "ku": "\"\"",
+        "st": "kunde bleibt leer"
+       },
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "weg"
+       }
+      },
+      {
+       "x": "Jetzt das rechte Programm. Wieder tippen Sie 1003 und Enter. `nextInt()` liest nur die Zahl.",
+       "z": [
+        "b1"
+       ],
+       "m": [
+        "mi"
+       ],
+       "f": {
+        "nr": "g",
+        "z2": "r"
+       },
+       "t": {
+        "nr": "1003"
+       },
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "puf"
+       }
+      },
+      {
+       "x": "Die zusätzliche Zeile `sc.nextLine();` liest den Zeilenwechsel und räumt ihn damit weg.",
+       "z": [
+        "b2"
+       ],
+       "m": [
+        "mi"
+       ],
+       "f": {
+        "z2": "g"
+       },
+       "t": {
+        "nr": "1003"
+       },
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "weg"
+       }
+      },
+      {
+       "x": "Es liegt nichts mehr da. Deshalb **wartet** `nextLine()` nun wirklich auf Ihre Eingabe.",
+       "z": [
+        "b3"
+       ],
+       "m": [
+        "mi"
+       ],
+       "f": {
+        "st": "w"
+       },
+       "t": {
+        "nr": "1003",
+        "st": "Das Programm wartet"
+       },
+       "an": [
+        "z1",
+        "z2"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "weg"
+       }
+      },
+      {
+       "x": "Sie tippen den Namen und drücken Enter. `nextLine()` liest den Namen und auch den Zeilenwechsel.",
+       "z": [
+        "b3"
+       ],
+       "m": [
+        "mi"
+       ],
+       "f": {
+        "ku": "g"
+       },
+       "t": {
+        "nr": "1003",
+        "ku": "\"Blumenhaus Thelen\""
+       },
+       "an": [
+        "z1",
+        "z2",
+        "z3",
+        "z4"
+       ],
+       "ort": {
+        "z1": "weg",
+        "z2": "weg",
+        "z3": "weg",
+        "z4": "weg"
+       }
+      }
+     ],
+     "quiz": {
+      "3": {
+       "q": "Der Zeilenwechsel liegt noch da. Was steht gleich in <code>kunde</code>?",
+       "opts": [
+        "1003",
+        "nichts, ein leerer Text",
+        "Blumenhaus Thelen"
+       ],
+       "ok": 1,
+       "why": "nextLine liest bis zum nächsten Zeilenwechsel. Davor steht kein Zeichen mehr."
+      }
+     }
     }
    ]
   }

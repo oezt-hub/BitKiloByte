@@ -224,25 +224,170 @@ window.CONTENT["12.1-E13"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Wie kennt der Artikel seinen Lieferanten?",
-     "files": [
+     "kind": "bild",
+     "title": "Zwei Artikel, ein Lieferant",
+     "szene": "<div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"m1\">Lieferant l2 = new Lieferant(72, \"Printwerk AG\", \"Essen\");</div><div class=\"ba-z\" data-z=\"m2\">Artikel a2 = new Artikel(2002, \"Etikettendrucker\", 3, l2);</div><div class=\"ba-z\" data-z=\"m3\">Artikel a3 = new Artikel(2003, \"Thermorollen\", 40, l2);</div><div class=\"ba-z\" data-z=\"m4\">String firma = a2.getLieferant().getFirma();  <span class=\"k g\" data-k=\"e1\" data-h>\"Printwerk AG\"</span></div><div class=\"ba-z\" data-z=\"m5\">l2.setOrt(\"Köln\");</div><div class=\"ba-z\" data-z=\"m6\">String ort = a3.getLieferant().getOrt();  <span class=\"k g\" data-k=\"e2\" data-h>\"Köln\"</span></div></div></div>\n<div class=\"ba-2\" style=\"column-gap:90px;align-items:center\"><div class=\"ba-sp2\"><div class=\"ba-o\" data-k=\"a2\" data-h><p class=\"ba-t\">Objekt a2 : Artikel</p><p>artikelnr = 2002</p><p>bezeichnung = \"Etikettendrucker\"</p><p>lieferant = <span class=\"k\" data-k=\"v2\">●</span></p></div><div class=\"ba-o\" data-k=\"a3\" data-h><p class=\"ba-t\">Objekt a3 : Artikel</p><p>artikelnr = 2003</p><p>bezeichnung = \"Thermorollen\"</p><p>lieferant = <span class=\"k\" data-k=\"v3\">●</span></p></div></div>\n<div><div class=\"ba-o\" data-k=\"l2\" data-h><p class=\"ba-t\">Objekt l2 : Lieferant</p><p>nummer = 72</p><p>firma = <span class=\"k\" data-k=\"lf\">\"Printwerk AG\"</span></p><p>ort = <span class=\"k\" data-k=\"lo\">\"Essen\"</span></p></div></div></div>",
+     "steps": [
       {
-       "name": "LagerTest.java",
-       "code": "public class LagerTest\n{\n    public static void main(String[] args)\n    {\n        Lieferant l = new Lieferant(72, \"Printwerk AG\");\n        Artikel a2 = new Artikel(2002, \"Etikettendrucker\", l);\n        Artikel a3 = new Artikel(2003, \"Thermorollen\", l);\n        a2.anzeigen();\n    }\n}"
+       "x": "main legt zuerst einen Lieferanten an und danach zwei Artikel. Achten Sie darauf, was im Attribut `lieferant` steht."
       },
       {
-       "name": "Artikel.java",
-       "code": "public class Artikel\n{\n    private int artikelnr;\n    private String bezeichnung;\n    private Lieferant lieferant;\n\n    public Artikel(int artikelnr, String bezeichnung, Lieferant lieferant)\n    {\n        this.artikelnr = artikelnr;\n        this.bezeichnung = bezeichnung;\n        this.lieferant = lieferant;\n    }\n\n    public void anzeigen()\n    {\n        System.out.println(bezeichnung + \" von \" + lieferant.getFirma());\n    }\n}"
+       "x": "Das Lieferant-Objekt entsteht. In main heißt es `l2`.",
+       "z": [
+        "m1"
+       ],
+       "f": {
+        "l2": "g"
+       },
+       "an": [
+        "l2"
+       ]
       },
       {
-       "name": "Lieferant.java",
-       "code": "public class Lieferant\n{\n    private int nr;\n    private String firma;\n\n    public Lieferant(int nr, String firma)\n    {\n        this.nr = nr;\n        this.firma = firma;\n    }\n\n    public String getFirma()\n    {\n        return firma;\n    }\n}"
+       "x": "Der Artikel a2 bekommt `l2` übergeben. Er speichert keine Kopie, sondern einen **Verweis**: Der Pfeil zeigt auf das Lieferant-Objekt.",
+       "z": [
+        "m2"
+       ],
+       "f": {
+        "a2": "g",
+        "v2": "w"
+       },
+       "an": [
+        "l2",
+        "a2"
+       ],
+       "pf": [
+        "p2"
+       ]
+      },
+      {
+       "x": "Auch a3 bekommt `l2`. Beide Pfeile zeigen auf dasselbe Objekt. Es gibt weiterhin nur **einen** Lieferanten.",
+       "z": [
+        "m3"
+       ],
+       "f": {
+        "a3": "g",
+        "v2": "w",
+        "v3": "w"
+       },
+       "an": [
+        "l2",
+        "a2",
+        "a3"
+       ],
+       "pf": [
+        "p2",
+        "p3"
+       ]
+      },
+      {
+       "x": "`a2.getLieferant()` folgt dem Pfeil zum Lieferanten. Dort liefert `getFirma()` den Namen der Firma.",
+       "z": [
+        "m4"
+       ],
+       "f": {
+        "v2": "w",
+        "lf": "g"
+       },
+       "an": [
+        "l2",
+        "a2",
+        "a3",
+        "e1"
+       ],
+       "pf": [
+        "p2",
+        "p3"
+       ],
+       "flug": [
+        [
+         "\"Printwerk AG\"",
+         "lf",
+         "e1",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Die Firma zieht um. Der Ort wird an einer einzigen Stelle geändert: im Lieferant-Objekt.",
+       "z": [
+        "m5"
+       ],
+       "f": {
+        "l2": "g",
+        "lo": "g"
+       },
+       "t": {
+        "lo": "\"Köln\""
+       },
+       "an": [
+        "l2",
+        "a2",
+        "a3",
+        "e1"
+       ],
+       "pf": [
+        "p2",
+        "p3"
+       ]
+      },
+      {
+       "x": "Auch a3 kennt sofort den neuen Ort, denn sein Pfeil zeigt auf dasselbe Objekt. Am Artikel selbst hat sich nichts geändert.",
+       "z": [
+        "m6"
+       ],
+       "f": {
+        "v3": "w",
+        "lo": "g"
+       },
+       "t": {
+        "lo": "\"Köln\""
+       },
+       "an": [
+        "l2",
+        "a2",
+        "a3",
+        "e1",
+        "e2"
+       ],
+       "pf": [
+        "p2",
+        "p3"
+       ],
+       "flug": [
+        [
+         "\"Köln\"",
+         "lo",
+         "e2",
+         "g"
+        ]
+       ]
       }
      ],
-     "main": "LagerTest",
-     "max": 45
+     "pfeile": {
+      "p2": [
+       "v2",
+       "l2",
+       "w"
+      ],
+      "p3": [
+       "v3",
+       "l2",
+       "w"
+      ]
+     },
+     "quiz": {
+      "6": {
+       "q": "Der Lieferant ist umgezogen. Was liefert <code>a3.getLieferant().getOrt()</code>?",
+       "opts": [
+        "Essen",
+        "null",
+        "Köln"
+       ],
+       "ok": 2,
+       "why": "a3 zeigt auf dasselbe Lieferant-Objekt, also auf den neuen Ort."
+      }
+     }
     }
    ]
   },

@@ -382,3 +382,15 @@ Wünsche der Lehrkraft nach dem Durchklicken der Schülerversion. Lieferung `sta
 - **Kopfzeile:** Auf der Startseite steht neben „wheresoft GmbH“ kein „Start“ mehr. Auf Unterseiten bleibt „Start › …“ als Link zurück. Der Knopf ▴ neben dem Schullogo (Kopfzeile einklappen, `S.ui.hc`) erscheint nur noch in den Lerneinheiten; auf allen anderen Seiten wirkt der gespeicherte Wert nicht.
 - **Durchgang beider Fassungen (26.12.):** alle Seiten in Lehrerversion (mit und ohne Lehrkraft-Modus) und Schülerversion, Lerneinheiten auf drei Niveaus, rund 5800 Klicks auf alle Knopfarten: keine Programmfehler, keine fehlenden Bilder. Behoben: „QR“ in der Schülerversion führte zu einer Einstellung, die es dort nicht gibt (Knopf entfernt); Hinweis „Strg + Enter“ im SQL-Labor war kaum lesbar.
 - **Lieferung** `stand-2026-12-26a/`: Lehrerversion, Schülerversion, Quellcode, ohne Moodle.
+
+## 22. Bild-Animationen und weiche Übergänge (30.12.2026)
+
+Wunsch der Lehrkraft: Animationen, die zeigen, was sich bewegt, direkt in ByteBach (kein Video: eine Animation braucht wenige KB, das gleiche MP4 ca. 0,5 MB) und mit weichen statt harten Schrittwechseln. Plan mit 17 Stellen am 30.12. freigegeben, auch dass 8 alte Schritt-Animationen ganz entfallen (Ausnahme von „einklappen statt löschen“; der Inhalt steht weiter in `tools/anims.js`).
+
+- **Stellen:** 12.1-E01, E04, E05*, E08*, E12, E13*, E14*, E15*, E16*, E18*, E21, E22; 12.2-E01, E02, E03, E05*, E12. Bei * ersetzt die neue die alte Schritt-Animation. In 12.1-E04, E12, E21 und 12.2-E12 stehen bewusst zwei, weil sie Verschiedenes zeigen. 12.1-E03 und E12b bekommen keine, dort reicht das Vorhandene.
+- **Inhalte:** `tools/bildanims.js` (je Einheit `sec`, `ersetzt`, `block`), eingehängt in `tools/lib_sheet.js`. Jeder Schritt beschreibt den ganzen Zustand, damit Zurück und direktes Anklicken stimmen. Felder im Kopf von `src/js/bildanim.js`.
+- **Abspieler:** `src/js/bildanim.js` (Art `bild` in `animFigure`), Gestaltung unter `.ba` am Ende von `src/css/app.css`. Kein Text und kein Kasten darf springen: Texte eines Kastens liegen übereinander, Bewegliches gleitet, die Höhe der Bühne bleibt gleich.
+- **Vorhandene Schritt-Animationen:** `animWeich` in `src/js/app.js` (gleitende Zeilenmarkierung, Einblenden).
+- **Werkzeuge:** `sh tools/kette.sh` = ganze Erzeugungskette. `node tools/muster.js 12.1-E08 Ziel.html` = eine Animation als einzelne Datei (Vorlage für andere Projekte), `alle` statt der Kennung = Übersicht aller. `pruefung/v13/bildanim.js` prüft jede Animation (Fehler, Überlauf, gleiche Höhe, Sprung = Zustand).
+- **Datenbasis:** Das Ergebnis in 12.2-E12 (Kunden 501, 502, 504 mit je 3 erledigten Tickets) ist mit der Startdatenbank nachgerechnet. Neues Kennzeichen K-WS 40 in 12.2-E01 ist erfunden.
+- **Nicht geprüft:** Safari und LOGINEO.

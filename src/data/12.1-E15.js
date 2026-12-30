@@ -108,24 +108,6 @@ window.CONTENT["12.1-E15"] = {
       "s": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`.",
       "f": "Array: feste Länge, `length`, `[i]`. ArrayList: wächst mit `add`, `size()`, `get(i)`."
      }
-    },
-    {
-     "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Was passiert in der Liste?",
-     "files": [
-      {
-       "name": "LagerTest.java",
-       "code": "import java.util.ArrayList;\n\npublic class LagerTest\n{\n    public static void main(String[] args)\n    {\n        ArrayList<Artikel> liste = new ArrayList<Artikel>();\n        liste.add(new Artikel(2001, 8));\n        liste.add(new Artikel(2002, 3));\n        int summe = 0;\n        for (Artikel a : liste)\n        {\n            summe = summe + a.getBestand();\n        }\n        System.out.println(\"Gesamtbestand: \" + summe);\n    }\n}"
-      },
-      {
-       "name": "Artikel.java",
-       "code": "public class Artikel\n{\n    private int artikelnr;\n    private int bestand;\n\n    public Artikel(int artikelnr, int bestand)\n    {\n        this.artikelnr = artikelnr;\n        this.bestand = bestand;\n    }\n\n    public int getArtikelnr()\n    {\n        return artikelnr;\n    }\n\n    public int getBestand()\n    {\n        return bestand;\n    }\n\n    public void auslagern(int menge)\n    {\n        bestand = bestand - menge;\n    }\n}"
-      }
-     ],
-     "main": "LagerTest",
-     "max": 50
     }
    ]
   },
@@ -142,6 +124,251 @@ window.CONTENT["12.1-E15"] = {
       "e": "Lesen Sie: „Für jeden Artikel a in der Liste: zeig ihn an.“ Einen Index braucht man nicht.",
       "s": "Lesen Sie: „Für jeden Artikel a in der Liste …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index.",
       "f": "Lesen Sie: „Für jeden Artikel a in der Liste …“. Die Schleife nimmt nacheinander jedes Objekt – ohne Index."
+     }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Eine Liste wächst und wird durchlaufen",
+     "szene": "<div class=\"ba-2 ba-br\"><div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"c0\">ArrayList&lt;Artikel> liste = new ArrayList&lt;Artikel>();</div><div class=\"ba-z\" data-z=\"c1\">liste.add(a1);</div><div class=\"ba-z\" data-z=\"c2\">liste.add(a2);</div><div class=\"ba-z\" data-z=\"c3\">liste.add(a3);</div><div class=\"ba-z\" data-z=\"c4\">int summe = 0;</div><div class=\"ba-z\" data-z=\"c5\">for (Artikel a : liste)</div><div class=\"ba-z i1\" data-z=\"c6\">summe = summe + a.getBestand();</div></div></div>\n<div class=\"ba-o\"><p>liste.size() = <span class=\"k\" data-k=\"sz\">–</span></p><p>summe = <span class=\"k\" data-k=\"su\">–</span></p><p><small>Rechnung:&nbsp;</small><span class=\"k\" data-k=\"re\">–</span></p></div></div>\n<div><p class=\"ba-t\">Artikel-Objekte</p><div class=\"ba-3\"><div class=\"ba-fach\"><div class=\"ba-o k\" data-w=\"a1\" data-k=\"a1\"><p>artikelnr = 2001</p><p>bestand = <span class=\"k\" data-k=\"a1b\">8</span></p></div></div><div class=\"ba-fach\"><div class=\"ba-o k\" data-w=\"a2\" data-k=\"a2\"><p>artikelnr = 2002</p><p>bestand = <span class=\"k\" data-k=\"a2b\">3</span></p></div></div><div class=\"ba-fach\"><div class=\"ba-o k\" data-w=\"a3\" data-k=\"a3\"><p>artikelnr = 2003</p><p>bestand = <span class=\"k\" data-k=\"a3b\">40</span></p></div></div></div></div>\n<div><div data-k=\"li\" data-h><p class=\"ba-t p\">liste</p><div class=\"ba-3 ba-idx\"><div data-k=\"s0\" data-h><div class=\"ba-platz\" data-p=\"z0\"></div><div class=\"ba-fach\" data-p=\"l0\"></div><small>Index 0</small></div><div data-k=\"s1\" data-h><div class=\"ba-platz\" data-p=\"z1\"></div><div class=\"ba-fach\" data-p=\"l1\"></div><small>Index 1</small></div><div data-k=\"s2\" data-h><div class=\"ba-platz\" data-p=\"z2\"></div><div class=\"ba-fach\" data-p=\"l2\"></div><small>Index 2</small></div></div></div><div class=\"ba-heim\"><span class=\"ba-zg\" data-w=\"zg\" data-k=\"zg\" data-h>a</span></div></div>",
+     "steps": [
+      {
+       "x": "In main gibt es drei Artikel-Objekte. Sie sollen in eine Liste."
+      },
+      {
+       "x": "Die neue Liste ist noch leer. Anders als beim Array legt man keine Länge fest.",
+       "z": [
+        "c0"
+       ],
+       "f": {
+        "sz": "p"
+       },
+       "t": {
+        "sz": "0"
+       },
+       "an": [
+        "li"
+       ]
+      },
+      {
+       "x": "`add(a1)` hängt den ersten Artikel an. Er bekommt den Index 0.",
+       "z": [
+        "c1"
+       ],
+       "f": {
+        "a1": "g",
+        "sz": "p"
+       },
+       "t": {
+        "sz": "1"
+       },
+       "an": [
+        "li",
+        "s0"
+       ],
+       "ort": {
+        "a1": "l0"
+       }
+      },
+      {
+       "x": "`add(a2)` hängt den nächsten hinten an. Die Liste wächst von selbst mit.",
+       "z": [
+        "c2"
+       ],
+       "f": {
+        "a2": "g",
+        "sz": "p"
+       },
+       "t": {
+        "sz": "2"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1"
+       ],
+       "ort": {
+        "a1": "l0",
+        "a2": "l1"
+       }
+      },
+      {
+       "x": "Nach dem dritten `add` liefert `size()` den Wert 3. Der letzte Index ist 2, denn gezählt wird ab 0.",
+       "z": [
+        "c3"
+       ],
+       "f": {
+        "a3": "g",
+        "sz": "p"
+       },
+       "t": {
+        "sz": "3"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1",
+        "s2"
+       ],
+       "ort": {
+        "a1": "l0",
+        "a2": "l1",
+        "a3": "l2"
+       }
+      },
+      {
+       "x": "Jetzt sollen alle Bestände addiert werden. Die Summe beginnt bei 0.",
+       "z": [
+        "c4"
+       ],
+       "f": {
+        "su": "p"
+       },
+       "t": {
+        "sz": "3",
+        "su": "0"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1",
+        "s2"
+       ],
+       "ort": {
+        "a1": "l0",
+        "a2": "l1",
+        "a3": "l2"
+       }
+      },
+      {
+       "x": "for-each: `a` steht zuerst für den Artikel mit dem Index 0. Sein Bestand kommt zur Summe.",
+       "z": [
+        "c6"
+       ],
+       "f": {
+        "a1": "w",
+        "su": "g"
+       },
+       "t": {
+        "sz": "3",
+        "su": "8",
+        "re": "0 + 8 = 8"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1",
+        "s2",
+        "zg"
+       ],
+       "ort": {
+        "zg": "z0",
+        "a1": "l0",
+        "a2": "l1",
+        "a3": "l2"
+       },
+       "flug": [
+        [
+         "8",
+         "a1b",
+         "su",
+         "g"
+        ]
+       ],
+       "halt": [
+        "re"
+       ]
+      },
+      {
+       "x": "`a` rückt von selbst weiter. Um einen Index müssen Sie sich nicht kümmern.",
+       "z": [
+        "c6"
+       ],
+       "f": {
+        "a2": "w",
+        "su": "g"
+       },
+       "t": {
+        "sz": "3",
+        "su": "11",
+        "re": "8 + 3 = 11"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1",
+        "s2",
+        "zg"
+       ],
+       "ort": {
+        "zg": "z1",
+        "a1": "l0",
+        "a2": "l1",
+        "a3": "l2"
+       },
+       "flug": [
+        [
+         "3",
+         "a2b",
+         "su",
+         "g"
+        ]
+       ],
+       "halt": [
+        "re"
+       ]
+      },
+      {
+       "x": "Der letzte Artikel. Danach gibt es keinen weiteren, und die Schleife ist zu Ende. Der Gesamtbestand ist 51.",
+       "z": [
+        "c6"
+       ],
+       "f": {
+        "a3": "w",
+        "su": "g"
+       },
+       "t": {
+        "sz": "3",
+        "su": "51",
+        "re": "11 + 40 = 51"
+       },
+       "an": [
+        "li",
+        "s0",
+        "s1",
+        "s2",
+        "zg"
+       ],
+       "ort": {
+        "zg": "z2",
+        "a1": "l0",
+        "a2": "l1",
+        "a3": "l2"
+       },
+       "flug": [
+        [
+         "40",
+         "a3b",
+         "su",
+         "g"
+        ]
+       ],
+       "halt": [
+        "re"
+       ]
+      }
+     ],
+     "quiz": {
+      "4": {
+       "q": "Gleich kommt der dritte Artikel in die Liste. Welchen Index bekommt er?",
+       "opts": [
+        "1",
+        "2",
+        "3"
+       ],
+       "ok": 1,
+       "why": "Der erste Eintrag hat den Index 0, der dritte also den Index 2."
+      }
      }
     }
    ]

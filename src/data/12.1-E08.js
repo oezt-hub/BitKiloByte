@@ -116,20 +116,190 @@ window.CONTENT["12.1-E08"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Was passiert mit Parameter und Rückgabewert?",
-     "files": [
+     "kind": "bild",
+     "title": "So wandert der Wert",
+     "szene": "<div class=\"ba-21\"><div class=\"ba-sp2\"><div><p class=\"ba-t w\">Aufruf in main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"a1\">k1.gutschreiben(<span class=\"k\" data-k=\"arg\">200</span>);</div><div class=\"ba-z\" data-z=\"a2\"><span class=\"k\" data-k=\"var\">double wert</span> = <span class=\"k\" data-k=\"ruf\">k1.berechneWert()</span>;</div><div class=\"ba-z\"><small data-k=\"erg\" data-h>In wert steht jetzt: </small><span class=\"k g\" data-k=\"wert\" data-h>54.0</span></div></div></div>\n<div><p class=\"ba-t p\">Methoden in der Klasse Bonuskonto</p><div class=\"ba-sp2\"><div class=\"ba-b\" data-m=\"m1\"><div class=\"ba-z\" data-z=\"g1\">public void gutschreiben(<span class=\"k\" data-k=\"par\">int anzahl</span>)</div><div class=\"ba-z i1\" data-z=\"g2\">punkte = punkte + <span class=\"k\" data-k=\"anz\">anzahl</span>;</div><div class=\"ba-z i1\"><small data-k=\"r1\"></small></div></div><div class=\"ba-b\" data-m=\"m2\"><div class=\"ba-z\" data-z=\"b1\">public <span class=\"k\" data-k=\"typ\">double</span> berechneWert()</div><div class=\"ba-z i1\" data-z=\"b2\">return <span class=\"k\" data-k=\"ret\">punkte / 10.0</span>;</div><div class=\"ba-z i1\"><small data-k=\"r2\" data-h>540 / 10.0 = </small><span class=\"k g\" data-k=\"r2w\" data-h>54.0</span></div></div></div></div></div>\n<div class=\"ba-o\" data-m=\"k1\"><p class=\"ba-t\">Objekt k1 (Bonuskonto)</p><p>kunde = \"Zweirad Brenner\"</p><p>punkte = <span class=\"k\" data-k=\"pkt\">340</span></p></div></div>",
+     "steps": [
       {
-       "name": "BonusTest.java",
-       "code": "public class BonusTest\n{\n    public static void main(String[] args)\n    {\n        Bonuskonto k1 = new Bonuskonto(\"Zweirad Brenner\", 340);\n        k1.gutschreiben(200);\n        double wert = k1.berechneWert();\n        System.out.println(\"Wert: \" + wert + \" Euro\");\n    }\n}"
+       "x": "Das Objekt `k1` hat 340 Punkte. In main stehen zwei Aufrufe. Sie laufen nacheinander ab."
       },
       {
-       "name": "Bonuskonto.java",
-       "code": "public class Bonuskonto\n{\n    private String kunde;\n    private int punkte;\n\n    public Bonuskonto(String kunde, int punkte)\n    {\n        this.kunde = kunde;\n        this.punkte = punkte;\n    }\n\n    public void gutschreiben(int anzahl)\n    {\n        punkte = punkte + anzahl;\n    }\n\n    public double berechneWert()\n    {\n        return punkte / 10.0;\n    }\n}"
+       "x": "main ruft `gutschreiben` auf. In der Klammer steht der Wert 200. Das ist das **Argument**.",
+       "z": [
+        "a1"
+       ],
+       "f": {
+        "arg": "w"
+       }
+      },
+      {
+       "x": "Der Wert 200 wird in den **Parameter** `anzahl` kopiert. In der Methode gilt jetzt: anzahl = 200.",
+       "z": [
+        "a1",
+        "g1"
+       ],
+       "m": [
+        "m1"
+       ],
+       "f": {
+        "arg": "w",
+        "par": "p"
+       },
+       "t": {
+        "r1": "anzahl = 200"
+       },
+       "flug": [
+        [
+         "200",
+         "arg",
+         "par",
+         "w"
+        ]
+       ],
+       "halt": [
+        "r1"
+       ]
+      },
+      {
+       "x": "Die Methode rechnet mit dem Parameter: 340 + 200 = 540. Das Objekt hat jetzt 540 Punkte.",
+       "z": [
+        "a1",
+        "g2"
+       ],
+       "m": [
+        "m1",
+        "k1"
+       ],
+       "f": {
+        "anz": "w",
+        "pkt": "g"
+       },
+       "t": {
+        "r1": "340 + 200 = 540",
+        "pkt": "540"
+       },
+       "flug": [
+        [
+         "540",
+         "r1",
+         "pkt",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Die Methode ist fertig. `void` bedeutet: Es kommt kein Wert zurück. Weiter geht es in main.",
+       "z": [
+        "a2"
+       ],
+       "t": {
+        "pkt": "540"
+       }
+      },
+      {
+       "x": "main ruft `berechneWert` auf. Die Klammer ist leer: Diese Methode braucht kein Argument.",
+       "z": [
+        "a2",
+        "b1"
+       ],
+       "m": [
+        "m2"
+       ],
+       "f": {
+        "ruf": "w"
+       },
+       "t": {
+        "pkt": "540"
+       }
+      },
+      {
+       "x": "Die Methode rechnet 540 / 10.0 = 54.0. Mit `return` gibt sie dieses Ergebnis zurück.",
+       "z": [
+        "a2",
+        "b2"
+       ],
+       "m": [
+        "m2"
+       ],
+       "f": {
+        "ruf": "w",
+        "ret": "g"
+       },
+       "t": {
+        "pkt": "540"
+       },
+       "an": [
+        "r2",
+        "r2w"
+       ]
+      },
+      {
+       "x": "Der **Rückgabewert** 54.0 kommt genau dort an, wo der Aufruf steht. `double` im Methodenkopf nennt seinen Datentyp.",
+       "z": [
+        "a2",
+        "b1"
+       ],
+       "m": [
+        "m2"
+       ],
+       "f": {
+        "ruf": "g",
+        "typ": "p"
+       },
+       "t": {
+        "pkt": "540",
+        "ruf": "54.0"
+       },
+       "an": [
+        "r2",
+        "r2w"
+       ],
+       "flug": [
+        [
+         "54.0",
+         "r2w",
+         "ruf",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "main speichert 54.0 in der Variablen `wert`. Die 540 Punkte sind also 54 Euro wert.",
+       "z": [
+        "a2"
+       ],
+       "f": {
+        "var": "p"
+       },
+       "t": {
+        "pkt": "540"
+       },
+       "an": [
+        "erg",
+        "wert"
+       ],
+       "flug": [
+        [
+         "54.0",
+         "ruf",
+         "wert",
+         "g"
+        ]
+       ]
       }
      ],
-     "main": "BonusTest"
+     "quiz": {
+      "6": {
+       "q": "Gleich rechnet die Methode <code>540 / 10.0</code>. Welchen Wert gibt sie zurück?",
+       "opts": [
+        "54",
+        "54.0",
+        "540"
+       ],
+       "ok": 1,
+       "why": "10.0 ist eine Kommazahl, deshalb ist auch das Ergebnis eine: 54.0."
+      }
+     }
     }
    ]
   },

@@ -199,6 +199,164 @@ window.CONTENT["12.1-E12"] = {
      ],
      "max": 45,
      "intro": "Im Beispiel tippt jemand nacheinander **1**, **0** (falsches Gewicht), **3** und **0** (Ende)."
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "while und do-while im Vergleich",
+     "szene": "<div class=\"ba-2\"><div><div><p class=\"ba-t p\">while: erst prüfen</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"l1\">int wahl = 0;</div><div class=\"ba-z\" data-z=\"l2\">while (<span class=\"k\" data-k=\"lc\">wahl != 0</span>)</div><div class=\"ba-z kl\">{</div><div class=\"ba-z i1\" data-z=\"l4\">// Menü anzeigen</div><div class=\"ba-z i1\" data-z=\"l5\">wahl = sc.nextInt();</div><div class=\"ba-z kl\">}</div><div class=\"ba-z\" data-z=\"l7\">// weiter im Programm</div><div class=\"ba-z\"> </div></div></div>\n<div class=\"ba-o\" style=\"margin-top:10px\"><p>wahl = <span class=\"k\" data-k=\"lw\">0</span></p><p><small>Bedingung:&nbsp;</small><span class=\"k\" data-k=\"lb\">noch nicht geprüft</span></p><p><small>Das Menü erschien:&nbsp;</small><span class=\"k\" data-k=\"ln\">0-mal</span></p></div></div><div><div><p class=\"ba-t w\">do-while: erst ausführen</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"r1\">int wahl = 0;</div><div class=\"ba-z\" data-z=\"r2\">do</div><div class=\"ba-z kl\">{</div><div class=\"ba-z i1\" data-z=\"r4\">// Menü anzeigen</div><div class=\"ba-z i1\" data-z=\"r5\">wahl = sc.nextInt();</div><div class=\"ba-z kl\">}</div><div class=\"ba-z\" data-z=\"r6\">while (<span class=\"k\" data-k=\"rc\">wahl != 0</span>);</div><div class=\"ba-z\" data-z=\"r7\">// weiter im Programm</div></div></div>\n<div class=\"ba-o\" style=\"margin-top:10px\"><p>wahl = <span class=\"k\" data-k=\"rw\">0</span></p><p><small>Bedingung:&nbsp;</small><span class=\"k\" data-k=\"rb\">noch nicht geprüft</span></p><p><small>Das Menü erschien:&nbsp;</small><span class=\"k\" data-k=\"rn\">0-mal</span></p></div></div></div>",
+     "steps": [
+      {
+       "x": "Beide Programme beginnen mit `wahl = 0`. Links steht die Bedingung am Anfang der Schleife, rechts am Ende.",
+       "z": [
+        "l1",
+        "r1"
+       ]
+      },
+      {
+       "x": "Links prüft Java sofort: 0 != 0 ist falsch. Rechts gibt es noch keine Prüfung, Java geht direkt in die Schleife.",
+       "z": [
+        "l2",
+        "r2"
+       ],
+       "f": {
+        "lc": "r",
+        "lb": "r"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch"
+       }
+      },
+      {
+       "x": "Links überspringt Java die ganze Schleife. Rechts erscheint das Menü zum ersten Mal.",
+       "z": [
+        "l7",
+        "r4"
+       ],
+       "f": {
+        "lb": "r",
+        "ln": "r",
+        "rn": "g"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "1-mal"
+       }
+      },
+      {
+       "x": "Rechts tippt Herr Nowak eine 1 ein, er will eine Sendung berechnen.",
+       "z": [
+        "l7",
+        "r5"
+       ],
+       "f": {
+        "ln": "r",
+        "rw": "w"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "1-mal",
+        "rw": "1"
+       }
+      },
+      {
+       "x": "Erst jetzt prüft Java rechts die Bedingung: 1 != 0 ist wahr. Die Schleife läuft noch einmal.",
+       "z": [
+        "l7",
+        "r6"
+       ],
+       "f": {
+        "ln": "r",
+        "rc": "g",
+        "rb": "g"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "1-mal",
+        "rw": "1",
+        "rb": "1 != 0 → wahr"
+       }
+      },
+      {
+       "x": "Das Menü erscheint zum zweiten Mal.",
+       "z": [
+        "l7",
+        "r4"
+       ],
+       "f": {
+        "ln": "r",
+        "rn": "g"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "2-mal",
+        "rw": "1",
+        "rb": "1 != 0 → wahr"
+       }
+      },
+      {
+       "x": "Herr Nowak tippt eine 0 ein, das bedeutet Ende.",
+       "z": [
+        "l7",
+        "r5"
+       ],
+       "f": {
+        "ln": "r",
+        "rw": "w"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "2-mal",
+        "rw": "0",
+        "rb": "1 != 0 → wahr"
+       }
+      },
+      {
+       "x": "Java prüft wieder: 0 != 0 ist falsch. Die Schleife ist zu Ende.",
+       "z": [
+        "l7",
+        "r6"
+       ],
+       "f": {
+        "ln": "r",
+        "rc": "r",
+        "rb": "r"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "2-mal",
+        "rb": "0 != 0 → falsch"
+       }
+      },
+      {
+       "x": "**while** kann ganz ausfallen, das passt zum Prüfen von Eingaben. **do-while** läuft mindestens einmal, das passt zum Menü.",
+       "z": [
+        "l7",
+        "r7"
+       ],
+       "f": {
+        "ln": "r",
+        "rn": "g"
+       },
+       "t": {
+        "lb": "0 != 0 → falsch",
+        "rn": "2-mal",
+        "rb": "0 != 0 → falsch"
+       }
+      }
+     ],
+     "quiz": {
+      "2": {
+       "q": "Links ist die Bedingung falsch. Wie oft erscheint das Menü links?",
+       "opts": [
+        "einmal",
+        "gar nicht",
+        "immer wieder"
+       ],
+       "ok": 1,
+       "why": "while prüft vor dem ersten Durchlauf. Ist die Bedingung falsch, läuft die Schleife gar nicht."
+      }
+     }
     }
    ]
   },
