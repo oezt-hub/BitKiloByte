@@ -227,20 +227,306 @@ window.CONTENT["12.1-E05"] = {
     },
     {
      "t": "anim",
-     "kind": "java",
-     "auto": true,
-     "title": "Was passiert bei new?",
-     "files": [
+     "kind": "bild",
+     "title": "Vom Aufruf mit new zum fertigen Objekt",
+     "szene": "<div class=\"ba-21 ba-ob\"><div class=\"ba-sp2\"><div><p class=\"ba-t w\">In main</p><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"m1\">Rechnung r1 = new Rechnung(<span class=\"k\" data-k=\"a1\">1001</span>, <span class=\"k\" data-k=\"a2\">\"Bäckerei Schmitz\"</span>, <span class=\"k\" data-k=\"a3\">1030.0</span>);</div><div class=\"ba-z\" data-z=\"m2\">Rechnung r2 = new Rechnung(<span class=\"k\" data-k=\"b1\">1002</span>, <span class=\"k\" data-k=\"b2\">\"Zweirad Brenner\"</span>, <span class=\"k\" data-k=\"b3\">637.5</span>);</div></div></div>\n<div><p class=\"ba-t p\">Konstruktor in der Klasse Rechnung</p><div class=\"ba-b\" data-m=\"ko\"><div class=\"ba-z\" data-z=\"c0\">public Rechnung(int <span class=\"k\" data-k=\"p1\">nummer</span>, String <span class=\"k\" data-k=\"p2\">kunde</span>, double <span class=\"k\" data-k=\"p3\">netto</span>)</div><div class=\"ba-z i1\" data-z=\"c1\">this.nummer = <span class=\"k\" data-k=\"q1\">nummer</span>;</div><div class=\"ba-z i1\" data-z=\"c2\">this.kunde = <span class=\"k\" data-k=\"q2\">kunde</span>;</div><div class=\"ba-z i1\" data-z=\"c3\">this.netto = <span class=\"k\" data-k=\"q3\">netto</span>;</div><div class=\"ba-z i1\" data-z=\"c4\">this.bezahlt = <span class=\"k\" data-k=\"q4\">false</span>;</div><div class=\"ba-z i1\"><small data-k=\"pw\">&nbsp;</small></div></div></div></div>\n<div class=\"ba-sp2\"><div class=\"ba-o\" data-k=\"r1\" data-h><p class=\"ba-t\">Objekt r1 : Rechnung</p><p>nummer = <span class=\"k\" data-k=\"r1n\">0</span></p><p>kunde = <span class=\"k\" data-k=\"r1k\">null</span></p><p>netto = <span class=\"k\" data-k=\"r1e\">0.0</span></p><p>bezahlt = <span class=\"k\" data-k=\"r1b\">false</span></p></div><div class=\"ba-o\" data-k=\"r2\" data-h><p class=\"ba-t\">Objekt r2 : Rechnung</p><p>nummer = <span class=\"k\" data-k=\"r2n\">0</span></p><p>kunde = <span class=\"k\" data-k=\"r2k\">null</span></p><p>netto = <span class=\"k\" data-k=\"r2e\">0.0</span></p><p>bezahlt = <span class=\"k\" data-k=\"r2b\">false</span></p></div></div></div>",
+     "steps": [
       {
-       "name": "RechnungTest.java",
-       "code": "public class RechnungTest\n{\n    public static void main(String[] args)\n    {\n        Rechnung r1 = new Rechnung(1001, \"Bäckerei Schmitz\", 1030.0);\n        Rechnung r2 = new Rechnung(1002, \"Zweirad Brenner\", 637.5);\n    }\n}"
+       "x": "In main werden zwei Rechnungen erzeugt. Beide Male läuft derselbe **Konstruktor**, nur mit anderen Werten."
       },
       {
-       "name": "Rechnung.java",
-       "code": "public class Rechnung\n{\n    private int nummer;\n    private String kunde;\n    private double netto;\n\n    public Rechnung(int nummer, String kunde, double netto)\n    {\n        this.nummer = nummer;\n        this.kunde = kunde;\n        this.netto = netto;\n    }\n}"
+       "x": "`new` legt ein neues Objekt an. Darin stehen erst einmal nur Platzhalter, die Java selbst einsetzt.",
+       "z": [
+        "m1"
+       ],
+       "f": {
+        "r1": "g"
+       },
+       "an": [
+        "r1"
+       ]
+      },
+      {
+       "x": "Dann ruft Java den Konstruktor auf. Die drei Werte aus der Klammer kommen der Reihe nach in den **Parametern** an.",
+       "z": [
+        "m1",
+        "c0"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "a1": "w",
+        "a2": "w",
+        "a3": "w",
+        "p1": "p",
+        "p2": "p",
+        "p3": "p"
+       },
+       "t": {
+        "pw": "nummer = 1001, kunde = \"Bäckerei Schmitz\", netto = 1030.0"
+       },
+       "an": [
+        "r1"
+       ],
+       "flug": [
+        [
+         "1001",
+         "a1",
+         "p1",
+         "w"
+        ],
+        [
+         "\"Bäckerei Schmitz\"",
+         "a2",
+         "p2",
+         "w"
+        ],
+        [
+         "1030.0",
+         "a3",
+         "p3",
+         "w"
+        ]
+       ],
+       "halt": [
+        "pw"
+       ]
+      },
+      {
+       "x": "`this.nummer` ist das Attribut im Objekt, `nummer` ist der Parameter. Der Wert 1001 wandert ins Objekt.",
+       "z": [
+        "m1",
+        "c1"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "q1": "p",
+        "r1n": "g"
+       },
+       "t": {
+        "r1n": "1001",
+        "pw": "nummer = 1001, kunde = \"Bäckerei Schmitz\", netto = 1030.0"
+       },
+       "an": [
+        "r1"
+       ],
+       "flug": [
+        [
+         "1001",
+         "q1",
+         "r1n",
+         "p"
+        ]
+       ]
+      },
+      {
+       "x": "Genauso der Kunde.",
+       "z": [
+        "m1",
+        "c2"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "q2": "p",
+        "r1k": "g"
+       },
+       "t": {
+        "r1n": "1001",
+        "r1k": "\"Bäckerei Schmitz\"",
+        "pw": "nummer = 1001, kunde = \"Bäckerei Schmitz\", netto = 1030.0"
+       },
+       "an": [
+        "r1"
+       ],
+       "flug": [
+        [
+         "\"Bäckerei Schmitz\"",
+         "q2",
+         "r1k",
+         "p"
+        ]
+       ]
+      },
+      {
+       "x": "Und der Nettobetrag.",
+       "z": [
+        "m1",
+        "c3"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "q3": "p",
+        "r1e": "g"
+       },
+       "t": {
+        "r1n": "1001",
+        "r1k": "\"Bäckerei Schmitz\"",
+        "r1e": "1030.0",
+        "pw": "nummer = 1001, kunde = \"Bäckerei Schmitz\", netto = 1030.0"
+       },
+       "an": [
+        "r1"
+       ],
+       "flug": [
+        [
+         "1030.0",
+         "q3",
+         "r1e",
+         "p"
+        ]
+       ]
+      },
+      {
+       "x": "`bezahlt` kommt nicht aus main. Der Konstruktor setzt es bei jeder neuen Rechnung auf false.",
+       "z": [
+        "m1",
+        "c4"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "q4": "g",
+        "r1b": "g"
+       },
+       "t": {
+        "r1n": "1001",
+        "r1k": "\"Bäckerei Schmitz\"",
+        "r1e": "1030.0",
+        "pw": "nummer = 1001, kunde = \"Bäckerei Schmitz\", netto = 1030.0"
+       },
+       "an": [
+        "r1"
+       ],
+       "flug": [
+        [
+         "false",
+         "q4",
+         "r1b",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Zweiter Aufruf: Wieder entsteht ein neues Objekt, und die Parameter bekommen die neuen Werte.",
+       "z": [
+        "m2",
+        "c0"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "r2": "g",
+        "b1": "w",
+        "b2": "w",
+        "b3": "w",
+        "p1": "p",
+        "p2": "p",
+        "p3": "p"
+       },
+       "t": {
+        "r1n": "1001",
+        "r1k": "\"Bäckerei Schmitz\"",
+        "r1e": "1030.0",
+        "pw": "nummer = 1002, kunde = \"Zweirad Brenner\", netto = 637.5"
+       },
+       "an": [
+        "r1",
+        "r2"
+       ],
+       "flug": [
+        [
+         "1002",
+         "b1",
+         "p1",
+         "w"
+        ],
+        [
+         "\"Zweirad Brenner\"",
+         "b2",
+         "p2",
+         "w"
+        ],
+        [
+         "637.5",
+         "b3",
+         "p3",
+         "w"
+        ]
+       ],
+       "halt": [
+        "pw"
+       ]
+      },
+      {
+       "x": "Der Konstruktor füllt jetzt das zweite Objekt. Das erste bleibt unverändert.",
+       "z": [
+        "m2",
+        "c4"
+       ],
+       "m": [
+        "ko"
+       ],
+       "f": {
+        "r2n": "g",
+        "r2k": "g",
+        "r2e": "g",
+        "r2b": "g"
+       },
+       "t": {
+        "r1n": "1001",
+        "r1k": "\"Bäckerei Schmitz\"",
+        "r1e": "1030.0",
+        "r2n": "1002",
+        "r2k": "\"Zweirad Brenner\"",
+        "r2e": "637.5",
+        "pw": "nummer = 1002, kunde = \"Zweirad Brenner\", netto = 637.5"
+       },
+       "an": [
+        "r1",
+        "r2"
+       ],
+       "flug": [
+        [
+         "1002",
+         "q1",
+         "r2n",
+         "p"
+        ],
+        [
+         "\"Zweirad Brenner\"",
+         "q2",
+         "r2k",
+         "p"
+        ],
+        [
+         "637.5",
+         "q3",
+         "r2e",
+         "p"
+        ]
+       ]
       }
      ],
-     "main": "RechnungTest"
+     "quiz": {
+      "8": {
+       "q": "Der Konstruktor läuft zum zweiten Mal. Was passiert mit dem Objekt r1?",
+       "opts": [
+        "Es wird überschrieben",
+        "Es bleibt unverändert"
+       ],
+       "ok": 1,
+       "why": "this ist beim zweiten Aufruf das neue Objekt r2."
+      }
+     }
     }
    ]
   },

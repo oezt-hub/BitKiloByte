@@ -518,6 +518,7 @@
     return true;
   }
   function animFigure(id, b) {
+    if (b.kind === "bild") return window.BildAnim ? BildAnim.html(b, fmt) : "";
     if (b.kind === "vgl") return vglFigure(id, b);
     if (b.auto && !b.steps) { b.title0 = b.title; if (b.vary) b.src0 = { files: JSON.parse(JSON.stringify(b.files || [])), sql: b.sql }; if (!animBuild(id, b)) return ""; }
     if (!b.quiz) b.quiz = animQuiz(b);
@@ -644,7 +645,7 @@
     animStop(fig);
     if (!animBuild(b.sid, b)) { toast("Mit diesem Wert lässt sich das Beispiel nicht ausführen."); return; }
     b.quiz = {}; // beim Ausprobieren ohne Vorhersage-Stopps
-    fig.dataset.k = 0; delete fig.dataset.q; fig.innerHTML = animInner(b, 0, -1);
+    fig.dataset.k = 0; delete fig.dataset.q; fig.innerHTML = animInner(b, 0, -1); // neuer Wert: ohne Übergang
     say13 && say13("Neuer Wert: " + val);
   });
   function animInner(b, k, prev) {
@@ -705,7 +706,30 @@
     var prev = +fig.dataset.k; k = Math.max(0, Math.min(b.steps.length - 1, k));
     if (k > prev && b.quiz) for (var j = prev + 1; j <= k; j++) if (b.quiz[j] && !(b.qa && b.qa[j])) { animStop(fig); animShowQuiz(fig, b, j); return; }
     delete fig.dataset.q;
+    var alt = animStand(fig);
     fig.dataset.k = k; fig.innerHTML = animInner(b, k, prev);
+    animWeich(fig, alt);
+  }
+  /* 30.12.2026: weiche Übergänge – die Zeilenmarkierung gleitet, Neues blendet ein, Textfeld und Bühne werden beim Weiterklicken nicht wieder kleiner */
+  function animStand(fig) {
+    var q = function (s) { return Array.prototype.slice.call(fig.querySelectorAll(s)); }, cap = fig.querySelector(".an-cap"), st = fig.querySelector(".an-stage");
+    return { b: fig.offsetWidth, cap: cap && !fig.dataset.q ? cap.offsetHeight : 0, st: st ? st.offsetHeight : 0, z: q(".an-stage pre").map(function (p) { var on = p.querySelector(".an-ln.on"); return on ? { t: on.offsetTop, h: on.offsetHeight } : null; }), at: q(".an-at, .an-obj, .an-vars").map(function (e) { return e.textContent; }) };
+  }
+  function animWeich(fig, alt) {
+    var cap = fig.querySelector(".an-cap"), st = fig.querySelector(".an-stage");
+    if (fig.offsetWidth === alt.b) { if (cap && alt.cap) cap.style.minHeight = alt.cap + "px"; if (st && alt.st) st.style.minHeight = alt.st + "px"; }
+    if (!fig.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var ein = function (e, d) { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d || 450, easing: "ease-out" }); };
+    if (cap) Array.prototype.forEach.call(cap.children, function (e) { ein(e); });
+    Array.prototype.forEach.call(fig.querySelectorAll(".an-stage pre"), function (p, i) {
+      var on = p.querySelector(".an-ln.on"), v = alt.z[i]; if (!on) return;
+      if (!v) { on.animate([{ backgroundColor: "transparent", boxShadow: "none" }, {}], { duration: 450 }); return; }
+      if (v.t === on.offsetTop) return;
+      var g = document.createElement("i"); g.className = "an-gleit"; g.style.cssText = "top:" + v.t + "px;height:" + v.h + "px"; p.appendChild(g); on.classList.add("leise");
+      var a = g.animate([{ transform: "none", height: v.h + "px" }, { transform: "translateY(" + (on.offsetTop - v.t) + "px)", height: on.offsetHeight + "px" }], { duration: 450, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      a.onfinish = function () { on.classList.remove("leise"); g.remove(); };
+    });
+    Array.prototype.forEach.call(fig.querySelectorAll(".an-at, .an-obj, .an-vars"), function (e, i) { if (alt.at[i] !== e.textContent && !e.querySelector(".an-at")) ein(e, 600); });
   }
   function animStop(fig) { var n = fig.dataset.n; if (ANIM_T[n]) { clearInterval(ANIM_T[n]); delete ANIM_T[n]; } fig.classList.remove("playing"); }
   function animAct(el) {

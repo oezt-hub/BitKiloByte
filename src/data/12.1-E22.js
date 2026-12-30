@@ -195,6 +195,207 @@ window.CONTENT["12.1-E22"] = {
       "s": "Bei der **Ereignissteuerung** bestimmt nicht das Programm die Reihenfolge, sondern die Person am Bildschirm: Das Programm wartet auf Ereignisse und reagiert darauf.",
       "f": "Ereignissteuerung: Der Kontrollfluss wird durch Benutzeraktionen bestimmt."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Das Programm wartet auf den Klick",
+     "szene": "<div class=\"ba-2\" style=\"align-items:center\"><div class=\"ba-sp2\"><div class=\"ba-fen\"><b>Schulungsbuchung</b><div><span>Schulung:</span><span class=\"fe\">Kassensystem Start</span><span>Teilnehmende:</span><span class=\"fe\" data-p=\"mf\"><span class=\"k\" data-k=\"tf\">&nbsp;</span></span><span class=\"kn k\" data-k=\"bu\" data-p=\"mb\">Buchen</span><span class=\"kn\">Leeren</span><span>Meldung:</span><span><span class=\"k\" data-k=\"me\">&nbsp;</span></span></div><span class=\"ba-maus\" data-w=\"maus\"><svg viewBox=\"0 0 20 26\" width=\"22\" height=\"28\"><path d=\"M2 1v19l5-4 3.500 8 3.500-1.500-3.500-8H17z\" fill=\"#1f2a37\" stroke=\"#fff\" stroke-width=\"1.500\"/></svg></span></div>\n<div class=\"ba-o\"><p><small>Das Programm:&nbsp;</small><span class=\"k\" data-k=\"st\">wartet</span></p></div></div>\n<div class=\"ba-sp2\"><div><p class=\"ba-t w\">Java ruft diese Methode auf</p><div class=\"ba-b\" data-m=\"ap\"><div class=\"ba-z\" data-z=\"a1\">actionPerformed(<span class=\"k\" data-k=\"ev\">ActionEvent e</span>)</div><div class=\"ba-z i1\" data-z=\"a2\">if (e.getSource() == buchenKnopf)</div><div class=\"ba-z i2\" data-z=\"a3\">buchenGeklickt();</div></div></div>\n<div><p class=\"ba-t p\">In derselben Klasse</p><div class=\"ba-b\" data-m=\"bg\"><div class=\"ba-z\" data-z=\"b1\">private void buchenGeklickt()</div><div class=\"ba-z i1\" data-z=\"b2\">teilnehmer = <span class=\"k\" data-k=\"te\">anzahlFeld.getText()</span>;</div><div class=\"ba-z i1\" data-z=\"b3\">gesamt = <span class=\"k\" data-k=\"ge\">teilnehmer * 680.0</span>;</div><div class=\"ba-z i1\" data-z=\"b4\">meldung.setText(<span class=\"k\" data-k=\"ms\">\"Gebucht: …\"</span>);</div></div><p style=\"margin:6px 0 0\"><small>Der Code ist verkürzt.</small></p></div></div></div>",
+     "steps": [
+      {
+       "x": "Das Fenster ist offen. Jetzt läuft **keine** Zeile unseres Codes. Das Programm wartet auf ein Ereignis.",
+       "f": {
+        "st": "p"
+       }
+      },
+      {
+       "x": "Eine Kollegin tippt 3 in das Feld. Unser Code läuft immer noch nicht.",
+       "f": {
+        "st": "p",
+        "tf": "w"
+       },
+       "t": {
+        "tf": "3"
+       },
+       "ort": {
+        "maus": "mf"
+       }
+      },
+      {
+       "x": "Sie klickt auf „Buchen“. Der Klick ist ein **Ereignis**.",
+       "f": {
+        "bu": "w",
+        "st": "w"
+       },
+       "t": {
+        "tf": "3",
+        "st": "ein Klick kommt an"
+       },
+       "ort": {
+        "maus": "mb"
+       }
+      },
+      {
+       "x": "Java erzeugt ein ActionEvent und ruft damit `actionPerformed` auf. Das steht nirgends als Aufruf in unserem Code.",
+       "z": [
+        "a1"
+       ],
+       "m": [
+        "ap"
+       ],
+       "f": {
+        "bu": "w",
+        "ev": "w",
+        "st": "g"
+       },
+       "t": {
+        "tf": "3",
+        "st": "läuft"
+       },
+       "ort": {
+        "maus": "mb"
+       },
+       "flug": [
+        [
+         "ActionEvent",
+         "bu",
+         "ev",
+         "w"
+        ]
+       ]
+      },
+      {
+       "x": "Die Methode fragt: Welcher Knopf war es? Es war `buchenKnopf`, also läuft `buchenGeklickt()`.",
+       "z": [
+        "a3",
+        "b1"
+       ],
+       "m": [
+        "ap",
+        "bg"
+       ],
+       "f": {
+        "bu": "w",
+        "st": "g"
+       },
+       "t": {
+        "tf": "3",
+        "st": "läuft"
+       },
+       "ort": {
+        "maus": "mb"
+       }
+      },
+      {
+       "x": "`getText()` holt die 3 aus dem Eingabefeld.",
+       "z": [
+        "a3",
+        "b2"
+       ],
+       "m": [
+        "bg"
+       ],
+       "f": {
+        "tf": "w",
+        "te": "g",
+        "st": "g"
+       },
+       "t": {
+        "tf": "3",
+        "te": "3",
+        "st": "läuft"
+       },
+       "ort": {
+        "maus": "mb"
+       },
+       "flug": [
+        [
+         "3",
+         "tf",
+         "te",
+         "w"
+        ]
+       ]
+      },
+      {
+       "x": "Das Programm rechnet: 3 mal 680 Euro sind 2040 Euro.",
+       "z": [
+        "a3",
+        "b3"
+       ],
+       "m": [
+        "bg"
+       ],
+       "f": {
+        "ge": "g",
+        "st": "g"
+       },
+       "t": {
+        "tf": "3",
+        "te": "3",
+        "ge": "2040.0",
+        "st": "läuft"
+       },
+       "ort": {
+        "maus": "mb"
+       }
+      },
+      {
+       "x": "`setText` schreibt das Ergebnis zurück ins Fenster.",
+       "z": [
+        "a3",
+        "b4"
+       ],
+       "m": [
+        "bg"
+       ],
+       "f": {
+        "ms": "g",
+        "me": "g",
+        "st": "g"
+       },
+       "t": {
+        "tf": "3",
+        "te": "3",
+        "ge": "2040.0",
+        "me": "Gebucht: 2040.0 Euro",
+        "st": "läuft"
+       },
+       "ort": {
+        "maus": "mb"
+       },
+       "flug": [
+        [
+         "Gebucht: 2040.0 Euro",
+         "ms",
+         "me",
+         "g"
+        ]
+       ]
+      },
+      {
+       "x": "Alle Methoden sind fertig. Das Programm ist aber nicht zu Ende, es **wartet** auf das nächste Ereignis.",
+       "f": {
+        "st": "p"
+       },
+       "t": {
+        "tf": "3",
+        "me": "Gebucht: 2040.0 Euro"
+       }
+      }
+     ],
+     "quiz": {
+      "8": {
+       "q": "<code>buchenGeklickt()</code> ist fertig. Was macht das Programm jetzt?",
+       "opts": [
+        "Es beendet sich",
+        "Es wartet auf den nächsten Klick",
+        "Es beginnt wieder von vorn"
+       ],
+       "ok": 1,
+       "why": "Das Fenster bleibt offen. Erst das nächste Ereignis startet wieder eine Methode."
+      }
+     }
     }
    ]
   },

@@ -207,6 +207,154 @@ window.CONTENT["12.2-E03"] = {
        "Mitarbeiter – Fahrzeug (darf fahren)"
       ]
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "Viele zu viele",
+     "szene": "<div class=\"ba-2 ba-netz\"><div><p class=\"ba-t p\">Mitarbeiter</p><div class=\"ba-dinge\"><div class=\"ba-ding k\" data-k=\"m201\">Sabine Krüger<small>201</small></div><div class=\"ba-ding k\" data-k=\"m202\">Murat Aydın<small>202</small></div><div class=\"ba-ding k\" data-k=\"m204\">Paul Richter<small>204</small></div></div></div>\n<div><p class=\"ba-t w\">Fahrzeug</p><div class=\"ba-dinge\"><div class=\"ba-ding k\" data-k=\"z1\">VW ID.3<small>Nr. 1</small></div><div class=\"ba-ding k\" data-k=\"z2\">Škoda Octavia<small>Nr. 2</small></div><div class=\"ba-ding k\" data-k=\"z3\">Ford Transit<small>Nr. 3</small></div></div></div></div>\n<div class=\"ba-er\"><span class=\"k\" data-k=\"ea\">Mitarbeiter</span><i></i><span class=\"k\" data-k=\"ca\">?</span><i></i><span class=\"rt\">darf fahren</span><i></i><span class=\"k\" data-k=\"cb\">?</span><i></i><span class=\"k\" data-k=\"eb\">Fahrzeug</span></div>",
+     "steps": [
+      {
+       "x": "Wer darf welches Fahrzeug fahren? Auch hier helfen zwei Fragen, eine in jede Richtung."
+      },
+      {
+       "x": "**Frage 1:** Wie viele Fahrzeuge darf **ein** Mitarbeiter fahren? Sabine Krüger darf zwei fahren, also **viele**.",
+       "f": {
+        "m201": "w",
+        "z1": "w",
+        "z2": "w"
+       },
+       "pf": [
+        "a1",
+        "a2"
+       ]
+      },
+      {
+       "x": "Gefragt war nach Fahrzeugen. Bei Fahrzeug steht deshalb ein Buchstabe für „viele“: **m**.",
+       "f": {
+        "cb": "w",
+        "m201": "w",
+        "z1": "w",
+        "z2": "w",
+        "eb": "w"
+       },
+       "pf": [
+        "a1",
+        "a2"
+       ],
+       "t": {
+        "cb": "m"
+       }
+      },
+      {
+       "x": "**Frage 2:** Wie viele Mitarbeiter dürfen **ein** Fahrzeug fahren? Wir nehmen den Ford Transit.",
+       "f": {
+        "cb": "w",
+        "z3": "p"
+       },
+       "t": {
+        "cb": "m"
+       }
+      },
+      {
+       "x": "Auch hier sind es zwei, Murat Aydın und Paul Richter. Die Antwort heißt wieder **viele**.",
+       "f": {
+        "cb": "w",
+        "z3": "p",
+        "m202": "p",
+        "m204": "p"
+       },
+       "pf": [
+        "b2",
+        "b4"
+       ],
+       "t": {
+        "cb": "m"
+       }
+      },
+      {
+       "x": "Bei Mitarbeiter steht deshalb **n**. „Viele“ in beide Richtungen ergibt **n:m**.",
+       "f": {
+        "cb": "w",
+        "ca": "p",
+        "z3": "p",
+        "m202": "p",
+        "m204": "p",
+        "ea": "p"
+       },
+       "pf": [
+        "b2",
+        "b4"
+       ],
+       "t": {
+        "cb": "m",
+        "ca": "n"
+       }
+      },
+      {
+       "x": "Zum Vergleich: Bei 1:n hat eine Seite immer nur eine Linie. Bei n:m können von **beiden** Seiten mehrere Linien ausgehen.",
+       "f": {
+        "cb": "w",
+        "ca": "p",
+        "ea": "p",
+        "eb": "w"
+       },
+       "pf": [
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+       ],
+       "t": {
+        "cb": "m",
+        "ca": "n"
+       }
+      }
+     ],
+     "pfeile": {
+      "a1": [
+       "m201",
+       "z1",
+       "w"
+      ],
+      "a2": [
+       "m201",
+       "z2",
+       "w"
+      ],
+      "a3": [
+       "m202",
+       "z3",
+       "w"
+      ],
+      "a4": [
+       "m204",
+       "z3",
+       "w"
+      ],
+      "b2": [
+       "z3",
+       "m202",
+       "p"
+      ],
+      "b4": [
+       "z3",
+       "m204",
+       "p"
+      ]
+     },
+     "quiz": {
+      "5": {
+       "q": "Beide Antworten heißen „viele“. Welche Kardinalität ist das?",
+       "opts": [
+        "1:1",
+        "1:n",
+        "n:m"
+       ],
+       "ok": 2,
+       "why": "Bei 1:n hieße eine der beiden Antworten „genau eins“."
+      }
+     }
     }
    ]
   },

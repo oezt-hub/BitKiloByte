@@ -181,6 +181,258 @@ window.CONTENT["12.2-E12"] = {
       "s": "Die Klauseln stehen immer in dieser Reihenfolge: SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY.",
       "f": "Die Klauseln stehen immer in dieser Reihenfolge: SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "bild",
+     "title": "WHERE filtert Zeilen, HAVING filtert Stapel",
+     "szene": "<div class=\"ba-2\" style=\"align-items:start\"><div><div class=\"ba-b\"><div class=\"ba-z\" data-z=\"q1\">SELECT kundennr, COUNT(*) AS anzahl</div><div class=\"ba-z\" data-z=\"q2\">FROM ticket</div><div class=\"ba-z\" data-z=\"q3\">WHERE status = 'erledigt'</div><div class=\"ba-z\" data-z=\"q4\">GROUP BY kundennr</div><div class=\"ba-z\" data-z=\"q5\">HAVING COUNT(*) >= 3;</div></div></div>\n<div><p class=\"ba-t\">Ergebnis</p><table class=\"ba-erg\"><tr><th>kundennr</th><th>anzahl</th></tr><tr><td><span class=\"k g\" data-k=\"ek501\" data-h>501</span></td><td><span class=\"k g\" data-k=\"ea501\" data-h>3</span></td></tr><tr><td><span class=\"k g\" data-k=\"ek502\" data-h>502</span></td><td><span class=\"k g\" data-k=\"ea502\" data-h>3</span></td></tr><tr><td><span class=\"k g\" data-k=\"ek504\" data-h>504</span></td><td><span class=\"k g\" data-k=\"ea504\" data-h>3</span></td></tr></table></div></div>\n<div><p class=\"ba-t\">Tabelle ticket: 16 Zeilen</p><div class=\"ba-feld\"><div><span class=\"ba-ch\" data-w=\"w1001\" data-k=\"t1001\">Kunde 501<small>1001 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1002\" data-k=\"t1002\">Kunde 502<small>1002 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1003\" data-k=\"t1003\">Kunde 501<small>1003 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1004\" data-k=\"t1004\">Kunde 503<small>1004 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1005\" data-k=\"t1005\">Kunde 504<small>1005 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1006\" data-k=\"t1006\">Kunde 502<small>1006 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1007\" data-k=\"t1007\">Kunde 505<small>1007 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1008\" data-k=\"t1008\">Kunde 501<small>1008 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1009\" data-k=\"t1009\">Kunde 506<small>1009 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1010\" data-k=\"t1010\">Kunde 504<small>1010 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1011\" data-k=\"t1011\">Kunde 503<small>1011 offen</small></span></div><div><span class=\"ba-ch\" data-w=\"w1012\" data-k=\"t1012\">Kunde 505<small>1012 offen</small></span></div><div><span class=\"ba-ch\" data-w=\"w1013\" data-k=\"t1013\">Kunde 502<small>1013 erledigt</small></span></div><div><span class=\"ba-ch\" data-w=\"w1014\" data-k=\"t1014\">Kunde 506<small>1014 offen</small></span></div><div><span class=\"ba-ch\" data-w=\"w1015\" data-k=\"t1015\">Kunde 501<small>1015 offen</small></span></div><div><span class=\"ba-ch\" data-w=\"w1016\" data-k=\"t1016\">Kunde 504<small>1016 erledigt</small></span></div></div></div>\n<div><p class=\"ba-t\">Stapel je Kunde</p><div class=\"ba-stapel\"><div data-k=\"g501\"><b>501</b> <span class=\"k p\" data-k=\"c501\" data-h>Anzahl 3</span><div data-p=\"s501\"></div></div><div data-k=\"g502\"><b>502</b> <span class=\"k p\" data-k=\"c502\" data-h>Anzahl 3</span><div data-p=\"s502\"></div></div><div data-k=\"g503\"><b>503</b> <span class=\"k p\" data-k=\"c503\" data-h>Anzahl 1</span><div data-p=\"s503\"></div></div><div data-k=\"g504\"><b>504</b> <span class=\"k p\" data-k=\"c504\" data-h>Anzahl 3</span><div data-p=\"s504\"></div></div><div data-k=\"g505\"><b>505</b> <span class=\"k p\" data-k=\"c505\" data-h>Anzahl 1</span><div data-p=\"s505\"></div></div><div data-k=\"g506\"><b>506</b> <span class=\"k p\" data-k=\"c506\" data-h>Anzahl 1</span><div data-p=\"s506\"></div></div></div></div>",
+     "steps": [
+      {
+       "x": "Herr Kaya fragt: Welche Kunden haben mindestens 3 erledigte Tickets? Die Datenbank beginnt mit allen 16 Zeilen aus ticket.",
+       "z": [
+        "q2"
+       ]
+      },
+      {
+       "x": "**WHERE** prüft jede Zeile einzeln. Die 4 offenen Tickets fallen weg, bevor überhaupt gezählt wird.",
+       "z": [
+        "q3"
+       ],
+       "f": {
+        "t1011": "r",
+        "t1012": "r",
+        "t1014": "r",
+        "t1015": "r"
+       }
+      },
+      {
+       "x": "**GROUP BY** legt die übrigen 12 Zeilen auf Stapel, einen für jeden Kunden.",
+       "z": [
+        "q4"
+       ],
+       "f": {
+        "t1011": "aus",
+        "t1012": "aus",
+        "t1014": "aus",
+        "t1015": "aus"
+       },
+       "ort": {
+        "w1001": "s501",
+        "w1002": "s502",
+        "w1003": "s501",
+        "w1004": "s503",
+        "w1005": "s504",
+        "w1006": "s502",
+        "w1007": "s505",
+        "w1008": "s501",
+        "w1009": "s506",
+        "w1010": "s504",
+        "w1013": "s502",
+        "w1016": "s504"
+       }
+      },
+      {
+       "x": "`COUNT(*)` zählt die Zeilen in jedem Stapel.",
+       "z": [
+        "q1"
+       ],
+       "f": {
+        "t1011": "aus",
+        "t1012": "aus",
+        "t1014": "aus",
+        "t1015": "aus"
+       },
+       "ort": {
+        "w1001": "s501",
+        "w1002": "s502",
+        "w1003": "s501",
+        "w1004": "s503",
+        "w1005": "s504",
+        "w1006": "s502",
+        "w1007": "s505",
+        "w1008": "s501",
+        "w1009": "s506",
+        "w1010": "s504",
+        "w1013": "s502",
+        "w1016": "s504"
+       },
+       "an": [
+        "c501",
+        "c502",
+        "c503",
+        "c504",
+        "c505",
+        "c506"
+       ]
+      },
+      {
+       "x": "**HAVING** prüft ganze Stapel. Stapel mit weniger als 3 Zeilen fallen komplett weg.",
+       "z": [
+        "q5"
+       ],
+       "f": {
+        "t1011": "aus",
+        "t1012": "aus",
+        "t1014": "aus",
+        "t1015": "aus",
+        "g501": "g",
+        "g502": "g",
+        "g503": "r",
+        "g504": "g",
+        "g505": "r",
+        "g506": "r"
+       },
+       "ort": {
+        "w1001": "s501",
+        "w1002": "s502",
+        "w1003": "s501",
+        "w1004": "s503",
+        "w1005": "s504",
+        "w1006": "s502",
+        "w1007": "s505",
+        "w1008": "s501",
+        "w1009": "s506",
+        "w1010": "s504",
+        "w1013": "s502",
+        "w1016": "s504"
+       },
+       "an": [
+        "c501",
+        "c502",
+        "c503",
+        "c504",
+        "c505",
+        "c506"
+       ]
+      },
+      {
+       "x": "Jeder Stapel, der übrig bleibt, wird eine Zeile im Ergebnis.",
+       "z": [
+        "q1"
+       ],
+       "f": {
+        "t1011": "aus",
+        "t1012": "aus",
+        "t1014": "aus",
+        "t1015": "aus",
+        "g501": "g",
+        "g502": "g",
+        "g503": "r",
+        "g504": "g",
+        "g505": "r",
+        "g506": "r"
+       },
+       "ort": {
+        "w1001": "s501",
+        "w1002": "s502",
+        "w1003": "s501",
+        "w1004": "s503",
+        "w1005": "s504",
+        "w1006": "s502",
+        "w1007": "s505",
+        "w1008": "s501",
+        "w1009": "s506",
+        "w1010": "s504",
+        "w1013": "s502",
+        "w1016": "s504"
+       },
+       "an": [
+        "c501",
+        "c502",
+        "c503",
+        "c504",
+        "c505",
+        "c506",
+        "ek501",
+        "ea501",
+        "ek502",
+        "ea502",
+        "ek504",
+        "ea504"
+       ],
+       "flug": [
+        [
+         "3",
+         "c501",
+         "ea501",
+         "g"
+        ],
+        [
+         "3",
+         "c502",
+         "ea502",
+         "g"
+        ],
+        [
+         "3",
+         "c504",
+         "ea504",
+         "g"
+        ]
+       ],
+       "halt": [
+        "ek501",
+        "ek502",
+        "ek504"
+       ]
+      },
+      {
+       "x": "Merken Sie sich: WHERE filtert **vor** dem Gruppieren einzelne Zeilen, HAVING **danach** ganze Gruppen.",
+       "f": {
+        "t1011": "aus",
+        "t1012": "aus",
+        "t1014": "aus",
+        "t1015": "aus",
+        "g501": "g",
+        "g502": "g",
+        "g503": "r",
+        "g504": "g",
+        "g505": "r",
+        "g506": "r"
+       },
+       "ort": {
+        "w1001": "s501",
+        "w1002": "s502",
+        "w1003": "s501",
+        "w1004": "s503",
+        "w1005": "s504",
+        "w1006": "s502",
+        "w1007": "s505",
+        "w1008": "s501",
+        "w1009": "s506",
+        "w1010": "s504",
+        "w1013": "s502",
+        "w1016": "s504"
+       },
+       "an": [
+        "c501",
+        "c502",
+        "c503",
+        "c504",
+        "c505",
+        "c506",
+        "ek501",
+        "ea501",
+        "ek502",
+        "ea502",
+        "ek504",
+        "ea504"
+       ]
+      }
+     ],
+     "quiz": {
+      "4": {
+       "q": "Gleich prüft <code>HAVING COUNT(*) >= 3</code>. Wie viele Stapel bleiben übrig?",
+       "opts": [
+        "6 Stapel",
+        "3 Stapel",
+        "1 Stapel"
+       ],
+       "ok": 1,
+       "why": "Nur die Kunden 501, 502 und 504 haben 3 erledigte Tickets."
+      }
+     }
     }
    ]
   },
