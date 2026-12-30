@@ -143,6 +143,177 @@ window.CONTENT["12.2-E08"] = {
       "s": "**Ohne WHERE** wirken UPDATE und DELETE auf **alle** Zeilen der Tabelle. Prüfen Sie die Bedingung vor dem Ausführen.",
       "f": "**Ohne WHERE** wirken UPDATE und DELETE auf **alle** Zeilen der Tabelle. Prüfen Sie die Bedingung vor dem Ausführen."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Stempel, Stift und Radiergummi",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Ein Aktenschrank mit einer Tabelle. Auf dem Tisch davor liegen ein Stempel, ein Bleistift und ein Radiergummi.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.2-E08-01.webp\" width=\"1920\" height=\"1080\"/><image href=\"img/mal/12.2-E08-flicken0.webp\" x=\"872\" y=\"636\" width=\"548\" height=\"319\"/><image href=\"img/mal/12.2-E08-flicken1.webp\" x=\"556\" y=\"657\" width=\"262\" height=\"301\"/></g><rect x=\"720\" y=\"227\" width=\"540\" height=\"340\" rx=\"10\" style=\"fill:#fff;stroke:#2b3680;stroke-width:5\"/><rect x=\"725\" y=\"232\" width=\"530\" height=\"66\" fill=\"#e9edf5\"/><text class=\"li\" x=\"745\" y=\"266\" font-size=\"30\">nr</text><text class=\"li\" x=\"835\" y=\"266\" font-size=\"30\">nachname</text><text class=\"li\" x=\"1010\" y=\"266\" font-size=\"30\">abteilung</text><g data-k=\"z1\" class=\"ma-s\"><rect x=\"725\" y=\"298\" width=\"530\" height=\"66\" style=\"stroke-width:2\"/><text class=\"li\" x=\"745\" y=\"332\" font-size=\"30\">204</text><text class=\"li\" x=\"835\" y=\"332\" font-size=\"30\">Richter</text><text class=\"li\" x=\"1010\" y=\"332\" font-size=\"30\">Support</text></g><g data-k=\"z2\" class=\"ma-s\"><rect x=\"725\" y=\"364\" width=\"530\" height=\"66\" style=\"stroke-width:2\"/><text class=\"li\" x=\"745\" y=\"398\" font-size=\"30\">205</text><text class=\"li\" x=\"835\" y=\"398\" font-size=\"30\">Becker</text></g><g data-k=\"z3\" class=\"ma-s\"><rect x=\"725\" y=\"430\" width=\"530\" height=\"66\" style=\"stroke-width:2\"/><text class=\"li\" x=\"745\" y=\"464\" font-size=\"30\">206</text><text class=\"li\" x=\"835\" y=\"464\" font-size=\"30\">Yıldız</text><text class=\"li\" x=\"1010\" y=\"464\" font-size=\"30\">Entwicklung</text></g><g data-k=\"z4\" data-h class=\"ma-s\"><rect x=\"725\" y=\"496\" width=\"530\" height=\"66\" style=\"stroke-width:2\"/><text class=\"li\" x=\"745\" y=\"530\" font-size=\"30\">211</text><text class=\"li\" x=\"835\" y=\"530\" font-size=\"30\">Krause</text><text class=\"li\" x=\"1010\" y=\"530\" font-size=\"30\">Personal</text></g><g data-k=\"alt\" data-h><text class=\"li\" x=\"1010\" y=\"398\" font-size=\"30\">Buchhaltung</text></g><g data-k=\"neu\" data-h><text class=\"li\" x=\"1010\" y=\"398\" font-size=\"30\" style=\"fill:#1a6b45\">Einkauf</text></g><g class=\"ma-s\" data-k=\"s1\" data-h><rect x=\"331\" y=\"995.5\" width=\"1258\" height=\"53\" rx=\"12\"/><text x=\"960\" y=\"1024\" font-size=\"30\">INSERT INTO teilnehmer … VALUES (211, 'Jana', 'Krause', 'Personal');</text></g><g class=\"ma-s\" data-k=\"s2\" data-h><rect x=\"322\" y=\"995.5\" width=\"1276\" height=\"53\" rx=\"12\"/><text x=\"960\" y=\"1024\" font-size=\"30\">UPDATE teilnehmer SET abteilung = 'Einkauf' WHERE teilnehmernr = 205;</text></g><g class=\"ma-s\" data-k=\"s3\" data-h><rect x=\"511.5\" y=\"995.5\" width=\"897\" height=\"53\" rx=\"12\"/><text x=\"960\" y=\"1024\" font-size=\"30\">DELETE FROM teilnehmer WHERE teilnehmernr = 211;</text></g><g class=\"ma-s\" data-k=\"s4\" data-h><rect x=\"737.5\" y=\"995.5\" width=\"445\" height=\"53\" rx=\"12\"/><text x=\"960\" y=\"1024\" font-size=\"30\">DELETE FROM teilnehmer;</text></g><g data-s=\"stempel\" data-c=\"690.5 804.5\"><image href=\"img/mal/12.2-E08-stempel.webp\" x=\"578\" y=\"665\" width=\"225\" height=\"279\"/></g><g data-s=\"stift\" data-c=\"984 792.5\"><image href=\"img/mal/12.2-E08-stift.webp\" x=\"878\" y=\"641\" width=\"212\" height=\"303\"/></g><g data-s=\"radierer\" data-c=\"1239 830\"><image href=\"img/mal/12.2-E08-radierer.webp\" x=\"1121\" y=\"714\" width=\"236\" height=\"232\"/></g></svg>",
+     "steps": [
+      {
+       "x": "Das ist ein Ausschnitt aus der Tabelle teilnehmer. Auf dem Tisch liegen drei Werkzeuge: Der Stempel steht für `INSERT`, der Stift für `UPDATE`, der Radiergummi für `DELETE`.",
+       "an": [
+        "alt"
+       ]
+      },
+      {
+       "x": "`INSERT` stempelt eine **neue Zeile** in die Tabelle. Die vorhandenen Zeilen bleiben, wie sie sind.",
+       "an": [
+        "alt",
+        "z4",
+        "s1"
+       ],
+       "f": {
+        "z4": "g"
+       },
+       "flug": [
+        {
+         "w": "stempel",
+         "ueber": [
+          [
+           800,
+           380
+          ],
+          [
+           960,
+           415
+          ],
+          [
+           960,
+           300
+          ],
+          [
+           760,
+           520
+          ]
+         ],
+         "dauer": 2800
+        }
+       ],
+       "treff": 0.55
+      },
+      {
+       "x": "`UPDATE` ändert Werte in **vorhandenen** Zeilen. Der Stift schreibt nur in die Zeile, die `WHERE` nennt: Teilnehmer 205.",
+       "an": [
+        "neu",
+        "z4",
+        "s2"
+       ],
+       "f": {
+        "z2": "w"
+       },
+       "flug": [
+        {
+         "w": "stift",
+         "ueber": [
+          [
+           1130,
+           330
+          ],
+          [
+           1190,
+           245
+          ],
+          [
+           1290,
+           250
+          ],
+          [
+           1160,
+           560
+          ]
+         ],
+         "dauer": 2800
+        }
+       ],
+       "treff": 0.55
+      },
+      {
+       "x": "`DELETE` radiert die **ganze Zeile** weg. Auch hier sagt `WHERE`, welche Zeile gemeint ist: Teilnehmerin 211.",
+       "an": [
+        "neu",
+        "s3"
+       ],
+       "flug": [
+        {
+         "w": "radierer",
+         "ueber": [
+          [
+           1280,
+           560
+          ],
+          [
+           1240,
+           445
+          ],
+          [
+           900,
+           460
+          ],
+          [
+           1180,
+           640
+          ]
+         ],
+         "dauer": 2800
+        }
+       ],
+       "treff": 0.55
+      },
+      {
+       "x": "Achtung: **Ohne** `WHERE` trifft `DELETE` alle Zeilen. Die Tabelle gibt es noch, aber sie ist leer. Verhindern kann das nur ein Fremdschlüssel, den die Datenbank prüft. Kontrollieren Sie deshalb immer zuerst die Bedingung.",
+       "an": [
+        "s4"
+       ],
+       "f": {
+        "z1": "weg",
+        "z2": "weg",
+        "z3": "weg",
+        "s4": "r"
+       },
+       "flug": [
+        {
+         "w": "radierer",
+         "ueber": [
+          [
+           1240,
+           260
+          ],
+          [
+           880,
+           280
+          ],
+          [
+           1220,
+           350
+          ],
+          [
+           880,
+           400
+          ],
+          [
+           1200,
+           620
+          ]
+         ],
+         "dauer": 3400
+        }
+       ],
+       "treff": 0.6
+      }
+     ],
+     "quiz": {
+      "4": {
+       "q": "Welche Zeilen meint <code>DELETE FROM teilnehmer;</code> ohne WHERE?",
+       "opts": [
+        "keine",
+        "nur die erste",
+        "alle"
+       ],
+       "ok": 2,
+       "why": "Ohne Bedingung sind alle Zeilen gemeint. Eine Rückfrage gibt es nicht."
+      }
+     }
     }
    ]
   },

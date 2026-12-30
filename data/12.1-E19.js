@@ -88,6 +88,129 @@ window.CONTENT["12.1-E19"] = {
        "Methode an `null` aufgerufen"
       ]
      ]
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Das Netz fängt den Fehler auf",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Ein Sicherheitsnetz fängt eine Karte mit Fragezeichen auf. Daneben steht ein Roboter, der Eingaben in Zahlen umwandelt.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.1-E19-01.webp\" width=\"1920\" height=\"1080\"/><image href=\"img/mal/12.1-E19-flicken0.webp\" x=\"562\" y=\"492\" width=\"229\" height=\"292\"/></g><g class=\"ma-s\" data-k=\"pi\"><rect x=\"871\" y=\"168.5\" width=\"578\" height=\"63\" rx=\"12\"/><text x=\"1160\" y=\"202\" font-size=\"36\">Integer.parseInt(eingabe)</text></g><g class=\"ma-s\" data-k=\"netz\"><rect x=\"308\" y=\"913.5\" width=\"664\" height=\"63\" rx=\"12\"/><text x=\"640\" y=\"947\" font-size=\"36\">catch: fängt die Ausnahme auf</text></g><g class=\"ma-s\" data-k=\"e1\" data-h><rect x=\"658.5\" y=\"253.5\" width=\"383\" height=\"63\" rx=\"12\"/><text x=\"850\" y=\"287\" font-size=\"36\">eingabe = \"drei\"</text></g><g class=\"ma-s\" data-k=\"e2\" data-h><rect x=\"691\" y=\"253.5\" width=\"318\" height=\"63\" rx=\"12\"/><text x=\"850\" y=\"287\" font-size=\"36\">eingabe = \"3\"</text></g><g class=\"ma-s\" data-k=\"hin\" data-h><rect x=\"322\" y=\"438.5\" width=\"708\" height=\"63\" rx=\"12\"/><text x=\"676\" y=\"472\" font-size=\"36\">Bitte eine ganze Zahl eingeben.</text></g><g data-s=\"karte\" data-c=\"676.5 666.5\"><image href=\"img/mal/12.1-E19-karte.webp\" x=\"569\" y=\"557\" width=\"215\" height=\"219\"/></g><g data-k=\"drei\" data-h><text x=\"1437\" y=\"510\" font-size=\"92\" transform=\"rotate(-10 1437 510)\">3</text></g></svg>",
+     "steps": [
+      {
+       "x": "Der Roboter steht für `Integer.parseInt`: Er macht aus einem Text eine Zahl. Darunter hängt ein Netz für den Fall, dass etwas schiefgeht."
+      },
+      {
+       "x": "Jemand tippt „drei“ ein. Das ist für uns eine Zahl, für Java nur ein Text aus Buchstaben.",
+       "an": [
+        "e1"
+       ],
+       "f": {
+        "e1": "w"
+       },
+       "ort": {
+        "karte": [
+         850,
+         400,
+         0.62,
+         0,
+         1
+        ]
+       }
+      },
+      {
+       "x": "`parseInt` kann daraus keine Zahl machen. Es entsteht eine **Ausnahme**. Ohne Netz würde das Programm hier abbrechen, `catch` fängt sie auf.",
+       "an": [
+        "e1"
+       ],
+       "f": {
+        "e1": "r",
+        "netz": "w"
+       },
+       "ort": {
+        "karte": [
+         676.5,
+         666.5
+        ]
+       },
+       "flug": [
+        {
+         "w": "karte",
+         "ueber": [
+          [
+           760,
+           440
+          ],
+          [
+           690,
+           690
+          ],
+          [
+           676,
+           640
+          ]
+         ],
+         "dreh": -14,
+         "dauer": 2200
+        }
+       ]
+      },
+      {
+       "x": "Im `catch`-Teil steht, was dann passieren soll, zum Beispiel ein Hinweis. Danach läuft das Programm weiter.",
+       "an": [
+        "hin"
+       ],
+       "f": {
+        "netz": "w",
+        "hin": "g"
+       },
+       "ort": {
+        "karte": [
+         676.5,
+         666.5
+        ]
+       }
+      },
+      {
+       "x": "Bei der Eingabe „3“ klappt die Umwandlung. Der `catch`-Teil wird übersprungen, das Netz bleibt leer.",
+       "an": [
+        "e2",
+        "drei"
+       ],
+       "f": {
+        "e2": "g",
+        "pi": "g"
+       },
+       "ort": {
+        "karte": [
+         676,
+         666,
+         1,
+         0,
+         0
+        ]
+       }
+      }
+     ],
+     "start": {
+      "karte": [
+       850,
+       330,
+       0.5,
+       0,
+       0
+      ]
+     },
+     "quiz": {
+      "2": {
+       "q": "Was würde ohne das Netz passieren?",
+       "opts": [
+        "Das Programm bricht mit einer Fehlermeldung ab",
+        "Java setzt automatisch 3 ein",
+        "Java setzt automatisch 0 ein"
+       ],
+       "ok": 0,
+       "why": "Eine Ausnahme, die niemand auffängt, beendet das Programm."
+      }
+     }
     }
    ]
   },

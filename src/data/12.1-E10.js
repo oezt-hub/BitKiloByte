@@ -117,6 +117,189 @@ window.CONTENT["12.1-E10"] = {
       "s": "Im **Struktogramm** steht die Bedingung im Dreieck. Links steht, was bei „ja“ (true) passiert, rechts der Fall „nein“ (false).",
       "f": "Im **Struktogramm** steht die Bedingung im Dreieck. Links steht, was bei „ja“ (true) passiert, rechts der Fall „nein“ (false)."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "An der Weggabelung",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Eine Weggabelung mit Wegweiser. Eine Figur, die eine Sendung darstellt, geht einen der beiden Wege.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.1-E10-01.webp\" width=\"1920\" height=\"1080\"/><image href=\"img/mal/12.1-E10-flicken0.webp\" x=\"1006\" y=\"475\" width=\"325\" height=\"529\"/></g><g class=\"ma-s\" data-k=\"bed\"><rect x=\"585.5\" y=\"166.5\" width=\"415\" height=\"77\" rx=\"12\"/><text x=\"793\" y=\"207\" font-size=\"44\">gewicht &lt;= 2 ?</text></g><g data-k=\"wegweiser\"><text x=\"752\" y=\"343\" font-size=\"40\" transform=\"rotate(-11 752 343)\">wahr</text><text x=\"850\" y=\"440\" font-size=\"40\" transform=\"rotate(12 850 440)\">falsch</text></g><g class=\"ma-s\" data-k=\"r1\" data-h><rect x=\"231.5\" y=\"277\" width=\"305\" height=\"70\" rx=\"12\"/><text x=\"384\" y=\"314\" font-size=\"40\">return 4.5;</text></g><g class=\"ma-s\" data-k=\"r2\" data-h><rect x=\"977.5\" y=\"265\" width=\"305\" height=\"70\" rx=\"12\"/><text x=\"1130\" y=\"302\" font-size=\"40\">return 7.5;</text></g><g data-s=\"zwei\" data-c=\"1168 733\"><image href=\"img/mal/12.1-E10-figur.webp\" x=\"1012\" y=\"481\" width=\"312\" height=\"504\"/><g class=\"ma-s\"><rect x=\"1025\" y=\"350.5\" width=\"286\" height=\"109\" rx=\"12\"/><text x=\"1168\" y=\"407\" font-size=\"62\">2.5 kg</text></g></g><g data-s=\"eins\" data-c=\"1168 733\"><image href=\"img/mal/12.1-E10-figur.webp\" x=\"1012\" y=\"481\" width=\"312\" height=\"504\"/><g class=\"ma-s\"><rect x=\"1025\" y=\"350.5\" width=\"286\" height=\"109\" rx=\"12\"/><text x=\"1168\" y=\"407\" font-size=\"62\">1.5 kg</text></g></g></svg>",
+     "steps": [
+      {
+       "x": "Eine Sendung kommt an eine Weggabelung. Auf dem Schild steht die **Bedingung**: `gewicht <= 2`. Dahinter liegen zwei Wege."
+      },
+      {
+       "x": "Die erste Sendung wiegt 1,5 kg. An der Gabelung prüft Java die Bedingung mit diesem Wert: `1.5 <= 2`.",
+       "f": {
+        "bed": "w"
+       },
+       "ort": {
+        "eins": [
+         790,
+         745,
+         0.52
+        ]
+       },
+       "flug": [
+        {
+         "w": "eins",
+         "ueber": [
+          [
+           960,
+           850
+          ],
+          [
+           800,
+           860
+          ]
+         ],
+         "huepf": 6,
+         "dauer": 2600
+        }
+       ]
+      },
+      {
+       "x": "Die Bedingung ist **wahr**. Die Sendung nimmt den `if`-Weg und kostet 4,50 Euro. Der andere Weg wird nicht betreten.",
+       "an": [
+        "r1"
+       ],
+       "f": {
+        "bed": "g",
+        "r1": "g"
+       },
+       "ort": {
+        "eins": [
+         600,
+         660,
+         0.46
+        ]
+       },
+       "flug": [
+        {
+         "w": "eins",
+         "ueber": [
+          [
+           700,
+           715
+          ]
+         ],
+         "huepf": 4,
+         "dauer": 1900
+        }
+       ]
+      },
+      {
+       "x": "Die zweite Sendung wiegt 2,5 kg. Java prüft wieder: `2.5 <= 2`.",
+       "an": [
+        "r1"
+       ],
+       "f": {
+        "bed": "w"
+       },
+       "ort": {
+        "eins": [
+         600,
+         660,
+         0.46
+        ],
+        "zwei": [
+         790,
+         745,
+         0.52
+        ]
+       },
+       "flug": [
+        {
+         "w": "zwei",
+         "huepf": 3,
+         "dauer": 1700
+        }
+       ]
+      },
+      {
+       "x": "Die Bedingung ist **falsch**. Die Sendung nimmt den `else`-Weg und kostet 7,50 Euro.",
+       "an": [
+        "r1",
+        "r2"
+       ],
+       "f": {
+        "bed": "r",
+        "r2": "g"
+       },
+       "ort": {
+        "eins": [
+         600,
+         660,
+         0.46
+        ],
+        "zwei": [
+         1035,
+         455,
+         0.3
+        ]
+       },
+       "flug": [
+        {
+         "w": "zwei",
+         "ueber": [
+          [
+           935,
+           610
+          ],
+          [
+           1050,
+           575
+          ],
+          [
+           960,
+           490
+          ]
+         ],
+         "huepf": 7,
+         "dauer": 2700
+        }
+       ]
+      },
+      {
+       "x": "Jede Sendung geht genau **einen** der beiden Wege, nie beide und nie keinen.",
+       "an": [
+        "r1",
+        "r2"
+       ],
+       "ort": {
+        "eins": [
+         600,
+         660,
+         0.46
+        ],
+        "zwei": [
+         1035,
+         455,
+         0.3
+        ]
+       }
+      }
+     ],
+     "start": {
+      "zwei": [
+       790,
+       905,
+       0.6,
+       0,
+       0
+      ]
+     },
+     "quiz": {
+      "4": {
+       "q": "Welchen Weg nimmt die Sendung mit 2,5 kg?",
+       "opts": [
+        "den if-Weg",
+        "den else-Weg",
+        "beide nacheinander"
+       ],
+       "ok": 1,
+       "why": "2.5 <= 2 ist falsch. Deshalb läuft der else-Teil, und nur dieser."
+      }
+     }
     }
    ]
   },

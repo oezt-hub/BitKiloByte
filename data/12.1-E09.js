@@ -92,6 +92,165 @@ window.CONTENT["12.1-E09"] = {
       "s": "**Datenkapselung** heißt: Attribute sind `private`, der Zugriff von außen läuft nur über Methoden. So kann die Klasse selbst entscheiden, welche Werte sie annimmt.",
       "f": "**Datenkapselung** heißt: Attribute sind `private`, der Zugriff von außen läuft nur über Methoden. So kann die Klasse selbst entscheiden, welche Werte sie annimmt."
      }
+    },
+    {
+     "t": "anim",
+     "kind": "mal",
+     "title": "Der direkte Griff und der Weg über den Schalter",
+     "szene": "<svg viewBox=\"0 0 1920 1080\" role=\"img\" aria-label=\"Ein Glaskasten mit einem Beleg darin. Links greift jemand mit einer Zange danach, rechts bedient eine Person am Schalter.\"><g class=\"ma-bild\"><image href=\"img/IMG-12.1-E09-01.webp\" width=\"1920\" height=\"1080\"/></g><circle class=\"ma-glut\" data-k=\"stopp\" data-h cx=\"729\" cy=\"487\" r=\"108\" style=\"stroke:#a83232\"/><g class=\"ma-s\" data-k=\"p120\" data-h><rect x=\"807\" y=\"488.5\" width=\"296\" height=\"63\" rx=\"12\"/><text x=\"955\" y=\"522\" font-size=\"36\">punkte = 120</text></g><g class=\"ma-s\" data-k=\"p170\" data-h><rect x=\"807\" y=\"488.5\" width=\"296\" height=\"63\" rx=\"12\"/><text x=\"955\" y=\"522\" font-size=\"36\">punkte = 170</text></g><g class=\"ma-s\" data-k=\"priv\" data-h><rect x=\"606\" y=\"818.5\" width=\"448\" height=\"63\" rx=\"12\"/><text x=\"830\" y=\"852\" font-size=\"36\">private int punkte;</text></g><g data-s=\"griff\" data-c=\"400 250\"><g class=\"ma-s r\"><g><rect x=\"209\" y=\"220\" width=\"382\" height=\"60\" rx=\"12\"/><text x=\"400\" y=\"252\" font-size=\"34\">k3.punkte = -180;</text></g></g></g><g data-s=\"ruf\" data-c=\"1640 265\"><g class=\"ma-s g\"><g><rect x=\"1418.5\" y=\"235\" width=\"443\" height=\"60\" rx=\"12\"/><text x=\"1640\" y=\"267\" font-size=\"34\">k3.gutschreiben(50);</text></g></g></g></svg>",
+     "steps": [
+      {
+       "x": "Im Glaskasten liegt das Objekt `k3` mit 120 Punkten. Das Glas steht für **private**: Man kommt von außen nicht direkt an die Punkte heran.",
+       "an": [
+        "p120",
+        "priv"
+       ]
+      },
+      {
+       "x": "Links versucht jemand den direkten Griff: `k3.punkte = -180;`. Der Compiler lehnt das ab: „punkte has private access in Bonuskonto“.",
+       "an": [
+        "p120",
+        "priv",
+        "stopp"
+       ],
+       "f": {
+        "priv": "r"
+       },
+       "ort": {
+        "griff": [
+         640,
+         335,
+         1,
+         -8
+        ]
+       },
+       "flug": [
+        {
+         "w": "griff",
+         "ueber": [
+          [
+           480,
+           250
+          ],
+          [
+           690,
+           360
+          ]
+         ],
+         "dauer": 1700
+        }
+       ]
+      },
+      {
+       "x": "Rechts geht es richtig. Der Schalter steht für die öffentlichen **Methoden**. Dort kommt der Aufruf `k3.gutschreiben(50);` an.",
+       "an": [
+        "p120",
+        "priv"
+       ],
+       "ort": {
+        "griff": [
+         640,
+         335,
+         1,
+         -8,
+         0.35
+        ],
+        "ruf": [
+         1330,
+         330,
+         1,
+         0
+        ]
+       },
+       "f": {},
+       "flug": [
+        {
+         "w": "ruf",
+         "ueber": [
+          [
+           1560,
+           230
+          ]
+         ],
+         "dauer": 1700
+        }
+       ]
+      },
+      {
+       "x": "Die Methode gehört zur Klasse. Sie darf an die Punkte und ändert sie: 120 + 50 = 170.",
+       "an": [
+        "p170",
+        "priv"
+       ],
+       "f": {
+        "p170": "g"
+       },
+       "ort": {
+        "griff": [
+         640,
+         335,
+         1,
+         -8,
+         0.35
+        ],
+        "ruf": [
+         1330,
+         330,
+         1,
+         0
+        ]
+       }
+      },
+      {
+       "x": "Das ist **Datenkapselung**: Die Attribute sind `private`, geändert wird nur über Methoden. So entscheidet die Klasse selbst, welche Werte sie annimmt.",
+       "an": [
+        "p170",
+        "priv"
+       ],
+       "ort": {
+        "griff": [
+         640,
+         335,
+         1,
+         -8,
+         0.35
+        ],
+        "ruf": [
+         1330,
+         330,
+         1,
+         0
+        ]
+       }
+      }
+     ],
+     "start": {
+      "griff": [
+       400,
+       200,
+       1,
+       0,
+       0
+      ],
+      "ruf": [
+       1640,
+       200,
+       1,
+       0,
+       0
+      ]
+     },
+     "quiz": {
+      "1": {
+       "q": "Ein anderes Programm schreibt <code>k3.punkte = -180;</code>. Was passiert?",
+       "opts": [
+        "Das Konto hat danach -180 Punkte",
+        "Der Code lässt sich nicht übersetzen"
+       ],
+       "ok": 1,
+       "why": "punkte ist private. Der Compiler meldet deshalb einen Fehler, bevor das Programm startet."
+      }
+     }
     }
    ]
   },
